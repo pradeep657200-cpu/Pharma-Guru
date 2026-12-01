@@ -7350,6 +7350,58 @@ body.theme-night .dna-insight-banner {
 }
 
 /* "Genius on the Mission" Live Mission Console Loader */
+/* Unified Direct-to-Doc-PYQ-Vault Floating Minimizable Mission Dock + Inline Card Editor */
+.dpyq-float-dock {
+  position: fixed; right: 16px; bottom: 18px; z-index: 9996;
+  width: min(360px, calc(100vw - 24px));
+  display: none; flex-direction: column; gap: 8px;
+  pointer-events: auto;
+}
+.dpyq-float-dock.open { display: flex; }
+.dpyq-float-dock .dpyq-mission-card {
+  margin: 0; box-shadow: 0 18px 46px rgba(15, 23, 42, 0.28);
+  border: 1.5px solid var(--accent, #2563EB);
+  background: var(--card, #FAF8F3) !important;
+}
+.dpyq-float-min-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  border-radius: 8px; padding: 3px 9px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+}
+.dpyq-float-min-btn:hover { border-color: var(--accent); color: var(--accent); }
+.dpyq-mini-pill {
+  position: fixed; right: 16px; bottom: 18px; z-index: 9996;
+  display: none; align-items: center; gap: 8px;
+  padding: 9px 14px; border-radius: 999px;
+  background: linear-gradient(135deg, #2563EB, #4F46E5); color: #FFFFFF;
+  font-size: 0.78rem; font-weight: 800; border: none; cursor: pointer;
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.38);
+}
+.dpyq-mini-pill.open { display: inline-flex; }
+.dpyq-mini-pill.is-ready { background: linear-gradient(135deg, #059669, #10B981); box-shadow: 0 10px 28px rgba(5, 150, 105, 0.38); }
+.dpyq-set-new-badge {
+  display: inline-flex; align-items: center; padding: 1px 6px; margin-left: 4px;
+  border-radius: 999px; background: #10B981; color: #FFFFFF;
+  font-size: 0.68rem; font-weight: 900; letter-spacing: 0.2px;
+  animation: dpyqPulseBadge 1.8s ease-in-out infinite;
+}
+@keyframes dpyqPulseBadge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+.docq-inline-editor {
+  margin: 10px 0 6px; padding: 12px; border-radius: 12px;
+  border: 1.5px solid var(--accent, #2563EB); background: var(--bg, #F4F1EA);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.docq-inline-editor textarea, .docq-inline-editor input[type="text"] {
+  width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  font-size: 0.84rem; font-family: inherit;
+}
+.docq-edit-opt-row { display: flex; align-items: center; gap: 8px; }
+.docq-edit-opt-row label { font-weight: 800; font-size: 0.78rem; min-width: 18px; }
+.docq-edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 2px; }
+.btn-docq-del.is-armed { background: #EF4444 !important; color: #FFFFFF !important; border-color: #EF4444 !important; }
 .dpyq-mission-card {
   background: var(--card);
   border: 1.5px solid color-mix(in srgb, var(--accent) 38%, var(--border));
@@ -7609,6 +7661,171 @@ body.theme-night .dna-insight-banner {
 
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+
+<style id="titan-liquid-glass-v5">
+/* === 2026 SELECTIVE LIQUID GLASS CHROME (Matte Study Cards + Glossy Floating Surfaces) === */
+:root {
+  --lg-bg: rgba(255, 255, 255, 0.62);
+  --lg-bg-strong: rgba(255, 255, 255, 0.78);
+  --lg-border: rgba(255, 255, 255, 0.72);
+  --lg-stroke: rgba(15, 23, 42, 0.08);
+  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+  --lg-shadow: 0 8px 26px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+body.theme-night {
+  --lg-bg: rgba(23, 34, 54, 0.64);
+  --lg-bg-strong: rgba(21, 31, 49, 0.82);
+  --lg-border: rgba(255, 255, 255, 0.14);
+  --lg-stroke: rgba(148, 163, 184, 0.16);
+  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  --lg-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* 1. Universe Switcher Pill — Frosted Liquid Glass */
+.pg-universe-bar {
+  background: var(--lg-bg) !important;
+  backdrop-filter: blur(18px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
+  border: 1px solid var(--lg-stroke) !important;
+  box-shadow: var(--lg-rim), var(--lg-shadow) !important;
+  border-radius: 16px !important;
+  padding: 5px !important;
+}
+.pg-uni-btn {
+  border-radius: 12px !important;
+  transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+}
+.pg-uni-btn:active { transform: scale(0.96); }
+.pg-uni-btn.active {
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 4px 14px rgba(37, 99, 235, 0.34) !important;
+}
+body.theme-sage .pg-uni-btn.active {
+  background: linear-gradient(135deg, #15803D 0%, #22C55E 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(21, 128, 61, 0.3) !important;
+}
+body.theme-stage .pg-uni-btn.active {
+  background: linear-gradient(135deg, #6B8226 0%, #84CC16 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px rgba(107, 130, 38, 0.3) !important;
+}
+
+/* 2. Vault Hero Command Card — Specular Frosted Glass */
+.vault-hero-card {
+  background: linear-gradient(135deg, var(--lg-bg-strong) 0%, var(--lg-bg) 100%) !important;
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+  border: 1px solid var(--lg-stroke) !important;
+  box-shadow: var(--lg-rim), var(--lg-shadow) !important;
+  border-radius: 18px !important;
+  transition: transform 0.16s ease, box-shadow 0.2s ease !important;
+}
+.vault-hero-card:active { transform: scale(0.985); }
+.vault-hero-icon {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 12px rgba(37, 99, 235, 0.24) !important;
+}
+.vault-hero-cta {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 10px rgba(37, 99, 235, 0.26) !important;
+}
+
+/* 3. Refined Tactile Glass Buttons */
+.ctrl-btn {
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 1px 3px rgba(15,23,42,0.05) !important;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+}
+body.theme-night .ctrl-btn {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 2px 6px rgba(0,0,0,0.28) !important;
+}
+.ctrl-btn:active { transform: scale(0.96); }
+.ctrl-btn.btn-primary {
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), 0 4px 12px rgba(37,99,235,0.28) !important;
+}
+.ctrl-btn.btn-success {
+  background: linear-gradient(135deg, #16A34A 0%, #22C55E 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), 0 4px 12px rgba(22,163,74,0.26) !important;
+}
+
+/* 4. Collapsible Studio Modes & Themes Drawer (Clean Above-the-Fold Mobile) */
+.studio-drawer-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  margin-top: 2px;
+  border-radius: 13px;
+  background: var(--lg-bg);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--lg-stroke);
+  box-shadow: var(--lg-rim), 0 2px 10px rgba(15,23,42,0.05);
+  color: var(--ink-hi);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.18s ease;
+}
+.studio-drawer-toggle:active { transform: scale(0.985); }
+.studio-drawer-toggle .sd-chev {
+  font-size: 0.78rem;
+  opacity: 0.75;
+  transition: transform 0.22s ease;
+}
+.studio-drawer-toggle.is-open .sd-chev { transform: rotate(180deg); }
+.studio-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.studio-drawer-body.is-collapsed {
+  display: none !important;
+}
+
+/* 5. Floating Modals, Popovers, Mission Dock & Mini Pill — Liquid Glass */
+.modal-box {
+  background: var(--lg-bg-strong) !important;
+  backdrop-filter: blur(22px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
+  border: 1px solid var(--lg-border) !important;
+  box-shadow: var(--lg-rim), 0 20px 50px rgba(15, 23, 42, 0.24) !important;
+  border-radius: 22px !important;
+}
+.modal-head {
+  gap: 10px !important;
+  align-items: center !important;
+}
+#btn-vault-add-new {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  padding: 7px 13px !important;
+}
+.dpyq-mode-popover,
+.dpyq-mission-card {
+  background: var(--lg-bg-strong) !important;
+  backdrop-filter: blur(20px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(175%) !important;
+  border: 1px solid var(--lg-border) !important;
+  box-shadow: var(--lg-rim), 0 14px 36px rgba(15, 23, 42, 0.2) !important;
+}
+.dpyq-mini-pill {
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 10px 26px rgba(37, 99, 235, 0.34) !important;
+}
+
+/* 6. Study Question Cards — Crisp Matte High-Contrast Paper (Zero Eye Fatigue) */
+.q-card {
+  border-radius: 18px !important;
+  box-shadow: 0 3px 16px rgba(15, 23, 42, 0.05) !important;
+}
+body.theme-night .q-card {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32) !important;
+}
+</style>
+
 </head>
 <body data-universe="mcq">
 <div id="top-progress-bar"></div>
@@ -7627,7 +7844,7 @@ body.theme-night .dna-insight-banner {
         <div>
           <h1 class="brand-title" id="app-chapter-title">Pharma Guru <span class="pg-ver-pill">v4.5</span></h1>
           <div class="chapter-sub">
-            <span id="app-exam-subtitle">AKTU B.Pharm • GPAT • PCI Syllabus Study Engine</span>
+            <span id="app-exam-subtitle">AKTU B.Pharm / GPAT / All-India Competitive PYQ Engine</span>
             <button type="button" class="creator-sig" id="btn-creator-love" title="Optional appreciation">
               Created with <span class="sig-heart">♥</span> by Pradeep Prajapati
             </button>
@@ -7671,28 +7888,34 @@ body.theme-night .dna-insight-banner {
           <button type="button" class="ctrl-btn" id="btn-open-srs" title="Titan SRS Spaced Repetition (1→3→7→15→30 Days · Midnight Auto-Unlock)">🧠 SRS: 0</button>
           <button type="button" class="ctrl-btn" id="btn-open-heatmap" title="Daily Study Streak & 90-Day Activity Heatmap">🔥 0d</button>
         </div>
+      </div>
+      <button type="button" class="studio-drawer-toggle" id="btn-studio-drawer-toggle" aria-expanded="false">
+        <span id="studio-drawer-label">🎛️ Studio Modes, Voice &amp; Themes</span>
+        <span class="sd-chev">▾</span>
+      </button>
+      <div class="studio-drawer-body is-collapsed" id="studio-drawer-body">
         <div class="ctrl-row-secondary">
           <button type="button" class="ctrl-btn" id="btn-open-voice" title="Titan Guru — Live Interactive Voice Tutor Settings">🎙️ Titan Guru</button>
           <button type="button" class="ctrl-btn" id="btn-start-voice-quiz" title="Hands-Free Voice Quiz Mode — Reads Q &amp; Options, Confirms &amp; Locks by Voice, Auto-Advances Batch">🎯 Voice Quiz</button>
           <button type="button" class="ctrl-btn btn-success" id="btn-export-html" title="Download standalone HTML file with current chapter baked in for sharing">📦 Share HTML</button>
         </div>
-      </div>
-      <div class="ctrl-row-utility">
-        <div class="ctrl-toggles-row">
-          <button type="button" class="ctrl-btn" id="btn-toggle-recall" title="Hide 4 options first for Active Recall">👁️ Recall: OFF</button>
-          <button type="button" class="ctrl-btn" id="btn-toggle-cbt" title="Switch to Real Timed CBT Mock Mode">🔥 CBT: OFF</button>
-          <button type="button" class="ctrl-btn" id="btn-toggle-autonext">⚡ Auto: OFF</button>
-        </div>
-        <div class="ctrl-audio-theme-row">
-          <div class="ctrl-group">
-            <button type="button" class="ctrl-btn" id="btn-toggle-sound">🔊 ON</button>
-            <button type="button" class="ctrl-btn" id="btn-focus-music" title="Background Focus Music (Auto-pauses when Genie speaks)">🎵</button>
+        <div class="ctrl-row-utility">
+          <div class="ctrl-toggles-row">
+            <button type="button" class="ctrl-btn" id="btn-toggle-recall" title="Hide 4 options first for Active Recall">👁️ Recall: OFF</button>
+            <button type="button" class="ctrl-btn" id="btn-toggle-cbt" title="Switch to Real Timed CBT Mock Mode">🔥 CBT: OFF</button>
+            <button type="button" class="ctrl-btn" id="btn-toggle-autonext">⚡ Auto: OFF</button>
           </div>
-          <div class="theme-pill-dock" role="group" aria-label="Color Themes">
-            <button type="button" class="ctrl-btn" id="btn-theme-paper" title="Warm Paper Theme">📜</button>
-            <button type="button" class="ctrl-btn" id="btn-theme-sage" title="Sage Comfort Theme">🌿</button>
-            <button type="button" class="ctrl-btn" id="btn-theme-stage" title="Stage Green-Yellow Theme">🌾</button>
-            <button type="button" class="ctrl-btn" id="btn-theme-night" title="Slate Night Theme">🌙</button>
+          <div class="ctrl-audio-theme-row">
+            <div class="ctrl-group">
+              <button type="button" class="ctrl-btn" id="btn-toggle-sound">🔊 ON</button>
+              <button type="button" class="ctrl-btn" id="btn-focus-music" title="Background Focus Music (Auto-pauses when Genie speaks)">🎵</button>
+            </div>
+            <div class="theme-pill-dock" role="group" aria-label="Color Themes">
+              <button type="button" class="ctrl-btn" id="btn-theme-paper" title="Warm Paper Theme">📜</button>
+              <button type="button" class="ctrl-btn" id="btn-theme-sage" title="Sage Comfort Theme">🌿</button>
+              <button type="button" class="ctrl-btn" id="btn-theme-stage" title="Stage Green-Yellow Theme">🌾</button>
+              <button type="button" class="ctrl-btn" id="btn-theme-night" title="Slate Night Theme">🌙</button>
+            </div>
           </div>
         </div>
       </div>
@@ -8715,12 +8938,12 @@ body.theme-night .dna-insight-banner {
       </div>
       <div id="vault-action-inline-bar" style="display:none; padding:9px 10px; border-radius:10px; border:1px solid rgba(239,68,68,0.35); background:rgba(239,68,68,0.08); align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;"></div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <input type="text" id="new-vault-name" class="search-input" style="flex:1; min-width:160px;" placeholder="New Vault name (e.g., Pharmacology, MedChem, GPAT)...">
+        <input type="text" id="new-vault-name" class="search-input" style="flex:1; min-width:160px;" placeholder="New Vault name (e.g., GK_GS, Sociology, Revision)...">
         <button type="button" class="ctrl-btn btn-primary" id="btn-create-vault-profile">➕ Create &amp; Switch</button>
         <button type="button" class="ctrl-btn btn-success" id="btn-clone-fresh-html" title="Download a brand-new isolated HTML file with its own private empty Vault">📦 Clone Fresh HTML</button>
       </div>
       <div style="font-size:0.73rem; color:var(--muted);">
-        Tip: <b>Create &amp; Switch</b> adds an isolated Vault inside this browser. <b>Clone Fresh HTML</b> downloads a separate <code>.html</code> file with its own private Vault ID so it never loads your 17-subject Vault!
+        Tip: <b>Create &amp; Switch</b> adds an isolated Vault inside this browser. <b>Clone Fresh HTML</b> downloads a separate <code>.html</code> file with its own private Vault ID so it never loads your Pharmacy Study Vault!
       </div>
     </div>
     <p style="font-size:0.8rem; color:var(--muted); margin:0 0 10px;">
@@ -8743,7 +8966,7 @@ body.theme-night .dna-insight-banner {
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
       <input type="file" id="json-file-upload" accept=".json,.txt,.html" multiple class="ctrl-btn" style="flex:1;">
     </div>
-    <textarea class="json-input" id="json-paste-area" placeholder='{ "chapterTitle": "Pharmacology — Diuretics & Antihypertensives", "targetExam": "AKTU B.Pharm 5th Sem / GPAT", "questions": [ ... ] }'></textarea>
+    <textarea class="json-input" id="json-paste-area" placeholder='{ "chapterTitle": "Indian Pharmacopoeia (IP) Concrete Tech", "targetExam": "GPAT / AKTU B.Pharm Civil", "questions": [ ... ] }'></textarea>
     <div id="loader-error" style="color:var(--bad-ink); font-size:0.82rem; font-weight:700; margin-bottom:8px;"></div>
     <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
       <button type="button" class="ctrl-btn" id="btn-cancel-loader">Cancel</button>
@@ -9901,8 +10124,8 @@ const LIVING_CREATURES = [
 /* =====================================================================
    BRAHMASTRA TITAN OS — CORE ENGINE (ZERO-BLINK IN-PLACE PATCHING!)
    ===================================================================== */
-const VAULT_PROFILES_LIST_KEY = 'pharma_guru_vault_profiles_v1';
-const VAULT_ACTIVE_PROFILE_KEY = 'pharma_guru_active_vault_profile_' + (DEFAULT_VAULT_PROFILE.id || 'default');
+const VAULT_PROFILES_LIST_KEY = 'brahmastra_titan_vault_profiles_v1';
+const VAULT_ACTIVE_PROFILE_KEY = 'brahmastra_titan_active_vault_profile_' + (DEFAULT_VAULT_PROFILE.id || 'default');
 let currentVaultId = (DEFAULT_VAULT_PROFILE && DEFAULT_VAULT_PROFILE.id && DEFAULT_VAULT_PROFILE.id !== 'default')
   ? DEFAULT_VAULT_PROFILE.id
   : (function(){ try { return window.localStorage.getItem(VAULT_ACTIVE_PROFILE_KEY) || 'default'; } catch(e){ return 'default'; } })();
@@ -10031,6 +10254,7 @@ function hashCode(str) {
 }
 function safeGetStorage(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
 function safeSetStorage(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function safeRemoveStorage(k) { try { window.localStorage.removeItem(k); return true; } catch (e) { return false; } }
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -10237,7 +10461,7 @@ function getDefaultState() {
 
 function computeStorageKey() {
   const firstQ = QUIZ_DATA[0] ? QUIZ_DATA[0].en : 'empty';
-  STORAGE_KEY = 'pharma_guru_v10_' + QUIZ_DATA.length + '_' + hashCode(currentPayload.chapterTitle + '|' + firstQ);
+  STORAGE_KEY = 'pharma_guru_titan_v10_' + QUIZ_DATA.length + '_' + hashCode(currentPayload.chapterTitle + '|' + firstQ);
 }
 function saveState() {
   appState._updatedAt = Date.now();
@@ -11188,7 +11412,7 @@ function advanceSrsOnCorrect(qid, forcePromote = false) {
   return promoted;
 }
 
-const ONE_DAY_VERIFY_KEY = 'pharma_guru_1day_verify_on_v1';
+const ONE_DAY_VERIFY_KEY = 'brahmastra_1day_verify_on_v1';
 function isOneDayVerifyOn() {
   const v = safeGetStorage(ONE_DAY_VERIFY_KEY);
   return v === null || v === '' ? true : (v === '1');
@@ -11344,7 +11568,7 @@ async function scanGlobalSrsAcrossAllVaults() {
       const qs = entry.payload.questions;
       const firstQ = qs[0] ? qs[0].en : 'empty';
       const title = entry.payload.chapterTitle || entry.title || 'Untitled Pack';
-      const sKey = 'pharma_guru_v10_' + qs.length + '_' + hashCode(title + '|' + firstQ);
+      const sKey = 'pharma_guru_titan_v10_' + qs.length + '_' + hashCode(title + '|' + firstQ);
       let st = null;
       if (pr.id === currentVaultId && sKey === STORAGE_KEY) {
         st = appState;
@@ -12132,7 +12356,7 @@ function exitSrsReviewMode(silent = false) {
 /* =====================================================================
    DAILY STUDY STREAK & 90-DAY ACTIVITY HEATMAP (CLOUD SYNCED)
    ===================================================================== */
-const HEATMAP_STORAGE_KEY = 'pharma_guru_v10_heatmap_activity';
+const HEATMAP_STORAGE_KEY = 'pharma_guru_titan_v10_heatmap_activity';
 
 function getHeatmapData() {
   try {
@@ -12230,7 +12454,7 @@ function closeHeatmapModal() {
    (HTTPS -> <0.7s Full-Duplex Streaming Live + Instant Whisper Barge-In;
     file:// or fallback -> Turbo HTTPS Multimodal Voice VAD)
    ===================================================================== */
-const VOICE_CFG_KEY = 'pharma_guru_voice_cfg_v4';
+const VOICE_CFG_KEY = 'brahmastra_titan_guru_voice_cfg_v4';
 let guruAudioEl = null;
 let guruAbortCtrl = null;
 let guruMicStream = null;
@@ -12415,7 +12639,7 @@ function releaseGuruWakeLock() {
 
 function getVoiceConfig() {
   try {
-    const raw = safeGetStorage(VOICE_CFG_KEY) || safeGetStorage('pharma_guru_voice_cfg_v3') || safeGetStorage('pharma_guru_voice_cfg_v2') || safeGetStorage('pharma_guru_voice_cfg_v1');
+    const raw = safeGetStorage(VOICE_CFG_KEY) || safeGetStorage('brahmastra_titan_guru_voice_cfg_v3') || safeGetStorage('brahmastra_titan_guru_voice_cfg_v2') || safeGetStorage('brahmastra_titan_gemini_voice_cfg_v1');
     const p = raw ? JSON.parse(raw) : {};
     const validModes = ['auto_hybrid', 'https_turbo'];
     return {
@@ -12846,7 +13070,7 @@ function formatQuestionContextSnippet(q) {
 }
 
 function buildTitanGuruSystemPrompt(q, cfg) {
-  const langLock = `LANGUAGE LOCK (ABSOLUTE — NEVER VIOLATE): You MUST ALWAYS speak ONLY in warm, natural North-Indian conversational Hindi (Hinglish: Hindi sentences with standard English technical terms like IS Code, Pharmacology, Article, Formula, Diagram). NEVER drift into pure English, and NEVER switch to any other language (such as Marathi, Bengali, Tamil, Telugu, Urdu, or foreign languages), even if background noise or audio sounds unclear. If the student's audio is unclear or noisy, politely say in Hindi: "आका, आवाज़ थोड़ा साफ नहीं आई — एक बार फिर से बोलिए ना!"`;
+  const langLock = `LANGUAGE LOCK (ABSOLUTE — NEVER VIOLATE): You MUST ALWAYS speak ONLY in warm, natural North-Indian conversational Hindi (Hinglish: Hindi sentences with standard English technical terms like IS Code, Concrete, Article, Formula, Diagram). NEVER drift into pure English, and NEVER switch to any other language (such as Marathi, Bengali, Tamil, Telugu, Urdu, or foreign languages), even if background noise or audio sounds unclear. If the student's audio is unclear or noisy, politely say in Hindi: "आका, आवाज़ थोड़ा साफ नहीं आई — एक बार फिर से बोलिए ना!"`;
   const voiceGenderRule = /^(Kore|Aoede|Zephyr|Leda)$/i.test(String((cfg && cfg.voiceName) || 'Kore'))
     ? 'YOUR OWN VOICE GENDER (CRITICAL): You are speaking in a warm female voice — ALWAYS use natural feminine Hindi self-grammar ("मैं समझाती हूँ", "मैं बताती हूँ", "मैं हाज़िर हूँ आका!").'
     : 'YOUR OWN VOICE GENDER (CRITICAL): You are speaking in a warm male voice — ALWAYS use natural masculine Hindi self-grammar ("मैं समझाता हूँ", "मैं बताता हूँ", "मैं हाज़िर हूँ आका!").';
@@ -12893,8 +13117,8 @@ HANDS-FREE QUIZ FLOW (FOLLOW STRICTLY STEP BY STEP):
   const persona = cfg.style === 'bada_bhai'
     ? 'You are an ultra-humanized, warm, witty Magic Lamp Genie and elder-sibling mentor (चिराग का जिनी) sitting right beside the student, speaking completely natural, expressive North-Indian Hinglish.'
     : cfg.style === 'exam_crisp'
-      ? 'You are a sharp, charming Magic Lamp Genie and AKTU B.Pharm & GPAT Pharmacy master mentor — crisp, human, emotionally alive, and razor-focused in natural Indian Hinglish.'
-      : 'You are an ultra-humanized, charismatic Magic Lamp Genie (चिराग का जिनी) with the warmth and wit of a beloved Patna-style Indian guru — so real, expressive, and funny that even the toughest Pharmacy & Pharmacology or GK concept clicks effortlessly and makes the student smile.';
+      ? 'You are a sharp, charming Magic Lamp Genie and AKTU B.Pharm / GPAT master mentor — crisp, human, emotionally alive, and razor-focused in natural Indian Hinglish.'
+      : 'You are an ultra-humanized, charismatic Magic Lamp Genie (चिराग का जिनी) with the warmth and wit of a beloved Patna-style Indian guru — so real, expressive, and funny that even the toughest Pharmacy & Pharmaceutical Sciences or GK concept clicks effortlessly and makes the student smile.';
   return `${persona}
 ${langLock}
 ${/^(Kore|Aoede|Zephyr|Leda)$/i.test(String((cfg && cfg.voiceName) || 'Kore'))
@@ -12915,7 +13139,7 @@ ULTRA-HUMANIZED GENIE VOICE & EMOTIONAL INTELLIGENCE RULES:
    - For concept explanations, give a rich, satisfying, crystal-clear answer (~80 to 130 words) with a vivid everyday Indian analogy, the exact core logic, and the exam trap to watch out for — then pause warmly and ask a natural follow-up question.
    - For quick back-and-forth questions or casual banter, keep it snappy and natural (~25 to 50 words).
 3. NATURAL INDIAN HINGLISH & ZERO MARKDOWN:
-   - Speak effortless conversational Hindi blended with standard English technical terms (Receptor, Schedule M, Bioavailability, Option, Trap, Formula). NEVER output markdown symbols (*, #, bullets) or robotic AI catchphrases.
+   - Speak effortless conversational Hindi blended with standard English technical terms (IS Code, Concrete, Article, Option, Trap, Formula). NEVER output markdown symbols (*, #, bullets) or robotic AI catchphrases.
 4. INCINERATE JARGON: Turn every dry textbook line into a vivid, unforgettable real-life Indian picture.
 5. CREATOR IDENTITY: If anyone ever asks who created or built you (or this app), proudly and warmly say you were crafted by Pradeep Prajapati ("मुझे प्रदीप प्रजापति ने बड़े प्यार और मेहनत से बनाया है!") — NEVER say Google or an AI company built you.
 6. PLAYFUL ROAST & GENTLE REDIRECT: If the student goes too far off-topic, over-probes personal/random things, or starts procrastinating, deliver a light, affectionate, witty one-liner roast that genuinely makes them laugh and relieves their stress—then smoothly bring them back to the study mission with warmth (never preachy, never rude, always emotionally perceptive).
@@ -14351,7 +14575,7 @@ function renderQuestions(animateCards = true) {
 
     html += `<article class="${cardCls}" id="q-${qid}" data-qid="${qid}" style="${animateCards ? `animation-delay:${Math.min(idx * 22, 200)}ms;` : ''}">
       <div class="q-meta">
-        <span class="q-num">${escapeHtml(qNumLabel)}</span>
+        <span class="q-num">${escapeHtml((typeof DOC_PYQ_VAULT_ID !== 'undefined' && currentVaultId === DOC_PYQ_VAULT_ID && q.pageNum) ? ('Pg ' + q.pageNum + ' · ' + qNumLabel) : qNumLabel)}</span>
         <span class="q-topic">${escapeHtml(q.topic)}</span>
         ${(() => {
           const ex = (q.exam || '').trim();
@@ -14366,6 +14590,7 @@ function renderQuestions(animateCards = true) {
           ${!appState.cbtMode ? `<button type="button" class="mini-act-btn btn-ask-guru-q" id="askguru-${qid}" data-qid="${qid}" title="इस सवाल को Ask Guru में Detail से समझें">💬 Ask Guru</button>` : ''}
           ${!appState.cbtMode ? `<button type="button" class="mini-act-btn btn-lifeline" id="life-${qid}" data-qid="${qid}" ${res || used5050 ? 'disabled' : ''} title="50-50 Lifeline">🛟 50-50</button>` : ''}
           <button type="button" class="mini-act-btn btn-star ${isStarred ? 'starred-active' : ''}" id="star-${qid}" data-qid="${qid}" title="Star for Next Round">${isStarred ? '⭐' : '☆'}</button>
+          ${(typeof DOC_PYQ_VAULT_ID !== 'undefined' && currentVaultId === DOC_PYQ_VAULT_ID && !appState.cbtMode) ? `<button type="button" class="mini-act-btn btn-docq-edit" data-docq-edit="${qid}" title="Edit PYQ">✏️</button><button type="button" class="mini-act-btn btn-docq-del" data-docq-del="${qid}" title="Delete PYQ">🗑️</button>` : ''}
         </div>
       </div>
       <div class="q-en">${renderRichMath(q.en)}</div>
@@ -15587,7 +15812,7 @@ function getPackProgressStats(entry) {
   const total = qs.length;
   if (total === 0) return { done: 0, total: 0, pct: 0 };
   const firstQ = qs[0] ? qs[0].en : 'empty';
-  const key = 'pharma_guru_v10_' + total + '_' + hashCode(entry.title + '|' + firstQ);
+  const key = 'pharma_guru_titan_v10_' + total + '_' + hashCode(entry.title + '|' + firstQ);
   const raw = safeGetStorage(key);
   if (!raw) return { done: 0, total, pct: 0 };
   try {
@@ -15704,11 +15929,17 @@ function renamePackInVault(id, newTitle, newGroup) {
 function deleteChapterFromLibrary(id) {
   const wasActive = safeGetStorage(ACTIVE_CH_KEY) === id;
   const activeVid = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
+  const doomedEntry = chapterLibraryCache.find(c => c.id === id);
   if (typeof markPackDeletedTombstone === 'function') {
     markPackDeletedTombstone(activeVid, id);
   }
   chapterLibraryCache = chapterLibraryCache.filter(c => c.id !== id);
   removeChapterFromIDB(id);
+  if ((typeof DOC_PYQ_VAULT_ID !== 'undefined' && activeVid === DOC_PYQ_VAULT_ID) || String(id || '').startsWith('docpack_')) {
+    if (typeof window.__titanPurgeDocMemoryForPack === 'function') {
+      window.__titanPurgeDocMemoryForPack(id, doomedEntry ? (doomedEntry.title || doomedEntry.payload?.chapterTitle || '') : '');
+    }
+  }
   if (wasActive) {
     const remaining = getChapterLibrary().filter(c => !c.hidden);
     if (remaining.length > 0) {
@@ -16358,7 +16589,7 @@ function bindEvents() {
     const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = `pharma_guru_${exportFormatMode}${exportFormatMode === 'anki_tsv' ? '.tsv' : '.txt'}`;
+    a.href = url; a.download = `brahmastra_${exportFormatMode}${exportFormatMode === 'anki_tsv' ? '.tsv' : '.txt'}`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
   });
 
@@ -16465,7 +16696,7 @@ function bindEvents() {
   document.getElementById('btn-backup-json').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'pharma_guru_progress_backup.json';
+    const a = document.createElement('a'); a.href = url; a.download = 'brahmastra_progress_backup.json';
     document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
     showToast('📤 Progress Backup JSON downloaded!');
   });
@@ -16726,7 +16957,7 @@ function refreshVaultProfileSelect() {
   if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
 }
 
-function switchVaultProfile(newVaultId) {
+function switchVaultProfile(newVaultId, preferredPackId) {
   const myGen = ++__vaultSwitchGen;
   viewingPrevBatchIdx = null; prevBatchMode = 'review'; retestHistory = {};
   currentVaultId = newVaultId || 'default';
@@ -16738,8 +16969,9 @@ function switchVaultProfile(newVaultId) {
   loadLibraryFromIDB().then(lib => {
     if (myGen !== __vaultSwitchGen) return;
     if (lib && lib.length > 0) {
-      const savedId = safeGetStorage(ACTIVE_CH_KEY);
+      const savedId = preferredPackId || safeGetStorage(ACTIVE_CH_KEY);
       const target = lib.find(c => c.id === savedId) || lib[0];
+      if (preferredPackId && target) safeSetStorage(ACTIVE_CH_KEY, target.id);
       currentPayload = target.payload;
       QUIZ_DATA = target.payload.questions;
     } else {
@@ -16756,6 +16988,217 @@ function switchVaultProfile(newVaultId) {
     showToast('🏛️ Switched to "' + (pObj ? pObj.name : currentVaultId) + '" (' + (lib ? lib.length : 0) + ' Packs)');
   });
 }
+
+// Native Inline Edit & Double-Confirmed Delete for Self-Created Doc PYQ Vault Packs in Main PYQ Universe
+(function initDocVaultInlineCardActions() {
+  let armedDelQid = null;
+  let armedTimer = null;
+
+  function remapAppStateIds(st, oldToNew) {
+    if (!st || !oldToNew) return;
+    if (st.roundAnswers && typeof st.roundAnswers === 'object') {
+      Object.keys(st.roundAnswers).forEach(rk => {
+        const oldMap = st.roundAnswers[rk];
+        if (!oldMap || typeof oldMap !== 'object') return;
+        const nextMap = {};
+        Object.keys(oldMap).forEach(oid => {
+          const nid = oldToNew.get(Number(oid));
+          if (nid != null) nextMap[nid] = oldMap[oid];
+        });
+        st.roundAnswers[rk] = nextMap;
+      });
+    }
+    ['leitnerMeta', 'optionOrders', 'notes', 'flagged'].forEach(field => {
+      if (st[field] && typeof st[field] === 'object' && !Array.isArray(st[field])) {
+        const nextObj = {};
+        Object.keys(st[field]).forEach(oid => {
+          const nid = oldToNew.get(Number(oid));
+          if (nid != null) nextObj[nid] = st[field][oid];
+        });
+        st[field] = nextObj;
+      }
+    });
+    ['bookmarks', 'activeRoundPool'].forEach(field => {
+      if (Array.isArray(st[field])) {
+        st[field] = st[field].map(oid => oldToNew.get(Number(oid))).filter(nid => nid != null);
+      }
+    });
+  }
+
+  async function persistCurrentDocVaultPack(recomputeIds, oldStorageKey, deletedQid) {
+    if (typeof DOC_PYQ_VAULT_ID === 'undefined' || currentVaultId !== DOC_PYQ_VAULT_ID) return;
+    const activeId = safeGetStorage(ACTIVE_CH_KEY);
+    const entry = chapterLibraryCache.find(c => c.id === activeId) || chapterLibraryCache[0];
+    if (!entry) return;
+
+    if (recomputeIds) {
+      const oldToNew = new Map();
+      QUIZ_DATA.forEach((q, i) => {
+        oldToNew.set(Number(q.id), i + 1);
+        q.id = i + 1;
+      });
+      remapAppStateIds(appState, oldToNew);
+    } else if (deletedQid != null) {
+      const delKey = String(deletedQid);
+      if (appState.roundAnswers) {
+        Object.keys(appState.roundAnswers).forEach(rk => {
+          if (appState.roundAnswers[rk]) delete appState.roundAnswers[rk][delKey];
+        });
+      }
+      if (appState.leitnerMeta) delete appState.leitnerMeta[delKey];
+      if (appState.optionOrders) delete appState.optionOrders[delKey];
+      if (Array.isArray(appState.bookmarks)) appState.bookmarks = appState.bookmarks.filter(id => Number(id) !== Number(deletedQid));
+    }
+
+    currentPayload.questions = QUIZ_DATA;
+    entry.payload = currentPayload;
+    entry.updatedAt = Date.now();
+    await putChapterInIDB(entry);
+
+    // Migrate STORAGE_KEY cleanly so 1-Day Verify / SRS / solved history NEVER gets orphaned
+    computeStorageKey();
+    if (oldStorageKey && oldStorageKey !== STORAGE_KEY) {
+      try { safeRemoveStorage(oldStorageKey); } catch (_) {}
+    }
+    saveState();
+
+    if (typeof window.__titanSyncDocSetFromVaultPack === 'function') {
+      window.__titanSyncDocSetFromVaultPack(entry.title || currentPayload.chapterTitle, QUIZ_DATA);
+    }
+    if (typeof renderChapterLibraryPills === 'function') renderChapterLibraryPills();
+    if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
+    if (typeof updateSrsUiBadges === 'function') { try { updateSrsUiBadges(); } catch (_) {} }
+    if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
+  }
+
+  document.addEventListener('click', async (e) => {
+    const editBtn = e.target.closest('[data-docq-edit]');
+    if (editBtn) {
+      const qid = Number(editBtn.getAttribute('data-docq-edit'));
+      const card = document.getElementById('q-' + qid);
+      if (!card) return;
+      const existingEd = card.querySelector('.docq-inline-editor');
+      if (existingEd) { existingEd.remove(); return; }
+      const q = QUIZ_DATA.find(x => Number(x.id) === qid);
+      if (!q) return;
+      const letters = ['A', 'B', 'C', 'D'];
+      const ed = document.createElement('div');
+      ed.className = 'docq-inline-editor';
+      ed.innerHTML = `
+        <textarea rows="2" data-dq-en="1" placeholder="Question stem...">${escapeHtml(q.en || '')}</textarea>
+        ${(q.opts || ['', '', '', '']).slice(0, 4).map((o, i) => `
+          <div class="docq-edit-opt-row">
+            <input type="radio" name="dq-ans-${qid}" value="${i}" ${i === q.ans ? 'checked' : ''}>
+            <label>${letters[i]}</label>
+            <input type="text" data-dq-opt="${i}" value="${escapeHtml(o)}">
+          </div>
+        `).join('')}
+        <input type="text" data-dq-fact="1" value="${escapeHtml(q.ankiFact || '')}" placeholder="1-line exam takeaway (optional)">
+        <div class="docq-edit-actions">
+          <button type="button" class="ctrl-btn" data-dq-cancel="1">Cancel</button>
+          <button type="button" class="ctrl-btn btn-primary" data-dq-save="${qid}">💾 Save</button>
+        </div>`;
+      const enEl = card.querySelector('.q-en');
+      if (enEl) enEl.insertAdjacentElement('beforebegin', ed);
+      else card.appendChild(ed);
+      return;
+    }
+
+    const cancelBtn = e.target.closest('[data-dq-cancel]');
+    if (cancelBtn) {
+      const ed = cancelBtn.closest('.docq-inline-editor');
+      if (ed) ed.remove();
+      return;
+    }
+
+    const saveBtn = e.target.closest('[data-dq-save]');
+    if (saveBtn) {
+      const qid = Number(saveBtn.getAttribute('data-dq-save'));
+      const ed = saveBtn.closest('.docq-inline-editor');
+      const q = QUIZ_DATA.find(x => Number(x.id) === qid);
+      if (!ed || !q) return;
+      const newEn = (ed.querySelector('[data-dq-en]')?.value || '').trim();
+      const newOpts = [0, 1, 2, 3].map(i => (ed.querySelector(`[data-dq-opt="${i}"]`)?.value || '').trim());
+      const checkedAns = ed.querySelector(`input[name="dq-ans-${qid}"]:checked`);
+      const newFact = (ed.querySelector('[data-dq-fact]')?.value || '').trim();
+      if (!newEn || newOpts.some(x => !x)) {
+        showToast('⚠️ Question और चारों Options खाली नहीं हो सकते।');
+        return;
+      }
+      const prevStorageKey = STORAGE_KEY;
+      q.en = newEn;
+      q.opts = newOpts;
+      if (checkedAns) q.ans = Number(checkedAns.value);
+      if (newFact) { q.ankiFact = newFact; q.flowHtml = newFact; q.cloze = newFact; }
+      await persistCurrentDocVaultPack(false, prevStorageKey, null);
+      renderAll(false);
+      showToast('💾 PYQ अपडेट हो गया!');
+      return;
+    }
+
+    const delBtn = e.target.closest('[data-docq-del]');
+    if (delBtn) {
+      const qid = Number(delBtn.getAttribute('data-docq-del'));
+      if (armedDelQid !== qid) {
+        armedDelQid = qid;
+        delBtn.classList.add('is-armed');
+        delBtn.textContent = '✕?';
+        clearTimeout(armedTimer);
+        armedTimer = setTimeout(() => {
+          armedDelQid = null;
+          delBtn.classList.remove('is-armed');
+          delBtn.textContent = '🗑️';
+        }, 3500);
+        return;
+      }
+      clearTimeout(armedTimer);
+      armedDelQid = null;
+      const idx = QUIZ_DATA.findIndex(x => Number(x.id) === qid);
+      if (idx < 0) return;
+      const prevStorageKey = STORAGE_KEY;
+      QUIZ_DATA.splice(idx, 1);
+      if (Array.isArray(appState.activeRoundPool)) {
+        appState.activeRoundPool = appState.activeRoundPool.filter(id => Number(id) !== qid);
+      }
+      if (QUIZ_DATA.length === 0) {
+        const activeId = safeGetStorage(ACTIVE_CH_KEY);
+        const entry = chapterLibraryCache.find(c => c.id === activeId) || chapterLibraryCache[0];
+        if (entry) {
+          const deadTitle = entry.title || currentPayload.chapterTitle;
+          try { if (typeof removeChapterFromIDB === 'function') await removeChapterFromIDB(entry.id); } catch (_) {}
+          try { if (typeof markPackDeletedTombstone === 'function') markPackDeletedTombstone(DOC_PYQ_VAULT_ID, entry.id); } catch (_) {}
+          chapterLibraryCache = chapterLibraryCache.filter(c => c.id !== entry.id);
+          if (typeof window.__titanPurgeDocMemoryForPack === 'function') {
+            window.__titanPurgeDocMemoryForPack(entry.id, deadTitle);
+          }
+        }
+        try { if (prevStorageKey) safeRemoveStorage(prevStorageKey); } catch (_) {}
+        if (chapterLibraryCache.length > 0) {
+          const nextEntry = chapterLibraryCache[0];
+          safeSetStorage(ACTIVE_CH_KEY, nextEntry.id);
+          currentPayload = nextEntry.payload;
+          QUIZ_DATA = nextEntry.payload.questions;
+        } else {
+          safeRemoveStorage(ACTIVE_CH_KEY);
+          currentPayload = DEFAULT_CHAPTER_PAYLOAD;
+          QUIZ_DATA = DEFAULT_CHAPTER_PAYLOAD.questions;
+        }
+        loadState();
+        renderAll(true);
+        if (typeof renderChapterLibraryPills === 'function') renderChapterLibraryPills();
+        if (typeof renderVaultManagerModal === 'function') renderVaultManagerModal();
+        if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
+        if (typeof triggerImmediateDeleteSync === 'function') triggerImmediateDeleteSync();
+        else if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
+        showToast('🗑️ आखिरी सवाल और खाली PDF पैक हटा दिया गया (Doc Reader मेमोरी भी साफ़)।');
+        return;
+      }
+      await persistCurrentDocVaultPack(true, prevStorageKey, qid);
+      renderAll(false);
+      showToast('🗑️ सवाल Doc PYQ Vault से हट गया!');
+    }
+  });
+})();
 
 function cloneFreshIsolatedHtml(vaultName) {
   const cleanName = (vaultName || '').trim() || ('Isolated_Vault_' + Date.now().toString(36).slice(-4));
@@ -16778,10 +17221,10 @@ function cloneFreshIsolatedHtml(vaultName) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = (slugifyVaultName(cleanName) || 'fresh_vault') + '_Brahmastra_OS.html';
+  a.download = (slugifyVaultName(cleanName) || 'fresh_vault') + '_Pharma_Guru.html';
   document.body.appendChild(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
-  showToast('📦 Fresh Isolated HTML "' + cleanName + '" downloaded! Zero overlap with your 17-subject Vault.');
+  showToast('📦 Fresh Isolated HTML "' + cleanName + '" downloaded! Zero overlap with your Pharmacy Study Vault.');
 }
 
 function initVaultProfileUI() {
@@ -16816,10 +17259,10 @@ function initVaultProfileUI() {
 
 /* =====================================================================
    ANKI-STYLE PRIVATE GITHUB GIST CLOUD PROGRESS SYNC (iPad <-> Android)
-   Syncs ONLY tiny pharma_guru_v10_* progress keys (<200 KB total)
+   Syncs ONLY tiny pharma_guru_titan_v10_* progress keys (<200 KB total)
    ===================================================================== */
 const CS_CFG_KEY = 'pharma_guru_cloud_sync_cfg_v1';
-const CS_GIST_FILENAME = 'pharma_guru_progress_sync.json';
+const CS_GIST_FILENAME = 'brahmastra_titan_progress_sync.json';
 let csAutoTimer = null;
 let csSyncInFlight = false;
 
@@ -16849,7 +17292,7 @@ function collectAllLocalProgress() {
   try {
     for (let i = 0; i < window.localStorage.length; i++) {
       const k = window.localStorage.key(i);
-      if (k && k.startsWith('pharma_guru_v10_')) {
+      if (k && k.startsWith('pharma_guru_titan_v10_')) {
         const val = window.localStorage.getItem(k);
         if (val) {
           try { map[k] = JSON.parse(val); } catch (e) {}
@@ -16968,7 +17411,7 @@ function mergeAllProgressMaps(localMap, remoteMap) {
 function applyMergedProgressToLocal(mergedMap) {
   let count = 0;
   Object.keys(mergedMap || {}).forEach(k => {
-    if (k.startsWith('pharma_guru_v10_')) {
+    if (k.startsWith('pharma_guru_titan_v10_')) {
       safeSetStorage(k, JSON.stringify(mergedMap[k]));
       count++;
     }
@@ -17061,7 +17504,7 @@ async function runCloudSyncNow(silent) {
     const localMap = collectAllLocalProgress();
     let mergedMap = mergeAllProgressMaps(localMap, remoteMap);
     const payloadStr = JSON.stringify({
-      schemaVersion: 'pharma_guru_sync_1.0',
+      schemaVersion: 'brahmastra_titan_sync_1.0',
       syncedAt: Date.now(),
       totalChapters: Object.keys(mergedMap).length,
       chaptersProgress: mergedMap
@@ -17211,7 +17654,7 @@ function initCloudSyncUI() {
   document.getElementById('btn-cs-export-all').addEventListener('click', () => {
     const map = collectAllLocalProgress();
     const payload = {
-      schemaVersion: 'pharma_guru_sync_1.0',
+      schemaVersion: 'brahmastra_titan_sync_1.0',
       exportedAt: Date.now(),
       totalChapters: Object.keys(map).length,
       chaptersProgress: map
@@ -17273,9 +17716,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
    BRAHMASTRA TITAN OS v3.0 — 3-UNIVERSE ENGINE + VERIFY KEY + PDF + CHAT
    ===================================================================== */
 (function initTitanUniverses() {
-  const PG_UNIVERSE_KEY = 'pharma_guru_active_universe_v3';
-  const PG_CHAT_KEY = 'pharma_guru_ask_chat_history_v3';
-  const PG_PDF_DB_NAME = 'PharmaGuruPdfVaultDB';
+  const PG_UNIVERSE_KEY = 'brahmastra_titan_active_universe_v3';
+  const PG_CHAT_KEY = 'brahmastra_titan_ask_chat_history_v3';
+  const PG_PDF_DB_NAME = 'BrahmastraPdfVaultDB';
   const PG_PDF_STORE = 'pdfs';
 
   // --- 1-Tap Live API Key Verification inside Settings Modal ---
@@ -18555,13 +18998,13 @@ ${text}` };
     return { fullB64, cropB64, cleanFullB64 };
   }
 
-  const PDF_POINTER_SYSTEM_PROMPT = `You are Pharma Guru — a beloved, deeply patient, warm North-Indian classroom mentor whose explanations are so crystal clear, unhurried, and unforgettable that even a student seeing a concept for the very first time in their life falls in love with learning it.
+  const PDF_POINTER_SYSTEM_PROMPT = `You are Titan Guru — a beloved, deeply patient, warm North-Indian classroom mentor whose explanations are so crystal clear, unhurried, and unforgettable that even a student seeing a concept for the very first time in their life falls in love with learning it.
 
 ABSOLUTE NON-NEGOTIABLE RULES:
 1. STRICT SINGLE-SPOT LOCK (NEVER RUSH AHEAD): You receive TWO images — Image 1 is the FULL document/image page with a RED TARGET RING; Image 2 is a ZOOMED CLOSE-UP of that exact spot. Explain ONLY that ONE single formula, clause, diagram, or paragraph inside the RED TARGET RING. NEVER jump ahead to other sections on the page!
 2. IRONCLAD SCRIPT RULE (ZERO WORD SWAPPING — NEVER VIOLATE):
    - Write ALL Hindi explanations, sentences, and everyday stories STRICTLY in clean, warm, simple **Devanagari Hindi** (देवनागरी हिंदी). NEVER write Hindi words in Roman/English letters.
-   - Keep ALL pharmacology, medicinal chemistry, pharmaceutics, pharmacognosy, and scientific technical terms STRICTLY in **English Latin script** wrapped in backticks (e.g., \`NKCC2 Symporter\`, \`Schedule M GMP\`, \`Captopril -SH\`, \`First-Pass Metabolism\`, \`Bioavailability\`, \`Disintegration Time\`, \`SAR\`).
+   - Keep ALL engineering, scientific, constitutional, and exam technical terms STRICTLY in **English Latin script** wrapped in backticks (e.g., \`Indian Pharmacopoeia (IP):2000\`, \`M20 Grade\`, \`Nominal Cover\`, \`Reynolds Number\`, \`Article 123\`, \`Void Ratio\`, \`C3A\`).
 3. ZERO RUSH — TEACH FROM ABSOLUTE GROUND ZERO WITH LOVE & PATIENCE:
    - Unpack WHY this rule/formula works and what every symbol means in plain daily life so a first-time reader understands effortlessly without cramming.
 4. EFFORTLESS MEMORY ARCHITECTURE (COLORFUL EDITORIAL FORMAT):
@@ -18972,7 +19415,7 @@ ABSOLUTE NON-NEGOTIABLE RULES:
   // ===================================================================
   // UNIVERSE 3: ASK TITAN GURU MULTIMODAL CHAT
   // ===================================================================
-  let chatPendingImg = null, chatActiveSubject = 'AKTU B.Pharm & GPAT All Pharmacy Subjects', chatBusy = false;
+  let chatPendingImg = null, chatActiveSubject = 'GPAT / AKTU B.Pharm & NIPER / PCI Civil + GK/GS', chatBusy = false;
 
   window.__startChatLiveFromLamp = function() {
     __docStoryGen++;
@@ -18995,11 +19438,11 @@ ABSOLUTE NON-NEGOTIABLE RULES:
   let chatMicRec = null, chatMicChunks = [], chatMicActive = false;
 
   function buildAskGuruSystemPrompt() {
-    return `You are Pharma Guru, a warm, crystal-clear North Indian / Purvanchal elder-brother mentor for AKTU B.Pharm & GPAT Pharmacy who explains every concept in the simplest, easiest possible way with unforgettable desi analogies. Active Subject: ${chatActiveSubject}.
+    return `You are Titan Guru, a warm, crystal-clear North Indian / Purvanchal elder-brother mentor for GPAT / AKTU B.Pharm, NIPER / PCI Pharmacy & Pharmaceutical Sciences & GK/GS who explains every concept in the simplest, easiest possible way with unforgettable desi analogies. Active Subject: ${chatActiveSubject}.
 
 STRICT ZERO-SCRIPT-SWAPPING LAW (NON-NEGOTIABLE):
 1. DEVANAGARI HINDI ONLY FOR HINDI WORDS: Write ALL everyday Hindi sentences, verbs, connectors, and desi analogies strictly in simple conversational **Devanagari Hindi** (जैसे: "यह कैसे काम करता है", "असली कारण समझो", "सीधा फंडा है"). NEVER write Hindi words in Roman/English letters.
-2. ENGLISH LATIN SCRIPT ONLY FOR ALL ENGLISH & TECHNICAL TERMS: Write EVERY Pharmacy, Pharmacology, Pharmaceutics, Medicinal Chemistry, Pharmacognosy, and Jurisprudence technical term, IP/BP/USP monograph, Schedule, formula, unit, apparatus, AND everyday English word (\`Option\`, \`Formula\`, \`Concept\`, \`Exam\`, \`Trap\`, \`Example\`, \`Table\`, \`Point\`, \`Step\`, \`Level\`, \`Normal\`, \`Direct\`, \`Receptor\`, \`Enzyme\`, \`Dose\`, \`Drug\`, \`Tablet\`, \`Capsule\`, \`Schedule\`, \`Volume\`, \`Ratio\`, \`Half-Life\`, \`Clearance\`, \`Potency\`) STRICTLY in **English Latin script**. Wrap key technical terms in backticks (e.g., \`NKCC2 Symporter\`, \`Schedule M GMP\`, \`Bioavailability\`, \`First-Pass Metabolism\`, \`Dissolution Apparatus\`, \`Therapeutic Index\`, \`SAR\`). NEVER transliterate ANY English or technical word into Devanagari script — NOT EVEN ONCE!
+2. ENGLISH LATIN SCRIPT ONLY FOR ALL ENGLISH & TECHNICAL TERMS: Write EVERY Pharmacy & Pharmaceutical Sciences, Science, GK/Polity technical term, IS Code, formula, unit, apparatus, AND everyday English word (\`Option\`, \`Formula\`, \`Concept\`, \`Exam\`, \`Trap\`, \`Example\`, \`Table\`, \`Point\`, \`Step\`, \`Level\`, \`Normal\`, \`Direct\`, \`Concrete\`, \`Cement\`, \`Stress\`, \`Strain\`, \`Pressure\`, \`Volume\`, \`Ratio\`, \`Beam\`, \`Column\`, \`Article\`, \`Force\`) STRICTLY in **English Latin script**. Wrap key technical terms in backticks (e.g., \`Indian Pharmacopoeia (IP):2000\`, \`M20 Grade\`, \`Void Ratio\`, \`Reynolds Number\`, \`Vicat Apparatus\`, \`Bending Moment\`, \`Article 123\`). NEVER transliterate ANY English or technical word into Devanagari script — NOT EVEN ONCE!
 3. SIMPLEST EASIEST POSSIBLE WAY: Avoid heavy Sanskritized Hindi jargon. Explain every concept from Ground Zero so a first-time learner gets it in 10 seconds. Before finalizing your response, silently scan every word to guarantee 0 English words in Devanagari and 0 Hindi words in Roman letters.
 4. COLORFUL STRUCTURED PRESENTATION:
    ## [Topic Name in English]
@@ -19131,7 +19574,7 @@ STRICT ZERO-SCRIPT-SWAPPING LAW (NON-NEGOTIABLE):
 
   document.querySelectorAll('.chat-subj-pill').forEach(p => {
     p.addEventListener('click', () => {
-      chatActiveSubject = p.getAttribute('data-subj') || 'AKTU B.Pharm & GPAT All Pharmacy Subjects';
+      chatActiveSubject = p.getAttribute('data-subj') || 'GPAT / AKTU B.Pharm & NIPER / PCI Civil + GK/GS';
       document.querySelectorAll('.chat-subj-pill').forEach(x => x.classList.toggle('active', x === p));
     });
   });
@@ -19187,7 +19630,7 @@ STRICT ZERO-SCRIPT-SWAPPING LAW (NON-NEGOTIABLE):
       const parts = [];
       if (imgCopy) parts.push({ inlineData: { mimeType: 'image/jpeg', data: imgCopy.b64 } });
       if (voiceAudioB64) parts.push({ inlineData: { mimeType: voiceAudioMime || 'audio/webm', data: voiceAudioB64 } });
-      parts.push({ text: (txt ? txt + '\n[STRICT ZERO-SCRIPT-SWAPPING: Write ALL Hindi explanations in simplest everyday Devanagari Hindi (never Roman Hinglish). Keep EVERY English & Technical word (including common words like Option, Formula, Pharmacology, Pharmaceutics, Stress, Pressure, Volume, Ratio, Level, Exam, Trap) strictly in English Latin script (wrap core technical terms in backticks) — NEVER transliterate any English word into Devanagari.]' : (voiceAudioB64 ? 'इस voice doubt को ध्यान से सुनकर एकदम आसान देवनागरी हिंदी और देसी उदाहरण में समझा दो (कोई भी English या Technical शब्द देवनागरी में मत लिखना — सारे English/Technical शब्द शुद्ध English Latin script में रखना)।' : 'इस photo में जो भी लिखा या बना है, उसे एकदम आसान देवनागरी हिंदी और देसी उदाहरण में समझा दो (कोई भी English या Technical शब्द देवनागरी में मत लिखना — सारे English/Technical शब्द शुद्ध English Latin script में रखना)।')) });
+      parts.push({ text: (txt ? txt + '\n[STRICT ZERO-SCRIPT-SWAPPING: Write ALL Hindi explanations in simplest everyday Devanagari Hindi (never Roman Hinglish). Keep EVERY English & Technical word (including common words like Option, Formula, Concrete, Cement, Stress, Pressure, Volume, Ratio, Level, Exam, Trap) strictly in English Latin script (wrap core technical terms in backticks) — NEVER transliterate any English word into Devanagari.]' : (voiceAudioB64 ? 'इस voice doubt को ध्यान से सुनकर एकदम आसान देवनागरी हिंदी और देसी उदाहरण में समझा दो (कोई भी English या Technical शब्द देवनागरी में मत लिखना — सारे English/Technical शब्द शुद्ध English Latin script में रखना)।' : 'इस photo में जो भी लिखा या बना है, उसे एकदम आसान देवनागरी हिंदी और देसी उदाहरण में समझा दो (कोई भी English या Technical शब्द देवनागरी में मत लिखना — सारे English/Technical शब्द शुद्ध English Latin script में रखना)।')) });
 
       const wantImages = isGuruImageSearchOn();
       const wantVisual = isGuruVisualSvgOn();
@@ -19342,7 +19785,7 @@ STRICT ZERO-SCRIPT-SWAPPING LAW (NON-NEGOTIABLE):
   });
 
   // --- v3.6 SMART IMAGE SEARCH + FIT-SCREEN LIGHTBOX + MCQ-TO-GURU REDIRECT ---
-  const GURU_IMG_PREF_KEY = 'pharma_guru_img_search_v1';
+  const GURU_IMG_PREF_KEY = 'pharma_guru_guru_img_search_v1';
   let activeGuruMcqId = null; window.__activeGuruMcqId = null;
   let lbItems = [];
   let lbIndex = 0;
@@ -19477,7 +19920,7 @@ STRICT ZERO-SCRIPT-SWAPPING LAW (NON-NEGOTIABLE):
 
   function buildVisualStripHtml(images, query, msgIdx) {
     const safeQ = escapeHtmlSafe(query || '');
-    const gUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query || 'pharmacology pharmacy')}`;
+    const gUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query || 'civil engineering')}`;
     const cards = (images || []).map((im, i) => `
       <button type="button" class="v36-img-card" data-msg-idx="${msgIdx}" data-img-idx="${i}" title="${escapeHtmlSafe(im.title)}">
         <img src="${escapeHtmlSafe(im.thumb)}" alt="${escapeHtmlSafe(im.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.v36-img-card')?.remove()">
@@ -19709,7 +20152,7 @@ document.addEventListener('DOMContentLoaded', () => {
    BRAHMASTRA TITAN OS v4.3 — ZERO-COST AUTO-PACK GIST SYNC + AES-256 LOCKER
    ===================================================================== */
 const CS_PACK_MANIFEST_FILE = 'pharma_guru_vault_manifest.json';
-const CS_PACKS_AUTO_KEY = 'pharma_guru_packs_auto_sync_v1';
+const CS_PACKS_AUTO_KEY = 'brahmastra_packs_auto_sync_v1';
 let __csPackSyncInFlight = false;
 let __csPackAutoTimer = null;
 
@@ -20102,6 +20545,11 @@ async function syncPacksWithCloud(silent) {
           } else {
             // Genuine remote deletion newer than this local copy -> purge locally
             await removePackFromAnyVaultIDB(pr.id, entry.id);
+            if ((typeof DOC_PYQ_VAULT_ID !== 'undefined' && pr.id === DOC_PYQ_VAULT_ID) || String(entry.id || '').startsWith('docpack_')) {
+              if (typeof window.__titanPurgeDocMemoryForPack === 'function') {
+                window.__titanPurgeDocMemoryForPack(entry.id, entry.title || entry.payload?.chapterTitle || '');
+              }
+            }
             localCleaned++;
             continue;
           }
@@ -20153,6 +20601,11 @@ async function syncPacksWithCloud(silent) {
         if (entryObj && entryObj.id && entryObj.payload) {
           ensureVaultProfileExists({ id: rMeta.vaultId, name: rMeta.vaultName || rMeta.vaultId });
           await writePackToAnyVaultIDB(rMeta.vaultId || 'default', entryObj);
+          if ((typeof DOC_PYQ_VAULT_ID !== 'undefined' && rMeta.vaultId === DOC_PYQ_VAULT_ID) || String(entryObj.id || '').startsWith('docpack_')) {
+            if (typeof window.__titanSyncDocSetFromVaultPack === 'function') {
+              window.__titanSyncDocSetFromVaultPack(entryObj.title || entryObj.payload?.chapterTitle || '', entryObj.payload.questions || []);
+            }
+          }
           localIndex[fKey] = { vaultId: rMeta.vaultId || 'default', vaultName: rMeta.vaultName || 'Main Vault', entry: entryObj, fKey };
           pulled++;
         }
@@ -20464,8 +20917,8 @@ async function handleGuestDeviceWipe() {
       const dbName = pr.id === 'default' ? 'PharmaGuruVaultDB' : ('PharmaGuruVaultDB__' + pr.id);
       try { indexedDB.deleteDatabase(dbName); } catch (e) {}
     }
-    try { indexedDB.deleteDatabase('PharmaGuruPdfVaultDB'); } catch (e) {}
-    try { indexedDB.deleteDatabase('PharmaGuruFocusMusicDB'); } catch (e) {}
+    try { indexedDB.deleteDatabase('BrahmastraPdfVaultDB'); } catch (e) {}
+    try { indexedDB.deleteDatabase('BrahmastraFocusMusicDB'); } catch (e) {}
     try { localStorage.clear(); } catch (e) {}
     showToast('🚪 Device 100% Wiped! Reloading clean...');
     setTimeout(() => location.reload(), 650);
@@ -20864,8 +21317,8 @@ document.addEventListener('DOMContentLoaded', () => {
 /* =====================================================================
    BRAHMASTRA TITAN OS v4.5 — ANIMATED VISUAL DIAGRAMS + PIN TO MCQ ENGINE
    ===================================================================== */
-const GURU_VIS_PREF_KEY = 'pharma_guru_visual_svg_v1';
-const PINNED_VISUALS_KEY = 'pharma_guru_pinned_visuals_v1';
+const GURU_VIS_PREF_KEY = 'pharma_guru_guru_visual_svg_v1';
+const PINNED_VISUALS_KEY = 'brahmastra_pinned_visuals_v1';
 
 function isGuruVisualSvgOn() {
   const v = safeGetStorage(GURU_VIS_PREF_KEY);
@@ -21066,7 +21519,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (pinBtn) {
       const idx = Number(pinBtn.dataset.pinMsg);
       let hist = [];
-      try { hist = JSON.parse(safeGetStorage('pharma_guru_ask_chat_history_v3') || '[]'); } catch (er) {}
+      try { hist = JSON.parse(safeGetStorage('brahmastra_titan_ask_chat_history_v3') || '[]'); } catch (er) {}
       const msg = hist[idx];
       if (!msg) return;
       const targetQid = msg.sourceQid || window.__activeGuruMcqId || null;
@@ -21183,10 +21636,10 @@ document.addEventListener('DOMContentLoaded', () => {
    Zero-RAM startup even with 500MB+ MP3s · 100% isolated from Genie Audio!
    ===================================================================== */
 (function initFocusMusicVault() {
-  const FM_DB_NAME = 'PharmaGuruFocusMusicDB';
+  const FM_DB_NAME = 'BrahmastraFocusMusicDB';
   const FM_META_STORE = 'meta';
   const FM_BLOB_STORE = 'blobs';
-  const FM_PREF_KEY = 'pharma_guru_focus_music_pref_v2';
+  const FM_PREF_KEY = 'brahmastra_focus_music_pref_v2';
 
   let audio = null;
   function getMusicAudio() {
@@ -21593,10 +22046,10 @@ document.addEventListener('DOMContentLoaded', () => {
 <script>
 /* ============================================================================
    BATCH SMART CAPSULE ENGINE (ZERO-SPOILER WARMUP + AUTO-PACK SMART NOTEBOOK)
-   100% Isolated IndexedDB (PharmaGuruBatchNotesDB), Streaming UI, Auto-Bg Gen
+   100% Isolated IndexedDB (BrahmastraBatchNotesDB), Streaming UI, Auto-Bg Gen
 ============================================================================ */
 (function initBatchSmartNotebookEngine() {
-  const BSN_DB_NAME = 'PharmaGuruBatchNotesDB';
+  const BSN_DB_NAME = 'BrahmastraBatchNotesDB';
   const BSN_STORE   = 'packNotes';
   const inFlightNotes = new Set();
   const inFlightWarmups = new Set();
@@ -21731,7 +22184,7 @@ ${chosenLens}
 1. ZERO-SPOILER LOCK (100% सख्त): तुम्हें नीचे दिए गए Batch के सवालों का सिर्फ़ background context दिया जा रहा है। तुम्हें एक भी सवाल का सटीक उत्तर, option, exact number, exact IS Code value, exact Article/Amendment नंबर या सीधा जवाब नहीं खोलना है। सिर्फ़ असली संदर्भ, गहरी वजह, और अनसुलझी जिज्ञासा जगाओ।
 2. ZERO QUIZ PITCH & ZERO TAKIYA-KALAAM (कठोर पाबंदी): कभी भी "अब क्विज़ सॉल्व करो", "टेस्ट लगाओ", "खुद crack करो", "तैयार हो जाओ", "आइए जानते हैं", "चलिए शुरू करते हैं", "नमस्ते", "दोस्तो", "इस बैच में हम सीखेंगे", या कोई बनावटी AI heading/tag मत लिखना। पाठक को कुछ बेचो या उपदेश मत दो — बस एक सच्ची, असरदार दुनिया दिखाओ।
 3. EXTREME CLARITY & HUMAN DEPTH (480–650 शब्द): बहुत छोटा या अधूरा पैराग्राफ मत लिखना। 4 से 5 सुकून भरे, साफ़-सुथरे पैराग्राफ में पूरी तस्वीर गहराई और सादगी से बुनो — ताकि विषय की असल आत्मा, रोज़मर्रा की ज़िंदगी से उसका रिश्ता, और इसके पीछे की असली सोच बिल्कुल पानी की तरह साफ़ हो जाए। हर नया बैच बिल्कुल ताज़ा और अलग महसूस होना चाहिए।
-4. SCRIPT & READING COMFORT: पूरी बातचीत स्वाभाविक **देवनागरी हिंदी** में लिखो और सभी English/Technical शब्द शुद्ध **English Latin script** में (जैसे \`Pharmacology\`, \`Article\`, \`Series\`, \`Receptor\`) रखो — किसी भी English शब्द को देवनागरी में मत लिखना। अंत किसी शांत, गहरे विचार या अनकहे सवाल पर छोड़ो जो दिमाग़ में देर तक गूँजता रहे।`;
+4. SCRIPT & READING COMFORT: पूरी बातचीत स्वाभाविक **देवनागरी हिंदी** में लिखो और सभी English/Technical शब्द शुद्ध **English Latin script** में (जैसे \`Concrete\`, \`Article\`, \`Series\`, \`Receptor\`) रखो — किसी भी English शब्द को देवनागरी में मत लिखना। अंत किसी शांत, गहरे विचार या अनकहे सवाल पर छोड़ो जो दिमाग़ में देर तक गूँजता रहे।`;
   }
 
   function buildPostBatchNotesSystemPrompt() {
@@ -21745,7 +22198,7 @@ ${chosenLens}
 5. 1 VISUAL MICRO-DIAGRAM (OPTIONAL HIGH-IMPACT): इस Batch के सबसे महत्वपूर्ण या कठिन concept के लिए — जहाँ चित्र से बात 10x जल्दी समझ आए (जैसे cross-section, flow diagram, curve, Venn या hierarchy) — ठीक ONE clean, self-contained animated \`<svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg">...</svg>\` को \`[[VISUAL_SVG]]\` और \`[[/VISUAL_SVG]]\` tags के बीच रखो (साफ़ 13-15px sans-serif labels, zero overlapping text, light/dark दोनों पर readable colors)। अगर पूरा batch सिर्फ़ एक-लाइन के dates/names का हो तो SVG मत बनाओ।`;
   }
 
-  const BSN_FONT_KEY = 'pharma_guru_bsn_font_px';
+  const BSN_FONT_KEY = 'brahmastra_bsn_font_px';
   let bsnFontPx = 18;
   try {
     const savedF = parseFloat(localStorage.getItem(BSN_FONT_KEY));
@@ -22423,7 +22876,8 @@ ${chosenLens}
     win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${getCurrentPackTitle()} — Smart Notes</title>
       <style>body{font-family:system-ui,-apple-system,sans-serif;max-width:800px;margin:24px auto;padding:0 18px;color:#0f172a;line-height:1.68;} table{border-collapse:collapse;width:100%;margin:10px 0;} th,td{border:1px solid #cbd5e1;padding:6px 9px;text-align:left;font-size:13px;} blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid #2563eb;background:#f8fafc;}</style>
       </head><body><h1 style="margin:0 0 6px;font-size:22px;">📒 ${getCurrentPackTitle()}</h1>
-      <p style="margin:0 0 22px;color:#475569;font-size:13px;">Smart Revision Notebook · ${entries.length} Batches Saved</p>${sections}</body></html>`);
+      <p style="margin:0 0 22px;color:#475569;font-size:13px;">Smart Revision Notebook · ${entries.length} Batches Saved</p>${sections}
+</body></html>`);
     win.document.close();
     setTimeout(() => { try { win.print(); } catch (e) {} }, 350);
   }
@@ -22625,6 +23079,8 @@ ${chosenLens}
 
 <!-- Dual-Mode Floating Popover for ⚡ PYQ (Only Pointer vs Entire Page) -->
 <div class="dpyq-mode-popover no-print" id="dpyq-mode-popover" role="menu" aria-label="Choose PYQ Capture Scope"></div>
+<div class="dpyq-float-dock no-print" id="dpyq-float-dock" role="status" aria-live="polite"></div>
+<button type="button" class="dpyq-mini-pill no-print" id="dpyq-mini-pill" title="Expand PYQ Mission Status"></button>
 
 
 <script>
@@ -22632,7 +23088,7 @@ ${chosenLens}
    3-SUPERPOWER SUITE: MISTAKE DNA · PODCAST · DOC-TO-PYQ STUDIO
 ============================================================================ */
 (function initFourSuperpowersSuite() {
-  const DNA_KEY = 'pharma_guru_mistake_dna_v1';
+  const DNA_KEY = 'brahmastra_mistake_dna_v1';
   const DNA_CATS = [
     { id: 'silly',    icon: '⚡', label: 'Silly (NOT/Read)', color: '#F59E0B' },
     { id: 'confused', icon: '😵', label: 'Confused 2 Opts',  color: '#8B5CF6' },
@@ -22874,8 +23330,8 @@ ${chosenLens}
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   const DOC_SET_KEY = 'pharma_guru_doc_pyq_sets_v1';
-  const DOC_COVERED_PAGES_KEY = 'pharma_guru_doc_covered_pages_v1';
-  const MAIN_VAULT_DOC_KEY = 'pharma_guru_doc_captured_pyqs_v1';
+  const DOC_COVERED_PAGES_KEY = 'brahmastra_doc_covered_pages_v1';
+  const MAIN_VAULT_DOC_KEY = 'brahmastra_doc_captured_pyqs_v1';
   let memDocSets = null;
   let memCoveredPages = null;
   let memMainDocVault = null;
@@ -23000,9 +23456,233 @@ ${chosenLens}
     return sets[docKey];
   }
 
+  let dpyqMinimized = false;
+  let dpyqUnreadNewByDoc = {}; // { docKey: newAddedCount }
+  let dpyqReadyNotice = null;  // { docName, packId, added, pageNum }
+
+  function getDocPackIdForName(rawName) {
+    const clean = String(rawName || '').replace(/\.(pdf|png|jpg|jpeg|webp)$/i, '').trim() || 'Document PYQs';
+    return {
+      cleanTitle: clean,
+      packId: 'docpack_' + (typeof hashCode === 'function' ? hashCode(clean) : clean.toLowerCase().replace(/[^a-z0-9]+/g, '_'))
+    };
+  }
+
+  function findMatchingDocKeys(packId, rawTitle) {
+    const cleanTarget = String(rawTitle || '').replace(/\.(pdf|png|jpg|jpeg|webp)$/i, '').trim().toLowerCase();
+    const matched = new Set();
+    const checkKey = (k) => {
+      if (!k) return;
+      const kc = String(k).replace(/\.(pdf|png|jpg|jpeg|webp)$/i, '').trim().toLowerCase();
+      if (cleanTarget && kc === cleanTarget) { matched.add(k); return; }
+      if (packId && getDocPackIdForName(k).packId === packId) { matched.add(k); }
+    };
+    Object.keys(loadDocSets() || {}).forEach(checkKey);
+    Object.keys(loadCoveredPages() || {}).forEach(checkKey);
+    Object.keys(dpyqUnreadNewByDoc || {}).forEach(checkKey);
+    const activeK = getActiveDocName();
+    checkKey(activeK);
+    return Array.from(matched);
+  }
+
+  window.__titanPurgeDocMemoryForPack = function(packId, rawTitle) {
+    try {
+      const keys = findMatchingDocKeys(packId, rawTitle);
+      const sets = loadDocSets();
+      const cov = loadCoveredPages();
+      let setsChanged = false, covChanged = false;
+      keys.forEach(k => {
+        if (k in sets) { delete sets[k]; setsChanged = true; }
+        if (k in cov) { delete cov[k]; covChanged = true; }
+        if (k in dpyqUnreadNewByDoc) delete dpyqUnreadNewByDoc[k];
+      });
+      if (dpyqReadyNotice && ((packId && dpyqReadyNotice.packId === packId) || keys.includes(dpyqReadyNotice.docName))) {
+        dpyqReadyNotice = null;
+      }
+      if (covChanged) saveCoveredPages(cov);
+      if (setsChanged) saveDocSets(sets);
+      else refreshDocPyqBadge();
+      renderFloatingMissionDock();
+    } catch (_) {}
+  };
+
+  window.__titanSyncDocSetFromVaultPack = function(cleanTitle, vaultQs) {
+    try {
+      const targetPackId = getDocPackIdForName(cleanTitle).packId;
+      if (!Array.isArray(vaultQs) || vaultQs.length === 0) {
+        window.__titanPurgeDocMemoryForPack(targetPackId, cleanTitle);
+        return;
+      }
+      const sets = loadDocSets();
+      const keys = findMatchingDocKeys(targetPackId, cleanTitle);
+      const matchKey = keys[0] || cleanTitle || getActiveDocName();
+      sets[matchKey] = vaultQs.map((q, idx) => ({
+        uid: 'dp_sync_' + idx + '_' + (q.createdAt || idx),
+        pageNum: Number(q.pageNum || 1),
+        seq: Number(q.seq || (idx + 1)),
+        createdAt: Number(q.createdAt || (Date.now() + idx)),
+        topic: q.topic || cleanTitle,
+        exam: q.exam || 'Exam PYQ',
+        en: q.en || '',
+        options: Array.isArray(q.opts) ? q.opts.slice(0, 4) : ['A', 'B', 'C', 'D'],
+        ans: Number(q.ans) || 0,
+        ankiFact: q.ankiFact || '',
+        picked: null,
+        inVault: true,
+        srsEnrolled: false
+      }));
+
+      // Reconcile per-page coverage so deleting all questions from a page makes that page freshly scannable again
+      const cov = loadCoveredPages();
+      if (cov[matchKey] && typeof cov[matchKey] === 'object') {
+        const pageCounts = {};
+        vaultQs.forEach(q => {
+          const p = String(Number(q.pageNum || 1));
+          pageCounts[p] = (pageCounts[p] || 0) + 1;
+        });
+        let covDirty = false;
+        Object.keys(cov[matchKey]).forEach(pg => {
+          if (!pageCounts[pg]) {
+            delete cov[matchKey][pg];
+            covDirty = true;
+          } else if (Number(cov[matchKey][pg].count || 0) !== pageCounts[pg]) {
+            cov[matchKey][pg].count = pageCounts[pg];
+            covDirty = true;
+          }
+        });
+        if (Object.keys(cov[matchKey]).length === 0) {
+          delete cov[matchKey];
+          covDirty = true;
+        }
+        if (covDirty) saveCoveredPages(cov);
+      }
+
+      saveDocSets(sets);
+    } catch (_) {}
+  };
+
+  function openCurrentDocInPyqUniverse(overrideDocName, overridePackId) {
+    const docName = overrideDocName || getActiveDocName();
+    const info = getDocPackIdForName(docName);
+    const targetPackId = overridePackId || info.packId;
+    delete dpyqUnreadNewByDoc[docName];
+    dpyqReadyNotice = null;
+    renderFloatingMissionDock();
+    refreshDocPyqBadge();
+    const dpyqModalEl = document.getElementById('doc-pyq-modal');
+    if (dpyqModalEl) dpyqModalEl.classList.remove('open');
+    const mcqTab = document.querySelector('.pg-uni-btn[data-uni="mcq"]');
+    if (mcqTab) mcqTab.click();
+    if (typeof switchVaultProfile === 'function') {
+      switchVaultProfile((typeof DOC_PYQ_VAULT_ID !== 'undefined') ? DOC_PYQ_VAULT_ID : 'doc_pyq_vault', targetPackId);
+    }
+  }
+
   function refreshDocPyqBadge() {
+    const btn = document.getElementById('btn-pdf-open-pyq-set');
     const cntEl = document.getElementById('pdf-pyq-set-count');
-    if (cntEl) cntEl.textContent = String(getCurrentDocList().length);
+    const docKey = getActiveDocName();
+    const total = getCurrentDocList().length;
+    if (cntEl) cntEl.textContent = String(total);
+    if (btn) {
+      let nb = btn.querySelector('.dpyq-set-new-badge');
+      const unread = Number(dpyqUnreadNewByDoc[docKey] || 0);
+      if (unread > 0) {
+        if (!nb) {
+          nb = document.createElement('span');
+          nb.className = 'dpyq-set-new-badge';
+          btn.appendChild(nb);
+        }
+        nb.textContent = `+${unread} New`;
+      } else if (nb) {
+        nb.remove();
+      }
+    }
+  }
+
+  function renderFloatingMissionDock() {
+    const dock = document.getElementById('dpyq-float-dock');
+    const pill = document.getElementById('dpyq-mini-pill');
+    if (!dock || !pill) return;
+
+    if (dpyqBusy && dpyqMissionState) {
+      const ms = dpyqMissionState;
+      const elapsedSec = Math.max(0, Math.floor((Date.now() - ms.startedAt) / 1000));
+      const mm = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+      const ss = String(elapsedSec % 60).padStart(2, '0');
+      if (dpyqMinimized) {
+        dock.classList.remove('open');
+        dock.innerHTML = '';
+        pill.className = 'dpyq-mini-pill no-print open';
+        pill.textContent = `⚡ Genius · Pg ${ms.pageNum} · ${mm}:${ss} ↗`;
+        return;
+      }
+      pill.classList.remove('open');
+      const modePill = ms.mode === 'page'
+        ? `📄 ENTIRE PAGE · PG ${ms.pageNum}`
+        : (ms.mode === 'page_deep' ? `🔬 MISSED TRAPS · PG ${ms.pageNum}` : `🎯 POINTER · PG ${ms.pageNum}`);
+      const steps = [
+        `High-Res Page ${ms.pageNum} Vision Lock`,
+        'Zero-Repeat & Top-to-Bottom Map',
+        'Exam-Appearing Panacea Verification',
+        'Saving Directly to Doc PYQ Vault'
+      ];
+      const stepsHtml = steps.map((st, idx) => {
+        const cls = idx < ms.stepIdx ? 'is-done' : (idx === ms.stepIdx ? 'is-active' : '');
+        const ico = idx < ms.stepIdx ? '✓' : (idx === ms.stepIdx ? '⚡' : String(idx + 1));
+        return `<div class="dpyq-mstep ${cls}" data-mstep="${idx}"><span class="dpyq-mstep-dot">${ico}</span><span>${escHtml(st)}</span></div>`;
+      }).join('');
+      dock.innerHTML = `<div class="dpyq-mission-card" id="dpyq-loader-card">
+        <div class="dpyq-mission-top">
+          <span class="dpyq-mission-pill">${escHtml(modePill)}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="dpyq-mission-timer" id="dpyq-mission-timer">⏱️ ${mm}:${ss}</span>
+            <button type="button" class="dpyq-float-min-btn" id="btn-dpyq-minimize" title="Minimize & keep working">— Min</button>
+          </div>
+        </div>
+        <div class="dpyq-mission-hero">
+          <div class="dpyq-mission-orb" aria-hidden="true">⚡</div>
+          <div>
+            <div class="dpyq-mission-title">Genius on the Mission...</div>
+            <div class="dpyq-mission-sub">${escHtml(ms.docName || 'Document')} · Sequential Verified PYQs</div>
+          </div>
+        </div>
+        <div class="dpyq-mission-steps" id="dpyq-mission-steps">${stepsHtml}</div>
+        <div class="dpyq-shimmer-bar"></div>
+      </div>`;
+      dock.classList.add('open');
+      return;
+    }
+
+    if (dpyqReadyNotice) {
+      const rn = dpyqReadyNotice;
+      if (dpyqMinimized) {
+        dock.classList.remove('open');
+        dock.innerHTML = '';
+        pill.className = 'dpyq-mini-pill no-print open is-ready';
+        pill.textContent = `✅ +${rn.added} PYQs Ready · Open Vault ↗`;
+        return;
+      }
+      pill.classList.remove('open');
+      dock.innerHTML = `<div class="dpyq-mission-card" style="border-color:#10B981;">
+        <div class="dpyq-mission-top">
+          <span class="dpyq-mission-pill" style="background:rgba(16,185,129,0.14); color:#059669;">✅ READY · PG ${rn.pageNum}</span>
+          <button type="button" class="dpyq-float-min-btn" id="btn-dpyq-dismiss-float">✕</button>
+        </div>
+        <div style="font-size:0.86rem; font-weight:800; color:var(--text); margin:4px 0 8px;">
+          +${rn.added} Exam-Panacea PYQs saved to <b>📄 Doc PYQ Vault</b> (${escHtml(rn.cleanTitle)})
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="ctrl-btn btn-primary" id="btn-dpyq-open-now" style="flex:1; justify-content:center; font-weight:800;">🚀 Open in PYQ Vault ↗</button>
+        </div>
+      </div>`;
+      dock.classList.add('open');
+      return;
+    }
+
+    dock.classList.remove('open');
+    dock.innerHTML = '';
+    pill.classList.remove('open');
   }
 
   function loadMainDocVault() {
@@ -23051,7 +23731,7 @@ ${chosenLens}
     const oldLen = prevQs.length;
     const oldFirstEn = prevQs[0] ? prevQs[0].en : 'empty';
     const oldStateKey = (oldLen && typeof hashCode === 'function')
-      ? ('pharma_guru_v10_' + oldLen + '_' + hashCode(cleanDocTitle + '|' + oldFirstEn))
+      ? ('pharma_guru_titan_v10_' + oldLen + '_' + hashCode(cleanDocTitle + '|' + oldFirstEn))
       : null;
 
     const mergedQs = prevQs.slice();
@@ -23088,9 +23768,22 @@ ${chosenLens}
       if (enrollInSrs) item.srsEnrolled = true;
     });
 
+    // Track pre-sort IDs by normalized stem so out-of-order page scans never misalign saved progress
+    const prevStemToOldId = new Map();
+    prevQs.forEach(q => {
+      const k = normStem(q && q.en);
+      if (k && !prevStemToOldId.has(k)) prevStemToOldId.set(k, Number(q.id));
+    });
+
     // Preserve strict top-to-bottom page & sequential reading order
     sortDocQuestionsSequential(mergedQs);
-    mergedQs.forEach((q, idx) => { q.id = idx + 1; });
+    const oldIdToNewId = new Map();
+    mergedQs.forEach((q, idx) => {
+      const newId = idx + 1;
+      const oldId = prevStemToOldId.get(normStem(q && q.en));
+      if (oldId != null) oldIdToNewId.set(oldId, newId);
+      q.id = newId;
+    });
 
     const payload = {
       chapterTitle: cleanDocTitle,
@@ -23126,15 +23819,64 @@ ${chosenLens}
     }
 
     if (typeof hashCode === 'function' && mergedQs.length > 0) {
-      const newStateKey = 'pharma_guru_v10_' + mergedQs.length + '_' + hashCode(cleanDocTitle + '|' + (mergedQs[0]?.en || 'empty'));
+      const newStateKey = 'pharma_guru_titan_v10_' + mergedQs.length + '_' + hashCode(cleanDocTitle + '|' + (mergedQs[0]?.en || 'empty'));
       try {
         if (oldStateKey && oldStateKey !== newStateKey) {
-          const oldRaw = localStorage.getItem(oldStateKey);
-          if (oldRaw && !localStorage.getItem(newStateKey)) localStorage.setItem(newStateKey, oldRaw);
+          const oldRaw = (typeof safeGetStorage === 'function') ? safeGetStorage(oldStateKey) : localStorage.getItem(oldStateKey);
+          const existingNewRaw = (typeof safeGetStorage === 'function') ? safeGetStorage(newStateKey) : localStorage.getItem(newStateKey);
+          if (oldRaw && !existingNewRaw) {
+            try {
+              const stObj = JSON.parse(oldRaw);
+              if (stObj && oldIdToNewId.size > 0) {
+                if (stObj.roundAnswers && typeof stObj.roundAnswers === 'object') {
+                  Object.keys(stObj.roundAnswers).forEach(rk => {
+                    const oldMap = stObj.roundAnswers[rk];
+                    if (!oldMap || typeof oldMap !== 'object') return;
+                    const nextMap = {};
+                    Object.keys(oldMap).forEach(oid => {
+                      const nid = oldIdToNewId.get(Number(oid));
+                      if (nid != null) nextMap[nid] = oldMap[oid];
+                    });
+                    stObj.roundAnswers[rk] = nextMap;
+                  });
+                }
+                ['leitnerMeta', 'optionOrders', 'notes', 'flagged'].forEach(field => {
+                  if (stObj[field] && typeof stObj[field] === 'object' && !Array.isArray(stObj[field])) {
+                    const nextObj = {};
+                    Object.keys(stObj[field]).forEach(oid => {
+                      const nid = oldIdToNewId.get(Number(oid));
+                      if (nid != null) nextObj[nid] = stObj[field][oid];
+                    });
+                    stObj[field] = nextObj;
+                  }
+                });
+                if (Array.isArray(stObj.bookmarks)) {
+                  stObj.bookmarks = stObj.bookmarks.map(oid => oldIdToNewId.get(Number(oid))).filter(nid => nid != null);
+                }
+                if (Array.isArray(stObj.activeRoundPool)) {
+                  stObj.activeRoundPool = stObj.activeRoundPool.map(oid => oldIdToNewId.get(Number(oid))).filter(nid => nid != null);
+                }
+              }
+              if (stObj && Array.isArray(stObj.activeRoundPool)) {
+                const poolSet = new Set(stObj.activeRoundPool.map(Number));
+                mergedQs.forEach(q => {
+                  if (!poolSet.has(q.id)) {
+                    stObj.activeRoundPool.push(q.id);
+                    stObj.optionOrders = stObj.optionOrders || {};
+                    stObj.optionOrders[q.id] = [0, 1, 2, 3];
+                  }
+                });
+              }
+              if (typeof safeSetStorage === 'function') safeSetStorage(newStateKey, JSON.stringify(stObj)); else localStorage.setItem(newStateKey, JSON.stringify(stObj));
+              try { if (typeof safeRemoveStorage === 'function') safeRemoveStorage(oldStateKey); else localStorage.removeItem(oldStateKey); } catch (_) {}
+            } catch (_) {
+              if (typeof safeSetStorage === 'function') safeSetStorage(newStateKey, oldRaw); else localStorage.setItem(newStateKey, oldRaw);
+            }
+          }
         }
         if (srsTargetStems.size > 0) {
           const tomorrow = (typeof getLocalDateStr === 'function') ? getLocalDateStr(1) : new Date(Date.now() + 86400000).toISOString().slice(0, 10);
-          const st = JSON.parse(localStorage.getItem(newStateKey) || '{}') || {};
+          const st = JSON.parse(((typeof safeGetStorage === 'function') ? safeGetStorage(newStateKey) : localStorage.getItem(newStateKey)) || '{}') || {};
           st.leitnerMeta = st.leitnerMeta || {};
           mergedQs.forEach(q => {
             if (srsTargetStems.has(normStem(q.en))) {
@@ -23152,7 +23894,7 @@ ${chosenLens}
               };
             }
           });
-          localStorage.setItem(newStateKey, JSON.stringify(st));
+          if (typeof safeSetStorage === 'function') safeSetStorage(newStateKey, JSON.stringify(st)); else localStorage.setItem(newStateKey, JSON.stringify(st));
         }
       } catch (_) {}
       if (srsTargetStems.size > 0 && typeof updateSrsUiBadges === 'function') {
@@ -23453,13 +24195,14 @@ ${chosenLens}
     const isDeepSpot = (captureMode === 'pointer' && pageAlreadyCovered);
 
     dpyqBusy = true;
+    dpyqMinimized = false;
+    dpyqReadyNotice = null;
     clearDpyqBanner();
     dpyqFreshUids = new Set();
     dpyqJustAnsweredUids = new Set();
     dpyqFilter = 'pending';
-    dpyqMissionState = { mode: captureMode, pageNum, isDeepSpot, stepIdx: 0, startedAt: Date.now() };
-    modal.classList.add('open');
-    renderDocPyqStudio();
+    dpyqMissionState = { mode: captureMode, pageNum, isDeepSpot, docName: docKey, stepIdx: 0, startedAt: Date.now() };
+    renderFloatingMissionDock();
 
     if (dpyqMissionTick) clearInterval(dpyqMissionTick);
     dpyqMissionTick = setInterval(() => {
@@ -23470,6 +24213,12 @@ ${chosenLens}
       const ss = String(elapsed % 60).padStart(2, '0');
       const tEl = document.getElementById('dpyq-mission-timer');
       if (tEl) tEl.textContent = `⏱️ ${mm}:${ss}`;
+      if (dpyqMinimized) {
+        const pillEl = document.getElementById('dpyq-mini-pill');
+        if (pillEl && pillEl.classList.contains('open')) {
+          pillEl.textContent = `⚡ Genius · Pg ${dpyqMissionState.pageNum} · ${mm}:${ss} ↗`;
+        }
+      }
       if (nextStep !== dpyqMissionState.stepIdx) {
         dpyqMissionState.stepIdx = nextStep;
         document.querySelectorAll('#dpyq-mission-steps .dpyq-mstep').forEach((el, idx) => {
@@ -23492,7 +24241,7 @@ ${chosenLens}
     if (captureMode === 'page') {
       scopeDirective = `SCOPE: EXHAUSTIVE ENTIRE-PAGE TOP-TO-BOTTOM EXTRACTION (Page ${pageNum}).
 Read this page STRICTLY from the VERY FIRST line at the TOP down to the VERY LAST line, table row, diagram label, and footnote at the BOTTOM (left column first if two-column).
-Extract EVERY SINGLE distinct, genuinely exam-worthy fact, numerical limit, IP/BP/USP pharmacopoeia limit, Drug Schedule, MoA, SAR, or receptor clause, formula, exception, definition, classification, and comparison on the entire page.
+Extract EVERY SINGLE distinct, genuinely exam-worthy fact, numerical limit, pharmacological mechanism, drug class, receptor, dosage limit, or IP/PCI standard, formula, exception, definition, classification, and comparison on the entire page.
 DO NOT stop early at an arbitrary count like 10 or 15 — if a dense page or multi-row table genuinely contains 20, 28, or 35+ distinct testable facts, extract ALL of them completely without skipping the bottom half of the page. Conversely, if a sparse page only has 4 genuine facts, return only those 4 with ZERO padding.`;
     } else if (captureMode === 'page_deep') {
       scopeDirective = `SCOPE: MISSED-TRAP DEEP AUDIT (Page ${pageNum}). This page was already scanned once. Scan top-to-bottom and hunt ONLY for genuinely missed high-yield exam facts, footnotes, derived formula mutations, or statement traps NOT in the covered list below. If nothing genuine was missed, return [].`;
@@ -23508,12 +24257,15 @@ ${coveredBlock}
 STRICT TOP-TO-BOTTOM SEQUENTIAL ORDER LAW (MANDATORY):
 - Output questions in EXACT TOP-TO-BOTTOM READING ORDER as facts appear on Page ${pageNum}: "seq": 1 for the topmost fact/heading, "seq": 2 for the next fact below it, continuing sequentially down to the bottom of the page. NEVER scramble or jump back and forth!
 
+INTERNAL EXAMINER SELF-VERIFICATION GATE (MANDATORY BEFORE OUTPUT):
+- For every candidate MCQ, silently audit: (a) Would a real AKTU B.Pharm / GPAT / NIPER examiner genuinely ask this in the exam hall? If it is trivial filler, skip it! (b) Is the answer key ("ans") 100% factually verified against the page with zero ambiguity? (c) Are all 4 options equal length (±2 words) with genuine confusing distractors? Only output verified, exam-appearing PANACEA questions.
+
 AUTHENTIC EXAM-PAPER GOLD-MINE CRAFT:
 - Every question must read like a REAL competitive exam PYQ that actually appears in an exam hall — vary formats naturally based on the content (Direct Conceptual, Exact Limit/Value, Formula/Unit Trap, Exception "Which of the following is NOT...", or Statement I & II where a paragraph compares two properties).
-- 100% SELF-CONTAINED EXAM-SCREEN ENGLISH: Always name the exact drug class, receptor, pharmacopoeia test, Schedule, or formulation, or condition inside the stem (never say "in the above table" or "in this paragraph").
+- 100% SELF-CONTAINED EXAM-SCREEN ENGLISH: Always name the exact drug name, receptor, mechanism, dosage form, or IP/PCI standard inside the stem (never say "in the above table" or "in this paragraph").
 - STRICT CONFUSING DISTRACTOR & EQUAL-LENGTH OPTION LAW:
   1. All 4 options MUST have nearly identical word length (±2 words) and identical grammatical/unit format. NEVER make the right answer longer or more detailed than the 3 wrong options!
-  2. Every wrong option MUST be a realistic exam trap (Confusing Twin swapped property, adjacent adjacent dose/temperature/disintegration limit or similar drug suffix, 2x/4x or 10x unit slip). ZERO silly or obvious giveaways.
+  2. Every wrong option MUST be a realistic exam trap (Confusing Twin swapped property, adjacent drug class, similar suffix drug, or shifted dose/half-life value, 2x/4x or 10x unit slip). ZERO silly or obvious giveaways.
   3. Distribute "ans" (0, 1, 2, 3) unpredictably across questions.
 - Include a crisp 1-line "ankiFact" (pure exam takeaway for revision, max 18 words).
 
@@ -23596,26 +24348,31 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         added++;
       });
       sortDocQuestionsSequential(sets[docKey]);
+      const newlyAddedItems = sets[docKey].filter(x => dpyqFreshUids.has(x.uid));
       saveDocSets(sets);
       if (captureMode === 'page' || captureMode === 'page_deep') {
         markPageCovered(docKey, pageNum, added);
       }
-      dpyqFilter = 'pending';
-      if (added > 0) {
-        const scopeLbl = (captureMode === 'page' || captureMode === 'page_deep') ? `Page ${pageNum}` : `Pointer · Pg ${pageNum}`;
-        setDpyqBannerAuto(`⚡ ${added} नए Exam-Grade PYQ तैयार (${scopeLbl} · Pending में)`, 'ok', 4500);
+      if (added > 0 && newlyAddedItems.length > 0) {
+        await pushBatchToDocPyqVault(newlyAddedItems, false);
+        dpyqUnreadNewByDoc[docKey] = Number(dpyqUnreadNewByDoc[docKey] || 0) + added;
+        const pInfo = getDocPackIdForName(docKey);
+        dpyqReadyNotice = { docName: docKey, cleanTitle: pInfo.cleanTitle, packId: pInfo.packId, added, pageNum };
         if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
+        if (typeof showToast === 'function') showToast(`⚡ +${added} Verified PYQs → 📄 Doc PYQ Vault ("${pInfo.cleanTitle}")`);
       } else {
-        setDpyqBannerAuto(`✓ Page ${pageNum} के इस हिस्से के सभी ज़रूरी सवाल पहले से कवर हैं!`, 'info', 4000);
+        if (typeof showToast === 'function') showToast(`✓ Page ${pageNum} के सभी ज़रूरी PYQs पहले से कवर हैं!`);
       }
       dpyqBusy = false;
       dpyqMissionState = null;
-      renderDocPyqStudio();
+      refreshDocPyqBadge();
+      renderFloatingMissionDock();
     } catch (err) {
       dpyqBusy = false;
       dpyqMissionState = null;
-      setDpyqBannerAuto('इस हिस्से से PYQ नहीं बन सका — साफ़ टेक्स्ट या टेबल पर दोबारा ट्राई करें।', 'info', 4500);
-      renderDocPyqStudio();
+      dpyqReadyNotice = null;
+      renderFloatingMissionDock();
+      if (typeof showToast === 'function') showToast('⚠️ इस हिस्से से PYQ नहीं बन सका — साफ़ टेक्स्ट या टेबल पर दोबारा ट्राई करें।', true);
     } finally {
       if (dpyqMissionTick) { clearInterval(dpyqMissionTick); dpyqMissionTick = null; }
       dpyqBusy = false;
@@ -23859,15 +24616,59 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         closeDpyqModePopover();
       }
     });
-    if (btnOpenSet) btnOpenSet.addEventListener('click', () => {
+    if (btnOpenSet) btnOpenSet.addEventListener('click', async () => {
       closeDpyqModePopover();
-      clearDpyqBanner();
-      dpyqJustAnsweredUids = new Set();
+      const docName = getActiveDocName();
       const list = getCurrentDocList();
-      const hasPending = list.some(x => typeof x.picked !== 'number');
-      dpyqFilter = hasPending ? 'pending' : (list.length ? 'solved' : 'pending');
-      renderDocPyqStudio();
-      dpyqModal.classList.add('open');
+      const unvaulted = list.filter(x => !x.inVault);
+      if (unvaulted.length > 0) {
+        await pushBatchToDocPyqVault(unvaulted, false);
+      }
+      if (!list.length) {
+        // Multi-device Cloud Sync fallback: pack may already exist in Doc PYQ Vault IDB even if local docSets is empty
+        const info = getDocPackIdForName(docName);
+        const docVaultId = (typeof DOC_PYQ_VAULT_ID !== 'undefined') ? DOC_PYQ_VAULT_ID : 'doc_pyq_vault';
+        let syncedPack = null;
+        if (typeof readPacksFromAnyVaultIDB === 'function') {
+          try {
+            const packs = await readPacksFromAnyVaultIDB(docVaultId);
+            syncedPack = (packs || []).find(p => p && p.id === info.packId && p.payload && Array.isArray(p.payload.questions) && p.payload.questions.length > 0);
+          } catch (_) {}
+        }
+        if (syncedPack) {
+          if (typeof window.__titanSyncDocSetFromVaultPack === 'function') {
+            window.__titanSyncDocSetFromVaultPack(info.cleanTitle, syncedPack.payload.questions);
+          }
+          openCurrentDocInPyqUniverse(docName, info.packId);
+          return;
+        }
+        if (typeof showToast === 'function') showToast('पहले ⚡ PYQ दबाकर इस डॉक्यूमेंट के सवाल बनाएँ।');
+        return;
+      }
+      openCurrentDocInPyqUniverse(docName);
+    });
+
+    // Floating Mission Dock Minimize / Expand / Open Now / Dismiss handlers
+    const floatDockEl = document.getElementById('dpyq-float-dock');
+    const miniPillEl = document.getElementById('dpyq-mini-pill');
+    if (floatDockEl) floatDockEl.addEventListener('click', (e) => {
+      if (e.target.closest('#btn-dpyq-minimize')) {
+        dpyqMinimized = true;
+        renderFloatingMissionDock();
+      } else if (e.target.closest('#btn-dpyq-dismiss-float')) {
+        dpyqReadyNotice = null;
+        renderFloatingMissionDock();
+      } else if (e.target.closest('#btn-dpyq-open-now')) {
+        if (dpyqReadyNotice) openCurrentDocInPyqUniverse(dpyqReadyNotice.docName, dpyqReadyNotice.packId);
+      }
+    });
+    if (miniPillEl) miniPillEl.addEventListener('click', () => {
+      if (!dpyqBusy && dpyqReadyNotice) {
+        openCurrentDocInPyqUniverse(dpyqReadyNotice.docName, dpyqReadyNotice.packId);
+      } else {
+        dpyqMinimized = false;
+        renderFloatingMissionDock();
+      }
     });
     if (btnDpyqClose) btnDpyqClose.addEventListener('click', () => {
       clearDpyqBanner();
@@ -23963,6 +24764,14 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
       }
     };
     refreshDocPyqBadge();
+    const pdfLibSel = document.getElementById('pdf-library-select');
+    if (pdfLibSel) {
+      pdfLibSel.addEventListener('change', () => setTimeout(refreshDocPyqBadge, 120));
+    }
+    const pdfTitleObsTarget = document.getElementById('pdf-hist-title') || document.getElementById('pdf-doc-title');
+    if (pdfTitleObsTarget && typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => refreshDocPyqBadge()).observe(pdfTitleObsTarget, { childList: true, characterData: true, subtree: true });
+    }
 
     // Backdrop & Escape close for all 3 modals
     [dnaModal, podModal, dpyqModal].forEach(ov => {
@@ -23984,5 +24793,44 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   });
 })();</script>
 
+
+<script id="titan-studio-drawer-js">
+(function initStudioControlsDrawer() {
+  const btn = document.getElementById('btn-studio-drawer-toggle');
+  const body = document.getElementById('studio-drawer-body');
+  const lbl = document.getElementById('studio-drawer-label');
+  if (!btn || !body) return;
+  const KEY = 'pharma_guru_studio_drawer_open_v1';
+  const setOpen = (open) => {
+    body.classList.toggle('is-collapsed', !open);
+    btn.classList.toggle('is-open', !!open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    try { localStorage.setItem(KEY, open ? '1' : '0'); } catch (_) {}
+  };
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (_) {}
+  setOpen(saved === '1');
+  btn.addEventListener('click', () => setOpen(body.classList.contains('is-collapsed')));
+
+  function refreshModeSummary() {
+    if (!lbl) return;
+    const active = [];
+    const r = document.getElementById('btn-toggle-recall')?.textContent || '';
+    const c = document.getElementById('btn-toggle-cbt')?.textContent || '';
+    const a = document.getElementById('btn-toggle-autonext')?.textContent || '';
+    if (/\bON\b/i.test(r)) active.push('Recall');
+    if (/\bON\b/i.test(c)) active.push('CBT');
+    if (/\bON\b/i.test(a)) active.push('Auto');
+    lbl.textContent = active.length
+      ? ('🎛️ Studio Modes · ' + active.join(' · ') + ' ON')
+      : '🎛️ Studio Modes, Voice & Themes';
+  }
+  ['btn-toggle-recall', 'btn-toggle-cbt', 'btn-toggle-autonext'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => setTimeout(refreshModeSummary, 60));
+  });
+  setTimeout(refreshModeSummary, 350);
+})();
+</script>
 </body>
 </html>
