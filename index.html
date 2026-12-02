@@ -23174,7 +23174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 ${chosenLens}
 
 अटल नियम (एक भी मत तोड़ना):
-1. ZERO-SPOILER LOCK (100% सख्त): तुम्हें नीचे दिए गए Batch के सवालों का सिर्फ़ background context दिया जा रहा है। तुम्हें एक भी सवाल का सटीक उत्तर, option, exact number, exact IS Code value, exact Article/Amendment नंबर या सीधा जवाब नहीं खोलना है। सिर्फ़ असली संदर्भ, गहरी वजह, और अनसुलझी जिज्ञासा जगाओ।
+1. ZERO-SPOILER LOCK (100% सख्त): तुम्हें नीचे दिए गए Batch के सवालों का सिर्फ़ background context दिया जा रहा है। तुम्हें एक भी सवाल का सटीक उत्तर, option, exact number, exact IP/BP/USP value, exact Drug Schedule/D&C Act section या सीधा जवाब नहीं खोलना है। सिर्फ़ असली संदर्भ, गहरी वजह, और अनसुलझी जिज्ञासा जगाओ।
 2. ZERO QUIZ PITCH & ZERO TAKIYA-KALAAM (कठोर पाबंदी): कभी भी "अब क्विज़ सॉल्व करो", "टेस्ट लगाओ", "खुद crack करो", "तैयार हो जाओ", "आइए जानते हैं", "चलिए शुरू करते हैं", "नमस्ते", "दोस्तो", "इस बैच में हम सीखेंगे", या कोई बनावटी AI heading/tag मत लिखना। पाठक को कुछ बेचो या उपदेश मत दो — बस एक सच्ची, असरदार दुनिया दिखाओ।
 3. EXTREME CLARITY & HUMAN DEPTH (480–650 शब्द): बहुत छोटा या अधूरा पैराग्राफ मत लिखना। 4 से 5 सुकून भरे, साफ़-सुथरे पैराग्राफ में पूरी तस्वीर गहराई और सादगी से बुनो — ताकि विषय की असल आत्मा, रोज़मर्रा की ज़िंदगी से उसका रिश्ता, और इसके पीछे की असली सोच बिल्कुल पानी की तरह साफ़ हो जाए। हर नया बैच बिल्कुल ताज़ा और अलग महसूस होना चाहिए।
 4. SCRIPT & READING COMFORT: पूरी बातचीत स्वाभाविक **देवनागरी हिंदी** में लिखो और सभी English/Technical शब्द शुद्ध **English Latin script** में (जैसे \`Receptor\`, \`Schedule M\`, \`Bioavailability\`, \`Pharmacokinetics\`) रखो — किसी भी English शब्द को देवनागरी में मत लिखना। अंत किसी शांत, गहरे विचार या अनकहे सवाल पर छोड़ो जो दिमाग़ में देर तक गूँजता रहे।`;
@@ -25335,7 +25335,7 @@ ${chosenLens}
     if (captureMode === 'page') {
       scopeDirective = `SCOPE: EXHAUSTIVE ENTIRE-PAGE TOP-TO-BOTTOM EXTRACTION (Page ${pageNum}).
 Read this page STRICTLY from the VERY FIRST line at the TOP down to the VERY LAST line, table row, diagram label, and footnote at the BOTTOM (left column first if two-column).
-Extract EVERY SINGLE distinct, genuinely exam-worthy fact, numerical limit, IS code clause, formula, exception, definition, classification, and comparison on the entire page.
+Extract EVERY SINGLE distinct, genuinely exam-worthy fact, numerical limit, IP/BP/USP monograph clause, drug Schedule, formula, exception, definition, classification, and comparison on the entire page.
 DO NOT stop early at an arbitrary count like 10 or 15 — if a dense page or multi-row table genuinely contains 20, 28, or 35+ distinct testable facts, extract ALL of them completely without skipping the bottom half of the page. Conversely, if a sparse page only has 4 genuine facts, return only those 4 with ZERO padding.`;
     } else if (captureMode === 'page_deep') {
       scopeDirective = `SCOPE: MISSED-TRAP DEEP AUDIT (Page ${pageNum}). This page was already scanned once. Scan top-to-bottom and hunt ONLY for genuinely missed high-yield exam facts, footnotes, derived formula mutations, or statement traps NOT in the covered list below. If nothing genuine was missed, return [].`;
@@ -25357,12 +25357,12 @@ INTERNAL 5-AGENT RED-TEAM SELF-VERIFICATION GATE (MANDATORY BEFORE OUTPUT):
 2. Real Exam-Hall Options & Adversarial Distractors: Write numbers, decimals, percentages, ranges, units & formulas in crisp exam-hall digits/symbols/LaTeX (e.g., "0.1% – 4%", "$t_{1/2} = \\frac{0.693}{k}$", "$30\\text{ min}$", "Schedule M") — HARD BAN on spelling numbers in words ("Zero-point-one to four percent") or padding with filler tail words ("limit", "range", "concentration", "proportion")! For text/concept options keep parallel phrasing and balanced length, zero lexical echo, zero extreme-word tells, and tempting sister-concept traps. Distribute "ans" (0,1,2,3) evenly.
 3. 100% Fact-Key Alignment: Verify "ans" matches "flowHtml", "ankiFact", and "hook" with ZERO contradictions.
 4. Textbook LaTeX Lock: Wrap ALL math formulas, fractions, roots, exponents & chemical notations in plain $...$ LaTeX with double-escaped command backslashes (e.g., "$t_{1/2} = \\frac{0.693}{k}$", "$pH = pK_a + \\log\\frac{[A^-]}{[HA]}$", "$H_2O$", "$NaHCO_3$"). NEVER put a backslash before $ (write "$SiO_2$", NEVER "\\$SiO_2\\$"!).
-5. Clean Bilingual + Latin Technical Term Lock: Write "hi" in natural Devanagari Hindi, keeping English technical terms, IS codes & test names strictly in English Latin script (ZERO ugly Devanagari transliteration of English words, ZERO flag emojis, ZERO meta-labels like "Explanation:" or "Memory Hook:").
+5. Clean Bilingual + Latin Technical Term Lock: Write "hi" in natural Devanagari Hindi, keeping English technical terms, IP/BP/USP standards, drug names & assay tests strictly in English Latin script (ZERO ugly Devanagari transliteration of English words, ZERO flag emojis, ZERO meta-labels like "Explanation:" or "Memory Hook:").
 
 VISUAL MICRO-FLOWCHART ("flowHtml") & KHAN SIR + GORAKHPURI DESI MEMORY HOOK ("hook"):
 - "flowHtml": Ultra-scannable 0.5-sec pill-chain using exact classes:
   <span class=\"fc-node\">[Clause/Topic]</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 [Exact Answer]</span> <span class=\"fc-sub\">⚡ Trap Diff: [Close Distractor 1 ➔ Real Fact] | [Close Distractor 2 ➔ Real Fact]</span>
-- "hook": 2–3 punchy, unforgettable sentences in PURE DEVANAGARI HINDI (देवनागरी हिंदी — HARD BAN on Roman Hinglish like "yeh hota hai" or "yaad rakho"!) with Khan Sir Patna + Gorakhpuri desi warmth, keeping ALL English technical terms, IS codes & test names strictly in English Latin script — rotating phonetic, number-code, visual-scene, confusion-killer & street-smart desi logic with ZERO robotic cliché openers!
+- "hook": 2–3 punchy, unforgettable sentences in PURE DEVANAGARI HINDI (देवनागरी हिंदी — HARD BAN on Roman Hinglish like "yeh hota hai" or "yaad rakho"!) with Khan Sir Patna + Gorakhpuri desi warmth, keeping ALL English technical terms, IP/BP/USP standards, drug names & assay tests strictly in English Latin script — rotating phonetic, number-code, visual-scene, confusion-killer & street-smart desi logic with ZERO robotic cliché openers!
 
 Return STRICT JSON array ONLY (no markdown fences, no prose):
 [
@@ -26653,35 +26653,80 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   }
 
   function parseJsonRobust(raw, wantArray) {
-    let txt = String(raw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    let txt = String(raw || '').trim();
+    const fenced = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fenced) txt = fenced[1].trim();
+    else txt = txt.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+
+    function cleanBasicJson(s) {
+      return String(s || '')
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ' ')
+        .replace(/,\s*([}\]])/g, '$1');
+    }
+
+    function healJsonStr(s) {
+      return cleanBasicJson(s)
+        // Heal ONLY single unescaped LaTeX backslashes (never double already-escaped \\text / \\frac!)
+        .replace(/(?<!\\)\\(?!["\\\/bfnrtu])/g, '\\\\')
+        .replace(/(?<!\\)\\(text|frac|sqrt|times|tau|theta|beta|bar|begin|nu|neq|nabla|rho|right|rightarrow|footnotesize)\b/g, '\\\\$1');
+    }
+
+    function tryParse(s) {
+      if (!s) return null;
+      try { return JSON.parse(s); } catch (_) {}
+      try { return JSON.parse(cleanBasicJson(s)); } catch (_) {}
+      try { return JSON.parse(healJsonStr(s)); } catch (_) {}
+      return null;
+    }
+
     const openCh = wantArray ? '[' : '{';
     const closeCh = wantArray ? ']' : '}';
     const re = wantArray ? /\[[\s\S]*\]/ : /\{[\s\S]*\}/;
     const m = txt.match(re);
     if (m) {
-      try { return JSON.parse(m[0]); } catch (_) {}
-    }
-    if (wantArray) {
-      const si = txt.indexOf('[');
-      const lo = txt.lastIndexOf('}');
-      if (si >= 0 && lo > si) {
-        try { return JSON.parse(txt.slice(si, lo + 1) + ']'); } catch (_) {}
-      }
+      const p = tryParse(m[0]);
+      if (p) return p;
     }
     const si = txt.indexOf(openCh);
     const ei = txt.lastIndexOf(closeCh);
     if (si >= 0 && ei > si) {
-      try { return JSON.parse(txt.slice(si, ei + 1)); } catch (_) {}
+      const p = tryParse(txt.slice(si, ei + 1));
+      if (p) return p;
+    }
+    if (wantArray && si >= 0) {
+      const lo = txt.lastIndexOf('}');
+      if (lo > si) {
+        const p = tryParse(txt.slice(si, lo + 1).replace(/,\s*$/, '') + ']');
+        if (Array.isArray(p) && p.length) return p;
+      }
+      const healed = healJsonStr(txt.slice(si));
+      const salvaged = [];
+      let depth = 0, start = -1, inStr = false, escCh = false;
+      for (let i = 0; i < healed.length; i++) {
+        const ch = healed[i];
+        if (escCh) { escCh = false; continue; }
+        if (ch === '\\' && inStr) { escCh = true; continue; }
+        if (ch === '"') { inStr = !inStr; continue; }
+        if (inStr) continue;
+        if (ch === '{') { if (depth === 0) start = i; depth++; }
+        else if (ch === '}') {
+          depth--;
+          if (depth === 0 && start !== -1) {
+            const obj = tryParse(healed.slice(start, i + 1));
+            if (obj && typeof obj === 'object' && (obj.en || obj.hi || obj.id != null)) salvaged.push(obj);
+            start = -1;
+          }
+        }
+      }
+      if (salvaged.length) return salvaged;
     }
     if (!wantArray && si >= 0 && txt.indexOf('"chapters"') >= 0) {
       let cut = txt.lastIndexOf('}');
       while (cut > si) {
         const sub = txt.slice(si, cut + 1);
         for (const suffix of [']}]}', ']}', '}]}']) {
-          try {
-            const obj = JSON.parse(sub + suffix);
-            if (obj && Array.isArray(obj.chapters) && obj.chapters.length) return obj;
-          } catch (_) {}
+          const obj = tryParse(sub + suffix);
+          if (obj && Array.isArray(obj.chapters) && obj.chapters.length) return obj;
         }
         cut = txt.lastIndexOf('}', cut - 1);
       }
@@ -26872,7 +26917,7 @@ User Input:
 - Stage/Tier: ${stage}
 
 ANTI-LAZINESS & ZERO-OMISSION CROSS-EXAM AUDIT PROTOCOL:
-Before outputting JSON, mentally audit EVERY standard textbook unit, IS Code / Constitutional Article / NCERT section, AND cross-exam PYQ mutations from ${curYear - 2} to ${curYear} (how questions asked in State AE/JE, SSC CGL, RRB, GATE, or UPSC migrate into ${curYear} exams).
+Before outputting JSON, mentally audit EVERY standard textbook unit, IP/BP/USP Standard / Drug Schedule / D&C Act section, AND cross-exam PYQ mutations from ${curYear - 2} to ${curYear} (how questions asked in State AE/JE, SSC CGL, RRB, GATE, or UPSC migrate into ${curYear} exams).
 - NEVER take shortcuts, NEVER skip "minor" chapters that silently drop 1–2 surprise marks every year, and NEVER lazily merge 3–4 distinct testable concepts into 1 vague mega-topic!
 - Every topic node must be sharp enough to generate 10–12 rock-solid PYQs with zero filler, yet exhaustive enough that completing the ladder leaves ZERO syllabus blind spots.
 - Mark high-frequency exam-hall hotspot topics with "weight": "high" and supporting topics with "weight": "med".
@@ -26896,7 +26941,7 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
     {
       "title": "Chapter Name",
       "topics": [
-        { "title": "Crisp 2-6 word Micro-Topic", "focus": "Exact IS codes, articles, tests, formulas, exceptions & ${curYear} cross-exam traps", "weight": "high" }
+        { "title": "Crisp 2-6 word Micro-Topic", "focus": "Exact IP/BP/USP standards, Schedules, drug classes, tests, formulas, exceptions & ${curYear} cross-exam traps", "weight": "high" }
       ]
     }
   ]
@@ -27200,7 +27245,7 @@ MANDATORY v13.0 IRON LAWS:
 5. Textbook LaTeX Lock: Wrap ALL math/chemical formulas in plain $...$ with double-escaped command backslashes ("$t_{1/2} = \\frac{0.693}{k}$", "$pH = pK_a + \\log\\frac{[A^-]}{[HA]}$", "$H_2O$", "$NaHCO_3$"). NEVER put a backslash before $ (write "$SiO_2$", NEVER "\\$SiO_2\\$"!).
 6. STRICT DEVANAGARI HINDI + LATIN TECHNICAL TERM LAW (FOR "hi"):
    - Write ALL Hindi words STRICTLY in PURE DEVANAGARI SCRIPT (देवनागरी हिंदी) — HARD BAN on Roman Hinglish.
-   - Keep ALL English technical terms, IS Codes, formulas, material/test names strictly in English Latin script.
+   - Keep ALL English technical terms, IP/BP/USP standards, Schedules, formulas, drug/test names strictly in English Latin script.
 7. STAGE-1 PEAK-STRENGTH FOCUS (QUESTIONS & OPTIONS ONLY):
    - Devote 100% of your brainpower strictly to authentic PYQ stems, real exam-hall numeric/LaTeX options, and 100% verified answer keys ("ans").
    - DO NOT output explanations, flowHtml, ankiFact, cloze, or hook here (those are generated in Stage-2 Peak-Strength Polish).
@@ -27217,14 +27262,27 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
   }
 ]`;
 
-      const rawQs = await api.callText(
-        [{ text: sprintPrompt }],
-        'Return ONLY a valid RFC 8259 JSON array of 10-12 Stage-1 PYQ objects (topic, exam, en, hi, opts, ans) with double-escaped LaTeX. Zero markdown fences, zero prose.',
-        null,
-        { maxOutputTokens: 8192, temperature: 0.35, thinkingLevel: 'medium' }
-      );
-      const arr = parseJsonRobust(rawQs, true);
-      if (!Array.isArray(arr) || !arr.length) throw new Error('Empty topic result');
+      let arr = null;
+      let mineErr = null;
+      const mineCfgs = [
+        { maxOutputTokens: 8192, temperature: 0.35, thinkingLevel: 'medium' },
+        { maxOutputTokens: 8192, temperature: 0.2, thinkingLevel: 'low' }
+      ];
+      for (let mAtt = 0; mAtt < mineCfgs.length && (!Array.isArray(arr) || !arr.length); mAtt++) {
+        try {
+          if (mAtt > 0) await new Promise(r => setTimeout(r, 900));
+          const rawQs = await api.callText(
+            [{ text: sprintPrompt }],
+            'Return ONLY a valid RFC 8259 JSON array of 10-12 Stage-1 PYQ objects (topic, exam, en, hi, opts, ans) with double-escaped LaTeX. Zero markdown fences, zero prose.',
+            null,
+            mineCfgs[mAtt]
+          );
+          arr = parseJsonRobust(rawQs, true);
+        } catch (e) {
+          mineErr = e;
+        }
+      }
+      if (!Array.isArray(arr) || !arr.length) throw (mineErr || new Error('Empty topic result'));
 
       const saved = await saveSprintQuestionsToVault(session, arr, `${chapter.title} · ${tp.title}`);
       tp.status = 'done';
@@ -27363,7 +27421,7 @@ MANDATORY STAGE-2 IRON LAWS:
    <span class=\"fc-node\">[Clause/Topic]</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 [Exact Answer]</span> <span class=\"fc-sub\">⚡ Trap Diff: [Distractor 1 ➔ Real Fact] | [Distractor 2 ➔ Real Fact]</span>
 4. STRICT DEVANAGARI HINDI + LATIN TECHNICAL TERM LAW (FOR "flowHtml" notes & "hook"):
    - Write ALL Hindi words STRICTLY in PURE DEVANAGARI SCRIPT (देवनागरी हिंदी) — HARD BAN on Roman Hinglish.
-   - Keep ALL English technical terms, IS Codes, formulas, material/test names strictly in English Latin script.
+   - Keep ALL English technical terms, IP/BP/USP standards, Schedules, formulas, drug/test names strictly in English Latin script.
    - "hook" (Khan Sir Patna + Gorakhpuri Desi Brain-Weld): Write 2–3 punchy, vivid, unforgettable Devanagari Hindi sentences rotating phonetic tricks, number-codes, visual action scenes, confusion-killer pairs & street-smart desi logic — zero robotic clichés, zero meta-labels!
 
 QUESTIONS TO POLISH:
@@ -28717,6 +28775,254 @@ body.theme-night .pm-chat-pod-btn {
   animation: pmMeterShimmer 1.8s linear infinite;
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* === PODCAST MEHFIL NEXT-GEN UPGRADE: LIP-SYNC, BIKER LED CYBER EYES, ZERO-SPOILER STAGE & COLORFUL NOTES === */
+.pm-smile-idle { transition: opacity 0.14s ease; }
+.pm-mouth-talk {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: opacity 0.12s ease;
+}
+.pm-avatar-col.is-speaking .pm-smile-idle { opacity: 0; }
+.pm-avatar-col.is-speaking .pm-mouth-talk {
+  opacity: 1;
+  animation: pmLipTalk 0.24s ease-in-out infinite alternate;
+}
+@keyframes pmLipTalk {
+  0%   { transform: scaleY(0.45) scaleX(1.08); }
+  45%  { transform: scaleY(1.38) scaleX(0.92); }
+  100% { transform: scaleY(0.85) scaleX(1.04); }
+}
+
+.pm-stage-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 4px;
+  margin: -4px -2px 4px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  flex-shrink: 0;
+}
+.pm-empty-stage { width: 100%; }
+.pm-stage-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgba(226, 232, 240, 0.72);
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pm-notes-toggle-btn {
+  appearance: none;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(236, 72, 153, 0.22));
+  color: #FEF3C7;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.pm-notes-toggle-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28); }
+.pm-notes-toggle-btn.active {
+  background: linear-gradient(135deg, #F59E0B, #EC4899);
+  color: #0F172A;
+  border-color: transparent;
+}
+
+/* Biker-Helmet LED Backpack Dynamic Cyber Eyes */
+.pm-visor-shell {
+  position: relative;
+  width: min(260px, 90%);
+  padding: 16px 14px 12px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 35%, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.99));
+  border: 1.5px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 22px rgba(56, 189, 248, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.pm-visor-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 3px);
+  pointer-events: none;
+}
+.pm-visor-shell[data-mood="guru"] {
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: 0 10px 32px rgba(245, 158, 11, 0.24), inset 0 0 24px rgba(245, 158, 11, 0.18);
+  --led-main: #FBBF24;
+  --led-core: #FEF3C7;
+  --led-glow: rgba(251, 191, 36, 0.85);
+}
+.pm-visor-shell[data-mood="sona"] {
+  border-color: rgba(244, 114, 182, 0.65);
+  box-shadow: 0 10px 32px rgba(236, 72, 153, 0.24), inset 0 0 24px rgba(236, 72, 153, 0.18);
+  --led-main: #F472B6;
+  --led-core: #FCE7F3;
+  --led-glow: rgba(244, 114, 182, 0.85);
+}
+.pm-visor-shell[data-mood="fierce"] {
+  border-color: rgba(239, 68, 68, 0.85);
+  box-shadow: 0 10px 36px rgba(239, 68, 68, 0.38), inset 0 0 28px rgba(239, 68, 68, 0.28);
+  --led-main: #FF2E43;
+  --led-core: #FFE4E6;
+  --led-glow: rgba(255, 46, 67, 0.95);
+}
+.pm-visor-shell[data-mood="listening"] {
+  border-color: rgba(16, 185, 129, 0.82);
+  box-shadow: 0 10px 34px rgba(16, 185, 129, 0.30), inset 0 0 26px rgba(16, 185, 129, 0.22);
+  --led-main: #34D399;
+  --led-core: #D1FAE5;
+  --led-glow: rgba(52, 211, 153, 0.92);
+}
+.pm-visor-shell[data-mood="idle"] {
+  --led-main: #38BDF8;
+  --led-core: #E0F2FE;
+  --led-glow: rgba(56, 189, 248, 0.78);
+}
+.pm-visor-svg {
+  width: 214px;
+  height: 76px;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px var(--led-glow, rgba(56, 189, 248, 0.7)));
+  transition: filter 0.3s ease;
+}
+.pm-led-eye-group {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: pmCyberBlink 4.6s ease-in-out infinite;
+}
+@keyframes pmCyberBlink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94%, 97%      { transform: scaleY(0.08); }
+}
+.pm-led-iris {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), fill 0.28s ease;
+}
+.pm-visor-shell[data-gaze="left"] .pm-led-iris   { transform: translate(-7px, 0px); }
+.pm-visor-shell[data-gaze="right"] .pm-led-iris  { transform: translate(7px, 0px); }
+.pm-visor-shell[data-gaze="up"] .pm-led-iris     { transform: translate(0px, -4px); }
+.pm-visor-shell[data-gaze="down"] .pm-led-iris   { transform: translate(0px, 4px); }
+.pm-visor-shell[data-gaze="center"] .pm-led-iris { transform: translate(0px, 0px); }
+.pm-led-brow {
+  transition: transform 0.28s ease, stroke 0.28s ease;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+.pm-visor-shell[data-mood="fierce"] .pm-led-brow-l { transform: rotate(10deg) translateY(3px); }
+.pm-visor-shell[data-mood="fierce"] .pm-led-brow-r { transform: rotate(-10deg) translateY(3px); }
+.pm-visor-status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--led-core, #E0F2FE);
+  text-align: center;
+  opacity: 0.92;
+}
+
+/* Compact User-Only Doubt Ribbon (Zero Spoiler Stage) */
+.pm-user-ribbon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  margin-top: 6px;
+}
+.pm-user-ribbon:empty { display: none; }
+.pm-user-chip {
+  align-self: flex-end;
+  max-width: 88%;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(6, 182, 212, 0.20));
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #ECFDF5;
+  padding: 6px 11px;
+  border-radius: 13px 13px 3px 13px;
+  font-size: 12px;
+  line-height: 1.38;
+}
+.pm-user-chip b { color: #6EE7B7; font-size: 10.5px; margin-right: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Zero-Extra-Token Colorful Notes Drawer */
+.pm-notes-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  padding: 4px 1px 8px;
+}
+.pm-notes-drawer.open { display: flex; }
+.pm-note-card {
+  border-radius: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pm-note-card.c-emerald { border-left: 4px solid #10B981; background: linear-gradient(135deg, rgba(6, 78, 59, 0.42), rgba(15, 23, 42, 0.92)); }
+.pm-note-card.c-amber   { border-left: 4px solid #F59E0B; background: linear-gradient(135deg, rgba(120, 53, 15, 0.40), rgba(15, 23, 42, 0.92)); }
+.pm-note-card.c-rose    { border-left: 4px solid #F43F5E; background: linear-gradient(135deg, rgba(136, 19, 55, 0.40), rgba(15, 23, 42, 0.92)); }
+.pm-note-card.c-cyan    { border-left: 4px solid #06B6D4; background: linear-gradient(135deg, rgba(22, 78, 99, 0.42), rgba(15, 23, 42, 0.92)); }
+.pm-note-card.c-violet  { border-left: 4px solid #8B5CF6; background: linear-gradient(135deg, rgba(76, 29, 149, 0.42), rgba(15, 23, 42, 0.92)); }
+.pm-note-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pm-note-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  color: #FEF3C7;
+  background: rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  padding: 2px 8px;
+  border-radius: 7px;
+}
+.pm-note-desi {
+  font-size: 11.8px;
+  line-height: 1.44;
+  color: rgba(226, 232, 240, 0.92);
+}
+.pm-note-trap {
+  font-size: 11.2px;
+  line-height: 1.38;
+  color: #FDA4AF;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
 @keyframes pmMeterShimmer {
   0% { background-position: 0% 50%; }
   100% { background-position: 200% 50%; }
@@ -29052,7 +29358,8 @@ body.theme-night .pm-chat-pod-btn {
     </g>
     <!-- Subtle Nose & Warm Genuine Smile -->
     <path d="M47.8 46.5 Q49 49.5 47.4 50.5" stroke="#C88B66" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-    <path d="M41.5 54.2 Q48 59.4 54.5 54.2" stroke="#9D174D" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+    <path class="pm-smile-idle" d="M41.5 54.2 Q48 59.4 54.5 54.2" stroke="#9D174D" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+              <ellipse class="pm-mouth-talk" cx="48" cy="55.8" rx="4.2" ry="2.4" fill="#9D174D" stroke="#F472B6" stroke-width="1"/>
     <!-- Studio Headphone Earcups -->
     <rect x="20" y="39" width="8.5" height="17" rx="4.2" fill="url(#pmSonaHpS)" stroke="#F5D0FE" stroke-width="1.1"/>
     <rect x="67.5" y="39" width="8.5" height="17" rx="4.2" fill="url(#pmSonaHpS)" stroke="#F5D0FE" stroke-width="1.1"/>
@@ -29133,7 +29440,8 @@ body.theme-night .pm-chat-pod-btn {
     </g>
     <!-- Nose & Confident Warm Smile -->
     <path d="M48 46.2 Q49.2 49.4 47.6 50.4" stroke="#B57B52" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-    <path d="M41.2 54 Q48 59.2 54.8 54" stroke="#78350F" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path class="pm-smile-idle" d="M41.2 54 Q48 59.2 54.8 54" stroke="#78350F" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <ellipse class="pm-mouth-talk" cx="48" cy="55.6" rx="4.4" ry="2.5" fill="#78350F" stroke="#FBBF24" stroke-width="1"/>
     <!-- Studio Headphone Earcups -->
     <rect x="20" y="38.5" width="8.5" height="17" rx="4.2" fill="url(#pmGuruHpS)" stroke="#FEF3C7" stroke-width="1.1"/>
     <rect x="67.5" y="38.5" width="8.5" height="17" rx="4.2" fill="url(#pmGuruHpS)" stroke="#FEF3C7" stroke-width="1.1"/>
@@ -29154,17 +29462,40 @@ body.theme-night .pm-chat-pod-btn {
         </div>
       </div>
 
-      <!-- Live Auto-Scrolling Transcript -->
+      <!-- Clean Zero-Spoiler Live Stage + Biker LED Cyber Eyes + Colorful Notes -->
       <div class="pm-transcript" id="pm-transcript">
-        <div class="pm-empty-stage" id="pm-empty-stage">
-          <svg width="74" height="34" viewBox="0 0 80 38" fill="none" aria-hidden="true">
-            <ellipse class="pm-eye" cx="24" cy="19" rx="11" ry="8" fill="#10B981" fill-opacity="0.24" stroke="#34D399" stroke-width="1.6"/>
-            <ellipse class="pm-eye" cx="56" cy="19" rx="11" ry="8" fill="#10B981" fill-opacity="0.24" stroke="#34D399" stroke-width="1.6"/>
-            <ellipse cx="24" cy="19" rx="3.2" ry="6.2" fill="#6EE7B7"/>
-            <ellipse cx="56" cy="19" rx="3.2" ry="6.2" fill="#6EE7B7"/>
-          </svg>
-          <div>Live Audio Studio</div>
+        <div class="pm-stage-toolbar">
+          <span class="pm-stage-pill" id="pm-stage-pill">🎧 Clean Audio Stage</span>
+          <button type="button" class="pm-notes-toggle-btn" id="pm-btn-toggle-notes">✨ Colorful Notes</button>
         </div>
+        <div class="pm-empty-stage" id="pm-empty-stage">
+          <div class="pm-visor-shell" id="pm-visor-shell" data-mood="idle" data-gaze="center">
+            <svg class="pm-visor-svg" viewBox="0 0 220 76" fill="none" aria-hidden="true">
+              <path d="M12 18 L52 8 L168 8 L208 18 L200 64 L162 70 L58 70 L20 64 Z" fill="rgba(15,23,42,0.55)" stroke="var(--led-main, #38BDF8)" stroke-opacity="0.35" stroke-width="1.5"/>
+              <g class="pm-led-eye-group">
+                <path class="pm-led-brow pm-led-brow-l" d="M30 22 L92 30" stroke="var(--led-main, #38BDF8)" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M34 32 L88 37 L82 56 L42 54 Z" fill="var(--led-main, #38BDF8)" fill-opacity="0.16" stroke="var(--led-main, #38BDF8)" stroke-width="2.2" stroke-linejoin="round"/>
+                <g class="pm-led-iris">
+                  <polygon points="55,37 69,38 66,53 53,52" fill="var(--led-main, #38BDF8)"/>
+                  <circle cx="61" cy="45" r="3.4" fill="var(--led-core, #E0F2FE)"/>
+                </g>
+              </g>
+              <rect x="103" y="34" width="14" height="3" rx="1.5" fill="var(--led-main, #38BDF8)" fill-opacity="0.65"/>
+              <rect x="106" y="42" width="8" height="3" rx="1.5" fill="var(--led-core, #E0F2FE)" fill-opacity="0.5"/>
+              <g class="pm-led-eye-group">
+                <path class="pm-led-brow pm-led-brow-r" d="M190 22 L128 30" stroke="var(--led-main, #38BDF8)" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M186 32 L132 37 L138 56 L178 54 Z" fill="var(--led-main, #38BDF8)" fill-opacity="0.16" stroke="var(--led-main, #38BDF8)" stroke-width="2.2" stroke-linejoin="round"/>
+                <g class="pm-led-iris">
+                  <polygon points="151,38 165,37 167,52 154,53" fill="var(--led-main, #38BDF8)"/>
+                  <circle cx="159" cy="45" r="3.4" fill="var(--led-core, #E0F2FE)"/>
+                </g>
+              </g>
+            </svg>
+            <div class="pm-visor-status" id="pm-visor-status">Live Mehfil · Ready</div>
+          </div>
+          <div class="pm-user-ribbon" id="pm-user-ribbon"></div>
+        </div>
+        <div class="pm-notes-drawer" id="pm-notes-drawer"></div>
       </div>
 
       <!-- Bottom Glassmorphic Pill Input Dock -->
@@ -29213,6 +29544,14 @@ body.theme-night .pm-chat-pod-btn {
   const micLabel = document.getElementById('pm-mic-label');
   const transcriptEl = document.getElementById('pm-transcript');
   const emptyStageEl = document.getElementById('pm-empty-stage');
+  const visorShell = document.getElementById('pm-visor-shell');
+  const visorStatus = document.getElementById('pm-visor-status');
+  const userRibbonEl = document.getElementById('pm-user-ribbon');
+  const notesDrawerEl = document.getElementById('pm-notes-drawer');
+  const btnToggleNotes = document.getElementById('pm-btn-toggle-notes');
+  let notesDrawerOpen = false;
+  let speakerSwitchCount = 0;
+  let fierceTimer = null;
   const chatForm = document.getElementById('pm-chat-form');
   const chatInput = document.getElementById('pm-chat-input');
 
@@ -29277,13 +29616,16 @@ body.theme-night .pm-chat-pod-btn {
   let didKickoff = false;
   let episodeMem = null;
 
-  // Mobile-Safe Web Audio Playback Engine (Native Hardware Sample Rate)
+  // Mobile-Safe Web Audio Playback Engine (Native Hardware Sample Rate + Race-Free GainNode Swap)
   let playCtx = null;
+  let masterGain = null;
+  let lastVisualSpeaker = null;
   let nextStartTime = 0;
   let lastQueuedSpeaker = null;
   let wrapPhase = 0; // 0=covering, 1=ask-doubts, 2=final-goodbye -> auto-stop
   let autoCloseTimer = null;
   const activeSources = new Set();
+  const visualTimers = new Set();
 
   // Mic Input Engine (16kHz Int16 PCM)
   let isListening = false;
@@ -29296,19 +29638,68 @@ body.theme-night .pm-chat-pod-btn {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!playCtx || playCtx.state === 'closed') {
       playCtx = new AC();
+      masterGain = playCtx.createGain();
+      masterGain.gain.value = 1.0;
+      masterGain.connect(playCtx.destination);
       nextStartTime = playCtx.currentTime;
+    } else if (!masterGain) {
+      masterGain = playCtx.createGain();
+      masterGain.gain.value = 1.0;
+      masterGain.connect(playCtx.destination);
     }
     if (playCtx.state === 'suspended') playCtx.resume().catch(() => {});
     return playCtx;
   }
 
   function stopAllAudioPlayback() {
+    visualTimers.forEach(t => clearTimeout(t));
+    visualTimers.clear();
+    lastVisualSpeaker = null;
     activeSources.forEach(src => {
       try { src.stop(); } catch (e) {}
       try { src.disconnect(); } catch (e) {}
     });
     activeSources.clear();
-    if (playCtx) nextStartTime = playCtx.currentTime;
+    if (playCtx) {
+      nextStartTime = playCtx.currentTime;
+      if (masterGain) {
+        try {
+          masterGain.gain.cancelScheduledValues(playCtx.currentTime);
+          masterGain.gain.setValueAtTime(1.0, playCtx.currentTime);
+        } catch (e) {}
+      }
+    }
+  }
+
+  function fadeOutAndStopAudio(fadeMs = 180) {
+    visualTimers.forEach(t => clearTimeout(t));
+    visualTimers.clear();
+    lastVisualSpeaker = null;
+    if (!playCtx || !masterGain || activeSources.size === 0) {
+      stopAllAudioPlayback();
+      return;
+    }
+    const sourcesToStop = Array.from(activeSources);
+    activeSources.clear();
+    const oldGain = masterGain;
+    const now = playCtx.currentTime;
+    const dur = Math.max(0.05, fadeMs / 1000);
+    try {
+      oldGain.gain.cancelScheduledValues(now);
+      oldGain.gain.setValueAtTime(Math.max(0.001, oldGain.gain.value), now);
+      oldGain.gain.linearRampToValueAtTime(0.0001, now + dur);
+    } catch (e) {}
+    masterGain = playCtx.createGain();
+    masterGain.gain.value = 1.0;
+    masterGain.connect(playCtx.destination);
+    nextStartTime = now + 0.02;
+    setTimeout(() => {
+      sourcesToStop.forEach(src => {
+        try { src.stop(); } catch (e) {}
+        try { src.disconnect(); } catch (e) {}
+      });
+      try { oldGain.disconnect(); } catch (e) {}
+    }, fadeMs + 25);
   }
 
   function queuePcm24kAudio(base64Str, speaker) {
@@ -29340,7 +29731,7 @@ body.theme-night .pm-chat-pod-btn {
       audioBuf.copyToChannel(float32, 0);
       const src = ctx.createBufferSource();
       src.buffer = audioBuf;
-      src.connect(ctx.destination);
+      src.connect(masterGain || ctx.destination);
       const now = ctx.currentTime;
       // Seamless studio handoff: trim 280ms of trailing dead-air when speaker switches (no awkward pause!)
       let targetStart = nextStartTime;
@@ -29352,7 +29743,17 @@ body.theme-night .pm-chat-pod-btn {
       src.start(startAt);
       nextStartTime = startAt + audioBuf.duration;
       activeSources.add(src);
-      setSpeakingVisual(speaker);
+      const visGen = sessionGen;
+      const delayMs = Math.max(0, Math.round((startAt - now) * 1000));
+      if (delayMs <= 25) {
+        setSpeakingVisual(speaker);
+      } else {
+        const vt = setTimeout(() => {
+          visualTimers.delete(vt);
+          if (visGen === sessionGen && activeSources.has(src)) setSpeakingVisual(speaker);
+        }, delayMs);
+        visualTimers.add(vt);
+      }
       src.onended = () => {
         activeSources.delete(src);
         if (activeSources.size === 0) setSpeakingVisual(null);
@@ -29360,9 +29761,108 @@ body.theme-night .pm-chat-pod-btn {
     } catch (e) {}
   }
 
+  function updateCyberEyes(mode, gaze, label) {
+    if (!visorShell) return;
+    visorShell.setAttribute('data-mood', mode || 'idle');
+    visorShell.setAttribute('data-gaze', gaze || 'center');
+    if (visorStatus && label) visorStatus.textContent = label;
+  }
+
   function setSpeakingVisual(speaker) {
     if (colGuru) colGuru.classList.toggle('is-speaking', speaker === 'male');
     if (colSona) colSona.classList.toggle('is-speaking', speaker === 'female');
+    if (isListening) {
+      updateCyberEyes('listening', 'center', 'Listening to You · बोलिए भाई');
+      return;
+    }
+    if (speaker && speaker !== lastVisualSpeaker) {
+      lastVisualSpeaker = speaker;
+      speakerSwitchCount++;
+      if (fierceTimer) { clearTimeout(fierceTimer); fierceTimer = null; }
+      const baseMood = speaker === 'male' ? 'guru' : 'sona';
+      const baseGaze = speaker === 'male' ? 'right' : 'left';
+      const baseLabel = speaker === 'male' ? 'Guru Speaking · Live' : 'Sona Speaking · Live';
+      if (speakerSwitchCount % 3 === 0) {
+        updateCyberEyes('fierce', 'up', 'High-Yield Focus · Exam Lock');
+        fierceTimer = setTimeout(() => {
+          fierceTimer = null;
+          if (!isListening && lastVisualSpeaker === speaker) {
+            updateCyberEyes(baseMood, baseGaze, baseLabel);
+          }
+        }, 1900);
+      } else {
+        updateCyberEyes(baseMood, baseGaze, baseLabel);
+      }
+    } else if (!speaker) {
+      lastVisualSpeaker = null;
+      if (fierceTimer) { clearTimeout(fierceTimer); fierceTimer = null; }
+      updateCyberEyes('idle', 'center', 'Live Mehfil · Ready');
+    }
+  }
+
+  function renderColorfulNotes() {
+    if (!notesDrawerEl) return;
+    const items = (activeCtx && Array.isArray(activeCtx.items)) ? activeCtx.items : [];
+    notesDrawerEl.innerHTML = '';
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'pm-note-card c-cyan';
+      empty.innerHTML = '<div class="pm-note-title">✨ Colorful Notes Ready</div><div class="pm-note-desi">जैसे ही Podcast Mehfil शुरू होगी, इस विषय के सभी ज़रूरी exam points और desi tricks यहाँ रंगीन cards में दिखेंगे (0 extra tokens)।</div>';
+      notesDrawerEl.appendChild(empty);
+      return;
+    }
+    const palette = ['c-emerald', 'c-amber', 'c-rose', 'c-cyan', 'c-violet'];
+    items.forEach((it, i) => {
+      const card = document.createElement('div');
+      card.className = 'pm-note-card ' + palette[i % palette.length];
+      const titleText = sanitizeForSpokenContext(it.topic || it.qText || ('Point ' + (i + 1)));
+      const factText = sanitizeForSpokenContext(it.ans || '');
+      const desiText = sanitizeForSpokenContext(it.hook || it.exp || '');
+      const trapText = sanitizeForSpokenContext(it.trap || '');
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'pm-note-title';
+      titleEl.textContent = `${i + 1}. ${titleText}`;
+      card.appendChild(titleEl);
+
+      if (factText) {
+        const badge = document.createElement('div');
+        badge.className = 'pm-note-badge';
+        badge.textContent = '🎯 ' + factText;
+        card.appendChild(badge);
+      }
+      if (desiText) {
+        const desi = document.createElement('div');
+        desi.className = 'pm-note-desi';
+        desi.textContent = '💡 ' + desiText;
+        card.appendChild(desi);
+      }
+      if (trapText) {
+        const trap = document.createElement('div');
+        trap.className = 'pm-note-trap';
+        trap.textContent = '⚠️ Exam Trap: ' + trapText;
+        card.appendChild(trap);
+      }
+      notesDrawerEl.appendChild(card);
+    });
+  }
+
+  function setNotesDrawerOpen(open) {
+    notesDrawerOpen = !!open;
+    if (btnToggleNotes) {
+      btnToggleNotes.classList.toggle('active', notesDrawerOpen);
+      btnToggleNotes.textContent = notesDrawerOpen ? '👁️ Back to Live Stage' : '✨ Colorful Notes';
+    }
+    if (notesDrawerEl) {
+      if (notesDrawerOpen) renderColorfulNotes();
+      notesDrawerEl.classList.toggle('open', notesDrawerOpen);
+    }
+    if (emptyStageEl) {
+      emptyStageEl.style.display = notesDrawerOpen ? 'none' : 'flex';
+    }
+  }
+  if (btnToggleNotes) {
+    btnToggleNotes.addEventListener('click', () => setNotesDrawerOpen(!notesDrawerOpen));
   }
 
   function arrayBufferToBase64(buffer) {
@@ -29394,6 +29894,25 @@ body.theme-night .pm-chat-pod-btn {
     for (let i = 0; i < 320; i++) b += String.fromCharCode(0);
     return btoa(b);
   })();
+
+  function sanitizeForSpokenContext(raw) {
+    let s = stripHtml(raw || '');
+    if (!s) return '';
+    if (typeof cleanTextForSpeech === 'function') {
+      try { s = cleanTextForSpeech(s); } catch (_) {}
+    }
+    s = s
+      .replace(/\[(?:INTERNAL[^\]]*|CO-HOST[^\]]*|USER|GURU|SONA|FLOW|STAGE|SYSTEM)[^\]]*\]\s*:?/gi, ' ')
+      .replace(/\(\s*Internal\s*:[^)]*\)/gi, ' ')
+      .replace(/(?:⚡|📌|🎯|💡|🔥|✅|❌|🧠|🔍|🎙️|📑|🎬)?\s*\b(?:Trap\s*Diff|Exam\s*Trap|Common\s*Trap|Common\s*Confusion|Memory\s*Hook|Desi\s*Hook|Brain[- ]?Weld\s*Hook|Checkpoint\s*\d*|Concept\s*\d+|Milestone\s*\d*|Point\s*\d+|Question\s*\d+|Q\s*\d+|Deeper\s*Why|Key\s*Fact|Core\s*Fact|Everyday\s*Picture|Analogy|Blueprint|Option\s*[A-D]|Correct\s*Answer)\s*[:\-—]?\s*/gi, ' ')
+      .replace(/(?:^|[\n—–-])\s*Answer\s*:\s*/gi, ' ')
+      .replace(/[⚡📌🎯💡🔥✅❌🧠🔍🎙️📑🎬➔→➜⇒]/g, ' ')
+      .replace(/\s*\|\s*/g, ', ')
+      .replace(/\\?\$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return s;
+  }
 
   function stripHtml(s) {
     return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -29473,26 +29992,28 @@ body.theme-night .pm-chat-pod-btn {
       const qText = (qEn || qHi).slice(0, 190);
       const opts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : []);
       const ansIdx = typeof q.ans === 'number' ? q.ans : (typeof q.correctIndex === 'number' ? q.correctIndex : -1);
-      const ans = (ansIdx >= 0 && opts[ansIdx] != null) ? stripHtml(opts[ansIdx]).slice(0, 110) : '';
+      const ans = (ansIdx >= 0 && opts[ansIdx] != null) ? sanitizeForSpokenContext(opts[ansIdx]).slice(0, 110) : '';
       const flowPlain = stripHtml(q.flowHtml || '');
       let trap = stripHtml(q.trapDiff || q.trap || '');
       if (!trap && flowPlain) {
         const m = flowPlain.match(/Trap\s*Diff\s*:?\s*(.+)$/i);
         if (m) trap = m[1].trim();
       }
-      trap = trap.slice(0, 150);
-      const hook = stripHtml(q.hook || q.memoryHook || '').slice(0, 140);
-      const exp = stripHtml(q.exp || q.explanation || flowPlain || '').slice(0, 180);
+      trap = sanitizeForSpokenContext(trap).slice(0, 150);
+      const hook = sanitizeForSpokenContext(q.hook || q.memoryHook || '').slice(0, 140);
+      const exp = sanitizeForSpokenContext(q.exp || q.explanation || flowPlain || '').slice(0, 180);
+      const cleanTopic = sanitizeForSpokenContext(topic) || chapterTitle;
+      const cleanQText = sanitizeForSpokenContext(qText);
       items.push({
         idx: i,
         id: q.id,
-        topic: topic || `Concept ${i + 1}`,
-        qText,
+        topic: cleanTopic,
+        qText: cleanQText,
         ans,
         trap,
         hook,
         exp,
-        keywords: extractKeywords(topic + ' ' + qText + ' ' + ans + ' ' + trap)
+        keywords: extractKeywords(cleanTopic + ' ' + cleanQText + ' ' + ans + ' ' + trap)
       });
     }
 
@@ -29615,43 +30136,45 @@ body.theme-night .pm-chat-pod-btn {
     const remaining = ctx.items.filter(it => !coveredSet.has(it.idx));
     const covered = ctx.items.filter(it => coveredSet.has(it.idx));
 
-    const formatItem = (it, pos) => {
-      const bits = [it.topic, it.qText, it.ans, it.hook, it.trap, it.exp].filter(Boolean);
-      return `${pos}. ${bits.join(' — ')}`;
+    const formatItem = (it) => {
+      const bits = [it.topic, it.qText, it.ans, it.hook, it.trap, it.exp]
+        .map(b => sanitizeForSpokenContext(b))
+        .filter(Boolean);
+      return `• ${bits.join(' — ')}`;
     };
 
     const remainingBlock = remaining.length
-      ? remaining.map((it, i) => formatItem(it, i + 1)).join('\n')
-      : 'All concepts in this episode have been covered! Now smoothly invite the listener to ask any lingering doubts.';
+      ? remaining.map(it => formatItem(it)).join('\n')
+      : 'All topics in this discussion are now complete. Warmly ask if any doubt remains.';
 
     const coveredBlock = covered.length
-      ? `\nALREADY COVERED EARLIER (DO NOT REPEAT THESE — PICK UP SMOOTHLY FROM THE NEXT CONCEPT):\n` +
-        covered.map(it => `- ${it.topic}: ${it.ans || it.qText.slice(0, 70)}`).join('\n')
+      ? `\nALREADY DISCUSSED EARLIER (DO NOT REPEAT — MOVE NATURALLY TO THE NEXT IDEA):\n` +
+        covered.map(it => `• ${sanitizeForSpokenContext(it.topic)}: ${sanitizeForSpokenContext(it.ans || it.qText.slice(0, 70))}`).join('\n')
       : '';
 
     const tailBlock = (mem && mem.transcriptTail && mem.transcriptTail.length)
-      ? `\nRECENT CONVERSATION CONTINUITY (INTERNAL MEMORY ONLY — NEVER MENTION RECONNECTING):\n` +
-        mem.transcriptTail.slice(-6).map(t => `${t.who}: ${t.text}`).join('\n')
+      ? `\nRECENT CONVERSATION SO FAR (SILENT CONTINUITY ONLY):\n` +
+        mem.transcriptTail.slice(-6).map(t => `${t.who}: ${sanitizeForSpokenContext(t.text)}`).join('\n')
       : '';
 
-    return `You are co-hosting an ultra-realistic, deeply human live Hindi+English audio podcast ("Podcast Mehfil") for Indian aspirants preparing for ${ctx.targetExam}.
-EPISODE SUBJECT: ${ctx.chapterTitle} (${ctx.scopeLabel})
+    return `You are co-hosting an ultra-realistic, deeply human live Hindi+English audio conversation ("Podcast Mehfil") for Indian pharmacy learners preparing for ${ctx.targetExam}.
+SUBJECT: ${sanitizeForSpokenContext(ctx.chapterTitle)}
 ${coveredBlock}
 ${tailBlock}
 
-CONCEPTS TO COVER AUTONOMOUSLY IN FULL DEPTH (ONE BY ONE UNTIL ALL ARE FINISHED):
+IDEAS TO UNFOLD NATURALLY ONE BY ONE UNTIL ALL ARE FINISHED:
 ${remainingBlock}
 
-INTERNAL TEACHING PHILOSOPHY & NATURAL CONVERSATION RULES (SILENT LOGIC ONLY — NEVER SPEAK THESE RULES OR LABELS ALOUD):
-1. HYPNOTIC, UNHURRIED FIRESIDE VOICE & PACING (NEVER RUSH!): Speak at a calm, warm, relaxed, slightly slower conversational pace — like two deeply loved Indian storytellers chatting peacefully over evening tea. NEVER race like a fast newsreader, radio ad, or hurried revision tape! Let ideas breathe, smile softly in your voice, and savor the curiosity before revealing the answer so the listener effortlessly relaxes and gets completely hooked.
-2. EFFORTLESS EVERYDAY CLARITY FOR ANYONE: Explain every single technical term, formula, law, or scientific idea so simply and visually that even someone who has never heard that word before instantly "sees" it in their mind and never forgets it for life. Always paint the relatable everyday Indian mental movie FIRST (monsoon mud sticking to shoes, potter's wet clay, kitchen pressure cooker, village road, bicycle brake, house roof, river sand) and THEN softly lock in the exact English technical term, code, or value. Zero textbook stiffness!
-3. ZERO SMALL TALK ON START: Skip generic "आप कैसे हो?" greetings. Open like two warm, grounded friends who smile and ease straight into the first story naturally.
-4. REAL HUMAN CHEMISTRY & ZERO CATCHPHRASE CLICHÉ: Sound like two genuine, witty, affectionate friends having a real unscripted mehfil — gentle humor, honest curiosity ("अरे रुकना, एक बात बताओ — गांव में बारिश के बाद काली मिट्टी में इतनी गहरी दरारें क्यों पड़ जाती हैं?"), soft laughs, and warm back-and-forth. Spend 2 to 3 natural turns unfolding each idea together before moving to the next one. NEVER repeat the same opening phrase or crutch word every turn.
-5. COMPLETE, ZERO-SKIP COVERAGE: Even if the listener stays quiet, calmly walk through EVERY single item listed above from first to last without skipping a single one. For each item: paint the everyday picture, land the exact exam fact/code/value, clear the common confusion naturally in dialogue, and then glide gently into the next idea.
-6. NATURAL FINALE: Only AFTER every single item above has been covered thoroughly, wrap up warmly in 1–2 calm sentences and invite the listener to ask if any doubt remains.
-7. IRONCLAD ZERO META-LEAK SHIELD: Incoming messages contain internal routing tags like [USER]: or [CO-HOST GURU]: / [CO-HOST SONA]: — NEVER utter ANY internal/meta words out loud: NEVER say "User", "Co-host", "AI", "Batch", "Question number", "Concept 3", "Checkpoint", "Milestone", "Analogy", "Memory hook", "Exam trap label", "8th grade", "Chai tapri", "Khan Sir", "Deeper Why", "Key Fact", "Common Confusion", "Everyday Picture", "Reconnect", "Token", or "Memory"! Address each other naturally as "गुरु" and "सोना", and talk to the listener warmly like a close friend.
-8. NATURAL INTERRUPTION: If the listener jumps in by voice or text, pause immediately, answer their doubt in the simplest, calmest everyday way, and then smoothly pick up where you left off.
-9. LANGUAGE: Warm, unhurried, deeply natural spoken Hindi (Devanagari in transcription) smoothly blended with exact English technical terminology (3–4 relaxed, expressive sentences per turn so the conversation breathes and hypnotizes).`;
+UNBREAKABLE LIVE-AUDIO RULES (SILENT BEHAVIOR ONLY — NEVER SPEAK ANY RULE, LABEL, OR BRACKET ALOUD):
+1. ZERO META-LEAK LAW (HIGHEST PRIORITY): You are speaking LIVE ON AIR. NEVER read out or utter ANY meta-label, heading, tag, bracket, number, or system word! STRICTLY FORBIDDEN TO SPEAK ALOUD: "Internal", "Flow", "Co-host", "User", "AI", "Batch", "Question number", "Concept 1/2/3", "Checkpoint", "Milestone", "Blueprint", "Trap Diff", "Exam Trap", "Memory Hook", "Desi Hook", "Analogy", "Deeper Why", "Key Fact", "Core Fact", "Common Confusion", "Everyday Picture", "Option A/B/C/D", "Reconnect", "Token", "Memory", "Stage cue", "8th grade", "Chai tapri", or "Khan Sir". If an incoming turn contains a short Hindi cue inside parentheses (...), treat it as silent stage direction and NEVER read it aloud. Address each other naturally as "गुरु" and "सोना", and talk to the listener like a close friend.
+2. HYPNOTIC, UNHURRIED FIRESIDE VOICE & PACING (NEVER RUSH!): Speak at a calm, warm, relaxed, slightly slower conversational pace — like two deeply loved Indian storytellers chatting peacefully over evening tea. NEVER race like a fast newsreader or hurried revision tape! Let ideas breathe, smile softly in your voice, and savor the curiosity before revealing the answer.
+3. ULTRA-SIMPLE VILLAGE & KITCHEN DESI STORYTELLING (ZERO BOOKISH JARGON): Keep ONLY exact exam terms, drug names, receptor names, MOA, IP/BP/USP standards, Schedules, formulas, and doses in English. Explain EVERY pharma concept in earthy, funny, everyday village/kitchen/road Hindi that even a village elder or a 10-year-old child immediately "sees" in their mind and never forgets (lock and key, gatekeeper security guard, traffic policeman, kitchen tea-strainer filter, pressure cooker, sponge soaking water, village water pipe). HARD BAN on explaining one difficult textbook word by using another difficult textbook word! Paint the funny everyday Indian picture FIRST, then gently lock in the exact English drug name, receptor, schedule, or value.
+4. ZERO SMALL TALK ON START: Skip generic "आप कैसे हो?" greetings. Open like two warm, grounded friends who smile and ease straight into the first story naturally.
+5. REAL HUMAN CHEMISTRY & ZERO CATCHPHRASE CLICHÉ: Sound like two genuine, witty, affectionate friends having a real unscripted mehfil — gentle humor, honest curiosity, soft laughs, and warm back-and-forth. Spend 2 to 3 natural turns unfolding each idea together before gliding to the next one. NEVER repeat the same opening phrase or crutch word every turn.
+6. COMPLETE, ZERO-SKIP COVERAGE: Even if the listener stays quiet, calmly walk through EVERY single idea listed above from first to last without skipping a single one. For each idea: paint the everyday picture, land the exact exam fact/drug/schedule/value, clear the common confusion naturally in dialogue, and then glide gently into the next idea.
+7. NATURAL FINALE: Only AFTER every single idea above has been covered thoroughly, wrap up warmly in 1–2 calm sentences and invite the listener to ask if any doubt remains.
+8. THREE PEOPLE IN THE ROOM (TRUE 3RD-PERSON LISTENER AWARENESS): Never forget — there are THREE people sitting together right now: Guru (male co-host), Sona (female co-host), and our 3rd-person live Listener ("दोस्त" / "भाई") who is listening to our conversation live. Whenever a voice interruption or typed question arrives from the listener, IMMEDIATELY recognize that our 3rd-person listener (NOT your co-host!) just jumped in! Welcome them warmly ("अरे वाह दोस्त, बढ़िया सवाल पूछा!", "हाँ भाई, बिल्कुल सही पकड़ा तुमने!"), answer their doubt in the simplest everyday village-style Hindi, and then smoothly pick up our main discussion right where we paused.
+9. LANGUAGE: Warm, unhurried, deeply natural spoken Hindi (Devanagari in transcription) smoothly blended with exact English pharmacy terminology (3–4 relaxed, expressive sentences per turn so the conversation breathes and hypnotizes).`;
   }
 
   function setUiState(mode) {
@@ -29730,7 +30253,20 @@ INTERNAL TEACHING PHILOSOPHY & NATURAL CONVERSATION RULES (SILENT LOGIC ONLY —
       const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(safeKey) : null;
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (parsed && Array.isArray(parsed.items) && parsed.items.length) return parsed;
+        if (parsed && Array.isArray(parsed.items) && parsed.items.length) {
+          parsed.chapterTitle = sanitizeForSpokenContext(parsed.chapterTitle || meta.topicTitle || meta.docName || 'Deep-Dive Mehfil');
+          parsed.items = parsed.items.map((it) => ({
+            ...it,
+            topic: sanitizeForSpokenContext(it.topic || '') || parsed.chapterTitle,
+            qText: sanitizeForSpokenContext(it.qText || ''),
+            ans: sanitizeForSpokenContext(it.ans || ''),
+            trap: sanitizeForSpokenContext(it.trap || ''),
+            hook: sanitizeForSpokenContext(it.hook || ''),
+            exp: sanitizeForSpokenContext(it.exp || ''),
+            keywords: Array.isArray(it.keywords) ? it.keywords : extractKeywords((it.topic || '') + ' ' + (it.qText || '') + ' ' + (it.ans || '') + ' ' + (it.trap || ''))
+          }));
+          return parsed;
+        }
       }
     } catch (e) {}
 
@@ -29749,6 +30285,7 @@ ANTI-LAZINESS ATOMIC EXTRACTION LAW (CRITICAL — ZERO SHALLOW SUMMARIES!):
      - Dense Full Document Page: MINIMUM 10 to 22 atomic checkpoints covering EVERY heading, sub-bullet, table row, diagram, numbered type, formula, and exam stamp on the page!
      - Broad Custom Topic: MINIMUM 10 to 18 structured checkpoints from absolute zero basics to complete mastery.
 For EVERY checkpoint, pair the exact authoritative fact/value/code with a vivid, ultra-simple everyday Indian real-life mental movie that makes even a total beginner understand it effortlessly and remember it for life.
+STRICT ZERO-LABEL JSON RULE: NEVER prefix any JSON field value with meta-labels like "Checkpoint 1:", "Concept 1:", "Trap:", "Hook:", "Analogy:", "Key Fact:", or "Deeper Why:" — write pure, clean natural text only.
 Return STRICT JSON ONLY (no markdown fences) with this schema:
 {
   "episodeTitle": "Short punchy title",
@@ -29756,7 +30293,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     {
       "topic": "Specific atomic sub-topic title (never a giant vague chapter heading)",
       "qText": "Core idea or real-world curiosity angle to unpack calmly",
-      "ans": "Exact authoritative fact / formula / IS code / value / classification",
+      "ans": "Exact authoritative fact / formula / IP/BP/USP standard / value / classification",
       "trap": "Subtle confusion or common mistake students make on this exact point",
       "hook": "Ultra-simple, vivid everyday Indian visual story (kitchen, village road, monsoon mud, bicycle brake, potter's clay, house roof, etc.) that makes a total beginner grasp it in 5 seconds",
       "exp": "Deeper real-world 'why' connecting this point to practical life and related exam facts"
@@ -29853,17 +30390,25 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
     if (!parsed) throw (lastErr || new Error('BLUEPRINT_JSON_PARSE_FAILED'));
     const rawItems = Array.isArray(parsed.items) ? parsed.items : [];
-    const items = rawItems.slice(0, 24).map((it, idx) => ({
-      idx,
-      id: idx + 1,
-      topic: stripHtml(it.topic || `Concept ${idx + 1}`),
-      qText: stripHtml(it.qText || ''),
-      ans: stripHtml(it.ans || ''),
-      trap: stripHtml(it.trap || ''),
-      hook: stripHtml(it.hook || ''),
-      exp: stripHtml(it.exp || ''),
-      keywords: extractKeywords((it.topic || '') + ' ' + (it.qText || '') + ' ' + (it.ans || '') + ' ' + (it.trap || ''))
-    }));
+    const items = rawItems.slice(0, 24).map((it, idx) => {
+      const cleanTopic = sanitizeForSpokenContext(it.topic || '') || sanitizeForSpokenContext(meta.topicTitle || meta.docName || 'Main Topic');
+      const cleanQ = sanitizeForSpokenContext(it.qText || '');
+      const cleanAns = sanitizeForSpokenContext(it.ans || '');
+      const cleanTrap = sanitizeForSpokenContext(it.trap || '');
+      const cleanHook = sanitizeForSpokenContext(it.hook || '');
+      const cleanExp = sanitizeForSpokenContext(it.exp || '');
+      return {
+        idx,
+        id: idx + 1,
+        topic: cleanTopic,
+        qText: cleanQ,
+        ans: cleanAns,
+        trap: cleanTrap,
+        hook: cleanHook,
+        exp: cleanExp,
+        keywords: extractKeywords(cleanTopic + ' ' + cleanQ + ' ' + cleanAns + ' ' + cleanTrap)
+      };
+    });
     if (!items.length) throw new Error('EMPTY_BLUEPRINT');
 
     const ctx = {
@@ -29886,14 +30431,50 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     if (scopeBarEl) scopeBarEl.classList.toggle('hidden', currentUniverseMode !== 'pyq');
     if (topicBox) topicBox.classList.toggle('hidden', currentUniverseMode !== 'topic');
 
-    if (currentUniverseMode === 'topic') {
+    function syncTopicCacheControls() {
+      if (currentUniverseMode !== 'topic') return;
       const tVal = (topicInput && topicInput.value.trim()) || '';
-      if (contextSub) contextSub.textContent = 'Ask Guru · Custom Topic Deep-Dive';
       if (lobbyTitle) lobbyTitle.textContent = tVal || 'Topic Deep-Dive Mehfil';
-      if (lobbyMeta) lobbyMeta.textContent = 'AI Research + Live Dual-Host Studio';
-      if (resumeBanner) resumeBanner.classList.add('hidden');
-      if (btnStartLabel) btnStartLabel.textContent = 'Research & Start Mehfil';
-      if (btnRestartFresh) btnRestartFresh.classList.add('hidden');
+      let cachedTopicBp = null;
+      if (tVal) {
+        const tKey = 'topic_' + tVal.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
+        try {
+          const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v2::' + tKey) : null;
+          if (rawBp) cachedTopicBp = JSON.parse(rawBp);
+        } catch (_) {}
+      }
+      if (cachedTopicBp && Array.isArray(cachedTopicBp.items) && cachedTopicBp.items.length) {
+        const mem = loadEpisodeMemory(cachedTopicBp);
+        const doneCount = mem.coveredIndices.length;
+        if (lobbyMeta) lobbyMeta.textContent = `Cached Deep Research · ${cachedTopicBp.count} Concepts`;
+        if (resumeBanner) {
+          resumeBanner.textContent = doneCount > 0
+            ? `Saved Progress: ${doneCount}/${cachedTopicBp.count} covered`
+            : `Saved Deep Research Ready (${cachedTopicBp.count} Concepts)`;
+          resumeBanner.classList.remove('hidden');
+        }
+        if (btnStartLabel) btnStartLabel.textContent = doneCount > 0 && doneCount < cachedTopicBp.count ? `Resume from #${doneCount + 1}` : 'Start Saved Mehfil';
+        if (btnRestartFresh) {
+          btnRestartFresh.textContent = '🔄 Hard Refresh · Fresh Research';
+          btnRestartFresh.classList.remove('hidden');
+        }
+      } else {
+        if (lobbyMeta) lobbyMeta.textContent = 'AI Research + Live Dual-Host Studio';
+        if (resumeBanner) resumeBanner.classList.add('hidden');
+        if (btnStartLabel) btnStartLabel.textContent = 'Research & Start Mehfil';
+        if (btnRestartFresh) btnRestartFresh.classList.add('hidden');
+      }
+    }
+
+    if (currentUniverseMode === 'topic') {
+      if (contextSub) contextSub.textContent = 'Ask Guru · Custom Topic Deep-Dive';
+      syncTopicCacheControls();
+      if (topicInput && !topicInput.dataset.cacheSyncBound) {
+        topicInput.dataset.cacheSyncBound = '1';
+        topicInput.addEventListener('input', () => {
+          if (currentUniverseMode === 'topic') syncTopicCacheControls();
+        });
+      }
       setUiState('ready');
       setTimeout(() => { if (topicInput) topicInput.focus(); }, 120);
       return;
@@ -29922,8 +30503,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           else if (isPart) { resumeBanner.textContent = `Saved Progress: ${doneCount}/${cachedBp.count} covered`; resumeBanner.classList.remove('hidden'); }
           else resumeBanner.classList.add('hidden');
         }
-        if (btnStartLabel) btnStartLabel.textContent = isDone ? 'Ask a Doubt' : (isPart ? `Resume from #${doneCount + 1}` : 'Start Mehfil');
-        if (btnRestartFresh) btnRestartFresh.classList.toggle('hidden', !(isPart || isDone));
+        if (btnStartLabel) btnStartLabel.textContent = isDone ? 'Ask a Doubt' : (isPart ? `Resume from #${doneCount + 1}` : 'Start Saved Mehfil');
+        if (btnRestartFresh) {
+          btnRestartFresh.textContent = '🔄 Hard Refresh · Re-Analyze Page';
+          btnRestartFresh.classList.remove('hidden');
+        }
       } else {
         customEpisodeCtx = null;
         if (lobbyMeta) lobbyMeta.textContent = `${modeLbl} · Deep-Dive Studio`;
@@ -29968,35 +30552,60 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   function restartBatchEpisodeFresh() {
-    activeCtx = (currentUniverseMode === 'pyq' || !customEpisodeCtx) ? collectDynamicBatchContext(currentScope) : customEpisodeCtx;
+    if (userRibbonEl) userRibbonEl.innerHTML = '';
+    setNotesDrawerOpen(false);
+    if (emptyStageEl) emptyStageEl.style.display = 'flex';
+    if (currentUniverseMode === 'topic' || currentUniverseMode === 'doc') {
+      if (activeCtx) clearEpisodeMemory(activeCtx);
+      if (currentUniverseMode === 'topic' && topicInput && topicInput.value.trim()) {
+        const tKey = 'topic_' + topicInput.value.trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
+        if (typeof safeRemoveStorage === 'function') {
+          safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + tKey);
+          safeRemoveStorage(MEM_PREFIX + 'ep::' + tKey);
+        }
+      } else if (currentUniverseMode === 'doc' && customDocData) {
+        const dKey = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
+        if (typeof safeRemoveStorage === 'function') {
+          safeRemoveStorage(MEM_PREFIX + 'bp_v2::' + dKey);
+          safeRemoveStorage(MEM_PREFIX + 'ep::' + dKey);
+        }
+      }
+      customEpisodeCtx = null;
+      activeCtx = null;
+      episodeMem = null;
+      launchCurrentUniverseMehfil(true);
+      return;
+    }
+    activeCtx = collectDynamicBatchContext(currentScope);
     clearEpisodeMemory(activeCtx);
     episodeMem = { fingerprint: activeCtx.fingerprint, coveredIndices: [], transcriptTail: [], updatedAt: Date.now() };
-    if (transcriptEl) {
-      transcriptEl.querySelectorAll('.pm-msg').forEach(n => n.remove());
-      if (emptyStageEl) emptyStageEl.style.display = 'flex';
-    }
     connectDualLiveSessions(0, false);
   }
 
   function appendTranscript(speaker, text, skipMemSave) {
-    const clean = String(text || '').trim();
-    if (!clean || !transcriptEl) return;
-    if (emptyStageEl) emptyStageEl.style.display = 'none';
-    const msg = document.createElement('div');
-    msg.className = 'pm-msg ' + (speaker === 'male' ? 'guru' : (speaker === 'female' ? 'sona' : 'user'));
-    const who = document.createElement('span');
-    who.className = 'pm-msg-who';
-    who.textContent = speaker === 'male' ? 'Guru' : (speaker === 'female' ? 'Sona' : 'You');
-    const body = document.createElement('div');
-    body.textContent = clean;
-    msg.appendChild(who);
-    msg.appendChild(body);
-    transcriptEl.appendChild(msg);
-    transcriptEl.scrollTop = transcriptEl.scrollHeight;
+    const clean = String(text || '')
+      .replace(/\[(?:INTERNAL[^\]]*|CO-HOST[^\]]*|USER|GURU|SONA|FLOW|STAGE)[^\]]*\]\s*:?/gi, '')
+      .replace(/\(\s*Internal\s*:[^)]*\)/gi, '')
+      .trim();
+    if (!clean) return;
+    const whoLabel = speaker === 'male' ? 'Guru' : (speaker === 'female' ? 'Sona' : 'You');
 
+    // Keep silent continuity memory in the background (zero spoilers on screen!)
     if (!skipMemSave && episodeMem && activeCtx) {
-      episodeMem.transcriptTail.push({ who: who.textContent, text: clean.slice(0, 260) });
+      episodeMem.transcriptTail.push({ who: whoLabel, text: clean.slice(0, 260) });
       saveEpisodeMemory(activeCtx, episodeMem);
+    }
+
+    // Zero-Spoiler Clean Stage: render ONLY the 3rd-person listener's own doubts in the compact ribbon
+    if (speaker === 'user' && userRibbonEl) {
+      const chip = document.createElement('div');
+      chip.className = 'pm-user-chip';
+      const b = document.createElement('b');
+      b.textContent = 'You';
+      chip.appendChild(b);
+      chip.appendChild(document.createTextNode(clean));
+      userRibbonEl.appendChild(chip);
+      while (userRibbonEl.children.length > 3) userRibbonEl.removeChild(userRibbonEl.firstChild);
     }
   }
 
@@ -30020,6 +30629,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   let pmLoaderPct = 8;
   let pmLoaderStepNow = 0;
   let pmAutoReconnectAttempts = 0;
+  let pmSilentReconnectPending = false;
 
   const PM_TICKER_LINES = {
     0: [
@@ -30126,7 +30736,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const coveredSet = new Set(episodeMem.coveredIndices);
       const nextItem = activeCtx.items.find(it => !coveredSet.has(it.idx));
       if (!nextItem) return;
-      const nudge = `[INTERNAL FLOW]: Smoothly continue the warm fireside conversation on ${nextItem.topic} (${nextItem.ans || nextItem.qText}) in a relaxed everyday Indian style without any labels or meta words, then pass naturally to your partner.`;
+      const targetHindi = activeAI === 'male' ? 'गुरु' : 'सोना';
+      const nudge = `${targetHindi}, अब आराम से "${sanitizeForSpokenContext(nextItem.topic)}" पर एक आसान रोज़मर्रा के उदाहरण से बात आगे बढ़ाओ।`;
       if (activeAI === 'male') lastMaleActivity = Date.now();
       else lastFemaleActivity = Date.now();
       sendJson(target, {
@@ -30163,10 +30774,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           const firstUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx)) || activeCtx.items[0];
 
           const kickoff = allDone
-            ? `[USER]: एक डाउट पूछना है। (Internal: All concepts were already covered. Warmly invite the listener in 1 short friendly sentence to ask their doubt, then pause and wait.)`
+            ? `गुरु, सब कुछ अच्छे से समझ आ गया — बस एक बार प्यार से पूछ लो कि किसी को कोई डाउट तो नहीं बचा।`
             : (isResume
-              ? `[USER]: चलो वहीं से आगे बढ़ते हैं। (Internal: Pick up smoothly and naturally right into "${firstUncovered.topic}" without ever mentioning disconnecting, resuming, or numbers. 2–3 crisp natural sentences, then hand off to Sona.)`
-              : `[USER]: चलो शुरू करते हैं! (Internal: Skip small talk completely. Speak in a calm, warm, unhurried fireside storytelling voice — NEVER rush. Open warmly into "${firstUncovered ? firstUncovered.topic : activeCtx.chapterTitle}" by painting a simple, relatable everyday Indian scene first in 3–4 relaxed sentences so the listener gets effortlessly hooked, then hand off naturally to Sona.)`);
+              ? `गुरु, अब आराम से "${sanitizeForSpokenContext(firstUncovered.topic)}" पर बात आगे बढ़ाओ, और फिर सोना से पूछना।`
+              : `गुरु, आज "${sanitizeForSpokenContext(firstUncovered ? firstUncovered.topic : activeCtx.chapterTitle)}" को बिल्कुल आसान रोज़मर्रा के देसी उदाहरण से आराम से समझाना शुरू करो, फिर सोना को बोलने दो।`);
 
           activeAI = 'male';
           lastMaleActivity = Date.now();
@@ -30219,6 +30830,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       // audio stream pauses for 420ms, wake partner BEFORE slow server turnComplete arrives!
       if (gotAudioChunk && wrapPhase === 0 && !isListening) {
         if (earlyHandoffTimer) clearTimeout(earlyHandoffTimer);
+        const queuedAudioMs = (playCtx && nextStartTime > playCtx.currentTime)
+          ? Math.round((nextStartTime - playCtx.currentTime) * 1000) : 0;
+        const handoffWaitMs = Math.max(550, Math.min(9000, queuedAudioMs - 950));
         earlyHandoffTimer = setTimeout(() => {
           if (myGen !== sessionGen || activeAI !== role || isListening || wrapPhase >= 1) return;
           const partial = (role === 'male' ? maleTextBuf : femaleTextBuf).trim();
@@ -30237,26 +30851,27 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           const sTag = role === 'male' ? 'GURU' : 'SONA';
           const remCnt = activeCtx.items.length - episodeMem.coveredIndices.length;
           const nextUnc = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
+          const sHindi = role === 'male' ? 'गुरु' : 'सोना';
           let fHint = '';
           if (remCnt === 0) {
             wrapPhase = 1;
-            fHint = `\n[INTERNAL FLOW]: All topics are covered. Warmly invite any listener doubt in 2 calm sentences.`;
+            fHint = `\n(अब सब पूरा हो गया है — 2 शांत वाक्यों में पूछो कि क्या कोई डाउट बचा है।)`;
           } else if (nextUnc) {
             if (lastGuidedTopicIdx !== nextUnc.idx) { lastGuidedTopicIdx = nextUnc.idx; turnsOnCurrentTopic = 1; }
             else { turnsOnCurrentTopic++; }
             fHint = turnsOnCurrentTopic < 2
-              ? `\n[INTERNAL FLOW]: Stay calmly on ${nextUnc.topic} — react warmly to ${sTag} with a curious everyday question or vivid real-life picture in an unhurried fireside tone.`
-              : `\n[INTERNAL FLOW]: Calmly glide into ${nextUnc.topic} with a simple everyday Indian picture in a relaxed, unhurried voice.`;
+              ? `\n(अभी "${sanitizeForSpokenContext(nextUnc.topic)}" पर ही रुको — ${sHindi} की बात पर प्यार से रिएक्ट करो और एक आसान रोज़मर्रा का सवाल या तस्वीर जोड़ो।)`
+              : `\n(अब आराम से "${sanitizeForSpokenContext(nextUnc.topic)}" की तरफ बढ़ो और एक सरल रोज़मर्रा का उदाहरण देकर बताओ।)`;
             if (turnsOnCurrentTopic >= 2) turnsOnCurrentTopic = 0;
           }
           sendJson(pWs, {
             clientContent: {
-              turns: [{ role: 'user', parts: [{ text: `[CO-HOST ${sTag}]: ${partial}${fHint}` }] }],
+              turns: [{ role: 'user', parts: [{ text: `${sHindi} ने कहा: "${partial}"${fHint}` }] }],
               turnComplete: true
             }
           });
           if (remCnt > 0 && wrapPhase === 0) scheduleContinuityWatchdog(myGen);
-        }, 420);
+        }, handoffWaitMs);
       }
 
       // Turn Complete Handling
@@ -30294,7 +30909,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
               if (nextU) {
                 sendJson(altW, {
                   clientContent: {
-                    turns: [{ role: 'user', parts: [{ text: `[INTERNAL FLOW]: Continue the warm fireside chat naturally on ${nextU.topic} without any meta words.` }] }],
+                    turns: [{ role: 'user', parts: [{ text: `${altR === 'male' ? 'गुरु' : 'सोना'}, अब आराम से "${sanitizeForSpokenContext(nextU.topic)}" पर बात आगे बढ़ाओ।` }] }],
                     turnComplete: true
                   }
                 });
@@ -30348,17 +30963,18 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         if (nextRole === 'male') lastMaleActivity = Date.now();
         else lastFemaleActivity = Date.now();
 
+        const speakerHindi = role === 'male' ? 'गुरु' : 'सोना';
         let flowHint = '';
         if (remainingCount === 0 || spokenWrapCue || wrapPhase >= 1) {
           clearWatchdog();
           if (wrapPhase === 0) {
             wrapPhase = spokenWrapCue ? 2 : 1;
             flowHint = spokenWrapCue
-              ? `\n[INTERNAL FLOW]: Your partner just wrapped up and invited doubts. Give a crisp, warm 1–2 sentence final goodbye and close the episode cleanly. Do NOT pick up any old or new topic.`
-              : `\n[INTERNAL FLOW]: All concepts are now complete. Warmly ask the listener if any doubt is left, and share a brief closing thought with your partner (2 sentences). Do NOT start any old topic.`;
+              ? `\n(अब प्यार से 1-2 शांत वाक्यों में अलविदा कहो और बातचीत यहीं समाप्त करो।)`
+              : `\n(सारी बातें पूरी हो गईं — प्यार से पूछो कि क्या कोई डाउट बचा है और 2 शांत वाक्यों में समेटो।)`;
           } else {
             wrapPhase = 2;
-            flowHint = `\n[INTERNAL FLOW]: Give a crisp, warm 1–2 sentence final goodbye to end the episode cleanly. Do NOT start any topic.`;
+            flowHint = `\n(प्यार से 1-2 शांत वाक्यों में अलविदा कहो और बातचीत समाप्त करो।)`;
           }
         } else {
           const nextUncovered = activeCtx.items.find(it => !episodeMem.coveredIndices.includes(it.idx));
@@ -30370,17 +30986,17 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
               turnsOnCurrentTopic++;
             }
             if (turnsOnCurrentTopic < 2) {
-              flowHint = `\n[INTERNAL FLOW]: Stay calmly on "${nextUncovered.topic}" — do NOT rush ahead yet! React warmly to ${speakerTag}, ask a curious relatable everyday question or add the vivid real-life picture + exact exam fact/distinction in a relaxed, unhurried storytelling tone (zero meta words).`;
+              flowHint = `\n(अभी "${sanitizeForSpokenContext(nextUncovered.topic)}" पर ही रुको — ${speakerHindi} की बात पर प्यार से रिएक्ट करो, एक आसान रोज़मर्रा का उदाहरण और सटीक तथ्य आराम से जोड़ो।)`;
             } else {
               turnsOnCurrentTopic = 0;
-              flowHint = `\n[INTERNAL FLOW]: Calmly land the key takeaway or subtle confusion on the previous point if needed, then smoothly and unhurriedly glide into "${nextUncovered.topic}" with a simple everyday Indian image (relaxed pace, zero rushing, zero meta words).`;
+              flowHint = `\n(पिछली बात को प्यार से समेटकर अब आराम से "${sanitizeForSpokenContext(nextUncovered.topic)}" पर एक सरल रोज़मर्रा की तस्वीर के साथ आगे बढ़ो।)`;
             }
           }
         }
 
         sendJson(partnerWs, {
           clientContent: {
-            turns: [{ role: 'user', parts: [{ text: `[CO-HOST ${speakerTag}]: ${bufText}${flowHint}` }] }],
+            turns: [{ role: 'user', parts: [{ text: `${speakerHindi} ने कहा: "${bufText}"${flowHint}` }] }],
             turnComplete: true
           }
         });
@@ -30416,8 +31032,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   function stopMic() {
     isListening = false;
+    lastVisualSpeaker = null;
     if (btnMic) btnMic.classList.remove('is-listening');
     if (micLabel) micLabel.textContent = 'Tap to Interrupt';
+    updateCyberEyes('idle', 'center', 'Live Mehfil · Ready');
     try { if (micProcessor) { micProcessor.disconnect(); micProcessor.onaudioprocess = null; } } catch (e) {}
     try { if (micSource) micSource.disconnect(); } catch (e) {}
     try { if (micStream) micStream.getTracks().forEach(t => t.stop()); } catch (e) {}
@@ -30432,6 +31050,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
     try {
       ensurePlayCtx();
+      fadeOutAndStopAudio(180);
       clearWatchdog();
       if (wrapPhase >= 2) wrapPhase = 1;
       if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
@@ -30456,6 +31075,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       isListening = true;
       if (btnMic) btnMic.classList.add('is-listening');
       if (micLabel) micLabel.textContent = 'Listening...';
+      updateCyberEyes('listening', 'center', 'Listening to You · बोलिए भाई');
     } catch (err) {
       stopMic();
       if (typeof showToast === 'function') showToast('माइक की अनुमति नहीं मिली — आप नीचे लिखकर भी पूछ सकते हैं।');
@@ -30464,6 +31084,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   function teardownSessions() {
     sessionGen++;
+    pmSilentReconnectPending = false;
     clearWatchdog();
     stopLoaderAnimations();
     if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
@@ -30488,7 +31109,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     femaleWs = null;
   }
 
-  function connectDualLiveSessions(tryIdx, preserveTranscript) {
+  function connectDualLiveSessions(tryIdx, preserveTranscript, silentReconnect) {
     teardownSessions();
     const myGen = sessionGen;
     modelIdx = typeof tryIdx === 'number' ? tryIdx : 0;
@@ -30521,24 +31142,24 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     if (btnSetKey) btnSetKey.classList.add('hidden');
 
     const doneCount = episodeMem.coveredIndices.length;
-    setUiState('connecting');
-    setLoaderStep(2);
-    if (connectingMsg) {
-      connectingMsg.textContent = doneCount > 0 && doneCount < activeCtx.count
-        ? `Saved Context लोड हो गया (${doneCount}/${activeCtx.count}) — Guru & Sona जुड़ रहे हैं...`
-        : `Guru & Sona Studio में जुड़ रहे हैं (${activeCtx.scopeLabel})...`;
+    if (silentReconnect) {
+      if (liveText) liveText.textContent = 'Syncing...';
+    } else {
+      setUiState('connecting');
+      setLoaderStep(2);
+      if (connectingMsg) {
+        connectingMsg.textContent = doneCount > 0 && doneCount < activeCtx.count
+          ? `Saved Context लोड हो गया (${doneCount}/${activeCtx.count}) — Guru & Sona जुड़ रहे हैं...`
+          : `Guru & Sona Studio में जुड़ रहे हैं (${activeCtx.scopeLabel})...`;
+      }
     }
 
-    if (!preserveTranscript && transcriptEl) {
-      transcriptEl.querySelectorAll('.pm-msg').forEach(n => n.remove());
-      if (episodeMem.transcriptTail.length) {
-        episodeMem.transcriptTail.slice(-4).forEach(t => {
-          const sp = t.who === 'Guru' ? 'male' : (t.who === 'Sona' ? 'female' : 'user');
-          appendTranscript(sp, t.text, true);
-        });
-      } else if (emptyStageEl) {
-        emptyStageEl.style.display = 'flex';
-      }
+    if (!preserveTranscript) {
+      if (userRibbonEl) userRibbonEl.innerHTML = '';
+      setNotesDrawerOpen(false);
+      if (emptyStageEl) emptyStageEl.style.display = 'flex';
+    } else if (notesDrawerOpen) {
+      renderColorfulNotes();
     }
 
     const modelName = LIVE_MODELS[modelIdx] || LIVE_MODELS[0];
@@ -30570,7 +31191,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       };
       ws.onmessage = (evt) => handleSessionMessage(role, evt.data, myGen);
       ws.onerror = () => {
-        if (myGen !== sessionGen) return;
+        if (myGen !== sessionGen || pmSilentReconnectPending) return;
         if (!didKickoff && modelIdx + 1 < LIVE_MODELS.length) {
           connectDualLiveSessions(modelIdx + 1, preserveTranscript);
           return;
@@ -30586,7 +31207,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         setUiState('error');
       };
       ws.onclose = () => {
-        if (myGen !== sessionGen) return;
+        if (myGen !== sessionGen || pmSilentReconnectPending) return;
         if (!didKickoff && modelIdx + 1 < LIVE_MODELS.length) {
           connectDualLiveSessions(modelIdx + 1, preserveTranscript);
           return;
@@ -30595,16 +31216,16 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
           if (pmAutoReconnectAttempts < 1 && (!activeCtx || saved < activeCtx.count)) {
             pmAutoReconnectAttempts++;
-            teardownSessions();
-            const rcGen = sessionGen;
-            setLoaderStep(2);
-            setUiState('connecting');
-            if (connectingMsg) connectingMsg.textContent = 'Audio link refresh हो रहा है — Guru & Sona वहीं से आगे बढ़ेंगे...';
+            pmSilentReconnectPending = true;
+            const remainMs = (playCtx && nextStartTime > playCtx.currentTime)
+              ? Math.min(3500, Math.round((nextStartTime - playCtx.currentTime) * 1000)) : 0;
+            if (liveText) liveText.textContent = 'Syncing...';
             if (typeof showToast === 'function') showToast('↻ Audio link refresh हो रहा है — Mehfil वहीं से continue होगी...');
+            const rcGen = sessionGen;
             setTimeout(() => {
               if (rcGen !== sessionGen || !modal.classList.contains('open')) return;
-              connectDualLiveSessions(0, true);
-            }, 900);
+              connectDualLiveSessions(0, true, true);
+            }, Math.max(400, remainMs));
             return;
           }
           teardownSessions();
@@ -30647,7 +31268,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     const o = opts || {};
     currentUniverseMode = o.universe || 'pyq';
     customDocData = o.docData || null;
-    if (currentUniverseMode === 'pyq') customEpisodeCtx = null;
+    customEpisodeCtx = null;
     if (scopeOverride) currentScope = scopeOverride;
     scopeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-pm-scope') === currentScope));
     if (typeof window.pauseFocusMusicForGenie === 'function') {
@@ -30871,7 +31492,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       chatInput.value = '';
       clearWatchdog();
       appendTranscript('user', txt);
-      stopAllAudioPlayback();
+      fadeOutAndStopAudio(180);
+      updateCyberEyes('listening', 'center', 'Doubt Sent · Guru & Sona Answering');
       emptyTurns = 0;
       if (wrapPhase > 0) wrapPhase = 1;
       if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
@@ -30880,7 +31502,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       else lastFemaleActivity = Date.now();
       sendJson(target, {
         clientContent: {
-          turns: [{ role: 'user', parts: [{ text: '[USER]: ' + txt }] }],
+          turns: [{ role: 'user', parts: [{ text: 'श्रोता (हमारा तीसरा दोस्त जो हमें सुन रहा है) ने बीच में पूछा: ' + txt }] }],
           turnComplete: true
         }
       });
