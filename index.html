@@ -10296,6 +10296,14 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
         <input type="password" class="voice-field" id="voice-api-key" placeholder="Paste your private API key once..." autocomplete="off">
       </div>
 
+      <div>
+        <label style="font-size:0.76rem; font-weight:800; color:var(--muted); display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+          <span>🔁 Backup API Keys (Optional Auto-Failover Pool)</span>
+          <span id="voice-key-pool-badge" style="font-size:0.70rem; color:#10b981; font-weight:800;"></span>
+        </label>
+        <textarea class="voice-field" id="voice-backup-keys" rows="2" style="resize:vertical;font-family:monospace;font-size:0.78rem;line-height:1.4;" placeholder="Optional: Paste 1–5 backup API keys (one per line or comma-separated) for seamless auto-failover..." autocomplete="off"></textarea>
+      </div>
+
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div>
           <label style="font-size:0.76rem; font-weight:800; color:var(--muted); display:block; margin-bottom:4px;">⚡ Live Voice Engine</label>
@@ -13595,15 +13603,20 @@ function getVoiceConfig() {
     const raw = safeGetStorage(VOICE_CFG_KEY) || safeGetStorage('brahmastra_titan_guru_voice_cfg_v3') || safeGetStorage('brahmastra_titan_guru_voice_cfg_v2') || safeGetStorage('brahmastra_titan_gemini_voice_cfg_v1');
     const p = raw ? JSON.parse(raw) : {};
     const validModes = ['auto_hybrid', 'https_turbo'];
+    const rawBackups = Array.isArray(p.backupApiKeys)
+      ? p.backupApiKeys
+      : String(p.backupApiKeys || '').split(/[\n,;\s]+/);
+    const cleanBackups = Array.from(new Set(rawBackups.map(k => String(k || '').replace(/[^\x21-\x7E]/g, '').trim()).filter(k => k.length >= 16)));
     return {
       apiKey: String(p.apiKey || '').replace(/[^\x21-\x7E]/g, ''),
+      backupApiKeys: cleanBackups,
       model: validModes.includes(p.model) ? p.model : 'auto_hybrid',
       voiceName: p.voiceName || 'Kore',
       style: p.style || 'patna_guru',
       scope: p.scope || 'high_sens'
     };
   } catch (e) {
-    return { apiKey: '', model: 'auto_hybrid', voiceName: 'Kore', style: 'patna_guru', scope: 'high_sens' };
+    return { apiKey: '', backupApiKeys: [], model: 'auto_hybrid', voiceName: 'Kore', style: 'patna_guru', scope: 'high_sens' };
   }
 }
 
@@ -13619,9 +13632,21 @@ function updateVoiceHeaderBtn() {
   btn.textContent = cfg.apiKey ? '🎙️ Titan Guru' : '🎙️ Guru Setup';
 }
 
+function parseBackupKeysInput() {
+  const el = document.getElementById('voice-backup-keys');
+  if (!el) return [];
+  return Array.from(new Set(String(el.value || '').split(/[\n,;\s]+/).map(k => k.replace(/[^\x21-\x7E]/g, '').trim()).filter(k => k.length >= 16)));
+}
 function openVoiceModal() {
   const cfg = getVoiceConfig();
   document.getElementById('voice-api-key').value = cfg.apiKey;
+  const bkEl = document.getElementById('voice-backup-keys');
+  if (bkEl) bkEl.value = (cfg.backupApiKeys || []).join('\n');
+  const badge = document.getElementById('voice-key-pool-badge');
+  if (badge) {
+    const total = (cfg.apiKey ? 1 : 0) + (cfg.backupApiKeys || []).filter(k => k !== cfg.apiKey).length;
+    badge.textContent = total > 1 ? `🔑 ${total} Keys Active` : (total === 1 ? '🔑 1 Key Active' : '');
+  }
   document.getElementById('voice-model-sel').value = cfg.model;
   document.getElementById('voice-name-sel').value = cfg.voiceName;
   document.getElementById('voice-style-sel').value = cfg.style;
@@ -17419,6 +17444,7 @@ function bindEvents() {
   document.getElementById('btn-save-voice-cfg').addEventListener('click', () => {
     saveVoiceConfig({
       apiKey: document.getElementById('voice-api-key').value.trim(),
+      backupApiKeys: parseBackupKeysInput(),
       model: document.getElementById('voice-model-sel').value,
       voiceName: document.getElementById('voice-name-sel').value,
       style: document.getElementById('voice-style-sel').value,
@@ -17430,6 +17456,7 @@ function bindEvents() {
   document.getElementById('btn-test-voice').addEventListener('click', () => {
     saveVoiceConfig({
       apiKey: document.getElementById('voice-api-key').value.trim(),
+      backupApiKeys: parseBackupKeysInput(),
       model: document.getElementById('voice-model-sel').value,
       voiceName: document.getElementById('voice-name-sel').value,
       style: document.getElementById('voice-style-sel').value,
@@ -18702,6 +18729,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       }
       saveVoiceConfig({
         apiKey: cleanKey,
+        backupApiKeys: parseBackupKeysInput(),
         model: document.getElementById('voice-model-sel').value,
         voiceName: document.getElementById('voice-name-sel').value,
         style: document.getElementById('voice-style-sel').value,
@@ -19069,7 +19097,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
 
   // ===================================================================
-  // UNIVERSE 2: PDF POINTER TUTOR (ROYAL PDFs + CIVIL DEMO SHEET)
+  // UNIVERSE 2: PDF POINTER TUTOR (ROYAL PDFs + PHARMA DEMO SHEET)
   // ===================================================================
   let pdfDoc = null, pdfLoadedImg = null, pdfRenderTask = null, pdfCurrentId = '';
   let pdfCurrentPage = 1, pdfTotalPages = 0, pdfScale = 1.0, pdfPointerEnabled = true;
@@ -19079,7 +19107,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   let pdfCurrentDocNotes = [], docAudioState = 'idle', docLastReplyText = '';
   let __pdfMemVault = [];
 
-  window.__titanBatchApi = { callText: callTitanMultimodal, callStream: callTitanMultimodalStream, renderRich: renderColorfulGuruCard, hasKey: () => { try { return !!sanitizeTitanApiKey((getVoiceConfig() || {}).apiKey); } catch (e) { return false; } }, getApiKey: () => { try { return sanitizeTitanApiKey((getVoiceConfig() || {}).apiKey) || ''; } catch (e) { return ''; } }, openKeyModal: () => { try { if (typeof openVoiceModal === 'function') openVoiceModal(); } catch (e) {} } };
+  window.__titanBatchApi = { callText: callTitanMultimodal, callStream: callTitanMultimodalStream, renderRich: renderColorfulGuruCard, hasKey: () => { try { return window.__titanBatchApi.getApiKeys().length > 0; } catch (e) { return false; } }, getApiKey: () => { try { return sanitizeTitanApiKey((getVoiceConfig() || {}).apiKey) || ''; } catch (e) { return ''; } }, getApiKeys: () => { try { const c = getVoiceConfig() || {}; const primary = sanitizeTitanApiKey(c.apiKey); const list = []; if (primary) list.push(primary); (c.backupApiKeys || []).forEach(k => { const ck = sanitizeTitanApiKey(k); if (ck && !list.includes(ck)) list.push(ck); }); return list; } catch (e) { return []; } }, openKeyModal: () => { try { if (typeof openVoiceModal === 'function') openVoiceModal(); } catch (e) {} } };
 
   function openPdfDB() {
     return new Promise((resolve, reject) => {
@@ -20485,7 +20513,7 @@ STRICT ZERO-SCRIPT-SWAPPING LAW (NON-NEGOTIABLE):
             </svg>
           </div>
           <h3>Ask Guru</h3>
-          <p>कोई भी Civil, GK या PYQ doubt लिखो, बोलो, या photo भेजो — आसान Hindi और साफ English technical terms में तुरंत समझो।</p>
+          <p>कोई भी Pharmacy, Pharmacology या GPAT/PYQ doubt लिखो, बोलो, या photo भेजो — आसान Hindi और साफ English technical terms में तुरंत समझो।</p>
         </div>`;
       return;
     }
@@ -20636,7 +20664,7 @@ STRICT ZERO-SCRIPT-SWAPPING LAW (NON-NEGOTIABLE):
         extraRules += '\n[EXTREME VISUAL BLUEPRINT RULE: Whenever a visual diagram, engineering cross-section (beam/neutral axis/zones), stress-strain or shear-moment curve, fluid/mechanism flow, chronological timeline, or side-by-side visual comparison will make this concept stick 10x faster, output ONE textbook-grade, self-contained animated <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">...</svg> wrapped strictly inside [[VISUAL_SVG]] and [[/VISUAL_SVG]] tags. ' + themePalette + ' Use font-family="system-ui, sans-serif", 12-15px crisp labels (max 4-5 words per label, generous spacing, ZERO overlapping text), clean <defs><marker> arrowheads, and smooth subtle CSS <style>@keyframes</style> motion (flowing dashed arrows or gentle highlight pulse). Skip SVG only for a trivial 1-line date/name.]';
       }
       if (wantImages) {
-        extraRules += '\n[SMART REAL-PHOTO RULE: ONLY if a real-world photograph of a physical object, lab apparatus (e.g. Vicat apparatus, Venturi meter, Theodolite), historical monument/artifact (e.g. Ajanta Caves, Sanchi Stupa), rock/mineral, dam/bridge, or anatomical structure will genuinely help the student recognize it, append on the very last line [[IMG_Q: 2-to-3 word Wikipedia English term]]. If the question is abstract, a numerical, a constitutional article, a chronological order, or a formula where a real photo adds no value, output [[IMG_Q: NONE]] instead.]';
+        extraRules += '\n[SMART REAL-PHOTO RULE: ONLY if a real-world photograph of a physical object, lab apparatus (e.g. Soxhlet apparatus, Dissolution apparatus, Rotary tablet press, UV-Vis spectrophotometer), medicinal plant/crude drug, pharmaceutical dosage form, or anatomical structure will genuinely help the student recognize it, append on the very last line [[IMG_Q: 2-to-3 word Wikipedia English term]]. If the question is abstract, a numerical, a constitutional article, a chronological order, or a formula where a real photo adds no value, output [[IMG_Q: NONE]] instead.]';
       }
       parts[parts.length - 1].text += extraRules;
 
@@ -26927,10 +26955,10 @@ STRICT DESCENDING GRANULARITY LAW (STOP AT TOPIC LEVEL):
    - Set "depth": "subject".
    - Map EVERY real syllabus Chapter in logical study sequence (do NOT cap artificially — cover all real chapters, typically 8 to 24 chapters for a full subject).
    - Inside EACH Chapter, map EVERY testable Micro-Topic (typically 4 to 10 crisp topics per chapter — zero skipped clauses, tests, exceptions, or numericals).
-2. If user gave a CHAPTER (e.g., "Cement", "Shear & Bond", "Human Digestive System", "Parliament", "Soil Classification"):
+2. If user gave a CHAPTER (e.g., "Tablet Coating & Excipients", "Autonomic Nervous System Drugs", "Human Digestive System", "Chromatography & Spectroscopy", "Pharmacokinetics"):
    - Set "depth": "chapter".
    - Return 1 chapter named after that Chapter, containing ALL distinct testable Micro-Topics inside it (typically 6 to 16 crisp topics — do NOT lump multiple tests/tables/rules together).
-3. If user gave a SINGLE SPECIFIC MICRO-TOPIC (e.g., "Vicat Apparatus", "Slump Test", "Mitosis"):
+3. If user gave a SINGLE SPECIFIC MICRO-TOPIC (e.g., "Dissolution Apparatus USP Type II", "First-Pass Metabolism", "Mitosis"):
    - Set "depth": "topic".
    - Return 1 chapter containing ONLY 1 to 3 laser-focused topic nodes (STOP cleanly at topic level, zero artificial bloat).
 
@@ -30362,7 +30390,8 @@ body.theme-night .pm-chat-pod-btn {
     if (/\.\.\.|…/.test(t)) return 'soft_secret';
     return 'warm_story';
   }
-  const ttsCooldownUntil = new Map(); // modelId -> epochMs for instant 429 Free-Tier rotation
+  const ttsCooldownUntil = new Map(); // keyIdx::modelId -> epochMs for instant 429 Free-Tier rotation
+  const ttsDailyExhausted = new Set(); // keySig::modelId for daily RPD exhaustion skip
   const MEM_PREFIX = 'titan_pharma_pm_mem_v2::';
 
   // Runtime state
@@ -31849,7 +31878,7 @@ ${remainingBlock}
 
   async function synthesizeBlueprintCtx(mode, meta) {
     // Check if cached blueprint already exists in storage for Resume!
-    const safeKey = MEM_PREFIX + 'bp_v4::' + meta.key;
+    const safeKey = MEM_PREFIX + 'bp_v5::' + meta.key;
     try {
       const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(safeKey) : null;
       if (cached) {
@@ -31884,7 +31913,8 @@ ANTI-LAZINESS ATOMIC EXTRACTION LAW (CRITICAL — ZERO SHALLOW SUMMARIES!):
   3. Output counts:
      - Narrow Pointer Spot: 4 to 8 atomic checkpoints.
      - Dense Full Document Page: MINIMUM 10 to 22 atomic checkpoints covering EVERY heading, sub-bullet, table row, diagram, numbered type, formula, and exam stamp on the page!
-     - Broad Custom Topic: MINIMUM 16 to 22 exhaustive atomic checkpoints covering Origins & Basics -> Core Principles/Events -> Key Figures/Articles/Codes -> Exact Dates/Numbers/Formulas -> Subtle Exceptions & Real-World Impact -> Complete Synthesis. NEVER compress or skip exam-relevant facts!
+     - Broad Custom Topic: MINIMUM 18 to 24 exhaustive atomic checkpoints covering Origins & Basics -> Core Principles/Events -> Key Figures/Articles/Codes -> Exact Dates/Numbers/Formulas -> Subtle Exceptions & Real-World Impact -> Complete Synthesis. NEVER compress or skip exam-relevant facts!
+     - ULTRA-SIMPLE LAYMAN HINDI RULE FOR BLUEPRINT: Write "hook" (everyday Indian household/village/daily-life analogy) and "exp" (crystal-clear core reason) in 100% simple, everyday spoken Hindi (Devanagari) so a first-time listener immediately visualizes it without academic English jargon. Keep ONLY the exact technical term, drug name, pharmacopoeia standard, formula, or value crisp in "ans" and "keywords".
 For EVERY checkpoint, pair the exact authoritative fact/value/code with a vivid, ultra-simple everyday Indian real-life mental movie that makes even a total beginner understand it effortlessly and remember it for life.
 STRICT ZERO-LABEL JSON RULE: NEVER prefix any JSON field value with meta-labels like "Checkpoint 1:", "Concept 1:", "Trap:", "Hook:", "Analogy:", "Key Fact:", or "Deeper Why:" — write pure, clean natural text only.
 Return STRICT JSON ONLY (no markdown fences) with this schema:
@@ -32086,14 +32116,22 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   function hasHeavyEnglishSentence(turns) {
-    if (!Array.isArray(turns)) return false;
-    let badCount = 0;
+    if (!Array.isArray(turns) || !turns.length) return false;
+    let phraseBad = 0;
+    let jargonTurns = 0;
+    let totalLatin = 0;
+    let totalDeva = 0;
     for (const row of turns) {
       const t = stripV38VocalTags(row && (row.t || row.text) || '');
-      // Flag if a turn contains 7+ consecutive plain English words (full English sentence!)
-      if (/(?:\b[A-Za-z]{2,}\b\s+){6,}\b[A-Za-z]{2,}\b/.test(t)) badCount++;
+      if (/(?:\b[A-Za-z]{2,}\b\s+){3,}\b[A-Za-z]{2,}\b/.test(t)) phraseBad++;
+      const engWords = t.match(/\b[A-Za-z]{3,}\b/g) || [];
+      if (engWords.length >= 4) jargonTurns++;
+      totalLatin += (t.match(/[A-Za-z]/g) || []).length;
+      totalDeva += (t.match(/[\u0900-\u097F]/g) || []).length;
     }
-    return badCount >= 2;
+    const totalAlpha = totalLatin + totalDeva;
+    const latinRatio = totalAlpha > 0 ? (totalLatin / totalAlpha) : 0;
+    return phraseBad >= 1 || jargonTurns >= 2 || latinRatio > 0.18;
   }
 
   function scrubRepeatedTakiyaKalam(turns) {
@@ -32195,7 +32233,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
-    const scriptKey = MEM_PREFIX + 'script_v11::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v13::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -32219,30 +32257,28 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     let allRawTurns = [];
     let prevTail = [];
 
-    const scriptSysPrompt = `तुम भारत के सबसे दमदार, हिप्नोटिक हिंदी स्टोरीटेलर पॉडकास्ट लेखक हो — जिसका समझाने का अंदाज़ इतना देसी, ज़मीनी और शीशे जैसा साफ़ है कि चाय की टपरी पर बैठा इंसान या जिसने कभी किताब न खोली हो, वह भी पहली बार सुनते ही बोले — "अरे! इतना आसान था ये?!"
+    const scriptSysPrompt = `तुम भारत के सबसे सहज, जीवंत और हिप्नोटिक हिंदी स्टोरीटेलर पॉडकास्ट लेखक हो — जिसकी भाषा इतनी सीधी, आत्मीय और ज़मीनी है कि जिसने कभी कोई किताब न खोली हो, वह भी पहली बार सुनते ही पूरी तस्वीर अपने दिमाग में देखने लगे।
 
-तुम्हें दो जिगरी दोस्तों — गुरु ("m", पुरुष) और सोना ("f", महिला) — के बीच एक सम्मोहक, जीवंत, कहानी जैसी बातचीत लिखनी है जिसे एक तीसरा दोस्त आराम से सुन रहा है। कभी भी "श्रोता", "श्रोता दोस्त", या "भाई" मत लिखना — पूरे हिस्से में ज़्यादा से ज़्यादा 1–2 बार स्वाभाविक रूप से सिर्फ़ "दोस्त" इस्तेमाल करना।
+तुम्हें दो जिगरी दोस्तों — गुरु ("m", पुरुष) और सोना ("f", महिला) — के बीच एक बिल्कुल असली, स्वाभाविक, कहानी जैसी बातचीत लिखनी है जिसे एक तीसरा दोस्त आराम से सुन रहा है। कभी भी "श्रोता", "श्रोता दोस्त", या "भाई" मत लिखना — पूरे हिस्से में ज़्यादा से ज़्यादा 1–2 बार स्वाभाविक रूप से सिर्फ़ "दोस्त" इस्तेमाल करना।
 
 अटल नियम (एक भी नियम मत तोड़ना):
-1. शून्य अंग्रेज़ी वाक्य और शून्य कठिन किताबी हिंदी (सबसे सख़्त नियम!):
-   - गुरु या सोना कभी भी पूरा अंग्रेज़ी वाक्य मत बोलें! हर वाक्य 100% सरल, रोज़मर्रा की बोलचाल वाली देवनागरी हिंदी में हो।
-   - कठिन किताबी संस्कृत-निष्ठ शब्द (जैसे अन्वेषण, प्रत्यास्थता, अवधारणा, विश्लेषण, प्रतिस्थापन, अभिलाक्षणिक) सख़्त मना हैं — इनकी जगह सीधी देसी भाषा (खोज, खिंचाव, सीधी बात, जाँच, बदलना) बोलो।
-   - केवल असली technical नाम, drug नाम, mechanism, receptor, pharmacopoeia या मान (जैसे Beta-Blockers, IP/USP, t½, Schedule X, CYP450) ही अंग्रेज़ी/नंबर में आएँ, और तुरंत सरल हिंदी में उनका मतलब दिमाग में वेल्ड कर दो।
-2. शून्य तकिया कलाम और शून्य रटी-रटाई लाइनें (सबसे सख़्त बैन!):
-   - सोना या गुरु कभी भी exam-चर्चा या मेटा-तकिया कलाम मत बोलें! ये वाक्य 100% बैन हैं: "परीक्षा में अक्सर यही सवाल घूम फिरा कर आता है", "एग्जाम में अक्सर यही सवाल...", "एग्जाम में ऐसे ही छपेगा", "सीधे नंबर दिलाता है", "कॉम्पिटिटिव एग्जाम में...", "स्वागत है", "आज हम बात करेंगे", "अरे वाह", "बिल्कुल सही", "बहुत बढ़िया", "सही पकड़ा", "चलिए आगे बढ़ते हैं", "पॉइंट 1", "कॉन्सेप्ट", "एग्जाम ट्रैप"।
-   - अगर तुम्हें बैकग्राउंड में किसी परीक्षा या लक्ष्य की जानकारी दी भी गई हो, तो उसे सिर्फ़ मन में रखकर गहराई और तथ्य सटीक रखो — पॉडकास्ट में कभी चिल्लाकर मत बोलो कि "एग्जाम में ये पूछा जाएगा"! पॉडकास्ट की गरिमा और सुनने का आनंद सबसे ऊपर है।
-   - कोई भी ब्रैकेट/स्टेज डायरेक्शन (जैसे "(हँसते हुए)") मत लिखो। जहाँ सच में जँचे, वहाँ पूरे हिस्से में ज़्यादा से ज़्यादा 1–2 बार <short pause> या <laugh> इस्तेमाल कर सकते हो।
-3. हिप्नोटिक देसी स्टोरीटेलिंग पिंग-पॉन्ग लय: हर बिंदु पर 6 से 8 बारी-बारी ("m" और "f") संवाद लिखो — लंबे उबाऊ भाषण नहीं!
-   - पहले रोज़मर्रा की जीवंत देसी तस्वीर खड़ी करो (चाय की टपरी, कुम्हार का चाक, मेडिकल स्टोर की गोली, साइकिल की चेन, रसोई का प्रेशर कुकर, गाँव की पगडंडी) ताकि चलते-फिरते या काम करते हुए सुनने वाला भी तुरंत महसूस करे।
-   - फिर सोना की ताज़ा, स्वाभाविक जिज्ञासा या छोटा टोकना (5–14 शब्द)
-   - फिर गुरु का "अरे असली राज़ तो ये है..." वाला एकदम आसान, गहरा और दिल को छूने वाला खुलासा + सटीक तथ्य/आँकड़ा
-   - फिर बिना किसी हेडिंग या मेटा-शब्द के कहानी की तरह अगले बिंदु में मक्खन जैसा जुड़ाव।
-4. लिंग व सहजता नियम: गुरु हमेशा स्वाभाविक पुल्लिंग क्रियाएँ और सोना हमेशा स्वाभाविक स्त्रीलिंग क्रियाएँ बोले। कभी भी "मैं बताता हूँ", "मैं बताती हूँ", "मैं सोचती हूँ", "मैं कुछ कहती हूँ" या "चलो समझते हैं" जैसे रोबोटिक तकिया-कलाम से वाक्य शुरू मत करो — सीधे दिलचस्प कहानी, देसी मिसाल, या जिज्ञासा भरे सवाल से बात शुरू करो!
-
-5. असली मानवीय भाव और जीवंत एक्सप्रेसिव डिलीवरी (Ultra-Realistic Expression Training):
+1. शून्य अंग्रेज़ी वाक्य, शून्य भारी जार्गन और 100% सरल बोलचाल की हिंदी:
+   - गुरु या सोना कभी भी अंग्रेज़ी वाक्य या 3+ अंग्रेज़ी शब्दों का phrase मत बोलें। हर संवाद कम से कम 90% रोज़मर्रा की सीधी बोलचाल वाली देवनागरी हिंदी में हो।
+   - कठिन किताबी संस्कृत-निष्ठ शब्द (अन्वेषण, प्रत्यास्थता, अवधारणा, विश्लेषण, प्रतिस्थापन, अभिलाक्षणिक, समीकरण) और भारी अंग्रेज़ी शब्द (phenomenon, distribution, equilibrium, mechanism, classification, characteristics, consequently, fundamental) सख़्त मना हैं — इनकी जगह सीधी रोज़मर्रा की हिंदी बोलो।
+   - "पहले असली ज़िंदगी की समझ, बाद में नाम" नियम: हर नई बात को पहले बिना किसी तकनीकी नाम के उस विषय से सच में जुड़ने वाले किसी बिल्कुल ताज़ा, अनोखे रोज़मर्रा के भारतीय अनुभव से समझाओ। जब बात शीशे की तरह साफ़ हो जाए, तब आराम से सिर्फ़ 1 असली technical नाम, drug नाम, pharmacopoeia कोड, फ़ॉर्मूला या मान बताओ — एक वाक्य में 2–3 अंग्रेज़ी शब्द कभी मत ठूँसो।
+   - शून्य मेटा-बयान: कभी भी "8वीं का बच्चा", "टपरी वाले चाचा", "खान सर", "Zero to Emperor", या किसी परीक्षा के बारे में चिल्लाकर मत बोलो।
+2. शून्य तकिया कलाम, शून्य दोहराव और हर बार बिल्कुल ताज़ा मिसाल (सबसे सख़्त बैन!):
+   - एक ही उदाहरण, एक ही सेटिंग, या एक ही शुरुआत वाला वाक्य पूरे एपिसोड में दोबारा कभी मत दोहराओ! हर कॉन्सेप्ट के लिए उस टॉपिक के हिसाब से बिल्कुल नई, मौलिक और सटीक मिसाल खुद गढ़ो।
+   - ये रटी-रटाई लाइनें 100% बैन हैं: "परीक्षा में अक्सर यही सवाल...", "एग्जाम में ऐसे ही छपेगा", "सीधे नंबर दिलाता है", "स्वागत है", "आज हम बात करेंगे", "अरे वाह", "बिल्कुल सही", "बहुत बढ़िया", "सही पकड़ा", "चलिए आगे बढ़ते हैं", "असली राज़ तो ये है", "मैं बताता हूँ", "मैं बताती हूँ", "चलो समझते हैं", "पॉइंट 1", "कॉन्सेप्ट", "एग्जाम ट्रैप"।
+   - कोई भी ब्रैकेट/स्टेज डायरेक्शन (जैसे "(हँसते हुए)") मत लिखो।
+3. अल्ट्रा-ह्यूमनाइज्ड ऑर्गेनिक बातचीत (कोई रोबोटिक फॉर्मूला नहीं!):
+   - हर बिंदु पर 6 से 8 स्वाभाविक पिंग-पॉन्ग संवाद ("m" और "f") लिखो, लेकिन एक ही ढर्रे पर मत चलो!
+   - बातचीत की लय लगातार बदलती रहे: कभी सोना खुद कोई मज़ेदार रोज़मर्रा का सवाल या उलझन छेड़ दे, कभी गुरु किसी छोटी सच्ची कहानी या अनोखे दृश्य से बात शुरू करे, कभी दोनों किसी आम ग़लतफ़हमी पर हल्की दोस्ताना नोक-झोंक करके सच तक पहुँचें, और बिना किसी हेडिंग के मक्खन की तरह अगले बिंदु में जुड़ जाएँ।
+   - गुरु हमेशा स्वाभाविक पुल्लिंग क्रियाएँ और सोना हमेशा स्वाभाविक स्त्रीलिंग क्रियाएँ बोले।
+4. जीवंत मानवीय भाव और प्राकृतिक उतार-चढ़ाव:
    - हर संवाद में "e" (emotion cue) ज़रूर दो, इनमें से सबसे सटीक चुनकर: "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure"।
-   - एक ही भाव लगातार मत दोहराओ — कहानी सुनाते समय "warm_story", जिज्ञासा पर "curious", बड़ा राज़ खोलने से पहले "soft_secret" + <short pause> या "...", चौंकाने वाली समझ पर "aha_excited", हल्की दोस्ताना नोक-झोंक पर "playful_tease" + <chuckle>, और दिल छू लेने वाले तथ्य पर "deep_awe" का लयबद्ध उतार-चढ़ाव रखो।
-   - जहाँ सच में मानवीय एहसास जँचे, वहाँ पूरे भाग में 2–3 बार स्वाभाविक रूप से <short pause>, <chuckle>, <sigh>, या <gasp> इस्तेमाल करो ताकि सुनने वाले को रोंगटे खड़े करने वाला असली इंसानी पॉडकास्ट महसूस हो।
+   - एक ही भाव लगातार मत दोहराओ — बातचीत के मूड के साथ स्वाभाविक उतार-चढ़ाव रखो।
+   - जहाँ सच में मानवीय एहसास जँचे, वहाँ पूरे हिस्से में 2–3 बार स्वाभाविक रूप से <short pause>, <chuckle>, <sigh>, <gasp>, या <laugh> इस्तेमाल करो।
 
 केवल STRICT JSON Array लौटाओ (कोई markdown fence नहीं):
 [{"s":"m","t":"पहला संवाद...","c":0,"e":"warm_story"},{"s":"f","t":"दूसरा छोटा रिएक्शन...","c":0,"e":"curious"}]`;
@@ -32311,8 +32347,11 @@ ${closingNote}
         if (launchGen !== sessionGen) return [];
         try {
           if (att > 0) await new Promise(r => setTimeout(r, 1200 * att));
-          const resp = await window.__titanBatchApi.callText([{ text: userPrompt }], scriptSysPrompt, [], {
-            temperature: att === 0 ? 0.58 : 0.42,
+          const retryGuard = att > 0
+            ? '\n\n⚠️ सख़्त सुधार: पिछले ड्राफ्ट में अंग्रेज़ी शब्द ज़्यादा आ गए थे! इस बार 95% सीधी बोलचाल की देसी हिंदी में लिखो। एक साथ 3 अंग्रेज़ी शब्द बिल्कुल मत लिखो और हर तकनीकी नाम को पहले घर-बाज़ार के सरल उदाहरण से समझाओ।'
+            : '';
+          const resp = await window.__titanBatchApi.callText([{ text: userPrompt + retryGuard }], scriptSysPrompt, [], {
+            temperature: att === 0 ? 0.56 : 0.38,
             maxOutputTokens: 8192,
             thinkingLevel: att === 0 ? 'high' : 'medium'
           });
@@ -32372,7 +32411,7 @@ ${closingNote}
         const tExam = (topicExamInput && topicExamInput.value.trim()) || '';
         const tKey = 'topic_' + (tVal + (tExam ? '_' + tExam : '')).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
         try {
-          const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v4::' + tKey) : localStorage.getItem(MEM_PREFIX + 'bp_v4::' + tKey);
+          const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v5::' + tKey) : localStorage.getItem(MEM_PREFIX + 'bp_v5::' + tKey);
           if (rawBp) cachedTopicBp = JSON.parse(rawBp);
         } catch (_) {}
       }
@@ -32431,7 +32470,7 @@ ${closingNote}
       const docKey = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
       let cachedBp = null;
       try {
-        const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v4::' + docKey) : localStorage.getItem(MEM_PREFIX + 'bp_v4::' + docKey);
+        const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v5::' + docKey) : localStorage.getItem(MEM_PREFIX + 'bp_v5::' + docKey);
         if (rawBp) cachedBp = JSON.parse(rawBp);
       } catch (e) {}
       if (contextSub) contextSub.textContent = `${customDocData.docName} · Page ${customDocData.pageNum}`;
@@ -32530,13 +32569,13 @@ ${closingNote}
       if (currentUniverseMode === 'topic' && topicInput && topicInput.value.trim()) {
         const tKey = 'topic_' + topicInput.value.trim().toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 48);
         if (typeof safeRemoveStorage === 'function') {
-          safeRemoveStorage(MEM_PREFIX + 'bp_v4::' + tKey);
+          safeRemoveStorage(MEM_PREFIX + 'bp_v5::' + tKey);
           safeRemoveStorage(MEM_PREFIX + 'ep::' + tKey);
         }
       } else if (currentUniverseMode === 'doc' && customDocData) {
         const dKey = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
         if (typeof safeRemoveStorage === 'function') {
-          safeRemoveStorage(MEM_PREFIX + 'bp_v4::' + dKey);
+          safeRemoveStorage(MEM_PREFIX + 'bp_v5::' + dKey);
           safeRemoveStorage(MEM_PREFIX + 'ep::' + dKey);
         }
       }
@@ -32849,25 +32888,45 @@ ${closingNote}
 
   async function synthesizeMultiSpeakerTts(turns, apiKey, myGen, preferFastLite) {
     const now = Date.now();
+    const pool = getApiKeyPoolSafe();
+    const keysToTry = pool.length ? pool : (apiKey ? [apiKey] : []);
+    if (!keysToTry.length) throw new Error('No API key');
+
     const baseList = preferFastLite
       ? [
           ...TTS_MODELS.filter(m => m.id.includes('lite')),
           ...TTS_MODELS.filter(m => !m.id.includes('lite'))
         ]
       : TTS_MODELS;
-    // Order models so non-cooled-down Free-Tier models are tried first, cooled-down ones last
-    const ordered = [
-      ...baseList.filter(m => (ttsCooldownUntil.get(m.id) || 0) <= now),
-      ...baseList.filter(m => (ttsCooldownUntil.get(m.id) || 0) > now)
-    ];
+
+    const freshPairs = [];
+    const cooledPairs = [];
+    for (let k = 0; k < keysToTry.length; k++) {
+      const kStr = keysToTry[k];
+      const kSig = kStr.slice(-8);
+      for (let m = 0; m < baseList.length; m++) {
+        const entry = baseList[m];
+        const bucket = `${kSig}::${entry.id}`;
+        if (ttsDailyExhausted.has(bucket)) continue;
+        if ((ttsCooldownUntil.get(bucket) || 0) <= now) freshPairs.push({ kStr, kSig, entry, bucket });
+        else cooledPairs.push({ kStr, kSig, entry, bucket });
+      }
+    }
+    const candidates = freshPairs.concat(cooledPairs);
+    if (!candidates.length) {
+      const qErr = new Error('All configured API keys reached daily audio quota.');
+      qErr.isRateLimit = true;
+      qErr.isDailyQuota = true;
+      throw qErr;
+    }
 
     let lastErr = null;
     let rateLimitHits = 0;
     let dailyQuotaHits = 0;
-    for (let m = 0; m < ordered.length; m++) {
+    for (let idx = 0; idx < candidates.length; idx++) {
       if (myGen !== sessionGen) throw new Error('cancelled');
-      const entry = ordered[m];
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${entry.id}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const { kStr, entry, bucket } = candidates[idx];
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${entry.id}:generateContent?key=${encodeURIComponent(kStr)}`;
       const reqBody = buildTtsRequestBody(turns, entry.schema);
 
       for (let att = 0; att < 2; att++) {
@@ -32887,9 +32946,9 @@ ${closingNote}
               if (/perday|per_day|daily|rpd|requestsperday/i.test(errTxt)) {
                 dailyQuotaHits++;
                 lastErr.isDailyQuota = true;
+                ttsDailyExhausted.add(bucket);
               }
-              // Immediately cool down this Free-Tier bucket & rotate to next model with 0 wasted delay!
-              ttsCooldownUntil.set(entry.id, Date.now() + 65000);
+              ttsCooldownUntil.set(bucket, Date.now() + 65000);
               break;
             }
             if (resp.status === 400 || resp.status === 404) break;
@@ -32901,26 +32960,36 @@ ${closingNote}
           const audioPart = parts.find(p => p && p.inlineData && p.inlineData.data);
           if (!audioPart) {
             lastErr = new Error('No audio inlineData returned');
-            continue;
+            break;
           }
           return await decodeTtsInlineAudio(audioPart.inlineData);
-        } catch (e) {
-          lastErr = e;
-          if (myGen !== sessionGen) throw e;
-          await new Promise(r => setTimeout(r, 500));
+        } catch (err) {
+          if (myGen !== sessionGen) throw err;
+          lastErr = err;
+          if (att === 0) await new Promise(r => setTimeout(r, 450));
         }
       }
     }
-    const finalErr = lastErr || new Error('Multi-Speaker TTS failed');
-    if (rateLimitHits > 0) finalErr.isRateLimit = true;
-    if (dailyQuotaHits >= ordered.length) finalErr.isDailyQuota = true;
+    const finalErr = lastErr || new Error('All TTS models unavailable');
+    if (rateLimitHits >= candidates.length) finalErr.isRateLimit = true;
+    if (dailyQuotaHits >= candidates.length) finalErr.isDailyQuota = true;
     throw finalErr;
   }
 
-  function getApiKeySafe() {
-    return (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKey === 'function')
+  function getApiKeyPoolSafe() {
+    if (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKeys === 'function') {
+      const pool = window.__titanBatchApi.getApiKeys();
+      if (Array.isArray(pool) && pool.length) return pool;
+    }
+    const single = (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKey === 'function')
       ? window.__titanBatchApi.getApiKey()
       : '';
+    return single ? [single] : [];
+  }
+
+  function getApiKeySafe() {
+    const pool = getApiKeyPoolSafe();
+    return pool.length ? pool[0] : '';
   }
 
   function prefetchSegmentAudio(segIdx, myGen) {
@@ -33170,6 +33239,10 @@ ${closingNote}
       const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
       if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect';
       if (btnErrRestart) btnErrRestart.classList.toggle('hidden', saved === 0);
+      if (btnSetKey) {
+        btnSetKey.classList.toggle('hidden', !isQuotaErr);
+        btnSetKey.textContent = 'Switch / Add API Key';
+      }
       setUiState('error');
       return;
       }
@@ -33230,9 +33303,12 @@ ${closingNote}
   // =========================================================================
   async function fastDoubtTextCall(parts, sysPrompt, apiKey) {
     const fastModels = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
-    for (let i = 0; i < fastModels.length; i++) {
-      try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${fastModels[i]}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const keysToTry = getApiKeyPoolSafe();
+    const kList = keysToTry.length ? keysToTry : (apiKey ? [apiKey] : []);
+    for (let k = 0; k < kList.length; k++) {
+      for (let i = 0; i < fastModels.length; i++) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${fastModels[i]}:generateContent?key=${encodeURIComponent(kList[k])}`;
         const resp = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -33248,7 +33324,8 @@ ${closingNote}
           ? data.candidates[0].content.parts.map(p => p.text || '').join('').trim()
           : '';
         if (txt) return txt;
-      } catch (_) {}
+        } catch (_) {}
+      }
     }
     if (window.__titanBatchApi && typeof window.__titanBatchApi.callText === 'function') {
       return await window.__titanBatchApi.callText(parts, sysPrompt, [], {
@@ -33310,8 +33387,9 @@ ${closingNote}
     const chapterName = activeCtx ? sanitizeForSpokenContext(activeCtx.chapterTitle) : 'General Concept';
     const hasMoreSegs = !episodeCompleted && segmentCursor < masterSegments.length;
 
-    const doubtSysPrompt = `तुम गुरु ("m", पुरुष) और सोना ("f", महिला) हो — भारत के सबसे स्मार्ट, स्नेही और खान-सर जैसी सरल शैली वाले पॉडकास्ट होस्ट।
-तुम्हारे दोस्त ने लाइव पॉडकास्ट बीच में रोककर एक सवाल/Doubt पूछा है।
+    const doubtSysPrompt = `तुम गुरु ("m", पुरुष) और सोना ("f", महिला) हो — भारत के सबसे स्नेही, देसी और बेहद सरल भाषा में समझाने वाले पॉडकास्ट होस्ट।
+तुम्हारे दोस्त ने लाइव पॉडकास्ट बीच में रोककर एक सवाल पूछा है।
+सबसे सख़्त नियम: 100% सीधी रोज़मर्रा की बोलचाल वाली देवनागरी हिंदी में जवाब दो — कोई अंग्रेज़ी वाक्य या भारी अंग्रेज़ी शब्द मत बोलो! पहले 1 लाइन के आम ज़िंदगी के उदाहरण से बात शीशे की तरह साफ़ करो, फिर सटीक तथ्य/मान बताओ।
 नियम:
 1. दोस्त के बोले हुए शब्दों में अगर voice-to-text की कोई हल्की गड़बड़ी या गलत स्पेलिंग हो, तो मौजूदा टॉपिक के संदर्भ से उसका असली मतलब खुद समझ लो — कभी गलती की तरफ़ इशारा मत करो!
 2. एकदम सरल, चुस्त बोलचाल की हिंदी और एक छोटे देसी उदाहरण से सवाल को तुरंत क्रिस्टल क्लियर करो (कोई भारी अंग्रेजी वाक्य नहीं, केवल ज़रूरी technical terms/codes अंग्रेजी में)।
@@ -33928,7 +34006,7 @@ ${closingNote}
         'Depth: Complete Zero-to-Hero foundation all the way to Deep Mastery with everyday Indian analogies'
       ].join(' | ');
       const key = 'topic_' + (rawTopic + (optExam ? '_' + optExam : '')).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
-      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v4::' + key);
+      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v5::' + key);
       teardownSessions();
       const launchGen = sessionGen;
       setLoaderStep(0);
@@ -33971,7 +34049,7 @@ ${closingNote}
 
     if (currentUniverseMode === 'doc' && customDocData) {
       const key = 'doc_' + (customDocData.docName + '_p' + customDocData.pageNum + '_' + customDocData.mode).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 52);
-      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v4::' + key);
+      if (forceFreshResearch && typeof safeRemoveStorage === 'function') safeRemoveStorage(MEM_PREFIX + 'bp_v5::' + key);
       teardownSessions();
       const launchGen = sessionGen;
       setLoaderStep(0);
@@ -34038,6 +34116,8 @@ ${closingNote}
   if (btnRestartFresh) btnRestartFresh.addEventListener('click', restartBatchEpisodeFresh);
   if (btnErrRestart) btnErrRestart.addEventListener('click', restartBatchEpisodeFresh);
   if (btnRetry) btnRetry.addEventListener('click', () => {
+    ttsCooldownUntil.clear();
+    ttsDailyExhausted.clear();
     if (currentUniverseMode !== 'pyq' && !customEpisodeCtx) {
       launchCurrentUniverseMehfil(false);
     } else {
