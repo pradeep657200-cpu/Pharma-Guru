@@ -34157,17 +34157,15 @@ ${closingNote}
       miniTextEl.textContent = `🎙️ ${(activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle.slice(0, 22) : 'Podcast Mehfil'} · LIVE`;
     }
 
-    // POOL-AWARE ZERO-SILENCE LOOKAHEAD PIPELINE (2 to 3 Segments Buffered Ahead in RAM):
+    // RPM-SMART ZERO-SILENCE LOOKAHEAD: Keep segIdx+1 buffered immediately, pace segIdx+2 gently so Free-Tier RPM stays open for instant Live Doubts!
     const poolSize = (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKeys === 'function')
       ? Math.max(1, window.__titanBatchApi.getApiKeys().length) : 1;
     if (segIdx + 1 < masterSegments.length && !segmentAudioCache.has(segIdx + 1)) {
       const p1 = prefetchSegmentAudio(segIdx + 1, myGen, 0);
       if (p1 && typeof p1.catch === 'function') p1.catch(() => {});
     }
-    if (segIdx + 2 < masterSegments.length && !segmentAudioCache.has(segIdx + 2)) {
-      const paceMs = poolSize >= 2
-        ? 2200
-        : (audioBuf.duration > 18 ? Math.min(9500, Math.round(audioBuf.duration * 340)) : (audioBuf.duration > 8 ? 4500 : 1200));
+    if (poolSize >= 2 && segIdx + 2 < masterSegments.length && !segmentAudioCache.has(segIdx + 2)) {
+      const paceMs = Math.max(9000, Math.round((audioBuf.duration || 20) * 520));
       const pfTimer = setTimeout(() => {
         activeSegTimers.delete(pfTimer);
         if (myGen === sessionGen && !isPausedForDoubt && !segmentAudioCache.has(segIdx + 2)) {
@@ -34176,16 +34174,6 @@ ${closingNote}
         }
       }, paceMs);
       activeSegTimers.add(pfTimer);
-    }
-    if (poolSize >= 3 && segIdx + 3 < masterSegments.length && !segmentAudioCache.has(segIdx + 3)) {
-      const pfTimer3 = setTimeout(() => {
-        activeSegTimers.delete(pfTimer3);
-        if (myGen === sessionGen && !isPausedForDoubt && !segmentAudioCache.has(segIdx + 3)) {
-          const p3 = prefetchSegmentAudio(segIdx + 3, myGen, 0);
-          if (p3 && typeof p3.catch === 'function') p3.catch(() => {});
-        }
-      }, Math.min(7500, Math.round((audioBuf.duration || 16) * 450)));
-      activeSegTimers.add(pfTimer3);
     }
 
     playDecodedBufferWithCues(audioBuf, seg.turns, myGen, myPlayGen, () => {
@@ -34360,21 +34348,23 @@ ${closingNote}
 
     replyTurns = scrubRepeatedTakiyaKalam(replyTurns);
 
-    // 3. Bulletproof Doubt Reply TTS (3-attempt key-rotating retry so doubts NEVER get silently skipped!)
+    // 3. PRIORITY LIVE SPOKEN DOUBT REPLY (Up to 6 smart key-rotating retries so Guru & Sona ALWAYS speak live!)
     updateCyberEyes('idle', 'center', 'Guru & Sona replying');
     showDoubtTypingBubble('Guru & Sona are replying');
     let doubtBuf = null;
-    for (let dTry = 0; dTry < 3; dTry++) {
+    for (let dTry = 0; dTry < 6; dTry++) {
       if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
       try {
         if (dTry > 0) {
           const nowTs = Date.now();
           ttsCooldownUntil.forEach((exp, bkt) => { if (exp <= nowTs) ttsCooldownUntil.delete(bkt); });
-          showDoubtTypingBubble('Guru & Sona are replying');
-          await new Promise(r => setTimeout(r, dTry === 1 ? 1600 : 3200));
+          // On retry >= 2, temporarily clear short RPM cooldowns so doubt priority can try all models/keys immediately
+          if (dTry === 2) ttsCooldownUntil.clear();
+          const waitMs = dTry === 1 ? 1200 : (dTry === 2 ? 2500 : 5000);
+          await new Promise(r => setTimeout(r, waitMs));
           if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
         }
-        doubtBuf = await synthesizeMultiSpeakerTts(replyTurns, apiKey, myGen, dTry === 0);
+        doubtBuf = await synthesizeMultiSpeakerTts(replyTurns, apiKey, myGen, dTry % 2 === 0);
         if (doubtBuf) break;
       } catch (err) {
         if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
@@ -34386,7 +34376,12 @@ ${closingNote}
     hideDoubtTypingBubble();
 
     if (doubtBuf) {
-      try { appendGuruSonaVoiceNoteBubble(doubtBuf); } catch (_) {}
+      // Ensure AudioContext is wide awake before playing live spoken reply!
+      try {
+        const ctxNow = ensurePlayCtx();
+        if (ctxNow && ctxNow.state === 'suspended') await ctxNow.resume().catch(() => {});
+      } catch (_) {}
+      // 1) Play Guru & Sona's LIVE SPOKEN AUDIO REPLY right inside the podcast first!
       playDecodedBufferWithCues(doubtBuf, replyTurns, myGen, myPlayGen, () => {
         if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
         isPausedForDoubt = false;
@@ -34394,23 +34389,13 @@ ${closingNote}
         startLiveJourneyClock();
         resumeFromInterruptBookmark(myGen);
       }, true, 0);
+      // 2) Additional Bonus: attach the replayable WhatsApp-style Voice-Note clip below user's message
+      setTimeout(() => {
+        try { appendGuruSonaVoiceNoteBubble(doubtBuf); } catch (_) {}
+      }, 120);
     } else {
-      // Even if all TTS keys are momentarily rate-limited, show Guru & Sona's Hindi answer bubble so the user is NEVER ignored!
-      try {
-        if (userRibbonEl && replyTurns && replyTurns.length) {
-          const card = document.createElement('div');
-          card.className = 'pm-voice-note';
-          card.style.flexDirection = 'column';
-          card.style.alignItems = 'flex-start';
-          card.style.gap = '4px';
-          card.style.fontSize = '11.5px';
-          card.style.lineHeight = '1.42';
-          card.innerHTML = replyTurns.map(x => `<div><b style="color:${x.s === 'f' ? '#E9D5FF' : '#FDE68A'};">${x.s === 'f' ? 'Sona' : 'Guru'}:</b> ${escapeHtmlPM(stripV38VocalTags(x.t))}</div>`).join('');
-          userRibbonEl.appendChild(card);
-          userRibbonEl.classList.remove('hidden');
-          userRibbonEl.scrollTop = userRibbonEl.scrollHeight;
-        }
-      } catch (_) {}
+      // Last-resort fallback only if ALL API keys hit 100% Daily Quota
+      if (typeof showToast === 'function') showToast('Voice quota temporarily busy — try again in a moment.');
       if (myGen !== sessionGen) return;
       isPausedForDoubt = false;
       startLiveJourneyClock();
