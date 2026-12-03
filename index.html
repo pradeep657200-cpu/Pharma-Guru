@@ -29861,6 +29861,82 @@ body.theme-night .pm-chat-pod-btn {
   0%, 60%, 100% { transform: translateY(0); opacity: 0.42; }
   30% { transform: translateY(-4px); opacity: 1; }
 }
+
+/* WhatsApp-Style Real Audio Voice-Note Bubble for Guru & Sona Doubt Replies */
+.pm-voice-note {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 92%;
+  padding: 7px 11px 7px 8px;
+  border-radius: 15px 15px 15px 4px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(245, 158, 11, 0.16));
+  border: 1px solid rgba(196, 181, 253, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
+  animation: pmTypingPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pm-vn-play-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 230, 138, 0.55);
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: #0F172A;
+  font-size: 11px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.36);
+  transition: transform 0.14s ease, box-shadow 0.18s ease;
+}
+.pm-vn-play-btn:active { transform: scale(0.92); }
+.pm-voice-note.is-playing .pm-vn-play-btn {
+  background: linear-gradient(135deg, #34D399, #10B981);
+  border-color: rgba(110, 231, 183, 0.65);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.55);
+}
+.pm-vn-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 112px;
+}
+.pm-vn-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: rgba(226, 232, 240, 0.88);
+  letter-spacing: 0.01em;
+}
+.pm-vn-dur {
+  font-variant-numeric: tabular-nums;
+  color: #FDE68A;
+}
+.pm-vn-wave {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 16px;
+}
+.pm-vn-bar {
+  width: 2.8px;
+  border-radius: 99px;
+  background: rgba(226, 232, 240, 0.32);
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+.pm-vn-bar.active {
+  background: linear-gradient(180deg, #FDE68A 0%, #C084FC 100%);
+}
 .pm-cozy-mic-wrap {
   display: flex;
   flex-direction: column;
@@ -30735,6 +30811,7 @@ body.theme-night .pm-chat-pod-btn {
 
   function resumePlaybackFromManualPause() {
     if (!isManuallyPaused) return;
+    if (typeof stopActiveVoiceNote === 'function') stopActiveVoiceNote();
     updatePauseButtonUi(false);
     isPausedForDoubt = false;
     if (typeof updatePauseButtonUi === 'function') updatePauseButtonUi(false);
@@ -30785,6 +30862,7 @@ body.theme-night .pm-chat-pod-btn {
   // =========================================================================
   let bgKeepAliveAudio = null;
   let bgKeepAliveBlobUrl = null;
+  let bgKeepAliveIntentionalPause = false;
   let screenWakeLock = null;
 
   function buildSilentKeepAliveWavUrl() {
@@ -30812,8 +30890,18 @@ body.theme-night .pm-chat-pod-btn {
           bgKeepAliveAudio.loop = true;
           bgKeepAliveAudio.volume = 0.001;
           bgKeepAliveAudio.setAttribute('playsinline', 'true');
+          bgKeepAliveAudio.addEventListener('pause', () => {
+            if (bgKeepAliveIntentionalPause) {
+              bgKeepAliveIntentionalPause = false;
+              return;
+            }
+            if (activeSegTrack && !isManuallyPaused && !isPausedForDoubt && !isListening && !episodeCompleted) {
+              pausePlaybackForCallOrUser('Auto-Paused (Call / Other Audio)');
+            }
+          });
         }
       }
+      bgKeepAliveIntentionalPause = false;
       if (bgKeepAliveAudio && bgKeepAliveAudio.paused) {
         bgKeepAliveAudio.play().catch(() => {});
       }
@@ -30840,7 +30928,12 @@ body.theme-night .pm-chat-pod-btn {
   }
 
   function stopBgKeepAlive(keepPausedState) {
-    try { if (bgKeepAliveAudio && !bgKeepAliveAudio.paused) bgKeepAliveAudio.pause(); } catch (_) {}
+    try {
+      if (bgKeepAliveAudio && !bgKeepAliveAudio.paused) {
+        bgKeepAliveIntentionalPause = true;
+        bgKeepAliveAudio.pause();
+      }
+    } catch (_) {}
     try {
       if ('mediaSession' in navigator) {
         navigator.mediaSession.playbackState = keepPausedState ? 'paused' : 'none';
@@ -30868,7 +30961,15 @@ body.theme-night .pm-chat-pod-btn {
   // =========================================================================
   let liveJourneyElapsedMs = 0;
   let liveJourneyLastTick = 0;
+  let liveJourneyLastSave = 0;
   let liveJourneyTimerId = null;
+
+  function persistLiveJourneyElapsed() {
+    if (activeCtx && episodeMem) {
+      episodeMem.elapsedMs = Math.max(0, Math.round(liveJourneyElapsedMs));
+      saveEpisodeMemory(activeCtx, episodeMem);
+    }
+  }
 
   function formatJourneyTime(ms) {
     const totalSec = Math.max(0, Math.floor(ms / 1000));
@@ -30912,21 +31013,35 @@ body.theme-night .pm-chat-pod-btn {
       liveJourneyElapsedMs += Math.max(0, Math.min(2500, now - liveJourneyLastTick));
       liveJourneyLastTick = now;
       updateLiveJourneyUi();
+      if (now - liveJourneyLastSave >= 4000) {
+        liveJourneyLastSave = now;
+        persistLiveJourneyElapsed();
+      }
     }, 500);
   }
 
-  function pauseLiveJourneyClock() {
+  function pauseLiveJourneyClock(skipPersist) {
     const wrap = document.getElementById('pm-live-journey');
     if (wrap) wrap.classList.add('paused');
     if (liveJourneyTimerId) {
       clearInterval(liveJourneyTimerId);
       liveJourneyTimerId = null;
     }
+    if (!skipPersist && liveJourneyElapsedMs > 0) {
+      persistLiveJourneyElapsed();
+    }
+    updateLiveJourneyUi();
+  }
+
+  function restoreLiveJourneyFromMemory(mem) {
+    liveJourneyElapsedMs = (mem && typeof mem.elapsedMs === 'number' && mem.elapsedMs > 0) ? mem.elapsedMs : 0;
+    liveJourneyLastTick = Date.now();
+    liveJourneyLastSave = Date.now();
     updateLiveJourneyUi();
   }
 
   function resetLiveJourneyClock() {
-    pauseLiveJourneyClock();
+    pauseLiveJourneyClock(true);
     liveJourneyElapsedMs = 0;
     liveJourneyLastTick = 0;
     updateLiveJourneyUi();
@@ -30970,6 +31085,108 @@ body.theme-night .pm-chat-pod-btn {
       doubtTypingHideTimer = null;
       try { if (bubble.parentNode) bubble.parentNode.removeChild(bubble); } catch (_) {}
     }, 200);
+  }
+
+  // =========================================================================
+  // WHATSAPP-STYLE REAL AUDIO VOICE-NOTE BUBBLE FOR GURU & SONA REPLIES
+  // =========================================================================
+  let activeVoiceNoteAudio = null;
+  let activeVoiceNoteBubble = null;
+  const voiceNoteBlobUrls = [];
+
+  function stopActiveVoiceNote() {
+    if (activeVoiceNoteAudio) {
+      try { activeVoiceNoteAudio.pause(); activeVoiceNoteAudio.currentTime = 0; } catch (_) {}
+      activeVoiceNoteAudio = null;
+    }
+    if (activeVoiceNoteBubble) {
+      activeVoiceNoteBubble.classList.remove('is-playing');
+      const btn = activeVoiceNoteBubble.querySelector('.pm-vn-play-btn');
+      if (btn) btn.textContent = '▶';
+      activeVoiceNoteBubble.querySelectorAll('.pm-vn-bar').forEach(b => b.classList.remove('active'));
+      activeVoiceNoteBubble = null;
+    }
+  }
+
+  function encodeAudioBufferToWavUrl(audioBuf) {
+    if (!audioBuf) return '';
+    try {
+      const sr = audioBuf.sampleRate || 24000;
+      const ch0 = audioBuf.getChannelData(0);
+      const len = ch0.length;
+      const buf = new ArrayBuffer(44 + len * 2);
+      const v = new DataView(buf);
+      const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      w(0, 'RIFF'); v.setUint32(4, 36 + len * 2, true); w(8, 'WAVE');
+      w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+      w(36, 'data'); v.setUint32(40, len * 2, true);
+      let off = 44;
+      for (let i = 0; i < len; i++, off += 2) {
+        const s = Math.max(-1, Math.min(1, ch0[i]));
+        v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+      const url = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+      voiceNoteBlobUrls.push(url);
+      return url;
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function appendGuruSonaVoiceNoteBubble(audioBuf) {
+    if (!userRibbonEl || !audioBuf) return;
+    const wavUrl = encodeAudioBufferToWavUrl(audioBuf);
+    if (!wavUrl) return;
+    const totalSec = Math.max(1, Math.round(audioBuf.duration || 1));
+    const durLabel = `${Math.floor(totalSec / 60)}:${String(totalSec % 60).padStart(2, '0')}`;
+    const heights = [5, 11, 8, 14, 10, 15, 7, 13, 11, 15, 9, 12, 7, 10];
+
+    const bubble = document.createElement('div');
+    bubble.className = 'pm-voice-note';
+    bubble.innerHTML = `<span class="pm-typing-avatars"><span class="pm-typing-av guru">G</span><span class="pm-typing-av sona">S</span></span>` +
+      `<button type="button" class="pm-vn-play-btn" aria-label="Play Guru & Sona reply">▶</button>` +
+      `<div class="pm-vn-body"><div class="pm-vn-meta"><span>Guru &amp; Sona</span><span class="pm-vn-dur">${durLabel}</span></div>` +
+      `<div class="pm-vn-wave">${heights.map(h => `<span class="pm-vn-bar" style="height:${h}px;"></span>`).join('')}</div></div>`;
+
+    const playBtn = bubble.querySelector('.pm-vn-play-btn');
+    const durEl = bubble.querySelector('.pm-vn-dur');
+    const bars = Array.from(bubble.querySelectorAll('.pm-vn-bar'));
+
+    playBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (activeVoiceNoteBubble === bubble && activeVoiceNoteAudio) {
+        stopActiveVoiceNote();
+        if (durEl) durEl.textContent = durLabel;
+        return;
+      }
+      stopActiveVoiceNote();
+      if (activeSegTrack && !isManuallyPaused && !isPausedForDoubt) {
+        pausePlaybackForCallOrUser('Paused · Listening to Reply');
+      }
+      const aud = new Audio(wavUrl);
+      activeVoiceNoteAudio = aud;
+      activeVoiceNoteBubble = bubble;
+      bubble.classList.add('is-playing');
+      playBtn.textContent = '⏸';
+      aud.addEventListener('timeupdate', () => {
+        const d = aud.duration || totalSec;
+        const frac = d > 0 ? Math.min(1, aud.currentTime / d) : 0;
+        const lit = Math.round(frac * bars.length);
+        bars.forEach((b, idx) => b.classList.toggle('active', idx < lit));
+        const curS = Math.floor(aud.currentTime);
+        if (durEl) durEl.textContent = `${Math.floor(curS / 60)}:${String(curS % 60).padStart(2, '0')} / ${durLabel}`;
+      });
+      aud.addEventListener('ended', () => {
+        stopActiveVoiceNote();
+        if (durEl) durEl.textContent = durLabel;
+      });
+      aud.play().catch(() => stopActiveVoiceNote());
+    });
+
+    userRibbonEl.appendChild(bubble);
+    userRibbonEl.classList.remove('hidden');
+    userRibbonEl.scrollTop = userRibbonEl.scrollHeight;
   }
 
   function stopAllAudioPlayback() {
@@ -31991,6 +32208,7 @@ Return STRICT JSON only.`;
         if (item.completed) {
           episodeMem.coveredIndices = [];
           episodeMem.scriptCursor = 0;
+          episodeMem.elapsedMs = 0;
           saveEpisodeMemory(activeCtx, episodeMem);
         }
         masterScript = [];
@@ -32306,13 +32524,14 @@ Return STRICT JSON only.`;
             coveredIndices: Array.isArray(parsed.coveredIndices) ? parsed.coveredIndices : [],
             transcriptTail: Array.isArray(parsed.transcriptTail) ? parsed.transcriptTail : [],
             scriptCursor: typeof parsed.scriptCursor === 'number' ? parsed.scriptCursor : 0,
+            elapsedMs: typeof parsed.elapsedMs === 'number' ? parsed.elapsedMs : 0,
             userDoubts: Array.isArray(parsed.userDoubts) ? parsed.userDoubts : [],
             updatedAt: parsed.updatedAt || Date.now()
           };
         }
       }
     } catch (e) {}
-    return { fingerprint: ctx.fingerprint, coveredIndices: [], transcriptTail: [], scriptCursor: 0, userDoubts: [], updatedAt: Date.now() };
+    return { fingerprint: ctx.fingerprint, coveredIndices: [], transcriptTail: [], scriptCursor: 0, elapsedMs: 0, userDoubts: [], updatedAt: Date.now() };
   }
 
   function saveEpisodeMemory(ctx, mem) {
@@ -32878,7 +33097,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         if (cached) {
           const parsed = JSON.parse(cached);
           if (parsed && parsed.fingerprint === ctx.fingerprint && Array.isArray(parsed.turns) && parsed.turns.length >= 2) {
-            return dedupeRepeatedTurnsAndSentences(parsed.turns);
+            if (!hasHeavyEnglishSentence(parsed.turns)) {
+              return dedupeRepeatedTurnsAndSentences(parsed.turns);
+            }
           }
         }
       } catch (_) {}
@@ -32974,6 +33195,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const userPrompt = `मुख्य अध्याय: ${sanitizeForSpokenContext(ctx.chapterTitle)} (${ctx.targetExam})
 ${continuityNote}
 
+⚠️ सख़्त हिंदी नियम: नीचे दिए कच्चे बिंदुओं में यदि कोई अंग्रेज़ी वाक्य या व्याख्या हो, तो उसे 100% सरल बोलचाल की देसी हिंदी में बदलकर ही संवाद लिखना — कभी अंग्रेज़ी वाक्य मत दोहराना!
 इस भाग के बिंदु (हर बिंदु पर 6–8 जीवंत पिंग-पॉन्ग संवाद लिखो और सही "c" इंडेक्स रखो):
 ${itemsBlock}
 
@@ -33537,13 +33759,25 @@ ${closingNote}
         ]
       : TTS_MODELS;
 
+    // Round-Robin Key Rotation: distribute load evenly across ALL configured API keys from Segment 0!
+    if (typeof window.__pmKeyRrIdx !== 'number') window.__pmKeyRrIdx = 0;
+    const keyStartOffset = keysToTry.length > 1 ? ((window.__pmKeyRrIdx++) % keysToTry.length) : 0;
+    const orderedKeys = keysToTry.slice(keyStartOffset).concat(keysToTry.slice(0, keyStartOffset));
+    const poolSig = keysToTry.map(x => x.slice(-6)).join('|');
+    if (window.__pmLastKeyPoolSig && window.__pmLastKeyPoolSig !== poolSig) {
+      ttsCooldownUntil.clear();
+      ttsDailyExhausted.clear();
+    }
+    window.__pmLastKeyPoolSig = poolSig;
+
+    // Build Key x Model candidate matrix: rotate across keys FIRST for each model tier so backup keys actually share load!
     const freshPairs = [];
     const cooledPairs = [];
-    for (let k = 0; k < keysToTry.length; k++) {
-      const kStr = keysToTry[k];
-      const kSig = kStr.slice(-8);
-      for (let m = 0; m < baseList.length; m++) {
-        const entry = baseList[m];
+    for (let m = 0; m < baseList.length; m++) {
+      const entry = baseList[m];
+      for (let k = 0; k < orderedKeys.length; k++) {
+        const kStr = orderedKeys[k];
+        const kSig = kStr.slice(-8);
         const bucket = `${kSig}::${entry.id}`;
         if (ttsDailyExhausted.has(bucket)) continue;
         if ((ttsCooldownUntil.get(bucket) || 0) <= now) freshPairs.push({ kStr, kSig, entry, bucket });
@@ -33838,7 +34072,7 @@ ${closingNote}
 
   async function fetchSegmentWithAutoHeal(segIdx, myGen) {
     let lastErr = null;
-    for (let cycle = 0; cycle < 4; cycle++) {
+    for (let cycle = 0; cycle < 10; cycle++) {
       if (myGen !== sessionGen) throw new Error('cancelled');
       try {
         if (cycle > 0) {
@@ -33846,14 +34080,16 @@ ${closingNote}
           const isRL = !!(lastErr && lastErr.isRateLimit);
           const poolSize = (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKeys === 'function')
             ? Math.max(1, window.__titanBatchApi.getApiKeys().length) : 1;
+          const nowTs = Date.now();
+          ttsCooldownUntil.forEach((exp, bkt) => { if (exp <= nowTs) ttsCooldownUntil.delete(bkt); });
           const waitMs = isRL
-            ? (poolSize >= 2 ? Math.min(5000, 1500 * cycle) : Math.min(14000, 4500 * cycle))
-            : (650 * cycle);
+            ? (cycle <= 2 ? (poolSize >= 2 ? 1800 : 3500) : 6000)
+            : Math.min(2400, 650 * cycle);
           const tkEl = document.getElementById('pm-loader-ticker');
           if (tkEl && stateConnecting && !stateConnecting.classList.contains('hidden')) {
-            tkEl.textContent = 'Syncing studio audio...';
+            tkEl.textContent = isRL ? 'Auto-switching API key & resuming...' : 'Syncing studio audio...';
           } else if (stateConnected && !stateConnected.classList.contains('hidden')) {
-            updateCyberEyes('thinking', 'center', 'Syncing next line...');
+            updateCyberEyes('thinking', 'center', isRL ? 'Auto-reconnecting...' : 'Syncing next line...');
           }
           await new Promise(r => setTimeout(r, waitMs));
         }
@@ -33864,8 +34100,10 @@ ${closingNote}
         lastErr = err;
         segmentAudioCache.delete(segIdx);
         if (myGen !== sessionGen) throw err;
-        // Fail fast if daily RPD quota is confirmed exhausted across all models
         if (err && err.isDailyQuota && cycle >= 1) throw err;
+        if (!err || !err.isRateLimit) {
+          if (cycle >= 4) throw err;
+        }
       }
     }
     throw lastErr || new Error('Segment synthesis failed');
@@ -34122,23 +34360,60 @@ ${closingNote}
 
     replyTurns = scrubRepeatedTakiyaKalam(replyTurns);
 
-    // 3. Synthesize doubt answer with fast-lite TTS first + EXACT SAME Guru & Sona voices + FULL 60fps Lip-Sync!
+    // 3. Bulletproof Doubt Reply TTS (3-attempt key-rotating retry so doubts NEVER get silently skipped!)
     updateCyberEyes('idle', 'center', 'Guru & Sona replying');
     showDoubtTypingBubble('Guru & Sona are replying');
-    try {
-      const doubtBuf = await synthesizeMultiSpeakerTts(replyTurns, apiKey, myGen, true);
+    let doubtBuf = null;
+    for (let dTry = 0; dTry < 3; dTry++) {
       if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
-      hideDoubtTypingBubble();
+      try {
+        if (dTry > 0) {
+          const nowTs = Date.now();
+          ttsCooldownUntil.forEach((exp, bkt) => { if (exp <= nowTs) ttsCooldownUntil.delete(bkt); });
+          showDoubtTypingBubble('Guru & Sona are replying');
+          await new Promise(r => setTimeout(r, dTry === 1 ? 1600 : 3200));
+          if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
+        }
+        doubtBuf = await synthesizeMultiSpeakerTts(replyTurns, apiKey, myGen, dTry === 0);
+        if (doubtBuf) break;
+      } catch (err) {
+        if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
+        if (err && err.isDailyQuota && dTry >= 1) break;
+      }
+    }
+
+    if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
+    hideDoubtTypingBubble();
+
+    if (doubtBuf) {
+      try { appendGuruSonaVoiceNoteBubble(doubtBuf); } catch (_) {}
       playDecodedBufferWithCues(doubtBuf, replyTurns, myGen, myPlayGen, () => {
         if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
         isPausedForDoubt = false;
         setSpeakingVisual(null);
+        startLiveJourneyClock();
         resumeFromInterruptBookmark(myGen);
       }, true, 0);
-    } catch (_) {
-      hideDoubtTypingBubble();
+    } else {
+      // Even if all TTS keys are momentarily rate-limited, show Guru & Sona's Hindi answer bubble so the user is NEVER ignored!
+      try {
+        if (userRibbonEl && replyTurns && replyTurns.length) {
+          const card = document.createElement('div');
+          card.className = 'pm-voice-note';
+          card.style.flexDirection = 'column';
+          card.style.alignItems = 'flex-start';
+          card.style.gap = '4px';
+          card.style.fontSize = '11.5px';
+          card.style.lineHeight = '1.42';
+          card.innerHTML = replyTurns.map(x => `<div><b style="color:${x.s === 'f' ? '#E9D5FF' : '#FDE68A'};">${x.s === 'f' ? 'Sona' : 'Guru'}:</b> ${escapeHtmlPM(stripV38VocalTags(x.t))}</div>`).join('');
+          userRibbonEl.appendChild(card);
+          userRibbonEl.classList.remove('hidden');
+          userRibbonEl.scrollTop = userRibbonEl.scrollHeight;
+        }
+      } catch (_) {}
       if (myGen !== sessionGen) return;
       isPausedForDoubt = false;
+      startLiveJourneyClock();
       resumeFromInterruptBookmark(myGen);
     }
   }
@@ -34364,6 +34639,7 @@ ${closingNote}
     clearWatchdog();
     stopLoaderAnimations();
     hideDoubtTypingBubble();
+    stopActiveVoiceNote();
     resetLiveJourneyClock();
     stopStudioBgm(true);
     stopBgKeepAlive(false);
@@ -34423,7 +34699,11 @@ ${closingNote}
     }
     if (btnSetKey) btnSetKey.classList.add('hidden');
 
+    restoreLiveJourneyFromMemory(episodeMem);
     if (!preserveTranscript) {
+      while (voiceNoteBlobUrls.length) {
+        try { URL.revokeObjectURL(voiceNoteBlobUrls.pop()); } catch (_) {}
+      }
       userSessionDoubts = Array.isArray(episodeMem.userDoubts) ? episodeMem.userDoubts.slice() : [];
       if (userRibbonEl) {
         userRibbonEl.innerHTML = '';
