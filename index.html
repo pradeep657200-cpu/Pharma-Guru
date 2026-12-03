@@ -29626,6 +29626,241 @@ body.theme-night .pm-chat-pod-btn {
   font-weight: 600;
   color: rgba(203, 213, 225, 0.72);
 }
+
+/* Frosted-Glass Softly Faded Loader (Topic-Sniper Aesthetic) */
+#pm-state-connecting {
+  background: radial-gradient(circle at 50% 42%, rgba(15, 23, 42, 0.34), rgba(9, 13, 28, 0.16));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 22px;
+  transition: opacity 0.35s ease;
+}
+#pm-state-connecting .pm-studio-loader {
+  opacity: 0.74;
+  filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.16));
+}
+#pm-state-connecting .pm-orbit-a {
+  border-top-color: rgba(251, 191, 36, 0.68);
+  border-right-color: rgba(251, 191, 36, 0.22);
+}
+#pm-state-connecting .pm-orbit-b {
+  border-bottom-color: rgba(192, 132, 252, 0.64);
+  border-left-color: rgba(192, 132, 252, 0.20);
+}
+
+/* Live Animated Elapsed Time Journey Pill */
+.pm-live-journey {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 2.5px 8px 2.5px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  max-width: 100%;
+}
+.pm-journey-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+  animation: pmJourneyPulse 1.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+.pm-live-journey.paused .pm-journey-dot {
+  background: #FBBF24;
+  box-shadow: 0 0 6px rgba(251, 191, 36, 0.65);
+  animation: none;
+}
+@keyframes pmJourneyPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.75; }
+  50% { transform: scale(1.24); opacity: 1; }
+}
+.pm-live-timer {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #E2E8F0;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.pm-journey-rail {
+  width: 44px;
+  height: 3.5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.13);
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+.pm-journey-fill {
+  height: 100%;
+  width: 4%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #34D399 0%, #FBBF24 55%, #C084FC 100%);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pm-status-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 4px;
+  max-width: 100%;
+}
+.pm-status-pills-row .pm-live-journey {
+  margin-top: 0;
+}
+.pm-bgm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2.5px 7px 2.5px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  color: #DBEAFE;
+  font-size: 0.63rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, transform 0.12s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.pm-bgm-pill:hover {
+  background: rgba(30, 41, 59, 0.78);
+  border-color: rgba(147, 197, 253, 0.48);
+}
+.pm-bgm-pill:active {
+  transform: scale(0.95);
+}
+.pm-bgm-pill.is-off {
+  border-color: rgba(255, 255, 255, 0.10);
+  color: rgba(148, 163, 184, 0.78);
+  opacity: 0.82;
+}
+.pm-bgm-lvl {
+  padding: 1px 4px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.22);
+  color: #93C5FD;
+  font-size: 0.57rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.pm-bgm-pill.is-off .pm-bgm-lvl {
+  background: rgba(148, 163, 184, 0.14);
+  color: #94A3B8;
+}
+
+/* WhatsApp-Style Live "Guru & Sona are replying..." Animated Bubble */
+.pm-typing-bubble {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 90%;
+  padding: 7px 12px 7px 9px;
+  border-radius: 14px 14px 14px 4px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(245, 158, 11, 0.16));
+  border: 1px solid rgba(196, 181, 253, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
+  font-size: 11.5px;
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+  animation: pmTypingPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pm-typing-bubble::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.14) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: pmTypingShimmer 2.1s ease-in-out infinite;
+  pointer-events: none;
+}
+.pm-typing-bubble.pm-typing-exit {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.96);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+@keyframes pmTypingPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pmTypingShimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+.pm-typing-avatars {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.pm-typing-av {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #0F172A;
+  border: 1.5px solid rgba(15, 23, 42, 0.85);
+}
+.pm-typing-av.guru {
+  background: linear-gradient(135deg, #FDE68A, #F59E0B);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.45);
+  z-index: 2;
+}
+.pm-typing-av.sona {
+  background: linear-gradient(135deg, #E9D5FF, #A855F7);
+  color: #FFFFFF;
+  margin-left: -6px;
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.45);
+  z-index: 1;
+}
+.pm-typing-label {
+  letter-spacing: 0.01em;
+  color: #F1F5F9;
+  white-space: nowrap;
+}
+.pm-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 1px;
+}
+.pm-typing-dots span {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #FDE68A;
+  animation: pmTypingWave 1.15s ease-in-out infinite;
+}
+.pm-typing-dots span:nth-child(2) {
+  animation-delay: 0.16s;
+  background: #DDD6FE;
+}
+.pm-typing-dots span:nth-child(3) {
+  animation-delay: 0.32s;
+  background: #6EE7B7;
+}
+@keyframes pmTypingWave {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.42; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
 .pm-cozy-mic-wrap {
   display: flex;
   flex-direction: column;
@@ -30203,6 +30438,18 @@ body.theme-night .pm-chat-pod-btn {
               <div class="pm-visor-status" id="pm-visor-status">Live Audio Studio</div>
             </div>
             <div class="pm-cozy-sub-hosts">Guru &amp; Sona</div>
+            <div class="pm-status-pills-row">
+              <div class="pm-live-journey" id="pm-live-journey" aria-label="Podcast elapsed time">
+                <span class="pm-journey-dot" aria-hidden="true"></span>
+                <span class="pm-live-timer" id="pm-live-timer">00:00</span>
+                <span class="pm-journey-rail" aria-hidden="true"><span class="pm-journey-fill" id="pm-live-journey-fill"></span></span>
+              </div>
+              <button type="button" class="pm-bgm-pill" id="pm-bgm-pill" title="Toggle Rain Ambience & Cycle Volume (Soft / Cozy / Deep / Off)" aria-label="Background Ambience Control">
+                <span id="pm-bgm-icon" aria-hidden="true">🌧️</span>
+                <span id="pm-bgm-text">BGM</span>
+                <span class="pm-bgm-lvl" id="pm-bgm-lvl">Soft</span>
+              </button>
+            </div>
           </div>
 
           <div class="pm-cozy-controls">
@@ -30476,6 +30723,9 @@ body.theme-night .pm-chat-pod-btn {
     fadeOutAndStopAudio(80);
     setSpeakingVisual(null);
     updatePauseButtonUi(true);
+    pauseLiveJourneyClock();
+    stopStudioBgm(false);
+    stopBgKeepAlive(true);
     if (liveText) liveText.textContent = 'PAUSED';
     updateCyberEyes('idle', 'center', reasonText || 'Paused · Tap Resume');
     if (miniTextEl && isMinimized) {
@@ -30491,6 +30741,9 @@ body.theme-night .pm-chat-pod-btn {
     const ctx = ensurePlayCtx();
     if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
     if (liveText) liveText.textContent = 'LIVE';
+    startBgKeepAlive();
+    startStudioBgmIfEnabled();
+    startLiveJourneyClock();
     updateCyberEyes('idle', 'center', 'Live Audio Studio');
     resumeFromInterruptBookmark(sessionGen);
   }
@@ -30505,7 +30758,8 @@ body.theme-night .pm-chat-pod-btn {
       nextStartTime = playCtx.currentTime;
       try {
         playCtx.onstatechange = () => {
-          if ((playCtx.state === 'interrupted' || playCtx.state === 'suspended') && activeSegTrack && !isManuallyPaused && !isPausedForDoubt && !episodeCompleted) {
+          // Only auto-pause on genuine OS audio-focus interruption (e.g. phone call), NOT simple app switching!
+          if (playCtx.state === 'interrupted' && activeSegTrack && !isManuallyPaused && !isPausedForDoubt && !episodeCompleted) {
             pausePlaybackForCallOrUser('Auto-Paused (Call / Audio Focus)');
           }
         };
@@ -30525,11 +30779,198 @@ body.theme-night .pm-chat-pod-btn {
     return playCtx;
   }
 
+  // =========================================================================
+  // TRUE BACKGROUND EXECUTION KEEP-ALIVE (ANDROID CHROME + MEDIA SESSION + WAKE LOCK)
+  // Prevents Android OS from freezing Part 1 -> Part 2 -> Part 3 when minimized!
+  // =========================================================================
+  let bgKeepAliveAudio = null;
+  let bgKeepAliveBlobUrl = null;
+  let screenWakeLock = null;
+
+  function buildSilentKeepAliveWavUrl() {
+    if (bgKeepAliveBlobUrl) return bgKeepAliveBlobUrl;
+    try {
+      const sr = 8000, samples = sr; // 1s silent PCM WAV (~16KB)
+      const buf = new ArrayBuffer(44 + samples * 2);
+      const v = new DataView(buf);
+      const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      w(0, 'RIFF'); v.setUint32(4, 36 + samples * 2, true); w(8, 'WAVE');
+      w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      w(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+      w(36, 'data'); v.setUint32(40, samples * 2, true);
+      bgKeepAliveBlobUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+    } catch (_) {}
+    return bgKeepAliveBlobUrl;
+  }
+
+  function startBgKeepAlive(titleText) {
+    try {
+      if (!bgKeepAliveAudio) {
+        const url = buildSilentKeepAliveWavUrl();
+        if (url) {
+          bgKeepAliveAudio = new Audio(url);
+          bgKeepAliveAudio.loop = true;
+          bgKeepAliveAudio.volume = 0.001;
+          bgKeepAliveAudio.setAttribute('playsinline', 'true');
+        }
+      }
+      if (bgKeepAliveAudio && bgKeepAliveAudio.paused) {
+        bgKeepAliveAudio.play().catch(() => {});
+      }
+    } catch (_) {}
+    try {
+      if ('mediaSession' in navigator) {
+        if (typeof MediaMetadata !== 'undefined') {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: titleText || (activeCtx && activeCtx.chapterTitle) || 'Podcast Mehfil',
+            artist: 'Guru & Sona · Live Audio Studio'
+          });
+        }
+        navigator.mediaSession.playbackState = 'playing';
+      }
+    } catch (_) {}
+    try {
+      if ('wakeLock' in navigator && !document.hidden && !screenWakeLock) {
+        navigator.wakeLock.request('screen').then(lk => {
+          screenWakeLock = lk;
+          lk.addEventListener('release', () => { screenWakeLock = null; });
+        }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  function stopBgKeepAlive(keepPausedState) {
+    try { if (bgKeepAliveAudio && !bgKeepAliveAudio.paused) bgKeepAliveAudio.pause(); } catch (_) {}
+    try {
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = keepPausedState ? 'paused' : 'none';
+      }
+    } catch (_) {}
+    try { if (screenWakeLock) { screenWakeLock.release().catch(() => {}); screenWakeLock = null; } } catch (_) {}
+  }
+
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && playCtx && playCtx.state !== 'running' && activeSegTrack && !isManuallyPaused && !isPausedForDoubt && !episodeCompleted) {
-      pausePlaybackForCallOrUser('Auto-Paused (Call / Background)');
+    if (!document.hidden) {
+      if (playCtx && playCtx.state === 'suspended' && !isManuallyPaused && !episodeCompleted) {
+        playCtx.resume().catch(() => {});
+      }
+      if ((activeSegTrack || (stateConnecting && !stateConnecting.classList.contains('hidden'))) && !isManuallyPaused && !episodeCompleted) {
+        startBgKeepAlive();
+      }
+    } else if (!isManuallyPaused && !episodeCompleted && (activeSegTrack || (stateConnecting && !stateConnecting.classList.contains('hidden')))) {
+      startBgKeepAlive();
+      if (playCtx && playCtx.state === 'suspended') playCtx.resume().catch(() => {});
     }
   });
+
+  // =========================================================================
+  // LIVE ANIMATED ELAPSED TIME JOURNEY CLOCK
+  // =========================================================================
+  let liveJourneyElapsedMs = 0;
+  let liveJourneyLastTick = 0;
+  let liveJourneyTimerId = null;
+
+  function formatJourneyTime(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function updateLiveJourneyUi() {
+    const tEl = document.getElementById('pm-live-timer');
+    const fEl = document.getElementById('pm-live-journey-fill');
+    if (tEl) tEl.textContent = formatJourneyTime(liveJourneyElapsedMs);
+    if (fEl) {
+      let pct = 4;
+      if (episodeCompleted) {
+        pct = 100;
+      } else if (masterSegments && masterSegments.length > 0) {
+        let segFrac = 0;
+        if (activeSegTrack && activeSegTrack.durationSec > 0 && playCtx) {
+          const played = Math.max(0, (playCtx.currentTime - activeSegTrack.startedCtxTime) + (activeSegTrack.baseOffsetSec || 0));
+          segFrac = Math.min(1, played / activeSegTrack.durationSec);
+        }
+        pct = Math.max(4, Math.min(100, Math.round(((segmentCursor + segFrac) / masterSegments.length) * 100)));
+      }
+      fEl.style.width = pct + '%';
+    }
+  }
+
+  function startLiveJourneyClock() {
+    const wrap = document.getElementById('pm-live-journey');
+    if (wrap) wrap.classList.remove('paused');
+    if (liveJourneyTimerId) return;
+    liveJourneyLastTick = Date.now();
+    updateLiveJourneyUi();
+    liveJourneyTimerId = setInterval(() => {
+      if (isManuallyPaused || isPausedForDoubt || episodeCompleted) {
+        liveJourneyLastTick = Date.now();
+        return;
+      }
+      const now = Date.now();
+      liveJourneyElapsedMs += Math.max(0, Math.min(2500, now - liveJourneyLastTick));
+      liveJourneyLastTick = now;
+      updateLiveJourneyUi();
+    }, 500);
+  }
+
+  function pauseLiveJourneyClock() {
+    const wrap = document.getElementById('pm-live-journey');
+    if (wrap) wrap.classList.add('paused');
+    if (liveJourneyTimerId) {
+      clearInterval(liveJourneyTimerId);
+      liveJourneyTimerId = null;
+    }
+    updateLiveJourneyUi();
+  }
+
+  function resetLiveJourneyClock() {
+    pauseLiveJourneyClock();
+    liveJourneyElapsedMs = 0;
+    liveJourneyLastTick = 0;
+    updateLiveJourneyUi();
+  }
+
+  // =========================================================================
+  // WHATSAPP-STYLE LIVE "GURU & SONA ARE REPLYING..." TYPING BUBBLE
+  // =========================================================================
+  let doubtTypingHideTimer = null;
+
+  function showDoubtTypingBubble(labelText) {
+    if (!userRibbonEl) return;
+    if (doubtTypingHideTimer) {
+      clearTimeout(doubtTypingHideTimer);
+      doubtTypingHideTimer = null;
+    }
+    let bubble = document.getElementById('pm-doubt-typing-bubble');
+    if (!bubble) {
+      bubble = document.createElement('div');
+      bubble.id = 'pm-doubt-typing-bubble';
+      bubble.className = 'pm-typing-bubble';
+      bubble.innerHTML = `<span class="pm-typing-avatars"><span class="pm-typing-av guru">G</span><span class="pm-typing-av sona">S</span></span><span class="pm-typing-label"></span><span class="pm-typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>`;
+      userRibbonEl.appendChild(bubble);
+    }
+    bubble.classList.remove('pm-typing-exit');
+    const lbl = bubble.querySelector('.pm-typing-label');
+    if (lbl) lbl.textContent = labelText || 'Guru & Sona are thinking';
+    userRibbonEl.classList.remove('hidden');
+    userRibbonEl.scrollTop = userRibbonEl.scrollHeight;
+  }
+
+  function hideDoubtTypingBubble() {
+    if (doubtTypingHideTimer) {
+      clearTimeout(doubtTypingHideTimer);
+      doubtTypingHideTimer = null;
+    }
+    const bubble = document.getElementById('pm-doubt-typing-bubble');
+    if (!bubble) return;
+    bubble.classList.add('pm-typing-exit');
+    doubtTypingHideTimer = setTimeout(() => {
+      doubtTypingHideTimer = null;
+      try { if (bubble.parentNode) bubble.parentNode.removeChild(bubble); } catch (_) {}
+    }, 200);
+  }
 
   function stopAllAudioPlayback() {
     visualTimers.forEach(t => clearTimeout(t));
@@ -30661,9 +31102,201 @@ body.theme-night .pm-chat-pod-btn {
     if (visorStatus && label) visorStatus.textContent = label;
   }
 
+  // =========================================================================
+  // OPTIONAL STUDIO RAIN & BROWNIAN AMBIENCE (VOICE-FIRST AUTO-DUCKING)
+  // Built-in 0KB seamless Brownian Rain + auto-loads ./bgm-rain.mp3 if uploaded
+  // =========================================================================
+  const BGM_LEVELS = ['soft', 'cozy', 'deep', 'off'];
+  const BGM_GAIN_TABLE = {
+    soft: { talk: 0.085, gap: 0.15, label: 'Soft' },
+    cozy: { talk: 0.145, gap: 0.24, label: 'Cozy' },
+    deep: { talk: 0.21,  gap: 0.32, label: 'Deep' },
+    off:  { talk: 0,     gap: 0,    label: 'Off'  }
+  };
+  let bgmMode = 'soft';
+  try {
+    const savedBgm = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bgm_mode') : null;
+    if (savedBgm && BGM_GAIN_TABLE[savedBgm]) bgmMode = savedBgm;
+  } catch (_) {}
+
+  let bgmGainNode = null;
+  let bgmSourceNode = null;
+  let bgmBuffer = null;
+  let bgmCustomAttempted = false;
+  let bgmIsSpeakingNow = false;
+  let bgmStarting = false;
+
+  function updateBgmPillUi() {
+    const pill = document.getElementById('pm-bgm-pill');
+    const icon = document.getElementById('pm-bgm-icon');
+    const lvl = document.getElementById('pm-bgm-lvl');
+    if (!pill) return;
+    const isOff = (bgmMode === 'off');
+    pill.classList.toggle('is-off', isOff);
+    if (icon) icon.textContent = isOff ? '🔇' : '🌧️';
+    if (lvl) lvl.textContent = (BGM_GAIN_TABLE[bgmMode] || BGM_GAIN_TABLE.soft).label;
+  }
+
+  function applyBgmDucking(isSpeaking) {
+    bgmIsSpeakingNow = !!isSpeaking;
+    if (!bgmGainNode || !playCtx) return;
+    const cfg = BGM_GAIN_TABLE[bgmMode] || BGM_GAIN_TABLE.soft;
+    const target = (bgmMode === 'off' || isManuallyPaused || episodeCompleted || isListening) ? 0 : (bgmIsSpeakingNow ? cfg.talk : cfg.gap);
+    try {
+      bgmGainNode.gain.setTargetAtTime(target, playCtx.currentTime, 0.32);
+    } catch (_) {}
+  }
+
+  function buildProceduralBrownianRainBuffer(ctx) {
+    const sr = ctx.sampleRate || 24000;
+    const sec = 12;
+    const len = sr * sec;
+    const buf = ctx.createBuffer(2, len, sr);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = buf.getChannelData(ch);
+      let lastOut = 0;
+      let dropletEnv = 0;
+      let nextDrop = Math.floor(sr * (0.04 + Math.random() * 0.14));
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        lastOut = (lastOut + (0.022 * white)) / 1.022;
+        let sample = lastOut * 2.6;
+        if (i >= nextDrop) {
+          dropletEnv = 0.045 + Math.random() * 0.06;
+          nextDrop = i + Math.floor(sr * (0.03 + Math.random() * 0.16));
+        }
+        dropletEnv *= 0.996;
+        sample += (Math.random() * 2 - 1) * dropletEnv;
+        const t = i / sr;
+        sample += (Math.sin(2 * Math.PI * 65.41 * t) * 0.012) + (Math.sin(2 * Math.PI * 98.0 * t) * 0.008);
+        data[i] = Math.max(-0.45, Math.min(0.45, sample));
+      }
+      const fade = Math.floor(sr * 0.6);
+      for (let i = 0; i < fade; i++) {
+        const g = i / fade;
+        const tailIdx = len - fade + i;
+        const mixed = data[i] * g + data[tailIdx] * (1 - g);
+        data[i] = mixed;
+        data[tailIdx] = mixed;
+      }
+    }
+    return buf;
+  }
+
+  async function ensureBgmBuffer(ctx) {
+    if (bgmBuffer) return bgmBuffer;
+    if (!bgmCustomAttempted) {
+      bgmCustomAttempted = true;
+      try {
+        const resp = await fetch('./bgm-rain.mp3', { cache: 'force-cache' });
+        if (resp && resp.ok) {
+          const arr = await resp.arrayBuffer();
+          const decoded = await ctx.decodeAudioData(arr);
+          if (decoded && decoded.duration > 1.5) {
+            try {
+              const fadeSamples = Math.min(Math.floor(decoded.sampleRate * 0.4), Math.floor(decoded.length * 0.15));
+              for (let ch = 0; ch < decoded.numberOfChannels; ch++) {
+                const d = decoded.getChannelData(ch);
+                for (let i = 0; i < fadeSamples; i++) {
+                  const g = i / fadeSamples;
+                  const tailIdx = decoded.length - fadeSamples + i;
+                  const mixed = d[i] * g + d[tailIdx] * (1 - g);
+                  d[i] = mixed;
+                  d[tailIdx] = mixed;
+                }
+              }
+            } catch (_) {}
+            bgmBuffer = decoded;
+            return bgmBuffer;
+          }
+        }
+      } catch (_) {}
+    }
+    bgmBuffer = buildProceduralBrownianRainBuffer(ctx);
+    return bgmBuffer;
+  }
+
+  async function startStudioBgmIfEnabled() {
+    updateBgmPillUi();
+    if (bgmMode === 'off' || isManuallyPaused || episodeCompleted) return;
+    if (bgmSourceNode) {
+      applyBgmDucking(bgmIsSpeakingNow);
+      return;
+    }
+    if (bgmStarting) return;
+    bgmStarting = true;
+    const myBgmGen = sessionGen;
+    try {
+      const ctx = ensurePlayCtx();
+      if (!ctx) return;
+      const buf = await ensureBgmBuffer(ctx);
+      if (!buf || myBgmGen !== sessionGen || bgmMode === 'off' || isManuallyPaused || episodeCompleted || bgmSourceNode) return;
+      const lpf = ctx.createBiquadFilter();
+      lpf.type = 'lowpass';
+      lpf.frequency.value = 1150;
+      const voiceNotch = ctx.createBiquadFilter();
+      voiceNotch.type = 'peaking';
+      voiceNotch.frequency.value = 1450;
+      voiceNotch.Q.value = 0.9;
+      voiceNotch.gain.value = -6.0;
+      bgmGainNode = ctx.createGain();
+      bgmGainNode.gain.value = 0;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      src.connect(lpf);
+      lpf.connect(voiceNotch);
+      voiceNotch.connect(bgmGainNode);
+      bgmGainNode.connect(ctx.destination);
+      src.start(0);
+      bgmSourceNode = src;
+      applyBgmDucking(bgmIsSpeakingNow);
+    } catch (_) {
+    } finally {
+      bgmStarting = false;
+    }
+  }
+
+  function stopStudioBgm(immediate) {
+    if (bgmGainNode && playCtx) {
+      try {
+        if (immediate) bgmGainNode.gain.setValueAtTime(0, playCtx.currentTime);
+        else bgmGainNode.gain.setTargetAtTime(0, playCtx.currentTime, 0.18);
+      } catch (_) {}
+    }
+    if (immediate && bgmSourceNode) {
+      try { bgmSourceNode.stop(); } catch (_) {}
+      try { bgmSourceNode.disconnect(); } catch (_) {}
+      bgmSourceNode = null;
+      bgmGainNode = null;
+    }
+  }
+
+  const bgmPillEl = document.getElementById('pm-bgm-pill');
+  if (bgmPillEl) {
+    updateBgmPillUi();
+    bgmPillEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const idx = BGM_LEVELS.indexOf(bgmMode);
+      bgmMode = BGM_LEVELS[(idx + 1) % BGM_LEVELS.length];
+      try { if (typeof safeSetStorage === 'function') safeSetStorage(MEM_PREFIX + 'bgm_mode', bgmMode); } catch (_) {}
+      updateBgmPillUi();
+      if (bgmMode === 'off') {
+        stopStudioBgm(false);
+      } else {
+        startStudioBgmIfEnabled();
+      }
+      if (typeof showToast === 'function') {
+        const lbl = BGM_GAIN_TABLE[bgmMode].label;
+        showToast(bgmMode === 'off' ? 'Studio Ambience Off' : `Rain Ambience: ${lbl} (Voice-Clarity Auto-Duck)`);
+      }
+    });
+  }
+
   function setSpeakingVisual(speaker) {
     const cozyEl = document.getElementById('pm-cozy-studio');
     if (cozyEl) cozyEl.classList.toggle('is-live-audio', !!speaker);
+    applyBgmDucking(!!speaker);
     if (isListening) {
       updateCyberEyes('listening', 'center', 'Listening...');
       return;
@@ -31809,6 +32442,11 @@ ${remainingBlock}
     currentUiState = mode || 'ready';
     if (mode === 'connecting') startLoaderAnimations();
     else { stopLoaderAnimations(); pmLoaderStartedAt = 0; }
+    if (mode === 'error' || mode === 'ready') {
+      if (typeof pauseLiveJourneyClock === 'function') pauseLiveJourneyClock();
+      if (typeof stopStudioBgm === 'function') stopStudioBgm(mode === 'ready');
+      if (typeof stopBgKeepAlive === 'function') stopBgKeepAlive(mode === 'error');
+    }
     if (stateReady) stateReady.classList.toggle('hidden', mode !== 'ready');
     if (stateConnecting) stateConnecting.classList.toggle('hidden', mode !== 'connecting');
     if (statePlayReady) statePlayReady.classList.toggle('hidden', mode !== 'playready');
@@ -32992,14 +33630,26 @@ ${closingNote}
     return pool.length ? pool[0] : '';
   }
 
-  function prefetchSegmentAudio(segIdx, myGen) {
+  function prefetchSegmentAudio(segIdx, myGen, bgRetryCount) {
     if (segIdx < 0 || segIdx >= masterSegments.length) return null;
     if (segmentAudioCache.has(segIdx)) return segmentAudioCache.get(segIdx);
     const apiKey = getApiKeySafe();
     if (!apiKey) return null;
+    const attempt = bgRetryCount || 0;
     const seg = masterSegments[segIdx];
     const p = synthesizeMultiSpeakerTts(seg.turns, apiKey, myGen).catch((err) => {
       segmentAudioCache.delete(segIdx);
+      if (myGen === sessionGen && !isPausedForDoubt && !(err && err.isDailyQuota) && attempt < 2 && segIdx > segmentCursor) {
+        const retryWait = (err && err.isRateLimit) ? (1400 * (attempt + 1)) : (700 * (attempt + 1));
+        const t = setTimeout(() => {
+          activeSegTimers.delete(t);
+          if (myGen === sessionGen && !isPausedForDoubt && !segmentAudioCache.has(segIdx)) {
+            const rp = prefetchSegmentAudio(segIdx, myGen, attempt + 1);
+            if (rp && typeof rp.catch === 'function') rp.catch(() => {});
+          }
+        }, retryWait);
+        activeSegTimers.add(t);
+      }
       throw err;
     });
     segmentAudioCache.set(segIdx, p);
@@ -33158,6 +33808,9 @@ ${closingNote}
 
   function markEpisodeCompleteAndRevealNotes() {
     episodeCompleted = true;
+    pauseLiveJourneyClock();
+    stopStudioBgm(false);
+    stopBgKeepAlive(false);
     stopLipSyncRaf();
     setSpeakingVisual(null);
     updateCyberEyes('idle', 'center', '✓ Episode Complete');
@@ -33191,12 +33844,16 @@ ${closingNote}
         if (cycle > 0) {
           segmentAudioCache.delete(segIdx);
           const isRL = !!(lastErr && lastErr.isRateLimit);
-          const waitMs = isRL ? Math.min(18000, 6000 * cycle) : (1800 * cycle);
+          const poolSize = (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKeys === 'function')
+            ? Math.max(1, window.__titanBatchApi.getApiKeys().length) : 1;
+          const waitMs = isRL
+            ? (poolSize >= 2 ? Math.min(5000, 1500 * cycle) : Math.min(14000, 4500 * cycle))
+            : (650 * cycle);
           const tkEl = document.getElementById('pm-loader-ticker');
           if (tkEl && stateConnecting && !stateConnecting.classList.contains('hidden')) {
-            tkEl.textContent = isRL ? 'Syncing studio audio...' : 'Reconnecting studio audio...';
+            tkEl.textContent = 'Syncing studio audio...';
           } else if (stateConnected && !stateConnected.classList.contains('hidden')) {
-            updateCyberEyes('thinking', 'center', isRL ? 'Syncing audio...' : 'Reconnecting...');
+            updateCyberEyes('thinking', 'center', 'Syncing next line...');
           }
           await new Promise(r => setTimeout(r, waitMs));
         }
@@ -33255,25 +33912,42 @@ ${closingNote}
       renderProgressStrip();
     }
     if (liveText) liveText.textContent = 'LIVE';
+    startBgKeepAlive();
+    startStudioBgmIfEnabled();
+    startLiveJourneyClock();
     if (miniTextEl && isMinimized) {
       miniTextEl.textContent = `🎙️ ${(activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle.slice(0, 22) : 'Podcast Mehfil'} · LIVE`;
     }
 
-    // DUAL-AHEAD ZERO-GAP LOOKAHEAD PIPELINE:
-    // Keep 2 segments ahead buffered in RAM (segIdx+1 immediately if missing, segIdx+2 paced gently) -> 0.00s silence gaps!
+    // POOL-AWARE ZERO-SILENCE LOOKAHEAD PIPELINE (2 to 3 Segments Buffered Ahead in RAM):
+    const poolSize = (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKeys === 'function')
+      ? Math.max(1, window.__titanBatchApi.getApiKeys().length) : 1;
     if (segIdx + 1 < masterSegments.length && !segmentAudioCache.has(segIdx + 1)) {
-      prefetchSegmentAudio(segIdx + 1, myGen);
+      const p1 = prefetchSegmentAudio(segIdx + 1, myGen, 0);
+      if (p1 && typeof p1.catch === 'function') p1.catch(() => {});
     }
     if (segIdx + 2 < masterSegments.length && !segmentAudioCache.has(segIdx + 2)) {
-      // Free-Tier 3 RPM Guard: space segIdx+2 prefetch to ~42% of current segment (~18-26s) so Point 5 & 10 never hit 429 cooldown!
-      const paceMs = audioBuf.duration > 20 ? Math.max(22000, Math.round(audioBuf.duration * 500)) : (audioBuf.duration > 8 ? 8000 : 1500);
+      const paceMs = poolSize >= 2
+        ? 2200
+        : (audioBuf.duration > 18 ? Math.min(9500, Math.round(audioBuf.duration * 340)) : (audioBuf.duration > 8 ? 4500 : 1200));
       const pfTimer = setTimeout(() => {
         activeSegTimers.delete(pfTimer);
         if (myGen === sessionGen && !isPausedForDoubt && !segmentAudioCache.has(segIdx + 2)) {
-          prefetchSegmentAudio(segIdx + 2, myGen);
+          const p2 = prefetchSegmentAudio(segIdx + 2, myGen, 0);
+          if (p2 && typeof p2.catch === 'function') p2.catch(() => {});
         }
       }, paceMs);
       activeSegTimers.add(pfTimer);
+    }
+    if (poolSize >= 3 && segIdx + 3 < masterSegments.length && !segmentAudioCache.has(segIdx + 3)) {
+      const pfTimer3 = setTimeout(() => {
+        activeSegTimers.delete(pfTimer3);
+        if (myGen === sessionGen && !isPausedForDoubt && !segmentAudioCache.has(segIdx + 3)) {
+          const p3 = prefetchSegmentAudio(segIdx + 3, myGen, 0);
+          if (p3 && typeof p3.catch === 'function') p3.catch(() => {});
+        }
+      }, Math.min(7500, Math.round((audioBuf.duration || 16) * 450)));
+      activeSegTimers.add(pfTimer3);
     }
 
     playDecodedBufferWithCues(audioBuf, seg.turns, myGen, myPlayGen, () => {
@@ -33378,6 +34052,8 @@ ${closingNote}
       }
       appendTranscript('user', doubtText);
     }
+    pauseLiveJourneyClock();
+    showDoubtTypingBubble('Guru & Sona are thinking');
 
     // 2. Call Full Live Reasoning (callText) with exact current episode & segment context
     const curSeg = masterSegments[segmentCursor];
@@ -33448,9 +34124,11 @@ ${closingNote}
 
     // 3. Synthesize doubt answer with fast-lite TTS first + EXACT SAME Guru & Sona voices + FULL 60fps Lip-Sync!
     updateCyberEyes('idle', 'center', 'Guru & Sona replying');
+    showDoubtTypingBubble('Guru & Sona are replying');
     try {
       const doubtBuf = await synthesizeMultiSpeakerTts(replyTurns, apiKey, myGen, true);
-      if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
+      if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
+      hideDoubtTypingBubble();
       playDecodedBufferWithCues(doubtBuf, replyTurns, myGen, myPlayGen, () => {
         if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
         isPausedForDoubt = false;
@@ -33458,6 +34136,7 @@ ${closingNote}
         resumeFromInterruptBookmark(myGen);
       }, true, 0);
     } catch (_) {
+      hideDoubtTypingBubble();
       if (myGen !== sessionGen) return;
       isPausedForDoubt = false;
       resumeFromInterruptBookmark(myGen);
@@ -33684,6 +34363,10 @@ ${closingNote}
     clearSegmentTimers();
     clearWatchdog();
     stopLoaderAnimations();
+    hideDoubtTypingBubble();
+    resetLiveJourneyClock();
+    stopStudioBgm(true);
+    stopBgKeepAlive(false);
     stopMic(false);
     stopAllAudioPlayback();
     setSpeakingVisual(null);
@@ -33696,6 +34379,7 @@ ${closingNote}
 
   function startMultiSpeakerStudio(preserveTranscript) {
     teardownSessions();
+    startBgKeepAlive();
     const myGen = sessionGen;
 
     if (currentUniverseMode === 'doc' || currentUniverseMode === 'topic') {
