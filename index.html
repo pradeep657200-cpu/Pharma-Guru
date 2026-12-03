@@ -31189,7 +31189,18 @@ body.theme-night .pm-chat-pod-btn {
     userRibbonEl.scrollTop = userRibbonEl.scrollHeight;
   }
 
+  let activeLiveDoubtAudio = null;
+
+  function stopLiveDoubtFallbackAudio() {
+    if (activeLiveDoubtAudio) {
+      try { activeLiveDoubtAudio.pause(); activeLiveDoubtAudio.currentTime = 0; } catch (_) {}
+      activeLiveDoubtAudio = null;
+    }
+    try { if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+  }
+
   function stopAllAudioPlayback() {
+    stopLiveDoubtFallbackAudio();
     visualTimers.forEach(t => clearTimeout(t));
     visualTimers.clear();
     lastVisualSpeaker = null;
@@ -31210,6 +31221,7 @@ body.theme-night .pm-chat-pod-btn {
   }
 
   function fadeOutAndStopAudio(fadeMs = 180) {
+    stopLiveDoubtFallbackAudio();
     visualTimers.forEach(t => clearTimeout(t));
     visualTimers.clear();
     lastVisualSpeaker = null;
@@ -33474,7 +33486,7 @@ ${closingNote}
       chip.appendChild(b);
       chip.appendChild(document.createTextNode(clean));
       userRibbonEl.appendChild(chip);
-      while (userRibbonEl.children.length > 3) userRibbonEl.removeChild(userRibbonEl.firstChild);
+      while (userRibbonEl.children.length > 6) userRibbonEl.removeChild(userRibbonEl.firstChild);
     }
   }
 
@@ -33815,12 +33827,13 @@ ${closingNote}
             if (resp.status === 429 || resp.status === 403) {
               rateLimitHits++;
               lastErr.isRateLimit = true;
-              if (/perday|per_day|daily|rpd|requestsperday/i.test(errTxt)) {
+              const isPerMin = /perminute|per_minute|rpm|requestsperminute/i.test(errTxt);
+              if (!isPerMin && /perday|per_day|daily|rpd|requestsperday/i.test(errTxt)) {
                 dailyQuotaHits++;
                 lastErr.isDailyQuota = true;
                 ttsDailyExhausted.add(bucket);
               }
-              ttsCooldownUntil.set(bucket, Date.now() + 65000);
+              ttsCooldownUntil.set(bucket, Date.now() + 62000);
               break;
             }
             if (resp.status === 400 || resp.status === 404) break;
@@ -33842,9 +33855,9 @@ ${closingNote}
         }
       }
     }
-    const finalErr = lastErr || new Error('All TTS models unavailable');
-    if (rateLimitHits >= candidates.length) finalErr.isRateLimit = true;
-    if (dailyQuotaHits >= candidates.length) finalErr.isDailyQuota = true;
+    const finalErr = new Error(lastErr ? lastErr.message : 'All TTS models unavailable');
+    finalErr.isRateLimit = rateLimitHits > 0 && (rateLimitHits >= candidates.length || !!(lastErr && lastErr.isRateLimit));
+    finalErr.isDailyQuota = (candidates.length > 0 && dailyQuotaHits >= candidates.length);
     throw finalErr;
   }
 
@@ -34161,11 +34174,18 @@ ${closingNote}
     const poolSize = (window.__titanBatchApi && typeof window.__titanBatchApi.getApiKeys === 'function')
       ? Math.max(1, window.__titanBatchApi.getApiKeys().length) : 1;
     if (segIdx + 1 < masterSegments.length && !segmentAudioCache.has(segIdx + 1)) {
-      const p1 = prefetchSegmentAudio(segIdx + 1, myGen, 0);
-      if (p1 && typeof p1.catch === 'function') p1.catch(() => {});
+      const p1Delay = poolSize >= 2 ? 900 : 3200;
+      const pf1Timer = setTimeout(() => {
+        activeSegTimers.delete(pf1Timer);
+        if (myGen === sessionGen && !isPausedForDoubt && !segmentAudioCache.has(segIdx + 1)) {
+          const p1 = prefetchSegmentAudio(segIdx + 1, myGen, 0);
+          if (p1 && typeof p1.catch === 'function') p1.catch(() => {});
+        }
+      }, p1Delay);
+      activeSegTimers.add(pf1Timer);
     }
     if (poolSize >= 2 && segIdx + 2 < masterSegments.length && !segmentAudioCache.has(segIdx + 2)) {
-      const paceMs = Math.max(9000, Math.round((audioBuf.duration || 20) * 520));
+      const paceMs = Math.max(11000, Math.round((audioBuf.duration || 20) * 620));
       const pfTimer = setTimeout(() => {
         activeSegTimers.delete(pfTimer);
         if (myGen === sessionGen && !isPausedForDoubt && !segmentAudioCache.has(segIdx + 2)) {
@@ -34348,58 +34368,127 @@ ${closingNote}
 
     replyTurns = scrubRepeatedTakiyaKalam(replyTurns);
 
-    // 3. PRIORITY LIVE SPOKEN DOUBT REPLY (Up to 6 smart key-rotating retries so Guru & Sona ALWAYS speak live!)
+    // 3. PRIORITY LIVE SPOKEN DOUBT REPLY (Up to 12 patient key-rotating retries ~65s so Guru & Sona ALWAYS speak live!)
     updateCyberEyes('idle', 'center', 'Guru & Sona replying');
     showDoubtTypingBubble('Guru & Sona are replying');
     let doubtBuf = null;
-    for (let dTry = 0; dTry < 6; dTry++) {
+    for (let dTry = 0; dTry < 12; dTry++) {
       if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
       try {
         if (dTry > 0) {
           const nowTs = Date.now();
           ttsCooldownUntil.forEach((exp, bkt) => { if (exp <= nowTs) ttsCooldownUntil.delete(bkt); });
-          // On retry >= 2, temporarily clear short RPM cooldowns so doubt priority can try all models/keys immediately
-          if (dTry === 2) ttsCooldownUntil.clear();
-          const waitMs = dTry === 1 ? 1200 : (dTry === 2 ? 2500 : 5000);
+          if (dTry === 2 || dTry === 6) ttsCooldownUntil.clear();
+          if (dTry === 3) showDoubtTypingBubble('Connecting Guru & Sona voice...');
+          const waitMs = dTry === 1 ? 1200 : (dTry === 2 ? 2500 : (dTry <= 4 ? 4500 : 6000));
           await new Promise(r => setTimeout(r, waitMs));
           if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
         }
-        doubtBuf = await synthesizeMultiSpeakerTts(replyTurns, apiKey, myGen, dTry % 2 === 0);
+        doubtBuf = await synthesizeMultiSpeakerTts(replyTurns, apiKey, myGen, dTry % 2 === 1);
         if (doubtBuf) break;
       } catch (err) {
         if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
-        if (err && err.isDailyQuota && dTry >= 1) break;
+        if (err && err.isDailyQuota && dTry >= 2) break;
       }
     }
 
     if (myGen !== sessionGen || myPlayGen !== playbackGen) { hideDoubtTypingBubble(); return; }
     hideDoubtTypingBubble();
 
+    const finishDoubtAndResume = () => {
+      if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
+      isPausedForDoubt = false;
+      setSpeakingVisual(null);
+      startLiveJourneyClock();
+      resumeFromInterruptBookmark(myGen);
+    };
+
     if (doubtBuf) {
-      // Ensure AudioContext is wide awake before playing live spoken reply!
+      // Wake AudioContext with a 500ms safety race so post-SpeechRecognition Android Chrome NEVER deadlocks!
+      let ctxReady = false;
       try {
         const ctxNow = ensurePlayCtx();
-        if (ctxNow && ctxNow.state === 'suspended') await ctxNow.resume().catch(() => {});
+        if (ctxNow) {
+          if (ctxNow.state === 'suspended') {
+            await Promise.race([
+              ctxNow.resume().catch(() => {}),
+              new Promise(r => setTimeout(r, 500))
+            ]);
+          }
+          ctxReady = (ctxNow.state === 'running');
+        }
       } catch (_) {}
-      // 1) Play Guru & Sona's LIVE SPOKEN AUDIO REPLY right inside the podcast first!
-      playDecodedBufferWithCues(doubtBuf, replyTurns, myGen, myPlayGen, () => {
-        if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
-        isPausedForDoubt = false;
-        setSpeakingVisual(null);
-        startLiveJourneyClock();
-        resumeFromInterruptBookmark(myGen);
-      }, true, 0);
+
+      // 1) Play Guru & Sona's LIVE SPOKEN AUDIO REPLY right inside the podcast FIRST!
+      if (ctxReady) {
+        playDecodedBufferWithCues(doubtBuf, replyTurns, myGen, myPlayGen, finishDoubtAndResume, true, 0);
+      } else {
+        // Android Chrome post-Mic fallback: play live via HTMLAudioElement so voice ALWAYS comes out loud & clear!
+        const liveWavUrl = encodeAudioBufferToWavUrl(doubtBuf);
+        if (liveWavUrl) {
+          setSpeakingVisual('live');
+          stopLiveDoubtFallbackAudio();
+          const liveAud = new Audio(liveWavUrl);
+          activeLiveDoubtAudio = liveAud;
+          let doneLive = false;
+          const onLiveDone = () => {
+            if (doneLive) return;
+            doneLive = true;
+            if (activeLiveDoubtAudio === liveAud) activeLiveDoubtAudio = null;
+            if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
+            finishDoubtAndResume();
+          };
+          liveAud.addEventListener('ended', onLiveDone);
+          liveAud.addEventListener('error', onLiveDone);
+          liveAud.play().catch(() => {
+            if (activeLiveDoubtAudio === liveAud) activeLiveDoubtAudio = null;
+            if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
+            // If HTMLAudio also blocked, still try WebAudio directly
+            playDecodedBufferWithCues(doubtBuf, replyTurns, myGen, myPlayGen, finishDoubtAndResume, true, 0);
+          });
+        } else {
+          playDecodedBufferWithCues(doubtBuf, replyTurns, myGen, myPlayGen, finishDoubtAndResume, true, 0);
+        }
+      }
+
       // 2) Additional Bonus: attach the replayable WhatsApp-style Voice-Note clip below user's message
       setTimeout(() => {
         try { appendGuruSonaVoiceNoteBubble(doubtBuf); } catch (_) {}
       }, 120);
     } else {
-      // Last-resort fallback only if ALL API keys hit 100% Daily Quota
-      if (typeof showToast === 'function') showToast('Voice quota temporarily busy — try again in a moment.');
-      if (myGen !== sessionGen) return;
-      isPausedForDoubt = false;
-      startLiveJourneyClock();
-      resumeFromInterruptBookmark(myGen);
+      // Zero-Silent-Ignore Fallback (ONLY if 100% of API keys hit Daily Quota): show Guru & Sona's reply & speak via device Hindi voice before resuming!
+      if (userRibbonEl && replyTurns && replyTurns.length) {
+        const card = document.createElement('div');
+        card.className = 'pm-user-chip';
+        card.style.cssText = 'background:rgba(16,185,129,0.14);border-color:rgba(16,185,129,0.38);color:#e2f8ef;';
+        const b = document.createElement('b');
+        b.style.color = '#6ee7b7';
+        b.textContent = 'Guru & Sona';
+        card.appendChild(b);
+        card.appendChild(document.createTextNode(replyTurns.map(t => stripV38VocalTags(t.t)).join(' ')));
+        userRibbonEl.appendChild(card);
+        userRibbonEl.classList.remove('hidden');
+        userRibbonEl.scrollTop = userRibbonEl.scrollHeight;
+      }
+      if (typeof showToast === 'function') showToast('API voice quota busy — answered via backup voice.');
+      const spokenFallback = (replyTurns || []).map(t => stripV38VocalTags(t.t)).join(' ').trim();
+      if (spokenFallback && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(spokenFallback);
+          u.lang = 'hi-IN';
+          u.rate = 1.02;
+          let fbDone = false;
+          const doneFb = () => { if (fbDone) return; fbDone = true; finishDoubtAndResume(); };
+          u.onend = doneFb;
+          u.onerror = doneFb;
+          setSpeakingVisual('live');
+          window.speechSynthesis.speak(u);
+          setTimeout(doneFb, Math.min(22000, Math.max(5000, spokenFallback.length * 95)));
+          return;
+        } catch (_) {}
+      }
+      setTimeout(finishDoubtAndResume, 3500);
     }
   }
 
