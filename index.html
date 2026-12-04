@@ -31005,7 +31005,7 @@ body.theme-night .pm-chat-pod-btn {
         <button type="button" class="pm-action-btn blue hidden" id="pm-btn-set-key">Set Gemini API Key</button>
         <button type="button" class="pm-action-btn secondary hidden" id="pm-btn-err-save-wav" title="Save already-played clean episode audio as WAV (0 API calls)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span id="pm-btn-err-save-wav-label">Save Played WAV (0 API)</span>
+          <span id="pm-btn-err-save-wav-label">Download Audio</span>
         </button>
         
       </div>
@@ -33456,11 +33456,13 @@ Return STRICT JSON only.`;
       const exp = sanitizeForSpokenContext(q.exp || q.explanation || flowPlain || '').slice(0, 200);
       const cleanTopic = sanitizeForSpokenContext(bucket ? bucket.label : packTitle) || packTitle;
       const cleanQText = sanitizeForSpokenContext(qText);
+      const enHint = (qHi && qEn && qEn !== qHi) ? sanitizeForSpokenContext(qEn).slice(0, 120) : '';
       items.push({
         idx: i,
         id: q.id != null ? q.id : ('tq_' + i),
         topic: cleanTopic,
         qText: cleanQText,
+        enHint,
         ans,
         trap,
         hook,
@@ -33749,7 +33751,7 @@ Return STRICT JSON only.`;
     const readyCount = episodeDecodedAudioMap ? episodeDecodedAudioMap.size : 0;
     errWavBtn.classList.toggle('hidden', readyCount < 1);
     if (errWavLbl && readyCount >= 1) {
-      errWavLbl.textContent = `Save Played WAV (${readyCount} ${readyCount === 1 ? 'part' : 'parts'} · 0 API)`;
+      errWavLbl.textContent = 'Download Audio';
     }
   }
 
@@ -33918,7 +33920,7 @@ Return STRICT JSON only.`;
       if (topic && topics.indexOf(topic) === -1) topics.push(topic);
       const qEn = stripHtml(q.en || q.question || q.q || '');
       const qHi = stripHtml(q.hi || '');
-      const qText = (qEn || qHi).slice(0, 190);
+      const qText = (qHi || qEn).slice(0, 190);
       const opts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : []);
       const ansIdx = typeof q.ans === 'number' ? q.ans : (typeof q.correctIndex === 'number' ? q.correctIndex : -1);
       const ans = (ansIdx >= 0 && opts[ansIdx] != null) ? sanitizeForSpokenContext(opts[ansIdx]).slice(0, 110) : '';
@@ -33933,11 +33935,13 @@ Return STRICT JSON only.`;
       const exp = sanitizeForSpokenContext(q.exp || q.explanation || flowPlain || '').slice(0, 180);
       const cleanTopic = sanitizeForSpokenContext(topic) || chapterTitle;
       const cleanQText = sanitizeForSpokenContext(qText);
+      const enHint = (qHi && qEn && qEn !== qHi) ? sanitizeForSpokenContext(qEn).slice(0, 120) : '';
       items.push({
         idx: i,
         id: q.id,
         topic: cleanTopic,
         qText: cleanQText,
+        enHint,
         ans,
         trap,
         hook,
@@ -34446,15 +34450,17 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     let totalDeva = 0;
     for (const row of turns) {
       const t = stripV38VocalTags(row && (row.t || row.text) || '');
-      if (/(?:\b[A-Za-z]{2,}\b\s+){3,}\b[A-Za-z]{2,}\b/.test(t)) phraseBad++;
+      // Allow 2-5 word English Pharma Exam Technical Terms (e.g. First-Pass Hepatic Metabolism, Sustained Release Matrix Tablet),
+      // while still flagging full English prose sentences (6+ consecutive English words).
+      if (/(?:\b[A-Za-z]{2,}\b\s+){5,}\b[A-Za-z]{2,}\b/.test(t)) phraseBad++;
       const engWords = t.match(/\b[A-Za-z]{3,}\b/g) || [];
-      if (engWords.length >= 4) jargonTurns++;
+      if (engWords.length >= 8) jargonTurns++;
       totalLatin += (t.match(/[A-Za-z]/g) || []).length;
       totalDeva += (t.match(/[\u0900-\u097F]/g) || []).length;
     }
     const totalAlpha = totalLatin + totalDeva;
     const latinRatio = totalAlpha > 0 ? (totalLatin / totalAlpha) : 0;
-    return phraseBad >= 1 || jargonTurns >= 2 || latinRatio > 0.18;
+    return phraseBad >= 2 || jargonTurns >= 3 || latinRatio > 0.28;
   }
 
   function scrubRepeatedTakiyaKalam(turns) {
@@ -34610,7 +34616,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 1. शून्य अंग्रेज़ी वाक्य, शून्य भारी जार्गन और 100% सरल बोलचाल की हिंदी:
    - गुरु या सोना कभी भी अंग्रेज़ी वाक्य या 3+ अंग्रेज़ी शब्दों का phrase मत बोलें। हर संवाद कम से कम 90% रोज़मर्रा की सीधी बोलचाल वाली देवनागरी हिंदी में हो।
    - कठिन किताबी संस्कृत-निष्ठ शब्द (अन्वेषण, प्रत्यास्थता, अवधारणा, विश्लेषण, प्रतिस्थापन, अभिलाक्षणिक, समीकरण) और भारी अंग्रेज़ी शब्द (phenomenon, distribution, equilibrium, mechanism, classification, characteristics, consequently, fundamental) सख़्त मना हैं — इनकी जगह सीधी रोज़मर्रा की हिंदी बोलो।
-   - "पहले असली ज़िंदगी की समझ, बाद में नाम" नियम: हर नई बात को पहले बिना किसी तकनीकी नाम के उस विषय से सच में जुड़ने वाले किसी बिल्कुल ताज़ा, अनोखे रोज़मर्रा के भारतीय अनुभव से समझाओ। जब बात शीशे की तरह साफ़ हो जाए, तब आराम से सिर्फ़ 1 असली technical नाम, drug नाम, pharmacopoeia कोड, फ़ॉर्मूला या मान बताओ — एक वाक्य में 2–3 अंग्रेज़ी शब्द कभी मत ठूँसो।
+   - "पहले असली ज़िंदगी की समझ, बाद में नाम" + द्विभाषी Exam Term नियम: हर नई बात को पहले बिना किसी तकनीकी नाम के उस विषय से सच में जुड़ने वाले किसी बिल्कुल ताज़ा, अनोखे रोज़मर्रा के भारतीय अनुभव से सरल हिंदी में समझाओ। जब बात शीशे की तरह साफ़ हो जाए, तब उसका हिंदी अर्थ बताने के साथ-साथ उसका असली अंग्रेज़ी Exam Technical Term / Drug Name / Pharmacopoeia Standard भी एक बार स्पष्ट बोलो (जैसे 'जिसे एग्जाम में First-Pass Metabolism कहते हैं', या 'Bioavailability', 'Half-Life (t½)', 'Schedule H', 'IP/USP') ताकि English-medium GPAT/NIPER/Pharmacist पेपर में भी शब्द तुरंत पहचान में आ जाए — ध्यान रहे: पूरा अंग्रेज़ी वाक्य कभी मत बोलना, केवल असली exam technical term ही अंग्रेज़ी में बोलो।
    - शून्य मेटा-बयान: कभी भी "8वीं का बच्चा", "टपरी वाले चाचा", "खान सर", "Zero to Emperor", या किसी परीक्षा के बारे में चिल्लाकर मत बोलो।
 2. शून्य तकिया कलाम, शून्य दोहराव और हर बार बिल्कुल ताज़ा मिसाल (सबसे सख़्त बैन!):
    - एक ही उदाहरण, एक ही सेटिंग, या एक ही शुरुआत वाला वाक्य पूरे एपिसोड में दोबारा कभी मत दोहराओ! हर कॉन्सेप्ट के लिए उस टॉपिक के हिसाब से बिल्कुल नई, मौलिक और सटीक मिसाल खुद गढ़ो।
@@ -34664,6 +34670,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           `c=${it.idx}`,
           `विषय: ${sanitizeForSpokenContext(it.topic)}`,
           it.qText ? `सवाल/बात: ${sanitizeForSpokenContext(it.qText)}` : '',
+          it.enHint ? `अंग्रेज़ी Exam Term संदर्भ (केवल तकनीकी नाम लें, अंग्रेज़ी वाक्य नहीं): ${it.enHint}` : '',
           it.ans ? `सटीक तथ्य: ${sanitizeForSpokenContext(it.ans)}` : '',
           it.hook ? `देसी उदाहरण: ${sanitizeForSpokenContext(it.hook)}` : '',
           it.trap ? `आम उलझन: ${sanitizeForSpokenContext(it.trap)}` : '',
@@ -35693,11 +35700,11 @@ ${closingNote}
         ? 'Voice quota is temporarily full on this API key. Retry in a minute or switch key — progress is saved.'
         : 'Progress is saved. Check your connection and tap Reconnect to continue.';
       const saved = episodeMem ? episodeMem.coveredIndices.length : 0;
-      if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? `Reconnect & Continue (#${saved + 1})` : 'Reconnect';
+      if (btnRetryLabel) btnRetryLabel.textContent = saved > 0 ? 'Continue Listening' : 'Retry';
       if (btnErrRestart) btnErrRestart.classList.toggle('hidden', saved === 0);
       if (btnSetKey) {
         btnSetKey.classList.toggle('hidden', !isQuotaErr);
-        btnSetKey.textContent = 'Switch / Add API Key';
+        btnSetKey.textContent = 'Switch API Key';
       }
       updateErrSaveWavButton();
       setUiState('error');
