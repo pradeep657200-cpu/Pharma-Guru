@@ -7860,9 +7860,46 @@ body.theme-night #btn-open-podcast {
 <style id="titan-topic-sniper-v13">
 .studio-quick-bar {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 8px;
+  grid-template-columns: 1.12fr 0.92fr 1.06fr;
+  gap: 7px;
   margin-top: 2px;
+  align-items: stretch;
+}
+.studio-quick-bar > button {
+  min-width: 0;
+  min-height: 38px;
+  overflow: hidden;
+  padding: 8px 10px !important;
+  gap: 5px !important;
+  line-height: 1.1;
+}
+.studio-quick-bar svg {
+  flex-shrink: 0;
+}
+.pm-top-launch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #D97706 0%, #9333EA 100%);
+  color: #fff;
+  font-size: 0.80rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(254, 240, 138, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.36), 0 4px 14px rgba(147, 51, 234, 0.28);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.pm-top-launch-btn:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 6px 18px rgba(147, 51, 234, 0.38); }
+.pm-top-launch-btn:active { transform: scale(0.97); }
+@media (max-width: 440px) {
+  .studio-quick-bar { grid-template-columns: 1.18fr 0.96fr 0.86fr; gap: 5px; }
+  .studio-quick-bar > button { padding: 8px 6px !important; font-size: 0.74rem !important; min-height: 36px; }
+  .sd-hide-xs { display: none; }
 }
 .ts-launch-btn {
   display: flex;
@@ -8798,8 +8835,12 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
           <span style="display:inline-flex;align-items:center;gap:6px;"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg><span>Topic Sniper</span></span>
           <span class="ts-live-dot" aria-hidden="true"></span>
         </button>
+        <button type="button" class="pm-top-launch-btn" id="btn-open-topic-podcast-top" title="Topic-Wise Dual-AI Podcast Studio (Synced to Active Vault)">
+          <svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><path d="M4.5 7.5a9.5 9.5 0 0 0 0 7"/><path d="M19.5 7.5a9.5 9.5 0 0 1 0 7"/></svg>
+          <span>Podcast</span>
+        </button>
         <button type="button" class="studio-drawer-toggle" id="btn-studio-drawer-toggle" aria-expanded="false" style="margin-top:0;">
-          <span style="display:inline-flex;align-items:center;gap:6px;"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span id="studio-drawer-label">Modes &amp; Themes</span></span>
+          <span style="display:inline-flex;align-items:center;gap:5px;min-width:0;"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span id="studio-drawer-label">Modes<span class="sd-hide-xs"> &amp; Themes</span></span></span>
           <span class="sd-chev">▾</span>
         </button>
       </div>
@@ -9012,10 +9053,6 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
         </button>
       </div>
       <div class="bsn-bar-group">
-        <button type="button" class="bsn-pill-btn bsn-compact-btn" id="btn-open-podcast" title="Hands-Free Active Recall Audio Podcast सुनें">
-          <svg class="ui-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><path d="M4.5 7.5a9.5 9.5 0 0 0 0 7"/><path d="M19.5 7.5a9.5 9.5 0 0 1 0 7"/></svg>
-          <span>Podcast</span>
-        </button>
         <button type="button" class="bsn-pill-btn bsn-compact-btn tsl-vault-polish-btn" id="btn-ts-vault-polish" style="display:none;" title="इस Pack के बचे हुए Questions में Peak-Strength Explanation + Trap Diff + Desi Hook जोड़ें">
           <svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2L12 3z"/></svg>
           <span id="ts-vault-polish-lbl">Polish (0)</span>
@@ -25952,9 +25989,9 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     if (/\bON\b/i.test(r)) active.push('Recall');
     if (/\bON\b/i.test(c)) active.push('CBT');
     if (/\bON\b/i.test(a)) active.push('Auto');
-    lbl.textContent = active.length
-      ? ('🎛️ Studio Modes · ' + active.join(' · ') + ' ON')
-      : 'Modes & Themes';
+    lbl.innerHTML = active.length
+      ? ('Modes<span class="sd-hide-xs"> · ' + active.join(' · ') + '</span>')
+      : 'Modes<span class="sd-hide-xs"> &amp; Themes</span>';
   }
   ['btn-toggle-recall', 'btn-toggle-cbt', 'btn-toggle-autonext'].forEach(id => {
     const el = document.getElementById(id);
@@ -29759,6 +29796,242 @@ body.theme-night .pm-chat-pod-btn {
   color: #94A3B8;
 }
 
+/* Topic-Wise Vault Podcast Studio Picker */
+.pm-vault-topic-studio {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.56);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pm-vault-topic-studio.hidden { display: none !important; }
+.pm-vts-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pm-vts-vault-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.18);
+  border: 1px solid rgba(129, 140, 248, 0.34);
+  color: #C7D2FE;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pm-vts-done-stat {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #6EE7B7;
+  white-space: nowrap;
+}
+.pm-lobby-card.is-topic-studio {
+  padding: 14px 14px 15px;
+  gap: 9px;
+}
+.pm-lobby-card.is-topic-studio .pm-lobby-avatars {
+  gap: 10px;
+}
+.pm-lobby-card.is-topic-studio .pm-lobby-avatars svg {
+  width: 42px;
+  height: 42px;
+}
+.pm-lobby-card.is-topic-studio .pm-lobby-title {
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+.pm-lobby-card.is-topic-studio .pm-lobby-sub-tagline {
+  display: none;
+}
+.pm-pack-select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 9px 34px 9px 11px;
+  border-radius: 11px;
+  background-color: rgba(15, 23, 42, 0.92);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23FBBF24' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #F8FAFC;
+  font-size: 0.78rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.pm-pack-select:focus {
+  border-color: rgba(251, 191, 36, 0.72);
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.16);
+}
+.pm-pack-select option {
+  background: #0F172A;
+  color: #F8FAFC;
+}
+.pm-topic-search {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #F1F5F9;
+  font-size: 0.74rem;
+  outline: none;
+}
+.pm-topic-search:focus { border-color: rgba(129, 140, 248, 0.58); }
+.pm-topic-search.hidden { display: none !important; }
+.pm-topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.pm-topic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(30, 41, 59, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  color: #E2E8F0;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+}
+.pm-topic-row:hover {
+  background: rgba(51, 65, 85, 0.72);
+  border-color: rgba(251, 191, 36, 0.42);
+}
+.pm-topic-row.active {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.22), rgba(124, 58, 237, 0.24));
+  border-color: rgba(251, 191, 36, 0.78);
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.28);
+}
+.pm-topic-row.is-done {
+  border-color: rgba(16, 185, 129, 0.36);
+}
+.pm-topic-row.active.is-done {
+  border-color: rgba(52, 211, 153, 0.82);
+}
+.pm-topic-row-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.pm-topic-status-ic {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 900;
+  background: rgba(148, 163, 184, 0.14);
+  color: #CBD5E1;
+}
+.pm-topic-row.is-done .pm-topic-status-ic {
+  background: rgba(16, 185, 129, 0.22);
+  color: #34D399;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+}
+.pm-topic-row.is-part .pm-topic-status-ic {
+  background: rgba(245, 158, 11, 0.22);
+  color: #FBBF24;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+.pm-topic-name {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: #F8FAFC;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.pm-topic-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.pm-topic-qcount {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #CBD5E1;
+  font-size: 0.65rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pm-topic-done-tag {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.2);
+  color: #6EE7B7;
+  font-size: 0.62rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pm-dl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.36);
+  background: rgba(16, 185, 129, 0.14);
+  color: #A7F3D0;
+  font-size: 0.65rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.pm-dl-pill:hover { background: rgba(16, 185, 129, 0.26); }
+.pm-dl-pill:active { transform: scale(0.95); }
+.pm-dl-pill.is-busy {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(245, 158, 11, 0.18);
+  color: #FDE68A;
+}
+@media (max-width: 420px) {
+  .pm-scope-bar { gap: 4px; }
+  .pm-scope-pill { padding: 4px 8px; font-size: 0.68rem; gap: 4px; }
+  .pm-topic-list { max-height: 172px; }
+}
+@media (max-height: 680px) {
+  .pm-topic-list { max-height: 135px; }
+}
+
 /* WhatsApp-Style Live "Guru & Sona are replying..." Animated Bubble */
 .pm-typing-bubble {
   align-self: flex-start;
@@ -30005,16 +30278,20 @@ body.theme-night .pm-chat-pod-btn {
     </div>
 
     <div class="pm-scope-bar" id="pm-scope-bar">
-      <button type="button" class="pm-scope-pill active" data-pm-scope="batch">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-        <span>Current Batch</span>
+      <button type="button" class="pm-scope-pill active" data-pm-scope="bytopic">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>
+        <span>By Topic</span>
+      </button>
+      <button type="button" class="pm-scope-pill" data-pm-scope="batch">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>Batch</span>
       </button>
       <button type="button" class="pm-scope-pill" data-pm-scope="wrong">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span>Wrong &amp; Star</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Wrong</span>
       </button>
       <button type="button" class="pm-scope-pill" data-pm-scope="pack">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span>Full Pack</span>
       </button>
     </div>
@@ -30155,7 +30432,16 @@ body.theme-night .pm-chat-pod-btn {
         </div>
         <h4 class="pm-lobby-title" id="pm-lobby-title">Active Batch Episode</h4>
         <div class="pm-lobby-meta" id="pm-lobby-meta">Batch 1/1 · 10 Concepts</div>
-        <div style="font-size:0.74rem;color:rgba(226,232,240,0.62);letter-spacing:0.02em;">Guru &amp; Sona · Live Audio Studio</div>
+        <div class="pm-lobby-sub-tagline" style="font-size:0.74rem;color:rgba(226,232,240,0.62);letter-spacing:0.02em;">Guru &amp; Sona · Live Audio Studio</div>
+        <div class="pm-vault-topic-studio hidden" id="pm-vault-topic-studio">
+          <div class="pm-vts-top">
+            <span class="pm-vts-vault-pill" id="pm-vts-vault-pill">🏛️ Active Vault</span>
+            <span class="pm-vts-done-stat" id="pm-vts-done-stat">0/0 Done</span>
+          </div>
+          <select class="pm-pack-select" id="pm-pack-select" aria-label="Select JSON Pack in Active Vault"></select>
+          <input type="text" class="pm-topic-search hidden" id="pm-topic-search" placeholder="Filter topics in this pack..." autocomplete="off" />
+          <div class="pm-topic-list" id="pm-topic-list" role="listbox" aria-label="Topics in Selected Pack"></div>
+        </div>
         <div class="pm-topic-box hidden" id="pm-topic-box">
           <input type="text" class="pm-topic-input" id="pm-topic-input" placeholder="Enter any topic (e.g., Chandragupta Maurya, Shear &amp; Bond)..." />
           <div class="pm-topic-opt-row">
@@ -30525,6 +30811,10 @@ body.theme-night .pm-chat-pod-btn {
                 <span id="pm-bgm-text">BGM</span>
                 <span class="pm-bgm-lvl" id="pm-bgm-lvl">Soft</span>
               </button>
+              <button type="button" class="pm-dl-pill" id="pm-btn-download-audio" title="Download this podcast episode as a WAV audio file" aria-label="Download Podcast Audio">
+                <svg id="pm-dl-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span id="pm-dl-label">WAV</span>
+              </button>
             </div>
           </div>
 
@@ -30552,7 +30842,10 @@ body.theme-night .pm-chat-pod-btn {
       <div class="pm-transcript" id="pm-transcript" style="margin-top:8px;">
         <div class="pm-stage-toolbar hidden" id="pm-stage-toolbar">
           <span class="pm-stage-pill" id="pm-stage-pill">✓ Episode Complete</span>
-          <button type="button" class="pm-notes-toggle-btn hidden" id="pm-btn-gen-final-notes">✨ Notes</button>
+          <div style="display:inline-flex;align-items:center;gap:6px;">
+            <button type="button" class="pm-dl-pill" id="pm-btn-download-audio-end" title="Download complete episode as WAV">⬇ Download WAV</button>
+            <button type="button" class="pm-notes-toggle-btn hidden" id="pm-btn-gen-final-notes">✨ Notes</button>
+          </div>
         </div>
         <div class="pm-empty-stage hidden" id="pm-empty-stage" aria-hidden="true"></div>
         <div class="pm-user-ribbon" id="pm-user-ribbon"></div>
@@ -30629,6 +30922,20 @@ body.theme-night .pm-chat-pod-btn {
   const btnPlayNow = document.getElementById('pm-btn-play-now');
   const partChipsEl = document.getElementById('pm-part-chips');
   const stageToolbarEl = document.getElementById('pm-stage-toolbar');
+  const vaultTopicStudioEl = document.getElementById('pm-vault-topic-studio');
+  const vtsVaultPillEl = document.getElementById('pm-vts-vault-pill');
+  const vtsDoneStatEl = document.getElementById('pm-vts-done-stat');
+  const packSelectEl = document.getElementById('pm-pack-select');
+  const topicSearchEl = document.getElementById('pm-topic-search');
+  const topicListEl = document.getElementById('pm-topic-list');
+  const btnDownloadAudio = document.getElementById('pm-btn-download-audio');
+  const btnDownloadAudioEnd = document.getElementById('pm-btn-download-audio-end');
+  const dlLabelEl = document.getElementById('pm-dl-label');
+  let selectedVaultPackId = '';
+  let selectedVaultTopicKey = '';
+  let episodeDecodedAudioMap = new Map();
+  let isExportingEpisodeAudio = false;
+  let cancelAudioExportFlag = false;
   const stateError = document.getElementById('pm-state-error');
   const stateConnected = document.getElementById('pm-state-connected');
   const connectingMsg = document.getElementById('pm-connecting-msg');
@@ -30718,7 +31025,7 @@ body.theme-night .pm-chat-pod-btn {
   const MEM_PREFIX = 'titan_pharma_pm_mem_v2::';
 
   // Runtime state
-  let currentScope = 'batch';
+  let currentScope = 'bytopic';
   let currentUniverseMode = 'pyq'; // 'pyq' | 'doc' | 'topic'
   let customDocData = null;        // { mode: 'pointer'|'page', docName, pageNum, imgB64 }
   let customEpisodeCtx = null;     // dynamically researched Episode Blueprint for 'doc' or 'topic'
@@ -32421,8 +32728,400 @@ Return STRICT JSON only.`;
     return out;
   }
 
+  // =========================================================================
+  // ACTIVE-VAULT TOPIC-WISE PODCAST STUDIO ENGINE (ZERO CROSS-TOPIC BLEED)
+  // =========================================================================
+  function getActiveVaultDisplayName() {
+    try {
+      const vid = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
+      if (typeof getVaultProfilesList === 'function') {
+        const pr = getVaultProfilesList().find(x => x && x.id === vid);
+        if (pr && pr.name) return pr.name;
+      }
+      return vid === 'default' ? 'Main Vault (Default)' : vid;
+    } catch (_) { return 'Active Vault'; }
+  }
+
+  function getActiveVaultPacksList() {
+    try {
+      if (typeof getChapterLibrary === 'function') {
+        const lib = getChapterLibrary().filter(c => c && !c.hidden && c.payload && Array.isArray(c.payload.questions) && c.payload.questions.length > 0);
+        if (lib.length) return lib;
+      }
+    } catch (_) {}
+    const payload = (typeof currentPayload !== 'undefined' && currentPayload) ? currentPayload : null;
+    const allQs = (typeof QUIZ_DATA !== 'undefined' && Array.isArray(QUIZ_DATA)) ? QUIZ_DATA : [];
+    if (allQs.length) {
+      return [{
+        id: (typeof STORAGE_KEY !== 'undefined' && STORAGE_KEY) ? STORAGE_KEY : 'active_pack',
+        title: (payload && payload.chapterTitle) ? payload.chapterTitle : 'Active Practice Pack',
+        payload: { chapterTitle: (payload && payload.chapterTitle) ? payload.chapterTitle : 'Active Practice Pack', targetExam: (payload && payload.targetExam) || 'Competitive Exam', questions: allQs }
+      }];
+    }
+    return [];
+  }
+
+  function normalizeTopicBucketKey(rawTopic) {
+    const clean = stripHtml(rawTopic || '').replace(/\s+/g, ' ').trim();
+    return clean || 'Core Concepts';
+  }
+
+  function groupPackQuestionsByTopic(packEntry) {
+    const qs = (packEntry && packEntry.payload && Array.isArray(packEntry.payload.questions)) ? packEntry.payload.questions : [];
+    const fallbackTitle = (packEntry && (packEntry.title || (packEntry.payload && packEntry.payload.chapterTitle))) || 'Core Concepts';
+    const groups = [];
+    const map = new Map();
+    for (let i = 0; i < qs.length; i++) {
+      const q = qs[i];
+      if (!q) continue;
+      const label = normalizeTopicBucketKey(q.topic || q.subtopic || q.tag || q.category || fallbackTitle);
+      const normKey = label.toLowerCase();
+      if (!map.has(normKey)) {
+        const bucket = { key: normKey, label, questions: [] };
+        map.set(normKey, bucket);
+        groups.push(bucket);
+      }
+      map.get(normKey).questions.push(q);
+    }
+    return groups;
+  }
+
+  function buildTopicContextFromBucket(packEntry, bucket) {
+    const packTitle = (packEntry && (packEntry.title || (packEntry.payload && packEntry.payload.chapterTitle))) || 'Active Pack';
+    const targetExam = (packEntry && packEntry.payload && packEntry.payload.targetExam) || 'GPAT / NIPER / Pharmacist';
+    const vid = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
+    const packIdSafe = String((packEntry && packEntry.id) || packTitle).replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 44);
+    const topicSlug = String((bucket && bucket.key) || 'core').replace(/[^a-z0-9ऀ-ॿ]+/g, '_').slice(0, 44);
+    const selectedQs = (bucket && Array.isArray(bucket.questions)) ? bucket.questions : [];
+
+    // Include up to 35 MCQs for complete full-topic mastery with zero cross-topic contamination
+    const items = [];
+    const limit = Math.min(selectedQs.length, 35);
+    for (let i = 0; i < limit; i++) {
+      const q = selectedQs[i] || {};
+      const qEn = stripHtml(q.en || q.question || q.q || '');
+      const qHi = stripHtml(q.hi || '');
+      const qText = (qEn || qHi).slice(0, 200);
+      const opts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : []);
+      const ansIdx = typeof q.ans === 'number' ? q.ans : (typeof q.correctIndex === 'number' ? q.correctIndex : -1);
+      const ans = (ansIdx >= 0 && opts[ansIdx] != null) ? sanitizeForSpokenContext(opts[ansIdx]).slice(0, 120) : '';
+      const flowPlain = stripHtml(q.flowHtml || '');
+      let trap = stripHtml(q.trapDiff || q.trap || '');
+      if (!trap && flowPlain) {
+        const m = flowPlain.match(/Trap\s*Diff\s*:?\s*(.+)$/i);
+        if (m) trap = m[1].trim();
+      }
+      trap = sanitizeForSpokenContext(trap).slice(0, 150);
+      const hook = sanitizeForSpokenContext(q.hook || q.memoryHook || '').slice(0, 140);
+      const exp = sanitizeForSpokenContext(q.exp || q.explanation || flowPlain || '').slice(0, 200);
+      const cleanTopic = sanitizeForSpokenContext(bucket ? bucket.label : packTitle) || packTitle;
+      const cleanQText = sanitizeForSpokenContext(qText);
+      items.push({
+        idx: i,
+        id: q.id != null ? q.id : ('tq_' + i),
+        topic: cleanTopic,
+        qText: cleanQText,
+        ans,
+        trap,
+        hook,
+        exp,
+        keywords: extractKeywords(cleanTopic + ' ' + cleanQText + ' ' + ans + ' ' + trap)
+      });
+    }
+
+    const memKey = MEM_PREFIX + 'vtopic::' + vid + '::' + packIdSafe + '::' + topicSlug;
+    const fingerprint = items.map(it => (it.id || '') + ':' + it.qText.slice(0, 22)).join('|');
+    const topicTitle = (bucket && bucket.label) ? bucket.label : packTitle;
+
+    return {
+      chapterTitle: topicTitle,
+      packTitle,
+      targetExam,
+      scopeLabel: `${packTitle} · ${selectedQs.length} PYQs`,
+      memKey,
+      fingerprint,
+      count: items.length,
+      totalTopicQs: selectedQs.length,
+      isTopicMastery: true,
+      topics: [topicTitle],
+      items
+    };
+  }
+
+  function renderVaultTopicStudioPicker() {
+    if (!vaultTopicStudioEl || !packSelectEl || !topicListEl) return null;
+    const packs = getActiveVaultPacksList();
+    const vaultName = getActiveVaultDisplayName();
+    if (vtsVaultPillEl) {
+      vtsVaultPillEl.textContent = `🏛️ ${vaultName} · ${packs.length} ${packs.length === 1 ? 'Pack' : 'Packs'}`;
+    }
+    if (!packs.length) {
+      packSelectEl.innerHTML = '<option value="">No JSON packs in active vault</option>';
+      topicListEl.innerHTML = '<div style="font-size:0.75rem;color:rgba(226,232,240,0.62);padding:10px;text-align:center;">Load a JSON pack or create one with Topic Sniper first.</div>';
+      if (vtsDoneStatEl) vtsDoneStatEl.textContent = '0/0 Done';
+      if (topicSearchEl) topicSearchEl.classList.add('hidden');
+      return null;
+    }
+
+    // Default to currently active pack in PYQ Vault if nothing manually chosen yet
+    let activePackObj = packs.find(p => p.id === selectedVaultPackId);
+    if (!activePackObj) {
+      try {
+        const storedActiveId = (typeof ACTIVE_CH_KEY !== 'undefined' && typeof safeGetStorage === 'function') ? safeGetStorage(ACTIVE_CH_KEY) : '';
+        if (storedActiveId) activePackObj = packs.find(p => p.id === storedActiveId);
+      } catch (_) {}
+    }
+    if (!activePackObj && typeof currentPayload !== 'undefined' && currentPayload && currentPayload.chapterTitle) {
+      activePackObj = packs.find(p => p.title === currentPayload.chapterTitle);
+    }
+    if (!activePackObj) activePackObj = packs[0];
+    selectedVaultPackId = activePackObj.id;
+
+    // Populate Pack Selector cleanly
+    packSelectEl.innerHTML = '';
+    packs.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      const qLen = (p.payload && Array.isArray(p.payload.questions)) ? p.payload.questions.length : 0;
+      opt.textContent = `${p.title} (${qLen} Qs)`;
+      if (p.id === selectedVaultPackId) opt.selected = true;
+      packSelectEl.appendChild(opt);
+    });
+
+    const groups = groupPackQuestionsByTopic(activePackObj);
+    if (!groups.length) {
+      topicListEl.innerHTML = '<div style="font-size:0.75rem;color:rgba(226,232,240,0.62);padding:10px;text-align:center;">No questions found in this pack.</div>';
+      if (vtsDoneStatEl) vtsDoneStatEl.textContent = '0/0 Done';
+      return null;
+    }
+
+    if (!groups.some(g => g.key === selectedVaultTopicKey)) {
+      selectedVaultTopicKey = groups[0].key;
+    }
+
+    if (topicSearchEl) {
+      topicSearchEl.classList.toggle('hidden', groups.length <= 5);
+    }
+    const filterQ = (topicSearchEl && !topicSearchEl.classList.contains('hidden'))
+      ? topicSearchEl.value.trim().toLowerCase()
+      : '';
+
+    let completedTopicsCount = 0;
+    let selectedCtx = null;
+    topicListEl.innerHTML = '';
+
+    groups.forEach((g) => {
+      const tCtx = buildTopicContextFromBucket(activePackObj, g);
+      const tMem = loadEpisodeMemory(tCtx);
+      const doneN = tMem.coveredIndices.length;
+      const isDone = tCtx.count > 0 && doneN >= tCtx.count;
+      const isPart = doneN > 0 && doneN < tCtx.count;
+      if (isDone) completedTopicsCount++;
+      if (g.key === selectedVaultTopicKey) selectedCtx = tCtx;
+
+      if (filterQ && !g.label.toLowerCase().includes(filterQ)) return;
+
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'pm-topic-row'
+        + (g.key === selectedVaultTopicKey ? ' active' : '')
+        + (isDone ? ' is-done' : (isPart ? ' is-part' : ''));
+      row.setAttribute('role', 'option');
+      row.setAttribute('aria-selected', g.key === selectedVaultTopicKey ? 'true' : 'false');
+
+      const left = document.createElement('div');
+      left.className = 'pm-topic-row-left';
+      const ic = document.createElement('span');
+      ic.className = 'pm-topic-status-ic';
+      if (isDone) ic.textContent = '✓';
+      else if (isPart) ic.textContent = '▶';
+      else ic.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>';
+      const nm = document.createElement('span');
+      nm.className = 'pm-topic-name';
+      nm.textContent = g.label;
+      left.appendChild(ic);
+      left.appendChild(nm);
+
+      const badges = document.createElement('div');
+      badges.className = 'pm-topic-badges';
+      if (isDone) {
+        const dt = document.createElement('span');
+        dt.className = 'pm-topic-done-tag';
+        dt.textContent = 'Done';
+        badges.appendChild(dt);
+      } else if (isPart) {
+        const pt = document.createElement('span');
+        pt.className = 'pm-topic-qcount';
+        pt.style.color = '#FDE68A';
+        pt.textContent = `${doneN}/${tCtx.count}`;
+        badges.appendChild(pt);
+      }
+      const qc = document.createElement('span');
+      qc.className = 'pm-topic-qcount';
+      qc.textContent = `${g.questions.length} PYQs`;
+      badges.appendChild(qc);
+
+      row.appendChild(left);
+      row.appendChild(badges);
+      row.addEventListener('click', () => {
+        selectedVaultTopicKey = g.key;
+        renderLobby();
+      });
+      topicListEl.appendChild(row);
+    });
+
+    if (vtsDoneStatEl) {
+      vtsDoneStatEl.textContent = `${completedTopicsCount}/${groups.length} Done`;
+    }
+    return selectedCtx || buildTopicContextFromBucket(activePackObj, groups[0]);
+  }
+
+  // =========================================================================
+  // 100% CLIENT-SIDE WAV EPISODE STITCHER & DOWNLOAD ENGINE (ZERO-SERVER)
+  // =========================================================================
+  function stitchAudioBuffersToWavBlob(buffers, gapSec = 0.22) {
+    const valid = (buffers || []).filter(b => b && typeof b.getChannelData === 'function' && b.length > 0);
+    if (!valid.length) return null;
+    const sr = valid[0].sampleRate || 24000;
+    const gapSamples = Math.max(0, Math.round(sr * gapSec));
+    let totalSamples = 0;
+    valid.forEach((b, idx) => {
+      totalSamples += b.length;
+      if (idx < valid.length - 1) totalSamples += gapSamples;
+    });
+    const wavBuf = new ArrayBuffer(44 + totalSamples * 2);
+    const v = new DataView(wavBuf);
+    const wStr = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    wStr(0, 'RIFF'); v.setUint32(4, 36 + totalSamples * 2, true); wStr(8, 'WAVE');
+    wStr(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    wStr(36, 'data'); v.setUint32(40, totalSamples * 2, true);
+
+    let off = 44;
+    for (let bIdx = 0; bIdx < valid.length; bIdx++) {
+      const ch0 = valid[bIdx].getChannelData(0);
+      for (let i = 0; i < ch0.length; i++, off += 2) {
+        const s = Math.max(-1, Math.min(1, ch0[i]));
+        v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+      if (bIdx < valid.length - 1) {
+        off += gapSamples * 2; // ArrayBuffer is zero-initialized -> clean breath gap
+      }
+    }
+    return new Blob([wavBuf], { type: 'audio/wav' });
+  }
+
+  function setDownloadBtnVisual(busy, text) {
+    if (btnDownloadAudio) btnDownloadAudio.classList.toggle('is-busy', !!busy);
+    if (dlLabelEl) dlLabelEl.textContent = text || 'WAV';
+    if (btnDownloadAudioEnd) {
+      btnDownloadAudioEnd.classList.toggle('is-busy', !!busy);
+      btnDownloadAudioEnd.textContent = busy ? (text || 'Exporting...') : '⬇ Download WAV';
+    }
+  }
+
+  async function downloadCurrentEpisodeAudio() {
+    if (isExportingEpisodeAudio) {
+      cancelAudioExportFlag = true;
+      setDownloadBtnVisual(false, 'WAV');
+      if (typeof showToast === 'function') showToast('Audio export cancelled.');
+      return;
+    }
+    if (!masterSegments || !masterSegments.length) {
+      if (typeof showToast === 'function') showToast('Start the podcast episode first to download audio.');
+      return;
+    }
+    const myGen = sessionGen;
+    isExportingEpisodeAudio = true;
+    cancelAudioExportFlag = false;
+    const total = masterSegments.length;
+    const orderedBufs = [];
+    let partialStop = false;
+
+    try {
+      for (let i = 0; i < total; i++) {
+        if (cancelAudioExportFlag || myGen !== sessionGen) return;
+        let buf = episodeDecodedAudioMap.get(i) || null;
+        if (!buf && segmentAudioCache.has(i)) {
+          try { buf = await segmentAudioCache.get(i); } catch (_) { buf = null; }
+        }
+        if (!buf) {
+          setDownloadBtnVisual(true, `${i + 1}/${total}...`);
+          try {
+            buf = await fetchSegmentWithAutoHeal(i, myGen);
+            if (buf) episodeDecodedAudioMap.set(i, buf);
+          } catch (_) {
+            partialStop = true;
+            break;
+          }
+        } else {
+          episodeDecodedAudioMap.set(i, buf);
+        }
+        if (buf) orderedBufs.push(buf);
+      }
+
+      if (cancelAudioExportFlag || myGen !== sessionGen) return;
+      if (!orderedBufs.length) {
+        if (typeof showToast === 'function') showToast('Audio quota busy — play a segment first, then tap Save Audio.');
+        return;
+      }
+
+      setDownloadBtnVisual(true, 'Saving...');
+      const wavBlob = stitchAudioBuffersToWavBlob(orderedBufs, 0.22);
+      if (!wavBlob) return;
+      const rawTitle = (activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle : 'Podcast_Mehfil';
+      const safeName = rawTitle.replace(/[^a-zA-Z0-9ऀ-ॿ]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'Podcast_Mehfil';
+      const url = URL.createObjectURL(wavBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${safeName}_Podcast_Mehfil.wav`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        try { document.body.removeChild(a); } catch (_) {}
+        try { URL.revokeObjectURL(url); } catch (_) {}
+      }, 4000);
+
+      if (typeof showToast === 'function') {
+        showToast(partialStop
+          ? `Downloaded ${orderedBufs.length}/${total} segments as WAV (quota paused remaining).`
+          : `Downloaded complete podcast (${orderedBufs.length} parts) as WAV!`);
+      }
+    } finally {
+      isExportingEpisodeAudio = false;
+      cancelAudioExportFlag = false;
+      setDownloadBtnVisual(false, 'WAV');
+    }
+  }
+
   // Dynamic Active Batch / Pack Context Extractor (Schema-Accurate for ID Slices + en/hi/opts/ans/flowHtml)
+  function getSelectedVaultTopicContext() {
+    const packs = getActiveVaultPacksList();
+    if (!packs.length) return null;
+    let packObj = packs.find(p => p.id === selectedVaultPackId);
+    if (!packObj) {
+      try {
+        const storedId = (typeof ACTIVE_CH_KEY !== 'undefined' && typeof safeGetStorage === 'function') ? safeGetStorage(ACTIVE_CH_KEY) : '';
+        if (storedId) packObj = packs.find(p => p.id === storedId);
+      } catch (_) {}
+    }
+    if (!packObj && typeof currentPayload !== 'undefined' && currentPayload && currentPayload.chapterTitle) {
+      packObj = packs.find(p => p.title === currentPayload.chapterTitle);
+    }
+    if (!packObj) packObj = packs[0];
+    selectedVaultPackId = packObj.id;
+    const groups = groupPackQuestionsByTopic(packObj);
+    if (!groups.length) return null;
+    const bucket = groups.find(g => g.key === selectedVaultTopicKey) || groups[0];
+    selectedVaultTopicKey = bucket.key;
+    return buildTopicContextFromBucket(packObj, bucket);
+  }
+
   function collectDynamicBatchContext(scope) {
+    if (scope === 'bytopic') {
+      const tCtx = getSelectedVaultTopicContext();
+      if (tCtx) return tCtx;
+    }
     const payload = (typeof currentPayload !== 'undefined' && currentPayload) ? currentPayload : {};
     const chapterTitle = payload.chapterTitle || 'Pharmacy Practice';
     const targetExam = payload.targetExam || 'GPAT / AKTU B.Pharm';
@@ -33123,7 +33822,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       return polishMasterScriptTurns(buildFallbackTurns(ctx.items), ctx);
     }
 
-    const CHUNK_SIZE = 2;
+    const CHUNK_SIZE = (ctx.isTopicMastery && ctx.items.length > 16) ? 4 : ((ctx.isTopicMastery && ctx.items.length > 10) ? 3 : 2);
     const totalChunks = Math.max(1, Math.ceil(ctx.items.length / CHUNK_SIZE));
     let allRawTurns = [];
     let prevTail = [];
@@ -33204,7 +33903,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         ? 'यह आख़िरी भाग है — आख़िरी कॉन्सेप्ट पूरा करने के बाद 2 शांत, प्यारे वाक्यों में दोस्त से पूछो कि क्या कोई सवाल बचा है और स्नेह से समापन करो।'
         : 'आख़िरी लाइन पर चर्चा स्वाभाविक रूप से खुली छोड़ो ताकि अगला भाग मक्खन की तरह जुड़ सके।';
 
+      const topicMasteryNote = ctx.isTopicMastery
+        ? '🎯 फुल-टॉपिक मास्टरी नियम: ये सारे बिंदु इसी एक टॉपिक के असली PYQ सवालों का निचोड़ हैं। इन्हें कभी "सवाल 1, ऑप्शन A, ऑप्शन B" की तरह रटकर मत दोहराना — बल्कि एक जीवंत कहानी और बिल्कुल नए देसी उदाहरणों में पिरोकर पूरे टॉपिक को एक धार में समझाओ ताकि हर सवाल का कॉन्सेप्ट, मान, कोड और ट्रैप सुनते ही दिमाग़ में छप जाए!'
+        : '';
       const userPrompt = `मुख्य अध्याय: ${sanitizeForSpokenContext(ctx.chapterTitle)} (${ctx.targetExam})
+${topicMasteryNote}
 ${continuityNote}
 
 ⚠️ सख़्त हिंदी नियम: नीचे दिए कच्चे बिंदुओं में यदि कोई अंग्रेज़ी वाक्य या व्याख्या हो, तो उसे 100% सरल बोलचाल की देसी हिंदी में बदलकर ही संवाद लिखना — कभी अंग्रेज़ी वाक्य मत दोहराना!
@@ -33270,6 +33973,10 @@ ${closingNote}
   function renderLobby() {
     if (scopeBarEl) scopeBarEl.classList.toggle('hidden', currentUniverseMode !== 'pyq');
     if (topicBox) topicBox.classList.toggle('hidden', currentUniverseMode !== 'topic');
+    const isByTopicMode = (currentUniverseMode === 'pyq' && currentScope === 'bytopic');
+    if (vaultTopicStudioEl) vaultTopicStudioEl.classList.toggle('hidden', !isByTopicMode);
+    const lobbyCardEl = stateReady ? stateReady.querySelector('.pm-lobby-card') : null;
+    if (lobbyCardEl) lobbyCardEl.classList.toggle('is-topic-studio', isByTopicMode);
     if (lobbyNotesDrawerEl) { lobbyNotesDrawerEl.classList.remove('open'); lobbyNotesDrawerEl.innerHTML = ''; }
     if (btnLobbyNotes) { btnLobbyNotes.classList.add('hidden'); btnLobbyNotes.innerHTML = '<span>✨ Notes</span>'; }
     if (btnReplaySame) { btnReplaySame.classList.add('hidden'); }
@@ -33381,7 +34088,12 @@ ${closingNote}
       return;
     }
 
-    activeCtx = (currentUniverseMode === 'pyq' || !customEpisodeCtx) ? collectDynamicBatchContext(currentScope) : customEpisodeCtx;
+    if (currentUniverseMode === 'pyq' && currentScope === 'bytopic') {
+      const topicCtx = renderVaultTopicStudioPicker();
+      activeCtx = topicCtx || collectDynamicBatchContext('batch');
+    } else {
+      activeCtx = (currentUniverseMode === 'pyq' || !customEpisodeCtx) ? collectDynamicBatchContext(currentScope) : customEpisodeCtx;
+    }
     episodeMem = loadEpisodeMemory(activeCtx);
     if (contextSub) contextSub.textContent = `${activeCtx.chapterTitle} · ${activeCtx.scopeLabel}`;
     if (lobbyTitle) lobbyTitle.textContent = activeCtx.chapterTitle;
@@ -33424,10 +34136,11 @@ ${closingNote}
   function restartBatchEpisodeFresh() {
     userSessionDoubts = [];
     if (activeCtx) {
-      const sk = MEM_PREFIX + 'script_v6::' + activeCtx.memKey;
+      const sk = MEM_PREFIX + 'script_v13::' + activeCtx.memKey;
+      const skLegacy = MEM_PREFIX + 'script_v6::' + activeCtx.memKey;
       const nk = MEM_PREFIX + 'ainotes_v2::' + activeCtx.memKey;
       try {
-        if (typeof safeRemoveStorage === 'function') { safeRemoveStorage(sk); safeRemoveStorage(nk); }
+        if (typeof safeRemoveStorage === 'function') { safeRemoveStorage(sk); safeRemoveStorage(skLegacy); safeRemoveStorage(nk); }
         else { localStorage.removeItem(sk); localStorage.removeItem(nk); }
       } catch (_) {}
     }
@@ -34157,6 +34870,7 @@ ${closingNote}
     }
 
     if (myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) return;
+    if (audioBuf) episodeDecodedAudioMap.set(segIdx, audioBuf);
 
     if (stateConnected && stateConnected.classList.contains('hidden')) {
       setUiState('connected');
@@ -34706,6 +35420,10 @@ ${closingNote}
   function teardownSessions() {
     sessionGen++;
     playbackGen++;
+    cancelAudioExportFlag = true;
+    isExportingEpisodeAudio = false;
+    episodeDecodedAudioMap.clear();
+    setDownloadBtnVisual(false, 'WAV');
     isPausedForDoubt = false;
     episodeCompleted = false;
     stopLipSyncRaf();
@@ -35170,6 +35888,30 @@ ${closingNote}
     }
   });
   if (btnMic) btnMic.addEventListener('click', toggleMic);
+  if (btnDownloadAudio) btnDownloadAudio.addEventListener('click', downloadCurrentEpisodeAudio);
+  if (btnDownloadAudioEnd) btnDownloadAudioEnd.addEventListener('click', downloadCurrentEpisodeAudio);
+  if (packSelectEl) {
+    packSelectEl.addEventListener('change', () => {
+      selectedVaultPackId = packSelectEl.value || '';
+      selectedVaultTopicKey = '';
+      if (topicSearchEl) topicSearchEl.value = '';
+      renderLobby();
+    });
+  }
+  if (topicSearchEl) {
+    topicSearchEl.addEventListener('input', () => {
+      if (currentUniverseMode === 'pyq' && currentScope === 'bytopic') renderVaultTopicStudioPicker();
+    });
+  }
+  const topTopicPodBtn = document.getElementById('btn-open-topic-podcast-top');
+  if (topTopicPodBtn) {
+    topTopicPodBtn.addEventListener('click', () => {
+      selectedVaultPackId = '';
+      selectedVaultTopicKey = '';
+      if (topicSearchEl) topicSearchEl.value = '';
+      openPodcastMehfil('bytopic');
+    });
+  }
 
   scopeBtns.forEach(btn => {
     btn.addEventListener('click', () => {
