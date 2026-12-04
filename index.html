@@ -29251,7 +29251,9 @@ body.theme-night .pm-chat-pod-btn {
   border-color: rgba(52,211,153,0.55);
   color: #6ee7b7;
 }
-.pm-notes-act-btn.close {
+.pm-notes-act-btn.close,
+.pm-notes-act-btn.min,
+.pm-notes-act-btn.regen {
   width: 28px;
   height: 28px;
   padding: 0;
@@ -29259,6 +29261,303 @@ body.theme-night .pm-chat-pod-btn {
   align-items: center;
   justify-content: center;
   font-size: 13px;
+}
+.pm-notes-act-btn.regen {
+  background: rgba(99,102,241,0.16);
+  border-color: rgba(129,140,248,0.45);
+  color: #c7d2fe;
+}
+.pm-notes-act-btn.min {
+  background: rgba(148,163,184,0.14);
+  border-color: rgba(148,163,184,0.38);
+  color: #e2e8f0;
+  font-weight: 900;
+}
+.pm-notes-act-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (max-width: 420px) {
+  .pm-notes-sheet-bar { padding: 10px 10px; gap: 5px; }
+  .pm-notes-sheet-title { font-size: 0.80rem; }
+  .pm-notes-sheet-acts { gap: 4px; }
+  .pm-notes-act-btn { padding: 4px 8px; font-size: 10.5px; }
+  .pm-notes-act-btn.close,
+  .pm-notes-act-btn.min,
+  .pm-notes-act-btn.regen { width: 26px; height: 26px; font-size: 12px; }
+}
+/* Magazine Topper Revision Notes Cards */
+.pm-nt-banner {
+  border-radius: 16px;
+  padding: 14px 15px;
+  background: linear-gradient(135deg, rgba(30,41,82,0.92) 0%, rgba(17,24,49,0.96) 55%, rgba(49,28,74,0.88) 100%);
+  border: 1px solid rgba(165,180,252,0.28);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pm-nt-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pm-nt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(250,204,21,0.16);
+  border: 1px solid rgba(250,204,21,0.42);
+  color: #fef08a;
+}
+.pm-nt-badge.offline {
+  background: rgba(56,189,248,0.14);
+  border-color: rgba(56,189,248,0.42);
+  color: #bae6fd;
+}
+.pm-nt-meta {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+.pm-nt-banner-title {
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: #f8fafc;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.pm-nt-overview {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.pm-nt-upgrade-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(148,163,184,0.24);
+}
+.pm-nt-upgrade-hint {
+  font-size: 11px;
+  color: #94a3b8;
+}
+.pm-nt-upgrade-btn {
+  border: 1px solid rgba(167,139,250,0.55);
+  background: linear-gradient(135deg, rgba(99,102,241,0.34), rgba(168,85,247,0.34));
+  color: #f5f3ff;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pm-nt-sec {
+  border-radius: 14px;
+  background: rgba(15,23,42,0.82);
+  border: 1px solid rgba(148,163,184,0.18);
+  border-left: 3.5px solid #38bdf8;
+  overflow: hidden;
+}
+.pm-nt-sec.acc-gold { border-left-color: #f59e0b; }
+.pm-nt-sec.acc-cyan { border-left-color: #06b6d4; }
+.pm-nt-sec.acc-emerald { border-left-color: #10b981; }
+.pm-nt-sec.acc-violet { border-left-color: #a855f7; }
+.pm-nt-sec.acc-rose { border-left-color: #f43f5e; }
+.pm-nt-sec-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.pm-nt-sec-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pm-nt-sec.acc-gold .pm-nt-sec-title { color: #fde68a; }
+.pm-nt-sec.acc-cyan .pm-nt-sec-title { color: #a5f3fc; }
+.pm-nt-sec.acc-emerald .pm-nt-sec-title { color: #a7f3d0; }
+.pm-nt-sec.acc-violet .pm-nt-sec-title { color: #e9d5ff; }
+.pm-nt-sec.acc-rose .pm-nt-sec-title { color: #fecdd3; }
+.pm-nt-sec-cnt {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  color: #cbd5e1;
+  flex-shrink: 0;
+}
+.pm-nt-sec-list {
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pm-nt-item {
+  font-size: 0.83rem;
+  line-height: 1.62;
+  color: #e2e8f0;
+  padding-left: 14px;
+  position: relative;
+}
+.pm-nt-item::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #94a3b8;
+  font-weight: 800;
+}
+.pm-nt-callout {
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pm-nt-callout.trap {
+  background: linear-gradient(135deg, rgba(136,19,55,0.28), rgba(15,23,42,0.88));
+  border: 1px solid rgba(251,113,133,0.34);
+}
+.pm-nt-callout.hook {
+  background: linear-gradient(135deg, rgba(88,28,135,0.30), rgba(15,23,42,0.88));
+  border: 1px solid rgba(192,132,252,0.34);
+}
+.pm-nt-callout.doubt {
+  background: linear-gradient(135deg, rgba(6,78,59,0.30), rgba(15,23,42,0.88));
+  border: 1px solid rgba(52,211,153,0.34);
+}
+.pm-nt-callout-hd {
+  font-size: 0.83rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.pm-nt-callout.trap .pm-nt-callout-hd { color: #fda4af; }
+.pm-nt-callout.hook .pm-nt-callout-hd { color: #d8b4fe; }
+.pm-nt-callout.doubt .pm-nt-callout-hd { color: #6ee7b7; }
+/* Cinematic Animated Notes Loader */
+.pm-nt-loader-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 0;
+}
+.pm-nt-loader-hero {
+  border-radius: 16px;
+  padding: 20px 16px;
+  background: linear-gradient(135deg, rgba(24,33,66,0.92), rgba(15,23,42,0.96));
+  border: 1px solid rgba(129,140,248,0.34);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.pm-nt-orbit {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  background: rgba(99,102,241,0.14);
+}
+.pm-nt-orbit::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  border-top-color: #fbbf24;
+  border-right-color: #38bdf8;
+  animation: pmNtSpin 1.1s linear infinite;
+}
+.pm-nt-orbit::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-bottom-color: #a855f7;
+  animation: pmNtSpin 1.7s linear infinite reverse;
+}
+@keyframes pmNtSpin { to { transform: rotate(360deg); } }
+.pm-nt-loader-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #fef08a;
+}
+.pm-nt-loader-step {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  min-height: 18px;
+}
+.pm-nt-loader-bar {
+  width: 100%;
+  max-width: 240px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.09);
+  overflow: hidden;
+  position: relative;
+}
+.pm-nt-loader-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 42%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #a855f7, #fbbf24);
+  animation: pmNtSlide 1.35s ease-in-out infinite;
+}
+@keyframes pmNtSlide {
+  0% { left: -45%; }
+  100% { left: 105%; }
+}
+.pm-nt-loader-tip {
+  font-size: 11px;
+  color: #94a3b8;
+}
+.pm-nt-skel-card {
+  border-radius: 14px;
+  padding: 13px;
+  background: rgba(15,23,42,0.78);
+  border: 1px solid rgba(148,163,184,0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.pm-nt-skel-line {
+  height: 11px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(148,163,184,0.10) 25%, rgba(148,163,184,0.24) 50%, rgba(148,163,184,0.10) 75%);
+  background-size: 200% 100%;
+  animation: pmNtShimmer 1.4s ease-in-out infinite;
+}
+.pm-nt-skel-line.w-45 { width: 45%; height: 13px; }
+.pm-nt-skel-line.w-92 { width: 92%; }
+.pm-nt-skel-line.w-78 { width: 78%; }
+@keyframes pmNtShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 .pm-notes-sheet-body {
   flex: 1;
@@ -31362,9 +31661,11 @@ body.theme-night .pm-chat-pod-btn {
       <div class="pm-notes-sheet-bar">
         <div class="pm-notes-sheet-title" id="pm-notes-sheet-title">✨ Study Notes</div>
         <div class="pm-notes-sheet-acts">
-          <button type="button" class="pm-notes-act-btn save" id="pm-btn-save-notes">🔖 Save Notes</button>
+          <button type="button" class="pm-notes-act-btn save" id="pm-btn-save-notes">🔖 Save</button>
           <button type="button" class="pm-notes-act-btn" id="pm-btn-sheet-copy">📋 Copy</button>
-          <button type="button" class="pm-notes-act-btn close" id="pm-btn-sheet-close" title="Close Notes">✕</button>
+          <button type="button" class="pm-notes-act-btn regen" id="pm-btn-sheet-regen" title="Regenerate AI Notes" aria-label="Regenerate AI Notes">🔄</button>
+          <button type="button" class="pm-notes-act-btn min" id="pm-btn-sheet-min" title="Minimize to Floating Orb" aria-label="Minimize Notes">—</button>
+          <button type="button" class="pm-notes-act-btn close" id="pm-btn-sheet-close" title="Close Notes" aria-label="Close Notes">✕</button>
         </div>
       </div>
       <div class="pm-notes-sheet-body" id="pm-notes-sheet-body"></div>
@@ -31483,8 +31784,12 @@ body.theme-night .pm-chat-pod-btn {
   const notesSheetBodyEl = document.getElementById('pm-notes-sheet-body');
   const btnSaveNotes = document.getElementById('pm-btn-save-notes');
   const btnSheetCopy = document.getElementById('pm-btn-sheet-copy');
+  const btnSheetRegen = document.getElementById('pm-btn-sheet-regen');
+  const btnSheetMin = document.getElementById('pm-btn-sheet-min');
   const btnSheetClose = document.getElementById('pm-btn-sheet-close');
   let notesDrawerOpen = false;
+  let notesLoaderTimer = null;
+  let isGeneratingNotes = false;
   let isManuallyPaused = false;
   let latestNotesObj = null;
   let latestNotesPlain = '';
@@ -32781,112 +33086,329 @@ body.theme-night .pm-chat-pod-btn {
   function getCachedAiNotes(ctx) {
     if (!ctx) return null;
     try {
-      const nk = MEM_PREFIX + 'ainotes_v2::' + ctx.memKey;
+      const nk = MEM_PREFIX + 'ainotes_v3::' + ctx.memKey;
       const raw = (typeof safeGetStorage === 'function') ? safeGetStorage(nk) : localStorage.getItem(nk);
       if (raw) {
         const p = JSON.parse(raw);
-        if (p && Array.isArray(p.bullets) && p.bullets.length) return p;
+        if (p && (!p.isFallback || p.userSaved) && ((Array.isArray(p.sections) && p.sections.length) || (Array.isArray(p.bullets) && p.bullets.length))) {
+          return p;
+        }
       }
     } catch (_) {}
     return null;
   }
 
+  function stopNotesLoaderAnim() {
+    if (notesLoaderTimer) {
+      clearInterval(notesLoaderTimer);
+      notesLoaderTimer = null;
+    }
+  }
+
+  function renderAnimatedNotesLoader(hostEl, titleText) {
+    if (!hostEl) return;
+    stopNotesLoaderAnim();
+    const steps = [
+      'Analyzing drug mechanisms & high-yield facts...',
+      'Structuring topper-grade thematic chapters...',
+      'Extracting exam traps, schedules & memory hooks...',
+      'Polishing colorful keyword chips...'
+    ];
+    hostEl.innerHTML = `
+      <div class="pm-nt-loader-wrap">
+        <div class="pm-nt-loader-hero">
+          <div class="pm-nt-orbit">✨</div>
+          <div class="pm-nt-loader-title">Crafting Topper Notes · ${escapeHtmlPM(titleText || 'Study Notes')}</div>
+          <div class="pm-nt-loader-step" id="pm-nt-loader-step">${steps[0]}</div>
+          <div class="pm-nt-loader-bar"><div class="pm-nt-loader-bar-fill"></div></div>
+          <div class="pm-nt-loader-tip">Tip: Tap <b>—</b> above to minimize while notes build in background.</div>
+        </div>
+        <div class="pm-nt-skel-card">
+          <div class="pm-nt-skel-line w-45"></div>
+          <div class="pm-nt-skel-line w-92"></div>
+          <div class="pm-nt-skel-line w-78"></div>
+        </div>
+        <div class="pm-nt-skel-card">
+          <div class="pm-nt-skel-line w-45"></div>
+          <div class="pm-nt-skel-line w-92"></div>
+          <div class="pm-nt-skel-line w-78"></div>
+        </div>
+      </div>`;
+    let stepIdx = 0;
+    notesLoaderTimer = setInterval(() => {
+      const stepEl = document.getElementById('pm-nt-loader-step');
+      if (!stepEl) { stopNotesLoaderAnim(); return; }
+      stepIdx = (stepIdx + 1) % steps.length;
+      stepEl.textContent = steps[stepIdx];
+    }, 1750);
+  }
+
+  function buildSmartOfflineNotesFallback(ctx, doubts) {
+    const chap = sanitizeForSpokenContext((ctx && ctx.chapterTitle) || 'Revision Notes');
+    const items = (ctx && Array.isArray(ctx.items)) ? ctx.items : [];
+    const seen = new Set();
+    const groups = new Map();
+    items.forEach((it, idx) => {
+      const rawTopic = sanitizeForSpokenContext(it.topic || '').trim();
+      const q = sanitizeForSpokenContext(it.qText || '').trim();
+      const a = sanitizeForSpokenContext(it.ans || '').trim();
+      const exp = sanitizeForSpokenContext(it.exp || '').trim();
+      const dedupKey = (q.slice(0, 80) + '|' + a.slice(0, 80)).toLowerCase();
+      if (seen.has(dedupKey) || (!q && !a && !rawTopic)) return;
+      seen.add(dedupKey);
+      const groupName = (rawTopic && rawTopic.toLowerCase() !== chap.toLowerCase())
+        ? rawTopic
+        : `High-Yield Facts · Part ${Math.floor(idx / 8) + 1}`;
+      if (!groups.has(groupName)) groups.set(groupName, []);
+      let line = '';
+      if (q && a && q.toLowerCase() !== a.toLowerCase()) {
+        const shortQ = q.length > 130 ? q.slice(0, 127) + '...' : q;
+        line = `${shortQ} → [[${a}]]`;
+        if (exp && exp.toLowerCase() !== a.toLowerCase()) {
+          const shortExp = exp.length > 140 ? exp.slice(0, 137) + '...' : exp;
+          line += ` — ${shortExp}`;
+        }
+      } else if (a) {
+        line = `[[${a}]]${exp ? ' — ' + exp.slice(0, 140) : ''}`;
+      } else {
+        line = `[[${rawTopic || chap}]]${q ? ' — ' + q.slice(0, 140) : ''}`;
+      }
+      groups.get(groupName).push(line);
+    });
+    const icons = ['💊', '🧪', '🧬', '⚡', '📚'];
+    const sections = [];
+    let gIdx = 0;
+    groups.forEach((pts, heading) => {
+      sections.push({ heading, icon: icons[gIdx % icons.length], points: pts });
+      gIdx++;
+    });
+    return {
+      title: chap,
+      overview: `Structured quick-revision sheet built from ${seen.size || items.length} covered pharmacy exam items. Tap "Upgrade with AI" anytime for full topper chapters, exam traps & memory hooks.`,
+      sections,
+      traps: [],
+      hooks: [],
+      doubts: Array.isArray(doubts) ? doubts.slice() : [],
+      isFallback: true
+    };
+  }
+
   function renderAiColorfulKeywordNotes(notesObj, targetEl) {
     const hostEl = targetEl || notesDrawerEl;
     if (!hostEl || !notesObj) return;
+    stopNotesLoaderAnim();
     hostEl.innerHTML = '';
-    const chap = sanitizeForSpokenContext((activeCtx && activeCtx.chapterTitle) || notesObj.title || 'Final Notes');
-    const head = document.createElement('div');
-    head.className = 'pm-notes-head';
-    const hTitle = document.createElement('div');
-    hTitle.className = 'pm-notes-head-title';
-    hTitle.textContent = `✨ ${chap} · Colorful Keyword Notes`;
-    const copyBtn = document.createElement('button');
-    copyBtn.type = 'button';
-    copyBtn.className = 'pm-copy-notes-btn';
-    copyBtn.id = (hostEl === lobbyNotesDrawerEl) ? 'pm-btn-copy-lobby-notes' : 'pm-btn-copy-notes';
-    copyBtn.textContent = '📋 Copy Notes';
-    head.appendChild(hTitle);
-    head.appendChild(copyBtn);
-    hostEl.appendChild(head);
-
+    const isInSheet = (hostEl === notesSheetBodyEl);
+    const chap = sanitizeForSpokenContext(notesObj.title || (activeCtx && activeCtx.chapterTitle) || 'Study Notes');
     latestNotesObj = notesObj;
-    const plainLines = [`${chap} — Colorful Notes`, ''];
-    (notesObj.bullets || []).forEach((b) => {
-      const card = document.createElement('div');
-      card.className = 'pm-note-card kw-dark';
-      const line = document.createElement('div');
-      line.className = 'pm-note-bullet';
-      line.innerHTML = `• ${highlightColorfulKeywordsHtml(b)}`;
-      card.appendChild(line);
-      hostEl.appendChild(card);
-      plainLines.push(`• ${String(b).replace(/\[\[|\]\]/g, '')}`);
-    });
 
-    if (Array.isArray(notesObj.doubts) && notesObj.doubts.length) {
-      const dHead = document.createElement('div');
-      dHead.className = 'pm-notes-head';
-      dHead.style.marginTop = '6px';
-      dHead.innerHTML = `<div class="pm-notes-head-title">💬 Your Asked Doubts &amp; Add-Ons (${notesObj.doubts.length})</div>`;
-      hostEl.appendChild(dHead);
-      plainLines.push('', 'Your Asked Doubts & Add-Ons:', '');
-      notesObj.doubts.forEach((d, idx) => {
-        const dCard = document.createElement('div');
-        dCard.className = 'pm-note-card kw-dark';
-        const dLine = document.createElement('div');
-        dLine.className = 'pm-note-bullet';
-        dLine.innerHTML = `${idx + 1}. ${highlightColorfulKeywordsHtml(d)}`;
-        dCard.appendChild(dLine);
-        hostEl.appendChild(dCard);
-        plainLines.push(`${idx + 1}. ${String(d).replace(/\[\[|\]\]/g, '')}`);
-      });
+    const sections = (Array.isArray(notesObj.sections) && notesObj.sections.length)
+      ? notesObj.sections
+      : (Array.isArray(notesObj.bullets) && notesObj.bullets.length
+          ? [{ heading: 'Key Revision Points', icon: '💊', points: notesObj.bullets }]
+          : []);
+    const totalPts = sections.reduce((sum, sec) => sum + ((sec && Array.isArray(sec.points)) ? sec.points.length : 0), 0);
+    const plainLines = [`✨ ${chap} — Revision Notes`, ''];
+    if (notesObj.overview) {
+      plainLines.push(String(notesObj.overview).replace(/\[\[|\]\]/g, ''), '');
     }
 
-    copyBtn.addEventListener('click', () => {
-      const textToCopy = plainLines.join('\n');
-      const done = () => {
-        copyBtn.textContent = '✓ Copied!';
-        setTimeout(() => { copyBtn.textContent = '📋 Copy Notes'; }, 1800);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textToCopy).then(done).catch(() => {
+    // 1. Magazine Hero Banner
+    const banner = document.createElement('div');
+    banner.className = 'pm-nt-banner';
+    const bTop = document.createElement('div');
+    bTop.className = 'pm-nt-banner-top';
+    const badge = document.createElement('span');
+    badge.className = 'pm-nt-badge' + (notesObj.isFallback ? ' offline' : '');
+    badge.textContent = notesObj.isFallback ? '⚡ Offline Smart Notes' : '✨ Topper Magazine Notes';
+    const meta = document.createElement('span');
+    meta.className = 'pm-nt-meta';
+    meta.textContent = `${sections.length} Sections · ${totalPts} Key Points`;
+    bTop.appendChild(badge);
+    bTop.appendChild(meta);
+    banner.appendChild(bTop);
+
+    const bTitle = document.createElement('div');
+    bTitle.className = 'pm-nt-banner-title';
+    bTitle.textContent = chap;
+    banner.appendChild(bTitle);
+
+    if (notesObj.overview) {
+      const ov = document.createElement('div');
+      ov.className = 'pm-nt-overview';
+      ov.innerHTML = highlightColorfulKeywordsHtml(notesObj.overview);
+      banner.appendChild(ov);
+    }
+
+    if (notesObj.isFallback) {
+      const upRow = document.createElement('div');
+      upRow.className = 'pm-nt-upgrade-row';
+      const upHint = document.createElement('span');
+      upHint.className = 'pm-nt-upgrade-hint';
+      upHint.textContent = 'AI quota was busy — structured locally for instant study.';
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'pm-nt-upgrade-btn';
+      upBtn.textContent = '✨ Upgrade with AI';
+      upBtn.addEventListener('click', () => {
+        generateOrShowFinalColorfulNotes(hostEl, upBtn, true);
+      });
+      upRow.appendChild(upHint);
+      upRow.appendChild(upBtn);
+      banner.appendChild(upRow);
+    }
+
+    if (!isInSheet) {
+      const inlineCopy = document.createElement('button');
+      inlineCopy.type = 'button';
+      inlineCopy.className = 'pm-copy-notes-btn';
+      inlineCopy.id = 'pm-btn-copy-lobby-notes';
+      inlineCopy.style.alignSelf = 'flex-start';
+      inlineCopy.textContent = '📋 Copy Notes';
+      inlineCopy.addEventListener('click', () => {
+        const txt = latestNotesPlain;
+        const done = () => {
+          inlineCopy.textContent = '✓ Copied!';
+          setTimeout(() => { inlineCopy.textContent = '📋 Copy Notes'; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = txt; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta); done();
+          });
+        } else {
           const ta = document.createElement('textarea');
-          ta.value = textToCopy; document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
           document.body.removeChild(ta); done();
-        });
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = textToCopy; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta); done();
-      }
+        }
+      });
+      banner.appendChild(inlineCopy);
+    }
+    hostEl.appendChild(banner);
+
+    // 2. Color-Coded Thematic Sections
+    const accents = ['acc-gold', 'acc-cyan', 'acc-emerald', 'acc-violet', 'acc-rose'];
+    sections.forEach((sec, sIdx) => {
+      const pts = (sec && Array.isArray(sec.points)) ? sec.points.filter(Boolean) : [];
+      if (!pts.length) return;
+      const card = document.createElement('div');
+      card.className = 'pm-nt-sec ' + accents[sIdx % accents.length];
+      const hd = document.createElement('div');
+      hd.className = 'pm-nt-sec-hd';
+      const title = document.createElement('div');
+      title.className = 'pm-nt-sec-title';
+      title.textContent = `${sec.icon || '💊'} ${sanitizeForSpokenContext(sec.heading || 'Key Concepts')}`;
+      const cnt = document.createElement('span');
+      cnt.className = 'pm-nt-sec-cnt';
+      cnt.textContent = `${pts.length}`;
+      hd.appendChild(title);
+      hd.appendChild(cnt);
+      card.appendChild(hd);
+
+      const list = document.createElement('div');
+      list.className = 'pm-nt-sec-list';
+      plainLines.push(`## ${sanitizeForSpokenContext(sec.heading || 'Key Concepts')}`);
+      pts.forEach((pt) => {
+        const row = document.createElement('div');
+        row.className = 'pm-nt-item';
+        row.innerHTML = highlightColorfulKeywordsHtml(String(pt));
+        list.appendChild(row);
+        plainLines.push(`• ${String(pt).replace(/\[\[|\]\]/g, '')}`);
+      });
+      plainLines.push('');
+      card.appendChild(list);
+      hostEl.appendChild(card);
     });
+
+    // 3. Dedicated Exam Traps & Confusers
+    if (Array.isArray(notesObj.traps) && notesObj.traps.length) {
+      const c = document.createElement('div');
+      c.className = 'pm-nt-callout trap';
+      c.innerHTML = '<div class="pm-nt-callout-hd">⚠️ Exam Traps &amp; Confusers</div>';
+      plainLines.push('⚠️ Exam Traps & Confusers:');
+      notesObj.traps.forEach((t) => {
+        const row = document.createElement('div');
+        row.className = 'pm-nt-item';
+        row.innerHTML = highlightColorfulKeywordsHtml(String(t));
+        c.appendChild(row);
+        plainLines.push(`• ${String(t).replace(/\[\[|\]\]/g, '')}`);
+      });
+      plainLines.push('');
+      hostEl.appendChild(c);
+    }
+
+    // 4. Memory Hooks & Mnemonics
+    if (Array.isArray(notesObj.hooks) && notesObj.hooks.length) {
+      const c = document.createElement('div');
+      c.className = 'pm-nt-callout hook';
+      c.innerHTML = '<div class="pm-nt-callout-hd">🧠 Memory Hooks &amp; Shortcuts</div>';
+      plainLines.push('🧠 Memory Hooks & Shortcuts:');
+      notesObj.hooks.forEach((h) => {
+        const row = document.createElement('div');
+        row.className = 'pm-nt-item';
+        row.innerHTML = highlightColorfulKeywordsHtml(String(h));
+        c.appendChild(row);
+        plainLines.push(`• ${String(h).replace(/\[\[|\]\]/g, '')}`);
+      });
+      plainLines.push('');
+      hostEl.appendChild(c);
+    }
+
+    // 5. User Asked Doubts & Add-Ons
+    if (Array.isArray(notesObj.doubts) && notesObj.doubts.length) {
+      const c = document.createElement('div');
+      c.className = 'pm-nt-callout doubt';
+      c.innerHTML = `<div class="pm-nt-callout-hd">💬 Your Asked Doubts &amp; Add-Ons (${notesObj.doubts.length})</div>`;
+      plainLines.push('💬 Your Asked Doubts & Add-Ons:');
+      notesObj.doubts.forEach((d, idx) => {
+        const row = document.createElement('div');
+        row.className = 'pm-nt-item';
+        row.innerHTML = `${idx + 1}. ${highlightColorfulKeywordsHtml(String(d))}`;
+        c.appendChild(row);
+        plainLines.push(`${idx + 1}. ${String(d).replace(/\[\[|\]\]/g, '')}`);
+      });
+      plainLines.push('');
+      hostEl.appendChild(c);
+    }
+
+    latestNotesPlain = plainLines.join('\n').trim();
   }
 
-  async function generateOrShowFinalColorfulNotes(targetEl, triggerBtn) {
+  async function generateOrShowFinalColorfulNotes(targetEl, triggerBtn, forceRegen = false) {
     const isStageSheet = (!targetEl || targetEl === notesDrawerEl || targetEl === notesSheetBodyEl);
     const hostEl = isStageSheet ? (notesSheetBodyEl || notesDrawerEl) : targetEl;
     if (!hostEl || !activeCtx) return;
+    const chapTitle = sanitizeForSpokenContext(activeCtx.chapterTitle || 'Study Notes');
     if (isStageSheet && notesSheetEl) {
-      if (notesSheetTitleEl) notesSheetTitleEl.textContent = `✨ ${sanitizeForSpokenContext(activeCtx.chapterTitle || 'Study Notes')}`;
+      if (notesSheetTitleEl) notesSheetTitleEl.textContent = `✨ ${chapTitle}`;
       if (btnSaveNotes) {
         const alreadySaved = Boolean(episodeMem && episodeMem.hasSavedNotes);
         btnSaveNotes.classList.toggle('saved', alreadySaved);
-        btnSaveNotes.textContent = alreadySaved ? '✓ Saved' : '🔖 Save Notes';
+        btnSaveNotes.textContent = alreadySaved ? '✓ Saved' : '🔖 Save';
       }
       setNotesDrawerOpen(true);
     }
-    const cached = getCachedAiNotes(activeCtx);
-    if (cached) {
-      latestNotesObj = cached;
-      renderAiColorfulKeywordNotes(cached, hostEl);
-      if (!isStageSheet) hostEl.classList.add('open');
-      return;
+    if (!forceRegen) {
+      const cached = getCachedAiNotes(activeCtx);
+      if (cached) {
+        latestNotesObj = cached;
+        renderAiColorfulKeywordNotes(cached, hostEl);
+        if (!isStageSheet) hostEl.classList.add('open');
+        return;
+      }
     }
 
-    if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.innerHTML = '<span>⏳ Creating Notes...</span>'; }
-    hostEl.innerHTML = '<div class="pm-note-card kw-dark"><div class="pm-note-bullet">✨ Generating bilingual colorful study notes...</div></div>';
+    isGeneratingNotes = true;
+    if (isMinimized && miniTextEl) miniTextEl.textContent = 'NOTES...';
+    if (btnSheetRegen) btnSheetRegen.disabled = true;
+    if (triggerBtn && triggerBtn !== btnSheetRegen) {
+      triggerBtn.disabled = true;
+      triggerBtn.innerHTML = '<span>⏳ Creating Notes...</span>';
+    }
+    renderAnimatedNotesLoader(hostEl, chapTitle);
     if (!isStageSheet) hostEl.classList.add('open');
 
     const doubts = userSessionDoubts.length
@@ -32896,18 +33418,28 @@ body.theme-night .pm-chat-pod-btn {
 
     let notesObj = null;
     if (window.__titanBatchApi && typeof window.__titanBatchApi.callText === 'function') {
-      const sysN = `तुम एक बेहद साफ़-सुथरे, हाई-यील्ड रिवीज़न नोट्स लेखक हो।
-नियम:
-1. सामान्य व्याख्या, नियम और जोड़ने वाले शब्द सरल, स्पष्ट हिंदी में लिखो (कोई कहानी या फालतू क्लटर नहीं)।
-2. हर तकनीकी शब्द, [[IP/BP/USP]], [[Bioavailability]], [[First-Pass Metabolism]], फ़ॉर्मूला, वैज्ञानिक नाम और सटीक मान अंग्रेज़ी में रखकर [[...]] डबल ब्रैकेट में लिखो ताकि वे रंगीन चिप्स की तरह चमकें!
-3. अगर यूज़र ने सेशन में कोई Doubt पूछा हो, तो उसका सटीक उत्तर "doubts" में शामिल करो।
+      const sysN = `तुम भारत के सर्वश्रेष्ठ GPAT / NIPER / Drug Inspector / Pharmacist टॉपर रिवीज़न नोट्स लेखक हो। तुम्हारा काम किसी भी फार्मेसी विषय को एक अल्ट्रा-क्लियर, रंगीन, मैगज़ीन-स्टाइल "Topper Revision Sheet" में बदलना है।
+सख्त नियम:
+1. कभी भी हर पॉइंट के आगे एक ही चैप्टर का नाम मत दोहराओ।
+2. सभी तथ्यों को 3 से 6 तार्किक विषय-आधारित अध्यायों ("sections") में बाँटो (जैसे: Drug Classification, Mechanism of Action, Pharmacokinetics & Dose, Side Effects / Antidotes, IP/BP Standards & Schedules)।
+3. हर पॉइंट पूरा, अर्थपूर्ण और 1-लाइन रिवीज़न लायक हो — सरल हिंदी में व्याख्या + हर ड्रग का नाम, रिसेप्टर, एंज़ाइम, शेड्यूल, फ़ॉर्मूला या सटीक मान को [[...]] डबल ब्रैकेट में लिखो ताकि वह रंगीन चिप की तरह चमके।
+4. "overview": पूरे टॉपिक का 1-2 लाइन का हाई-यील्ड सारांश।
+5. "traps": 2 से 4 ऐसे पॉइंट जहाँ छात्र GPAT/Pharmacist परीक्षा में अक्सर कन्फ्यूज़ होते हैं या नेगेटिव मार्किंग करवाते हैं।
+6. "hooks": 2 से 3 आसान याद रखने के ट्रिक्स/निमोनिक्स।
+7. "doubts": अगर यूज़र ने सेशन में कोई Doubt पूछा हो, तो उसका सटीक उत्तर शामिल करो (वरना खाली array [])।
 केवल STRICT JSON लौटाओ:
-{"title":"Short Topic Title","bullets":["सामान्य हिंदी वाक्य में [[Technical Term]] या [[Formula/Value]] ..."],"doubts":["... [[Key Answer]] ..."]}`;
-      const bodyN = `Topic: ${activeCtx.chapterTitle}
-Key Points Covered:
-${activeCtx.items.map(it => `- ${it.topic}: ${it.ans || it.qText}`).join('\n')}
-${doubts.length ? 'Doubts Asked:\n' + doubts.map(d => '- ' + d).join('\n') : ''}
-${tail.length ? 'Conversation Highlights:\n' + tail.slice(-8).map(t => t.who + ': ' + t.text).join('\n') : ''}
+{"title":"Short Topic Title","overview":"1-2 line crisp overview with [[Key Drug/Term]]","sections":[{"heading":"Logical Sub-Topic","icon":"💊","points":["स्पष्ट हिंदी तथ्य जिसमें [[Drug/Mechanism]] या [[Exact Value]] हाईलाइट हो"]}],"traps":["सावधानी: [[Drug A]] और [[Drug B]] में अंतर..."],"hooks":["ट्रिक: [[Mnemonic]] = ..."],"doubts":[]}`;
+      const compactItems = activeCtx.items.slice(0, 60).map((it, i) => {
+        const q = sanitizeForSpokenContext(it.qText || it.topic || '').slice(0, 140);
+        const a = sanitizeForSpokenContext(it.ans || '').slice(0, 100);
+        const e = sanitizeForSpokenContext(it.exp || '').slice(0, 120);
+        return `${i + 1}. ${q}${a ? ' => ' + a : ''}${e ? ' (' + e + ')' : ''}`;
+      }).join('\n');
+      const bodyN = `Chapter: ${activeCtx.chapterTitle}
+Covered Pharmacy Exam Points (${activeCtx.items.length} total):
+${compactItems}
+${doubts.length ? 'User Doubts Asked:\n' + doubts.map(d => '- ' + d).join('\n') : ''}
+${tail.length ? 'Recent Podcast Highlights:\n' + tail.slice(-6).map(t => t.who + ': ' + t.text).join('\n') : ''}
 Return STRICT JSON only.`;
       try {
         const raw = await window.__titanBatchApi.callText([{ text: bodyN }], sysN, [], { temperature: 0.25, maxOutputTokens: 4096, thinkingLevel: 'low' });
@@ -32917,31 +33449,35 @@ Return STRICT JSON only.`;
         const a = txt.indexOf('{'), b = txt.lastIndexOf('}');
         if (a !== -1 && b > a) txt = txt.slice(a, b + 1);
         const p = JSON.parse(txt.replace(/,\s*([}\]])/g, '$1'));
-        if (p && Array.isArray(p.bullets) && p.bullets.length) notesObj = p;
+        if (p && ((Array.isArray(p.sections) && p.sections.length) || (Array.isArray(p.bullets) && p.bullets.length))) {
+          p.isFallback = false;
+          notesObj = p;
+        }
       } catch (_) {}
     }
 
     if (!notesObj) {
-      notesObj = {
-        title: activeCtx.chapterTitle,
-        bullets: activeCtx.items.map(it => {
-          const t = sanitizeForSpokenContext(it.topic);
-          const a = sanitizeForSpokenContext(it.ans || it.qText || '');
-          return a && a !== t ? `[[${t}]]: ${a}` : `[[${t}]]`;
-        }),
-        doubts: doubts.slice()
-      };
+      notesObj = buildSmartOfflineNotesFallback(activeCtx, doubts);
+    } else {
+      try {
+        const nk = MEM_PREFIX + 'ainotes_v3::' + activeCtx.memKey;
+        const payload = JSON.stringify(notesObj);
+        if (typeof safeSetStorage === 'function') safeSetStorage(nk, payload);
+        else localStorage.setItem(nk, payload);
+      } catch (_) {}
     }
 
-    try {
-      const nk = MEM_PREFIX + 'ainotes_v2::' + activeCtx.memKey;
-      const payload = JSON.stringify(notesObj);
-      if (typeof safeSetStorage === 'function') safeSetStorage(nk, payload);
-      else localStorage.setItem(nk, payload);
-    } catch (_) {}
-
+    isGeneratingNotes = false;
     renderAiColorfulKeywordNotes(notesObj, hostEl);
-    if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.innerHTML = (triggerBtn === btnGenFinalNotes) ? '✨ Notes' : '<span>✨ View Colorful Notes</span>'; }
+    if (isMinimized && miniTextEl) {
+      miniTextEl.textContent = 'NOTES ✓';
+      if (typeof wakeMiniPillFromGhost === 'function') wakeMiniPillFromGhost();
+    }
+    if (btnSheetRegen) btnSheetRegen.disabled = false;
+    if (triggerBtn && triggerBtn !== btnSheetRegen) {
+      triggerBtn.disabled = false;
+      triggerBtn.innerHTML = (triggerBtn === btnGenFinalNotes) ? '✨ Notes' : '<span>✨ View Colorful Notes</span>';
+    }
   }
 
   if (btnPause) {
@@ -32960,25 +33496,51 @@ Return STRICT JSON only.`;
 
   if (btnSheetClose) {
     btnSheetClose.addEventListener('click', () => {
+      stopNotesLoaderAnim();
       setNotesDrawerOpen(false);
       if (btnGenFinalNotes) btnGenFinalNotes.textContent = '✨ Notes';
+    });
+  }
+  if (btnSheetMin) {
+    btnSheetMin.addEventListener('click', () => {
+      minimizePodcastMehfil();
+      if (isGeneratingNotes && miniTextEl) miniTextEl.textContent = 'NOTES...';
+    });
+  }
+  if (btnSheetRegen) {
+    btnSheetRegen.addEventListener('click', () => {
+      if (!activeCtx || isGeneratingNotes) return;
+      generateOrShowFinalColorfulNotes(notesSheetBodyEl, btnSheetRegen, true);
     });
   }
   if (btnSheetCopy) {
     btnSheetCopy.addEventListener('click', () => {
       if (!latestNotesPlain) return;
-      navigator.clipboard?.writeText(latestNotesPlain).then(() => {
+      const done = () => {
         btnSheetCopy.textContent = '✓ Copied';
         setTimeout(() => { btnSheetCopy.textContent = '📋 Copy'; }, 1600);
-      }).catch(() => {});
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(latestNotesPlain).then(done).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = latestNotesPlain; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta); done();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = latestNotesPlain; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta); done();
+      }
     });
   }
   if (btnSaveNotes) {
     btnSaveNotes.addEventListener('click', () => {
       if (!activeCtx || !latestNotesObj) return;
       try {
-        const nk = MEM_PREFIX + 'ainotes_v2::' + activeCtx.memKey;
-        const val = JSON.stringify(latestNotesObj);
+        const nk = MEM_PREFIX + 'ainotes_v3::' + activeCtx.memKey;
+        const val = JSON.stringify(Object.assign({}, latestNotesObj, { userSaved: true }));
         if (typeof safeSetStorage === 'function') safeSetStorage(nk, val);
         else localStorage.setItem(nk, val);
       } catch (_) {}
@@ -33059,6 +33621,7 @@ Return STRICT JSON only.`;
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
       MEM_PREFIX + 'script_v6::' + id,
+      MEM_PREFIX + 'ainotes_v3::' + id,
       MEM_PREFIX + 'ainotes_v2::' + id
     ].forEach(k => {
       try {
@@ -33188,7 +33751,7 @@ Return STRICT JSON only.`;
           episodeMem = loadEpisodeMemory(activeCtx);
           setHistoryOpen(false);
           if (btnLobbyNotes) btnLobbyNotes.classList.remove('hidden');
-          generateOrShowFinalColorfulNotes(lobbyNotesDrawerEl, btnLobbyNotes);
+          generateOrShowFinalColorfulNotes(notesSheetBodyEl, btnLobbyNotes);
         };
         acts.appendChild(nBtn);
       }
@@ -33268,8 +33831,12 @@ Return STRICT JSON only.`;
         miniPillEl.style.top = Math.max(8, Math.min(maxY, curT)) + 'px';
       }
       if (miniTextEl) {
-        const lbl = (liveText && liveText.textContent) ? liveText.textContent : 'LIVE';
-        miniTextEl.textContent = lbl.slice(0, 7);
+        if (isGeneratingNotes) {
+          miniTextEl.textContent = 'NOTES...';
+        } else {
+          const lbl = (liveText && liveText.textContent) ? liveText.textContent : 'LIVE';
+          miniTextEl.textContent = lbl.slice(0, 7);
+        }
       }
     }
   }
@@ -33730,9 +34297,7 @@ Return STRICT JSON only.`;
   // =========================================================================
   // PERMANENT INDEXEDDB AUDIO VAULT (MULTI-DAY OFFLINE LIBRARY & 0-API REPLAY)
   // =========================================================================
-  const PM_AUDIO_DB_NAME = MEM_PREFIX.includes('pharma')
-    ? 'titan_pharma_pm_audio_vault_v1'
-    : 'titan_civil_pm_audio_vault_v1';
+  const PM_AUDIO_DB_NAME = 'titan_pharma_pm_audio_vault_v1';
   const PM_AUDIO_STORE = 'segments';
   let pmAudioDbPromise = null;
 
@@ -35245,6 +35810,7 @@ ${closingNote}
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v6::' + activeCtx.memKey,
+        MEM_PREFIX + 'ainotes_v3::' + activeCtx.memKey,
         MEM_PREFIX + 'ainotes_v2::' + activeCtx.memKey
       ];
       try {
