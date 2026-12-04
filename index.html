@@ -29394,18 +29394,19 @@ body.theme-night .pm-chat-pod-btn {
 .pm-history-panel.open { display: flex; }
 .pm-hist-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 10px;
   padding: 10px 12px;
   border-radius: 13px;
   background: rgba(15, 23, 42, 0.78);
   border: 1px solid rgba(148, 163, 184, 0.18);
 }
-.pm-hist-info { min-width: 0; flex: 1; }
+.pm-hist-info { min-width: 155px; flex: 1 1 155px; }
 .pm-hist-title { font-size: 12.5px; font-weight: 800; color: #F8FAFC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pm-hist-meta { font-size: 11px; color: rgba(203, 213, 225, 0.72); margin-top: 2px; }
-.pm-hist-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.pm-hist-actions { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; align-items: center; }
 .pm-hist-btn {
   appearance: none; border: 1px solid rgba(255,255,255,0.16);
   background: rgba(30, 41, 59, 0.85); color: #E2E8F0;
@@ -33051,12 +33052,21 @@ Return STRICT JSON only.`;
   function deletePodcastHistoryItem(id) {
     const hist = loadPodcastHistory().filter(x => x.id !== id);
     savePodcastHistory(hist);
-    [id, MEM_PREFIX + 'script_v6::' + id, MEM_PREFIX + 'ainotes_v2::' + id].forEach(k => {
+    [
+      id,
+      MEM_PREFIX + 'script_v14::' + id,
+      MEM_PREFIX + 'script_partial_v14::' + id,
+      MEM_PREFIX + 'script_v13::' + id,
+      MEM_PREFIX + 'script_partial_v13::' + id,
+      MEM_PREFIX + 'script_v6::' + id,
+      MEM_PREFIX + 'ainotes_v2::' + id
+    ].forEach(k => {
       try {
         if (typeof safeRemoveStorage === 'function') safeRemoveStorage(k);
         else localStorage.removeItem(k);
       } catch (_) {}
     });
+    pmVaultDeleteEpisode(id);
     renderHistoryPanel();
   }
   function setHistoryOpen(open) {
@@ -33129,6 +33139,25 @@ Return STRICT JSON only.`;
         connectDualLiveSessions(0, false);
       };
       acts.appendChild(playBtn);
+      const wavHistBtn = document.createElement('button');
+      wavHistBtn.type = 'button';
+      wavHistBtn.className = 'pm-hist-btn hidden';
+      wavHistBtn.style.background = 'rgba(16,185,129,0.16)';
+      wavHistBtn.style.color = '#6ee7b7';
+      wavHistBtn.style.borderColor = 'rgba(52,211,153,0.4)';
+      wavHistBtn.textContent = '⬇ WAV';
+      wavHistBtn.title = 'Download saved offline 24kHz WAV audio (0 API)';
+      wavHistBtn.onclick = () => downloadEpisodeWavFromVault(item.id, item.title);
+      acts.appendChild(wavHistBtn);
+      pmVaultCountEpisodeSegments(item.id).then((cnt) => {
+        if (cnt > 0) {
+          wavHistBtn.classList.remove('hidden');
+          const metaEl = info.querySelector('.pm-hist-meta');
+          if (metaEl && !metaEl.textContent.includes('Offline Ready')) {
+            metaEl.textContent += ' · 🔊 Offline Ready';
+          }
+        }
+      }).catch(() => {});
       if (item.hasSavedNotes && item.ctxSnapshot) {
         const nBtn = document.createElement('button');
         nBtn.type = 'button';
@@ -33699,17 +33728,250 @@ Return STRICT JSON only.`;
   }
 
   // =========================================================================
+  // PERMANENT INDEXEDDB AUDIO VAULT (MULTI-DAY OFFLINE LIBRARY & 0-API REPLAY)
+  // =========================================================================
+  const PM_AUDIO_DB_NAME = MEM_PREFIX.includes('pharma')
+    ? 'titan_pharma_pm_audio_vault_v1'
+    : 'titan_civil_pm_audio_vault_v1';
+  const PM_AUDIO_STORE = 'segments';
+  let pmAudioDbPromise = null;
+
+  function openPmAudioVaultDb() {
+    if (pmAudioDbPromise) return pmAudioDbPromise;
+    if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+    pmAudioDbPromise = new Promise((resolve) => {
+      try {
+        const req = indexedDB.open(PM_AUDIO_DB_NAME, 1);
+        req.onupgradeneeded = (ev) => {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains(PM_AUDIO_STORE)) {
+            const store = db.createObjectStore(PM_AUDIO_STORE, { keyPath: 'id' });
+            store.createIndex('by_ep', 'memKey', { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => { pmAudioDbPromise = null; resolve(null); };
+      } catch (_) {
+        pmAudioDbPromise = null;
+        resolve(null);
+      }
+    });
+    return pmAudioDbPromise;
+  }
+
+  function resampleAudioBufferTo24kInt16(audioBuf) {
+    const sr = 24000;
+    const ch0 = audioBuf.getChannelData(0);
+    const inSr = audioBuf.sampleRate || sr;
+    let samples = ch0;
+    if (inSr !== sr) {
+      const ratio = inSr / sr;
+      const outLen = Math.max(1, Math.round(ch0.length / ratio));
+      const resampled = new Float32Array(outLen);
+      for (let i = 0; i < outLen; i++) {
+        const pos = i * ratio;
+        const i0 = Math.floor(pos);
+        const i1 = Math.min(ch0.length - 1, i0 + 1);
+        resampled[i] = ch0[i0] + (ch0[i1] - ch0[i0]) * (pos - i0);
+      }
+      samples = resampled;
+    }
+    const pcm16 = new Int16Array(samples.length);
+    for (let i = 0; i < samples.length; i++) {
+      const s = Math.max(-1, Math.min(1, samples[i]));
+      pcm16[i] = s < 0 ? Math.round(s * 0x8000) : Math.round(s * 0x7FFF);
+    }
+    return pcm16;
+  }
+
+  function int16ArrayToAudioBuffer(pcm16Buffer, sr = 24000) {
+    const ctx = ensurePlayCtx();
+    if (!ctx || !pcm16Buffer) return null;
+    const i16 = (pcm16Buffer instanceof Int16Array) ? pcm16Buffer : new Int16Array(pcm16Buffer);
+    if (!i16.length) return null;
+    const f32 = new Float32Array(i16.length);
+    for (let i = 0; i < i16.length; i++) f32[i] = i16[i] / 32768.0;
+    const ab = ctx.createBuffer(1, f32.length, sr);
+    ab.copyToChannel(f32, 0);
+    return ab;
+  }
+
+  function stitchPcm16ChunksToWavBlob(pcm16List, gapSec = 0.22, sr = 24000) {
+    const valid = (pcm16List || []).filter(c => c && c.length > 0);
+    if (!valid.length) return null;
+    const gapSamples = Math.max(0, Math.round(sr * gapSec));
+    let totalSamples = 0;
+    valid.forEach((c, idx) => {
+      totalSamples += c.length;
+      if (idx < valid.length - 1) totalSamples += gapSamples;
+    });
+    const wavBuf = new ArrayBuffer(44 + totalSamples * 2);
+    const v = new DataView(wavBuf);
+    const wStr = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    wStr(0, 'RIFF'); v.setUint32(4, 36 + totalSamples * 2, true); wStr(8, 'WAVE');
+    wStr(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    wStr(36, 'data'); v.setUint32(40, totalSamples * 2, true);
+    const out16 = new Int16Array(wavBuf, 44, totalSamples);
+    let pos = 0;
+    for (let i = 0; i < valid.length; i++) {
+      out16.set(valid[i], pos);
+      pos += valid[i].length;
+      if (i < valid.length - 1) pos += gapSamples;
+    }
+    return new Blob([wavBuf], { type: 'audio/wav' });
+  }
+
+  async function pmVaultSaveSegment(memKey, segIdx, audioBuf) {
+    if (!memKey || !audioBuf || typeof audioBuf.getChannelData !== 'function') return;
+    try {
+      const db = await openPmAudioVaultDb();
+      if (!db) return;
+      const pcm16 = resampleAudioBufferTo24kInt16(audioBuf);
+      await new Promise((resolve) => {
+        const tx = db.transaction(PM_AUDIO_STORE, 'readwrite');
+        tx.objectStore(PM_AUDIO_STORE).put({
+          id: `${memKey}::seg::${segIdx}`,
+          memKey,
+          segIdx,
+          sr: 24000,
+          pcm16: pcm16.buffer,
+          savedAt: Date.now()
+        });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    } catch (_) {}
+  }
+
+  async function pmVaultLoadSegmentBuffer(memKey, segIdx) {
+    if (!memKey) return null;
+    try {
+      const db = await openPmAudioVaultDb();
+      if (!db) return null;
+      const rec = await new Promise((resolve) => {
+        const tx = db.transaction(PM_AUDIO_STORE, 'readonly');
+        const req = tx.objectStore(PM_AUDIO_STORE).get(`${memKey}::seg::${segIdx}`);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+      if (!rec || !rec.pcm16) return null;
+      return int16ArrayToAudioBuffer(rec.pcm16, rec.sr || 24000);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function pmVaultLoadEpisodeRecords(memKey) {
+    if (!memKey) return [];
+    try {
+      const db = await openPmAudioVaultDb();
+      if (!db) return [];
+      const rows = await new Promise((resolve) => {
+        const tx = db.transaction(PM_AUDIO_STORE, 'readonly');
+        const idx = tx.objectStore(PM_AUDIO_STORE).index('by_ep');
+        const req = idx.getAll(IDBKeyRange.only(memKey));
+        req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+        req.onerror = () => resolve([]);
+      });
+      rows.sort((a, b) => (a.segIdx || 0) - (b.segIdx || 0));
+      return rows;
+    } catch (_) {
+      return [];
+    }
+  }
+
+  async function pmVaultCountEpisodeSegments(memKey) {
+    if (!memKey) return 0;
+    try {
+      const db = await openPmAudioVaultDb();
+      if (!db) return 0;
+      return await new Promise((resolve) => {
+        const tx = db.transaction(PM_AUDIO_STORE, 'readonly');
+        const idx = tx.objectStore(PM_AUDIO_STORE).index('by_ep');
+        const req = idx.count(IDBKeyRange.only(memKey));
+        req.onsuccess = () => resolve(Number(req.result) || 0);
+        req.onerror = () => resolve(0);
+      });
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  async function pmVaultDeleteEpisode(memKey) {
+    if (!memKey) return;
+    try {
+      const db = await openPmAudioVaultDb();
+      if (!db) return;
+      await new Promise((resolve) => {
+        const tx = db.transaction(PM_AUDIO_STORE, 'readwrite');
+        const store = tx.objectStore(PM_AUDIO_STORE);
+        const idx = store.index('by_ep');
+        const req = idx.openKeyCursor(IDBKeyRange.only(memKey));
+        req.onsuccess = (ev) => {
+          const cur = ev.target.result;
+          if (cur) { store.delete(cur.primaryKey); cur.continue(); }
+        };
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    } catch (_) {}
+  }
+
+  async function downloadEpisodeWavFromVault(memKey, titleStr) {
+    if (!memKey) return;
+    try {
+      const rows = await pmVaultLoadEpisodeRecords(memKey);
+      if (!rows.length) {
+        if (typeof showToast === 'function') showToast('No offline audio saved for this episode yet.');
+        return;
+      }
+      const chunks = rows.map(r => new Int16Array(r.pcm16));
+      const wavBlob = stitchPcm16ChunksToWavBlob(chunks, 0.22, 24000);
+      if (!wavBlob) return;
+      const safeName = String(titleStr || 'Podcast_Mehfil').replace(/[^a-zA-Z0-9\u0900-\u097F]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'Podcast_Mehfil';
+      const url = URL.createObjectURL(wavBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${safeName}_Podcast_Mehfil.wav`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (_) {} }, 1800);
+      if (typeof showToast === 'function') showToast('Clean 24kHz WAV downloaded! Save to Google Drive anytime.');
+    } catch (_) {
+      if (typeof showToast === 'function') showToast('Could not export WAV audio.');
+    }
+  }
+
+  // =========================================================================
   // 100% CLIENT-SIDE WAV EPISODE STITCHER & DOWNLOAD ENGINE (ZERO-SERVER)
   // =========================================================================
   function stitchAudioBuffersToWavBlob(buffers, gapSec = 0.22) {
     const valid = (buffers || []).filter(b => b && typeof b.getChannelData === 'function' && b.length > 0);
     if (!valid.length) return null;
-    const sr = valid[0].sampleRate || 24000;
+    // Uniform 24kHz mono target: prevents 2x chipmunk / 0.5x slow-mo when mixing 48kHz decoded WAV/MP3 with 24kHz raw PCM!
+    const sr = 24000;
+    const resampledChunks = valid.map((b) => {
+      const ch0 = b.getChannelData(0);
+      const inSr = b.sampleRate || sr;
+      if (inSr === sr) return ch0;
+      const ratio = inSr / sr;
+      const outLen = Math.max(1, Math.round(ch0.length / ratio));
+      const out = new Float32Array(outLen);
+      for (let i = 0; i < outLen; i++) {
+        const pos = i * ratio;
+        const i0 = Math.floor(pos);
+        const i1 = Math.min(ch0.length - 1, i0 + 1);
+        const frac = pos - i0;
+        out[i] = ch0[i0] + (ch0[i1] - ch0[i0]) * frac;
+      }
+      return out;
+    });
     const gapSamples = Math.max(0, Math.round(sr * gapSec));
     let totalSamples = 0;
-    valid.forEach((b, idx) => {
-      totalSamples += b.length;
-      if (idx < valid.length - 1) totalSamples += gapSamples;
+    resampledChunks.forEach((ch, idx) => {
+      totalSamples += ch.length;
+      if (idx < resampledChunks.length - 1) totalSamples += gapSamples;
     });
     const wavBuf = new ArrayBuffer(44 + totalSamples * 2);
     const v = new DataView(wavBuf);
@@ -33720,13 +33982,13 @@ Return STRICT JSON only.`;
     wStr(36, 'data'); v.setUint32(40, totalSamples * 2, true);
 
     let off = 44;
-    for (let bIdx = 0; bIdx < valid.length; bIdx++) {
-      const ch0 = valid[bIdx].getChannelData(0);
+    for (let bIdx = 0; bIdx < resampledChunks.length; bIdx++) {
+      const ch0 = resampledChunks[bIdx];
       for (let i = 0; i < ch0.length; i++, off += 2) {
         const s = Math.max(-1, Math.min(1, ch0[i]));
         v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
       }
-      if (bIdx < valid.length - 1) {
+      if (bIdx < resampledChunks.length - 1) {
         off += gapSamples * 2; // ArrayBuffer is zero-initialized -> clean breath gap
       }
     }
@@ -33748,10 +34010,21 @@ Return STRICT JSON only.`;
     const errWavBtn = document.getElementById('pm-btn-err-save-wav');
     const errWavLbl = document.getElementById('pm-btn-err-save-wav-label');
     if (!errWavBtn) return;
-    const readyCount = episodeDecodedAudioMap ? episodeDecodedAudioMap.size : 0;
-    errWavBtn.classList.toggle('hidden', readyCount < 1);
-    if (errWavLbl && readyCount >= 1) {
-      errWavLbl.textContent = 'Download Audio';
+    const memCount = episodeDecodedAudioMap ? episodeDecodedAudioMap.size : 0;
+    if (memCount >= 1) {
+      errWavBtn.classList.remove('hidden');
+      if (errWavLbl) errWavLbl.textContent = 'Download Audio';
+      return;
+    }
+    errWavBtn.classList.add('hidden');
+    const epKey = (activeCtx && activeCtx.memKey) ? activeCtx.memKey : '';
+    if (epKey) {
+      pmVaultCountEpisodeSegments(epKey).then((cnt) => {
+        if (cnt >= 1 && errWavBtn) {
+          errWavBtn.classList.remove('hidden');
+          if (errWavLbl) errWavLbl.textContent = 'Download Audio';
+        }
+      }).catch(() => {});
     }
   }
 
@@ -33767,17 +34040,29 @@ Return STRICT JSON only.`;
 
     try {
       setDownloadBtnVisual(true, 'Saving...');
+      // STRICT ZERO-API MULTI-DAY PURE EPISODE EXPORT: Merge IndexedDB Vault + in-memory decoded segments (0% doubts, 0 extra API calls!)
+      const epKey = (activeCtx && activeCtx.memKey) ? activeCtx.memKey : '';
+      const vaultByIdx = new Map();
+      if (epKey) {
+        const savedRows = await pmVaultLoadEpisodeRecords(epKey);
+        savedRows.forEach(r => { if (r && r.pcm16) vaultByIdx.set(Number(r.segIdx), new Int16Array(r.pcm16)); });
+      }
+      const orderedPcm16 = [];
       for (let i = 0; i < total; i++) {
-        const buf = episodeDecodedAudioMap.get(i) || null;
-        if (buf) orderedBufs.push(buf);
+        const memBuf = episodeDecodedAudioMap.get(i) || null;
+        if (memBuf) orderedPcm16.push(resampleAudioBufferTo24kInt16(memBuf));
+        else if (vaultByIdx.has(i)) orderedPcm16.push(vaultByIdx.get(i));
+      }
+      if (!orderedPcm16.length && vaultByIdx.size > 0) {
+        Array.from(vaultByIdx.keys()).sort((a, b) => a - b).forEach(k => orderedPcm16.push(vaultByIdx.get(k)));
       }
 
-      if (!orderedBufs.length) {
+      if (!orderedPcm16.length) {
         if (typeof showToast === 'function') showToast('No decoded audio ready yet — listen to the episode first.');
         return;
       }
 
-      const wavBlob = stitchAudioBuffersToWavBlob(orderedBufs, 0.22);
+      const wavBlob = stitchPcm16ChunksToWavBlob(orderedPcm16, 0.22, 24000);
       if (!wavBlob) return;
       const rawTitle = (activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle : 'Podcast_Mehfil';
       const safeName = rawTitle.replace(/[^a-zA-Z0-9ऀ-ॿ]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'Podcast_Mehfil';
@@ -34485,6 +34770,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         if (cnt > 1) t = t.replace(leadClichés, '').trim() || t;
       }
       t = t.replace(/\s+/g, ' ').trim();
+      // Remove identical-word 'X यानी X' / 'X मतलब X' echoes
+      t = t.replace(/\b([A-Za-z][A-Za-z0-9-]{2,})\s*(?:यानी|मतलब|या)\s*\1\b/gi, '$1');
+      t = t.replace(/([\u0900-\u097F]{3,})\s*(?:यानी|मतलब|या)\s*\1/g, '$1');
+      t = t.replace(/\s+/g, ' ').trim();
       return { s: row.s, t: t || row.t, c: row.c, e: row.e || '' };
     });
   }
@@ -34616,7 +34905,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 1. शून्य अंग्रेज़ी वाक्य, शून्य भारी जार्गन और 100% सरल बोलचाल की हिंदी:
    - गुरु या सोना कभी भी अंग्रेज़ी वाक्य या 3+ अंग्रेज़ी शब्दों का phrase मत बोलें। हर संवाद कम से कम 90% रोज़मर्रा की सीधी बोलचाल वाली देवनागरी हिंदी में हो।
    - कठिन किताबी संस्कृत-निष्ठ शब्द (अन्वेषण, प्रत्यास्थता, अवधारणा, विश्लेषण, प्रतिस्थापन, अभिलाक्षणिक, समीकरण) और भारी अंग्रेज़ी शब्द (phenomenon, distribution, equilibrium, mechanism, classification, characteristics, consequently, fundamental) सख़्त मना हैं — इनकी जगह सीधी रोज़मर्रा की हिंदी बोलो।
-   - "पहले असली ज़िंदगी की समझ, बाद में नाम" + द्विभाषी Exam Term नियम: हर नई बात को पहले बिना किसी तकनीकी नाम के उस विषय से सच में जुड़ने वाले किसी बिल्कुल ताज़ा, अनोखे रोज़मर्रा के भारतीय अनुभव से सरल हिंदी में समझाओ। जब बात शीशे की तरह साफ़ हो जाए, तब उसका हिंदी अर्थ बताने के साथ-साथ उसका असली अंग्रेज़ी Exam Technical Term / Drug Name / Pharmacopoeia Standard भी एक बार स्पष्ट बोलो (जैसे 'जिसे एग्जाम में First-Pass Metabolism कहते हैं', या 'Bioavailability', 'Half-Life (t½)', 'Schedule H', 'IP/USP') ताकि English-medium GPAT/NIPER/Pharmacist पेपर में भी शब्द तुरंत पहचान में आ जाए — ध्यान रहे: पूरा अंग्रेज़ी वाक्य कभी मत बोलना, केवल असली exam technical term ही अंग्रेज़ी में बोलो।
+   - "पहले असली ज़िंदगी की समझ, बाद में नाम" + द्विभाषी Exam Term नियम: हर नई बात को पहले बिना किसी तकनीकी नाम के उस विषय से सच में जुड़ने वाले किसी बिल्कुल ताज़ा, अनोखे रोज़मर्रा के भारतीय अनुभव से सरल हिंदी में समझाओ। जब बात शीशे की तरह साफ़ हो जाए, तब उसका हिंदी अर्थ बताने के साथ-साथ उसका असली अंग्रेज़ी Exam Technical Term / Drug Name / Pharmacopoeia Standard भी एक बार स्पष्ट बोलो (जैसे 'जिसे एग्जाम में First-Pass Metabolism कहते हैं', या 'Bioavailability', 'Half-Life (t½)', 'Schedule H', 'IP/USP') ताकि English-medium GPAT/NIPER/Pharmacist पेपर में भी शब्द तुरंत पहचान में आ जाए — ध्यान रहे: पूरा अंग्रेज़ी वाक्य कभी मत बोलना, केवल असली exam technical term ही अंग्रेज़ी में बोलो। ⚠️ शून्य Same-Sound Echo नियम: अगर किसी दवा, वैज्ञानिक, शहर या नाम का हिंदी और अंग्रेज़ी उच्चारण एक जैसा हो (जैसे पेरासिटामोल / Paracetamol, एस्पिरिन / Aspirin, इंसुलिन / Insulin, ग्लूकोज़ / Glucose), तो कभी 'X यानी X' या 'अंग्रेज़ी में X' कहकर दो बार मत दोहराना — उसे केवल एक ही बार बोलो! अंग्रेज़ी नाम सिर्फ़ तभी जोड़ो जब हिंदी और अंग्रेज़ी शब्द सचमुच अलग हों।
    - शून्य मेटा-बयान: कभी भी "8वीं का बच्चा", "टपरी वाले चाचा", "खान सर", "Zero to Emperor", या किसी परीक्षा के बारे में चिल्लाकर मत बोलो।
 2. शून्य तकिया कलाम, शून्य दोहराव और हर बार बिल्कुल ताज़ा मिसाल (सबसे सख़्त बैन!):
    - एक ही उदाहरण, एक ही सेटिंग, या एक ही शुरुआत वाला वाक्य पूरे एपिसोड में दोबारा कभी मत दोहराओ! हर कॉन्सेप्ट के लिए उस टॉपिक के हिसाब से बिल्कुल नई, मौलिक और सटीक मिसाल खुद गढ़ो।
@@ -34964,6 +35253,7 @@ ${closingNote}
           else localStorage.removeItem(k);
         });
       } catch (_) {}
+      pmVaultDeleteEpisode(activeCtx.memKey);
     }
     masterScript = [];
     scriptCursor = 0;
@@ -35414,11 +35704,20 @@ ${closingNote}
   function prefetchSegmentAudio(segIdx, myGen, bgRetryCount) {
     if (segIdx < 0 || segIdx >= masterSegments.length) return null;
     if (segmentAudioCache.has(segIdx)) return segmentAudioCache.get(segIdx);
-    const apiKey = getApiKeySafe();
-    if (!apiKey) return null;
     const attempt = bgRetryCount || 0;
     const seg = masterSegments[segIdx];
-    const p = synthesizeMultiSpeakerTts(seg.turns, apiKey, myGen).catch((err) => {
+    const epKey = (activeCtx && activeCtx.memKey) ? activeCtx.memKey : '';
+    const p = (async () => {
+      if (epKey) {
+        const savedBuf = await pmVaultLoadSegmentBuffer(epKey, segIdx);
+        if (savedBuf) return savedBuf;
+      }
+      const apiKey = getApiKeySafe();
+      if (!apiKey) throw new Error('No API key');
+      const freshBuf = await synthesizeMultiSpeakerTts(seg.turns, apiKey, myGen);
+      if (freshBuf && epKey) pmVaultSaveSegment(epKey, segIdx, freshBuf);
+      return freshBuf;
+    })().catch((err) => {
       segmentAudioCache.delete(segIdx);
       if (myGen === sessionGen && !isPausedForDoubt && !(err && err.isDailyQuota) && attempt < 2 && segIdx > segmentCursor) {
         const retryWait = (err && err.isRateLimit) ? (1400 * (attempt + 1)) : (700 * (attempt + 1));
@@ -35713,7 +36012,10 @@ ${closingNote}
     }
 
     if (myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) return;
-    if (audioBuf) episodeDecodedAudioMap.set(segIdx, audioBuf);
+    if (audioBuf) {
+      episodeDecodedAudioMap.set(segIdx, audioBuf);
+      if (activeCtx && activeCtx.memKey) pmVaultSaveSegment(activeCtx.memKey, segIdx, audioBuf);
+    }
 
     if (stateConnected && stateConnected.classList.contains('hidden')) {
       setUiState('connected');
@@ -36307,7 +36609,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v6::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v14::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
