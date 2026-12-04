@@ -29760,31 +29760,75 @@ body.theme-night .pm-chat-pod-btn {
 .pm-deck-timeline {
   width: 100%;
   display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 12px 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.76) 0%, rgba(11, 18, 34, 0.88) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 18px rgba(2, 6, 23, 0.35);
+}
+.pm-tl-meta {
+  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 11px;
-  border-radius: 12px;
-  background: rgba(15, 23, 42, 0.62);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.pm-tl-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .pm-deck-timeline .pm-journey-rail {
-  flex: 1;
-  width: auto !important;
-  height: 5px;
+  width: 100% !important;
+  height: 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: visible;
+  position: relative;
+}
+.pm-deck-timeline .pm-journey-fill {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #818CF8 0%, #F59E0B 68%, #FDE68A 100%);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+  transition: width 0.35s ease;
+}
+.pm-deck-timeline .pm-journey-fill::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FEF3C7;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.32), 0 0 10px rgba(251, 191, 36, 0.75);
+}
+.pm-deck-timeline.paused .pm-journey-fill {
+  background: linear-gradient(90deg, #64748B 0%, #F59E0B 100%);
+  box-shadow: none;
 }
 .pm-deck-timeline .pm-live-timer {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 800;
   color: #F8FAFC;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 .pm-deck-timeline .pm-live-total {
-  font-size: 0.70rem;
-  font-weight: 700;
-  color: rgba(203, 213, 225, 0.78);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #FDE68A;
+  letter-spacing: 0.015em;
   margin-left: 0;
+}
+.pm-deck-timeline .pm-live-total.is-done {
+  color: #6EE7B7;
 }
 .pm-deck-controls {
   display: grid;
@@ -31243,12 +31287,16 @@ body.theme-night .pm-chat-pod-btn {
             </div>
           </div>
 
-          <!-- Tier 2: Full-Width Spotify-Style Cinematic Timeline -->
-          <div class="pm-deck-timeline" id="pm-live-journey" aria-label="Podcast elapsed and total duration">
-            <span class="pm-journey-dot" aria-hidden="true"></span>
-            <span class="pm-live-timer" id="pm-live-timer">00:00</span>
+          <!-- Tier 2: Unified Premium Episode Flow & Timeline -->
+          <div class="pm-deck-timeline" id="pm-live-journey" aria-label="Episode progress and elapsed time">
+            <div class="pm-tl-meta">
+              <span class="pm-tl-left">
+                <span class="pm-journey-dot" aria-hidden="true"></span>
+                <span class="pm-live-timer" id="pm-live-timer">00:00</span>
+              </span>
+              <span class="pm-live-total" id="pm-live-total">0 / 0 Covered</span>
+            </div>
             <span class="pm-journey-rail" aria-hidden="true"><span class="pm-journey-fill" id="pm-live-journey-fill"></span></span>
-            <span class="pm-live-total" id="pm-live-total"></span>
           </div>
 
           <!-- Tier 3: Symmetrical 3-Zone Hero Control Deck -->
@@ -31803,13 +31851,16 @@ body.theme-night .pm-chat-pod-btn {
     const fEl = document.getElementById('pm-live-journey-fill');
     if (tEl) tEl.textContent = formatJourneyTime(liveJourneyElapsedMs);
     if (totEl) {
-      if (episodeCompleted) {
-        totEl.textContent = 'DONE';
-      } else if (masterSegments && masterSegments.length > 0) {
-        const curPart = Math.min(masterSegments.length, (segmentCursor || 0) + 1);
-        totEl.textContent = `Part ${curPart}/${masterSegments.length}`;
+      const totalC = (activeCtx && Array.isArray(activeCtx.items)) ? activeCtx.items.length : 0;
+      const doneC = (episodeMem && Array.isArray(episodeMem.coveredIndices)) ? new Set(episodeMem.coveredIndices).size : 0;
+      const isAllDone = episodeCompleted || (totalC > 0 && doneC >= totalC);
+      totEl.classList.toggle('is-done', isAllDone);
+      if (isAllDone && totalC > 0) {
+        totEl.textContent = `✓ ${totalC} / ${totalC} Covered`;
+      } else if (totalC > 0) {
+        totEl.textContent = `${doneC} / ${totalC} Covered`;
       } else {
-        totEl.textContent = '';
+        totEl.textContent = episodeCompleted ? '✓ Completed' : '';
       }
     }
     if (fEl) {
@@ -33985,6 +34036,7 @@ Return STRICT JSON only.`;
         }
       }
     }
+    updateLiveJourneyUi();
   }
 
   function updateCoverageFromSpeech(spokenText) {
@@ -34085,7 +34137,7 @@ ${remainingBlock}
     if (statePlayReady) statePlayReady.classList.toggle('hidden', mode !== 'playready');
     if (stateError) stateError.classList.toggle('hidden', mode !== 'error');
     if (stateConnected) stateConnected.classList.toggle('hidden', mode !== 'connected');
-    if (progressStrip) progressStrip.classList.toggle('hidden', mode !== 'connected');
+    if (progressStrip) progressStrip.classList.add('hidden');
     if (liveText) {
       liveText.textContent = mode === 'connected' ? 'LIVE'
         : (mode === 'playready' ? 'Ready'
@@ -34504,7 +34556,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
-    const scriptKey = MEM_PREFIX + 'script_v13::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v14::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -34527,7 +34579,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
     const CHUNK_SIZE = 2;
     const totalChunks = Math.max(1, Math.ceil(ctx.items.length / CHUNK_SIZE));
-    const partialKey = MEM_PREFIX + 'script_partial_v13::' + ctx.memKey;
+    const partialKey = MEM_PREFIX + 'script_partial_v14::' + ctx.memKey;
     let allRawTurns = [];
     let prevTail = [];
     let startChunk = 0;
@@ -34843,6 +34895,13 @@ ${closingNote}
     const doneCount = episodeMem.coveredIndices.length;
     const isCompleted = activeCtx.count > 0 && doneCount >= activeCtx.count;
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
+    let hasSavedScript = false;
+    try {
+      const sk14 = MEM_PREFIX + 'script_v14::' + activeCtx.memKey;
+      const skp14 = MEM_PREFIX + 'script_partial_v14::' + activeCtx.memKey;
+      const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
+      hasSavedScript = Boolean(raw14);
+    } catch (_) {}
 
     if (resumeBanner) {
       if (isCompleted) {
@@ -34851,6 +34910,9 @@ ${closingNote}
       } else if (hasPartial) {
         resumeBanner.textContent = `Saved Progress: ${doneCount}/${activeCtx.count} covered`;
         resumeBanner.classList.remove('hidden');
+      } else if (hasSavedScript) {
+        resumeBanner.textContent = 'Saved Studio Dialogue Ready · Play or tap Hard Reset for fresh script';
+        resumeBanner.classList.remove('hidden');
       } else {
         resumeBanner.classList.add('hidden');
       }
@@ -34858,7 +34920,7 @@ ${closingNote}
     if (btnStartLabel) {
       btnStartLabel.textContent = isCompleted
         ? 'Ask a Doubt'
-        : (hasPartial ? `Resume from #${doneCount + 1}` : 'Start Mehfil');
+        : (hasPartial ? `Resume from #${doneCount + 1}` : (hasSavedScript ? 'Start Saved Mehfil' : 'Start Mehfil'));
     }
     if (btnReplaySame) {
       btnReplaySame.classList.toggle('hidden', !(hasPartial || isCompleted));
@@ -34869,21 +34931,31 @@ ${closingNote}
     }
     if (btnRestartFresh) {
       btnRestartFresh.innerHTML = '<span>🔄 Hard Reset</span>';
-      btnRestartFresh.classList.toggle('hidden', !(hasPartial || isCompleted));
+      btnRestartFresh.classList.toggle('hidden', !(hasPartial || isCompleted || hasSavedScript));
     }
     setUiState('ready');
   }
 
   function restartBatchEpisodeFresh() {
+    ensurePlayCtx();
+    teardownSessions();
     userSessionDoubts = [];
+    liveJourneyElapsedMs = 0;
+    segmentAudioCache.clear();
     if (activeCtx) {
-      const sk = MEM_PREFIX + 'script_v13::' + activeCtx.memKey;
-      const skPartial = MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey;
-      const skLegacy = MEM_PREFIX + 'script_v6::' + activeCtx.memKey;
-      const nk = MEM_PREFIX + 'ainotes_v2::' + activeCtx.memKey;
+      const keysToWipe = [
+        MEM_PREFIX + 'script_v14::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v14::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v6::' + activeCtx.memKey,
+        MEM_PREFIX + 'ainotes_v2::' + activeCtx.memKey
+      ];
       try {
-        if (typeof safeRemoveStorage === 'function') { safeRemoveStorage(sk); safeRemoveStorage(skPartial); safeRemoveStorage(skLegacy); safeRemoveStorage(nk); }
-        else { localStorage.removeItem(sk); localStorage.removeItem(skPartial); localStorage.removeItem(skLegacy); localStorage.removeItem(nk); }
+        keysToWipe.forEach((k) => {
+          if (typeof safeRemoveStorage === 'function') safeRemoveStorage(k);
+          else localStorage.removeItem(k);
+        });
       } catch (_) {}
     }
     masterScript = [];
