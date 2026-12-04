@@ -33874,6 +33874,10 @@ ${remainingBlock}
       if (typeof stopBgKeepAlive === 'function') stopBgKeepAlive(mode === 'error');
       if (mode === 'error' && typeof updateErrSaveWavButton === 'function') updateErrSaveWavButton();
     }
+    if (scopeBarEl) {
+      const hideScope = (currentUniverseMode !== 'pyq') || (mode === 'connecting') || (mode === 'connected');
+      scopeBarEl.classList.toggle('hidden', hideScope);
+    }
     if (stateReady) stateReady.classList.toggle('hidden', mode !== 'ready');
     if (stateConnecting) stateConnecting.classList.toggle('hidden', mode !== 'connecting');
     if (statePlayReady) statePlayReady.classList.toggle('hidden', mode !== 'playready');
@@ -34321,8 +34325,28 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
     const CHUNK_SIZE = (ctx.isTopicMastery && ctx.items.length > 10) ? 3 : 2;
     const totalChunks = Math.max(1, Math.ceil(ctx.items.length / CHUNK_SIZE));
+    const partialKey = MEM_PREFIX + 'script_partial_v13::' + ctx.memKey;
     let allRawTurns = [];
     let prevTail = [];
+    let startChunk = 0;
+    if (forceFresh) {
+      try {
+        if (typeof safeRemoveStorage === 'function') safeRemoveStorage(partialKey);
+        else localStorage.removeItem(partialKey);
+      } catch (_) {}
+    } else {
+      try {
+        const rawPart = (typeof safeGetStorage === 'function') ? safeGetStorage(partialKey) : localStorage.getItem(partialKey);
+        if (rawPart) {
+          const pp = JSON.parse(rawPart);
+          if (pp && pp.fingerprint === ctx.fingerprint && pp.totalChunks === totalChunks && Array.isArray(pp.turns) && pp.turns.length && typeof pp.nextChunk === 'number' && pp.nextChunk > 0 && pp.nextChunk < totalChunks) {
+            allRawTurns = pp.turns;
+            prevTail = allRawTurns.slice(-2);
+            startChunk = pp.nextChunk;
+          }
+        }
+      } catch (_) {}
+    }
 
     const scriptSysPrompt = `तुम भारत के सबसे सहज, जीवंत और हिप्नोटिक हिंदी स्टोरीटेलर पॉडकास्ट लेखक हो — जिसकी भाषा इतनी सीधी, आत्मीय और ज़मीनी है कि जिसने कभी कोई किताब न खोली हो, वह भी पहली बार सुनते ही पूरी तस्वीर अपने दिमाग में देखने लगे।
 
@@ -34357,7 +34381,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       partChipsEl.classList.remove('hidden');
     }
 
-    for (let ch = 0; ch < totalChunks; ch++) {
+    for (let ch = startChunk; ch < totalChunks; ch++) {
       if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return [];
       const slice = ctx.items.slice(ch * CHUNK_SIZE, (ch + 1) * CHUNK_SIZE);
       setLoaderStep(1);
@@ -34373,7 +34397,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         connectingMsg.textContent = `Writing Studio Dialogue (${ch + 1}/${totalChunks})...`;
       }
       if (miniTextEl && isMinimized) {
-        miniTextEl.textContent = `🎙️ Studio Dialogue ${ch + 1}/${totalChunks}...`;
+        miniTextEl.textContent = `${ch + 1}/${totalChunks}`;
+        if (miniPillEl) miniPillEl.title = `Writing Studio Dialogue (${ch + 1}/${totalChunks})...`;
       }
       const tkEl = document.getElementById('pm-loader-ticker');
       if (tkEl) {
@@ -34437,7 +34462,17 @@ ${closingNote}
       const cleanChunk = polishMasterScriptTurns(chunkTurns, ctx);
       allRawTurns = dedupeRepeatedTurnsAndSentences(allRawTurns.concat(cleanChunk));
       prevTail = allRawTurns.slice(-2);
+      // Save incremental per-part checkpoint so progress is NEVER lost even on refresh/network drop!
+      try {
+        const ckpt = JSON.stringify({ fingerprint: ctx.fingerprint, totalChunks, nextChunk: ch + 1, turns: allRawTurns });
+        if (typeof safeSetStorage === 'function') safeSetStorage(partialKey, ckpt);
+        else localStorage.setItem(partialKey, ckpt);
+      } catch (_) {}
     }
+    try {
+      if (typeof safeRemoveStorage === 'function') safeRemoveStorage(partialKey);
+      else localStorage.removeItem(partialKey);
+    } catch (_) {}
     if (partChipsEl) {
       partChipsEl.querySelectorAll('.pm-part-chip').forEach(el => {
         el.classList.remove('active');
@@ -34638,11 +34673,12 @@ ${closingNote}
     userSessionDoubts = [];
     if (activeCtx) {
       const sk = MEM_PREFIX + 'script_v13::' + activeCtx.memKey;
+      const skPartial = MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey;
       const skLegacy = MEM_PREFIX + 'script_v6::' + activeCtx.memKey;
       const nk = MEM_PREFIX + 'ainotes_v2::' + activeCtx.memKey;
       try {
-        if (typeof safeRemoveStorage === 'function') { safeRemoveStorage(sk); safeRemoveStorage(skLegacy); safeRemoveStorage(nk); }
-        else { localStorage.removeItem(sk); localStorage.removeItem(nk); }
+        if (typeof safeRemoveStorage === 'function') { safeRemoveStorage(sk); safeRemoveStorage(skPartial); safeRemoveStorage(skLegacy); safeRemoveStorage(nk); }
+        else { localStorage.removeItem(sk); localStorage.removeItem(skPartial); localStorage.removeItem(skLegacy); localStorage.removeItem(nk); }
       } catch (_) {}
     }
     masterScript = [];
@@ -36493,6 +36529,10 @@ ${closingNote}
 
   scopeBtns.forEach(btn => {
     btn.addEventListener('click', () => {
+      if (currentUiState === 'connecting' || currentUiState === 'connected') {
+        if (typeof showToast === 'function') showToast('Episode is running — close or finish it before switching mode.');
+        return;
+      }
       const next = btn.getAttribute('data-pm-scope') || 'batch';
       if (next === currentScope) return;
       currentScope = next;
