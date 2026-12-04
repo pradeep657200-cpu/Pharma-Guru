@@ -29839,7 +29839,177 @@ body.theme-night .pm-chat-pod-btn {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  position: relative;
+}
+.pm-cdd {
+  position: relative;
+  min-width: 0;
+}
+.pm-cdd-vault {
+  flex: 1 1 auto;
+  max-width: calc(100% - 76px);
+}
+.pm-cdd-pack {
+  width: 100%;
+}
+.pm-cdd-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.pm-cdd-vault .pm-cdd-trigger {
+  width: auto;
+  max-width: 100%;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(129, 140, 248, 0.42);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(79, 70, 229, 0.14));
+  color: #E0E7FF;
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.pm-cdd-vault.open .pm-cdd-trigger,
+.pm-cdd-vault .pm-cdd-trigger:hover {
+  border-color: rgba(165, 180, 252, 0.75);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.34), rgba(79, 70, 229, 0.22));
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.18);
+}
+.pm-cdd-pack .pm-cdd-trigger {
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(15, 23, 42, 0.76);
+  color: #F8FAFC;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: left;
+}
+.pm-cdd-pack.open .pm-cdd-trigger,
+.pm-cdd-pack .pm-cdd-trigger:hover {
+  border-color: rgba(251, 191, 36, 0.62);
+  background: rgba(15, 23, 42, 0.92);
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.14);
+}
+.pm-cdd-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+}
+.pm-cdd-meta {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #FDE68A;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  padding: 2px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pm-cdd-chev {
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+  opacity: 0.85;
+}
+.pm-cdd.open .pm-cdd-chev {
+  transform: rotate(180deg);
+}
+.pm-cdd-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 45;
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 13px;
+  background: rgba(11, 18, 34, 0.98);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.30);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.pm-cdd-vault .pm-cdd-menu {
+  min-width: 225px;
+  right: auto;
+  max-width: calc(100vw - 56px);
+}
+.pm-cdd.open .pm-cdd-menu {
+  display: flex;
+  animation: pmCddPop 0.16s ease-out;
+}
+@keyframes pmCddPop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pm-cdd-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #E2E8F0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.pm-cdd-opt:hover {
+  background: rgba(148, 163, 184, 0.14);
+}
+.pm-cdd-opt.active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.20), rgba(99, 102, 241, 0.22));
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #FEF3C7;
+}
+.pm-cdd-opt-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+}
+.pm-cdd-opt-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  color: rgba(203, 213, 225, 0.78);
+}
+.pm-cdd-opt.active .pm-cdd-opt-right {
+  color: #FDE68A;
+}
+.pm-lobby-card.is-topic-studio .pm-lobby-badge {
+  padding: 4px 12px;
+  font-size: 0.70rem;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 440px) {
+  .pm-lobby-card.is-topic-studio .pm-topic-list { max-height: 164px; }
 }
 .pm-vts-vault-pill {
   display: inline-flex;
@@ -30492,11 +30662,23 @@ body.theme-night .pm-chat-pod-btn {
         <div class="pm-lobby-sub-tagline" style="font-size:0.74rem;color:rgba(226,232,240,0.62);letter-spacing:0.02em;">Guru &amp; Sona · Live Audio Studio</div>
         <div class="pm-vault-topic-studio hidden" id="pm-vault-topic-studio">
           <div class="pm-vts-top">
-            <select class="pm-vault-select" id="pm-vault-select" aria-label="Switch Vault in Podcast Studio"></select>
-            <span class="pm-vts-vault-pill hidden" id="pm-vts-vault-pill">🏛️ Active Vault</span>
+            <div class="pm-cdd pm-cdd-vault" id="pm-vault-dd">
+              <button type="button" class="pm-cdd-trigger" id="pm-vault-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Switch Vault in Podcast Studio">
+                <span class="pm-cdd-label" id="pm-vault-trigger-label">🏛️ Active Vault</span>
+                <svg class="pm-cdd-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="pm-cdd-menu" id="pm-vault-menu" role="listbox" aria-label="Select Vault"></div>
+            </div>
             <span class="pm-vts-done-stat" id="pm-vts-done-stat">0/0 Done</span>
           </div>
-          <select class="pm-pack-select" id="pm-pack-select" aria-label="Select JSON Pack in Active Vault"></select>
+          <div class="pm-cdd pm-cdd-pack" id="pm-pack-dd">
+            <button type="button" class="pm-cdd-trigger" id="pm-pack-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Select JSON Pack">
+              <span class="pm-cdd-label" id="pm-pack-trigger-label">Select Pack</span>
+              <span class="pm-cdd-meta hidden" id="pm-pack-trigger-meta"></span>
+              <svg class="pm-cdd-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="pm-cdd-menu" id="pm-pack-menu" role="listbox" aria-label="Select Pack"></div>
+          </div>
           <input type="text" class="pm-topic-search hidden" id="pm-topic-search" placeholder="Filter topics in this pack..." autocomplete="off" />
           <div class="pm-topic-list" id="pm-topic-list" role="listbox" aria-label="Topics in Selected Pack"></div>
         </div>
@@ -30983,13 +31165,36 @@ body.theme-night .pm-chat-pod-btn {
   const partChipsEl = document.getElementById('pm-part-chips');
   const stageToolbarEl = document.getElementById('pm-stage-toolbar');
   const vaultTopicStudioEl = document.getElementById('pm-vault-topic-studio');
-  const vtsVaultPillEl = document.getElementById('pm-vts-vault-pill');
-  const vaultSelectEl = document.getElementById('pm-vault-select');
+  const vaultDdEl = document.getElementById('pm-vault-dd');
+  const vaultTriggerEl = document.getElementById('pm-vault-trigger');
+  const vaultTriggerLabelEl = document.getElementById('pm-vault-trigger-label');
+  const vaultMenuEl = document.getElementById('pm-vault-menu');
+  const packDdEl = document.getElementById('pm-pack-dd');
+  const packTriggerEl = document.getElementById('pm-pack-trigger');
+  const packTriggerLabelEl = document.getElementById('pm-pack-trigger-label');
+  const packTriggerMetaEl = document.getElementById('pm-pack-trigger-meta');
+  const packMenuEl = document.getElementById('pm-pack-menu');
   let selectedStudioVaultId = '';
   const studioVaultPacksCache = new Map();
   let studioVaultLoadToken = 0;
   const vtsDoneStatEl = document.getElementById('pm-vts-done-stat');
-  const packSelectEl = document.getElementById('pm-pack-select');
+
+  function closeAllStudioDropdowns() {
+    if (vaultDdEl) vaultDdEl.classList.remove('open');
+    if (vaultTriggerEl) vaultTriggerEl.setAttribute('aria-expanded', 'false');
+    if (packDdEl) packDdEl.classList.remove('open');
+    if (packTriggerEl) packTriggerEl.setAttribute('aria-expanded', 'false');
+  }
+  function resolveStudioVaultName(vid) {
+    const target = vid || 'default';
+    try {
+      if (typeof getVaultProfilesList === 'function') {
+        const hit = getVaultProfilesList().find(v => v && v.id === target);
+        if (hit && hit.name) return hit.name;
+      }
+    } catch (_) {}
+    return target === 'default' ? 'Main Vault (Default)' : target;
+  }
   const topicSearchEl = document.getElementById('pm-topic-search');
   const topicListEl = document.getElementById('pm-topic-list');
   const btnDownloadAudio = document.getElementById('pm-btn-download-audio');
@@ -33031,68 +33236,123 @@ Return STRICT JSON only.`;
   }
 
   function renderVaultTopicStudioPicker() {
-    if (!vaultTopicStudioEl || !packSelectEl || !topicListEl) return null;
+    if (!vaultTopicStudioEl || !packMenuEl || !topicListEl) return null;
     const activeVid = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
     if (!selectedStudioVaultId) selectedStudioVaultId = activeVid;
 
-    if (vaultSelectEl && typeof getVaultProfilesList === 'function') {
-      const profiles = getVaultProfilesList();
-      if (!profiles.some(v => v.id === selectedStudioVaultId)) selectedStudioVaultId = activeVid;
-      vaultSelectEl.innerHTML = '';
+    const profiles = (typeof getVaultProfilesList === 'function')
+      ? getVaultProfilesList()
+      : [{ id: activeVid, name: resolveStudioVaultName(activeVid) }];
+    if (!profiles.some(v => v && v.id === selectedStudioVaultId)) selectedStudioVaultId = activeVid;
+
+    const packs = getStudioVaultPacksList(selectedStudioVaultId);
+    const vaultName = resolveStudioVaultName(selectedStudioVaultId);
+    const isVaultLoading = (selectedStudioVaultId !== activeVid && !studioVaultPacksCache.has(selectedStudioVaultId));
+
+    if (vaultTriggerLabelEl) {
+      vaultTriggerLabelEl.textContent = isVaultLoading
+        ? `🏛️ ${vaultName} · Loading…`
+        : `🏛️ ${vaultName} · ${packs.length} ${packs.length === 1 ? 'Pack' : 'Packs'}`;
+    }
+
+    if (vaultMenuEl) {
+      vaultMenuEl.innerHTML = '';
       profiles.forEach(v => {
-        const opt = document.createElement('option');
-        opt.value = v.id;
-        opt.textContent = `🏛️ ${v.name || v.id}`;
-        if (v.id === selectedStudioVaultId) opt.selected = true;
-        vaultSelectEl.appendChild(opt);
+        if (!v || !v.id) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pm-cdd-opt' + (v.id === selectedStudioVaultId ? ' active' : '');
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', v.id === selectedStudioVaultId ? 'true' : 'false');
+        const nm = document.createElement('span');
+        nm.className = 'pm-cdd-opt-name';
+        nm.textContent = `🏛️ ${v.name || v.id}`;
+        const rt = document.createElement('span');
+        rt.className = 'pm-cdd-opt-right';
+        rt.textContent = v.id === selectedStudioVaultId ? '✓ Active' : '';
+        btn.appendChild(nm);
+        btn.appendChild(rt);
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          closeAllStudioDropdowns();
+          if (v.id === selectedStudioVaultId) return;
+          selectedStudioVaultId = v.id;
+          selectedVaultPackId = '';
+          selectedVaultTopicKey = '';
+          if (topicSearchEl) topicSearchEl.value = '';
+          studioVaultPacksCache.delete(selectedStudioVaultId);
+          renderLobby();
+        });
+        vaultMenuEl.appendChild(btn);
       });
     }
 
-    const packs = getStudioVaultPacksList(selectedStudioVaultId);
-    const vaultName = (typeof getVaultDisplayNameById === 'function')
-      ? getVaultDisplayNameById(selectedStudioVaultId)
-      : getActiveVaultDisplayName();
-    if (vtsVaultPillEl) {
-      vtsVaultPillEl.textContent = `🏛️ ${vaultName} · ${packs.length} ${packs.length === 1 ? 'Pack' : 'Packs'}`;
-    }
-    if (selectedStudioVaultId !== activeVid && !studioVaultPacksCache.has(selectedStudioVaultId)) {
-      packSelectEl.innerHTML = '<option value="">Loading vault packs...</option>';
+    if (isVaultLoading) {
+      if (packTriggerLabelEl) packTriggerLabelEl.textContent = 'Loading packs…';
+      if (packTriggerMetaEl) packTriggerMetaEl.classList.add('hidden');
+      packMenuEl.innerHTML = '';
       topicListEl.innerHTML = '<div style="font-size:0.75rem;color:rgba(226,232,240,0.68);padding:10px;text-align:center;">Loading packs from vault...</div>';
       if (vtsDoneStatEl) vtsDoneStatEl.textContent = '…';
       loadStudioVaultPacksAsync(selectedStudioVaultId);
       return null;
     }
     if (!packs.length) {
-      packSelectEl.innerHTML = '<option value="">No JSON packs in active vault</option>';
+      if (packTriggerLabelEl) packTriggerLabelEl.textContent = 'No packs in this vault';
+      if (packTriggerMetaEl) packTriggerMetaEl.classList.add('hidden');
+      packMenuEl.innerHTML = '';
       topicListEl.innerHTML = '<div style="font-size:0.75rem;color:rgba(226,232,240,0.62);padding:10px;text-align:center;">Load a JSON pack or create one with Topic Sniper first.</div>';
       if (vtsDoneStatEl) vtsDoneStatEl.textContent = '0/0 Done';
       if (topicSearchEl) topicSearchEl.classList.add('hidden');
       return null;
     }
 
-    // Default to currently active pack in PYQ Vault if nothing manually chosen yet
     let activePackObj = packs.find(p => p.id === selectedVaultPackId);
-    if (!activePackObj) {
+    if (!activePackObj && selectedStudioVaultId === activeVid) {
       try {
         const storedActiveId = (typeof ACTIVE_CH_KEY !== 'undefined' && typeof safeGetStorage === 'function') ? safeGetStorage(ACTIVE_CH_KEY) : '';
         if (storedActiveId) activePackObj = packs.find(p => p.id === storedActiveId);
       } catch (_) {}
-    }
-    if (!activePackObj && typeof currentPayload !== 'undefined' && currentPayload && currentPayload.chapterTitle) {
-      activePackObj = packs.find(p => p.title === currentPayload.chapterTitle);
+      if (!activePackObj && typeof currentPayload !== 'undefined' && currentPayload && currentPayload.chapterTitle) {
+        activePackObj = packs.find(p => p.title === currentPayload.chapterTitle);
+      }
     }
     if (!activePackObj) activePackObj = packs[0];
     selectedVaultPackId = activePackObj.id;
 
-    // Populate Pack Selector cleanly
-    packSelectEl.innerHTML = '';
+    const activeQLen = (activePackObj.payload && Array.isArray(activePackObj.payload.questions)) ? activePackObj.payload.questions.length : 0;
+    if (packTriggerLabelEl) packTriggerLabelEl.textContent = activePackObj.title || 'Selected Pack';
+    if (packTriggerMetaEl) {
+      packTriggerMetaEl.textContent = `${activeQLen} Qs`;
+      packTriggerMetaEl.classList.remove('hidden');
+    }
+
+    packMenuEl.innerHTML = '';
     packs.forEach(p => {
-      const opt = document.createElement('option');
-      opt.value = p.id;
       const qLen = (p.payload && Array.isArray(p.payload.questions)) ? p.payload.questions.length : 0;
-      opt.textContent = `${p.title} (${qLen} Qs)`;
-      if (p.id === selectedVaultPackId) opt.selected = true;
-      packSelectEl.appendChild(opt);
+      const isSel = p.id === selectedVaultPackId;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pm-cdd-opt' + (isSel ? ' active' : '');
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', isSel ? 'true' : 'false');
+      const nm = document.createElement('span');
+      nm.className = 'pm-cdd-opt-name';
+      nm.textContent = p.title || 'Untitled Pack';
+      const rt = document.createElement('span');
+      rt.className = 'pm-cdd-opt-right';
+      rt.textContent = isSel ? `${qLen} Qs ✓` : `${qLen} Qs`;
+      btn.appendChild(nm);
+      btn.appendChild(rt);
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        closeAllStudioDropdowns();
+        if (p.id === selectedVaultPackId) return;
+        selectedVaultPackId = p.id;
+        selectedVaultTopicKey = '';
+        if (topicSearchEl) topicSearchEl.value = '';
+        renderLobby();
+      });
+      packMenuEl.appendChild(btn);
     });
 
     const groups = groupPackQuestionsByTopic(activePackObj);
@@ -34334,7 +34594,11 @@ ${closingNote}
     episodeMem = loadEpisodeMemory(activeCtx);
     if (contextSub) contextSub.textContent = `${activeCtx.chapterTitle} · ${activeCtx.scopeLabel}`;
     if (lobbyTitle) lobbyTitle.textContent = activeCtx.chapterTitle;
-    if (lobbyMeta) lobbyMeta.textContent = `${activeCtx.scopeLabel} · ${activeCtx.count} Concepts`;
+    if (lobbyMeta) {
+      lobbyMeta.textContent = (currentUniverseMode === 'pyq' && currentScope === 'bytopic')
+        ? `${activeCtx.count} PYQs · Full Topic Mastery`
+        : `${activeCtx.scopeLabel} · ${activeCtx.count} Concepts`;
+    }
 
     const doneCount = episodeMem.coveredIndices.length;
     const isCompleted = activeCtx.count > 0 && doneCount >= activeCtx.count;
@@ -35901,6 +36165,8 @@ ${closingNote}
     currentUniverseMode = o.universe || 'pyq';
     customDocData = o.docData || null;
     customEpisodeCtx = null;
+    selectedStudioVaultId = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
+    closeAllStudioDropdowns();
     if (scopeOverride) currentScope = scopeOverride;
     scopeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-pm-scope') === currentScope));
     if (typeof window.pauseFocusMusicForGenie === 'function') {
@@ -36180,24 +36446,35 @@ ${closingNote}
   if (btnDownloadAudioEnd) btnDownloadAudioEnd.addEventListener('click', downloadCurrentEpisodeAudio);
   const btnErrSaveWav = document.getElementById('pm-btn-err-save-wav');
   if (btnErrSaveWav) btnErrSaveWav.addEventListener('click', downloadCurrentEpisodeAudio);
-  if (vaultSelectEl) {
-    vaultSelectEl.addEventListener('change', () => {
-      selectedStudioVaultId = vaultSelectEl.value || '';
-      selectedVaultPackId = '';
-      selectedVaultTopicKey = '';
-      if (topicSearchEl) topicSearchEl.value = '';
-      studioVaultPacksCache.delete(selectedStudioVaultId);
-      renderLobby();
+  if (vaultTriggerEl && vaultDdEl) {
+    vaultTriggerEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !vaultDdEl.classList.contains('open');
+      closeAllStudioDropdowns();
+      if (willOpen) {
+        vaultDdEl.classList.add('open');
+        vaultTriggerEl.setAttribute('aria-expanded', 'true');
+      }
     });
   }
-  if (packSelectEl) {
-    packSelectEl.addEventListener('change', () => {
-      selectedVaultPackId = packSelectEl.value || '';
-      selectedVaultTopicKey = '';
-      if (topicSearchEl) topicSearchEl.value = '';
-      renderLobby();
+  if (packTriggerEl && packDdEl) {
+    packTriggerEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !packDdEl.classList.contains('open');
+      closeAllStudioDropdowns();
+      if (willOpen) {
+        packDdEl.classList.add('open');
+        packTriggerEl.setAttribute('aria-expanded', 'true');
+      }
     });
   }
+  document.addEventListener('click', (e) => {
+    if (e.target && (e.target.closest('#pm-vault-dd') || e.target.closest('#pm-pack-dd'))) return;
+    closeAllStudioDropdowns();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllStudioDropdowns();
+  });
   if (topicSearchEl) {
     topicSearchEl.addEventListener('input', () => {
       if (currentUniverseMode === 'pyq' && currentScope === 'bytopic') renderVaultTopicStudioPicker();
