@@ -29441,10 +29441,19 @@ body.theme-night .pm-chat-pod-btn {
   -webkit-user-select: none;
   cursor: grab;
   overflow: visible;
-  transition: box-shadow 0.25s ease, transform 0.2s ease;
+  transition: box-shadow 0.25s ease, transform 0.2s ease, opacity 0.45s ease;
 }
 #pm-mini-pill:active { cursor: grabbing; transform: scale(0.95); }
 #pm-mini-pill.open { display: flex; }
+#pm-mini-pill.ghost-faded {
+  opacity: 0.34;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+#pm-mini-pill:hover,
+#pm-mini-pill:active,
+#pm-mini-pill:focus-visible {
+  opacity: 1 !important;
+}
 #pm-mini-pill::before {
   content: '';
   position: absolute;
@@ -29723,6 +29732,21 @@ body.theme-night .pm-chat-pod-btn {
   color: #E2E8F0;
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  white-space: nowrap;
+}
+.pm-live-total {
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(203, 213, 225, 0.72);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  margin-left: -2px;
+}
+.pm-live-total:empty { display: none; }
+@media (max-width: 420px) {
+  .pm-journey-rail { width: 28px; }
 }
 .pm-journey-rail {
   width: 44px;
@@ -29833,6 +29857,39 @@ body.theme-night .pm-chat-pod-btn {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.pm-vault-select {
+  appearance: none;
+  -webkit-appearance: none;
+  max-width: 68%;
+  min-width: 0;
+  padding: 4px 24px 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  background-color: rgba(99, 102, 241, 0.2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C7D2FE' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 11px 11px;
+  color: #E0E7FF;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  outline: none;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.pm-vault-select:focus {
+  border-color: rgba(251, 191, 36, 0.65);
+  background-color: rgba(99, 102, 241, 0.28);
+}
+.pm-vault-select option {
+  background: #0F172A;
+  color: #F8FAFC;
+  font-weight: 700;
 }
 .pm-vts-done-stat {
   font-size: 0.67rem;
@@ -30268,11 +30325,11 @@ body.theme-night .pm-chat-pod-btn {
         <button type="button" class="pm-close-btn" id="pm-btn-history" aria-label="Saved Podcast History" title="Saved Podcast History">
           <span style="font-size:0.92rem;line-height:1;">📚</span>
         </button>
-        <button type="button" class="pm-close-btn" id="pm-btn-close" aria-label="Close Podcast Mehfil" title="Close Studio">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
         <button type="button" class="pm-close-btn" id="pm-btn-minimize" aria-label="Minimize to Background" title="Minimize (Keep Playing in Background)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button type="button" class="pm-close-btn" id="pm-btn-close" aria-label="Close Podcast Mehfil" title="Close Studio">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
@@ -30435,7 +30492,8 @@ body.theme-night .pm-chat-pod-btn {
         <div class="pm-lobby-sub-tagline" style="font-size:0.74rem;color:rgba(226,232,240,0.62);letter-spacing:0.02em;">Guru &amp; Sona · Live Audio Studio</div>
         <div class="pm-vault-topic-studio hidden" id="pm-vault-topic-studio">
           <div class="pm-vts-top">
-            <span class="pm-vts-vault-pill" id="pm-vts-vault-pill">🏛️ Active Vault</span>
+            <select class="pm-vault-select" id="pm-vault-select" aria-label="Switch Vault in Podcast Studio"></select>
+            <span class="pm-vts-vault-pill hidden" id="pm-vts-vault-pill">🏛️ Active Vault</span>
             <span class="pm-vts-done-stat" id="pm-vts-done-stat">0/0 Done</span>
           </div>
           <select class="pm-pack-select" id="pm-pack-select" aria-label="Select JSON Pack in Active Vault"></select>
@@ -30529,6 +30587,10 @@ body.theme-night .pm-chat-pod-btn {
           <span>Restart Episode</span>
         </button>
         <button type="button" class="pm-action-btn blue hidden" id="pm-btn-set-key">Set Gemini API Key</button>
+        <button type="button" class="pm-action-btn secondary hidden" id="pm-btn-err-save-wav" title="Save already-played clean episode audio as WAV (0 API calls)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="pm-btn-err-save-wav-label">Save Played WAV (0 API)</span>
+        </button>
         
       </div>
     </div>
@@ -30801,9 +30863,10 @@ body.theme-night .pm-chat-pod-btn {
             </div>
             <div class="pm-cozy-sub-hosts">Guru &amp; Sona</div>
             <div class="pm-status-pills-row">
-              <div class="pm-live-journey" id="pm-live-journey" aria-label="Podcast elapsed time">
+              <div class="pm-live-journey" id="pm-live-journey" aria-label="Podcast elapsed and total duration">
                 <span class="pm-journey-dot" aria-hidden="true"></span>
                 <span class="pm-live-timer" id="pm-live-timer">00:00</span>
+                <span class="pm-live-total" id="pm-live-total"></span>
                 <span class="pm-journey-rail" aria-hidden="true"><span class="pm-journey-fill" id="pm-live-journey-fill"></span></span>
               </div>
               <button type="button" class="pm-bgm-pill" id="pm-bgm-pill" title="Toggle Rain Ambience & Cycle Volume (Soft / Cozy / Deep / Off)" aria-label="Background Ambience Control">
@@ -30811,10 +30874,7 @@ body.theme-night .pm-chat-pod-btn {
                 <span id="pm-bgm-text">BGM</span>
                 <span class="pm-bgm-lvl" id="pm-bgm-lvl">Soft</span>
               </button>
-              <button type="button" class="pm-dl-pill" id="pm-btn-download-audio" title="Download this podcast episode as a WAV audio file" aria-label="Download Podcast Audio">
-                <svg id="pm-dl-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span id="pm-dl-label">WAV</span>
-              </button>
+
             </div>
           </div>
 
@@ -30843,7 +30903,7 @@ body.theme-night .pm-chat-pod-btn {
         <div class="pm-stage-toolbar hidden" id="pm-stage-toolbar">
           <span class="pm-stage-pill" id="pm-stage-pill">✓ Episode Complete</span>
           <div style="display:inline-flex;align-items:center;gap:6px;">
-            <button type="button" class="pm-dl-pill" id="pm-btn-download-audio-end" title="Download complete episode as WAV">⬇ Download WAV</button>
+            <button type="button" class="pm-dl-pill" id="pm-btn-download-audio-end" title="Download complete episode as WAV">⬇ Download Full WAV</button>
             <button type="button" class="pm-notes-toggle-btn hidden" id="pm-btn-gen-final-notes">✨ Notes</button>
           </div>
         </div>
@@ -30924,6 +30984,10 @@ body.theme-night .pm-chat-pod-btn {
   const stageToolbarEl = document.getElementById('pm-stage-toolbar');
   const vaultTopicStudioEl = document.getElementById('pm-vault-topic-studio');
   const vtsVaultPillEl = document.getElementById('pm-vts-vault-pill');
+  const vaultSelectEl = document.getElementById('pm-vault-select');
+  let selectedStudioVaultId = '';
+  const studioVaultPacksCache = new Map();
+  let studioVaultLoadToken = 0;
   const vtsDoneStatEl = document.getElementById('pm-vts-done-stat');
   const packSelectEl = document.getElementById('pm-pack-select');
   const topicSearchEl = document.getElementById('pm-topic-search');
@@ -31112,7 +31176,8 @@ body.theme-night .pm-chat-pod-btn {
     if (liveText) liveText.textContent = 'PAUSED';
     updateCyberEyes('idle', 'center', reasonText || 'Paused · Tap Resume');
     if (miniTextEl && isMinimized) {
-      miniTextEl.textContent = '⏸ Paused · Tap to Resume';
+      miniTextEl.textContent = 'PAUSED';
+      if (miniPillEl) miniPillEl.title = 'Paused · Tap to open & resume';
     }
   }
 
@@ -31285,19 +31350,76 @@ body.theme-night .pm-chat-pod-btn {
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
+  function computeEpisodeDurationEstimate() {
+    if (!masterSegments || !masterSegments.length) return { totalSec: 0, exact: false };
+    let knownSec = 0;
+    let knownChars = 0;
+    let unknownChars = 0;
+    let unknownTurns = 0;
+    let decodedCount = 0;
+
+    for (let i = 0; i < masterSegments.length; i++) {
+      const seg = masterSegments[i];
+      const turns = (seg && Array.isArray(seg.turns)) ? seg.turns : [];
+      let segChars = 0;
+      for (let t = 0; t < turns.length; t++) {
+        const txt = String((turns[t] && (turns[t].text || turns[t].line)) || '').replace(/\s+/g, ' ').trim();
+        segChars += txt.length;
+      }
+      const buf = episodeDecodedAudioMap.get(i);
+      if (buf && isFinite(buf.duration) && buf.duration > 0) {
+        decodedCount++;
+        knownSec += buf.duration + 0.22;
+        knownChars += segChars;
+      } else {
+        unknownChars += segChars;
+        unknownTurns += Math.max(1, turns.length);
+      }
+    }
+
+    let charsPerSec = 13.2;
+    if (knownChars >= 80 && knownSec >= 3) {
+      const observed = knownChars / knownSec;
+      charsPerSec = Math.max(8.5, Math.min(19.5, (observed * 0.78) + (13.2 * 0.22)));
+    }
+    const estUnknownSec = unknownChars > 0 ? ((unknownChars / charsPerSec) + (unknownTurns * 0.32)) : 0;
+    const totalSec = Math.max(1, Math.round(knownSec + estUnknownSec));
+    const exact = (decodedCount >= masterSegments.length) || !!episodeCompleted;
+    return { totalSec, exact };
+  }
+
   function updateLiveJourneyUi() {
     const tEl = document.getElementById('pm-live-timer');
+    const totEl = document.getElementById('pm-live-total');
     const fEl = document.getElementById('pm-live-journey-fill');
+    const est = computeEpisodeDurationEstimate();
+
     if (tEl) tEl.textContent = formatJourneyTime(liveJourneyElapsedMs);
+    if (totEl) {
+      if (est.totalSec > 0) {
+        const totalDisplaySec = episodeCompleted
+          ? Math.max(Math.round(liveJourneyElapsedMs / 1000), est.totalSec)
+          : Math.max(Math.round(liveJourneyElapsedMs / 1000) + 1, est.totalSec);
+        totEl.textContent = `/ ${est.exact ? '' : '~'}${formatJourneyTime(totalDisplaySec * 1000)}`;
+      } else {
+        totEl.textContent = '';
+      }
+    }
     if (fEl) {
       let pct = 4;
       if (episodeCompleted) {
         pct = 100;
       } else if (masterSegments && masterSegments.length > 0) {
         let segFrac = 0;
-        if (activeSegTrack && activeSegTrack.durationSec > 0 && playCtx) {
-          const played = Math.max(0, (playCtx.currentTime - activeSegTrack.startedCtxTime) + (activeSegTrack.baseOffsetSec || 0));
-          segFrac = Math.min(1, played / activeSegTrack.durationSec);
+        const segDur = (activeSegTrack && activeSegTrack.audioBuf && activeSegTrack.audioBuf.duration > 0)
+          ? activeSegTrack.audioBuf.duration : 0;
+        if (segDur > 0) {
+          const bgTime = (activeBgSegAudio && isFinite(activeBgSegAudio.currentTime) && activeBgSegAudio.currentTime > 0)
+            ? activeBgSegAudio.currentTime : null;
+          const played = bgTime !== null
+            ? Math.max(0, bgTime)
+            : (playCtx ? Math.max(0, (playCtx.currentTime - activeSegTrack.startAt) + (activeSegTrack.offsetSec || 0)) : 0);
+          segFrac = Math.min(1, played / segDur);
         }
         pct = Math.max(4, Math.min(100, Math.round(((segmentCursor + segFrac) / masterSegments.length) * 100)));
       }
@@ -31506,7 +31628,21 @@ body.theme-night .pm-chat-pod-btn {
     try { if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
   }
 
+  let activeBgSegAudio = null;
+  let activeBgSegUrl = null;
+  function stopBgSegFallbackAudio() {
+    if (activeBgSegAudio) {
+      try { activeBgSegAudio.onended = null; activeBgSegAudio.onerror = null; activeBgSegAudio.pause(); activeBgSegAudio.src = ''; } catch (_) {}
+      activeBgSegAudio = null;
+    }
+    if (activeBgSegUrl) {
+      try { URL.revokeObjectURL(activeBgSegUrl); } catch (_) {}
+      activeBgSegUrl = null;
+    }
+  }
+
   function stopAllAudioPlayback() {
+    stopBgSegFallbackAudio();
     stopLiveDoubtFallbackAudio();
     visualTimers.forEach(t => clearTimeout(t));
     visualTimers.clear();
@@ -31528,6 +31664,7 @@ body.theme-night .pm-chat-pod-btn {
   }
 
   function fadeOutAndStopAudio(fadeMs = 180) {
+    stopBgSegFallbackAudio();
     stopLiveDoubtFallbackAudio();
     visualTimers.forEach(t => clearTimeout(t));
     visualTimers.clear();
@@ -32586,12 +32723,54 @@ Return STRICT JSON only.`;
     btnHistory.addEventListener('click', () => setHistoryOpen(!historyOpen));
   }
 
+  let miniPillGhostTimer = null;
+  let pmBackHistoryPushed = false;
+  function clearMiniPillGhostTimer() {
+    if (miniPillGhostTimer) { clearTimeout(miniPillGhostTimer); miniPillGhostTimer = null; }
+  }
+  function wakeMiniPillFromGhost() {
+    clearMiniPillGhostTimer();
+    if (miniPillEl) miniPillEl.classList.remove('ghost-faded');
+  }
+  function scheduleMiniPillGhostFade() {
+    clearMiniPillGhostTimer();
+    if (!miniPillEl || !miniPillEl.classList.contains('open')) return;
+    miniPillGhostTimer = setTimeout(() => {
+      if (miniPillEl && miniPillEl.classList.contains('open') && isMinimized) {
+        miniPillEl.classList.add('ghost-faded');
+      }
+    }, 4000);
+  }
+  function pushPmBackHistoryGuard() {
+    if (pmBackHistoryPushed) return;
+    try {
+      window.history.pushState({ pmStudioModalOpen: true }, '');
+      pmBackHistoryPushed = true;
+    } catch (_) {}
+  }
+
+  window.addEventListener('popstate', () => {
+    if (!modal || !modal.classList.contains('open')) {
+      pmBackHistoryPushed = false;
+      return;
+    }
+    pmBackHistoryPushed = false;
+    const isSessionActive = !!(stateReady && stateReady.classList.contains('hidden'));
+    if (isSessionActive) {
+      minimizePodcastMehfil();
+    } else {
+      closePodcastMehfil(false);
+    }
+  });
+
   function minimizePodcastMehfil() {
     isMinimized = true;
     modal.classList.remove('open');
     document.body.style.overflow = '';
     if (miniPillEl) {
       miniPillEl.classList.add('open');
+      wakeMiniPillFromGhost();
+      scheduleMiniPillGhostFade();
       // Ensure orb stays safely inside viewport if previously dragged near an edge
       if (miniPillEl.style.left) {
         const curL = parseFloat(miniPillEl.style.left) || 16;
@@ -32609,9 +32788,11 @@ Return STRICT JSON only.`;
   }
   function restorePodcastMehfil() {
     isMinimized = false;
+    wakeMiniPillFromGhost();
     if (miniPillEl) miniPillEl.classList.remove('open');
     document.body.style.overflow = 'hidden';
     modal.classList.add('open');
+    pushPmBackHistoryGuard();
   }
   if (btnMinimize) btnMinimize.addEventListener('click', minimizePodcastMehfil);
 
@@ -32620,6 +32801,7 @@ Return STRICT JSON only.`;
   if (miniPillEl) {
     let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
     miniPillEl.addEventListener('pointerdown', (e) => {
+      wakeMiniPillFromGhost();
       if (e.target && e.target.closest('#pm-mini-stop')) return;
       dragging = true;
       pmOrbMoved = false;
@@ -32647,7 +32829,7 @@ Return STRICT JSON only.`;
       miniPillEl.style.left = nx + 'px';
       miniPillEl.style.top = ny + 'px';
     });
-    const endDrag = () => { dragging = false; };
+    const endDrag = () => { dragging = false; scheduleMiniPillGhostFade(); };
     miniPillEl.addEventListener('pointerup', endDrag);
     miniPillEl.addEventListener('pointercancel', endDrag);
     miniPillEl.addEventListener('click', (e) => {
@@ -32789,14 +32971,14 @@ Return STRICT JSON only.`;
   function buildTopicContextFromBucket(packEntry, bucket) {
     const packTitle = (packEntry && (packEntry.title || (packEntry.payload && packEntry.payload.chapterTitle))) || 'Active Pack';
     const targetExam = (packEntry && packEntry.payload && packEntry.payload.targetExam) || 'GPAT / NIPER / Pharmacist';
-    const vid = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
+    const vid = selectedStudioVaultId || ((typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default');
     const packIdSafe = String((packEntry && packEntry.id) || packTitle).replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 44);
     const topicSlug = String((bucket && bucket.key) || 'core').replace(/[^a-z0-9ऀ-ॿ]+/g, '_').slice(0, 44);
     const selectedQs = (bucket && Array.isArray(bucket.questions)) ? bucket.questions : [];
 
-    // Include up to 35 MCQs for complete full-topic mastery with zero cross-topic contamination
+    // Include 100% of MCQs in this topic (zero cap, zero skip — full mastery!)
     const items = [];
-    const limit = Math.min(selectedQs.length, 35);
+    const limit = selectedQs.length;
     for (let i = 0; i < limit; i++) {
       const q = selectedQs[i] || {};
       const qEn = stripHtml(q.en || q.question || q.q || '');
@@ -32850,10 +33032,35 @@ Return STRICT JSON only.`;
 
   function renderVaultTopicStudioPicker() {
     if (!vaultTopicStudioEl || !packSelectEl || !topicListEl) return null;
-    const packs = getActiveVaultPacksList();
-    const vaultName = getActiveVaultDisplayName();
+    const activeVid = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
+    if (!selectedStudioVaultId) selectedStudioVaultId = activeVid;
+
+    if (vaultSelectEl && typeof getVaultProfilesList === 'function') {
+      const profiles = getVaultProfilesList();
+      if (!profiles.some(v => v.id === selectedStudioVaultId)) selectedStudioVaultId = activeVid;
+      vaultSelectEl.innerHTML = '';
+      profiles.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = `🏛️ ${v.name || v.id}`;
+        if (v.id === selectedStudioVaultId) opt.selected = true;
+        vaultSelectEl.appendChild(opt);
+      });
+    }
+
+    const packs = getStudioVaultPacksList(selectedStudioVaultId);
+    const vaultName = (typeof getVaultDisplayNameById === 'function')
+      ? getVaultDisplayNameById(selectedStudioVaultId)
+      : getActiveVaultDisplayName();
     if (vtsVaultPillEl) {
       vtsVaultPillEl.textContent = `🏛️ ${vaultName} · ${packs.length} ${packs.length === 1 ? 'Pack' : 'Packs'}`;
+    }
+    if (selectedStudioVaultId !== activeVid && !studioVaultPacksCache.has(selectedStudioVaultId)) {
+      packSelectEl.innerHTML = '<option value="">Loading vault packs...</option>';
+      topicListEl.innerHTML = '<div style="font-size:0.75rem;color:rgba(226,232,240,0.68);padding:10px;text-align:center;">Loading packs from vault...</div>';
+      if (vtsDoneStatEl) vtsDoneStatEl.textContent = '…';
+      loadStudioVaultPacksAsync(selectedStudioVaultId);
+      return null;
     }
     if (!packs.length) {
       packSelectEl.innerHTML = '<option value="">No JSON packs in active vault</option>';
@@ -33016,57 +33223,45 @@ Return STRICT JSON only.`;
     if (dlLabelEl) dlLabelEl.textContent = text || 'WAV';
     if (btnDownloadAudioEnd) {
       btnDownloadAudioEnd.classList.toggle('is-busy', !!busy);
-      btnDownloadAudioEnd.textContent = busy ? (text || 'Exporting...') : '⬇ Download WAV';
+      btnDownloadAudioEnd.textContent = busy ? (text || 'Saving WAV...') : '⬇ Download Full WAV';
+    }
+    const errWavBtn = document.getElementById('pm-btn-err-save-wav');
+    if (errWavBtn) errWavBtn.classList.toggle('is-busy', !!busy);
+  }
+
+  function updateErrSaveWavButton() {
+    const errWavBtn = document.getElementById('pm-btn-err-save-wav');
+    const errWavLbl = document.getElementById('pm-btn-err-save-wav-label');
+    if (!errWavBtn) return;
+    const readyCount = episodeDecodedAudioMap ? episodeDecodedAudioMap.size : 0;
+    errWavBtn.classList.toggle('hidden', readyCount < 1);
+    if (errWavLbl && readyCount >= 1) {
+      errWavLbl.textContent = `Save Played WAV (${readyCount} ${readyCount === 1 ? 'part' : 'parts'} · 0 API)`;
     }
   }
 
   async function downloadCurrentEpisodeAudio() {
-    if (isExportingEpisodeAudio) {
-      cancelAudioExportFlag = true;
-      setDownloadBtnVisual(false, 'WAV');
-      if (typeof showToast === 'function') showToast('Audio export cancelled.');
-      return;
-    }
+    if (isExportingEpisodeAudio) return;
     if (!masterSegments || !masterSegments.length) {
-      if (typeof showToast === 'function') showToast('Start the podcast episode first to download audio.');
+      if (typeof showToast === 'function') showToast('Play the episode first to save its clean WAV audio.');
       return;
     }
-    const myGen = sessionGen;
     isExportingEpisodeAudio = true;
-    cancelAudioExportFlag = false;
     const total = masterSegments.length;
     const orderedBufs = [];
-    let partialStop = false;
 
     try {
+      setDownloadBtnVisual(true, 'Saving...');
       for (let i = 0; i < total; i++) {
-        if (cancelAudioExportFlag || myGen !== sessionGen) return;
-        let buf = episodeDecodedAudioMap.get(i) || null;
-        if (!buf && segmentAudioCache.has(i)) {
-          try { buf = await segmentAudioCache.get(i); } catch (_) { buf = null; }
-        }
-        if (!buf) {
-          setDownloadBtnVisual(true, `${i + 1}/${total}...`);
-          try {
-            buf = await fetchSegmentWithAutoHeal(i, myGen);
-            if (buf) episodeDecodedAudioMap.set(i, buf);
-          } catch (_) {
-            partialStop = true;
-            break;
-          }
-        } else {
-          episodeDecodedAudioMap.set(i, buf);
-        }
+        const buf = episodeDecodedAudioMap.get(i) || null;
         if (buf) orderedBufs.push(buf);
       }
 
-      if (cancelAudioExportFlag || myGen !== sessionGen) return;
       if (!orderedBufs.length) {
-        if (typeof showToast === 'function') showToast('Audio quota busy — play a segment first, then tap Save Audio.');
+        if (typeof showToast === 'function') showToast('No decoded audio ready yet — listen to the episode first.');
         return;
       }
 
-      setDownloadBtnVisual(true, 'Saving...');
       const wavBlob = stitchAudioBuffersToWavBlob(orderedBufs, 0.22);
       if (!wavBlob) return;
       const rawTitle = (activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle : 'Podcast_Mehfil';
@@ -33082,10 +33277,13 @@ Return STRICT JSON only.`;
         try { URL.revokeObjectURL(url); } catch (_) {}
       }, 4000);
 
+      const totalWavSec = Math.round(orderedBufs.reduce((acc, b) => acc + (b && b.duration ? b.duration : 0), 0) + Math.max(0, orderedBufs.length - 1) * 0.22);
+      const durLbl = formatJourneyTime(totalWavSec * 1000);
+      const isFull = orderedBufs.length >= total;
       if (typeof showToast === 'function') {
-        showToast(partialStop
-          ? `Downloaded ${orderedBufs.length}/${total} segments as WAV (quota paused remaining).`
-          : `Downloaded complete podcast (${orderedBufs.length} parts) as WAV!`);
+        showToast(isFull
+          ? `Saved complete pure episode (${durLbl} WAV · doubts excluded)!`
+          : `Saved ${orderedBufs.length}/${total} played parts (${durLbl} WAV · 0 API · doubts excluded).`);
       }
     } finally {
       isExportingEpisodeAudio = false;
@@ -33095,8 +33293,35 @@ Return STRICT JSON only.`;
   }
 
   // Dynamic Active Batch / Pack Context Extractor (Schema-Accurate for ID Slices + en/hi/opts/ans/flowHtml)
+  function getStudioVaultPacksList(vaultId) {
+    const activeVid = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
+    const targetVid = vaultId || selectedStudioVaultId || activeVid;
+    if (targetVid === activeVid) return getActiveVaultPacksList();
+    if (studioVaultPacksCache.has(targetVid)) return studioVaultPacksCache.get(targetVid) || [];
+    return [];
+  }
+
+  function loadStudioVaultPacksAsync(vaultId) {
+    const activeVid = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
+    const targetVid = vaultId || activeVid;
+    if (targetVid === activeVid) {
+      studioVaultPacksCache.set(targetVid, getActiveVaultPacksList());
+      return Promise.resolve(getActiveVaultPacksList());
+    }
+    if (typeof readPacksFromAnyVaultIDB !== 'function') return Promise.resolve([]);
+    const myTok = ++studioVaultLoadToken;
+    return readPacksFromAnyVaultIDB(targetVid).then(list => {
+      const valid = Array.isArray(list) ? list.filter(p => p && p.payload && Array.isArray(p.payload.questions) && p.payload.questions.length > 0) : [];
+      studioVaultPacksCache.set(targetVid, valid);
+      if (myTok === studioVaultLoadToken && selectedStudioVaultId === targetVid && currentUniverseMode === 'pyq' && currentScope === 'bytopic') {
+        renderLobby();
+      }
+      return valid;
+    }).catch(() => []);
+  }
+
   function getSelectedVaultTopicContext() {
-    const packs = getActiveVaultPacksList();
+    const packs = getStudioVaultPacksList(selectedStudioVaultId);
     if (!packs.length) return null;
     let packObj = packs.find(p => p.id === selectedVaultPackId);
     if (!packObj) {
@@ -33276,15 +33501,26 @@ Return STRICT JSON only.`;
     }
     if (progDots) {
       progDots.innerHTML = '';
-      let firstUncovered = -1;
-      for (let i = 0; i < total; i++) {
-        if (!coveredSet.has(i) && firstUncovered === -1) firstUncovered = i;
-      }
-      for (let i = 0; i < total; i++) {
-        const d = document.createElement('span');
-        d.className = 'pm-prog-dot' + (coveredSet.has(i) ? ' done' : (i === firstUncovered ? ' now' : ''));
-        d.title = `Concept ${i + 1}: ${activeCtx.items[i].topic}`;
-        progDots.appendChild(d);
+      if (total > 20) {
+        const pct = total > 0 ? Math.min(100, Math.round((doneCount / total) * 100)) : 0;
+        const track = document.createElement('div');
+        track.style.cssText = 'width:92px;height:6px;border-radius:999px;background:rgba(255,255,255,0.14);overflow:hidden;flex-shrink:0;';
+        track.title = `${doneCount} / ${total} Concepts Covered (${pct}%)`;
+        const fill = document.createElement('div');
+        fill.style.cssText = `height:100%;width:${pct}%;border-radius:999px;background:linear-gradient(90deg,#34D399,#FBBF24);transition:width 0.35s ease;`;
+        track.appendChild(fill);
+        progDots.appendChild(track);
+      } else {
+        let firstUncovered = -1;
+        for (let i = 0; i < total; i++) {
+          if (!coveredSet.has(i) && firstUncovered === -1) firstUncovered = i;
+        }
+        for (let i = 0; i < total; i++) {
+          const d = document.createElement('span');
+          d.className = 'pm-prog-dot' + (coveredSet.has(i) ? ' done' : (i === firstUncovered ? ' now' : ''));
+          d.title = `Concept ${i + 1}: ${(activeCtx.items[i] && activeCtx.items[i].title) ? activeCtx.items[i].title : ''}`;
+          progDots.appendChild(d);
+        }
       }
     }
   }
@@ -33376,6 +33612,7 @@ ${remainingBlock}
       if (typeof pauseLiveJourneyClock === 'function') pauseLiveJourneyClock();
       if (typeof stopStudioBgm === 'function') stopStudioBgm(mode === 'ready');
       if (typeof stopBgKeepAlive === 'function') stopBgKeepAlive(mode === 'error');
+      if (mode === 'error' && typeof updateErrSaveWavButton === 'function') updateErrSaveWavButton();
     }
     if (stateReady) stateReady.classList.toggle('hidden', mode !== 'ready');
     if (stateConnecting) stateConnecting.classList.toggle('hidden', mode !== 'connecting');
@@ -33822,7 +34059,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       return polishMasterScriptTurns(buildFallbackTurns(ctx.items), ctx);
     }
 
-    const CHUNK_SIZE = (ctx.isTopicMastery && ctx.items.length > 16) ? 4 : ((ctx.isTopicMastery && ctx.items.length > 10) ? 3 : 2);
+    const CHUNK_SIZE = (ctx.isTopicMastery && ctx.items.length > 10) ? 3 : 2;
     const totalChunks = Math.max(1, Math.ceil(ctx.items.length / CHUNK_SIZE));
     let allRawTurns = [];
     let prevTail = [];
@@ -34690,8 +34927,13 @@ ${closingNote}
   }
 
   function snapshotInterruptBookmark() {
-    if (!activeSegTrack || !playCtx) return;
-    const playedSec = Math.max(0, (playCtx.currentTime - activeSegTrack.startAt) + activeSegTrack.offsetSec);
+    if (!activeSegTrack) return;
+    const bgTime = (activeBgSegAudio && isFinite(activeBgSegAudio.currentTime) && activeBgSegAudio.currentTime > 0)
+      ? activeBgSegAudio.currentTime : null;
+    if (bgTime === null && !playCtx) return;
+    const playedSec = bgTime !== null
+      ? Math.max(0, bgTime)
+      : Math.max(0, (playCtx.currentTime - activeSegTrack.startAt) + activeSegTrack.offsetSec);
     const remSec = activeSegTrack.audioBuf.duration - playedSec;
     if (remSec >= 2.0) {
       pausedSegmentBookmark = {
@@ -34707,11 +34949,53 @@ ${closingNote}
 
   function playDecodedBufferWithCues(audioBuf, turns, myGen, myPlayGen, onDone, allowWhileDoubt, startOffsetSec, segIdxForTrack) {
     stopLipSyncRaf();
+    stopBgSegFallbackAudio();
     const ctx = ensurePlayCtx();
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
 
     const safeOffset = Math.max(0, Math.min(Number(startOffsetSec) || 0, Math.max(0, audioBuf.duration - 0.25)));
     const remainingDur = Math.max(0.1, audioBuf.duration - safeOffset);
+
+    // Background / Screen-Off Android Chrome Resilience: if page is hidden or AudioContext is suspended, play via HTMLAudioElement so OS MediaSession keeps audio running outside the app!
+    if (!allowWhileDoubt && (document.hidden || ctx.state !== 'running') && typeof stitchAudioBuffersToWavBlob === 'function') {
+      try {
+        const wavBlob = stitchAudioBuffersToWavBlob([audioBuf]);
+        if (wavBlob) {
+          const url = URL.createObjectURL(wavBlob);
+          const bgAud = new Audio(url);
+          bgAud.preload = 'auto';
+          activeBgSegAudio = bgAud;
+          activeBgSegUrl = url;
+          if (typeof segIdxForTrack === 'number') {
+            activeSegTrack = { segIdx: segIdxForTrack, startAt: ctx.currentTime, offsetSec: safeOffset, audioBuf, turns };
+          }
+          let bgDone = false;
+          const finishBgOnce = () => {
+            if (bgDone) return;
+            bgDone = true;
+            stopBgSegFallbackAudio();
+            clearSegmentTimers();
+            if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
+            if (typeof onDone === 'function') onDone();
+          };
+          bgAud.onended = finishBgOnce;
+          bgAud.onerror = finishBgOnce;
+          if (safeOffset > 0) {
+            try { bgAud.currentTime = safeOffset; } catch (_) {}
+          }
+          setSpeakingVisual('live');
+          const p = bgAud.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              stopBgSegFallbackAudio();
+            });
+          }
+          return;
+        }
+      } catch (_) {
+        stopBgSegFallbackAudio();
+      }
+    }
     const timeline = analyzeAudioSpeakerTimeline(audioBuf, turns);
     const src = ctx.createBufferSource();
     src.buffer = audioBuf;
@@ -34789,10 +35073,11 @@ ${closingNote}
       btnGenFinalNotes.textContent = '✨ Notes';
     }
     if (miniTextEl && isMinimized) {
-      miniTextEl.textContent = '✓ Episode Complete · Notes Ready';
+      miniTextEl.textContent = 'DONE';
+      if (miniPillEl) miniPillEl.title = '✓ Episode Complete · Notes & Full WAV Ready (Tap to open)';
     }
     if (typeof showToast === 'function') {
-      showToast('Episode complete — open Notes or ask a doubt anytime.');
+      showToast('Episode complete — Download Full WAV or open Notes!');
     }
   }
 
@@ -34881,7 +35166,8 @@ ${closingNote}
     startStudioBgmIfEnabled();
     startLiveJourneyClock();
     if (miniTextEl && isMinimized) {
-      miniTextEl.textContent = `🎙️ ${(activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle.slice(0, 22) : 'Podcast Mehfil'} · LIVE`;
+      miniTextEl.textContent = 'LIVE';
+      if (miniPillEl) miniPillEl.title = `${(activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle : 'Podcast Mehfil'} · LIVE (Tap to open)`;
     }
 
     // RPM-SMART ZERO-SILENCE LOOKAHEAD: Keep segIdx+1 buffered immediately, pace segIdx+2 gently so Free-Tier RPM stays open for instant Live Doubts!
@@ -35622,6 +35908,7 @@ ${closingNote}
     }
     document.body.style.overflow = 'hidden';
     modal.classList.add('open');
+    pushPmBackHistoryGuard();
     if (currentUniverseMode === 'topic' && topicInput && o.prefillTopic) {
       topicInput.value = o.prefillTopic;
     }
@@ -35699,6 +35986,7 @@ ${closingNote}
   function closePodcastMehfil(skipMusicResume) {
     isMinimized = false;
     historyOpen = false;
+    wakeMiniPillFromGhost();
     if (miniPillEl) miniPillEl.classList.remove('open');
     if (historyPanelEl) historyPanelEl.classList.remove('open');
     teardownSessions();
@@ -35711,7 +35999,7 @@ ${closingNote}
 
   // Wire triggers
   if (fabBtn) fabBtn.addEventListener('click', () => openPodcastMehfil('batch'));
-  if (btnClose) btnClose.addEventListener('click', closePodcastMehfil);
+  if (btnClose) btnClose.addEventListener('click', () => closePodcastMehfil(false));
 
   async function launchCurrentUniverseMehfil(forceFreshResearch) {
     const apiKey = getApiKeySafe();
@@ -35890,6 +36178,18 @@ ${closingNote}
   if (btnMic) btnMic.addEventListener('click', toggleMic);
   if (btnDownloadAudio) btnDownloadAudio.addEventListener('click', downloadCurrentEpisodeAudio);
   if (btnDownloadAudioEnd) btnDownloadAudioEnd.addEventListener('click', downloadCurrentEpisodeAudio);
+  const btnErrSaveWav = document.getElementById('pm-btn-err-save-wav');
+  if (btnErrSaveWav) btnErrSaveWav.addEventListener('click', downloadCurrentEpisodeAudio);
+  if (vaultSelectEl) {
+    vaultSelectEl.addEventListener('change', () => {
+      selectedStudioVaultId = vaultSelectEl.value || '';
+      selectedVaultPackId = '';
+      selectedVaultTopicKey = '';
+      if (topicSearchEl) topicSearchEl.value = '';
+      studioVaultPacksCache.delete(selectedStudioVaultId);
+      renderLobby();
+    });
+  }
   if (packSelectEl) {
     packSelectEl.addEventListener('change', () => {
       selectedVaultPackId = packSelectEl.value || '';
@@ -35906,6 +36206,7 @@ ${closingNote}
   const topTopicPodBtn = document.getElementById('btn-open-topic-podcast-top');
   if (topTopicPodBtn) {
     topTopicPodBtn.addEventListener('click', () => {
+      selectedStudioVaultId = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
       selectedVaultPackId = '';
       selectedVaultTopicKey = '';
       if (topicSearchEl) topicSearchEl.value = '';
