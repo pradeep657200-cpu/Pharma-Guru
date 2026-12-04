@@ -29622,31 +29622,111 @@ body.theme-night .pm-chat-pod-btn {
 .pm-cozy-studio.is-live-audio .pm-hp-led { animation: pmHeadLed 1.3s ease-in-out infinite; }
 .pm-cozy-bar {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  background: linear-gradient(180deg, rgba(12, 18, 36, 0.94) 0%, rgba(7, 11, 24, 0.99) 100%);
+  border-top: 1px solid rgba(251, 191, 36, 0.22);
+  position: relative;
+}
+.pm-cozy-studio {
+  transition: box-shadow 0.45s ease, border-color 0.45s ease;
+}
+.pm-cozy-studio.is-live-audio {
+  border-color: rgba(251, 191, 36, 0.42);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 42px rgba(245, 158, 11, 0.16), 0 0 28px rgba(168, 85, 247, 0.14);
+}
+.pm-scene-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 11, 24, 0.28) 0%, transparent 26%, transparent 66%, rgba(10, 15, 32, 0.88) 100%);
+  z-index: 3;
+}
+.pm-scene-host-tags {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 9px;
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
-  background: linear-gradient(180deg, rgba(10, 15, 30, 0.92), rgba(7, 11, 23, 0.98));
-  border-top: 1px solid rgba(251, 191, 36, 0.16);
+  pointer-events: none;
+  z-index: 4;
+}
+.pm-host-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.pm-host-chip.sona {
+  background: rgba(139, 92, 246, 0.24);
+  border: 1px solid rgba(196, 181, 253, 0.36);
+  color: #EDE9FE;
+}
+.pm-host-chip.guru {
+  background: rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(253, 224, 71, 0.36);
+  color: #FEF3C7;
+}
+.pm-host-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.75;
+}
+.pm-cozy-studio.is-live-audio .pm-host-dot {
+  animation: pmJourneyPulse 1.3s ease-in-out infinite;
+  opacity: 1;
+}
+.pm-deck-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
 }
 .pm-cozy-eq {
   display: flex;
   align-items: center;
-  gap: 3px;
-  height: 24px;
-  min-width: 56px;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  width: 100%;
+  margin-top: 2px;
 }
 .pm-cozy-eq-bar {
   width: 3.5px;
   height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #FDE68A, #C084FC);
-  transition: height 0.08s ease-out, opacity 0.15s ease;
-  opacity: 0.42;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #34D399 0%, #FBBF24 55%, #C084FC 100%);
+  transition: height 0.08s ease-out, opacity 0.2s ease;
+  opacity: 0.45;
+  animation: pmEqIdleWave 2.4s ease-in-out infinite;
 }
-.pm-cozy-studio.is-live-audio .pm-cozy-eq-bar { opacity: 0.98; }
+.pm-cozy-eq-bar:nth-child(odd) { animation-delay: 0.25s; }
+.pm-cozy-eq-bar:nth-child(3n) { animation-delay: 0.55s; }
+.pm-cozy-eq-bar:nth-child(4n) { animation-delay: 0.85s; }
+@keyframes pmEqIdleWave {
+  0%, 100% { transform: scaleY(0.85); opacity: 0.38; }
+  50% { transform: scaleY(1.45); opacity: 0.72; }
+}
+.pm-cozy-studio.is-live-audio .pm-cozy-eq-bar {
+  animation: none;
+  opacity: 0.98;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.38);
+}
 .pm-cozy-status-col {
-  flex: 1;
+  width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -29662,15 +29742,124 @@ body.theme-night .pm-chat-pod-btn {
   min-height: 0;
 }
 .pm-cozy-studio .pm-visor-status {
-  font-size: 0.76rem;
+  font-size: 0.86rem;
   font-weight: 800;
   color: #F8FAFC;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 .pm-cozy-sub-hosts {
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: rgba(203, 213, 225, 0.72);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(203, 213, 225, 0.74);
+  letter-spacing: 0.03em;
+}
+.pm-deck-timeline {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+.pm-deck-timeline .pm-journey-rail {
+  flex: 1;
+  width: auto !important;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.pm-deck-timeline .pm-live-timer {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #F8FAFC;
+}
+.pm-deck-timeline .pm-live-total {
+  font-size: 0.70rem;
+  font-weight: 700;
+  color: rgba(203, 213, 225, 0.78);
+  margin-left: 0;
+}
+.pm-deck-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding-top: 2px;
+}
+.pm-deck-left {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+}
+.pm-replay-mini-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.68);
+  color: #E2E8F0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.pm-replay-mini-btn:hover {
+  background: rgba(99, 102, 241, 0.26);
+  border-color: rgba(165, 180, 252, 0.55);
+  color: #FDE68A;
+}
+.pm-replay-mini-btn:active { transform: scale(0.92); }
+.pm-deck-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.pm-deck-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.pm-deck-center .pm-pause-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  box-shadow: 0 10px 28px rgba(245, 158, 11, 0.42), 0 0 0 4px rgba(251, 191, 36, 0.14);
+}
+.pm-cozy-studio.is-live-audio .pm-deck-center .pm-pause-btn {
+  animation: pmHeroOrbGlow 2.4s ease-in-out infinite;
+}
+@keyframes pmHeroOrbGlow {
+  0%, 100% { box-shadow: 0 10px 28px rgba(245, 158, 11, 0.42), 0 0 0 4px rgba(251, 191, 36, 0.14); }
+  50% { box-shadow: 0 12px 34px rgba(245, 158, 11, 0.62), 0 0 0 8px rgba(251, 191, 36, 0.22); }
+}
+.pm-deck-right .pm-mic-btn {
+  width: 48px;
+  height: 48px;
+}
+.pm-deck-left .pm-bgm-pill {
+  padding: 7px 11px;
+  font-size: 0.72rem;
+  border-radius: 999px;
+}
+@media (max-width: 420px) {
+  .pm-cozy-bar { padding: 12px 12px 14px; gap: 10px; }
+  .pm-deck-center .pm-pause-btn { width: 54px; height: 54px; }
+  .pm-deck-right .pm-mic-btn { width: 44px; height: 44px; }
+  .pm-deck-left { gap: 5px; }
+  .pm-deck-left .pm-bgm-pill { padding: 6px 8px; font-size: 0.67rem; }
+  .pm-replay-mini-btn { width: 30px; height: 30px; }
 }
 
 /* Frosted-Glass Softly Faded Loader (Topic-Sniper Aesthetic) */
@@ -29716,7 +29905,8 @@ body.theme-night .pm-chat-pod-btn {
   animation: pmJourneyPulse 1.6s ease-in-out infinite;
   flex-shrink: 0;
 }
-.pm-live-journey.paused .pm-journey-dot {
+.pm-live-journey.paused .pm-journey-dot,
+.pm-deck-timeline.paused .pm-journey-dot {
   background: #FBBF24;
   box-shadow: 0 0 6px rgba(251, 191, 36, 0.65);
   animation: none;
@@ -31024,57 +31214,71 @@ body.theme-night .pm-chat-pod-btn {
             <rect x="291" y="218" width="10" height="15" rx="5" fill="#1E293B" stroke="#FBBF24" stroke-width="1.3"/>
             <circle cx="296" cy="229" r="1.4" fill="#34D399"/>
           </svg>
+          <div class="pm-scene-vignette" aria-hidden="true"></div>
+          <div class="pm-scene-host-tags" aria-hidden="true">
+            <span class="pm-host-chip sona"><span class="pm-host-dot"></span>Sona</span>
+            <span class="pm-host-chip guru"><span class="pm-host-dot"></span>Guru</span>
+          </div>
         </div>
 
-        <!-- Unified Studio Control Bar: Audio-Reactive EQ + Status + Tap-to-Interrupt Mic -->
+        <!-- Cinematic 3-Tier Podcast Studio Deck -->
         <div class="pm-cozy-bar">
-          <div class="pm-cozy-eq" id="pm-cozy-eq" aria-hidden="true">
-            <span class="pm-cozy-eq-bar"></span>
-            <span class="pm-cozy-eq-bar"></span>
-            <span class="pm-cozy-eq-bar"></span>
-            <span class="pm-cozy-eq-bar"></span>
-            <span class="pm-cozy-eq-bar"></span>
-            <span class="pm-cozy-eq-bar"></span>
-            <span class="pm-cozy-eq-bar"></span>
-            <span class="pm-cozy-eq-bar"></span>
+          <!-- Tier 1: Status + Wide 16-Bar Glowing Audio Spectrum -->
+          <div class="pm-deck-top">
+            <div class="pm-cozy-status-col">
+              <div class="pm-visor-shell" id="pm-visor-shell" data-mood="idle" data-gaze="center">
+                <div class="pm-visor-status" id="pm-visor-status">Live Audio Studio</div>
+              </div>
+              <div class="pm-cozy-sub-hosts">Guru &amp; Sona · Dual-Host Studio</div>
+            </div>
+            <div class="pm-cozy-eq" id="pm-cozy-eq" aria-hidden="true">
+              <span class="pm-cozy-eq-bar"></span><span class="pm-cozy-eq-bar"></span>
+              <span class="pm-cozy-eq-bar"></span><span class="pm-cozy-eq-bar"></span>
+              <span class="pm-cozy-eq-bar"></span><span class="pm-cozy-eq-bar"></span>
+              <span class="pm-cozy-eq-bar"></span><span class="pm-cozy-eq-bar"></span>
+              <span class="pm-cozy-eq-bar"></span><span class="pm-cozy-eq-bar"></span>
+              <span class="pm-cozy-eq-bar"></span><span class="pm-cozy-eq-bar"></span>
+              <span class="pm-cozy-eq-bar"></span><span class="pm-cozy-eq-bar"></span>
+              <span class="pm-cozy-eq-bar"></span><span class="pm-cozy-eq-bar"></span>
+            </div>
           </div>
 
-          <div class="pm-cozy-status-col">
-            <div class="pm-visor-shell" id="pm-visor-shell" data-mood="idle" data-gaze="center">
-              <div class="pm-visor-status" id="pm-visor-status">Live Audio Studio</div>
-            </div>
-            <div class="pm-cozy-sub-hosts">Guru &amp; Sona</div>
-            <div class="pm-status-pills-row">
-              <div class="pm-live-journey" id="pm-live-journey" aria-label="Podcast elapsed and total duration">
-                <span class="pm-journey-dot" aria-hidden="true"></span>
-                <span class="pm-live-timer" id="pm-live-timer">00:00</span>
-                <span class="pm-live-total" id="pm-live-total"></span>
-                <span class="pm-journey-rail" aria-hidden="true"><span class="pm-journey-fill" id="pm-live-journey-fill"></span></span>
-              </div>
+          <!-- Tier 2: Full-Width Spotify-Style Cinematic Timeline -->
+          <div class="pm-deck-timeline" id="pm-live-journey" aria-label="Podcast elapsed and total duration">
+            <span class="pm-journey-dot" aria-hidden="true"></span>
+            <span class="pm-live-timer" id="pm-live-timer">00:00</span>
+            <span class="pm-journey-rail" aria-hidden="true"><span class="pm-journey-fill" id="pm-live-journey-fill"></span></span>
+            <span class="pm-live-total" id="pm-live-total"></span>
+          </div>
+
+          <!-- Tier 3: Symmetrical 3-Zone Hero Control Deck -->
+          <div class="pm-deck-controls">
+            <div class="pm-deck-left">
               <button type="button" class="pm-bgm-pill" id="pm-bgm-pill" title="Toggle Rain Ambience & Cycle Volume (Soft / Cozy / Deep / Off)" aria-label="Background Ambience Control">
                 <span id="pm-bgm-icon" aria-hidden="true">🌧️</span>
                 <span id="pm-bgm-text">BGM</span>
                 <span class="pm-bgm-lvl" id="pm-bgm-lvl">Soft</span>
               </button>
-
+              <button type="button" class="pm-replay-mini-btn" id="pm-btn-live-replay" title="Replay this episode from Start (Part 1)" aria-label="Replay from Start">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+              </button>
             </div>
-          </div>
-
-          <div class="pm-cozy-controls">
-            <div class="pm-pause-wrap">
+            <div class="pm-deck-center">
               <button type="button" class="pm-pause-btn" id="pm-btn-pause" title="Pause or Resume Podcast" aria-label="Pause or Resume Podcast">
-                <span id="pm-pause-icon" style="font-size:15px;line-height:1;">⏸</span>
+                <span id="pm-pause-icon" style="font-size:18px;line-height:1;">⏸</span>
               </button>
               <div class="pm-mic-label" id="pm-pause-label">Pause</div>
             </div>
-            <div class="pm-cozy-mic-wrap">
-              <button type="button" class="pm-mic-btn" id="pm-btn-mic" title="Tap to interrupt anytime">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
-                </svg>
-              </button>
-              <div class="pm-mic-label" id="pm-mic-label">Tap to Interrupt</div>
+            <div class="pm-deck-right">
+              <div class="pm-cozy-mic-wrap">
+                <button type="button" class="pm-mic-btn" id="pm-btn-mic" title="Tap to interrupt anytime">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
+                  </svg>
+                </button>
+                <div class="pm-mic-label" id="pm-mic-label">Ask Doubt</div>
+              </div>
             </div>
           </div>
         </div>
@@ -31451,7 +31655,7 @@ body.theme-night .pm-chat-pod-btn {
       const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
       w(0, 'RIFF'); v.setUint32(4, 36 + samples * 2, true); w(8, 'WAVE');
       w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-      w(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+      v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
       w(36, 'data'); v.setUint32(40, samples * 2, true);
       bgKeepAliveBlobUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
     } catch (_) {}
@@ -31568,7 +31772,7 @@ body.theme-night .pm-chat-pod-btn {
       const turns = (seg && Array.isArray(seg.turns)) ? seg.turns : [];
       let segChars = 0;
       for (let t = 0; t < turns.length; t++) {
-        const txt = String((turns[t] && (turns[t].text || turns[t].line)) || '').replace(/\s+/g, ' ').trim();
+        const txt = String((turns[t] && (turns[t].t || turns[t].text || turns[t].line)) || '').replace(/\s+/g, ' ').trim();
         segChars += txt.length;
       }
       const buf = episodeDecodedAudioMap.get(i);
@@ -31597,15 +31801,13 @@ body.theme-night .pm-chat-pod-btn {
     const tEl = document.getElementById('pm-live-timer');
     const totEl = document.getElementById('pm-live-total');
     const fEl = document.getElementById('pm-live-journey-fill');
-    const est = computeEpisodeDurationEstimate();
-
     if (tEl) tEl.textContent = formatJourneyTime(liveJourneyElapsedMs);
     if (totEl) {
-      if (est.totalSec > 0) {
-        const totalDisplaySec = episodeCompleted
-          ? Math.max(Math.round(liveJourneyElapsedMs / 1000), est.totalSec)
-          : Math.max(Math.round(liveJourneyElapsedMs / 1000) + 1, est.totalSec);
-        totEl.textContent = `/ ${est.exact ? '' : '~'}${formatJourneyTime(totalDisplaySec * 1000)}`;
+      if (episodeCompleted) {
+        totEl.textContent = 'DONE';
+      } else if (masterSegments && masterSegments.length > 0) {
+        const curPart = Math.min(masterSegments.length, (segmentCursor || 0) + 1);
+        totEl.textContent = `Part ${curPart}/${masterSegments.length}`;
       } else {
         totEl.textContent = '';
       }
@@ -33188,7 +33390,7 @@ Return STRICT JSON only.`;
       const q = selectedQs[i] || {};
       const qEn = stripHtml(q.en || q.question || q.q || '');
       const qHi = stripHtml(q.hi || '');
-      const qText = (qEn || qHi).slice(0, 200);
+      const qText = (qHi || qEn).slice(0, 200);
       const opts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : []);
       const ansIdx = typeof q.ans === 'number' ? q.ans : (typeof q.correctIndex === 'number' ? q.correctIndex : -1);
       const ans = (ansIdx >= 0 && opts[ansIdx] != null) ? sanitizeForSpokenContext(opts[ansIdx]).slice(0, 120) : '';
@@ -34323,7 +34525,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       return polishMasterScriptTurns(buildFallbackTurns(ctx.items), ctx);
     }
 
-    const CHUNK_SIZE = (ctx.isTopicMastery && ctx.items.length > 10) ? 3 : 2;
+    const CHUNK_SIZE = 2;
     const totalChunks = Math.max(1, Math.ceil(ctx.items.length / CHUNK_SIZE));
     const partialKey = MEM_PREFIX + 'script_partial_v13::' + ctx.memKey;
     let allRawTurns = [];
@@ -34432,8 +34634,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 ${topicMasteryNote}
 ${continuityNote}
 
-⚠️ सख़्त हिंदी नियम: नीचे दिए कच्चे बिंदुओं में यदि कोई अंग्रेज़ी वाक्य या व्याख्या हो, तो उसे 100% सरल बोलचाल की देसी हिंदी में बदलकर ही संवाद लिखना — कभी अंग्रेज़ी वाक्य मत दोहराना!
-इस भाग के बिंदु (हर बिंदु पर 6–8 जीवंत पिंग-पॉन्ग संवाद लिखो और सही "c" इंडेक्स रखो):
+⚠️ सख़्त हिंदी और शांत रफ़्तार नियम:
+- नीचे दिए बिंदुओं में कोई भी अंग्रेज़ी वाक्य हो, तो उसे 100% सरल रोज़मर्रा की बोलचाल वाली हिंदी में बदलकर ही संवाद लिखना — कभी अंग्रेज़ी शब्द या तकिया कलाम मत ठूँसना।
+- धीमी, शांत, और सांस लेने लायक रफ़्तार रखो: हर संवाद छोटा और शीशे जैसा साफ़ हो (एक लाइन में एक ही बात)।
+- अगर इस भाग के दोनों बिंदु एक ही तथ्य से जुड़े हों, तो एक ही बात को दो बार मत दोहराना — उन्हें मिलाकर एक ही सहज कहानी में समझाओ।
+इस भाग के बिंदु (हर बिंदु पर सिर्फ़ 4–5 शांत, स्वाभाविक और गहरे संवाद लिखो और सही "c" इंडेक्स रखो):
 ${itemsBlock}
 
 ${closingNote}
@@ -35255,65 +35460,27 @@ ${closingNote}
 
     const safeOffset = Math.max(0, Math.min(Number(startOffsetSec) || 0, Math.max(0, audioBuf.duration - 0.25)));
     const remainingDur = Math.max(0.1, audioBuf.duration - safeOffset);
-
-    // Background / Screen-Off Android Chrome Resilience: if page is hidden or AudioContext is suspended, play via HTMLAudioElement so OS MediaSession keeps audio running outside the app!
-    if (!allowWhileDoubt && (document.hidden || ctx.state !== 'running') && typeof stitchAudioBuffersToWavBlob === 'function') {
-      try {
-        const wavBlob = stitchAudioBuffersToWavBlob([audioBuf]);
-        if (wavBlob) {
-          const url = URL.createObjectURL(wavBlob);
-          const bgAud = new Audio(url);
-          bgAud.preload = 'auto';
-          activeBgSegAudio = bgAud;
-          activeBgSegUrl = url;
-          if (typeof segIdxForTrack === 'number') {
-            activeSegTrack = { segIdx: segIdxForTrack, startAt: ctx.currentTime, offsetSec: safeOffset, audioBuf, turns };
-          }
-          let bgDone = false;
-          const finishBgOnce = () => {
-            if (bgDone) return;
-            bgDone = true;
-            stopBgSegFallbackAudio();
-            clearSegmentTimers();
-            if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
-            if (typeof onDone === 'function') onDone();
-          };
-          bgAud.onended = finishBgOnce;
-          bgAud.onerror = finishBgOnce;
-          if (safeOffset > 0) {
-            try { bgAud.currentTime = safeOffset; } catch (_) {}
-          }
-          setSpeakingVisual('live');
-          const p = bgAud.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(() => {
-              stopBgSegFallbackAudio();
-            });
-          }
-          return;
-        }
-      } catch (_) {
-        stopBgSegFallbackAudio();
-      }
-    }
     const timeline = analyzeAudioSpeakerTimeline(audioBuf, turns);
     const src = ctx.createBufferSource();
     src.buffer = audioBuf;
     src.connect(masterGain);
     activeSources.add(src);
 
+    const nowT = ctx.currentTime;
     const startAt = (allowWhileDoubt || safeOffset > 0)
-      ? (ctx.currentTime + 0.015)
-      : Math.max(ctx.currentTime + 0.015, nextStartTime);
+      ? (nowT + 0.015)
+      : Math.min(nowT + 0.35, Math.max(nowT + 0.015, nextStartTime));
 
     if (!allowWhileDoubt && typeof segIdxForTrack === 'number') {
       activeSegTrack = { segIdx: segIdxForTrack, startAt, offsetSec: safeOffset, audioBuf, turns };
     }
 
     let doneFired = false;
+    let stallWatchdog = null;
     const finishOnce = () => {
       if (doneFired) return;
       doneFired = true;
+      if (stallWatchdog) { clearTimeout(stallWatchdog); activeSegTimers.delete(stallWatchdog); stallWatchdog = null; }
       stopLipSyncRaf();
       activeSources.delete(src);
       clearSegmentTimers();
@@ -35326,6 +35493,17 @@ ${closingNote}
     if (safeOffset > 0) src.start(startAt, safeOffset);
     else src.start(startAt);
     nextStartTime = startAt + remainingDur;
+
+    // Anti-silent-stall watchdog: if Web Audio onended ever misses on mobile, cleanly advance instead of dead silence
+    stallWatchdog = setTimeout(() => {
+      if (!doneFired && myGen === sessionGen && myPlayGen === playbackGen && !isManuallyPaused && (!isPausedForDoubt || allowWhileDoubt)) {
+        if (ctx.state === 'running' && ctx.currentTime >= (startAt + remainingDur - 0.15)) {
+          try { src.stop(); } catch (_) {}
+          finishOnce();
+        }
+      }
+    }, Math.round((remainingDur + 3.5) * 1000));
+    activeSegTimers.add(stallWatchdog);
 
     // Real-time 60fps Audio-Reactive Unified Equalizer Loop (zero per-host swap, zero CPU lag!)
     setSpeakingVisual('live');
@@ -35449,6 +35627,7 @@ ${closingNote}
         btnSetKey.classList.toggle('hidden', !isQuotaErr);
         btnSetKey.textContent = 'Switch / Add API Key';
       }
+      updateErrSaveWavButton();
       setUiState('error');
       return;
       }
@@ -36450,15 +36629,21 @@ ${closingNote}
     ensurePlayCtx();
     if (!activeCtx && currentUniverseMode === 'pyq') activeCtx = collectDynamicBatchContext(currentScope);
     if (!activeCtx) { launchCurrentUniverseMehfil(false); return; }
+    teardownSessions();
     episodeMem = loadEpisodeMemory(activeCtx);
     episodeMem.coveredIndices = [];
     episodeMem.scriptCursor = 0;
+    episodeMem.elapsedMs = 0;
+    liveJourneyElapsedMs = 0;
     saveEpisodeMemory(activeCtx, episodeMem);
     masterScript = [];
     segmentAudioCache.clear();
+    if (typeof showToast === 'function') showToast('Replaying episode from Part 1...');
     launchCurrentUniverseMehfil(false);
   }
   if (btnReplaySame) btnReplaySame.addEventListener('click', replaySamePodcastFromStart);
+  const btnLiveReplay = document.getElementById('pm-btn-live-replay');
+  if (btnLiveReplay) btnLiveReplay.addEventListener('click', replaySamePodcastFromStart);
   if (btnRestartFresh) btnRestartFresh.addEventListener('click', restartBatchEpisodeFresh);
   if (btnErrRestart) btnErrRestart.addEventListener('click', restartBatchEpisodeFresh);
   if (btnRetry) btnRetry.addEventListener('click', () => {
