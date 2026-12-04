@@ -35423,7 +35423,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
-    const scriptKey = MEM_PREFIX + 'script_v15::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v14::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -35446,7 +35446,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
     const CHUNK_SIZE = 2;
     const totalChunks = Math.max(1, Math.ceil(ctx.items.length / CHUNK_SIZE));
-    const partialKey = MEM_PREFIX + 'script_partial_v15::' + ctx.memKey;
+    const partialKey = MEM_PREFIX + 'script_partial_v14::' + ctx.memKey;
     let allRawTurns = [];
     let prevTail = [];
     let startChunk = 0;
@@ -35481,7 +35481,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
    - शून्य मेटा-बयान: कभी भी "8वीं का बच्चा", "टपरी वाले चाचा", "खान सर", "Zero to Emperor", या किसी परीक्षा के बारे में चिल्लाकर मत बोलो।
 2. शून्य तकिया कलाम, शून्य दोहराव और हर बार बिल्कुल ताज़ा मिसाल (सबसे सख़्त बैन!):
    - एक ही उदाहरण, एक ही सेटिंग, या एक ही शुरुआत वाला वाक्य पूरे एपिसोड में दोबारा कभी मत दोहराओ! हर कॉन्सेप्ट के लिए उस टॉपिक के हिसाब से बिल्कुल नई, मौलिक और सटीक मिसाल खुद गढ़ो।
-   - ये रटी-रटाई लाइनें 100% बैन हैं: "परीक्षा में अक्सर यही सवाल...", "एग्जाम में ऐसे ही छपेगा", "सीधे नंबर दिलाता है", "स्वागत है", "आज हम बात करेंगे", "अरे वाह", "बिल्कुल सही", "बहुत बढ़िया", "सही पकड़ा", "चलिए आगे बढ़ते हैं", "असली राज़ तो ये है", "मैं बताता हूँ", "मैं बताती हूँ", "चलो समझते हैं", "पॉइंट 1", "कॉन्सेप्ट", "एग्जाम ट्रैप", "मेमोरी हुक", "फोनेटिक हुक", "बिज़ार हुक", "निमोनिक", "शॉर्टकट ट्रिक", "याद रखने का तरीका", "रटने की ट्रिक"।
+   - ये रटी-रटाई लाइनें 100% बैन हैं: "परीक्षा में अक्सर यही सवाल...", "एग्जाम में ऐसे ही छपेगा", "सीधे नंबर दिलाता है", "स्वागत है", "आज हम बात करेंगे", "अरे वाह", "बिल्कुल सही", "बहुत बढ़िया", "सही पकड़ा", "चलिए आगे बढ़ते हैं", "असली राज़ तो ये है", "मैं बताता हूँ", "मैं बताती हूँ", "चलो समझते हैं", "पॉइंट 1", "कॉन्सेप्ट", "एग्जाम ट्रैप"।
    - कोई भी ब्रैकेट/स्टेज डायरेक्शन (जैसे "(हँसते हुए)") मत लिखो।
 3. अल्ट्रा-ह्यूमनाइज्ड ऑर्गेनिक बातचीत (कोई रोबोटिक फॉर्मूला नहीं!):
    - हर बिंदु पर 6 से 8 स्वाभाविक पिंग-पॉन्ग संवाद ("m" और "f") लिखो, लेकिन एक ही ढर्रे पर मत चलो!
@@ -35491,13 +35491,6 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
    - हर संवाद में "e" (emotion cue) ज़रूर दो, इनमें से सबसे सटीक चुनकर: "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure"।
    - एक ही भाव लगातार मत दोहराओ — बातचीत के मूड के साथ स्वाभाविक उतार-चढ़ाव रखो।
    - जहाँ सच में मानवीय एहसास जँचे, वहाँ पूरे हिस्से में 2–3 बार स्वाभाविक रूप से <short pause>, <chuckle>, <sigh>, <gasp>, या <laugh> इस्तेमाल करो।
-5. हाई-प्रेशर मेमोरी लॉक और आंतरिक "छलनी" नियम (Silent Sieve Engine — केवल जहाँ सच में ज़रूरत हो, पुराने कंटेंट में शून्य कटौती):
-   - कब लगाना है (Need Filter): जब भी किसी बिंदु में कोई ऐसा फार्मेसी तथ्य आए जो परीक्षा हॉल के भारी दबाव में फिसल सकता है — जैसे कठिन ड्रग के नाम, Drug Schedules (Schedule H बनाम X बनाम G), Receptor subtypes, CYP enzymes (inducer बनाम inhibitor), Antidotes, Side Effects, IP/BP मान, या 50-50 कन्फ्यूज़ करने वाला जोड़ा — तब पहले 4–5 संवाद में पूरी कहानी और गहरी समझ साफ़ करने के बाद, ठीक उसी बिंदु के अंत में 2 अतिरिक्त स्वाभाविक संवाद में उसे दिमाग़ में पक्का लॉक करो। अगर बात पहले से ही सीधी कहानी या कॉमन-सेंस से 100% साफ़ हो चुकी है, तो ज़बरदस्ती तुकबंदी मत ठूँसो।
-   - आंतरिक छलनी टेस्ट (बोलने से पहले मन में परखो):
-     (क) सबसे कमज़ोर छात्र कसौटी: जो जुड़ाव बना रहे हो, क्या बिल्कुल शुरुआती छात्र को भी भारी तनाव में 2 सेकंड के अंदर उससे सटीक जवाब याद आ जाएगा? अगर ज़रा भी जटिल या फीका लगे, तो उसे वहीं रद्द करके नया बनाओ।
-     (ख) कमज़ोर हुक भस्म नियम: अगर दिए गए संदर्भ में कोई पुराना या कमज़ोर हुक लिखा हो, तो उसे आँख बंद करके कभी मत बोलना — उसे छलनी में परखो और ज़रूरत पड़े तो उससे ज़्यादा सीधा, ज़बरदस्त और ताज़ा जुड़ाव खुद गढ़ो।
-     (ग) सबसे सटीक विधि चुनो: तथ्य के हिसाब से सबसे असरदार तरीका चुनना — ध्वनि-मेल (ड्रग/शब्द की आवाज़ से सीधा देसी रिश्ता), अजीब-सी चलती तस्वीर (दिमाग़ में एक सेकंड की मज़ेदार या चौंकाने वाली तस्वीर जो चाहकर भी न भूले), या उल्टा जोड़ा (दो मिलते-जुलते ड्रग्स या शेड्यूल्स का एक-लाइन साफ़ अंतर)। जुड़ाव खुद इतना छोटा और सीधा हो कि उसे याद रखने के लिए दूसरा सहारा न लगे।
-   - 100% सीमलेस और शून्य मेटा-भाषा: गुरु या सोना कभी भी "मेमोरी हुक", "निमोनिक", "फोनेटिक हुक", "बिज़ार हुक", "शॉर्टकट ट्रिक", "याद रखने का तरीका", या "एग्जाम हॉल में याद रखना" जैसे मेटा-शब्द बिल्कुल नहीं बोलें! यह जुड़ाव बातचीत में एकदम स्वाभाविक दोस्ताना मोड़ की तरह आए — जैसे सोना हल्का उलझकर या हँसकर कहे कि "अच्छा सुनो, कल तक तो ये दोनों दवाइयों के नाम मेरे दिमाग़ में मिल जाएँगे..." या "इस नाम से मेरे दिमाग़ में बड़ी अजीब तस्वीर बन रही है..." — और दोनों हँसी-मज़ाक में वह आवाज़ या तस्वीर हमेशा के लिए पक्की कर दें।
 
 केवल STRICT JSON Array लौटाओ (कोई markdown fence नहीं):
 [{"s":"m","t":"पहला संवाद...","c":0,"e":"warm_story"},{"s":"f","t":"दूसरा छोटा रिएक्शन...","c":0,"e":"curious"}]`;
@@ -35540,7 +35533,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           it.qText ? `सवाल/बात: ${sanitizeForSpokenContext(it.qText)}` : '',
           it.enHint ? `अंग्रेज़ी Exam Term संदर्भ (केवल तकनीकी नाम लें, अंग्रेज़ी वाक्य नहीं): ${it.enHint}` : '',
           it.ans ? `सटीक तथ्य: ${sanitizeForSpokenContext(it.ans)}` : '',
-          it.hook ? `कच्चा संदर्भ हुक (पहले छलनी टेस्ट करो — कमज़ोर लगे तो रद्द करके नया ज़बरदस्त जुड़ाव गढ़ो): ${sanitizeForSpokenContext(it.hook)}` : '',
+          it.hook ? `देसी उदाहरण: ${sanitizeForSpokenContext(it.hook)}` : '',
           it.trap ? `आम उलझन: ${sanitizeForSpokenContext(it.trap)}` : '',
           it.exp ? `कारण: ${sanitizeForSpokenContext(it.exp)}` : ''
         ].filter(Boolean);
@@ -35565,7 +35558,7 @@ ${continuityNote}
 - नीचे दिए बिंदुओं में कोई भी अंग्रेज़ी वाक्य हो, तो उसे 100% सरल रोज़मर्रा की बोलचाल वाली हिंदी में बदलकर ही संवाद लिखना — कभी अंग्रेज़ी शब्द या तकिया कलाम मत ठूँसना।
 - धीमी, शांत, और सांस लेने लायक रफ़्तार रखो: हर संवाद छोटा और शीशे जैसा साफ़ हो (एक लाइन में एक ही बात)।
 - अगर इस भाग के दोनों बिंदु एक ही तथ्य से जुड़े हों, तो एक ही बात को दो बार मत दोहराना — उन्हें मिलाकर एक ही सहज कहानी में समझाओ।
-इस भाग के बिंदु (हर बिंदु पर 4–5 शांत, स्वाभाविक और गहरे संवाद में पूरी कहानी व समझ साफ़ करो — और जहाँ ड्रग नाम/शेड्यूल/एंज़ाइम/एंटीडोट/उलझन वाला तथ्य हो वहाँ ठीक उसी बिंदु के अंत में 2 अतिरिक्त स्वाभाविक संवाद में बिना किसी मेटा-शब्द के हाई-प्रेशर मेमोरी लॉक बैठाओ; सही "c" इंडेक्स रखो):
+इस भाग के बिंदु (हर बिंदु पर सिर्फ़ 4–5 शांत, स्वाभाविक और गहरे संवाद लिखो और सही "c" इंडेक्स रखो):
 ${itemsBlock}
 
 ${closingNote}
@@ -35772,8 +35765,8 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v15::' + activeCtx.memKey;
-      const skp14 = MEM_PREFIX + 'script_partial_v15::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v14::' + activeCtx.memKey;
+      const skp14 = MEM_PREFIX + 'script_partial_v14::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
     } catch (_) {}
@@ -37191,7 +37184,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v15::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v14::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
