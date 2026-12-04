@@ -9045,12 +9045,6 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
           <svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           <span id="bsn-warmup-label">Warmup (Q1–Q10)</span>
         </button>
-        <button type="button" class="bsn-pill-btn bsn-notes-btn bsn-compact-btn" id="btn-bsn-notebook" title="इस JSON Pack के ऑटो-सेव्ड Batch Smart Notes खोलें">
-          <span class="bsn-live-dot" id="bsn-live-dot"></span>
-          <svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>
-          <span>Notes</span>
-          <span class="bsn-count-badge" id="bsn-notes-count">0</span>
-        </button>
       </div>
       <div class="bsn-bar-group">
         <button type="button" class="bsn-pill-btn bsn-compact-btn tsl-vault-polish-btn" id="btn-ts-vault-polish" style="display:none;" title="इस Pack के बचे हुए Questions में Peak-Strength Explanation + Trap Diff + Desi Hook जोड़ें">
@@ -9177,10 +9171,6 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
     <div class="confetti-layer" id="confetti-layer"></div>
     <h2 style="margin:0 0 6px; font-size:1.15rem;" id="batch-done-title">🎉 Batch 1 Complete!</h2>
     <p style="margin:0 0 12px; font-size:0.9rem; font-weight:600;" id="batch-done-stats"></p>
-    <div class="bsn-bg-hint" id="bsn-complete-hint">
-      <span id="bsn-complete-hint-txt">✨ इस Batch के Smart Notes background में तैयार हो रहे हैं...</span>
-      <button type="button" id="btn-bsn-open-from-complete">📒 खोलें</button>
-    </div>
     <button type="button" class="big-cta" id="btn-unlock-next-batch">🚀 Unlock Next 10 Questions ➔</button>
     <button type="button" class="skip-gate-btn" id="btn-jump-unatt-helper" style="display:none;">⏳ पहले छूटे हुए (Unattempted) सवाल पर जाएँ ↑</button>
   </section>
@@ -23078,40 +23068,6 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
 </div>
 
-<!-- === PER-PACK PERMANENT SMART NOTEBOOK MODAL === -->
-<div class="bsn-overlay no-print" id="bsn-notebook-modal" role="dialog" aria-modal="true" aria-labelledby="bsn-nb-title">
-  <div class="bsn-sheet">
-    <div class="bsn-head">
-      <div>
-        <div class="bsn-eyebrow" id="bsn-nb-eyebrow">PACK SMART NOTEBOOK</div>
-        <h3 class="bsn-title" id="bsn-nb-title">Smart Revision Notes</h3>
-        <p class="bsn-sub" id="bsn-nb-sub">हर पूरा किया गया Batch अपने आप यहाँ जुड़ता जाएगा</p>
-      </div>
-      <button type="button" class="bsn-close-btn" id="btn-bsn-nb-close" aria-label="Close">✕</button>
-    </div>
-    <div class="bsn-read-prog"><div class="bsn-read-prog-fill" id="bsn-nb-prog"></div></div>
-    <div class="bsn-search-wrap">
-      <input type="search" class="bsn-search-input" id="bsn-nb-search" placeholder="🔍 इस Pack के सभी Saved Notes में खोजें (जैसे Aspirin, Schedule M, Half-life)..." autocomplete="off">
-    </div>
-    <div class="bsn-batch-strip" id="bsn-batch-strip"></div>
-    <div class="bsn-toolbar">
-      <div class="bsn-tool-group">
-        <button type="button" class="bsn-mini-btn" id="btn-bsn-nb-listen">🎙️ सुनो (Titan)</button>
-        <button type="button" class="bsn-mini-btn" id="btn-bsn-nb-copy">📋 Copy</button>
-        <span class="bsn-readtime-chip" id="bsn-nb-readtime">~1 min read</span>
-      </div>
-      <div class="bsn-tool-group">
-        <button type="button" class="bsn-mini-btn bsn-font-dec" title="Smaller text">A−</button>
-        <button type="button" class="bsn-mini-btn bsn-font-inc" title="Larger text">A+</button>
-      </div>
-    </div>
-    <div class="bsn-body" id="bsn-nb-body"></div>
-    <div class="bsn-foot">
-      <button type="button" class="bsn-btn-sec" id="btn-bsn-nb-print">🖨️ Print / Save Pack Notes</button>
-      <button type="button" class="bsn-btn-sec" id="btn-bsn-nb-regen">↻ इस Batch को फिर से बनाओ</button>
-    </div>
-  </div>
-</div>
 
 
 <script>
@@ -23122,12 +23078,9 @@ document.addEventListener('DOMContentLoaded', () => {
 (function initBatchSmartNotebookEngine() {
   const BSN_DB_NAME = 'BrahmastraBatchNotesDB';
   const BSN_STORE   = 'packNotes';
-  const inFlightNotes = new Set();
   const inFlightWarmups = new Set();
   let dbPromise = null;
   const memCache = Object.create(null);
-  let activeNotebookBatchIdx = 0;
-  let activeNotebookSubTab = 'note'; // 'note' | 'warmup'
   let activeWarmupBatchIdx = 0;
 
   function openBsnDB() {
@@ -23258,16 +23211,6 @@ ${chosenLens}
 4. SCRIPT & READING COMFORT: पूरी बातचीत स्वाभाविक **देवनागरी हिंदी** में लिखो और सभी English/Technical शब्द शुद्ध **English Latin script** में (जैसे \`Receptor\`, \`Schedule M\`, \`Bioavailability\`, \`Pharmacokinetics\`) रखो — किसी भी English शब्द को देवनागरी में मत लिखना। अंत किसी शांत, गहरे विचार या अनकहे सवाल पर छोड़ो जो दिमाग़ में देर तक गूँजता रहे।`;
   }
 
-  function buildPostBatchNotesSystemPrompt() {
-    return `तुम एक बेहतरीन, अनुभवी और बेहद साफ़-सुथरे editorial नोट्स लिखने वाले मेंटर हो। छात्र ने अभी-अभी एक Batch के सवाल हल किए हैं। तुम्हें इस Batch का ऐसा **Permanent Pocket Revision Note** बनाना है जिसे Exam से एक रात पहले 2 मिनट में पलटकर सारे concepts, traps और memory hooks सीधे Exam Hall के pressure तक याद रहें।
-
-अटल नियम:
-1. ZERO AI META-NOISE: कोई introduction ("यहाँ आपके नोट्स हैं"), कोई conclusion, कोई बनावटी AI heading या तकिया-कलाम नहीं। सीधा मुद्दे की बात और crystal-clear structure।
-2. WRONG-FIRST DEPTH: जिन सवालों पर छात्र फँसा या गलत हुआ ([FOCUS — WRONG/TRICKY]), उन्हें बिल्कुल ज़ीरो से एक बेहद सटीक रोज़मर्रा के देसी उदाहरण, **Examiner Trap** और **अनोखे Phonetic / Visual / Pattern Memory Hook** के साथ गहराई से पक्का करो। जो सवाल पहले ही सही हुए ([MASTERED]), उनके लिए 1-2 लाइन का crisp high-yield revision bullet रखो।
-3. MIXED-TOPIC CLEAN STRUCTURE: अगर Batch के सवाल अलग-अलग topics के हैं, तो खिचड़ी बिल्कुल मत बनाना — उन्हें साफ़ numbered micro-cards या 2–3 छोटे topic clusters में बाँटकर लिखो। जहाँ तुलना (comparison) या sequence हो, वहाँ छोटा **Markdown Table** या **Arrow Flowchart (\`A → B → C\`)** ज़रूर दो।
-4. SCRIPT RULE: पूरी व्याख्या सरल **देवनागरी हिंदी** में लिखो और हर English/Technical शब्द, कोड, फ़ॉर्मूला, यूनिट और मान शुद्ध **English Latin script** में (key terms को backticks में) रखो — एक भी English शब्द देवनागरी में नहीं।
-5. 1 VISUAL MICRO-DIAGRAM (OPTIONAL HIGH-IMPACT): इस Batch के सबसे महत्वपूर्ण या कठिन concept के लिए — जहाँ चित्र से बात 10x जल्दी समझ आए (जैसे cross-section, flow diagram, curve, Venn या hierarchy) — ठीक ONE clean, self-contained animated \`<svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg">...</svg>\` को \`[[VISUAL_SVG]]\` और \`[[/VISUAL_SVG]]\` tags के बीच रखो (साफ़ 13-15px sans-serif labels, zero overlapping text, light/dark दोनों पर readable colors)। अगर पूरा batch सिर्फ़ एक-लाइन के dates/names का हो तो SVG मत बनाओ।`;
-  }
 
   const BSN_FONT_KEY = 'brahmastra_bsn_font_px';
   let bsnFontPx = 18;
@@ -23277,7 +23220,7 @@ ${chosenLens}
   } catch (e) {}
 
   function applyBsnFontSize() {
-    ['bsn-warmup-body', 'bsn-nb-body'].forEach(id => {
+    ['bsn-warmup-body'].forEach(id => {
       const el = document.getElementById(id);
       if (el) {
         el.style.setProperty('--bsn-font-px', bsnFontPx + 'px');
@@ -23312,7 +23255,7 @@ ${chosenLens}
   let __bsnUsingStudioVoice = false;
 
   function syncBsnAudioButtons() {
-    ['btn-bsn-warmup-listen', 'btn-bsn-nb-listen'].forEach(id => {
+    ['btn-bsn-warmup-listen'].forEach(id => {
       const btn = document.getElementById(id);
       if (!btn) return;
       if (__bsnSpeakTargetBtnId === id && __bsnSpeakState === 'loading') {
@@ -23527,7 +23470,6 @@ ${chosenLens}
   }
 
   let currentWarmupRawText = '';
-  let currentNotebookRawText = '';
 
   async function refreshSmartBarUi() {
     const bar = document.getElementById('batch-smart-bar');
@@ -23539,8 +23481,6 @@ ${chosenLens}
     const info = getBatchQuestionsByIdx(typeof appState !== 'undefined' ? appState.currentBatchIndex : 0);
     const warmupLbl = document.getElementById('bsn-warmup-label');
     const warmupBtn = document.getElementById('btn-bsn-warmup');
-    const notesBtn = document.getElementById('btn-bsn-notebook');
-    const countEl = document.getElementById('bsn-notes-count');
 
     if (warmupLbl) warmupLbl.textContent = `Warmup (Q${info.startNum}–Q${info.endNum})`;
     if (typeof window.__titanRefreshVaultPolishPill === 'function') window.__titanRefreshVaultPolishPill();
@@ -23548,32 +23488,9 @@ ${chosenLens}
     const packKey = getCurrentPackKey();
     const rec = await loadPackRecord(packKey);
     const batches = rec.batches || {};
-    const savedCount = Object.values(batches).filter(b => b && b.noteText).length;
     const curBatchRec = batches['b_' + info.batchIdx];
 
     if (warmupBtn) warmupBtn.classList.toggle('is-warmed', !!(curBatchRec && curBatchRec.warmupText));
-    if (countEl) countEl.textContent = String(savedCount);
-
-    const anyGenerating = Array.from(inFlightNotes).some(k => k.startsWith(packKey + '::'));
-    if (notesBtn) notesBtn.classList.toggle('is-generating', anyGenerating);
-
-    // Update hint inside batch-complete-card if visible
-    const hintBox = document.getElementById('bsn-complete-hint');
-    const hintTxt = document.getElementById('bsn-complete-hint-txt');
-    if (hintBox && hintTxt) {
-      const bKey = 'b_' + info.batchIdx;
-      const isCurGen = inFlightNotes.has(packKey + '::' + bKey);
-      const hasCurNote = !!(batches[bKey] && batches[bKey].noteText);
-      if (isCurGen) {
-        hintBox.classList.add('visible');
-        hintTxt.textContent = `✨ Batch ${info.batchIdx + 1} (Q${info.startNum}–Q${info.endNum}) के Smart Notes background में बन रहे हैं...`;
-      } else if (hasCurNote) {
-        hintBox.classList.add('visible');
-        hintTxt.textContent = `📒 Batch ${info.batchIdx + 1} (Q${info.startNum}–Q${info.endNum}) Smart Notes Pack Notebook में save हो गए!`;
-      } else {
-        hintBox.classList.remove('visible');
-      }
-    }
   }
 
   async function generateWarmupForBatch(batchIdx, forceRegen) {
@@ -23681,229 +23598,6 @@ ${chosenLens}
     }
   }
 
-  async function generatePostBatchNote(batchIdx, opts) {
-    opts = opts || {};
-    const packKey = getCurrentPackKey();
-    const packTitle = getCurrentPackTitle();
-    const info = getBatchQuestionsByIdx(batchIdx);
-    if (!info.qs.length) return;
-    const bKey = 'b_' + info.batchIdx;
-    const flightId = packKey + '::' + bKey;
-
-    if (inFlightNotes.has(flightId)) return;
-    const existingRec = await loadPackRecord(packKey);
-    if (!opts.force && existingRec.batches && existingRec.batches[bKey] && existingRec.batches[bKey].noteText) {
-      return; // Already saved!
-    }
-    if (!hasGeminiKeyConfigured()) return;
-
-    inFlightNotes.add(flightId);
-    refreshSmartBarUi();
-    if (document.getElementById('bsn-notebook-modal').classList.contains('open')) {
-      renderNotebookModal();
-    }
-
-    // Determine wrong/tricky vs first-try mastered using real appState.everWrongSet + starred + activeHist
-    const activeHist = (typeof getActiveHist === 'function') ? getActiveHist() : {};
-    const wrongSet = new Set(opts.wrongIds || []);
-    const everWrong = new Set(((typeof appState !== 'undefined' && appState && Array.isArray(appState.everWrongSet)) ? appState.everWrongSet : []).map(Number));
-    const starredSet = new Set(((typeof appState !== 'undefined' && appState && Array.isArray(appState.starred)) ? appState.starred : []).map(Number));
-    let rightCount = 0;
-    const qPayload = info.qs.map(item => {
-      const qidNum = Number(item.q.id);
-      const rec = activeHist[item.q.id];
-      const isWrong = wrongSet.has(item.q.id) || everWrong.has(qidNum) || starredSet.has(qidNum) || (rec && rec.status === 'wrong');
-      if (!isWrong && rec && rec.status === 'correct') rightCount++;
-      const tag = isWrong ? '[FOCUS — WRONG/TRICKY]' : '[MASTERED]';
-      const ansTxt = (Array.isArray(item.q.opts) && typeof item.q.ans === 'number') ? item.q.opts[item.q.ans] : '';
-      return `Q${item.num} ${tag} (${item.q.topic || 'General'})\nQuestion: ${item.q.en || item.q.hi || ''}\nCorrect Answer: ${ansTxt}\nKey Fact: ${(item.q.ankiFact || '').slice(0, 200)}`;
-    }).join('\n\n');
-
-    const userPrompt = `Pack: ${getCurrentPackTitle()}\nBatch ${info.batchIdx + 1} (Q${info.startNum}–Q${info.endNum})\n\nइस Batch के सवालों का एक ultra-clean, Zero-Meta, Exam-Ready Smart Revision Note तैयार करो (गलत/tricky सवालों पर गहरा देसी उदाहरण + Flowchart/Table + Memory Hook, और mastered पर 1-line revision bullet):\n\n${qPayload}`;
-
-    try {
-      let noteText = '';
-      if (window.__titanBatchApi && typeof window.__titanBatchApi.callText === 'function') {
-        noteText = await window.__titanBatchApi.callText([{ text: userPrompt }], buildPostBatchNotesSystemPrompt(), []);
-      }
-      if (noteText) {
-        const freshRec = await loadPackRecord(packKey);
-        freshRec.packTitle = packTitle;
-        freshRec.batches = freshRec.batches || {};
-        freshRec.batches[bKey] = Object.assign({}, freshRec.batches[bKey] || {}, {
-          batchIdx: info.batchIdx,
-          startNum: info.startNum,
-          endNum: info.endNum,
-          totalQs: info.qs.length,
-          firstTryRight: rightCount,
-          noteText,
-          noteAt: Date.now()
-        });
-        await savePackRecord(freshRec);
-        if (opts.silent && typeof showToast === 'function') {
-          showToast(`📒 Batch ${info.batchIdx + 1} (Q${info.startNum}–Q${info.endNum}) Smart Notes ready!`);
-        }
-      }
-    } catch (err) {
-      if (!opts.silent && typeof showToast === 'function') {
-        showToast('Smart Notes बनाने में दिक्कत आई: ' + String(err && err.message || 'API error'));
-      }
-    } finally {
-      inFlightNotes.delete(flightId);
-      refreshSmartBarUi();
-      if (document.getElementById('bsn-notebook-modal').classList.contains('open')) {
-        renderNotebookModal();
-      }
-    }
-  }
-
-  async function renderNotebookModal() {
-    const packKey = getCurrentPackKey();
-    const rec = await loadPackRecord(packKey);
-    const batches = rec.batches || {};
-    const curInfo = getBatchQuestionsByIdx(typeof appState !== 'undefined' ? appState.currentBatchIndex : 0);
-    const totalBatches = curInfo.totalBatches;
-    if (activeNotebookBatchIdx >= totalBatches) activeNotebookBatchIdx = 0;
-
-    const savedCount = Object.values(batches).filter(b => b && b.noteText).length;
-    document.getElementById('bsn-nb-eyebrow').textContent = `PACK SMART NOTEBOOK · ${savedCount}/${totalBatches} BATCHES SAVED`;
-    document.getElementById('bsn-nb-title').textContent = getCurrentPackTitle();
-    document.getElementById('bsn-nb-sub').textContent = savedCount > 0
-      ? `हर पूरा किया गया Batch अपने आप यहाँ save होता जाता है`
-      : `जैसे ही आप कोई Batch पूरा करेंगे, उसके Smart Notes यहाँ अपने आप जुड़ जाएँगे`;
-
-    // Render horizontal batch pill strip
-    const strip = document.getElementById('bsn-batch-strip');
-    strip.innerHTML = '';
-    for (let i = 0; i < totalBatches; i++) {
-      const bInfo = getBatchQuestionsByIdx(i);
-      const bKey = 'b_' + i;
-      const bRec = batches[bKey];
-      const isGen = inFlightNotes.has(packKey + '::' + bKey);
-      const hasNote = !!(bRec && bRec.noteText);
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'bsn-batch-tab'
-        + (i === activeNotebookBatchIdx ? ' active' : '')
-        + (hasNote ? ' has-note' : '')
-        + (isGen ? ' is-gen' : '');
-      btn.innerHTML = `<span class="bsn-tab-dot"></span><span>B${i + 1} · Q${bInfo.startNum}–${bInfo.endNum}</span>`;
-      btn.addEventListener('click', () => {
-        stopBsnStoryVoice();
-        activeNotebookBatchIdx = i;
-        const nbBody = document.getElementById('bsn-nb-body');
-        if (nbBody) nbBody.scrollTop = 0;
-        const nbProg = document.getElementById('bsn-nb-prog');
-        if (nbProg) nbProg.style.width = '0%';
-        renderNotebookModal();
-      });
-      strip.appendChild(btn);
-    }
-
-    // Render active batch body
-    const body = document.getElementById('bsn-nb-body');
-    const selInfo = getBatchQuestionsByIdx(activeNotebookBatchIdx);
-    const selKey = 'b_' + activeNotebookBatchIdx;
-    const selRec = batches[selKey] || {};
-    const isSelGen = inFlightNotes.has(packKey + '::' + selKey);
-
-    const metaRow = `<div class="bsn-meta-row">
-      <div class="bsn-subtabs">
-        <button type="button" class="bsn-subtab-btn ${activeNotebookSubTab === 'note' ? 'active' : ''}" data-bsn-sub="note">✨ Smart Notes</button>
-        <button type="button" class="bsn-subtab-btn ${activeNotebookSubTab === 'warmup' ? 'active' : ''}" data-bsn-sub="warmup">🌱 Warmup Story</button>
-      </div>
-      <span class="bsn-acc-chip">Batch ${activeNotebookBatchIdx + 1} · Q${selInfo.startNum}–Q${selInfo.endNum}</span>
-    </div>`;
-
-    const searchEl = document.getElementById('bsn-nb-search');
-    const qStr = searchEl ? searchEl.value.trim().toLowerCase() : '';
-    let searchHtml = '';
-    if (qStr.length >= 2) {
-      const hits = [];
-      for (let i = 0; i < totalBatches; i++) {
-        const bRec = batches['b_' + i];
-        if (!bRec) continue;
-        const hay = ((bRec.noteText || '') + ' ' + (bRec.warmupText || ''));
-        const pos = hay.toLowerCase().indexOf(qStr);
-        if (pos !== -1) {
-          const bInfo = getBatchQuestionsByIdx(i);
-          const startSnip = Math.max(0, pos - 42);
-          const snip = stripToSpokenText(hay.slice(startSnip, pos + 115));
-          hits.push(`<button type="button" class="bsn-search-hit" data-hit-batch="${i}">
-            <div class="bsn-search-hit-title">📒 Batch ${i + 1} · Q${bInfo.startNum}–Q${bInfo.endNum}</div>
-            <div class="bsn-search-hit-snip">…${snip.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}…</div>
-          </button>`);
-        }
-      }
-      searchHtml = hits.length
-        ? `<div class="bsn-search-results visible">${hits.join('')}</div>`
-        : `<div class="bsn-search-results visible"><div class="bsn-empty-card" style="padding:14px;">"${qStr.replace(/[&<>]/g, '')}" किसी saved batch note में नहीं मिला।</div></div>`;
-    }
-
-    let inner = '';
-    currentNotebookRawText = '';
-    if (activeNotebookSubTab === 'warmup') {
-      if (selRec.warmupText) {
-        currentNotebookRawText = selRec.warmupText;
-        inner = renderRichContent(selRec.warmupText);
-      } else {
-        inner = `<div class="bsn-empty-card">
-          <div style="font-size:1.5rem; margin-bottom:6px;">🌱</div>
-          <div style="font-weight:800; margin-bottom:6px;">Batch ${activeNotebookBatchIdx + 1} का Warmup अभी नहीं बना है</div>
-          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">बिना कोई answer leak किए इस Batch की असली ज़िंदगी की कहानी पढ़ें।</div>
-          <button type="button" class="bsn-btn-pri" id="btn-bsn-nb-make-warmup">🌱 Warmup Story बनाओ</button>
-        </div>`;
-      }
-    } else {
-      if (isSelGen) {
-        inner = `<div class="bsn-loading-box"><div class="bsn-spinner"></div><div>Batch ${activeNotebookBatchIdx + 1} (Q${selInfo.startNum}–Q${selInfo.endNum}) के Smart Notes background में बन रहे हैं...</div></div>`;
-      } else if (selRec.noteText) {
-        currentNotebookRawText = selRec.noteText;
-        inner = renderRichContent(selRec.noteText);
-      } else {
-        inner = `<div class="bsn-empty-card">
-          <div style="font-size:1.5rem; margin-bottom:6px;">📒</div>
-          <div style="font-weight:800; margin-bottom:6px;">Batch ${activeNotebookBatchIdx + 1} (Q${selInfo.startNum}–Q${selInfo.endNum}) के Smart Notes अभी नहीं बने हैं</div>
-          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">Batch पूरा करते ही ये अपने आप बन जाते हैं — या आप अभी भी एक क्लिक में बनवा सकते हैं।</div>
-          <button type="button" class="bsn-btn-pri" id="btn-bsn-nb-make-note">✨ अभी Smart Notes बनाओ</button>
-        </div>`;
-      }
-    }
-
-    body.innerHTML = searchHtml + metaRow + inner;
-    const nbRt = document.getElementById('bsn-nb-readtime');
-    if (nbRt) nbRt.textContent = estimateReadTimeLabel(currentNotebookRawText);
-    applyBsnFontSize();
-    body.querySelectorAll('[data-hit-batch]').forEach(el => {
-      el.addEventListener('click', () => {
-        activeNotebookBatchIdx = Number(el.getAttribute('data-hit-batch')) || 0;
-        if (searchEl) searchEl.value = '';
-        stopBsnStoryVoice();
-        renderNotebookModal();
-      });
-    });
-    body.querySelectorAll('[data-bsn-sub]').forEach(el => {
-      el.addEventListener('click', () => {
-        stopBsnStoryVoice();
-        activeNotebookSubTab = el.getAttribute('data-bsn-sub');
-        body.scrollTop = 0;
-        const nbProg = document.getElementById('bsn-nb-prog');
-        if (nbProg) nbProg.style.width = '0%';
-        renderNotebookModal();
-      });
-    });
-    const mkNoteBtn = document.getElementById('btn-bsn-nb-make-note');
-    if (mkNoteBtn) {
-      mkNoteBtn.addEventListener('click', () => generatePostBatchNote(activeNotebookBatchIdx, { force: true, silent: false }));
-    }
-    const mkWarmBtn = document.getElementById('btn-bsn-nb-make-warmup');
-    if (mkWarmBtn) {
-      mkWarmBtn.addEventListener('click', () => {
-        document.getElementById('bsn-notebook-modal').classList.remove('open');
-        openWarmupModal(activeNotebookBatchIdx, true);
-      });
-    }
-  }
 
   function openWarmupModal(batchIdx, forceRegen) {
     stopBsnStoryVoice();
@@ -23916,61 +23610,14 @@ ${chosenLens}
     generateWarmupForBatch(activeWarmupBatchIdx, !!forceRegen);
   }
 
-  function openNotebookModal(batchIdx) {
-    if (typeof batchIdx === 'number') activeNotebookBatchIdx = batchIdx;
-    else if (typeof appState !== 'undefined') activeNotebookBatchIdx = appState.currentBatchIndex;
-    activeNotebookSubTab = 'note';
-    document.getElementById('bsn-notebook-modal').classList.add('open');
-    renderNotebookModal();
-  }
-
-  async function printFullPackNotebook() {
-    const packKey = getCurrentPackKey();
-    const rec = await loadPackRecord(packKey);
-    const entries = Object.values(rec.batches || {})
-      .filter(b => b && b.noteText)
-      .sort((a, b) => (a.batchIdx || 0) - (b.batchIdx || 0));
-    if (!entries.length) {
-      if (typeof showToast === 'function') showToast('अभी कोई Smart Note save नहीं है।');
-      return;
-    }
-    const win = window.open('', '_blank');
-    if (!win) {
-      if (typeof showToast === 'function') showToast('Popup allow करें ताकि Print sheet खुल सके।');
-      return;
-    }
-    const sections = entries.map(b => `
-      <section style="margin-bottom:28px; padding-bottom:18px; border-bottom:1px solid #cbd5e1; page-break-inside:avoid;">
-        <h2 style="margin:0 0 10px; font-size:18px; color:#1d4ed8;">Batch ${b.batchIdx + 1} (Q${b.startNum}–Q${b.endNum})</h2>
-        <div>${renderRichContent(b.noteText)}</div>
-      </section>
-    `).join('');
-    win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${getCurrentPackTitle()} — Smart Notes</title>
-      <style>body{font-family:system-ui,-apple-system,sans-serif;max-width:800px;margin:24px auto;padding:0 18px;color:#0f172a;line-height:1.68;} table{border-collapse:collapse;width:100%;margin:10px 0;} th,td{border:1px solid #cbd5e1;padding:6px 9px;text-align:left;font-size:13px;} blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid #2563eb;background:#f8fafc;}</style>
-      </head><body><h1 style="margin:0 0 6px;font-size:22px;">📒 ${getCurrentPackTitle()}</h1>
-      <p style="margin:0 0 22px;color:#475569;font-size:13px;">Smart Revision Notebook · ${entries.length} Batches Saved</p>${sections}
-</body></html>`);
-    win.document.close();
-    setTimeout(() => { try { win.print(); } catch (e) {} }, 350);
-  }
-
-  // Expose clean hooks for main PYQ engine
   window.__bsnRefreshBar = refreshSmartBarUi;
-  window.__bsnTriggerAutoPostBatchNote = function(batchIdx, wrongIds) {
-    generatePostBatchNote(batchIdx, { force: false, silent: true, wrongIds: wrongIds || [] });
-  };
-  window.__bsnOpenNotebook = openNotebookModal;
+  window.__bsnTriggerAutoPostBatchNote = function() {};
 
   window.addEventListener('DOMContentLoaded', () => {
     const btnWarmup = document.getElementById('btn-bsn-warmup');
-    const btnNotes  = document.getElementById('btn-bsn-notebook');
-    const btnOpenFromComp = document.getElementById('btn-bsn-open-from-complete');
     const warmupModal = document.getElementById('bsn-warmup-modal');
-    const nbModal     = document.getElementById('bsn-notebook-modal');
 
     if (btnWarmup) btnWarmup.addEventListener('click', () => openWarmupModal());
-    if (btnNotes) btnNotes.addEventListener('click', () => openNotebookModal());
-    if (btnOpenFromComp) btnOpenFromComp.addEventListener('click', () => openNotebookModal());
 
     const wClose = document.getElementById('btn-bsn-warmup-close');
     const wStart = document.getElementById('btn-bsn-warmup-start');
@@ -23983,30 +23630,10 @@ ${chosenLens}
     });
     if (wRegen) wRegen.addEventListener('click', () => generateWarmupForBatch(activeWarmupBatchIdx, true));
 
-    const nbClose = document.getElementById('btn-bsn-nb-close');
-    const nbRegen = document.getElementById('btn-bsn-nb-regen');
-    const nbPrint = document.getElementById('btn-bsn-nb-print');
-    if (nbClose) nbClose.addEventListener('click', () => nbModal.classList.remove('open'));
-    if (nbRegen) nbRegen.addEventListener('click', () => {
-      if (activeNotebookSubTab === 'warmup') {
-        nbModal.classList.remove('open');
-        openWarmupModal(activeNotebookBatchIdx, true);
-      } else {
-        generatePostBatchNote(activeNotebookBatchIdx, { force: true, silent: false });
-      }
-    });
-    if (nbPrint) nbPrint.addEventListener('click', printFullPackNotebook);
-
     const wListen = document.getElementById('btn-bsn-warmup-listen');
     const wCopy   = document.getElementById('btn-bsn-warmup-copy');
-    const nbListen = document.getElementById('btn-bsn-nb-listen');
-    const nbCopy   = document.getElementById('btn-bsn-nb-copy');
-    const nbSearch = document.getElementById('bsn-nb-search');
     if (wListen) wListen.addEventListener('click', () => toggleBsnStoryVoice('btn-bsn-warmup-listen', currentWarmupRawText || document.getElementById('bsn-warmup-body')?.innerText || ''));
     if (wCopy) wCopy.addEventListener('click', () => copyBsnText(currentWarmupRawText || document.getElementById('bsn-warmup-body')?.innerText || ''));
-    if (nbListen) nbListen.addEventListener('click', () => toggleBsnStoryVoice('btn-bsn-nb-listen', currentNotebookRawText || document.getElementById('bsn-nb-body')?.innerText || ''));
-    if (nbCopy) nbCopy.addEventListener('click', () => copyBsnText(currentNotebookRawText || document.getElementById('bsn-nb-body')?.innerText || ''));
-    if (nbSearch) nbSearch.addEventListener('input', () => renderNotebookModal());
 
     document.querySelectorAll('.bsn-font-dec').forEach(b => b.addEventListener('click', () => {
       bsnFontPx = Math.max(14, +(bsnFontPx - 1.5).toFixed(1));
@@ -24029,24 +23656,17 @@ ${chosenLens}
       }, { passive: true });
     }
     wireReadProg('bsn-warmup-body', 'bsn-warmup-prog');
-    wireReadProg('bsn-nb-body', 'bsn-nb-prog');
 
     const closeAllBsn = () => {
       stopBsnStoryVoice();
       if (warmupModal) warmupModal.classList.remove('open');
-      if (nbModal) nbModal.classList.remove('open');
     };
     if (wClose) wClose.addEventListener('click', stopBsnStoryVoice);
     if (wStart) wStart.addEventListener('click', stopBsnStoryVoice);
-    if (nbClose) nbClose.addEventListener('click', stopBsnStoryVoice);
 
-    [warmupModal, nbModal].forEach(ov => {
-      if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) closeAllBsn(); });
-    });
+    if (warmupModal) warmupModal.addEventListener('click', (e) => { if (e.target === warmupModal) closeAllBsn(); });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if ((warmupModal && warmupModal.classList.contains('open')) || (nbModal && nbModal.classList.contains('open'))) closeAllBsn();
-      }
+      if (e.key === 'Escape' && warmupModal && warmupModal.classList.contains('open')) closeAllBsn();
     });
 
     applyBsnFontSize();
@@ -24358,8 +23978,8 @@ ${chosenLens}
 
     const adviceMap = {
       silly:    `भाई, तुम्हारे <strong>${topPct}% नंबर</strong> knowledge की वजह से नहीं, सिर्फ़ <strong>Silly / 'NOT' miss करने</strong> से कटे हैं! सवाल पढ़ते समय बस 2 सेकंड ज़्यादा दो — सीधे +10 marks बचेंगे।`,
-      confused: `तुम्हारे <strong>${topPct}% गलत सवाल</strong> आखिरी 2 करीबी options में confusion से हुए हैं — इनके comparison tables को 📒 Pack Notes में 1 बार ज़रूर revise करो।`,
-      unknown:  `तुम्हारे <strong>${topPct}% गलत सवाल</strong> नए concepts (Concept Gap) के हैं — हर नए Batch से पहले <strong>🌱 Warmup</strong> और बाद में <strong>📒 Pack Notes</strong> तुम्हारी सबसे बड़ी दवा हैं।`,
+      confused: `तुम्हारे <strong>${topPct}% गलत सवाल</strong> आखिरी 2 करीबी options में confusion से हुए हैं — इनके comparison tables को ⚡ One-Liner Notes में 1 बार ज़रूर revise करो।`,
+      unknown:  `तुम्हारे <strong>${topPct}% गलत सवाल</strong> नए concepts (Concept Gap) के हैं — हर नए Batch से पहले <strong>🌱 Warmup</strong> और बाद में <strong>⚡ One-Liner Notes</strong> तुम्हारी सबसे बड़ी दवा हैं।`,
       calc:     `तुम्हारे <strong>${topPct}% गलत सवाल</strong> जल्दबाज़ी / calculation slip से हुए हैं — आखिरी step दोबारा check करने की आदत डालो।`
     };
 
