@@ -24645,15 +24645,15 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           headers: { 'Content-Type': 'application/json' },
           body: makePayload(false, wantSearch)
         });
-        if (!resp.ok && resp.status === 400 && (wantSearch || reqThinkingLvl || /^gemini-(?:3|4)/i.test(m))) {
+        if (!resp.ok && (wantSearch || resp.status === 400) && resp.status !== 401 && resp.status !== 429) {
           const peekErr = await pgParseApiError(resp.clone());
-          const dropThink = /thinkingConfig|thinkingLevel|thinkingBudget/i.test(peekErr);
-          const dropSearch = wantSearch && /google_search|tools|search|grounding/i.test(peekErr);
+          const dropThink = /thinkingConfig|thinkingLevel|thinkingBudget/i.test(peekErr) || resp.status === 400;
+          const dropSearch = wantSearch;
           if (dropThink || dropSearch) {
             resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: makePayload(dropThink, wantSearch && !dropSearch)
+              body: makePayload(dropThink, false)
             });
           }
         }
@@ -42012,6 +42012,7 @@ ${closingNote}
   function renderPreviewDraft() {
     if (!pendingScanDraft || !bodyEl) return;
     const d = pendingScanDraft;
+    if (typeof window.__titanSyncAppHeader === 'function') window.__titanSyncAppHeader();
     if (titleEl) titleEl.textContent = `🎓 ${d.subject} — Syllabus Lock`;
     if (subEl) subEl.textContent = `${d.university} · ${d.degree} ${d.semester}${d.paperCode ? ' · ' + d.paperCode : ''} · ${d.pattern}`;
     if (unitTabsEl) unitTabsEl.innerHTML = '<span style="font-size:0.74rem;color:var(--t-acad-ink);font-weight:700;">Select Units to Generate (Sweet-Spot Topper Notes):</span>';
@@ -42020,7 +42021,9 @@ ${closingNote}
       ? '📷 Locked from Your Official Syllabus Photo/PDF'
       : (d.scanMode === 'pasted'
           ? '📋 Locked from Your Pasted Official Syllabus'
-          : `🌐 Live Web-Searched Syllabus${d.verifiedSource ? ' · ' + esc(d.verifiedSource.slice(0, 48)) : ''}`);
+          : (d.scanMode === 'direct'
+              ? '✨ Direct AI Syllabus Draft — Verify or ✎ Edit any unit below'
+              : `🌐 Live Web-Searched Syllabus${d.verifiedSource ? ' · ' + esc(d.verifiedSource.slice(0, 48)) : ''}`));
 
     const unitsHtml = (d.units || []).map((u, i) => `
       <div class="acad-preview-card" data-edit-card="${i}">
@@ -42661,17 +42664,100 @@ CRITICAL ACCURACY LAWS:
 2. If NO syllabus text/file is provided, USE GOOGLE SEARCH FIRST to find the EXACT official syllabus for the specific University + Degree + Semester + Paper Code (for example, DDU Gorakhpur University SOC-501N, AKTU BP503T, etc.). NEVER substitute another university's generic syllabus or reorder thinkers/units!
 3. Cover all exact syllabus units (typically 4 to 5) with 4 to 6 crisp topics per unit. Zero markdown fences, ONLY strict JSON.`;
       const scanUser = `University: ${university}\nDegree: ${degree}\nSemester: ${semester}\nSubject: ${subject}\nPaper Code: ${paperCode || 'Auto'}\nSpecific Focus: ${topicFilter || 'Full Semester Paper'}\n${uploadedFile ? 'OFFICIAL SYLLABUS FILE ATTACHED: Read the attached image/PDF word-for-word and lock exact Unit 1..N titles & topics.' : (pastedSyllabus ? 'OFFICIAL PASTED SYLLABUS (FOLLOW 100% STRICTLY):\n' + pastedSyllabus.slice(0, 6000) : 'SEARCH THE LIVE WEB for the exact official NEP-2020 / university syllabus of "' + university + '" "' + degree + '" "' + semester + '" "' + (paperCode || subject) + '" and return the EXACT unit sequence without guessing from other universities.')}`;
+      const extractUnitsBulletproof = (rawText) => {
+        const s = String(rawText || '').trim();
+        if (!s) return { units: [], verifiedSource: '' };
+        // 1. Try strict object JSON
+        try {
+          const obj = parseJsonSafe(s);
+          if (obj && Array.isArray(obj.units) && obj.units.length) {
+            return { units: obj.units, verifiedSource: obj.verifiedSource ? String(obj.verifiedSource) : '' };
+          }
+          if (Array.isArray(obj) && obj.length && obj[0] && (obj[0].title || obj[0].topics)) {
+            return { units: obj, verifiedSource: '' };
+          }
+        } catch (_) {}
+        // 2. Try bare JSON array extraction
+        try {
+          const a1 = s.indexOf('['), a2 = s.lastIndexOf(']');
+          if (a1 !== -1 && a2 > a1) {
+            const arr = JSON.parse(s.slice(a1, a2 + 1).replace(/,\s*([}\]])/g, '$1'));
+            if (Array.isArray(arr) && arr.length && arr[0] && (arr[0].title || arr[0].topics)) {
+              return { units: arr, verifiedSource: '' };
+            }
+          }
+        } catch (_) {}
+        // 3. Salvage Markdown / Plain-Text Grounded Syllabus ("Unit 1: ..." + bullets)
+        const lines = s.replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean);
+        const salvaged = [];
+        let cur = null;
+        for (const ln of lines) {
+          const um = ln.match(/^(?:[#*\-\s]*)?(?:Unit|Module|Block|Chapter)\s*[-–—:.]?\s*(\d+|[IVX]+)\s*[:\-–—.]\s*(.+)$/i);
+          if (um) {
+            if (cur) salvaged.push(cur);
+            const cleanTitle = um[2].replace(/\*\*/g, '').replace(/\[\d+\]/g, '').trim();
+            cur = { unitNo: salvaged.length + 1, title: cleanTitle || ('Unit ' + (salvaged.length + 1)), topics: [] };
+          } else if (cur && (/^[-*•·\d.)]/.test(ln) || ln.length < 110)) {
+            const tp = ln.replace(/^[-*•·]+\s*/, '').replace(/^\d+[.)]\s*/, '').replace(/\*\*/g, '').replace(/\[\d+\]/g, '').trim();
+            if (tp.length >= 3 && tp.length <= 140 && !/^verifiedSource|^```|^\{|^\}/i.test(tp)) {
+              cur.topics.push(tp);
+            }
+          }
+        }
+        if (cur) salvaged.push(cur);
+        const validSalvaged = salvaged.filter(u => u.title).map((u, idx) => ({
+          unitNo: idx + 1,
+          title: u.title,
+          topics: u.topics.length ? u.topics.slice(0, 8) : [u.title]
+        }));
+        return { units: validSalvaged, verifiedSource: '' };
+      };
+
       const scanParts = uploadedFile ? [{ inlineData: { mimeType: uploadedFile.mimeType, data: uploadedFile.base64 } }, { text: scanUser }] : [{ text: scanUser }];
-      const raw = await api.callText(scanParts, scanSys, [], { temperature: 0.15, maxOutputTokens: 4096, thinkingLevel: 'medium', googleSearch: useLiveWebSearch });
-      const parsed = parseJsonSafe(raw);
-      const units = (parsed && Array.isArray(parsed.units) && parsed.units.length) ? parsed.units : [];
-      if (!units.length) throw new Error('Empty syllabus');
-      pendingScanDraft = { subject, university, paperCode, degree, semester, pattern, lang, units, scanMode, verifiedSource: (parsed && parsed.verifiedSource) ? String(parsed.verifiedSource) : '' };
+      let extracted = { units: [], verifiedSource: '' };
+      let pass1Raw = '';
+      let finalScanMode = scanMode;
+
+      // PASS 1: Primary scan (Live Web Search Grounding when no file/paste, or Multimodal/Pasted)
+      try {
+        pass1Raw = await api.callText(scanParts, scanSys, [], { temperature: 0.15, maxOutputTokens: 4096, thinkingLevel: 'medium', googleSearch: useLiveWebSearch });
+        extracted = extractUnitsBulletproof(pass1Raw);
+      } catch (e1) {
+        if (String(e1 && e1.message) === 'NO_API_KEY') throw e1;
+        pass1Raw = '';
+      }
+
+      // PASS 2: If Pass 1 returned grounded prose without valid units, structure that exact prose; else run clean direct scan
+      if (!extracted.units.length) {
+        setProg(true, 'Structuring exact university units...', 62);
+        if (pass1Raw && pass1Raw.length > 50) {
+          const structRaw = await api.callText(
+            [{ text: `Convert this university syllabus text into STRICT JSON {"verifiedSource":"Web Grounded","units":[{"unitNo":1,"title":"...","topics":["..."]}]} without losing any unit or thinker:\n\n${pass1Raw.slice(0, 6500)}` }],
+            'Return ONLY valid minified JSON with key "units". No markdown fences, no commentary.',
+            [],
+            { temperature: 0.1, maxOutputTokens: 4096, googleSearch: false }
+          );
+          extracted = extractUnitsBulletproof(structRaw);
+        }
+        if (!extracted.units.length) {
+          finalScanMode = uploadedFile ? 'photo' : (pastedSyllabus ? 'pasted' : 'direct');
+          const fallbackRaw = await api.callText(scanParts, scanSys, [], { temperature: 0.2, maxOutputTokens: 4096, googleSearch: false });
+          extracted = extractUnitsBulletproof(fallbackRaw);
+        }
+      }
+
+      const units = extracted.units;
+      if (!units.length) throw new Error('Empty syllabus response');
+      pendingScanDraft = { subject, university, paperCode, degree, semester, pattern, lang, units, scanMode: finalScanMode, verifiedSource: extracted.verifiedSource || '' };
       setProg(false);
       renderPreviewDraft();
     } catch (err) {
       setProg(false);
-      if (typeof showToast === 'function') showToast('Could not scan syllabus — try pasting syllabus text or retry.');
+      const em = String((err && err.message) || '');
+      const friendly = em === 'NO_API_KEY'
+        ? 'Add your Gemini API Key in Genie Settings first.'
+        : (em ? `Syllabus scan error: ${em.slice(0, 95)} — try pasting syllabus text or retry.` : 'Could not scan syllabus — try pasting syllabus text or retry.');
+      if (typeof showToast === 'function') showToast(friendly);
       renderActiveBook();
     } finally {
       acadBusy = false;
