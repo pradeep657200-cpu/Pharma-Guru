@@ -35717,6 +35717,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       .replace(/\([^)]*(?:हँसते|मुस्कुराते|रुककर|धीमे|पॉज़|pause|laugh|smile|chuckle|tone)[^)]*\)/gi, '')
       .replace(/^(?:गुरु|सोना|Guru|Sona)\s*[:\-—]\s*/i, '')
       .replace(/^(?:पॉइंट|भाग|हिस्सा|कॉन्सेप्ट|टॉपिक|अध्याय|निष्कर्ष|सारांश|नोट|टिप|Part|Point|Concept|Topic|Summary|Note)\s*\d*\s*[:\-—.]\s*/i, '')
+      .replace(/^(?:तकनीकी|टेक्निकल|किताबी|सरल|आसान|सीधे|विज्ञान की)\s+(?:भाषा|शब्दों)\s+में(?:\s+(?:कहें|बोलें|समझें|देखें)\s+तो)?\s*[,—:\-]+\s*(?=.{8,})/i, '')
       .replace(/श्रोता\s*दोस्त/g, 'दोस्त')
       .replace(/हमारे\s*श्रोता/g, 'हमारे दोस्त')
       .replace(/श्रोता/g, 'दोस्त')
