@@ -30829,6 +30829,53 @@ body.theme-night .pm-chat-pod-btn {
   color: #FDE68A;
 }
 /* === UNIQUE HOME-SCREEN CONTINUE LISTENING FLOATING GLASS DOCK === */
+/* === DETACHED FLOATING BACKGROUND DOWNLOAD MANAGER PILL === */
+.pm-bg-dl-pill {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top, 12px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 380px;
+  z-index: 10050;
+  transition: top 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 11px;
+  border-radius: 14px;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(6, 78, 59, 0.88));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #ECFDF5;
+  box-sizing: border-box;
+}
+.pm-bg-dl-pill.hidden { display: none !important; }
+body:has(#podcast-mehfil-modal.open) .pm-bg-dl-pill { top: max(66px, calc(env(safe-area-inset-top, 12px) + 58px)); }
+.pm-bg-dl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pm-bg-dl-info { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+.pm-bg-dl-dot {
+  width: 8px; height: 8px; border-radius: 999px; background: #34D399;
+  box-shadow: 0 0 10px #34D399; flex-shrink: 0; animation: pmBgPulse 1.2s ease-in-out infinite;
+}
+@keyframes pmBgPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.78); } }
+.pm-bg-dl-title { font-size: 0.72rem; font-weight: 800; color: #F0FDF4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm-bg-dl-count { font-size: 0.67rem; font-weight: 800; color: #6EE7B7; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pm-bg-dl-stop {
+  width: 28px; height: 28px; border-radius: 999px; border: 1px solid rgba(248, 113, 113, 0.45);
+  background: rgba(239, 68, 68, 0.18); color: #FCA5A5; font-size: 0.66rem; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; padding: 0;
+}
+.pm-bg-dl-stop:hover { background: rgba(239, 68, 68, 0.34); }
+.pm-bg-dl-track { width: 100%; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; }
+.pm-bg-dl-fill {
+  height: 100%; width: 4%; border-radius: 999px;
+  background: linear-gradient(90deg, #10B981, #06B6D4, #34D399);
+  background-size: 200% 100%; animation: pmDlShimmer 2s linear infinite; transition: width 0.35s ease;
+}
+
 .pm-continue-dock {
   position: fixed;
   left: 50%;
@@ -34897,86 +34944,141 @@ Return STRICT JSON only.`;
     }
   }
 
-  let isDirectFullRendering = false;
-  let cancelDirectFullFlag = false;
+  let activeBgDlJob = null;
 
-  function syncDirectDlUi(active, doneCount, totalCount, subText) {
+  function syncDirectDlUi(job, subText) {
+    const bgPill = document.getElementById('pm-bg-dl-pill');
+    const bgTitle = document.getElementById('pm-bg-dl-title');
+    const bgCount = document.getElementById('pm-bg-dl-count');
+    const bgFill = document.getElementById('pm-bg-dl-fill');
+
+    const active = !!job;
+    const doneCount = active ? job.done : 0;
+    const totalCount = active ? job.total : 0;
     const pct = totalCount > 0 ? Math.min(100, Math.round((doneCount / totalCount) * 100)) : 0;
-    if (btnDirectDlReady) btnDirectDlReady.classList.toggle('is-busy', !!active);
+    const isSameEp = active && activeCtx && activeCtx.memKey && (activeCtx.memKey === job.epKey);
+
+    if (bgPill) bgPill.classList.toggle('hidden', !active);
+    if (bgTitle && active) bgTitle.textContent = `⬇ ${job.title}`;
+    if (bgCount && active) bgCount.textContent = `${doneCount}/${totalCount} · ${pct}%`;
+    if (bgFill) bgFill.style.width = `${Math.max(4, pct)}%`;
+
+    if (btnDirectDlReady) btnDirectDlReady.classList.toggle('is-busy', isSameEp);
     if (directDlReadyLbl) {
-      directDlReadyLbl.textContent = active ? `Rendering Full WAV (${doneCount}/${totalCount})...` : 'Direct Full WAV Download';
+      directDlReadyLbl.textContent = isSameEp ? `Downloading in Background (${doneCount}/${totalCount})...` : 'Direct Full WAV Download';
     }
-    if (directDlPanel) directDlPanel.classList.toggle('hidden', !active);
-    if (directDlStatus) directDlStatus.textContent = active ? `Rendering Part ${Math.min(totalCount, doneCount + 1)} of ${totalCount}` : 'Ready';
-    if (directDlPct) directDlPct.textContent = `${pct}%`;
-    if (directDlFill) directDlFill.style.width = `${Math.max(4, pct)}%`;
-    if (directDlSub && subText) directDlSub.textContent = subText;
-    if (btnDirectDlLive) btnDirectDlLive.classList.toggle('is-busy', !!active);
+    if (directDlPanel) directDlPanel.classList.toggle('hidden', !isSameEp);
+    if (directDlStatus && isSameEp) directDlStatus.textContent = `Rendering Part ${Math.min(totalCount, doneCount + 1)} of ${totalCount}`;
+    if (directDlPct && isSameEp) directDlPct.textContent = `${pct}%`;
+    if (directDlFill && isSameEp) directDlFill.style.width = `${Math.max(4, pct)}%`;
+    if (directDlSub && isSameEp && subText) directDlSub.textContent = subText;
+    if (btnDirectDlLive) btnDirectDlLive.classList.toggle('is-busy', isSameEp);
     if (directDlLiveLbl) {
-      directDlLiveLbl.textContent = active ? `${doneCount}/${totalCount} · Stop` : 'Full WAV';
+      directDlLiveLbl.textContent = isSameEp ? `${doneCount}/${totalCount} · Bg` : 'Full WAV';
     }
   }
 
+  function cancelActiveBgDownload() {
+    if (!activeBgDlJob) return;
+    activeBgDlJob.cancelled = true;
+    if (typeof showToast === 'function') showToast(`Stopping "${activeBgDlJob.title}" — saving completed parts...`);
+  }
+
   async function renderAndDownloadFullEpisodeWav() {
-    if (isDirectFullRendering) {
-      cancelDirectFullFlag = true;
-      if (typeof showToast === 'function') showToast('Stopping full render — saving completed parts...');
+    if (activeBgDlJob) {
+      const sameEp = activeCtx && activeCtx.memKey && activeCtx.memKey === activeBgDlJob.epKey;
+      if (sameEp) {
+        if (typeof showToast === 'function') showToast(`Already downloading in background (${activeBgDlJob.done}/${activeBgDlJob.total}) — you can minimize or play another episode!`);
+      } else {
+        if (typeof showToast === 'function') showToast(`"${activeBgDlJob.title}" is downloading in background (${activeBgDlJob.done}/${activeBgDlJob.total}). Tap ✕ on top bar to cancel it first.`);
+      }
       return;
     }
     if (!masterSegments || !masterSegments.length) {
       if (typeof showToast === 'function') showToast('Start the episode first so the script is ready.');
       return;
     }
-    const myGen = sessionGen;
-    const total = masterSegments.length;
-    const epKey = (activeCtx && activeCtx.memKey) ? activeCtx.memKey : '';
-    isDirectFullRendering = true;
-    cancelDirectFullFlag = false;
-    syncDirectDlUi(true, 0, total, 'Checking Offline Vault...');
+
+    const epKey = (activeCtx && activeCtx.memKey) ? activeCtx.memKey : ('ep_' + Date.now());
+    const rawTitle = (activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle : 'Podcast_Mehfil';
+    const segSnapshot = masterSegments.map((seg, idx) => ({
+      idx,
+      turns: Array.isArray(seg.turns) ? seg.turns.map(t => ({ s: t.s, t: t.t, c: t.c, e: t.e || '' })) : [],
+      memBuf: episodeDecodedAudioMap.get(idx) || null
+    }));
+
+    const job = {
+      epKey,
+      title: rawTitle,
+      total: segSnapshot.length,
+      done: 0,
+      cancelled: false
+    };
+    activeBgDlJob = job;
+    syncDirectDlUi(job, 'Background download started — you can play another episode!');
+    if (typeof showToast === 'function') {
+      showToast(`Background WAV download started (${job.total} parts) — feel free to minimize or play another episode!`);
+    }
 
     const orderedPcm16 = [];
     let quotaStopped = false;
     try {
       const vaultByIdx = new Map();
-      if (epKey) {
-        const savedRows = await pmVaultLoadEpisodeRecords(epKey);
+      if (job.epKey) {
+        const savedRows = await pmVaultLoadEpisodeRecords(job.epKey);
         savedRows.forEach(r => { if (r && r.pcm16) vaultByIdx.set(Number(r.segIdx), new Int16Array(r.pcm16)); });
       }
 
-      for (let i = 0; i < total; i++) {
-        if (cancelDirectFullFlag || myGen !== sessionGen) break;
-        syncDirectDlUi(true, i, total, vaultByIdx.has(i) || episodeDecodedAudioMap.has(i) ? `Part ${i + 1} loaded from Vault (0 API)` : `Synthesizing Part ${i + 1}/${total} & saving to Vault...`);
+      for (let i = 0; i < job.total; i++) {
+        if (job.cancelled) break;
+        const item = segSnapshot[i];
+        const hasCached = !!(item.memBuf || vaultByIdx.has(i));
+        syncDirectDlUi(job, hasCached ? `Part ${i + 1} loaded from Vault (0 API)` : `Rendering Part ${i + 1}/${job.total} in background...`);
 
-        const memBuf = episodeDecodedAudioMap.get(i) || null;
-        if (memBuf) {
-          orderedPcm16.push(resampleAudioBufferTo24kInt16(memBuf));
+        if (item.memBuf) {
+          orderedPcm16.push(resampleAudioBufferTo24kInt16(item.memBuf));
+          job.done = i + 1;
+          syncDirectDlUi(job, `Part ${i + 1}/${job.total} ready`);
           continue;
         }
         if (vaultByIdx.has(i)) {
           orderedPcm16.push(vaultByIdx.get(i));
+          job.done = i + 1;
+          syncDirectDlUi(job, `Part ${i + 1}/${job.total} ready from Vault`);
           continue;
         }
 
         let buf = null;
-        for (let attempt = 0; attempt < 2 && !buf; attempt++) {
-          if (cancelDirectFullFlag || myGen !== sessionGen) break;
+        for (let attempt = 0; attempt < 3 && !buf; attempt++) {
+          if (job.cancelled) break;
           try {
-            const p = prefetchSegmentAudio(i, myGen, 0);
-            buf = p ? await p : null;
+            const apiKey = getApiKeySafe();
+            if (!apiKey) throw new Error('No API key');
+            const freshBuf = await synthesizeMultiSpeakerTts(item.turns, apiKey, -1);
+            if (freshBuf) {
+              buf = freshBuf;
+              if (job.epKey) pmVaultSaveSegment(job.epKey, i, freshBuf);
+              if (activeCtx && activeCtx.memKey === job.epKey) {
+                episodeDecodedAudioMap.set(i, freshBuf);
+              }
+            }
           } catch (err) {
             if (err && err.isDailyQuota) {
               quotaStopped = true;
               break;
             }
-            if (attempt === 0 && !cancelDirectFullFlag && myGen === sessionGen) {
-              syncDirectDlUi(true, i, total, 'Rotating backup API key (RPM pause)...');
-              await new Promise(r => setTimeout(r, 2200));
+            if (attempt < 2 && !job.cancelled) {
+              const waitMs = (err && err.isRateLimit) ? (4500 * (attempt + 1)) : 1800;
+              syncDirectDlUi(job, `Waiting ${Math.round(waitMs / 1000)}s (API key rotation)...`);
+              await new Promise(r => setTimeout(r, waitMs));
             }
           }
         }
         if (buf) {
-          episodeDecodedAudioMap.set(i, buf);
           orderedPcm16.push(resampleAudioBufferTo24kInt16(buf));
+          job.done = i + 1;
+          syncDirectDlUi(job, `Saved Part ${i + 1}/${job.total} to Offline Vault`);
+          if (i + 1 < job.total && !job.cancelled) await new Promise(r => setTimeout(r, 450));
         } else {
           break;
         }
@@ -34986,16 +35088,15 @@ Return STRICT JSON only.`;
         if (typeof showToast === 'function') {
           showToast(quotaStopped
             ? 'Free daily TTS quota reached — add a backup API key or retry after reset.'
-            : 'Could not render audio right now. Please check your API key.');
+            : 'Background download could not render audio right now.');
         }
         return;
       }
 
-      syncDirectDlUi(true, orderedPcm16.length, total, 'Stitching 24kHz WAV file...');
+      syncDirectDlUi(job, 'Stitching 24kHz WAV file...');
       const wavBlob = stitchPcm16ChunksToWavBlob(orderedPcm16, 0.22, 24000);
       if (!wavBlob) return;
-      const rawTitle = (activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle : 'Pharma_Podcast';
-      const safeName = rawTitle.replace(/[^a-zA-Z0-9ऀ-ॿ]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'Pharma_Podcast';
+      const safeName = job.title.replace(/[^a-zA-Z0-9ऀ-ॿ]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'Podcast_Mehfil';
       const url = URL.createObjectURL(wavBlob);
       const a = document.createElement('a');
       a.href = url;
@@ -35010,18 +35111,17 @@ Return STRICT JSON only.`;
       const totalWavSec = Math.round(orderedPcm16.reduce((acc, arr) => acc + (arr ? arr.length / 24000 : 0), 0) + Math.max(0, orderedPcm16.length - 1) * 0.22);
       const durLbl = formatJourneyTime(totalWavSec * 1000);
       if (typeof showToast === 'function') {
-        if (orderedPcm16.length >= total) {
-          showToast(`Full Episode Downloaded (${durLbl} · ${total}/${total} parts saved to Vault)!`);
+        if (orderedPcm16.length >= job.total) {
+          showToast(`Full Episode Downloaded: "${job.title}" (${durLbl} · ${job.total}/${job.total} in Vault)!`);
         } else if (quotaStopped) {
-          showToast(`Quota limit hit — saved ${orderedPcm16.length}/${total} parts (${durLbl} WAV). Remaining parts will resume from Vault!`);
+          showToast(`Quota limit hit — saved ${orderedPcm16.length}/${job.total} parts (${durLbl} WAV). Rest will resume from Vault!`);
         } else {
-          showToast(`Saved ${orderedPcm16.length}/${total} ready parts (${durLbl} WAV) to device & Vault.`);
+          showToast(`Stopped — saved ${orderedPcm16.length}/${job.total} ready parts (${durLbl} WAV) to device & Vault.`);
         }
       }
     } finally {
-      isDirectFullRendering = false;
-      cancelDirectFullFlag = false;
-      syncDirectDlUi(false, 0, total, '');
+      activeBgDlJob = null;
+      syncDirectDlUi(null, '');
     }
   }
 
@@ -36610,13 +36710,13 @@ ${closingNote}
     let rateLimitHits = 0;
     let dailyQuotaHits = 0;
     for (let idx = 0; idx < candidates.length; idx++) {
-      if (myGen !== sessionGen) throw new Error('cancelled');
+      if (myGen !== -1 && myGen !== sessionGen) throw new Error('cancelled');
       const { kStr, entry, bucket } = candidates[idx];
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${entry.id}:generateContent?key=${encodeURIComponent(kStr)}`;
       const reqBody = buildTtsRequestBody(turns, entry.schema);
 
       for (let att = 0; att < 2; att++) {
-        if (myGen !== sessionGen) throw new Error('cancelled');
+        if (myGen !== -1 && myGen !== sessionGen) throw new Error('cancelled');
         try {
           const resp = await fetch(url, {
             method: 'POST',
@@ -36651,7 +36751,7 @@ ${closingNote}
           }
           return await decodeTtsInlineAudio(audioPart.inlineData);
         } catch (err) {
-          if (myGen !== sessionGen) throw err;
+          if (myGen !== -1 && myGen !== sessionGen) throw err;
           lastErr = err;
           if (att === 0) await new Promise(r => setTimeout(r, 450));
         }
@@ -36842,7 +36942,7 @@ ${closingNote}
       clearSegmentTimers();
       if (colSona) colSona.classList.add('mouth-silent');
       if (colGuru) colGuru.classList.add('mouth-silent');
-      if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
+      if (myGen !== -1 && myGen !== sessionGen || myPlayGen !== playbackGen) return;
       if (typeof onDone === 'function') onDone();
     };
     src.onended = finishOnce;
@@ -36865,7 +36965,7 @@ ${closingNote}
     setSpeakingVisual('live');
     const eqBars = document.querySelectorAll('#pm-cozy-eq .pm-cozy-eq-bar');
     const tickCozyEq = () => {
-      if (doneFired || myGen !== sessionGen || myPlayGen !== playbackGen || (!allowWhileDoubt && isPausedForDoubt)) {
+      if (doneFired || myGen !== -1 && myGen !== sessionGen || myPlayGen !== playbackGen || (!allowWhileDoubt && isPausedForDoubt)) {
         stopLipSyncRaf();
         return;
       }
@@ -37567,6 +37667,7 @@ ${closingNote}
     pausedSegmentBookmark = null;
     lastInterruptedSnippet = '';
     if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
+    if (typeof syncDirectDlUi === 'function') syncDirectDlUi(activeBgDlJob);
   }
 
   function startMultiSpeakerStudio(preserveTranscript) {
@@ -37583,6 +37684,7 @@ ${closingNote}
     } else {
       activeCtx = collectDynamicBatchContext(currentScope);
     }
+    if (typeof syncDirectDlUi === 'function') syncDirectDlUi(activeBgDlJob);
     episodeMem = loadEpisodeMemory(activeCtx);
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
@@ -38026,7 +38128,9 @@ ${closingNote}
   if (btnDownloadAudioEnd) btnDownloadAudioEnd.addEventListener('click', renderAndDownloadFullEpisodeWav);
   if (btnDirectDlReady) btnDirectDlReady.addEventListener('click', renderAndDownloadFullEpisodeWav);
   if (btnDirectDlLive) btnDirectDlLive.addEventListener('click', renderAndDownloadFullEpisodeWav);
-  if (btnDirectDlCancel) btnDirectDlCancel.addEventListener('click', () => { cancelDirectFullFlag = true; });
+  if (btnDirectDlCancel) btnDirectDlCancel.addEventListener('click', cancelActiveBgDownload);
+  const bgDlStopBtn = document.getElementById('pm-bg-dl-stop');
+  if (bgDlStopBtn) bgDlStopBtn.addEventListener('click', cancelActiveBgDownload);
   window.__pmGetLatestHistoryItem = function() {
     const hist = loadPodcastHistory();
     return (hist && hist.length && hist[0] && hist[0].ctxSnapshot) ? hist[0] : null;
@@ -39378,6 +39482,19 @@ body.theme-night .tsl-ol-btn.done { color: #6ee7b7; }
   }
 })();
 </script>
+
+<!-- === DETACHED FLOATING BACKGROUND DOWNLOAD MANAGER PILL === -->
+<div class="pm-bg-dl-pill hidden no-print" id="pm-bg-dl-pill" role="status" aria-live="polite">
+  <div class="pm-bg-dl-row">
+    <div class="pm-bg-dl-info">
+      <span class="pm-bg-dl-dot" aria-hidden="true"></span>
+      <span class="pm-bg-dl-title" id="pm-bg-dl-title">Downloading Podcast...</span>
+    </div>
+    <span class="pm-bg-dl-count" id="pm-bg-dl-count">0/0</span>
+    <button type="button" class="pm-bg-dl-stop" id="pm-bg-dl-stop" title="Stop background download" aria-label="Stop background download">✕</button>
+  </div>
+  <div class="pm-bg-dl-track"><div class="pm-bg-dl-fill" id="pm-bg-dl-fill"></div></div>
+</div>
 
 <!-- === HOME-SCREEN CONTINUE LISTENING FLOATING GLASS DOCK === -->
 <div class="pm-continue-dock hidden no-print" id="pm-continue-dock" role="region" aria-label="Continue Listening Podcast">
