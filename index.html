@@ -8821,6 +8821,17 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
       <span class="vault-hero-cta"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Vaults ▾</span></span>
     </button>
 
+    <div class="titan-master-topbar mcq-only-el" id="titan-master-topbar">
+      <div class="titan-univ-switch" role="tablist" aria-label="Study Universe">
+        <button type="button" class="titan-univ-tab active" data-univ="competitive" role="tab" aria-selected="true">🏛️ Competitive</button>
+        <button type="button" class="titan-univ-tab" data-univ="academic" role="tab" aria-selected="false">🎓 Academic</button>
+      </div>
+      <button type="button" class="titan-settings-trigger" id="btn-master-settings-drawer" title="Control Center &amp; Settings" aria-label="Open Settings Control Center">
+        <svg class="titan-gear-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+    
+
     <div class="controls-bar mcq-only-el">
       <div class="ctrl-rows-top-wrap">
         <div class="ctrl-row-primary">
@@ -8859,8 +8870,8 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
           </div>
           <div class="ctrl-audio-theme-row">
             <div class="ctrl-group">
-              <button type="button" class="ctrl-btn" id="btn-toggle-sound">🔊 ON</button>
-              <button type="button" class="ctrl-btn" id="btn-focus-music" title="Background Focus Music (Auto-pauses when Genie speaks)">🎵</button>
+              <button type="button" class="ctrl-btn" id="btn-toggle-sound"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>ON</span></button>
+              <button type="button" class="ctrl-btn" id="btn-focus-music" title="Focus Music"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
             </div>
             <div class="theme-pill-dock" role="group" aria-label="Color Themes">
               <button type="button" class="ctrl-btn" id="btn-theme-paper" title="Warm Paper Theme">📜</button>
@@ -8874,6 +8885,48 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
     </div>
 
     <div class="mcq-only-el pack-switcher-bar" id="pack-switcher-bar"></div>
+
+    <section id="titan-academic-home" class="no-print" aria-label="Academic Semester Workspace">
+      <div class="acad-home-card-shell">
+        <div class="acad-sub-bar">
+          <div class="acad-mode-switch" role="tablist" aria-label="Academic Study Mode">
+            <button type="button" class="acad-mode-tab active" data-amode="descriptive" role="tab" aria-selected="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Descriptive</button>
+            <button type="button" class="acad-mode-tab" data-amode="objective" role="tab" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Objective MCQs</button>
+          </div>
+          <div class="acad-inline-tools">
+            <button type="button" class="acad-btn upgrade" id="acad-home-btn-upgrade" title="Check &amp; merge only new syllabus/exam updates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Upgrade</button>
+            <button type="button" class="acad-btn" id="acad-home-btn-blur" title="Blur MCQ answers for Active Recall" style="display:none;">👁️ Blur</button>
+            <button type="button" class="acad-btn" id="acad-home-btn-print" title="Export A4 PDF"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> PDF</button>
+          </div>
+        </div>
+        <div class="acad-inline-tools" style="justify-content:space-between;">
+          <select class="acad-select" id="acad-home-book-select" aria-label="Saved Semester Subjects" style="max-width:none;"></select>
+          <button type="button" class="acad-btn royal" id="acad-home-btn-new"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> New Subject</button>
+          <button type="button" class="acad-btn danger" id="acad-home-btn-del" title="Delete subject"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
+          <span class="acad-del-confirm" id="acad-home-del-confirm">
+            <span>Delete?</span>
+            <button type="button" class="acad-btn danger" id="acad-home-del-yes" style="padding:3px 7px;">Yes</button>
+            <button type="button" class="acad-btn" id="acad-home-del-no" style="padding:3px 7px;">No</button>
+          </span>
+        </div>
+        <input type="search" class="acad-search" id="acad-home-search" placeholder="Search topic, unit, or keyword..." autocomplete="off" style="width:100%;box-sizing:border-box;">
+        <div class="acad-prog-bar" id="acad-home-prog-bar">
+          <span id="acad-home-prog-text">Scanning syllabus...</span>
+          <div class="acad-prog-track"><div class="acad-prog-fill" id="acad-home-prog-fill"></div></div>
+          <span id="acad-home-prog-pct">0%</span>
+        </div>
+        <div class="acad-print-popover" id="acad-home-print-pop">
+          <span style="font-size:0.78rem;font-weight:800;color:var(--t-acad-ink);">🖨️ Royal White-Paper A4 PDF</span>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="acad-btn royal" id="acad-print-cur-unit" style="padding:6px 12px;font-size:0.74rem;">📄 Current Unit Only</button>
+            <button type="button" class="acad-btn" id="acad-print-full-book" style="padding:6px 12px;font-size:0.74rem;">📚 Complete Book (All Units)</button>
+            <button type="button" class="acad-btn" id="acad-print-close" style="padding:5px 9px;font-size:0.72rem;">✕</button>
+          </div>
+        </div>
+        <div class="acad-unit-tabs" id="acad-home-unit-tabs"></div>
+      </div>
+      <div class="acad-body" id="acad-home-body"></div>
+    </section>
     <div class="mcq-only-el round-breadcrumb" id="round-breadcrumb"></div>
 
     <!-- Collapsible Tools Drawer -->
@@ -11231,9 +11284,23 @@ function hashCode(str) {
   for (let i = 0; i < str.length; i++) { h = ((h << 5) - h) + str.charCodeAt(i); h |= 0; }
   return Math.abs(h).toString(36);
 }
-function safeGetStorage(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-function safeSetStorage(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
-function safeRemoveStorage(k) { try { window.localStorage.removeItem(k); return true; } catch (e) { return false; } }
+const __TITAN_MEM_STORAGE__ = (window.__TITAN_MEM_STORAGE__ = window.__TITAN_MEM_STORAGE__ || Object.create(null));
+function safeGetStorage(k) {
+  try {
+    const v = window.localStorage.getItem(k);
+    return v !== null ? v : (k in __TITAN_MEM_STORAGE__ ? __TITAN_MEM_STORAGE__[k] : null);
+  } catch (e) {
+    return (k in __TITAN_MEM_STORAGE__) ? __TITAN_MEM_STORAGE__[k] : null;
+  }
+}
+function safeSetStorage(k, v) {
+  __TITAN_MEM_STORAGE__[k] = String(v);
+  try { window.localStorage.setItem(k, v); return true; } catch (e) { return true; }
+}
+function safeRemoveStorage(k) {
+  delete __TITAN_MEM_STORAGE__[k];
+  try { window.localStorage.removeItem(k); return true; } catch (e) { return true; }
+}
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -15232,7 +15299,7 @@ function applyVisualPrefs() {
   autoBtn.classList.toggle('active', appState.autoNext);
 
   const sndBtn = document.getElementById('btn-toggle-sound');
-  sndBtn.textContent = appState.soundOn ? '🔊 ON' : '🔇 OFF';
+  sndBtn.innerHTML = appState.soundOn ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>ON</span>' : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>OFF</span>';
   sndBtn.classList.toggle('active', appState.soundOn);
 
   const vmBtn = document.getElementById('btn-toggle-viewmode');
@@ -17002,6 +17069,7 @@ function renderPackSwitcherBar() {
   const headHtml = `<div class="pack-switcher-head">
     <div style="display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap;">
       <button type="button" class="ol-head-launch-btn" data-open-oneliners="${escapeHtml(curPackObj ? curPackObj.id : '')}" title="Open Full-Screen Colorful One-Liner Notes">⚡ One-Liner Notes</button>
+      <button type="button" class="ol-head-launch-btn acad-pill" id="btn-open-acad-studio-bar" data-open-acad-studio="1" title="Open Pharmacy Semester Notes Vault">🎓 Semester Notes</button>
       <span class="ol-pack-cnt-pill">${activePacks.length} Packs</span>
     </div>
     <button type="button" class="ctrl-btn" data-toggle-pgrid="1" style="padding:2px 8px; font-size:0.72rem;">${packGridCollapsed ? '▼ Show Packs' : '▲ Minimize'}</button>
@@ -17400,6 +17468,12 @@ function bindEvents() {
   document.getElementById('pack-switcher-bar').addEventListener('click', e => {
     const tog = e.target.closest('[data-toggle-pgrid]');
     if (tog) { packGridCollapsed = !packGridCollapsed; renderPackSwitcherBar(); return; }
+    const acadBtn = e.target.closest('[data-open-acad-studio]');
+    if (acadBtn) {
+      e.stopPropagation();
+      if (typeof window.openAcademicSemesterStudio === 'function') window.openAcademicSemesterStudio();
+      return;
+    }
     const olBtn = e.target.closest('[data-open-oneliners]');
     if (olBtn) {
       e.stopPropagation();
@@ -17458,7 +17532,22 @@ function bindEvents() {
 
   document.getElementById('chapter-library-row').addEventListener('click', e => {
     const del = e.target.closest('[data-del-ch]');
-    if (del) { deleteChapterFromLibrary(del.dataset.delCh); return; }
+    if (del) {
+      if (!del.classList.contains('is-armed-del')) {
+        del.classList.add('is-armed-del');
+        del._origTxt = del.innerHTML;
+        del.textContent = 'Confirm?';
+        clearTimeout(del._armT);
+        del._armT = setTimeout(() => {
+          del.classList.remove('is-armed-del');
+          if (del._origTxt !== undefined) del.innerHTML = del._origTxt;
+        }, 4000);
+        return;
+      }
+      clearTimeout(del._armT);
+      deleteChapterFromLibrary(del.dataset.delCh);
+      return;
+    }
     const b = e.target.closest('[data-load-ch]');
     if (b) switchActivePackById(b.dataset.loadCh);
   });
@@ -22985,6 +23074,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const delBtn = e.target.closest('[data-ftrack-del]');
         if (delBtn) {
           e.stopPropagation();
+          if (!delBtn.classList.contains('is-armed-del')) {
+            delBtn.classList.add('is-armed-del');
+            delBtn._origTxt = delBtn.innerHTML;
+            delBtn.textContent = 'Confirm?';
+            clearTimeout(delBtn._armT);
+            delBtn._armT = setTimeout(() => {
+              delBtn.classList.remove('is-armed-del');
+              if (delBtn._origTxt !== undefined) delBtn.innerHTML = delBtn._origTxt;
+            }, 4000);
+            return;
+          }
+          clearTimeout(delBtn._armT);
           const delId = delBtn.dataset.ftrackDel;
           if (loadedTrackId === delId) {
             pauseMusic();
@@ -23779,7 +23880,7 @@ ${chosenLens}
 <div class="modal-backdrop" id="topic-sniper-modal">
   <div class="modal-box" style="max-width:520px; max-height:88vh;">
     <div class="ts-modal-head">
-      <h3 style="margin:0; font-size:1rem; font-weight:800;">🎯 Topic Sniper</h3>
+      <h3 id="ts-modal-title" style="margin:0; font-size:1rem; font-weight:800;">🎯 Topic Sniper</h3>
       <button type="button" class="ctrl-btn" id="btn-close-topic-sniper" style="padding:5px 10px;">✕</button>
     </div>
 
@@ -23787,9 +23888,15 @@ ${chosenLens}
       <div id="ts-active-session-box" style="display:none; margin-bottom:12px;"></div>
 
       <div class="ts-form-grid" id="ts-form-wrap">
-        <div class="ts-field">
-          <label for="ts-subject"><span>Subject <span class="ts-req-tag">*</span></span></label>
-          <input type="text" class="ts-input" id="ts-subject" placeholder="e.g., Pharmacology, Pharmaceutics, Medicinal Chemistry">
+        <div class="ts-subj-code-grid" id="ts-subj-code-grid">
+          <div class="ts-field">
+            <label for="ts-subject"><span>Subject / Paper <span class="ts-req-tag">*</span></span></label>
+            <input type="text" class="ts-input" id="ts-subject" placeholder="e.g., Pharmacology, Pharmaceutics, Medicinal Chemistry">
+          </div>
+          <div class="ts-field" id="ts-acad-code-field" style="display:none;">
+            <label for="ts-acad-code"><span>Paper Code</span></label>
+            <input type="text" class="ts-input" id="ts-acad-code" placeholder="e.g., BP501T, BP503T, BP601T">
+          </div>
         </div>
 
         <div class="ts-field">
@@ -23797,7 +23904,7 @@ ${chosenLens}
           <input type="text" class="ts-input" id="ts-topic" placeholder="e.g., Diuretics, Tablet Defects, Schedule M">
         </div>
 
-        <div class="ts-row-2">
+        <div class="ts-row-2" id="ts-cat-stage-row">
           <div class="ts-field">
             <label for="ts-category"><span>Exam Category</span></label>
             <select class="ts-select" id="ts-category">
@@ -23807,7 +23914,7 @@ ${chosenLens}
               <option value="Entrance Exam">🚀 Entrance (GPAT / NIPER)</option>
             </select>
           </div>
-          <div class="ts-field">
+          <div class="ts-field" id="ts-stage-wrap">
             <label for="ts-stage"><span>Stage / Tier</span></label>
             <select class="ts-select" id="ts-stage">
               <option value="Auto">✨ Auto</option>
@@ -23820,7 +23927,64 @@ ${chosenLens}
           </div>
         </div>
 
-        <div class="ts-field">
+
+        <div class="ts-acad-panel" id="ts-academic-panel">
+          <div class="ts-field">
+              <label for="ts-acad-univ" style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span>University / Council</span><button type="button" id="ts-acad-open-vault-mini" style="background:none;border:none;color:#C4B5FD;font-size:0.7rem;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;">📚 Saved</button></label>
+              <input type="text" class="ts-input" id="ts-acad-univ" placeholder="e.g., PCI Standard, AKTU, RGUHS, RGPV">
+            </div>
+          <div class="ts-chip-row" id="ts-acad-univ-chips">
+            <button type="button" class="ts-chip" data-acad-univ="PCI Standard (B.Pharm Syllabus)">PCI Standard</button>
+            <button type="button" class="ts-chip" data-acad-univ="AKTU Lucknow">AKTU</button>
+            <button type="button" class="ts-chip" data-acad-univ="RGUHS Karnataka">RGUHS</button>
+            <button type="button" class="ts-chip" data-acad-univ="RGPV Bhopal">RGPV</button>
+            <button type="button" class="ts-chip" data-acad-univ="SPPU Pune University">Pune Univ</button>
+            <button type="button" class="ts-chip" data-acad-univ="DDU Gorakhpur University">DDU Gorakhpur</button>
+            <button type="button" class="ts-chip" data-acad-univ="BHU Varanasi">BHU</button>
+            <button type="button" class="ts-chip" data-acad-univ="MUHS Maharashtra">MUHS</button>
+          </div>
+          <div class="ts-row-2">
+            <div class="ts-field">
+              <label for="ts-acad-degree"><span>Degree / Course</span></label>
+              <select class="ts-select" id="ts-acad-degree">
+                <option value="B.Pharm" selected>B.Pharm</option>
+                <option value="D.Pharm">D.Pharm</option>
+                <option value="M.Pharm">M.Pharm</option>
+                <option value="Pharm.D">Pharm.D</option>
+                <option value="B.Sc.">B.Sc.</option>
+                <option value="M.Sc.">M.Sc.</option>
+                <option value="B.A.">B.A.</option>
+                <option value="M.A.">M.A.</option>
+              </select>
+            </div>
+            <div class="ts-field">
+              <label for="ts-acad-sem"><span>Semester</span></label>
+              <select class="ts-select" id="ts-acad-sem">
+                <option value="Semester 1">Semester 1</option>
+                <option value="Semester 2">Semester 2</option>
+                <option value="Semester 3">Semester 3</option>
+                <option value="Semester 4">Semester 4</option>
+                <option value="Semester 5" selected>Semester 5</option>
+                <option value="Semester 6">Semester 6</option>
+                <option value="Semester 7">Semester 7</option>
+                <option value="Semester 8">Semester 8</option>
+              </select>
+            </div>
+          </div>
+          <div class="ts-field">
+            <label><span>Answer &amp; Notes Language</span></label>
+            <div class="ts-seg-row" data-acad-seg="acadLang" id="ts-acad-lang">
+              <button type="button" class="ts-seg-btn active" data-val="Hindi">Hindi + English Terms</button>
+              <button type="button" class="ts-seg-btn" data-val="English">Only English</button>
+            </div>
+            <div class="ts-acad-auto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Includes Exam Q&amp;A + All Objective MCQs</div>
+          </div>
+          <details class="ts-acad-details">
+            <summary><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Paste Exact Syllabus (Optional)</span><span style="font-size:0.68rem;color:var(--muted);">Auto-fetch if blank</span></summary>
+            <textarea class="ts-acad-textarea" id="ts-acad-syllabus-paste" placeholder="Paste your exact PCI / University Unit 1–5 syllabus text here for 100% unit lock..."></textarea>
+          </details>
+        </div>
+        <div class="ts-field" id="ts-exam-wrap">
           <label for="ts-exam"><span>Target Exam</span></label>
           <input type="text" class="ts-input" id="ts-exam" placeholder="e.g., GPAT, NIPER, AKTU B.Pharm, Pharmacist, Drug Inspector">
           <div class="ts-chip-row" id="ts-exam-chips">
@@ -23832,7 +23996,7 @@ ${chosenLens}
           </div>
         </div>
 
-        <div class="ts-row-2">
+        <div class="ts-row-2" id="ts-lang-row">
           <div class="ts-field">
             <label><span>Question Language</span></label>
             <div class="ts-seg-row" data-ts-seg="qLang">
@@ -26626,6 +26790,11 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     }
     const topic = (document.getElementById('ts-topic')?.value || '').trim();
     const category = document.getElementById('ts-category')?.value || 'Auto-Detect';
+    if (category === 'Academic Semester Exam' && typeof window.__titanLaunchAcademicScanner === 'function') {
+      modal.classList.remove('open');
+      window.__titanLaunchAcademicScanner();
+      return;
+    }
     const exam = (document.getElementById('ts-exam')?.value || '').trim();
     const stage = document.getElementById('ts-stage')?.value || 'Auto';
     const qLang = getSegVal('qLang');
@@ -34048,7 +34217,21 @@ Return STRICT JSON only.`;
       delBtn.className = 'pm-hist-btn del';
       delBtn.textContent = '🗑️';
       delBtn.title = 'Delete from History';
-      delBtn.onclick = () => deletePodcastHistoryItem(item.id);
+      delBtn.onclick = () => {
+        if (!delBtn.classList.contains('is-armed-del')) {
+          delBtn.classList.add('is-armed-del');
+          delBtn._origTxt = delBtn.innerHTML;
+          delBtn.textContent = 'Confirm?';
+          clearTimeout(delBtn._armT);
+          delBtn._armT = setTimeout(() => {
+            delBtn.classList.remove('is-armed-del');
+            if (delBtn._origTxt !== undefined) delBtn.innerHTML = delBtn._origTxt;
+          }, 4000);
+          return;
+        }
+        clearTimeout(delBtn._armT);
+        deletePodcastHistoryItem(item.id);
+      };
       acts.appendChild(delBtn);
 
       row.appendChild(info);
@@ -38858,6 +39041,1663 @@ body.theme-night .tsl-ol-btn.done { color: #6ee7b7; }
 .tsl-step-pill { padding: 2px 7px; border-radius: 999px; opacity: 0.58; }
 .tsl-step-pill.active { background: rgba(245, 158, 11, 0.22); color: #f59e0b; opacity: 1; }
 .tsl-step-pill.done { background: rgba(16, 185, 129, 0.18); color: #10b981; opacity: 1; }
+
+
+
+
+/* === 2026+ TRUE 4-THEME LUXURY DESIGN SYSTEM (PAPER / SAGE / STAGE / NIGHT) === */
+:root {
+  --t-shell-bg: linear-gradient(160deg, rgba(255, 254, 250, 0.96), rgba(245, 240, 229, 0.94));
+  --t-card-bg: linear-gradient(165deg, #FFFFFF, #FAF7F0);
+  --t-sub-bg: #EFEADE;
+  --t-inset-bg: #F5F1E6;
+  --t-border: #DFD8C4;
+  --t-border-hi: rgba(79, 70, 229, 0.36);
+  --t-shadow: 0 8px 24px rgba(28, 36, 48, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --t-shadow-sm: 0 3px 10px rgba(28, 36, 48, 0.07);
+  --t-acad-accent: #4F46E5;
+  --t-acad-accent2: #7C3AED;
+  --t-acad-ink: #4338CA;
+  --t-acad-soft: rgba(79, 70, 229, 0.09);
+  --t-acad-bd: rgba(79, 70, 229, 0.28);
+  --t-sheet-bg: linear-gradient(180deg, #FCFBF7, #F3EEE2);
+  --t-drop-bg: #FFFFFF;
+  --t-backdrop: rgba(28, 36, 48, 0.36);
+  --t-pill-text: #FFFFFF;
+}
+body.theme-sage {
+  --t-shell-bg: linear-gradient(160deg, rgba(248, 252, 249, 0.96), rgba(235, 244, 238, 0.94));
+  --t-card-bg: linear-gradient(165deg, #FFFFFF, #F2F8F4);
+  --t-sub-bg: #E3EFE7;
+  --t-inset-bg: #ECF5EF;
+  --t-border: #C9DFD0;
+  --t-border-hi: rgba(15, 118, 110, 0.38);
+  --t-shadow: 0 8px 24px rgba(24, 40, 32, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --t-shadow-sm: 0 3px 10px rgba(24, 40, 32, 0.06);
+  --t-acad-accent: #0F766E;
+  --t-acad-accent2: #15803D;
+  --t-acad-ink: #0F766E;
+  --t-acad-soft: rgba(15, 118, 110, 0.10);
+  --t-acad-bd: rgba(15, 118, 110, 0.30);
+  --t-sheet-bg: linear-gradient(180deg, #F7FBF8, #E9F2EC);
+  --t-drop-bg: #FFFFFF;
+  --t-backdrop: rgba(20, 36, 28, 0.36);
+  --t-pill-text: #FFFFFF;
+}
+body.theme-stage {
+  --t-shell-bg: linear-gradient(160deg, rgba(251, 253, 242, 0.96), rgba(239, 243, 222, 0.94));
+  --t-card-bg: linear-gradient(165deg, #FFFFFF, #F7FAEA);
+  --t-sub-bg: #E8ECD4;
+  --t-inset-bg: #F1F4DF;
+  --t-border: #D2DBA8;
+  --t-border-hi: rgba(101, 122, 30, 0.42);
+  --t-shadow: 0 8px 24px rgba(30, 38, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --t-shadow-sm: 0 3px 10px rgba(30, 38, 18, 0.07);
+  --t-acad-accent: #5C721B;
+  --t-acad-accent2: #7C8F26;
+  --t-acad-ink: #4D6114;
+  --t-acad-soft: rgba(107, 130, 38, 0.12);
+  --t-acad-bd: rgba(107, 130, 38, 0.34);
+  --t-sheet-bg: linear-gradient(180deg, #FAFCF1, #EDF1DA);
+  --t-drop-bg: #FFFFFF;
+  --t-backdrop: rgba(30, 38, 18, 0.36);
+  --t-pill-text: #FFFFFF;
+}
+body.theme-night {
+  --t-shell-bg: linear-gradient(155deg, rgba(21, 31, 49, 0.94), rgba(12, 19, 34, 0.97));
+  --t-card-bg: linear-gradient(160deg, rgba(24, 35, 56, 0.96), rgba(14, 21, 36, 0.98));
+  --t-sub-bg: rgba(15, 23, 42, 0.88);
+  --t-inset-bg: rgba(28, 41, 64, 0.62);
+  --t-border: rgba(148, 163, 184, 0.22);
+  --t-border-hi: rgba(129, 140, 248, 0.52);
+  --t-shadow: 0 14px 34px rgba(2, 6, 23, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --t-shadow-sm: 0 4px 14px rgba(2, 6, 23, 0.36);
+  --t-acad-accent: #6366F1;
+  --t-acad-accent2: #8B5CF6;
+  --t-acad-ink: #C4B5FD;
+  --t-acad-soft: rgba(99, 102, 241, 0.16);
+  --t-acad-bd: rgba(167, 139, 250, 0.42);
+  --t-sheet-bg: linear-gradient(180deg, rgba(16, 24, 42, 0.98), rgba(9, 14, 26, 0.99));
+  --t-drop-bg: #131E33;
+  --t-backdrop: rgba(2, 6, 23, 0.64);
+  --t-pill-text: #FFFFFF;
+}
+
+/* === MASTER TOP BAR & UNIVERSE SWITCHER (ALL 4 THEMES) === */
+.titan-master-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.titan-univ-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: 1;
+  padding: 4px;
+  border-radius: 15px;
+  background: var(--t-sub-bg);
+  border: 1px solid var(--t-border);
+  box-shadow: var(--t-shadow-sm);
+  gap: 4px;
+  min-width: 0;
+}
+.titan-univ-tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.79rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.titan-univ-tab:hover:not(.active) {
+  color: var(--ink);
+  background: var(--opt-hover);
+}
+.titan-univ-tab.active[data-univ="competitive"] {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 80%, #1D4ED8));
+  border-color: transparent;
+  color: var(--t-pill-text);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+.titan-univ-tab.active[data-univ="academic"] {
+  background: linear-gradient(135deg, var(--t-acad-accent), var(--t-acad-accent2));
+  border-color: transparent;
+  color: var(--t-pill-text);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--t-acad-accent) 34%, transparent);
+}
+.titan-gear-svg { transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+.titan-settings-trigger {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  border: 1px solid var(--t-border);
+  background: var(--t-card-bg);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: var(--t-shadow-sm);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.titan-settings-trigger:hover {
+  border-color: var(--t-border-hi);
+  transform: translateY(-1px);
+  box-shadow: var(--t-shadow);
+}
+.titan-settings-trigger:hover .titan-gear-svg { transform: rotate(48deg); }
+.titan-settings-trigger:active { transform: scale(0.95); }
+
+/* Clean Compact Hero Action Bar (Only 4 daily essentials!) */
+body.titan-superapp-clean .ctrl-rows-top-wrap { display: none !important; }
+body.titan-superapp-clean #btn-studio-drawer-toggle,
+body.titan-superapp-clean #studio-drawer-body { display: none !important; }
+body.titan-superapp-clean .studio-quick-bar {
+  display: grid !important;
+  grid-template-columns: 1.25fr 1fr auto auto !important;
+  gap: 7px !important;
+  align-items: stretch !important;
+}
+@media (max-width: 420px) {
+  body.titan-superapp-clean .studio-quick-bar {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+body.titan-superapp-clean .studio-quick-bar > button {
+  margin: 0 !important;
+  min-height: 38px !important;
+  justify-content: center !important;
+}
+
+/* === SLIDE-IN MASTER CONTROL CENTER DRAWER (ALL 4 THEMES) === */
+.titan-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9920;
+  background: var(--t-backdrop);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+.titan-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+.titan-settings-sheet {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(340px, 88vw);
+  z-index: 9930;
+  display: flex;
+  flex-direction: column;
+  background: var(--t-sheet-bg);
+  border-left: 1px solid var(--t-border);
+  box-shadow: -18px 0 48px rgba(2, 6, 23, 0.28);
+  transform: translateX(104%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--ink);
+  box-sizing: border-box;
+}
+.titan-settings-sheet.open { transform: translateX(0); }
+.titan-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(14px, env(safe-area-inset-top, 14px)) 16px 12px;
+  border-bottom: 1px solid var(--t-border);
+}
+.titan-sheet-title { font-size: 0.95rem; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.titan-sheet-close {
+  width: 32px; height: 32px; border-radius: 10px;
+  border: 1px solid var(--t-border);
+  background: var(--opt-bg); color: var(--ink);
+  font-size: 0.85rem; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.15s ease;
+}
+.titan-sheet-close:hover { background: var(--opt-hover); }
+.titan-sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px max(22px, env(safe-area-inset-bottom, 22px));
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.titan-sheet-sec {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--t-inset-bg);
+  border: 1px solid var(--t-border);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.titan-sheet-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.titan-sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.titan-sheet-grid .ctrl-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 9px 8px !important;
+  font-size: 0.76rem !important;
+  margin: 0 !important;
+}
+.titan-sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* === UNIFIED IN-PLACE ACADEMIC HOME WORKSPACE (ALL 4 THEMES) === */
+body.titan-univ-academic #pack-switcher-bar,
+body.titan-univ-academic #round-breadcrumb,
+body.titan-univ-academic #tools-drawer,
+body.titan-univ-academic #quiz-container,
+body.titan-univ-academic .quiz-container,
+body.titan-univ-academic #batch-action-bar,
+body.titan-univ-academic #empty-state,
+body.titan-univ-academic #btn-open-srs {
+  display: none !important;
+}
+#titan-academic-home {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+  padding-bottom: 84px;
+}
+body.titan-univ-academic #titan-academic-home {
+  display: flex;
+}
+.acad-home-card-shell {
+  border-radius: 17px;
+  border: 1px solid var(--t-border);
+  background: var(--t-shell-bg);
+  box-shadow: var(--t-shadow);
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.acad-sub-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.acad-mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--t-sub-bg);
+  border: 1px solid var(--t-border);
+  gap: 3px;
+  flex: 1;
+  min-width: 210px;
+}
+.acad-mode-tab {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.acad-mode-tab:hover:not(.active) { color: var(--ink); }
+.acad-mode-tab.active[data-amode="descriptive"] {
+  background: linear-gradient(135deg, var(--t-acad-accent), var(--t-acad-accent2));
+  color: var(--t-pill-text);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--t-acad-accent) 28%, transparent);
+}
+.acad-mode-tab.active[data-amode="objective"] {
+  background: linear-gradient(135deg, #059669, #10B981);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
+}
+.acad-inline-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#titan-academic-home .acad-body {
+  padding: 0;
+  max-width: 100%;
+  overflow: visible;
+}
+#titan-academic-home .acad-unit-tabs {
+  padding: 4px 0 6px;
+  background: transparent;
+  border-bottom: 1px solid var(--t-border);
+}
+#titan-academic-home .acad-prog-bar {
+  border-radius: 11px;
+  border: 1px solid var(--t-acad-bd);
+}
+#titan-academic-home.blur-mode .acad-mcq-ans:not(.revealed) {
+  filter: blur(6px);
+  user-select: none;
+}
+
+/* === BLUR-LOCK ANTI-CHEAT MASTERY TEST & TOPIC CARDS (ALL 4 THEMES) === */
+.acad-note-card {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--t-border);
+  background: var(--t-card-bg);
+  box-shadow: var(--t-shadow);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  color: var(--ink);
+}
+.acad-note-body-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: filter 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+.acad-note-body-wrap.is-blur-locked {
+  filter: blur(8.5px);
+  opacity: 0.35;
+  user-select: none;
+  pointer-events: none;
+}
+.acad-blur-lock-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: var(--t-acad-soft);
+  border: 1px solid var(--t-acad-bd);
+  color: var(--t-acad-ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.acad-blur-lock-banner.active { display: flex; }
+.acad-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px solid var(--t-border);
+  flex-wrap: wrap;
+}
+.acad-test-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--ok-bd);
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--t-shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.acad-test-btn:hover { transform: translateY(-1px); box-shadow: var(--t-shadow); }
+.acad-genie-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--warn-bd);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+.acad-genie-btn:hover { transform: translateY(-1px); }
+.acad-mastered-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-bd);
+  color: var(--ok-ink);
+}
+.acad-test-panel {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 13px;
+  background: var(--t-inset-bg);
+  border: 1px solid var(--t-acad-bd);
+}
+.acad-test-panel.active { display: flex; }
+.acad-tq-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: var(--opt-bg);
+  border: 1px solid var(--t-border);
+}
+.acad-tq-q { font-size: 0.82rem; font-weight: 800; color: var(--ink); line-height: 1.42; }
+.acad-tq-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.acad-tq-opt {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--t-border);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.acad-tq-opt:hover:not(:disabled) { border-color: var(--t-acad-bd); background: var(--t-acad-soft); }
+.acad-tq-opt.is-right {
+  border-color: var(--ok-bd) !important;
+  background: var(--ok-bg) !important;
+  color: var(--ok-ink) !important;
+}
+.acad-tq-opt.is-wrong {
+  border-color: var(--bad-bd) !important;
+  background: var(--bad-bg) !important;
+  color: var(--bad-ink) !important;
+  animation: acadShake 0.28s ease;
+}
+@keyframes acadShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+
+
+
+/* === TITAN MASTERPIECE V4: VISUAL PIXEL-PERFECTION POLISH === */
+
+/* 1. Hide Competitive Round/Save badges & left scroll rod in Academic Mode for clean above-the-fold focus */
+body.titan-univ-academic #round-badge,
+body.titan-univ-academic #save-status,
+body.titan-univ-academic .header-badges,
+body.titan-univ-academic .royal-scroll-rod-btn {
+  display: none !important;
+}
+body.titan-univ-academic #genie-lamp-dock {
+  bottom: 12px !important;
+  right: 8px !important;
+  transform: scale(0.78);
+  opacity: 0.72;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+body.titan-univ-academic #genie-lamp-dock:hover {
+  opacity: 1;
+  transform: scale(0.92);
+}
+
+/* 2. Zero Dead Chrome in Academic Empty State (hide Upgrade/PDF/Dropdown/Search until a book is loaded) */
+#titan-academic-home.acad-is-empty .acad-inline-tools,
+#titan-academic-home.acad-is-empty #acad-home-search,
+#titan-academic-home.acad-is-empty #acad-home-unit-tabs,
+#titan-academic-home.acad-is-empty #acad-home-btn-upgrade,
+#titan-academic-home.acad-is-empty #acad-home-btn-print,
+#titan-academic-home.acad-is-empty #acad-home-btn-blur {
+  display: none !important;
+}
+
+/* 3. Compact, breathable Academic Header & Demo Banner on Mobile */
+#titan-academic-home .acad-demo-banner {
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#titan-academic-home .acad-demo-banner span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 4. Single-line crisp auto-build badge in Academic Syllabus Sniper */
+.ts-acad-auto-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  width: 100%;
+  white-space: nowrap !important;
+  font-size: 0.76rem !important;
+  padding: 9px 12px !important;
+}
+
+/* === TITAN PRECISION V3: 100% ACADEMIC ISOLATION + AUDIO CONTRAST + SVG CRAFT === */
+
+/* 1. Zero Competitive Bleed inside Academic Mode (NO Batch 1/2, NO Safari Dash, NO MCQ Cards!) */
+body.titan-univ-academic .mcq-only-el:not(#titan-master-topbar),
+body.titan-univ-academic #safari-dashboard,
+body.titan-univ-academic #batch-nav-strip,
+body.titan-univ-academic #batch-stepper,
+body.titan-univ-academic #batch-smart-bar,
+body.titan-univ-academic #prev-batch-banner,
+body.titan-univ-academic #srs-active-banner,
+body.titan-univ-academic #batch-complete-card,
+body.titan-univ-academic #special-retry-card,
+body.titan-univ-academic #sticky-creature-bar,
+body.titan-univ-academic #floating-pill,
+body.titan-univ-academic #due-banner,
+body.titan-univ-academic #drawer,
+body.titan-univ-academic #studio-drawer-body,
+body.titan-univ-academic #questions-list,
+body.titan-univ-academic #quiz-container,
+body.titan-univ-academic .quiz-container,
+body.titan-univ-academic #pack-switcher-bar {
+  display: none !important;
+}
+
+/* 2. Control Center -> Appearance & Audio High-Contrast Fix across ALL 4 Themes */
+#titan-slot-audio-theme .ctrl-audio-theme-row {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+#titan-slot-audio-theme .ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#btn-toggle-sound,
+#btn-focus-music {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  border-radius: 10px !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+  border: 1.5px solid #94A3B8 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#btn-toggle-sound.active,
+#btn-focus-music.active {
+  background: var(--t-acad-accent, #4338CA) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 3px 10px rgba(67, 56, 202, 0.25) !important;
+}
+body.theme-night #btn-toggle-sound:not(.active),
+body.theme-night #btn-focus-music:not(.active) {
+  background: #1E293B !important;
+  color: #F1F5F9 !important;
+  border-color: #334155 !important;
+}
+body.theme-night #btn-toggle-sound.active,
+body.theme-night #btn-focus-music.active {
+  background: #4F46E5 !important;
+  color: #FFFFFF !important;
+  border-color: #818CF8 !important;
+}
+
+#titan-slot-audio-theme #btn-toggle-sound:not(.active),
+#titan-slot-audio-theme #btn-focus-music:not(.active) {
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+  border-color: #94A3B8 !important;
+}
+body.theme-night #titan-slot-audio-theme #btn-toggle-sound:not(.active),
+body.theme-night #titan-slot-audio-theme #btn-focus-music:not(.active) {
+  background: #1E293B !important;
+  color: #F8FAFC !important;
+  border-color: #475569 !important;
+}
+
+
+/* 3. Unified Subject + Paper Code Row in Academic Syllabus Sniper */
+.ts-subj-code-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.ts-subj-code-grid.is-acad-pair {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+@media (max-width: 400px) {
+  .ts-subj-code-grid.is-acad-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 4. Crisp Inline SVG Alignment across Academic Buttons & Tabs */
+.acad-btn, .acad-mode-tab, .acad-test-btn, .acad-genie-btn, .acad-next-btn, .acad-q-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.acad-btn svg, .acad-mode-tab svg, .acad-test-btn svg, .acad-genie-btn svg, .acad-q-step svg {
+  flex-shrink: 0;
+}
+
+/* 5. Minimalist Apple/Linear-Grade Academic Empty State */
+.acad-empty-clean {
+  text-align: center;
+  padding: 46px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.acad-empty-emblem {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--t-acad-soft, rgba(79, 70, 229, 0.1));
+  color: var(--t-acad-ink, #4338CA);
+  border: 1px solid var(--t-acad-bd, rgba(79, 70, 229, 0.22));
+  margin-bottom: 4px;
+}
+.acad-empty-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.acad-empty-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+/* 6. Universal Double-Delete Armed Button State */
+.is-armed-del {
+  background: #DC2626 !important;
+  color: #FFFFFF !important;
+  border-color: #B91C1C !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  border-radius: 8px !important;
+  white-space: nowrap !important;
+}
+
+/* === TITAN ACADEMIC LUXURY V2: FULL-SCREEN FOCUS + SEQUENTIAL MASTERY GATE === */
+#titan-academic-home {
+  max-width: 920px;
+  margin: 0 auto 24px;
+}
+#titan-academic-home .acad-home-card-shell {
+  padding: 14px 16px 20px;
+  border-radius: 20px;
+}
+@media (max-width: 640px) {
+  #titan-academic-home {
+    margin: 0 -6px 22px;
+  }
+  #titan-academic-home .acad-home-card-shell {
+    padding: 10px 10px 16px;
+    border-radius: 16px;
+  }
+}
+
+/* Sleek Question Stepper Bar (Q1 ✓ · Q2 Active · 🔒 Q3) */
+.acad-q-stepper {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 6px 2px 10px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.acad-q-stepper::-webkit-scrollbar { display: none; }
+.acad-q-step {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--t-border, var(--border));
+  background: var(--t-sub-bg, var(--card));
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+.acad-q-step:hover { transform: translateY(-1px); border-color: var(--t-acad-accent, #4F46E5); }
+.acad-q-step.is-active {
+  background: linear-gradient(135deg, var(--t-acad-accent, #4F46E5), #7C3AED);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+}
+.acad-q-step.is-mastered:not(.is-active) {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.42);
+  color: var(--ok-ink, #047857);
+}
+.acad-q-step.is-locked {
+  opacity: 0.68;
+  border-style: dashed;
+}
+body.theme-night .acad-q-step.is-mastered:not(.is-active) {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6EE7B7;
+}
+
+/* Full-Screen Spacious Textbook Reading Card */
+.acad-note-card.acad-focus-card {
+  padding: 20px 22px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--t-border, var(--border));
+  background: var(--t-card-bg, var(--card));
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+  max-width: 100%;
+}
+body.theme-night .acad-note-card.acad-focus-card {
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.34);
+}
+@media (max-width: 640px) {
+  .acad-note-card.acad-focus-card {
+    padding: 15px 13px 16px;
+    border-radius: 14px;
+  }
+}
+.acad-note-card.acad-focus-card .acad-note-title {
+  font-size: 1.14rem;
+  line-height: 1.48;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 4px 0 12px;
+}
+@media (max-width: 640px) {
+  .acad-note-card.acad-focus-card .acad-note-title {
+    font-size: 1.03rem;
+  }
+}
+.acad-note-card.acad-focus-card .acad-rich-body,
+.acad-note-card.acad-focus-card .acad-intro-box,
+.acad-note-card.acad-focus-card .acad-example-box,
+.acad-note-card.acad-focus-card .acad-short-box,
+.acad-note-card.acad-focus-card .acad-sec-p {
+  font-size: 0.96rem;
+  line-height: 1.74;
+}
+.acad-note-card.acad-focus-card .acad-rich-body table {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+/* Locked Future Question Screen (Shows ONLY Question Title cleanly) */
+.acad-locked-wall {
+  margin-top: 12px;
+  padding: 24px 18px;
+  border-radius: 14px;
+  border: 1.5px dashed var(--t-acad-bd, rgba(79, 70, 229, 0.35));
+  background: var(--t-acad-soft, rgba(79, 70, 229, 0.06));
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.acad-locked-wall .acad-lock-icon { font-size: 1.85rem; }
+.acad-locked-wall .acad-lock-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.acad-locked-wall .acad-lock-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  max-width: 380px;
+  line-height: 1.5;
+}
+
+/* Clean Competitive-Aligned Card Footer */
+.acad-card-foot.acad-focus-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--t-border, var(--border));
+}
+.acad-foot-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+}
+.acad-test-btn.acad-cta-primary {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--t-acad-accent, #4F46E5), #7C3AED);
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.18s ease;
+}
+.acad-test-btn.acad-cta-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.36);
+}
+.acad-next-btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #059669, #10B981);
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.18s ease;
+}
+.acad-next-btn:hover { transform: translateY(-1px); }
+
+/* Competitive-Identical Sleek Ask Genie Pill */
+.acad-genie-btn.acad-genie-sleek {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.11), rgba(124, 58, 237, 0.11));
+  color: #1D4ED8;
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+.acad-genie-btn.acad-genie-sleek:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(124, 58, 237, 0.18));
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+}
+body.theme-night .acad-genie-btn.acad-genie-sleek {
+  background: rgba(59, 130, 246, 0.2);
+  color: #BFDBFE;
+  border-color: rgba(96, 165, 250, 0.42);
+}
+
+/* Competitive-Grade Tactile MCQ Option Buttons (Both Mastery Test & Objective Tab) */
+.acad-tq-box {
+  background: var(--t-sub-bg, var(--card));
+  border: 1px solid var(--t-border, var(--border));
+  border-radius: 14px;
+  padding: 13px 14px;
+  margin-top: 10px;
+}
+.acad-tq-q {
+  font-size: 0.89rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.acad-tq-opts, .acad-mcq-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.acad-tq-opt, .acad-mcq-opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--t-border, var(--border));
+  background: var(--opt-bg, var(--card));
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.42;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+.acad-tq-opt:active:not(:disabled), .acad-mcq-opt-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.acad-tq-opt:hover:not(:disabled), .acad-mcq-opt-btn:hover:not(:disabled) {
+  border-color: var(--t-acad-accent, #4F46E5);
+  background: var(--opt-hover, var(--t-acad-soft));
+}
+.acad-opt-badge {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--t-acad-soft, rgba(79, 70, 229, 0.1));
+  color: var(--t-acad-ink, #4338CA);
+}
+.acad-tq-opt.is-right, .acad-mcq-opt-btn.is-right {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: #10B981 !important;
+  color: var(--ok-ink, #065F46) !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+}
+.acad-tq-opt.is-right .acad-opt-badge, .acad-mcq-opt-btn.is-right .acad-opt-badge {
+  background: #10B981;
+  color: #FFFFFF;
+}
+.acad-tq-opt.is-wrong, .acad-mcq-opt-btn.is-wrong {
+  background: rgba(239, 68, 68, 0.12) !important;
+  border-color: #EF4444 !important;
+  color: var(--bad-ink, #991B1B) !important;
+  animation: acadShake 0.32s ease;
+}
+.acad-tq-opt.is-wrong .acad-opt-badge, .acad-mcq-opt-btn.is-wrong .acad-opt-badge {
+  background: #EF4444;
+  color: #FFFFFF;
+}
+body.theme-night .acad-tq-opt.is-right, body.theme-night .acad-mcq-opt-btn.is-right { color: #A7F3D0 !important; }
+body.theme-night .acad-tq-opt.is-wrong, body.theme-night .acad-mcq-opt-btn.is-wrong { color: #FECACA !important; }
+@keyframes acadShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Victory Unlock Banner inside Mastery Test */
+.acad-unlock-victory {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.1));
+  border: 1.5px solid rgba(16, 185, 129, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.acad-unlock-victory-txt {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ok-ink, #065F46);
+}
+body.theme-night .acad-unlock-victory-txt { color: #6EE7B7; }
+
+/* Royal Print Choice Popover */
+.acad-print-popover {
+  display: none;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--t-acad-bd, var(--border));
+  background: var(--t-sub-bg, var(--card));
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+.acad-print-popover.open { display: flex; }
+
+/* Academic Sniper micro-hint */
+.ts-acad-hint {
+  font-size: 0.71rem;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* === ACADEMIC TOPIC SNIPER PANEL (ALL 4 THEMES) === */
+.ts-acad-panel {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px;
+  border-radius: 14px;
+  border: 1px solid var(--t-acad-bd);
+  background: var(--t-acad-soft);
+  margin-top: 2px;
+}
+.ts-acad-panel.active { display: flex; }
+.ts-acad-details {
+  border: 1px dashed var(--t-border-hi);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--opt-bg);
+}
+.ts-acad-details summary {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--t-acad-ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ts-acad-details summary::-webkit-details-marker { display: none; }
+.ts-acad-textarea {
+  width: 100%;
+  min-height: 74px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--t-border);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.titan-new-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-bd);
+  color: var(--ok-ink);
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.ol-act-btn.upgrade {
+  border-color: var(--ok-bd);
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+.ol-head-launch-btn.acad-pill {
+  background: var(--t-acad-soft);
+  border-color: var(--t-acad-bd);
+  color: var(--t-acad-ink);
+}
+
+/* === ACADEMIC BUTTONS, INPUTS, TABS & NOTE CARDS (ALL 4 THEMES) === */
+.acad-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9850;
+  display: none;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+.acad-modal.open { display: flex; }
+.acad-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(12px, env(safe-area-inset-top, 12px)) 14px 10px;
+  border-bottom: 1px solid var(--t-border);
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  flex-wrap: wrap;
+}
+.acad-brand { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.acad-title { font-size: 0.96rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acad-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.acad-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.acad-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 11px; border-radius: 10px;
+  border: 1px solid var(--t-border);
+  background: var(--opt-bg);
+  color: var(--ink); font-size: 0.75rem; font-weight: 700;
+  cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+}
+.acad-btn:hover { background: var(--opt-hover); border-color: var(--t-border-hi); }
+.acad-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.acad-btn.royal {
+  background: linear-gradient(135deg, var(--t-acad-accent), var(--t-acad-accent2));
+  border-color: transparent;
+  color: var(--t-pill-text);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--t-acad-accent) 30%, transparent);
+}
+.acad-btn.royal:hover { filter: brightness(1.06); }
+.acad-btn.upgrade {
+  background: var(--ok-bg);
+  border-color: var(--ok-bd); color: var(--ok-ink);
+}
+.acad-btn.danger { border-color: var(--bad-bd); color: var(--bad-ink); background: var(--bad-bg); }
+.acad-shelf-bar {
+  display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+  border-bottom: 1px solid var(--t-border);
+  background: var(--t-inset-bg); flex-wrap: wrap;
+}
+.acad-select {
+  flex: 1; min-width: 170px; max-width: 360px;
+  padding: 7px 10px; border-radius: 10px;
+  border: 1px solid var(--t-border);
+  background: var(--opt-bg); color: var(--ink); font-size: 0.78rem; font-weight: 700;
+}
+.acad-search {
+  flex: 1; min-width: 150px; padding: 8px 11px; border-radius: 10px;
+  border: 1px solid var(--t-border);
+  background: var(--opt-bg); color: var(--ink); font-size: 0.78rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.acad-search:focus {
+  outline: none;
+  border-color: var(--t-acad-accent);
+  box-shadow: 0 0 0 3px var(--t-acad-soft);
+}
+.acad-unit-tabs {
+  display: flex; align-items: center; gap: 6px; padding: 8px 14px;
+  overflow-x: auto; border-bottom: 1px solid var(--t-border);
+  background: transparent; scrollbar-width: none;
+}
+.acad-unit-tabs::-webkit-scrollbar { display: none; }
+.acad-utab {
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--t-border);
+  background: var(--opt-bg); color: var(--ink-hi);
+  font-size: 0.74rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+.acad-utab:hover:not(.active) { background: var(--opt-hover); }
+.acad-utab.active {
+  background: linear-gradient(135deg, var(--t-acad-accent), var(--t-acad-accent2));
+  border-color: transparent; color: var(--t-pill-text);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--t-acad-accent) 26%, transparent);
+}
+.acad-body {
+  flex: 1; overflow-y: auto; padding: 14px;
+  display: flex; flex-direction: column; gap: 14px;
+  max-width: 960px; width: 100%; margin: 0 auto; box-sizing: border-box;
+}
+.acad-prog-bar {
+  display: none; align-items: center; gap: 10px; padding: 8px 14px;
+  background: var(--t-acad-soft);
+  border-bottom: 1px solid var(--t-acad-bd); font-size: 0.76rem; font-weight: 700; color: var(--t-acad-ink);
+}
+.acad-prog-bar.active { display: flex; }
+.acad-prog-track { flex: 1; height: 6px; border-radius: 999px; background: var(--t-sub-bg); overflow: hidden; }
+.acad-prog-fill { height: 100%; width: 8%; background: linear-gradient(90deg, var(--t-acad-accent), #10B981); transition: width 0.25s ease; }
+
+.acad-preview-card {
+  border-radius: 14px; padding: 12px 14px;
+  border: 1px solid var(--t-border);
+  background: var(--t-card-bg);
+  box-shadow: var(--t-shadow-sm);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.acad-preview-head { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.acad-preview-head input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--t-acad-accent); cursor: pointer; }
+.acad-topic-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 26px; }
+.acad-topic-chip {
+  font-size: 0.72rem; padding: 4px 9px; border-radius: 8px;
+  background: var(--t-acad-soft); border: 1px solid var(--t-acad-bd); color: var(--t-acad-ink);
+  font-weight: 600;
+}
+
+.acad-note-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.acad-note-title { font-size: 0.98rem; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.acad-marks-pill {
+  font-size: 0.67rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+  background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn-ink); white-space: nowrap;
+}
+.acad-intro-box {
+  font-size: 0.84rem; line-height: 1.62; color: var(--ink);
+  padding: 10px 12px; border-radius: 10px;
+  border-left: 3px solid var(--t-acad-accent); background: var(--t-acad-soft);
+}
+.acad-sec-list { display: flex; flex-direction: column; gap: 8px; }
+.acad-sec-item {
+  padding: 10px 12px; border-radius: 10px;
+  background: var(--t-inset-bg); border: 1px solid var(--t-border);
+}
+.acad-sec-h { font-size: 0.82rem; font-weight: 800; color: var(--t-acad-ink); margin-bottom: 3px; }
+.acad-sec-p { font-size: 0.82rem; line-height: 1.58; color: var(--ink-hi); }
+.acad-example-box {
+  font-size: 0.8rem; line-height: 1.55; color: var(--ok-ink);
+  padding: 9px 11px; border-radius: 10px;
+  background: var(--ok-bg); border: 1px solid var(--ok-bd);
+}
+.acad-short-box {
+  font-size: 0.8rem; line-height: 1.55; color: var(--warn-ink);
+  padding: 9px 11px; border-radius: 10px;
+  background: var(--warn-bg); border: 1px solid var(--warn-bd);
+}
+.acad-mcq-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.acad-mcq-card {
+  padding: 11px 12px; border-radius: 12px;
+  background: var(--t-card-bg); border: 1px solid var(--t-border);
+  box-shadow: var(--t-shadow-sm);
+}
+.acad-mcq-q { font-size: 0.83rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; line-height: 1.45; }
+.acad-mcq-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 5px; margin-bottom: 6px; }
+.acad-mcq-opt {
+  font-size: 0.77rem; padding: 6px 9px; border-radius: 8px;
+  background: var(--t-inset-bg); border: 1px solid var(--t-border); color: var(--ink-hi);
+}
+.acad-mcq-ans {
+  display: inline-block; font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 8px;
+  background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok-ink); cursor: pointer;
+}
+.acad-modal.blur-mode .acad-mcq-ans:not(.revealed) { filter: blur(6px); user-select: none; }
+.acad-del-confirm {
+  display: none; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 9px;
+  background: var(--bad-bg); border: 1px solid var(--bad-bd); font-size: 0.74rem; color: var(--bad-ink);
+}
+.acad-del-confirm.open { display: inline-flex; }
+
+/* === BESPOKE SPRING-ANIMATED CUSTOM DROPDOWN (.titan-cselect) === */
+.titan-cselect-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.titan-cselect {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+.titan-cselect-btn {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--t-border);
+  background: var(--opt-bg);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: var(--t-shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.titan-cselect-btn:hover {
+  border-color: var(--t-border-hi);
+  background: var(--opt-hover);
+}
+.titan-cselect.open .titan-cselect-btn {
+  border-color: var(--t-acad-accent);
+  box-shadow: 0 0 0 3px var(--t-acad-soft);
+}
+.titan-cselect-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+.titan-cselect-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--t-acad-soft);
+  border: 1px solid var(--t-acad-bd);
+  color: var(--t-acad-ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.titan-cselect-chev {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.titan-cselect.open .titan-cselect-chev { transform: rotate(180deg); color: var(--t-acad-accent); }
+.titan-cselect-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 9960;
+  background: var(--t-drop-bg);
+  border: 1px solid var(--t-border-hi);
+  border-radius: 13px;
+  box-shadow: 0 18px 42px rgba(2, 6, 23, 0.24), 0 4px 12px rgba(2, 6, 23, 0.08);
+  padding: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 260px;
+  overflow: hidden;
+  transform-origin: top center;
+  animation: titanCSelectPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.titan-cselect.open .titan-cselect-menu { display: flex; }
+.titan-cselect.flip-up .titan-cselect-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: bottom center;
+}
+@keyframes titanCSelectPop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.titan-cselect-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--t-border);
+  background: var(--t-inset-bg);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 600;
+  outline: none;
+}
+.titan-cselect-search:focus { border-color: var(--t-acad-accent); }
+.titan-cselect-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 204px;
+  scrollbar-width: thin;
+}
+.titan-cselect-opt {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 9px;
+  border-radius: 9px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.titan-cselect-opt:hover { background: var(--opt-hover); }
+.titan-cselect-opt.is-selected {
+  background: var(--t-acad-soft);
+  border-color: var(--t-acad-bd);
+  color: var(--t-acad-ink);
+}
+.titan-cselect-opt-main {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+.titan-cselect-check {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--t-acad-accent);
+  flex-shrink: 0;
+}
+
+/* === TEXTBOOK-GRADE ACADEMIC Q&A, COLORED KEYWORDS & INTERACTIVE MCQs === */
+.ts-acad-auto-pill {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-bd);
+  color: var(--ok-ink);
+  font-size: 0.71rem;
+  font-weight: 800;
+  text-align: center;
+}
+#ts-acad-lang .ts-seg-btn {
+  white-space: nowrap !important;
+  font-size: 0.72rem !important;
+  padding: 8px 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+.acad-q-kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.acad-freq-pill {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--t-acad-soft);
+  border: 1px solid var(--t-acad-bd);
+  color: var(--t-acad-ink);
+  white-space: nowrap;
+}
+.acad-kw-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 2px 0;
+}
+.acad-kw-pill {
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--t-acad-soft);
+  border: 1px solid var(--t-acad-bd);
+  color: var(--t-acad-ink);
+  letter-spacing: 0.01em;
+}
+.acad-rich-body {
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.acad-rich-body .guru-rich-card {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+.acad-rich-body .guru-tech-pill {
+  background: var(--t-acad-soft) !important;
+  color: var(--t-acad-ink) !important;
+  border: 1px solid var(--t-acad-bd) !important;
+  font-weight: 800 !important;
+  padding: 1px 6px !important;
+  border-radius: 6px !important;
+}
+.acad-stage-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  width: 100%;
+}
+.acad-stage-pill {
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--opt-bg);
+  border: 1px solid var(--t-border);
+  color: var(--muted);
+}
+.acad-stage-pill.active {
+  background: linear-gradient(135deg, var(--t-acad-accent), var(--t-acad-accent2));
+  border-color: transparent;
+  color: #FFFFFF;
+}
+.acad-stage-pill.done {
+  background: var(--ok-bg);
+  border-color: var(--ok-bd);
+  color: var(--ok-ink);
+}
+.acad-mcq-src-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--t-acad-soft);
+  color: var(--t-acad-ink);
+  margin-bottom: 5px;
+}
+.acad-mcq-opt-btn {
+  width: 100%;
+  text-align: left;
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--t-inset-bg);
+  border: 1px solid var(--t-border);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.acad-mcq-opt-btn:hover:not(:disabled) {
+  border-color: var(--t-acad-bd);
+  background: var(--t-acad-soft);
+}
+.acad-mcq-opt-btn.is-right {
+  background: var(--ok-bg) !important;
+  border-color: var(--ok-bd) !important;
+  color: var(--ok-ink) !important;
+}
+.acad-mcq-opt-btn.is-wrong {
+  background: var(--bad-bg) !important;
+  border-color: var(--bad-bd) !important;
+  color: var(--bad-ink) !important;
+}
+.acad-demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-bd);
+  color: var(--warn-ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.titan-cselect-empty {
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+
+/* === MASTER TOPBAR ALWAYS VISIBLE IN ACADEMIC + CRISP SOUND OFF CONTRAST === */
+body.titan-univ-academic #titan-master-topbar {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#btn-toggle-sound:not(.active),
+#titan-slot-audio-theme #btn-toggle-sound:not(.active) {
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+  border-color: #94A3B8 !important;
+  opacity: 1 !important;
+}
+body.theme-night #btn-toggle-sound:not(.active),
+body.theme-night #titan-slot-audio-theme #btn-toggle-sound:not(.active) {
+  background: #1E293B !important;
+  color: #F8FAFC !important;
+  border-color: #475569 !important;
+  opacity: 1 !important;
+}
 </style>
 
 <div class="ol-studio-modal no-print" id="ol-studio-modal" role="dialog" aria-label="Colorful One-Liner Notes Studio">
@@ -38868,6 +40708,7 @@ body.theme-night .tsl-ol-btn.done { color: #6ee7b7; }
     </div>
     <div class="ol-top-acts">
       <button type="button" class="ol-act-btn primary" id="ol-btn-create-all" title="Build crisp polished One-Liners for all topics in this pack">✨ Build Notes</button>
+      <button type="button" class="ol-act-btn upgrade" id="ol-btn-upgrade" title="Scan for new exam updates & merge without touching old notes">🔄 Upgrade</button>
       <button type="button" class="ol-act-btn close" id="ol-btn-close" title="Close One-Liner Notes" aria-label="Close">✕</button>
     </div>
   </div>
@@ -39147,7 +40988,7 @@ body.theme-night .tsl-ol-btn.done { color: #6ee7b7; }
         card.className = 'ol-qa-card';
         const qRow = document.createElement('div');
         qRow.className = 'ol-qa-q';
-        qRow.innerHTML = `<span class="ol-qa-num">${String(qIdx + 1).padStart(2, '0')}</span><span>${formatOlRich(cleanOlQuestion(it.q))}</span>`;
+        qRow.innerHTML = `<span class="ol-qa-num">${String(qIdx + 1).padStart(2, '0')}</span>${it.isNewUpgrade ? '<span class="titan-new-badge">✨ NEW</span>' : ''}<span>${formatOlRich(cleanOlQuestion(it.q))}</span>`;
         card.appendChild(qRow);
 
         const aRow = document.createElement('div');
@@ -39191,6 +41032,17 @@ body.theme-night .tsl-ol-btn.done { color: #6ee7b7; }
     activePack = found;
     activeGroups = buildTopicGroupsFromPack(activePack);
     savedTopicMap = loadPackOlStore(activePack.id);
+    if (savedTopicMap && savedTopicMap.__newShownOnce) {
+      let clearedAny = false;
+      Object.keys(savedTopicMap).forEach(k => {
+        if (k.startsWith('__') || !Array.isArray(savedTopicMap[k])) return;
+        savedTopicMap[k].forEach(item => {
+          if (item && item.isNewUpgrade) { item.isNewUpgrade = false; clearedAny = true; }
+        });
+      });
+      savedTopicMap.__newShownOnce = false;
+      if (clearedAny) savePackOlStore(activePack.id, savedTopicMap);
+    }
     openSet = new Set();
     if (activeGroups.length) openSet.add(activeGroups[0].topic);
     allExpanded = (activeGroups.length <= 1);
@@ -39480,6 +41332,1706 @@ body.theme-night .tsl-ol-btn.done { color: #6ee7b7; }
       }
       if (typeof renderPackSwitcherBar === 'function') renderPackSwitcherBar();
     });
+  }
+
+  const btnOlUpgrade = document.getElementById('ol-btn-upgrade');
+  if (btnOlUpgrade) {
+    btnOlUpgrade.addEventListener('click', async () => {
+      if (isBusy || !activePack) return;
+      const api = window.__titanBatchApi;
+      if (!api || typeof api.callText !== 'function') {
+        if (typeof showToast === 'function') showToast('API engine unavailable.');
+        return;
+      }
+      isBusy = true;
+      btnOlUpgrade.disabled = true;
+      if (btnCreateAll) btnCreateAll.disabled = true;
+      setProgress(true, 'Checking for genuinely new exam updates...', 25);
+      try {
+        const existingTopics = activeGroups.map(g => g.topic);
+        const existingSummary = [];
+        activeGroups.forEach(g => {
+          const list = Array.isArray(savedTopicMap[g.topic]) && savedTopicMap[g.topic].length ? savedTopicMap[g.topic] : g.items;
+          (list || []).slice(0, 12).forEach(it => existingSummary.push(`[${g.topic}] ${String(it.q || '').slice(0, 90)} => ${String(it.a || '').slice(0, 50)}`));
+        });
+        const curYear = new Date().getFullYear();
+        const diffSys = `You are a Ruthless Exam Revision Auditor (${curYear}). Return ONLY strict JSON: {"status":"UP_TO_DATE"|"UPGRADED","additions":[{"topic":"exact matching topic name","q":"crisp new high-yield question","a":"exact answer","trap":"optional trap"}]}. NEVER duplicate existing points. NEVER invent filler. If nothing genuinely new or critical is missing, return {"status":"UP_TO_DATE","additions":[]}.`;
+        const diffUser = `Pack: ${activePack.title}\nTopics: ${existingTopics.join(', ')}\nExisting Base Notes (DO NOT REPEAT ANY OF THESE):\n${existingSummary.slice(0, 60).join('\n')}\n\nCheck for any newly added ${curYear - 1}–${curYear} exam mutations, code amendments, or critical high-yield facts missing from this base. Max 6 genuinely new items. If nothing genuinely new exists, return UP_TO_DATE.`;
+        const raw = await api.callText([{ text: diffUser }], diffSys, [], { temperature: 0.25, maxOutputTokens: 4096, thinkingLevel: 'medium' });
+        let txt = String(raw || '').trim();
+        const f = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        if (f) txt = f[1].trim();
+        const sObj = txt.indexOf('{');
+        const eObj = txt.lastIndexOf('}');
+        if (sObj !== -1 && eObj > sObj) txt = txt.slice(sObj, eObj + 1);
+        const parsed = JSON.parse(txt.replace(/,\s*([}\]])/g, '$1'));
+        const adds = (parsed && Array.isArray(parsed.additions)) ? parsed.additions.filter(x => x && x.q && x.a) : [];
+        if (!adds.length || parsed.status === 'UP_TO_DATE') {
+          if (typeof showToast === 'function') showToast('✅ Already 100% Up-to-Date — no new updates needed!');
+        } else {
+          let addedCount = 0;
+          const fallbackTopic = existingTopics[0] || 'Core Updates';
+          adds.forEach(item => {
+            const targetTopic = existingTopics.find(t => t.toLowerCase() === String(item.topic || '').toLowerCase()) || fallbackTopic;
+            const grp = activeGroups.find(g => g.topic === targetTopic);
+            if (!Array.isArray(savedTopicMap[targetTopic])) {
+              savedTopicMap[targetTopic] = grp ? grp.items.map(x => ({ q: x.q, a: x.a, trap: x.trap || '' })) : [];
+            }
+            const dup = savedTopicMap[targetTopic].some(x => String(x.q || '').toLowerCase().slice(0, 40) === String(item.q || '').toLowerCase().slice(0, 40));
+            if (!dup) {
+              savedTopicMap[targetTopic].push({
+                q: String(item.q).trim(),
+                a: String(item.a).trim(),
+                trap: String(item.trap || '').trim(),
+                isNewUpgrade: true
+              });
+              openSet.add(targetTopic);
+              addedCount++;
+            }
+          });
+          if (addedCount > 0) {
+            savedTopicMap.__newShownOnce = true;
+            savedTopicMap.__lastUpgradedAt = Date.now();
+            savePackOlStore(activePack.id, savedTopicMap);
+            renderStudio();
+            if (typeof showToast === 'function') showToast(`✨ Upgraded! ${addedCount} new high-yield point(s) merged (old notes 100% intact).`);
+          } else {
+            if (typeof showToast === 'function') showToast('✅ Already 100% Up-to-Date — all points already covered!');
+          }
+        }
+      } catch (err) {
+        if (typeof showToast === 'function') showToast('Could not check updates right now — retry in a moment.');
+      } finally {
+        isBusy = false;
+        btnOlUpgrade.disabled = false;
+        if (btnCreateAll) btnCreateAll.disabled = false;
+        setProgress(false);
+      }
+    });
+  }
+})();
+</script>
+
+<!-- === ROYAL ACADEMIC SEMESTER STUDIO MODAL === -->
+<div class="acad-modal no-print" id="acad-studio-modal" role="dialog" aria-label="University Semester Notes Studio">
+  <div class="acad-topbar">
+    <div class="acad-brand">
+      <div class="acad-title" id="acad-studio-title">🎓 University Semester Studio</div>
+      <div class="acad-sub" id="acad-studio-sub">Unit-by-Unit Exam Blueprints &amp; Revision</div>
+    </div>
+    <div class="acad-acts">
+      <button type="button" class="acad-btn upgrade" id="acad-btn-upgrade" title="Check &amp; merge only new syllabus/exam updates">🔄 Upgrade</button>
+      <button type="button" class="acad-btn" id="acad-btn-podcast" title="Listen to this Unit in Podcast Mehfil">🎙️ Podcast</button>
+      <button type="button" class="acad-btn" id="acad-btn-blur" title="Blur MCQ answers for Active Recall">👁️ Blur</button>
+      <button type="button" class="acad-btn" id="acad-btn-print" title="Print Royal White-Paper A4 PDF">🖨️ PDF</button>
+      <button type="button" class="acad-btn" id="acad-btn-close" aria-label="Close">✕</button>
+    </div>
+  </div>
+  <div class="acad-shelf-bar">
+    <select class="acad-select" id="acad-book-select" aria-label="Saved Semester Subjects"></select>
+    <input type="search" class="acad-search" id="acad-search-inp" placeholder="🔍 Search topic, thinker, keyword..." autocomplete="off">
+    <button type="button" class="acad-btn royal" id="acad-btn-new">+ New Subject</button>
+    <button type="button" class="acad-btn danger" id="acad-btn-del" title="Delete selected subject">🗑️</button>
+    <span class="acad-del-confirm" id="acad-del-confirm">
+      <span>Delete?</span>
+      <button type="button" class="acad-btn danger" id="acad-del-yes" style="padding:3px 7px;">Yes</button>
+      <button type="button" class="acad-btn" id="acad-del-no" style="padding:3px 7px;">No</button>
+    </span>
+  </div>
+  <div class="acad-prog-bar" id="acad-prog-bar">
+    <span id="acad-prog-text">Scanning syllabus...</span>
+    <div class="acad-prog-track"><div class="acad-prog-fill" id="acad-prog-fill"></div></div>
+    <span id="acad-prog-pct">0%</span>
+  </div>
+  <div class="acad-unit-tabs" id="acad-unit-tabs"></div>
+  <div class="acad-body" id="acad-body"></div>
+</div>
+
+<script>
+(function initRoyalAcademicSemesterEngine() {
+  const ACAD_VAULT_KEY = 'titan_pharma_acad_semester_vault_v1';
+
+  // --- 1. Dynamic Morphing Form Wiring inside Topic Sniper ---
+  const catSel = document.getElementById('ts-category');
+  const acadPanel = document.getElementById('ts-academic-panel');
+  const stageWrap = document.getElementById('ts-stage-wrap');
+  const examWrap = document.getElementById('ts-exam-wrap');
+  const startBtn = document.getElementById('btn-ts-start');
+  const univInp = document.getElementById('ts-acad-univ');
+  const acadLangWrap = document.getElementById('ts-acad-lang');
+  const tsLangRow = document.getElementById('ts-lang-row');
+
+  // --- 1A. Comprehensive 25-Degree All-India Catalog + Exact Dynamic Semesters/Years ---
+  const INDIAN_DEGREE_CATALOG = [
+    { value: 'B.Pharm', label: 'B.Pharm (PCI Syllabus)', badge: 'Pharm · 8 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8'], subjectHint: 'e.g., Pharmacology II, Medicinal Chemistry I, Pharmaceutics', codeHint: 'e.g., BP401T, BP503T' },
+    { value: 'D.Pharm', label: 'D.Pharm (PCI ER-2020)', badge: 'Diploma · 2 Yr', terms: ['Year 1', 'Year 2'], subjectHint: 'e.g., Pharmaceutics, Pharmaceutical Chemistry, Pharmacognosy, Pharmacology', codeHint: 'e.g., ER20-11T, ER20-21T' },
+    { value: 'M.Pharm', label: 'M.Pharm (Master of Pharmacy)', badge: 'PG · 4 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'], subjectHint: 'e.g., Modern Pharmaceutics, Advanced Pharmacology, Drug Delivery', codeHint: 'e.g., MPH101T, MPL202T' },
+    { value: 'M.A.', label: 'M.A. (Master of Arts)', badge: 'PG · 4 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'], subjectHint: 'e.g., Classical Sociological Thinkers, Modern History, Political Theory', codeHint: 'e.g., SOC-501, HIS-102' },
+    { value: 'M.Sc.', label: 'M.Sc. (Master of Science)', badge: 'PG · 4 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'], subjectHint: 'e.g., Quantum Mechanics, Organic Chemistry, Cell Biology', codeHint: 'e.g., PHY-501, CHE-204' },
+    { value: 'M.Com', label: 'M.Com (Master of Commerce)', badge: 'PG · 4 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'], subjectHint: 'e.g., Managerial Economics, Corporate Accounting, Financial Mgmt', codeHint: 'e.g., COM-501, MCOM-202' },
+    { value: 'M.Tech', label: 'M.Tech / M.E.', badge: 'PG · 4 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'], subjectHint: 'e.g., Finite Element Method, Structural Dynamics, Machine Learning', codeHint: 'e.g., MCE-101, MCS-203' },
+    { value: 'MBA', label: 'MBA (Business Administration)', badge: 'PG · 4 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'], subjectHint: 'e.g., Organizational Behaviour, Marketing Management, Corporate Finance', codeHint: 'e.g., KMBN-101, MBA-204' },
+    { value: 'MCA', label: 'MCA (Computer Applications)', badge: 'PG · 4 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'], subjectHint: 'e.g., Data Structures, Operating Systems, DBMS, Web Technologies', codeHint: 'e.g., KCA-101, MCA-203' },
+    { value: 'M.Ed.', label: 'M.Ed. (Master of Education)', badge: 'PG · 4 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'], subjectHint: 'e.g., Philosophy of Education, Educational Research, Curriculum Studies', codeHint: 'e.g., MED-101, EDU-204' },
+    { value: 'LL.M.', label: 'LL.M. (Master of Laws)', badge: 'PG · 4 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'], subjectHint: 'e.g., Comparative Constitutional Law, Jurisprudence, Research Methodology', codeHint: 'e.g., LLM-101, LAW-202' },
+    { value: 'B.A.', label: 'B.A. (NEP 3/4-Yr Hons)', badge: 'UG · 6–8 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8'], subjectHint: 'e.g., Introduction to Sociology, Ancient Indian History, Indian Polity', codeHint: 'e.g., SOC-101, POL-201' },
+    { value: 'B.Sc.', label: 'B.Sc. (NEP 3/4-Yr Hons)', badge: 'UG · 6–8 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8'], subjectHint: 'e.g., Mechanics & Wave Motion, Inorganic Chemistry, Calculus', codeHint: 'e.g., PHY-101, MAT-202' },
+    { value: 'B.Com', label: 'B.Com (NEP 3/4-Yr Hons)', badge: 'UG · 6–8 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8'], subjectHint: 'e.g., Financial Accounting, Business Law, Cost Accounting', codeHint: 'e.g., COM-101, BCOM-302' },
+    { value: 'BBA', label: 'BBA (Business Administration)', badge: 'UG · 6–8 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8'], subjectHint: 'e.g., Principles of Management, Business Economics, HRM', codeHint: 'e.g., BBA-101, BBA-402' },
+    { value: 'BCA', label: 'BCA (Computer Applications)', badge: 'UG · 6–8 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8'], subjectHint: 'e.g., C Programming, Computer Organization, DBMS, Java', codeHint: 'e.g., BCA-101, BCA-304' },
+    { value: 'B.Ed.', label: 'B.Ed. (Bachelor of Education)', badge: 'Prof · 4 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'], subjectHint: 'e.g., Childhood & Growing Up, Contemporary India & Education, Pedagogy', codeHint: 'e.g., BED-101, EDU-102' },
+    { value: 'B.Tech / B.E.', label: 'B.Tech / B.E. (Engineering)', badge: 'Engg · 8 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8'], subjectHint: 'e.g., Structural Analysis, Geotechnical Engineering, Operating Systems', codeHint: 'e.g., KCE-501, BCS-301' },
+    { value: 'Polytechnic Diploma', label: 'Polytechnic / Engg Diploma', badge: 'Diploma · 6 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6'], subjectHint: 'e.g., Construction Materials, Surveying, Concrete Technology, Hydraulics', codeHint: 'e.g., CE-301, ME-402' },
+    { value: 'LL.B. (3-Yr)', label: 'LL.B. (3-Year Law)', badge: 'Law · 6 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6'], subjectHint: 'e.g., Constitutional Law, Law of Contract, Bharatiya Nyaya Sanhita (BNS)', codeHint: 'e.g., LLB-101, LAW-302' },
+    { value: 'B.A. LL.B. (5-Yr)', label: 'B.A. / BBA LL.B. (5-Year)', badge: 'Law · 10 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8', 'Semester 9', 'Semester 10'], subjectHint: 'e.g., Legal Methods, Political Science I, Family Law, Tort Law', codeHint: 'e.g., BALLB-101, LAW-504' },
+    { value: 'MBBS', label: 'MBBS (NMC CBME)', badge: 'Med · 4 Prof', terms: ['1st Prof (Phase I)', '2nd Prof (Phase II)', '3rd Prof Part-I', '3rd Prof Part-II'], subjectHint: 'e.g., Human Anatomy, Physiology, Pathology, Pharmacology, General Medicine', codeHint: 'e.g., AN-101, PH-201' },
+    { value: 'BAMS / BHMS', label: 'BAMS / BHMS (AYUSH)', badge: 'Med · 4 Prof', terms: ['1st Prof', '2nd Prof', '3rd Prof', 'Final Prof'], subjectHint: 'e.g., Rachana Sharir, Kriya Sharir, Dravyaguna, Organon of Medicine', codeHint: 'e.g., AYUG-RS, HOM-101' },
+    { value: 'B.Sc. Nursing', label: 'B.Sc. Nursing (INC)', badge: 'Med · 8 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8'], subjectHint: 'e.g., Applied Anatomy & Physiology, Nursing Foundations, Medical-Surgical', codeHint: 'e.g., ANAT-105, N-NF125' },
+    { value: 'B.Sc. Agriculture', label: 'B.Sc. (Hons) Agriculture (ICAR)', badge: 'Agri · 8 Sem', terms: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4', 'Semester 5', 'Semester 6', 'Semester 7', 'Semester 8'], subjectHint: 'e.g., Fundamentals of Agronomy, Soil Science, Genetics & Plant Breeding', codeHint: 'e.g., AGR-111, SSAC-121' }
+  ];
+
+  // --- 1B. Bespoke Spring-Animated Custom Dropdown (.titan-cselect) ---
+  const customSelectInstances = [];
+  function closeAllCustomSelects(except) {
+    customSelectInstances.forEach(inst => {
+      if (inst !== except) inst.close();
+    });
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.titan-cselect')) closeAllCustomSelects(null);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllCustomSelects(null);
+  });
+
+  function enhanceCustomSelect(nativeSel, opts) {
+    if (!nativeSel || nativeSel.__titanCSelect) return nativeSel ? nativeSel.__titanCSelect : null;
+    const cfg = opts || {};
+    const wrap = document.createElement('div');
+    wrap.className = 'titan-cselect';
+    nativeSel.parentNode.insertBefore(wrap, nativeSel);
+    wrap.appendChild(nativeSel);
+    nativeSel.classList.add('titan-cselect-native');
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'titan-cselect-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = `<span class="titan-cselect-label"></span><span class="titan-cselect-badge" style="display:none;"></span><svg class="titan-cselect-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
+
+    const menu = document.createElement('div');
+    menu.className = 'titan-cselect-menu';
+    menu.setAttribute('role', 'listbox');
+
+    let searchInpEl = null;
+    if (cfg.searchable) {
+      searchInpEl = document.createElement('input');
+      searchInpEl.type = 'search';
+      searchInpEl.className = 'titan-cselect-search';
+      searchInpEl.placeholder = cfg.searchPlaceholder || 'Search...';
+      searchInpEl.autocomplete = 'off';
+      menu.appendChild(searchInpEl);
+    }
+    const listEl = document.createElement('div');
+    listEl.className = 'titan-cselect-list';
+    menu.appendChild(listEl);
+
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+
+    const lblEl = btn.querySelector('.titan-cselect-label');
+    const bdgEl = btn.querySelector('.titan-cselect-badge');
+
+    function rebuildList(filterQ) {
+      const q = String(filterQ || '').trim().toLowerCase();
+      const options = Array.from(nativeSel.options || []);
+      const curVal = nativeSel.value;
+      const selOpt = options.find(o => o.value === curVal) || options[0];
+      if (lblEl) lblEl.textContent = selOpt ? selOpt.textContent : (cfg.emptyText || 'Select...');
+      const selBadge = selOpt ? (selOpt.getAttribute('data-badge') || '') : '';
+      if (bdgEl) {
+        if (selBadge) { bdgEl.textContent = selBadge; bdgEl.style.display = 'inline-flex'; }
+        else { bdgEl.style.display = 'none'; }
+      }
+      const filtered = q ? options.filter(o => (o.textContent + ' ' + (o.getAttribute('data-badge') || '')).toLowerCase().includes(q)) : options;
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="titan-cselect-empty">No matching option</div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(o => {
+        const isSel = o.value === curVal;
+        const b = o.getAttribute('data-badge') || '';
+        return `<button type="button" class="titan-cselect-opt ${isSel ? 'is-selected' : ''}" data-cval="${esc(o.value)}" role="option" aria-selected="${isSel ? 'true' : 'false'}">
+          <span class="titan-cselect-opt-main">${esc(o.textContent)}</span>
+          ${b ? `<span class="titan-cselect-badge">${esc(b)}</span>` : ''}
+          ${isSel ? '<span class="titan-cselect-check">✓</span>' : ''}
+        </button>`;
+      }).join('');
+      listEl.querySelectorAll('.titan-cselect-opt').forEach(optBtn => {
+        optBtn.addEventListener('click', () => {
+          const v = optBtn.getAttribute('data-cval');
+          if (nativeSel.value !== v) {
+            nativeSel.value = v;
+            nativeSel.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          inst.refresh();
+          inst.close();
+        });
+      });
+    }
+
+    const inst = {
+      refresh() { rebuildList(searchInpEl ? searchInpEl.value : ''); },
+      open() {
+        closeAllCustomSelects(inst);
+        if (searchInpEl) searchInpEl.value = '';
+        rebuildList('');
+        const rect = btn.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - rect.bottom;
+        wrap.classList.toggle('flip-up', spaceBelow < 240 && rect.top > 220);
+        wrap.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        if (searchInpEl) setTimeout(() => { try { searchInpEl.focus(); } catch (_) {} }, 30);
+      },
+      close() {
+        wrap.classList.remove('open', 'flip-up');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (wrap.classList.contains('open')) inst.close();
+      else inst.open();
+    });
+    if (searchInpEl) {
+      searchInpEl.addEventListener('input', () => rebuildList(searchInpEl.value));
+      searchInpEl.addEventListener('click', (e) => e.stopPropagation());
+    }
+    nativeSel.addEventListener('change', () => inst.refresh());
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => inst.refresh()).observe(nativeSel, { childList: true, subtree: true });
+    }
+    inst.refresh();
+    nativeSel.__titanCSelect = inst;
+    customSelectInstances.push(inst);
+    return inst;
+  }
+
+  const degSel = document.getElementById('ts-acad-degree');
+  const semSel = document.getElementById('ts-acad-sem');
+  const subjInp = document.getElementById('ts-subject');
+  const topicInp = document.getElementById('ts-topic');
+  const codeInp = document.getElementById('ts-acad-code');
+  const tsModalTitle = document.getElementById('ts-modal-title');
+  const tsVaultField = document.getElementById('ts-vault-field');
+  const tsCatStageRow = document.getElementById('ts-cat-stage-row');
+
+  function getSelectedDegreeObj() {
+    const val = degSel ? degSel.value : 'M.A.';
+    return INDIAN_DEGREE_CATALOG.find(d => d.value === val) || INDIAN_DEGREE_CATALOG[0];
+  }
+
+  function populateDegreeCatalog() {
+    if (!degSel) return;
+    const prev = degSel.value || 'M.A.';
+    degSel.innerHTML = INDIAN_DEGREE_CATALOG.map(d =>
+      `<option value="${esc(d.value)}" data-badge="${esc(d.badge)}" ${d.value === prev ? 'selected' : ''}>${esc(d.label)}</option>`
+    ).join('');
+    syncDegreeSemestersAndHints();
+  }
+
+  function syncDegreeSemestersAndHints() {
+    const dObj = getSelectedDegreeObj();
+    if (semSel && dObj) {
+      const prevSem = semSel.value;
+      const terms = dObj.terms || ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'];
+      const nextSem = terms.includes(prevSem) ? prevSem : terms[0];
+      semSel.innerHTML = terms.map(t =>
+        `<option value="${esc(t)}" ${t === nextSem ? 'selected' : ''}>${esc(t)}</option>`
+      ).join('');
+      if (semSel.__titanCSelect) semSel.__titanCSelect.refresh();
+    }
+    const isAcad = catSel && catSel.value === 'Academic Semester Exam';
+    if (isAcad && dObj) {
+      if (subjInp) subjInp.placeholder = dObj.subjectHint;
+      if (codeInp) codeInp.placeholder = dObj.codeHint;
+    }
+  }
+
+  function syncTopicSniperMorph() {
+    if (!catSel) return;
+    const isAcad = catSel.value === 'Academic Semester Exam';
+    const launchedFromAcadUniv = document.body.classList.contains('titan-univ-academic');
+    if (acadPanel) acadPanel.classList.toggle('active', isAcad);
+    if (stageWrap) stageWrap.style.display = isAcad ? 'none' : '';
+    if (examWrap) examWrap.style.display = isAcad ? 'none' : '';
+    if (tsVaultField) tsVaultField.style.display = isAcad ? 'none' : '';
+    if (tsLangRow) tsLangRow.style.display = isAcad ? 'none' : '';
+    if (tsCatStageRow) tsCatStageRow.style.display = (isAcad && launchedFromAcadUniv) ? 'none' : '';
+    if (tsModalTitle) tsModalTitle.innerHTML = isAcad ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Academic Syllabus Sniper' : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Topic Sniper';
+
+    if (isAcad) {
+      const dObj = getSelectedDegreeObj();
+      if (subjInp) subjInp.placeholder = dObj ? dObj.subjectHint : 'e.g., Classical Sociological Thinkers, Modern History';
+      const topicField = topicInp ? topicInp.closest('.ts-field') : null;
+      if (topicField) topicField.style.display = 'none';
+      if (topicInp) topicInp.value = '';
+      const scGrid = document.getElementById('ts-subj-code-grid');
+      const codeField = document.getElementById('ts-acad-code-field');
+      if (scGrid) scGrid.classList.add('is-acad-pair');
+      if (codeField) codeField.style.display = '';
+      if (codeInp && dObj) codeInp.placeholder = dObj.codeHint;
+    } else {
+      if (subjInp) subjInp.placeholder = 'e.g., Pharmacology, Pharmaceutics, Medicinal Chemistry';
+      const topicField = topicInp ? topicInp.closest('.ts-field') : null;
+      if (topicField) topicField.style.display = '';
+      if (topicInp) topicInp.placeholder = 'e.g., Cement, Shear & Bond, Parliament';
+      const scGrid = document.getElementById('ts-subj-code-grid');
+      const codeField = document.getElementById('ts-acad-code-field');
+      if (scGrid) scGrid.classList.remove('is-acad-pair');
+      if (codeField) codeField.style.display = 'none';
+    }
+    if (startBtn) {
+      const sp = startBtn.querySelector('span');
+      if (sp) sp.textContent = isAcad ? 'Scan University Units' : 'Build Syllabus Ladder';
+    }
+  }
+
+  populateDegreeCatalog();
+  if (degSel) {
+    degSel.addEventListener('change', syncDegreeSemestersAndHints);
+    enhanceCustomSelect(degSel, { searchable: true, searchPlaceholder: '🔍 Search 25 degrees (M.A., B.Tech, B.Pharm, LL.B...)' });
+  }
+  if (semSel) {
+    enhanceCustomSelect(semSel, { searchable: false });
+  }
+  const homeBookSel = document.getElementById('acad-home-book-select');
+  if (homeBookSel) {
+    enhanceCustomSelect(homeBookSel, { searchable: false, emptyText: 'No saved semester subjects yet' });
+  }
+
+  if (catSel) {
+    catSel.addEventListener('change', syncTopicSniperMorph);
+    syncTopicSniperMorph();
+  }
+  document.getElementById('ts-acad-open-vault-mini')?.addEventListener('click', () => {
+    const tsm = document.getElementById('topic-sniper-modal');
+    if (tsm) tsm.classList.remove('open');
+    if (typeof window.openAcademicSemesterStudio === 'function') window.openAcademicSemesterStudio();
+  });
+  document.querySelectorAll('[data-acad-univ]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (univInp) univInp.value = btn.getAttribute('data-acad-univ') || '';
+    });
+  });
+  if (acadLangWrap) {
+    acadLangWrap.querySelectorAll('.ts-seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        acadLangWrap.querySelectorAll('.ts-seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  }
+
+  function getAcadPattern() {
+    return 'Descriptive + Objective';
+  }
+  function getAcadLang() {
+    const act = acadLangWrap ? acadLangWrap.querySelector('.ts-seg-btn.active') : null;
+    return act ? (act.getAttribute('data-val') || 'Hindi') : 'Hindi';
+  }
+
+  // --- 2. Permanent Academic Vault Storage ---
+  function loadAcadVault() {
+    try {
+      const raw = (typeof safeGetStorage === 'function') ? safeGetStorage(ACAD_VAULT_KEY) : localStorage.getItem(ACAD_VAULT_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function saveAcadVault(arr) {
+    try {
+      const val = JSON.stringify(arr || []);
+      if (typeof safeSetStorage === 'function') safeSetStorage(ACAD_VAULT_KEY, val);
+      else localStorage.setItem(ACAD_VAULT_KEY, val);
+    } catch (_) {}
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function parseJsonSafe(raw) {
+    let txt = String(raw || '').trim();
+    const m = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (m) txt = m[1].trim();
+    const fObj = txt.indexOf('{');
+    const lObj = txt.lastIndexOf('}');
+    if (fObj !== -1 && lObj > fObj) txt = txt.slice(fObj, lObj + 1);
+    return JSON.parse(txt.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ' ').replace(/,\s*([}\]])/g, '$1'));
+  }
+
+  // --- 3. Unified In-Place Academic Home DOM & State ---
+  const homeSec = document.getElementById('titan-academic-home');
+  const modal = document.getElementById('acad-studio-modal');
+  const titleEl = null;
+  const subEl = null;
+  const bookSel = document.getElementById('acad-home-book-select');
+  const searchInp = document.getElementById('acad-home-search');
+  const unitTabsEl = document.getElementById('acad-home-unit-tabs');
+  const bodyEl = document.getElementById('acad-home-body');
+  const progBar = document.getElementById('acad-home-prog-bar');
+  const progText = document.getElementById('acad-home-prog-text');
+  const progFill = document.getElementById('acad-home-prog-fill');
+  const progPct = document.getElementById('acad-home-prog-pct');
+  const btnUpgrade = document.getElementById('acad-home-btn-upgrade');
+  const btnPodcast = document.getElementById('acad-btn-podcast');
+  const btnBlur = document.getElementById('acad-home-btn-blur');
+  const btnPrint = document.getElementById('acad-home-btn-print');
+  const btnClose = document.getElementById('acad-btn-close');
+  const btnNew = document.getElementById('acad-home-btn-new');
+  const btnDel = document.getElementById('acad-home-btn-del');
+  const delConfirm = document.getElementById('acad-home-del-confirm');
+  const delYes = document.getElementById('acad-home-del-yes');
+  const delNo = document.getElementById('acad-home-del-no');
+
+  let activeBookId = null;
+  let activeUnitIdx = 0;
+  let activeNoteIdx = 0;
+  let activeAcadMode = 'descriptive'; // 'descriptive' | 'objective'
+  let pendingScanDraft = null;
+  let acadBusy = false;
+  let acadBlur = false;
+
+  document.querySelectorAll('.acad-mode-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      activeAcadMode = tab.getAttribute('data-amode') || 'descriptive';
+      document.querySelectorAll('.acad-mode-tab').forEach(t => {
+        const on = t.getAttribute('data-amode') === activeAcadMode;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (btnBlur) btnBlur.style.display = activeAcadMode === 'objective' ? '' : 'none';
+      renderActiveBook();
+    });
+  });
+
+  function setProg(on, txt, pct) {
+    if (!progBar) return;
+    progBar.classList.toggle('active', !!on);
+    if (progText && txt) progText.textContent = txt;
+    const p = Math.max(4, Math.min(100, Math.round(pct || 0)));
+    if (progFill) progFill.style.width = `${p}%`;
+    if (progPct) progPct.textContent = `${p}%`;
+  }
+
+  function clearPendingNewBadgesForBook(bookId) {
+    const vault = loadAcadVault();
+    const b = vault.find(x => x.id === bookId);
+    if (!b || !b.newShownOnce) return;
+    let changed = false;
+    (b.units || []).forEach(u => {
+      (u.notes || []).forEach(n => { if (n && n.isNewUpgrade) { n.isNewUpgrade = false; changed = true; } });
+      (u.mcqs || []).forEach(m => { if (m && m.isNewUpgrade) { m.isNewUpgrade = false; changed = true; } });
+    });
+    b.newShownOnce = false;
+    if (changed) saveAcadVault(vault);
+  }
+
+  function renderBookshelfSelect() {
+    const vault = loadAcadVault();
+    if (!bookSel) return;
+    if (!vault.length) {
+      bookSel.innerHTML = '<option value="">No saved semester subjects yet</option>';
+      return;
+    }
+    if (!activeBookId || !vault.some(b => b.id === activeBookId)) activeBookId = vault[0].id;
+    bookSel.innerHTML = vault.map(b =>
+      `<option value="${esc(b.id)}" ${b.id === activeBookId ? 'selected' : ''}>${esc(b.subject)} · ${esc(b.semester)} (${esc(b.university)})</option>`
+    ).join('');
+  }
+
+  function renderPreviewDraft() {
+    if (!pendingScanDraft || !bodyEl) return;
+    const d = pendingScanDraft;
+    if (titleEl) titleEl.textContent = `🎓 ${d.subject} — Syllabus Lock`;
+    if (subEl) subEl.textContent = `${d.university} · ${d.degree} ${d.semester}${d.paperCode ? ' · ' + d.paperCode : ''} · ${d.pattern}`;
+    if (unitTabsEl) unitTabsEl.innerHTML = '<span style="font-size:0.74rem;color:var(--t-acad-ink);font-weight:700;">Select Units to Generate (Sweet-Spot Topper Notes):</span>';
+
+    const unitsHtml = (d.units || []).map((u, i) => `
+      <div class="acad-preview-card">
+        <label class="acad-preview-head">
+          <input type="checkbox" class="acad-unit-chk" data-u-idx="${i}" checked>
+          <span style="font-size:0.86rem;font-weight:800;color:var(--ink);">Unit ${u.unitNo || (i + 1)}: ${esc(u.title)}</span>
+        </label>
+        <div class="acad-topic-chips">
+          ${(u.topics || []).map(t => `<span class="acad-topic-chip">${esc(t)}</span>`).join('')}
+        </div>
+      </div>`).join('');
+
+    bodyEl.innerHTML = `
+      ${unitsHtml}
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px;">
+        <button type="button" class="acad-btn" id="acad-cancel-preview">Cancel</button>
+        <button type="button" class="acad-btn royal" id="acad-confirm-gen" style="padding:10px 16px;">✨ Generate Master Notes</button>
+      </div>`;
+
+    document.getElementById('acad-cancel-preview')?.addEventListener('click', () => {
+      pendingScanDraft = null;
+      renderActiveBook();
+    });
+    document.getElementById('acad-confirm-gen')?.addEventListener('click', () => {
+      const checked = Array.from(bodyEl.querySelectorAll('.acad-unit-chk:checked')).map(el => Number(el.getAttribute('data-u-idx')));
+      if (!checked.length) {
+        if (typeof showToast === 'function') showToast('Select at least 1 Unit.');
+        return;
+      }
+      runChunkedAcademicGeneration(checked);
+    });
+  }
+
+  function loadInteractiveDemoBook() {
+    const demoBook = {
+      id: 'acad_demo_pharma_bp503t_v1',
+      isDemo: true,
+      subject: 'Pharmacology-II — CVS & Diuretics (Demo)',
+      university: 'PCI Standard / AKTU Lucknow',
+      paperCode: 'BP503T',
+      degree: 'B.Pharm',
+      semester: 'Semester 5',
+      pattern: 'Descriptive + Objective',
+      lang: 'Hindi',
+      createdAt: Date.now(),
+      lastUpgradedAt: Date.now(),
+      newShownOnce: false,
+      units: [
+        {
+          unitNo: 1,
+          title: 'Drugs Acting on Cardiovascular System',
+          topics: ['Antihypertensive Drugs & ACE Inhibitors', 'Diuretics (Loop vs Thiazide)', 'Antianginal Drugs'],
+          notes: [
+            {
+              topic: 'Classify Antihypertensive drugs and explain the Mechanism of Action, Pharmacological Effects, and Adverse Effects of ACE Inhibitors (Enalapril / Ramipril).',
+              weight: '10 Marks · Long',
+              frequency: '🔥 Most Expected PYQ',
+              keywords: ['RAAS', 'Angiotensin-II', 'Bradykinin', 'Dry Cough', 'Hyperkalemia', 'Enalapril'],
+              intro: '`ACE Inhibitors` (`Captopril`, `Enalapril`, `Lisinopril`, `Ramipril`) Hypertension और Congestive Heart Failure (CHF) में First-Line दवाएँ हैं। ये `Renin-Angiotensin-Aldosterone System (RAAS)` को ब्लॉक करके Blood Pressure को सुरक्षित रूप से नियंत्रित करती हैं।',
+              bodyMarkdown: "### 1. Classification of Antihypertensive Drugs\n- **ACE Inhibitors:** `Captopril`, `Enalapril`, `Lisinopril`, `Ramipril`\n- **Angiotensin Receptor Blockers (ARBs):** `Losartan`, `Telmisartan`, `Valsartan`\n- **Calcium Channel Blockers (CCBs):** `Amlodipine`, `Nifedipine`, `Verapamil`, `Diltiazem`\n- **Diuretics:** `Hydrochlorothiazide` (Thiazide), `Furosemide` (Loop), `Spironolactone` (K⁺-sparing)\n- **Beta-Blockers:** `Atenolol`, `Metoprolol`, `Propranolol`, `Carvedilol`\n\n### 2. Mechanism of Action of ACE Inhibitors\n- **RAAS Blockade:** `ACE Inhibitors` एंज़ाइम `Angiotensin Converting Enzyme (ACE)` को रोकते हैं, जिससे निष्क्रिय `Angiotensin-I` का शक्तिशाली vasoconstrictor `Angiotensin-II` में रूपांतरण रुक जाता है।\n- **Vasodilation & Aldosterone Drop:** `Angiotensin-II` कम होने से Arteriolar Dilation होता है (`TPR ↓`) और `Aldosterone` घटने से किडनी से $Na^+$ व पानी बाहर निकलता है।\n- **Bradykinin Accumulation:** `ACE` एंज़ाइम ही vasodilator `Bradykinin` को तोड़ता है। इसके रुकने से `Bradykinin` बढ़ता है — जो अतिरिक्त vasodilation देता है, पर यही **Dry Cough** और **Angioedema** का मुख्य कारण बनता है।\n\n### 3. ACE Inhibitors vs ARBs (Exam Comparison Table)\n| आधार (Feature) | `ACE Inhibitors` (Enalapril) | `ARBs` (Losartan) |\n| :--- | :--- | :--- |\n| **Target Site** | Inhibits `ACE` enzyme | Directly blocks $AT_1$ receptor |\n| **Bradykinin Level** | Increases (extra vasodilation) | Unchanged |\n| **Dry Cough / Angioedema** | Common (5–15% patients) | Rare / Minimal |\n| **Pregnancy Safety** | Contraindicated (Teratogenic) | Contraindicated (Teratogenic) |",
+              example: 'अगर किसी Diabetic Hypertensive मरीज़ को `Enalapril` लेने पर लगातार सूखी खांसी (`Dry Cough`) हो जाए, तो डॉक्टर उसे `ARB` (`Losartan` या `Telmisartan`) पर स्विच कर देते हैं क्योंकि ARBs `Bradykinin` नहीं बढ़ाते।',
+              examTip: 'उत्तर में 4-स्टेप RAAS फ्लोचार्ट बनाएँ और **CAPTOPRIL** निमोनिक लिखें (`C`ough, `A`ngioedema, `P`roteinuria, `T`aste loss, `O`rthostatic hypotension, `P`regnancy teratogenic, `R`enal artery stenosis, `I`ncreased $K^+$ / Hyperkalemia)।',
+              conclusion: 'संक्षेप में, `ACE Inhibitors` अपनी renoprotective और cardioprotective क्रिया के कारण Hypertension, CHF और Diabetic Nephropathy में स्वर्ण मानक (`Gold Standard`) उपचार हैं।',
+              masteryQs: [
+                { q: 'ACE Inhibitor थेरेपी के दौरान किस mediator के जमा होने से लगातार सूखी खांसी (Dry Cough) होती है?', opts: ['Aldosterone', 'Bradykinin', 'Renin', 'Norepinephrine'], ansIdx: 1 },
+                { q: 'Enalapril जैसे ACE Inhibitors का क्लासिक इलेक्ट्रोलाइट साइड-इफ़ेक्ट कौन-सा है?', opts: ['Hypokalemia', 'Hypercalcemia', 'Hypomagnesemia', 'Hyperkalemia'], ansIdx: 3 },
+                { q: 'Losartan जैसे ARBs किस रिसेप्टर को सीधे ब्लॉक करके Blood Pressure कम करते हैं?', opts: ['Beta-1 receptor', 'Alpha-1 receptor', 'AT1 receptor', 'M2 muscarinic receptor'], ansIdx: 2 },
+                { q: 'निम्नलिखित में से कौन-सी स्थिति में ACE Inhibitors पूरी तरह Contraindicated हैं?', opts: ['Pregnancy & Bilateral Renal Artery Stenosis', 'Type-2 Diabetes Mellitus', 'Chronic Heart Failure', 'Post-Myocardial Infarction'], ansIdx: 0 }
+              ]
+            },
+            {
+              topic: 'Explain the Mechanism of Action and Adverse Effects of Loop Diuretics (Furosemide). Compare Loop Diuretics with Thiazide Diuretics.',
+              weight: '10 Marks · Long',
+              frequency: '⭐ PCI High-Yield',
+              keywords: ['NKCC2', 'Thick Ascending Limb', 'Furosemide', 'Hypokalemia', 'Ototoxicity', 'NCC'],
+              intro: '`Furosemide` (Loop / High-Ceiling Diuretic) सबसे शक्तिशाली diuretics हैं जो किडनी के `Thick Ascending Limb (TAL)` में कार्य करके 20–25% तक फ़िल्टर्ड $NaCl$ का पुनरावशोषण रोक देते हैं।',
+              bodyMarkdown: "### 1. Mechanism of Action\n- **Site:** `Thick Ascending Limb (TAL)` of Loop of Henle.\n- **Target:** Luminal membrane पर स्थित `$Na^+-K^+-2Cl^-$ cotransporter (NKCC2)` को ब्लॉक करता है।\n- **Calcium Effect:** Lumen-positive potential समाप्त होने से $Ca^{2+}$ और $Mg^{2+}$ का paracellular reabsorption रुकता है → `Hypocalcemia`।\n\n### 2. Loop Diuretics vs Thiazides\n| Parameter | `Loop Diuretics` (Furosemide) | `Thiazides` (Hydrochlorothiazide) |\n| :--- | :--- | :--- |\n| **Site of Action** | Thick Ascending Limb (`TAL`) | Early Distal Convoluted Tubule (`DCT`) |\n| **Transporter** | `NKCC2` ($Na^+-K^+-2Cl^-$) | `NCC` ($Na^+-Cl^-$) |\n| **Urinary $Ca^{2+}$** | Increases (`Hypocalcemia`) | Decreases (`Hypercalcemia`) |\n| **Low GFR (<30)** | Still Effective | Ineffective |",
+              example: 'Acute Pulmonary Edema में IV `Furosemide` तुरंत फेफड़ों का fluid और cardiac preload घटाकर जान बचाता है।',
+              examTip: 'यह गोल्डन लाइन ज़रूर अंडरलाइन करें: **"Loops LOSE Calcium, Thiazides SAVE Calcium"** — AKTU और GPAT दोनों का सबसे पसंदीदा प्रश्न।',
+              conclusion: 'अपनी उच्च प्रभावशीलता के कारण `Furosemide` Acute Pulmonary Edema और Severe Edema में Drug of Choice है, लेकिन इसके साथ $K^+$ लेवल और `Ototoxicity` की निगरानी आवश्यक है।',
+              masteryQs: [
+                { q: 'Furosemide नेफ्रॉन के Thick Ascending Limb में किस ट्रांसपोर्टर को इनहिबिट करता है?', opts: ['Na⁺-Cl⁻ (NCC)', 'ENaC channel', 'Na⁺-K⁺-2Cl⁻ (NKCC2)', 'Carbonic Anhydrase'], ansIdx: 2 },
+                { q: 'उच्च डोज़ IV Furosemide (विशेषकर Aminoglycosides के साथ) कौन-सा विशिष्ट साइड-इफ़ेक्ट करता है?', opts: ['Ototoxicity (बहरापन)', 'Dry Cough', 'Gingival Hyperplasia', 'Gynecomastia'], ansIdx: 0 }
+              ]
+            }
+          ],
+          mcqs: [
+            { sourceQ: 'Q1', q: 'ACE Inhibitor थेरेपी के दौरान किस mediator के जमा होने से लगातार सूखी खांसी (Dry Cough) होती है?', opts: ['Aldosterone', 'Bradykinin', 'Renin', 'Norepinephrine'], ansIdx: 1, ans: 'Bradykinin' },
+            { sourceQ: 'Q1', q: 'Enalapril जैसे ACE Inhibitors का क्लासिक इलेक्ट्रोलाइट साइड-इफ़ेक्ट कौन-सा है?', opts: ['Hypokalemia', 'Hypercalcemia', 'Hypomagnesemia', 'Hyperkalemia'], ansIdx: 3, ans: 'Hyperkalemia' },
+            { sourceQ: 'Q1', q: 'Losartan जैसे ARBs किस रिसेप्टर को सीधे ब्लॉक करके Blood Pressure कम करते हैं?', opts: ['Beta-1 receptor', 'Alpha-1 receptor', 'AT1 receptor', 'M2 muscarinic receptor'], ansIdx: 2, ans: 'AT1 receptor' },
+            { sourceQ: 'Q1', q: 'निम्नलिखित में से कौन-सी स्थिति में ACE Inhibitors पूरी तरह Contraindicated हैं?', opts: ['Pregnancy & Bilateral Renal Artery Stenosis', 'Type-2 Diabetes Mellitus', 'Chronic Heart Failure', 'Post-Myocardial Infarction'], ansIdx: 0, ans: 'Pregnancy & Bilateral Renal Artery Stenosis' },
+            { sourceQ: 'Q2', q: 'Furosemide नेफ्रॉन के Thick Ascending Limb में किस ट्रांसपोर्टर को इनहिबिट करता है?', opts: ['Na⁺-Cl⁻ (NCC)', 'ENaC channel', 'Na⁺-K⁺-2Cl⁻ (NKCC2)', 'Carbonic Anhydrase'], ansIdx: 2, ans: 'Na⁺-K⁺-2Cl⁻ (NKCC2)' },
+            { sourceQ: 'Q2', q: 'उच्च डोज़ IV Furosemide (विशेषकर Aminoglycosides के साथ) कौन-सा विशिष्ट साइड-इफ़ेक्ट करता है?', opts: ['Ototoxicity (बहरापन)', 'Dry Cough', 'Gingival Hyperplasia', 'Gynecomastia'], ansIdx: 0, ans: 'Ototoxicity (बहरापन)' }
+          ]
+        }
+      ]
+    };
+    const vault = loadAcadVault().filter(b => b.id !== demoBook.id);
+    vault.unshift(demoBook);
+    saveAcadVault(vault);
+    activeBookId = demoBook.id;
+    activeUnitIdx = 0;
+    activeNoteIdx = 0;
+    pendingScanDraft = null;
+    renderActiveBook();
+    if (typeof showToast === 'function') showToast('📖 Demo Book loaded: Pharmacology-II (BP503T) — B.Pharm 5th Sem');
+  }
+
+  function renderRichAcademicText(mdText) {
+    if (!mdText) return '';
+    if (typeof window.__pgRenderColorfulGuruCard === 'function') {
+      return `<div class="acad-rich-body">${window.__pgRenderColorfulGuruCard(mdText)}</div>`;
+    }
+    return `<div class="acad-sec-p">${esc(mdText).replace(/\n/g, '<br>')}</div>`;
+  }
+
+  function getHighestUnlockedIdx(notes) {
+    if (!Array.isArray(notes) || !notes.length) return 0;
+    let highest = 0;
+    for (let i = 0; i < notes.length; i++) {
+      highest = i;
+      if (!notes[i].mastered) break;
+      if (i + 1 < notes.length) highest = i + 1;
+    }
+    return Math.min(highest, notes.length - 1);
+  }
+
+  function renderActiveBook() {
+    renderBookshelfSelect();
+    if (pendingScanDraft) { renderPreviewDraft(); return; }
+    const vault = loadAcadVault();
+    const book = vault.find(b => b.id === activeBookId);
+    if (homeSec) homeSec.classList.toggle('acad-is-empty', !book);
+    if (!book) {
+      if (titleEl) titleEl.textContent = '🎓 University Semester Studio';
+      if (subEl) subEl.textContent = 'Select Semester / Academic in Topic Sniper to build your first notebook';
+      if (unitTabsEl) unitTabsEl.innerHTML = '';
+      if (bodyEl) {
+        bodyEl.innerHTML = `
+          <div class="acad-empty-clean">
+            <div class="acad-empty-emblem"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <div class="acad-empty-title">Academic Studio</div>
+            <div class="acad-empty-sub">University syllabus, notes &amp; mastery.</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+              <button type="button" class="acad-btn royal" id="acad-empty-start" style="padding:10px 18px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> New Subject</button>
+              <button type="button" class="acad-btn" id="acad-empty-demo" style="padding:10px 16px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Preview Demo</button>
+            </div>
+          </div>`;
+        document.getElementById('acad-empty-start')?.addEventListener('click', openNewAcademicSubject);
+        document.getElementById('acad-empty-demo')?.addEventListener('click', loadInteractiveDemoBook);
+      }
+      return;
+    }
+
+    if (titleEl) titleEl.textContent = `🎓 ${book.subject}${book.paperCode ? ' (' + book.paperCode + ')' : ''}`;
+    if (subEl) subEl.textContent = `${book.university} · ${book.degree} ${book.semester} · ${book.lang || 'Hindi'}`;
+    const units = book.units || [];
+    if (activeUnitIdx >= units.length) activeUnitIdx = 0;
+
+    if (unitTabsEl) {
+      unitTabsEl.innerHTML = units.map((u, idx) =>
+        `<button type="button" class="acad-utab ${idx === activeUnitIdx ? 'active' : ''}" data-utab="${idx}">Unit ${u.unitNo || (idx + 1)} · ${esc(String(u.title || '').slice(0, 24))}</button>`
+      ).join('');
+      unitTabsEl.querySelectorAll('[data-utab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeUnitIdx = Number(btn.getAttribute('data-utab'));
+          activeNoteIdx = 0;
+          renderActiveBook();
+        });
+      });
+    }
+
+    const curUnit = units[activeUnitIdx];
+    if (!curUnit || !bodyEl) return;
+    const q = (searchInp ? searchInp.value : '').trim().toLowerCase();
+    const allNotes = Array.isArray(curUnit.notes) ? curUnit.notes : [];
+    const notes = allNotes.filter(n => !q || JSON.stringify(n).toLowerCase().includes(q));
+
+    let allUnitMcqs = Array.isArray(curUnit.mcqs) && curUnit.mcqs.length ? curUnit.mcqs : [];
+    if (!allUnitMcqs.length && allNotes.length) {
+      allUnitMcqs = [];
+      allNotes.forEach((n, ni) => {
+        (n.masteryQs || []).forEach(mq => {
+          allUnitMcqs.push({
+            sourceQ: `Q${ni + 1}`,
+            q: mq.q,
+            opts: mq.opts || [],
+            ansIdx: typeof mq.ansIdx === 'number' ? mq.ansIdx : 0,
+            ans: (mq.opts && typeof mq.ansIdx === 'number') ? mq.opts[mq.ansIdx] : (mq.ans || '')
+          });
+        });
+      });
+    }
+    const mcqs = allUnitMcqs.filter(m => !q || JSON.stringify(m).toLowerCase().includes(q));
+
+    let outHtml = '';
+    if (book.isDemo) {
+      outHtml += `<div class="acad-demo-banner">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg> Sample Preview — Master Q1 to unlock Q2</span>
+        <button type="button" class="acad-btn royal" id="acad-demo-create-real" style="padding:5px 11px;font-size:0.72rem;">+ Generate My Subject</button>
+      </div>`;
+    }
+
+    const masteredCount = allNotes.filter(n => n.mastered).length;
+    outHtml += `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+      <div style="font-size:0.94rem;font-weight:800;color:var(--t-acad-ink);">Unit ${curUnit.unitNo || (activeUnitIdx + 1)}: ${esc(curUnit.title)}</div>
+      <span style="font-size:0.73rem;color:var(--muted);font-weight:600;">${esc(book.university)} · ${masteredCount}/${allNotes.length} Mastered · ${allUnitMcqs.length} MCQs</span>
+    </div>`;
+
+    if (activeAcadMode === 'descriptive') {
+      if (!notes.length) {
+        outHtml += '<div style="text-align:center;padding:34px;color:var(--muted);font-size:0.84rem;">No descriptive questions match right now — clear search or click 🔄 Upgrade.</div>';
+      } else {
+        const highestUnlocked = getHighestUnlockedIdx(allNotes);
+        if (activeNoteIdx >= allNotes.length) activeNoteIdx = 0;
+
+        // Sleek Sequential Stepper Bar (Q1 ✓ · Q2 Active · 🔒 Q3)
+        if (!q) {
+          outHtml += `<div class="acad-q-stepper" role="tablist" aria-label="Unit Questions">` +
+            allNotes.map((n, ni) => {
+              const isLocked = ni > highestUnlocked;
+              const isMastered = !!n.mastered;
+              const isAct = ni === activeNoteIdx;
+              const cls = `acad-q-step${isAct ? ' is-active' : ''}${isMastered ? ' is-mastered' : ''}${isLocked ? ' is-locked' : ''}`;
+              const icon = isMastered ? '✓' : (isLocked ? '🔒' : '●');
+              return `<button type="button" class="${cls}" data-step-q="${ni}" role="tab" aria-selected="${isAct ? 'true' : 'false'}">${icon} Q${ni + 1}</button>`;
+            }).join('') + `</div>`;
+        }
+
+        const renderList = q ? notes : [allNotes[activeNoteIdx]];
+        renderList.forEach((n) => {
+          const realIdx = allNotes.indexOf(n);
+          const isLocked = realIdx > highestUnlocked;
+          const linkedCount = Array.isArray(n.masteryQs) ? n.masteryQs.length : 0;
+          const hasNext = realIdx + 1 < allNotes.length;
+          const nextNum = realIdx + 2;
+
+          if (isLocked) {
+            // Locked future question: ONLY show the Descriptive Question Title cleanly!
+            outHtml += `
+              <article class="acad-note-card acad-focus-card" data-note-idx="${realIdx}">
+                <div class="acad-q-kicker">
+                  <span class="acad-marks-pill">${esc(n.weight || '15 Marks · Long')}</span>
+                  ${n.frequency ? `<span class="acad-freq-pill">${esc(n.frequency)}</span>` : ''}
+                  <span class="acad-marks-pill" style="background:rgba(100,116,139,0.14);color:var(--muted);">🔒 Locked</span>
+                </div>
+                <div class="acad-note-head">
+                  <div class="acad-note-title">Q${realIdx + 1}. ${esc(n.topic)}</div>
+                </div>
+                <div class="acad-locked-wall">
+                  <div class="acad-lock-icon">🔒</div>
+                  <div class="acad-lock-title">Answer Locked — Pass Q${highestUnlocked + 1} Mastery Test First</div>
+                  <div class="acad-lock-sub">Complete Q${highestUnlocked + 1} mastery test with 100% accuracy to unlock this answer.</div>
+                  <button type="button" class="acad-test-btn acad-cta-primary" data-jump-q="${highestUnlocked}">← Go to Q${highestUnlocked + 1}</button>
+                </div>
+              </article>`;
+            return;
+          }
+
+          const kwHtml = Array.isArray(n.keywords) && n.keywords.length
+            ? `<div class="acad-kw-strip">${n.keywords.map(k => `<span class="acad-kw-pill">${esc(k)}</span>`).join('')}</div>`
+            : '';
+          const secs = (!n.bodyMarkdown && Array.isArray(n.headings) && n.headings.length)
+            ? `<div class="acad-sec-list">${n.headings.map(h => `
+                <div class="acad-sec-item">
+                  <div class="acad-sec-h">${esc(h.h)}</div>
+                  <div class="acad-sec-p">${esc(h.p)}</div>
+                </div>`).join('')}</div>`
+            : '';
+          const richBody = n.bodyMarkdown ? renderRichAcademicText(n.bodyMarkdown) : '';
+
+          const primaryCta = n.mastered
+            ? `${hasNext ? `<button type="button" class="acad-next-btn" data-jump-q="${realIdx + 1}">Next Question: Q${nextNum} →</button>` : `<span class="acad-mastered-pill" style="padding:7px 12px;font-size:0.78rem;">🏆 Unit Mastered!</span>`}
+               <button type="button" class="acad-btn" data-start-test="${realIdx}" style="padding:8px 12px;font-size:0.76rem;">🔄 Retake Test</button>`
+            : `<button type="button" class="acad-test-btn acad-cta-primary" data-start-test="${realIdx}">🧪 ${hasNext ? `Test Mastery &amp; Unlock Q${nextNum}` : 'Test Mastery &amp; Complete Unit'}${linkedCount ? ' (' + linkedCount + ' MCQs)' : ''}</button>`;
+
+          outHtml += `
+            <article class="acad-note-card acad-focus-card" data-note-idx="${realIdx}">
+              <div class="acad-q-kicker">
+                <span class="acad-marks-pill">${esc(n.weight || '15 Marks · Long')}</span>
+                ${n.frequency ? `<span class="acad-freq-pill">${esc(n.frequency)}</span>` : ''}
+                ${n.isNewUpgrade ? '<span class="titan-new-badge">✨ NEW</span>' : ''}
+                ${n.mastered ? '<span class="acad-mastered-pill">🏆 Mastered ✓</span>' : ''}
+              </div>
+              <div class="acad-note-head">
+                <div class="acad-note-title">Q${realIdx + 1}. ${esc(n.topic)}</div>
+              </div>
+              <div class="acad-blur-lock-banner" id="acad-lock-banner-${realIdx}">
+                <span>🔒 Answer Blurred — Solve all MCQs (100%) to unlock ${hasNext ? 'Q' + nextNum : 'Unit Trophy'}</span>
+                <button type="button" class="acad-btn" data-exit-test="${realIdx}" style="padding:4px 9px;font-size:0.7rem;">📖 Review Answer</button>
+              </div>
+              <div class="acad-note-body-wrap" id="acad-body-wrap-${realIdx}">
+                ${kwHtml}
+                ${n.intro ? `<div class="acad-intro-box">${renderRichAcademicText(n.intro)}</div>` : ''}
+                ${richBody}
+                ${secs}
+                ${n.example ? `<div class="acad-example-box"><strong>Real-Life Example:</strong> ${renderRichAcademicText(n.example)}</div>` : ''}
+                ${n.examTip ? `<div class="acad-short-box"><strong>Examiner Tip &amp; Memory Hook:</strong> ${renderRichAcademicText(n.examTip)}</div>` : ''}
+                ${n.conclusion ? `<div class="acad-sec-p"><strong>Conclusion:</strong> ${renderRichAcademicText(n.conclusion)}</div>` : ''}
+                ${n.shortNote ? `<div class="acad-short-box"><strong>5-Mark Quick Revision:</strong> ${esc(n.shortNote)}</div>` : ''}
+              </div>
+              <div class="acad-card-foot acad-focus-foot">
+                <div class="acad-foot-left">${primaryCta}</div>
+                <button type="button" class="acad-genie-btn acad-genie-sleek" data-ask-genie-note="${realIdx}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg> Ask Genie</button>
+              </div>
+              <div class="acad-test-panel" id="acad-test-panel-${realIdx}"></div>
+            </article>`;
+        });
+      }
+    } else if (mcqs.length) {
+      outHtml += `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <div style="font-size:0.88rem;font-weight:800;color:var(--ok-ink);">🎯 All Possible Objective MCQs (Unit ${curUnit.unitNo || (activeUnitIdx + 1)} · ${mcqs.length} Qs)</div>
+        <span id="acad-obj-score-pill" class="acad-marks-pill" style="font-size:0.74rem;">Score: 0/${mcqs.length}</span>
+      </div><div class="acad-mcq-grid">`;
+      mcqs.forEach((m, idx) => {
+        const ansIdx = typeof m.ansIdx === 'number'
+          ? m.ansIdx
+          : Math.max(0, (m.opts || []).findIndex(o => String(o).trim().toLowerCase() === String(m.ans || '').trim().toLowerCase()));
+        const opts = (m.opts || []).map((o, oi) =>
+          `<button type="button" class="acad-mcq-opt-btn" data-omcq="${idx}" data-oi="${oi}" data-ans="${ansIdx}"><span class="acad-opt-badge">${String.fromCharCode(65 + oi)}</span><span>${esc(o)}</span></button>`
+        ).join('');
+        const ansText = m.ans || ((m.opts && m.opts[ansIdx]) ? m.opts[ansIdx] : '');
+        outHtml += `
+          <div class="acad-mcq-card" data-omcq-card="${idx}">
+            ${m.sourceQ ? `<span class="acad-mcq-src-tag">From ${esc(m.sourceQ)}</span>` : ''}
+            <div class="acad-mcq-q">${idx + 1}. ${esc(m.q)} ${m.isNewUpgrade ? '<span class="titan-new-badge">✨ NEW</span>' : ''}</div>
+            ${opts ? `<div class="acad-mcq-opts">${opts}</div>` : ''}
+            <span class="acad-mcq-ans" onclick="this.classList.toggle('revealed')">✓ ${esc(ansText)}${m.note ? ' — ' + esc(m.note) : ''}</span>
+          </div>`;
+      });
+      outHtml += `</div>`;
+    } else {
+      outHtml += '<div style="text-align:center;padding:34px;color:var(--muted);font-size:0.84rem;">No Objective MCQs in this unit yet — click 🔄 Upgrade to generate them.</div>';
+    }
+    bodyEl.innerHTML = outHtml;
+
+    document.getElementById('acad-demo-create-real')?.addEventListener('click', openNewAcademicSubject);
+
+    bodyEl.querySelectorAll('[data-step-q]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeNoteIdx = Number(btn.getAttribute('data-step-q'));
+        renderActiveBook();
+      });
+    });
+    bodyEl.querySelectorAll('[data-jump-q]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeNoteIdx = Number(btn.getAttribute('data-jump-q'));
+        renderActiveBook();
+        bodyEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    bodyEl.querySelectorAll('[data-start-test]').forEach(btn => {
+      btn.addEventListener('click', () => startBlurLockMasteryTest(Number(btn.getAttribute('data-start-test'))));
+    });
+    bodyEl.querySelectorAll('[data-exit-test]').forEach(btn => {
+      btn.addEventListener('click', () => exitBlurLockMasteryTest(Number(btn.getAttribute('data-exit-test'))));
+    });
+    bodyEl.querySelectorAll('[data-ask-genie-note]').forEach(btn => {
+      btn.addEventListener('click', () => askGenieAboutAcademicNote(Number(btn.getAttribute('data-ask-genie-note'))));
+    });
+
+    // Interactive Competitive-Grade Objective MCQs tab with Sound + Haptics + Live Score!
+    let objRightCount = 0;
+    const objDoneSet = new Set();
+    bodyEl.querySelectorAll('.acad-mcq-opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.acad-mcq-card');
+        if (!card) return;
+        const qi = Number(btn.getAttribute('data-omcq'));
+        if (objDoneSet.has(qi)) return;
+        objDoneSet.add(qi);
+        const picked = Number(btn.getAttribute('data-oi'));
+        const correct = Number(btn.getAttribute('data-ans'));
+        const isCorrect = picked === correct;
+        if (isCorrect) objRightCount++;
+        if (typeof playFeedbackSound === 'function') {
+          playFeedbackSound(isCorrect ? 'correct' : 'wrong');
+        }
+        card.querySelectorAll('.acad-mcq-opt-btn').forEach(b => {
+          b.disabled = true;
+          const bi = Number(b.getAttribute('data-oi'));
+          if (bi === correct) b.classList.add('is-right');
+          else if (bi === picked) b.classList.add('is-wrong');
+        });
+        const ansSpan = card.querySelector('.acad-mcq-ans');
+        if (ansSpan) ansSpan.classList.add('revealed');
+        const scoreEl = document.getElementById('acad-obj-score-pill');
+        if (scoreEl) scoreEl.textContent = `Score: ${objRightCount}/${mcqs.length}`;
+        if (objDoneSet.size === mcqs.length && objRightCount === mcqs.length && typeof playFeedbackSound === 'function') {
+          setTimeout(() => playFeedbackSound('fanfare'), 220);
+        }
+      });
+    });
+  }
+
+  function exitBlurLockMasteryTest(noteIdx) {
+    const wrap = document.getElementById(`acad-body-wrap-${noteIdx}`);
+    const banner = document.getElementById(`acad-lock-banner-${noteIdx}`);
+    const panel = document.getElementById(`acad-test-panel-${noteIdx}`);
+    if (wrap) wrap.classList.remove('is-blur-locked');
+    if (banner) banner.classList.remove('active');
+    if (panel) { panel.classList.remove('active'); panel.innerHTML = ''; }
+  }
+
+  async function startBlurLockMasteryTest(noteIdx) {
+    const vault = loadAcadVault();
+    const book = vault.find(b => b.id === activeBookId);
+    const unit = book && book.units ? book.units[activeUnitIdx] : null;
+    const note = unit && unit.notes ? unit.notes[noteIdx] : null;
+    if (!book || !unit || !note) return;
+
+    const wrap = document.getElementById(`acad-body-wrap-${noteIdx}`);
+    const banner = document.getElementById(`acad-lock-banner-${noteIdx}`);
+    const panel = document.getElementById(`acad-test-panel-${noteIdx}`);
+    if (!panel) return;
+
+    // Step 1: 0ms Blur-Lock on Answer Body ONLY (Question title remains crystal clear!)
+    if (wrap) wrap.classList.add('is-blur-locked');
+    if (banner) banner.classList.add('active');
+    panel.classList.add('active');
+
+    let testQs = Array.isArray(note.masteryQs) && note.masteryQs.length ? note.masteryQs : null;
+    if (!testQs) {
+      const api = window.__titanBatchApi;
+      if (!api || typeof api.callText !== 'function') {
+        panel.innerHTML = '<div style="font-size:0.78rem;color:var(--bad-ink);">Add your Gemini API Key to generate Mastery Test MCQs.</div>';
+        return;
+      }
+      panel.innerHTML = '<div style="font-size:0.8rem;color:var(--t-acad-ink);font-weight:700;padding:10px 2px;">🧪 Crafting Anti-Cheat Recall MCQs strictly from this answer...</div>';
+      try {
+        const noteContext = `${note.topic}\n${note.intro || ''}\n${note.bodyMarkdown || (note.headings || []).map(h => h.h + ': ' + h.p).join('\n')}\n${note.example || ''}\n${note.shortNote || ''}`;
+        const tSys = `Create 4 sharp, unambiguous recall MCQs strictly based on the provided descriptive note. Vary ansIdx across 0, 1, 2, 3. Return ONLY strict JSON: {"qs":[{"q":"crisp question","opts":["Option A","Option B","Option C","Option D"],"ansIdx":1}]}`;
+        const raw = await api.callText([{ text: noteContext.slice(0, 4500) }], tSys, [], { temperature: 0.25, maxOutputTokens: 2048, thinkingLevel: 'low' });
+        const parsed = parseJsonSafe(raw);
+        testQs = (parsed && Array.isArray(parsed.qs)) ? parsed.qs.filter(x => x && x.q && Array.isArray(x.opts) && x.opts.length >= 2) : [];
+        if (testQs.length) {
+          note.masteryQs = testQs;
+          saveAcadVault(vault);
+        }
+      } catch (_) {
+        panel.innerHTML = '<div style="font-size:0.78rem;color:var(--bad-ink);">Could not generate test right now — retry in a moment.</div>';
+        return;
+      }
+    }
+
+    if (!testQs || !testQs.length) {
+      panel.innerHTML = '<div style="font-size:0.78rem;color:var(--bad-ink);">No test questions ready — retry.</div>';
+      return;
+    }
+
+    const hasNext = noteIdx + 1 < (unit.notes || []).length;
+    const solvedSet = new Set();
+    panel.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:800;color:var(--ok-ink);margin-bottom:4px;">
+      <span>🧪 Mastery Recall Gate · 100% Required to Unlock ${hasNext ? 'Q' + (noteIdx + 2) : 'Unit Trophy'}</span>
+      <span id="acad-tprog-${noteIdx}" class="acad-marks-pill">0/${testQs.length}</span>
+    </div>` + testQs.map((qObj, qi) => `
+      <div class="acad-tq-box" data-tqi="${qi}">
+        <div class="acad-tq-q">${qi + 1}. ${esc(qObj.q)}</div>
+        <div class="acad-tq-opts">
+          ${qObj.opts.map((opt, oi) => `<button type="button" class="acad-tq-opt" data-tqi="${qi}" data-oi="${oi}"><span class="acad-opt-badge">${String.fromCharCode(65 + oi)}</span><span>${esc(opt)}</span></button>`).join('')}
+        </div>
+      </div>`).join('') + `<div id="acad-victory-${noteIdx}"></div>`;
+
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    panel.querySelectorAll('.acad-tq-opt').forEach(optBtn => {
+      optBtn.addEventListener('click', () => {
+        const qi = Number(optBtn.getAttribute('data-tqi'));
+        const oi = Number(optBtn.getAttribute('data-oi'));
+        if (solvedSet.has(qi)) return;
+        const correctIdx = Number(testQs[qi].ansIdx || 0);
+        if (oi === correctIdx) {
+          solvedSet.add(qi);
+          if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
+          optBtn.classList.add('is-right');
+          const badge = optBtn.querySelector('.acad-opt-badge');
+          if (badge) badge.textContent = '✓';
+          panel.querySelectorAll(`.acad-tq-opt[data-tqi="${qi}"]`).forEach(b => { b.disabled = true; });
+          const progEl = document.getElementById(`acad-tprog-${noteIdx}`);
+          if (progEl) progEl.textContent = `${solvedSet.size}/${testQs.length}`;
+
+          // 100% Mastery Achieved -> Fanfare Chime + Unlock Next Question!
+          if (solvedSet.size >= testQs.length) {
+            note.mastered = true;
+            saveAcadVault(vault);
+            if (wrap) wrap.classList.remove('is-blur-locked');
+            if (banner) banner.classList.remove('active');
+            if (typeof playFeedbackSound === 'function') {
+              setTimeout(() => playFeedbackSound('fanfare'), 180);
+            }
+            if (typeof showToast === 'function') {
+              showToast(hasNext ? `🏆 Q${noteIdx + 1} Mastered! Q${noteIdx + 2} is now UNLOCKED!` : `🏆 Unit Mastered! Outstanding work!`);
+            }
+            const vicEl = document.getElementById(`acad-victory-${noteIdx}`);
+            if (vicEl) {
+              vicEl.innerHTML = `<div class="acad-unlock-victory">
+                <div class="acad-unlock-victory-txt">🎉 100% Mastery! ${hasNext ? `Q${noteIdx + 2} is now Unlocked!` : 'All Questions in this Unit Mastered!'}</div>
+                ${hasNext
+                  ? `<button type="button" class="acad-next-btn" id="acad-go-next-${noteIdx}">Next Question: Q${noteIdx + 2} →</button>`
+                  : `<button type="button" class="acad-next-btn" id="acad-go-done-${noteIdx}">✓ Done</button>`}
+              </div>`;
+              document.getElementById(`acad-go-next-${noteIdx}`)?.addEventListener('click', () => {
+                activeNoteIdx = noteIdx + 1;
+                renderActiveBook();
+                bodyEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              });
+              document.getElementById(`acad-go-done-${noteIdx}`)?.addEventListener('click', () => {
+                exitBlurLockMasteryTest(noteIdx);
+                renderActiveBook();
+              });
+            }
+          }
+        } else {
+          if (typeof playFeedbackSound === 'function') playFeedbackSound('wrong');
+          optBtn.classList.remove('is-wrong');
+          void optBtn.offsetWidth;
+          optBtn.classList.add('is-wrong');
+        }
+      });
+    });
+  }
+
+  function askGenieAboutAcademicNote(noteIdx) {
+    const vault = loadAcadVault();
+    const book = vault.find(b => b.id === activeBookId);
+    const unit = book && book.units ? book.units[activeUnitIdx] : null;
+    const note = unit && unit.notes ? unit.notes[noteIdx] : null;
+    if (!book || !unit || !note) return;
+
+    const ctxBar = document.getElementById('guru-q-ctx-bar');
+    const ctxBadge = document.getElementById('guru-q-ctx-badge');
+    const ctxText = document.getElementById('guru-q-ctx-text');
+    if (ctxBar && ctxBadge && ctxText) {
+      ctxBadge.textContent = `🎓 Unit ${unit.unitNo || (activeUnitIdx + 1)} · ${book.subject}`;
+      ctxText.textContent = String(note.topic || '').slice(0, 95);
+      ctxBar.style.display = 'flex';
+    }
+    if (typeof setActiveUniverse === 'function') setActiveUniverse('chat');
+    const inp = document.getElementById('chat-text-input');
+    if (inp) {
+      inp.value = `मुझे ${book.subject} (${book.university} ${book.degree} ${book.semester}) के टॉपिक "${note.topic}" को और आसान रोज़मर्रा के उदाहरण से समझाओ और बताओ कि एग्जाम में इसे कैसे लिखूँ ताकि पूरे नंबर मिलें।`;
+      inp.focus();
+    }
+  }
+
+  // --- 4. Phase 1: Scan University Units ---
+  window.__titanLaunchAcademicScanner = async function () {
+    const subject = (document.getElementById('ts-subject')?.value || '').trim();
+    if (!subject) {
+      if (typeof showToast === 'function') showToast('Enter Subject name first.');
+      return;
+    }
+    const university = (document.getElementById('ts-acad-univ')?.value || '').trim() || 'Indian State University (NEP-2020)';
+    const paperCode = (document.getElementById('ts-acad-code')?.value || '').trim();
+    const degree = document.getElementById('ts-acad-degree')?.value || 'M.A.';
+    const semester = document.getElementById('ts-acad-sem')?.value || 'Semester 1';
+    const pattern = getAcadPattern();
+    const lang = getAcadLang();
+    const pastedSyllabus = (document.getElementById('ts-acad-syllabus-paste')?.value || '').trim();
+    const topicFilter = (document.getElementById('ts-topic')?.value || '').trim();
+
+    const api = window.__titanBatchApi;
+    if (!api || typeof api.callText !== 'function') {
+      if (typeof showToast === 'function') showToast('Add your Gemini API Key first.');
+      return;
+    }
+
+    if (typeof window.__titanSetStudyUniverse === 'function') window.__titanSetStudyUniverse('academic');
+    acadBusy = true;
+    setProg(true, `Scanning ${university} ${semester} syllabus...`, 28);
+    if (bodyEl) bodyEl.innerHTML = '<div style="text-align:center;padding:48px 16px;color:var(--t-acad-ink);font-weight:700;">Mapping exact Unit-by-Unit University Syllabus...</div>';
+
+    try {
+      const scanSys = `You are an Indian University NEP-2020 / CBCS Academic Syllabus Architect. Return ONLY strict JSON: {"units":[{"unitNo":1,"title":"Unit Title","topics":["High-yield Topic 1","Topic 2","Topic 3","Topic 4"]}]}. Cover 4 to 5 exact syllabus units with 4 to 6 high-yield exam topics per unit. Zero fluff, zero markdown fences.`;
+      const scanUser = `University: ${university}\nDegree: ${degree}\nSemester: ${semester}\nSubject: ${subject}\nPaper Code: ${paperCode || 'Auto'}\nSpecific Focus: ${topicFilter || 'Full Semester Paper'}\n${pastedSyllabus ? 'OFFICIAL PASTED SYLLABUS (FOLLOW 100% STRICTLY):\n' + pastedSyllabus.slice(0, 6000) : 'Use the latest official NEP-2020 syllabus for this Indian University.'}`;
+      const raw = await api.callText([{ text: scanUser }], scanSys, [], { temperature: 0.2, maxOutputTokens: 4096, thinkingLevel: 'medium' });
+      const parsed = parseJsonSafe(raw);
+      const units = (parsed && Array.isArray(parsed.units) && parsed.units.length) ? parsed.units : [];
+      if (!units.length) throw new Error('Empty syllabus');
+      pendingScanDraft = { subject, university, paperCode, degree, semester, pattern, lang, units };
+      setProg(false);
+      renderPreviewDraft();
+    } catch (err) {
+      setProg(false);
+      if (typeof showToast === 'function') showToast('Could not scan syllabus — try pasting syllabus text or retry.');
+      renderActiveBook();
+    } finally {
+      acadBusy = false;
+    }
+  };
+
+  // --- 5. Phase 2: Autonomous 3-Stage Textbook Pipeline (Q -> Rich Answer -> All Possible MCQs) ---
+  async function runChunkedAcademicGeneration(selectedIndices) {
+    if (acadBusy || !pendingScanDraft) return;
+    const api = window.__titanBatchApi;
+    if (!api || typeof api.callText !== 'function') return;
+
+    const draft = pendingScanDraft;
+    acadBusy = true;
+    const builtUnits = [];
+    const total = selectedIndices.length;
+
+    const isPureEnglish = draft.lang === 'English';
+    const langRule = isPureEnglish
+      ? 'LANGUAGE LAW (100% PURE ENGLISH): Write EVERY question, heading, explanation, table, example, and MCQ strictly in crystal-clear, high-scoring Indian University Exam English. Zero Hindi.'
+      : 'LANGUAGE LAW (KHAN-SIR-STYLE EASY HINDI + LATIN ENGLISH TERMS): Write all explanations in effortless, crystal-clear everyday Devanagari Hindi so even a first-time learner understands instantly and can write smoothly in the exam hall — ZERO heavy Sanskritized Hindi. Keep EVERY English technical term, thinker name, book title, law, formula, apparatus, and scientific keyword strictly in English Latin script wrapped in backticks (e.g., `Social Facts`, `IS 456:2000`, `Pharmacology`). NEVER transliterate English words into Devanagari.';
+
+    const s1Sys = `You are a Chief University Paper Setter for ${draft.university} (${draft.degree} ${draft.semester}).
+Task: From the given Unit topics, curate ONLY the genuinely high-yield, exam-guaranteed University Exam Questions (15-Mark Long, 8-Mark Medium, and 2-5 Mark Short Notes).
+Rules:
+1. Adaptive count: include ONLY questions that truly matter for scoring top marks (if a topic yields 1 essential question, give 1; if it is a major pillar, give 2-3; typically 4-7 sharp questions per unit — ZERO fluff or mental load).
+2. ${langRule}
+3. Return ONLY strict JSON:
+{"questions":[{"topic":"Exact exam-style question stem","weight":"15 Marks · Long | 8 Marks · Medium | 5 Marks · Short","frequency":"🔥 Most Expected PYQ | ⭐ Repeated PYQ","focusPoints":["key sub-concept 1","key sub-concept 2"]}]}`;
+
+    const s2Sys = `You are an acclaimed Indian University Textbook Author writing answers better than Vidya Guide / standard university reference books.
+Rules:
+1. Write a rich, visually structured, exam-hall topper answer for EACH question in the list, tailored strictly to ${draft.degree} ${draft.semester} (${draft.university}).
+2. ${langRule}
+3. Use clean Markdown inside "bodyMarkdown": numbered ### subheadings, bullet points, a Markdown comparison table wherever 2+ concepts/types are compared, clean KaTeX LaTeX ($...$ / $$...$$) for formulas/equations/numericals (if applicable to the degree), and wrap high-value exam keywords in backticks (\`Keyword\`) so they render as colored highlight pills.
+4. Zero meta-language, zero clichés, zero fluff.
+5. Return ONLY strict JSON:
+{"notes":[{"topic":"Exact Question","weight":"15 Marks · Long","frequency":"🔥 Most Expected PYQ","keywords":["Keyword 1","Keyword 2","Keyword 3","Keyword 4"],"intro":"crisp 2-3 sentence exam opening","bodyMarkdown":"structured textbook-grade answer with ### headings, bullets, optional table/LaTeX, and backticked keywords","example":"vivid everyday Indian example / case study","examTip":"examiner scoring tip + 1-line memory hook","conclusion":"balanced 2-sentence conclusion"}]}`;
+
+    const s3Sys = `You are an Exhaustive University MCQ Examiner.
+Task: For EVERY SINGLE Descriptive Question & Answer provided, extract EVERY possible high-yield, unambiguous MCQ that can be asked from that answer (every thinker, year, book, formula, IS code, law, limit, classification, or mechanism — typically 3 to 5 crisp MCQs per question).
+Rules:
+1. Every MCQ must have exactly 4 clean options, 0-based "ansIdx", and "sourceQIdx" (0-based index of the parent question).
+2. No filler, no vague traps — pure factual & conceptual recall straight from the answer.
+3. ${langRule}
+4. Return ONLY strict JSON:
+{"mcqs":[{"sourceQIdx":0,"q":"crisp MCQ stem","opts":["Option A","Option B","Option C","Option D"],"ansIdx":0}]}`;
+
+    try {
+      for (let i = 0; i < total; i++) {
+        const u = draft.units[selectedIndices[i]];
+        const basePct = (i / total) * 100;
+        const stepPct = 100 / total;
+
+        // STAGE 1: High-Yield Exam Questions
+        setProg(true, `Unit ${u.unitNo || (i + 1)}/${total} · 🔍 Stage 1/3: Curating High-Yield Exam Questions...`, Math.round(basePct + stepPct * 0.15));
+        const s1Prompt = `University: ${draft.university} (${draft.degree} ${draft.semester})\nSubject: ${draft.subject}${draft.paperCode ? ' (' + draft.paperCode + ')' : ''}\nUnit ${u.unitNo || (i + 1)}: ${u.title}\nSyllabus Topics:\n${(u.topics || []).map((t, ti) => `${ti + 1}. ${t}`).join('\n')}`;
+        const raw1 = await api.callText([{ text: s1Prompt }], s1Sys, [], { temperature: 0.3, maxOutputTokens: 3072, thinkingLevel: 'low' });
+        const parsed1 = parseJsonSafe(raw1);
+        const qList = Array.isArray(parsed1.questions) && parsed1.questions.length
+          ? parsed1.questions
+          : (u.topics || []).map(t => ({ topic: t, weight: '15 Marks · Long', frequency: '🔥 Most Expected', focusPoints: [] }));
+
+        // STAGE 2: Textbook-Grade Descriptive Answers
+        setProg(true, `Unit ${u.unitNo || (i + 1)}/${total} · 📖 Stage 2/3: Writing Textbook-Grade Answers (${qList.length} Qs)...`, Math.round(basePct + stepPct * 0.50));
+        const s2Prompt = `University: ${draft.university} (${draft.degree} ${draft.semester})\nSubject: ${draft.subject}\nUnit ${u.unitNo || (i + 1)}: ${u.title}\nQuestions to Answer:\n${qList.map((qItem, qi) => `${qi + 1}. [${qItem.weight || '15 Marks'}] ${qItem.topic}${qItem.focusPoints && qItem.focusPoints.length ? ' (Cover: ' + qItem.focusPoints.join(', ') + ')' : ''}`).join('\n')}`;
+        const raw2 = await api.callText([{ text: s2Prompt }], s2Sys, [], { temperature: 0.35, maxOutputTokens: 8192, thinkingLevel: 'medium' });
+        const parsed2 = parseJsonSafe(raw2);
+        const notesArr = Array.isArray(parsed2.notes) ? parsed2.notes : [];
+
+        // STAGE 3: Exhaustive Question-Linked MCQs (Auto-populates Blur-Lock Mastery Test + Objective MCQs Tab!)
+        setProg(true, `Unit ${u.unitNo || (i + 1)}/${total} · 🎯 Stage 3/3: Extracting All Possible MCQs...`, Math.round(basePct + stepPct * 0.82));
+        let unitMcqs = [];
+        if (notesArr.length) {
+          const s3Context = notesArr.map((n, ni) =>
+            `[Q${ni}] ${n.topic}\nKeywords: ${(n.keywords || []).join(', ')}\nIntro: ${n.intro || ''}\nBody: ${String(n.bodyMarkdown || '').slice(0, 1400)}\nExample: ${n.example || ''}\nTip: ${n.examTip || ''}`
+          ).join('\n\n---\n\n');
+          try {
+            const raw3 = await api.callText([{ text: s3Context.slice(0, 14000) }], s3Sys, [], { temperature: 0.25, maxOutputTokens: 6144, thinkingLevel: 'low' });
+            const parsed3 = parseJsonSafe(raw3);
+            const rawMcqs = Array.isArray(parsed3.mcqs) ? parsed3.mcqs : [];
+            rawMcqs.forEach(m => {
+              if (!m || !m.q || !Array.isArray(m.opts) || m.opts.length < 2) return;
+              const qIdx = Math.max(0, Math.min(notesArr.length - 1, Number(m.sourceQIdx || 0)));
+              const ansIdx = Math.max(0, Math.min(m.opts.length - 1, Number(m.ansIdx || 0)));
+              const cleanMq = { q: m.q, opts: m.opts.slice(0, 4), ansIdx };
+              if (!Array.isArray(notesArr[qIdx].masteryQs)) notesArr[qIdx].masteryQs = [];
+              notesArr[qIdx].masteryQs.push(cleanMq);
+              unitMcqs.push({
+                sourceQ: `Q${qIdx + 1}`,
+                q: cleanMq.q,
+                opts: cleanMq.opts,
+                ansIdx: cleanMq.ansIdx,
+                ans: cleanMq.opts[cleanMq.ansIdx] || ''
+              });
+            });
+          } catch (_) {}
+        }
+
+        builtUnits.push({
+          unitNo: u.unitNo || (i + 1),
+          title: u.title,
+          topics: u.topics || [],
+          notes: notesArr,
+          mcqs: unitMcqs
+        });
+        if (i + 1 < total) await new Promise(r => setTimeout(r, 400));
+      }
+
+      const bookObj = {
+        id: 'acad_' + Date.now().toString(36),
+        subject: draft.subject,
+        university: draft.university,
+        paperCode: draft.paperCode,
+        degree: draft.degree,
+        semester: draft.semester,
+        pattern: 'Descriptive + Objective',
+        lang: draft.lang,
+        createdAt: Date.now(),
+        lastUpgradedAt: Date.now(),
+        newShownOnce: false,
+        units: builtUnits
+      };
+      const vault = loadAcadVault().filter(b => !b.isDemo);
+      vault.unshift(bookObj);
+      saveAcadVault(vault);
+      activeBookId = bookObj.id;
+      activeUnitIdx = 0;
+      pendingScanDraft = null;
+      setProg(false);
+      renderActiveBook();
+      if (typeof showToast === 'function') showToast(`🎓 Built ${bookObj.subject} (${builtUnits.length} Units · Q&A + All MCQs Ready)!`);
+    } catch (err) {
+      setProg(false);
+      if (typeof showToast === 'function') showToast('Unit generation hit a snag — retry in a moment.');
+    } finally {
+      acadBusy = false;
+    }
+  }
+
+  // --- 6. Phase 3: Universal Smart Diff-Upgrade on Active Academic Unit ---
+  async function upgradeActiveAcademicUnit() {
+    if (acadBusy) return;
+    const vault = loadAcadVault();
+    const book = vault.find(b => b.id === activeBookId);
+    const unit = book && book.units ? book.units[activeUnitIdx] : null;
+    const api = window.__titanBatchApi;
+    if (!book || !unit || !api || typeof api.callText !== 'function') return;
+
+    acadBusy = true;
+    if (btnUpgrade) btnUpgrade.disabled = true;
+    setProg(true, `Auditing Unit ${unit.unitNo} for new updates...`, 35);
+    try {
+      const existingTopics = (unit.notes || []).map(n => n.topic);
+      const existingMcqs = (unit.mcqs || []).map(m => m.q);
+      const curYear = new Date().getFullYear();
+      const diffSys = `You are a University Syllabus & Exam Auditor (${curYear}). Return ONLY strict JSON: {"status":"UP_TO_DATE"|"UPGRADED","newNotes":[...same note schema...],"newMcqs":[...same mcq schema...]}. Check if any critical NEP-2020 sub-topic, thinker, or recent university exam question is genuinely missing from this Unit. NEVER repeat existing topics. NEVER invent filler. If already complete, return {"status":"UP_TO_DATE","newNotes":[],"newMcqs":[]}.`;
+      const diffUser = `University: ${book.university} (${book.degree} ${book.semester})\nSubject: ${book.subject}\nUnit ${unit.unitNo}: ${unit.title}\nExisting Topics Already Covered (DO NOT REPEAT):\n${existingTopics.join('\n')}\nExisting MCQs Already Covered:\n${existingMcqs.slice(0, 20).join('\n')}\nMax 2 genuinely missing high-yield topics and/or 3 new MCQs. Return UP_TO_DATE if nothing critical is missing.`;
+
+      const raw = await api.callText([{ text: diffUser }], diffSys, [], { temperature: 0.25, maxOutputTokens: 6144, thinkingLevel: 'medium' });
+      const parsed = parseJsonSafe(raw);
+      const newNotes = Array.isArray(parsed.newNotes) ? parsed.newNotes.filter(n => n && n.topic) : [];
+      const newMcqs = Array.isArray(parsed.newMcqs) ? parsed.newMcqs.filter(m => m && m.q && m.ans) : [];
+
+      if (parsed.status === 'UP_TO_DATE' || (!newNotes.length && !newMcqs.length)) {
+        if (typeof showToast === 'function') showToast('✅ Already 100% Up-to-Date — this Unit is complete!');
+      } else {
+        let added = 0;
+        newNotes.forEach(n => {
+          if (!existingTopics.some(t => t.toLowerCase() === String(n.topic).toLowerCase())) {
+            n.isNewUpgrade = true;
+            unit.notes.push(n);
+            added++;
+          }
+        });
+        newMcqs.forEach(m => {
+          if (!existingMcqs.some(q => q.toLowerCase().slice(0, 35) === String(m.q).toLowerCase().slice(0, 35))) {
+            m.isNewUpgrade = true;
+            unit.mcqs.push(m);
+            added++;
+          }
+        });
+        if (added > 0) {
+          book.newShownOnce = true;
+          book.lastUpgradedAt = Date.now();
+          saveAcadVault(vault);
+          renderActiveBook();
+          if (typeof showToast === 'function') showToast(`✨ Upgraded Unit ${unit.unitNo} with ${added} new item(s) — old notes untouched!`);
+        } else {
+          if (typeof showToast === 'function') showToast('✅ Already 100% Up-to-Date!');
+        }
+      }
+    } catch (_) {
+      if (typeof showToast === 'function') showToast('Update check paused — try again in a moment.');
+    } finally {
+      acadBusy = false;
+      if (btnUpgrade) btnUpgrade.disabled = false;
+      setProg(false);
+    }
+  }
+
+  // --- 7. Royal White-Paper A4 Print / PDF Export ---
+  function formatAcademicMarkdownForPrint(md) {
+    if (!md) return '';
+    if (typeof window.__pgRenderColorfulGuruCard === 'function') {
+      return window.__pgRenderColorfulGuruCard(String(md));
+    }
+    return esc(md).replace(/\n/g, '<br>');
+  }
+
+  function printRoyalAcademicPdf(scope) {
+    const vault = loadAcadVault();
+    const book = vault.find(b => b.id === activeBookId);
+    if (!book) {
+      if (typeof showToast === 'function') showToast('Load or generate a subject first to export PDF.');
+      return;
+    }
+    const allUnits = book.units || [];
+    const selectedUnits = (scope === 'unit' && allUnits[activeUnitIdx])
+      ? [allUnits[activeUnitIdx]]
+      : allUnits;
+    const scopeLabel = (scope === 'unit' && allUnits[activeUnitIdx])
+      ? `Unit ${allUnits[activeUnitIdx].unitNo || (activeUnitIdx + 1)} Only`
+      : `Complete Book (${allUnits.length} Unit${allUnits.length === 1 ? '' : 's'})`;
+
+    const tocHtml = (scope !== 'unit' && allUnits.length > 1)
+      ? `<div class="toc"><h4>Table of Contents</h4><ol>${allUnits.map((u, ui) => `<li><strong>Unit ${u.unitNo || (ui + 1)}:</strong> ${esc(u.title)} (${(u.notes || []).length} Qs)</li>`).join('')}</ol></div>`
+      : '';
+
+    const unitsHtml = selectedUnits.map((u, ui) => `
+      <section class="u-sec">
+        <h2>Unit ${u.unitNo || (ui + 1)}: ${esc(u.title)}</h2>
+        ${(u.notes || []).map((n, ni) => `
+          <div class="n-card">
+            <h3>Q${ni + 1}. ${esc(n.topic)} <span class="w-tag">${esc(n.weight || '15 Marks')}</span></h3>
+            ${(n.keywords && n.keywords.length) ? `<div class="kw-row">${n.keywords.map(k => `<span class="kw-chip">${esc(k)}</span>`).join('')}</div>` : ''}
+            ${n.intro ? `<div class="intro">${formatAcademicMarkdownForPrint(n.intro)}</div>` : ''}
+            ${n.bodyMarkdown ? `<div class="rich-body">${formatAcademicMarkdownForPrint(n.bodyMarkdown)}</div>` : ''}
+            ${(!n.bodyMarkdown && n.headings && n.headings.length) ? n.headings.map(h => `<div class="pt"><strong>${esc(h.h)}:</strong> ${esc(h.p)}</div>`).join('') : ''}
+            ${n.example ? `<div class="ex"><strong>Real-Life Example:</strong> ${formatAcademicMarkdownForPrint(n.example)}</div>` : ''}
+            ${n.examTip ? `<div class="sn"><strong>Examiner Tip &amp; Memory Hook:</strong> ${formatAcademicMarkdownForPrint(n.examTip)}</div>` : ''}
+            ${n.conclusion ? `<div class="conc"><strong>Conclusion:</strong> ${formatAcademicMarkdownForPrint(n.conclusion)}</div>` : ''}
+            ${n.shortNote ? `<div class="sn"><strong>5-Mark Quick Revision:</strong> ${esc(n.shortNote)}</div>` : ''}
+          </div>`).join('')}
+        ${(u.mcqs || []).length ? `
+          <div class="mcq-sec">
+            <h4>High-Yield Objective MCQs (Unit ${u.unitNo || (ui + 1)} · ${(u.mcqs || []).length} Qs)</h4>
+            ${(u.mcqs || []).map((m, mi) => `<div class="mq"><strong>Q${mi + 1}.</strong> ${esc(m.q)}<br><em class="mq-ans">✓ Ans: ${esc(m.ans || (m.opts && m.opts[m.ansIdx]) || '')}</em></div>`).join('')}
+          </div>` : ''}
+      </section>`).join('');
+
+    const docHtml = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(book.subject)} — ${esc(scopeLabel)}</title>
+      <style>
+        @page { size: A4; margin: 13mm; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; color: #0F172A; line-height: 1.58; font-size: 10.2pt; margin: 0; background: #FFFFFF; }
+        .hdr { border-bottom: 2.5px solid #4338CA; padding-bottom: 10px; margin-bottom: 14px; }
+        .hdr h1 { margin: 0; font-size: 17.5pt; color: #1E1B4B; }
+        .hdr .meta { font-size: 9.2pt; color: #475569; margin-top: 4px; font-weight: 600; }
+        .toc { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+        .toc h4 { margin: 0 0 6px; font-size: 10.5pt; color: #1E293B; }
+        .toc ol { margin: 0; padding-left: 18px; font-size: 9.5pt; }
+        h2 { background: #EEF2FF; color: #312E81; padding: 7px 12px; border-left: 4px solid #4F46E5; font-size: 12.5pt; margin: 16px 0 10px; page-break-after: avoid; }
+        .n-card { border: 1px solid #E2E8F0; border-radius: 8px; padding: 11px 13px; margin-bottom: 12px; }
+        h3 { margin: 0 0 6px; font-size: 11.2pt; color: #0F172A; page-break-after: avoid; }
+        .w-tag { font-size: 8pt; background: #FEF3C7; color: #92400E; padding: 2px 7px; border-radius: 99px; font-weight: 700; margin-left: 5px; }
+        .kw-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0 8px; }
+        .kw-chip { font-size: 8pt; background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; padding: 2px 7px; border-radius: 99px; font-weight: 700; }
+        .intro { background: #F8FAFC; border-left: 3px solid #6366F1; padding: 6px 10px; margin: 6px 0 8px; }
+        .ex { background: #ECFDF5; border-left: 3px solid #10B981; padding: 6px 10px; margin: 7px 0; }
+        .sn { background: #FFFBEB; border-left: 3px solid #F59E0B; padding: 6px 10px; margin: 7px 0; }
+        .conc { margin-top: 7px; }
+        table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.2pt; page-break-inside: avoid; }
+        th, td { border: 1px solid #CBD5E1; padding: 5px 8px; text-align: left; }
+        th { background: #EEF2FF; color: #1E1B4B; font-weight: 700; }
+        .mcq-sec { border-top: 1.5px dashed #94A3B8; margin-top: 12px; padding-top: 8px; }
+        .mcq-sec h4 { margin: 0 0 6px; color: #065F46; font-size: 10.5pt; }
+        .mq { margin: 5px 0; font-size: 9.5pt; page-break-inside: avoid; }
+        .mq-ans { color: #047857; font-style: normal; font-weight: 700; }
+        .guru-tech-pill, code { background: #EEF2FF; color: #3730A3; padding: 1px 4px; border-radius: 4px; font-family: inherit; font-weight: 700; }
+      </style></head><body>
+      <div class="hdr">
+        <h1>${esc(book.subject)}${book.paperCode ? ' (' + esc(book.paperCode) + ')' : ''}</h1>
+        <div class="meta">${esc(book.university)} · ${esc(book.degree)} ${esc(book.semester)} · ${esc(scopeLabel)} · ${esc(book.lang || 'Hindi')}</div>
+      </div>
+      ${tocHtml}
+      ${unitsHtml}
+      </body></html>`;
+
+    const w = window.open('', '_blank');
+    if (w) {
+      w.document.open();
+      w.document.write(docHtml);
+      w.document.close();
+      setTimeout(() => { try { w.focus(); w.print(); } catch (_) {} }, 350);
+    } else if (typeof showToast === 'function') {
+      showToast('Allow popups to open the Royal A4 Print / PDF view.');
+    }
+  }
+
+  const printPop = document.getElementById('acad-home-print-pop');
+  document.getElementById('acad-print-cur-unit')?.addEventListener('click', () => {
+    if (printPop) printPop.classList.remove('open');
+    printRoyalAcademicPdf('unit');
+  });
+  document.getElementById('acad-print-full-book')?.addEventListener('click', () => {
+    if (printPop) printPop.classList.remove('open');
+    printRoyalAcademicPdf('book');
+  });
+  document.getElementById('acad-print-close')?.addEventListener('click', () => {
+    if (printPop) printPop.classList.remove('open');
+  });
+
+  function openNewAcademicSubject() {
+    if (typeof closeAcadStudio === 'function') closeAcadStudio();
+    window.__titanSniperFromAcad = true;
+    const tsModal = document.getElementById('topic-sniper-modal');
+    const catSel = document.getElementById('ts-category');
+    if (catSel) {
+      catSel.value = 'Academic Semester Exam';
+      catSel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    const topicField = document.getElementById('ts-topic')?.closest('.ts-field');
+    if (topicField) topicField.style.display = 'none';
+    const scGrid = document.getElementById('ts-subj-code-grid');
+    const codeField = document.getElementById('ts-acad-code-field');
+    if (scGrid) scGrid.classList.add('is-acad-pair');
+    if (codeField) codeField.style.display = '';
+    if (tsModal) {
+      tsModal.style.display = '';
+      tsModal.classList.add('open');
+    }
+    const univInp = document.getElementById('ts-acad-univ');
+    if (univInp) setTimeout(() => { try { univInp.focus(); } catch (_) {} }, 120);
+  }
+  if (btnNew) btnNew.addEventListener('click', openNewAcademicSubject);
+  document.getElementById('btn-close-topic-sniper')?.addEventListener('click', () => {
+    const m = document.getElementById('topic-sniper-modal');
+    if (m) { m.classList.remove('open'); m.style.display = ''; }
+  });
+
+
+  window.__titanGetActiveAcademicPodcastTopic = function() {
+    const vault = loadAcadVault();
+    const bk = vault.find(b => b.id === activeBookId) || vault[0];
+    if (!bk) return '';
+    const u = (bk.units && bk.units[activeUnitIdx]) || (bk.units && bk.units[0]);
+    return u ? `${bk.subject} — Unit ${u.unitNo || (activeUnitIdx + 1)}: ${u.title || ''}`.trim() : String(bk.subject || '');
+  };
+  window.openAcademicSemesterStudio = function(bookId) {
+    if (typeof window.__titanSetStudyUniverse === 'function') window.__titanSetStudyUniverse('academic');
+    if (bookId) { activeBookId = bookId; activeUnitIdx = 0; activeNoteIdx = 0; }
+    else if (!activeBookId) {
+      const vault = loadAcadVault();
+      if (vault.length) activeBookId = vault[0].id;
+    }
+    renderActiveBook();
+  };
+
+  if (btnUpgrade) btnUpgrade.addEventListener('click', upgradeActiveAcademicUnit);
+  if (btnPrint) btnPrint.addEventListener('click', () => {
+    if (printPop) printPop.classList.toggle('open');
+    else printRoyalAcademicPdf('book');
+  });
+  if (btnBlur) {
+    btnBlur.addEventListener('click', () => {
+      acadBlur = !acadBlur;
+      if (homeSec) homeSec.classList.toggle('blur-mode', acadBlur);
+      btnBlur.textContent = acadBlur ? '👁️ Show' : '👁️ Blur';
+    });
+  }
+  if (btnPodcast) {
+    btnPodcast.addEventListener('click', () => {
+      const vault = loadAcadVault();
+      const book = vault.find(b => b.id === activeBookId);
+      const unit = book && book.units ? book.units[activeUnitIdx] : null;
+      if (!book || !unit || typeof window.openPodcastMehfil !== 'function') {
+        if (typeof showToast === 'function') showToast('Generate a Unit first to listen in Podcast Mehfil.');
+        return;
+      }
+      const topNames = (unit.notes || []).map(n => n.topic).filter(Boolean).slice(0, 4).join(', ');
+      const topicPrompt = `${book.subject} — Unit ${unit.unitNo || (activeUnitIdx + 1)}: ${unit.title}${topNames ? ' (' + topNames + ')' : ''} [${book.university} ${book.degree} ${book.semester}]`;
+      closeAcadStudio();
+      window.openPodcastMehfil('batch', {
+        universe: 'topic',
+        prefillTopic: topicPrompt
+      });
+    });
+  }
+  if (bookSel) {
+    bookSel.addEventListener('change', () => {
+      activeBookId = bookSel.value;
+      activeUnitIdx = 0;
+      clearPendingNewBadgesForBook(activeBookId);
+      renderActiveBook();
+    });
+  }
+  if (searchInp) searchInp.addEventListener('input', renderActiveBook);
+  if (btnDel) btnDel.addEventListener('click', () => {
+    if (!activeBookId) return;
+    if (delConfirm) delConfirm.classList.toggle('open');
+  });
+  if (delNo) delNo.addEventListener('click', () => { if (delConfirm) delConfirm.classList.remove('open'); });
+  if (delYes) delYes.addEventListener('click', () => {
+    const vault = loadAcadVault().filter(b => b.id !== activeBookId);
+    saveAcadVault(vault);
+    activeBookId = vault.length ? vault[0].id : null;
+    activeUnitIdx = 0;
+    if (delConfirm) delConfirm.classList.remove('open');
+    renderActiveBook();
+    if (typeof showToast === 'function') showToast('Deleted semester subject from Academic Vault.');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeAcadStudio();
+  });
+})();
+</script>
+
+
+<!-- === ANIMATED SLIDE-IN MASTER SETTINGS CONTROL CENTER === -->
+<div class="titan-drawer-backdrop no-print" id="titan-drawer-backdrop"></div>
+<aside class="titan-settings-sheet no-print" id="titan-settings-sheet" role="dialog" aria-label="Settings Control Center">
+  <div class="titan-sheet-head">
+    <div class="titan-sheet-title">⚙️ Control Center</div>
+    <button type="button" class="titan-sheet-close" id="btn-close-master-settings" aria-label="Close Settings">✕</button>
+  </div>
+  <div class="titan-sheet-body">
+    <div class="titan-sheet-sec">
+      <div class="titan-sheet-label">Appearance &amp; Audio</div>
+      <div class="titan-sheet-row" id="titan-slot-audio-theme"></div>
+    </div>
+    <div class="titan-sheet-sec">
+      <div class="titan-sheet-label">Study Modes</div>
+      <div class="titan-sheet-grid" id="titan-slot-modes"></div>
+    </div>
+    <div class="titan-sheet-sec">
+      <div class="titan-sheet-label">Power Tools</div>
+      <div class="titan-sheet-grid" id="titan-slot-tools"></div>
+    </div>
+    <div class="titan-sheet-sec">
+      <div class="titan-sheet-label">Data, Sync &amp; Backup</div>
+      <div class="titan-sheet-grid" id="titan-slot-data"></div>
+    </div>
+  </div>
+</aside>
+
+<script>
+(function initSuperAppChromeAndDrawer() {
+  const trigger = document.getElementById('btn-master-settings-drawer');
+  const closeBtn = document.getElementById('btn-close-master-settings');
+  const backdrop = document.getElementById('titan-drawer-backdrop');
+  const sheet = document.getElementById('titan-settings-sheet');
+  const quickBar = document.querySelector('.studio-quick-bar');
+
+  // 1. Reparent existing live buttons (100% preserving all IDs & event listeners!)
+  function organizeSuperAppControls() {
+    document.body.classList.add('titan-superapp-clean');
+
+    // Keep SRS & Streak right alongside Topic Sniper & Podcast in the clean 4-button Action Dock
+    const srsBtn = document.getElementById('btn-open-srs');
+    const heatBtn = document.getElementById('btn-open-heatmap');
+    if (quickBar && srsBtn) quickBar.appendChild(srsBtn);
+    if (quickBar && heatBtn) quickBar.appendChild(heatBtn);
+
+    // Move Data & Sync buttons into Drawer -> Data slot
+    const slotData = document.getElementById('titan-slot-data');
+    ['btn-open-loader', 'btn-open-cloudsync', 'btn-open-backup-vault', 'btn-export-html'].forEach(id => {
+      const el = document.getElementById(id);
+      if (slotData && el) slotData.appendChild(el);
+    });
+
+    // Move Study Mode toggles into Drawer -> Modes slot
+    const slotModes = document.getElementById('titan-slot-modes');
+    ['btn-toggle-recall', 'btn-toggle-cbt', 'btn-toggle-autonext'].forEach(id => {
+      const el = document.getElementById(id);
+      if (slotModes && el) slotModes.appendChild(el);
+    });
+
+    // Move Power Tools into Drawer -> Tools slot
+    const slotTools = document.getElementById('titan-slot-tools');
+    ['btn-open-voice', 'btn-start-voice-quiz'].forEach(id => {
+      const el = document.getElementById(id);
+      if (slotTools && el) slotTools.appendChild(el);
+    });
+
+    // Move Audio & Themes row into Drawer -> Appearance & Audio slot
+    const slotAudio = document.getElementById('titan-slot-audio-theme');
+    const audioThemeRow = document.querySelector('.ctrl-audio-theme-row');
+    if (slotAudio && audioThemeRow) slotAudio.appendChild(audioThemeRow);
+  }
+
+  function openSettingsDrawer() {
+    if (backdrop) backdrop.classList.add('open');
+    if (sheet) sheet.classList.add('open');
+  }
+  function closeSettingsDrawer() {
+    if (backdrop) backdrop.classList.remove('open');
+    if (sheet) sheet.classList.remove('open');
+  }
+
+  if (trigger) trigger.addEventListener('click', openSettingsDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeSettingsDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeSettingsDrawer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sheet && sheet.classList.contains('open')) closeSettingsDrawer();
+  });
+
+  // Auto-close settings drawer when user clicks an action that opens another modal (Load JSON, Sync, Backup, Titan Guru, Voice Quiz)
+  ['btn-open-loader', 'btn-open-cloudsync', 'btn-open-backup-vault', 'btn-open-voice', 'btn-start-voice-quiz', 'btn-export-html'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => setTimeout(closeSettingsDrawer, 90));
+  });
+
+  // 2. Unified In-Place Top Universe Switcher (Competitive <-> Academic — ZERO modal jump!)
+  const univTabs = document.querySelectorAll('.titan-univ-tab');
+  function setStudyUniverse(univ) {
+    const isAcad = univ === 'academic';
+    document.body.classList.toggle('titan-univ-academic', isAcad);
+    univTabs.forEach(t => {
+      const on = t.getAttribute('data-univ') === (isAcad ? 'academic' : 'competitive');
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  window.__titanSetStudyUniverse = setStudyUniverse;
+
+  univTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const u = tab.getAttribute('data-univ');
+      if (u === 'academic') {
+        if (typeof window.openAcademicSemesterStudio === 'function') {
+          window.openAcademicSemesterStudio();
+        } else {
+          setStudyUniverse('academic');
+        }
+      } else {
+        setStudyUniverse('competitive');
+      }
+    });
+  });
+
+  // Context-Aware Topic Sniper: 100% pure separation between Academic and Competitive universes!
+  const topTsBtn = document.getElementById('btn-open-topic-sniper');
+  if (topTsBtn) {
+    topTsBtn.addEventListener('click', () => {
+      const cat = document.getElementById('ts-category');
+      if (!cat) return;
+      if (document.body.classList.contains('titan-univ-academic')) {
+        cat.value = 'Academic Semester Exam';
+        cat.dispatchEvent(new Event('change'));
+      } else {
+        if (cat.value === 'Academic Semester Exam') cat.value = 'Auto-Detect';
+        cat.dispatchEvent(new Event('change'));
+      }
+    }, true);
+  }
+
+  // Context-Aware Podcast Button: when in Academic universe with an active unit, prefill that Unit into Podcast Mehfil!
+  const topPodBtn = document.getElementById('btn-open-topic-podcast-top');
+  if (topPodBtn) {
+    topPodBtn.addEventListener('click', (e) => {
+      if (!document.body.classList.contains('titan-univ-academic')) return;
+      const acadTopic = (typeof window.__titanGetActiveAcademicPodcastTopic === 'function') ? window.__titanGetActiveAcademicPodcastTopic() : '';
+      if (acadTopic && typeof window.openPodcastMehfil === 'function') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.openPodcastMehfil('batch', { universe: 'topic', prefillTopic: acadTopic });
+      }
+    }, true);
+  }
+
+  // 3. Screenshot 2 Micro-Polish: Hide Option Language when Descriptive pattern is active
+  const patWrap = null;
+  const optLangSeg = document.querySelector('[data-ts-seg="optLang"]');
+  const optLangField = optLangSeg ? optLangSeg.closest('.ts-field') : null;
+  function syncOptLangVisibility() {
+    if (!optLangField) return;
+    const isAcad = (document.getElementById('ts-category')?.value === 'Academic Semester Exam');
+    const pat = patWrap?.querySelector('.ts-seg-btn.active')?.getAttribute('data-val') || 'Hybrid';
+    optLangField.style.display = (isAcad && pat === 'Descriptive') ? 'none' : '';
+  }
+  if (patWrap) {
+    patWrap.querySelectorAll('.ts-seg-btn').forEach(b => b.addEventListener('click', syncOptLangVisibility));
+  }
+  document.getElementById('ts-category')?.addEventListener('change', syncOptLangVisibility);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', organizeSuperAppControls);
+  } else {
+    organizeSuperAppControls();
   }
 })();
 </script>
