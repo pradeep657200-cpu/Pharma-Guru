@@ -14318,6 +14318,138 @@ body.theme-night #titan-slot-audio-theme #btn-toggle-sound:not(.active) {
   border-color: #475569 !important;
   opacity: 1 !important;
 }
+
+/* === 3-LAYER SYLLABUS TRUTH ENGINE (WEB GROUNDING + PHOTO/PDF + INLINE EDITOR) === */
+.ts-acad-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.ts-acad-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--t-acad-accent, #4F46E5);
+  background: rgba(79, 70, 229, 0.08);
+  color: var(--t-acad-ink, #312E81);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.ts-acad-upload-btn:hover {
+  background: rgba(79, 70, 229, 0.15);
+}
+body.theme-night .ts-acad-upload-btn {
+  background: rgba(129, 140, 248, 0.14);
+  color: #E0E7FF;
+  border-color: rgba(129, 140, 248, 0.55);
+}
+.ts-acad-file-pill {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #047857;
+  font-size: 0.72rem;
+  font-weight: 700;
+  max-width: 100%;
+}
+.ts-acad-file-pill.show { display: inline-flex; }
+body.theme-night .ts-acad-file-pill {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6EE7B7;
+}
+.ts-acad-file-clear {
+  background: none;
+  border: none;
+  color: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 0.8rem;
+}
+.acad-truth-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(16, 185, 129, 0.30);
+  color: #065F46;
+}
+body.theme-night .acad-truth-banner {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #A7F3D0;
+}
+.acad-preview-toprow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.acad-unit-edit-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--t-border, rgba(148,163,184,0.35));
+  background: transparent;
+  color: var(--muted, #64748B);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.acad-unit-edit-btn:hover {
+  color: var(--t-acad-accent, #4F46E5);
+  border-color: var(--t-acad-accent, #4F46E5);
+}
+.acad-unit-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--t-border, rgba(148,163,184,0.3));
+}
+.acad-unit-editor input,
+.acad-unit-editor textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 9px;
+  border: 1px solid var(--t-acad-bd, rgba(99,102,241,0.35));
+  background: var(--card, #FFFFFF);
+  color: var(--ink, #0F172A);
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  font-family: inherit;
+}
+.acad-unit-editor textarea {
+  min-height: 68px;
+  resize: vertical;
+  line-height: 1.45;
+}
+.acad-unit-editor-actions {
+  display: flex;
+  gap: 7px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
 </style>
 </head>
 <body data-universe="mcq">
@@ -24498,26 +24630,30 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           }
           return base;
         };
+        const wantSearch = !!(genOpts && genOpts.googleSearch);
+        const makePayload = (skipThinking, useSearch) => {
+          const pl = {
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: contents,
+            generationConfig: buildGenCfg(skipThinking)
+          };
+          if (useSearch) pl.tools = [{ google_search: {} }];
+          return JSON.stringify(pl);
+        };
         let resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemInstruction }] },
-            contents: contents,
-            generationConfig: buildGenCfg(false)
-          })
+          body: makePayload(false, wantSearch)
         });
-        if (!resp.ok && resp.status === 400 && (reqThinkingLvl || /^gemini-(?:3|4)/i.test(m))) {
+        if (!resp.ok && resp.status === 400 && (wantSearch || reqThinkingLvl || /^gemini-(?:3|4)/i.test(m))) {
           const peekErr = await pgParseApiError(resp.clone());
-          if (/thinkingConfig|thinkingLevel|thinkingBudget/i.test(peekErr)) {
+          const dropThink = /thinkingConfig|thinkingLevel|thinkingBudget/i.test(peekErr);
+          const dropSearch = wantSearch && /google_search|tools|search|grounding/i.test(peekErr);
+          if (dropThink || dropSearch) {
             resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemInstruction }] },
-                contents: contents,
-                generationConfig: buildGenCfg(true)
-              })
+              body: makePayload(dropThink, wantSearch && !dropSearch)
             });
           }
         }
@@ -29533,6 +29669,17 @@ ${chosenLens}
           </div>
           <details class="ts-acad-details">
             <summary><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Paste Exact Syllabus (Optional)</span><span style="font-size:0.68rem;color:var(--muted);">Auto-fetch if blank</span></summary>
+                        <div class="ts-acad-upload-row">
+              <button type="button" class="ts-acad-upload-btn" id="ts-acad-file-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Snap / Upload Syllabus Photo or PDF</span>
+              </button>
+              <input type="file" id="ts-acad-syllabus-file" accept="image/*,application/pdf" style="display:none;">
+              <span class="ts-acad-file-pill" id="ts-acad-file-pill">
+                <span id="ts-acad-file-name">syllabus.jpg</span>
+                <button type="button" class="ts-acad-file-clear" id="ts-acad-file-clear" title="Remove file">✕</button>
+              </span>
+            </div>
             <textarea class="ts-acad-textarea" id="ts-acad-syllabus-paste" placeholder="Paste your exact PCI / University Unit 1–5 syllabus text here for 100% unit lock..."></textarea>
           </details>
         </div>
@@ -41869,23 +42016,86 @@ ${closingNote}
     if (subEl) subEl.textContent = `${d.university} · ${d.degree} ${d.semester}${d.paperCode ? ' · ' + d.paperCode : ''} · ${d.pattern}`;
     if (unitTabsEl) unitTabsEl.innerHTML = '<span style="font-size:0.74rem;color:var(--t-acad-ink);font-weight:700;">Select Units to Generate (Sweet-Spot Topper Notes):</span>';
 
+    const truthLabel = d.scanMode === 'photo'
+      ? '📷 Locked from Your Official Syllabus Photo/PDF'
+      : (d.scanMode === 'pasted'
+          ? '📋 Locked from Your Pasted Official Syllabus'
+          : `🌐 Live Web-Searched Syllabus${d.verifiedSource ? ' · ' + esc(d.verifiedSource.slice(0, 48)) : ''}`);
+
     const unitsHtml = (d.units || []).map((u, i) => `
-      <div class="acad-preview-card">
-        <label class="acad-preview-head">
-          <input type="checkbox" class="acad-unit-chk" data-u-idx="${i}" checked>
-          <span style="font-size:0.86rem;font-weight:800;color:var(--ink);">Unit ${u.unitNo || (i + 1)}: ${esc(u.title)}</span>
-        </label>
+      <div class="acad-preview-card" data-edit-card="${i}">
+        <div class="acad-preview-toprow">
+          <label class="acad-preview-head" style="flex:1;">
+            <input type="checkbox" class="acad-unit-chk" data-u-idx="${i}" checked>
+            <span style="font-size:0.86rem;font-weight:800;color:var(--ink);">Unit ${u.unitNo || (i + 1)}: ${esc(u.title)}</span>
+          </label>
+          <button type="button" class="acad-unit-edit-btn" data-edit-u="${i}" title="Edit Unit Title & Topics">✎ Edit</button>
+        </div>
         <div class="acad-topic-chips">
           ${(u.topics || []).map(t => `<span class="acad-topic-chip">${esc(t)}</span>`).join('')}
         </div>
       </div>`).join('');
 
     bodyEl.innerHTML = `
+      <div class="acad-truth-banner">
+        <span>${truthLabel}</span>
+        <span style="font-weight:600;opacity:0.88;">Tap ✎ Edit on any unit to fix before generating</span>
+      </div>
       ${unitsHtml}
-      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px;">
-        <button type="button" class="acad-btn" id="acad-cancel-preview">Cancel</button>
-        <button type="button" class="acad-btn royal" id="acad-confirm-gen" style="padding:10px 16px;">✨ Generate Master Notes</button>
+      <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:6px;">
+        <button type="button" class="acad-btn" id="acad-add-unit-btn">+ Add Unit</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="acad-btn" id="acad-cancel-preview">Cancel</button>
+          <button type="button" class="acad-btn royal" id="acad-confirm-gen" style="padding:10px 16px;">✨ Generate Master Notes</button>
+        </div>
       </div>`;
+
+    // Bind inline unit editor
+    bodyEl.querySelectorAll('[data-edit-u]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-edit-u'));
+        const u = d.units[idx];
+        const card = bodyEl.querySelector(`[data-edit-card="${idx}"]`);
+        if (!u || !card) return;
+        const existingEd = card.querySelector('.acad-unit-editor');
+        if (existingEd) { existingEd.remove(); return; }
+        const ed = document.createElement('div');
+        ed.className = 'acad-unit-editor';
+        ed.innerHTML = `
+          <input type="text" class="acad-ed-title" value="${esc(u.title || '')}" placeholder="Exact Unit Title (e.g., Auguste Comte & Positivism)">
+          <textarea class="acad-ed-topics" placeholder="Topics separated by new lines or commas...">${esc((u.topics || []).join('\n'))}</textarea>
+          <div class="acad-unit-editor-actions">
+            <button type="button" class="acad-btn danger acad-ed-del" style="padding:5px 10px;font-size:0.72rem;">Remove Unit</button>
+            <button type="button" class="acad-btn acad-ed-cancel" style="padding:5px 10px;font-size:0.72rem;">Cancel</button>
+            <button type="button" class="acad-btn royal acad-ed-save" style="padding:5px 12px;font-size:0.72rem;">Save Unit</button>
+          </div>`;
+        card.appendChild(ed);
+        ed.querySelector('.acad-ed-cancel').addEventListener('click', () => ed.remove());
+        ed.querySelector('.acad-ed-del').addEventListener('click', () => {
+          if (d.units.length <= 1) { if (typeof showToast === 'function') showToast('Keep at least 1 unit.'); return; }
+          d.units.splice(idx, 1);
+          d.units.forEach((x, k) => { x.unitNo = k + 1; });
+          renderActiveBook();
+        });
+        ed.querySelector('.acad-ed-save').addEventListener('click', () => {
+          const newTitle = ed.querySelector('.acad-ed-title').value.trim();
+          const newTopics = ed.querySelector('.acad-ed-topics').value
+            .split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+          if (newTitle) u.title = newTitle;
+          if (newTopics.length) u.topics = newTopics;
+          renderActiveBook();
+          if (typeof showToast === 'function') showToast(`✓ Unit ${u.unitNo || (idx + 1)} updated`);
+        });
+      });
+    });
+
+    document.getElementById('acad-add-unit-btn')?.addEventListener('click', () => {
+      const nextNo = (d.units || []).length + 1;
+      d.units.push({ unitNo: nextNo, title: `Unit ${nextNo} — New Unit`, topics: ['Topic 1', 'Topic 2'] });
+      renderActiveBook();
+      const lastEdit = bodyEl.querySelector(`[data-edit-u="${d.units.length - 1}"]`);
+      if (lastEdit) lastEdit.click();
+    });
 
     document.getElementById('acad-cancel-preview')?.addEventListener('click', () => {
       pendingScanDraft = null;
@@ -42437,17 +42647,25 @@ ${closingNote}
 
     if (typeof window.__titanSetStudyUniverse === 'function') window.__titanSetStudyUniverse('academic');
     acadBusy = true;
-    setProg(true, `Scanning ${university} ${semester} syllabus...`, 28);
-    if (bodyEl) bodyEl.innerHTML = '<div style="text-align:center;padding:48px 16px;color:var(--t-acad-ink);font-weight:700;">Mapping exact Unit-by-Unit University Syllabus...</div>';
+    const uploadedFile = window.__titanAcadSyllabusFileData || null;
+    const useLiveWebSearch = !pastedSyllabus && !uploadedFile;
+    const scanMode = uploadedFile ? 'photo' : (pastedSyllabus ? 'pasted' : 'web_grounded');
+    setProg(true, uploadedFile ? `Reading your uploaded syllabus (${uploadedFile.name})...` : (useLiveWebSearch ? `Searching live web for ${university} ${paperCode || subject} syllabus...` : `Parsing your official pasted syllabus...`), 28);
+    if (bodyEl) bodyEl.innerHTML = `<div style="text-align:center;padding:48px 16px;color:var(--t-acad-ink);font-weight:700;">${uploadedFile ? 'Extracting exact Units & Topics from your Syllabus Photo/PDF...' : (useLiveWebSearch ? 'Searching official university syllabus on the live web...' : 'Locking exact Units & Topics from your pasted syllabus...')}</div>`;
 
     try {
-      const scanSys = `You are an Indian University NEP-2020 / CBCS Academic Syllabus Architect. Return ONLY strict JSON: {"units":[{"unitNo":1,"title":"Unit Title","topics":["High-yield Topic 1","Topic 2","Topic 3","Topic 4"]}]}. Cover 4 to 5 exact syllabus units with 4 to 6 high-yield exam topics per unit. Zero fluff, zero markdown fences.`;
-      const scanUser = `University: ${university}\nDegree: ${degree}\nSemester: ${semester}\nSubject: ${subject}\nPaper Code: ${paperCode || 'Auto'}\nSpecific Focus: ${topicFilter || 'Full Semester Paper'}\n${pastedSyllabus ? 'OFFICIAL PASTED SYLLABUS (FOLLOW 100% STRICTLY):\n' + pastedSyllabus.slice(0, 6000) : 'Use the latest official NEP-2020 syllabus for this Indian University.'}`;
-      const raw = await api.callText([{ text: scanUser }], scanSys, [], { temperature: 0.2, maxOutputTokens: 4096, thinkingLevel: 'medium' });
+      const scanSys = `You are a Strict Indian University NEP-2020 / CBCS Academic Syllabus Forensic Auditor. Return ONLY strict JSON: {"verifiedSource":"Official web source or Uploaded/Pasted","units":[{"unitNo":1,"title":"Exact Unit Title","topics":["Exact Topic 1","Exact Topic 2","Exact Topic 3","Exact Topic 4"]}]}.
+CRITICAL ACCURACY LAWS:
+1. If an uploaded syllabus image/PDF or pasted syllabus text is provided, extract EVERY Unit number, Unit title, and topic 100% VERBATIM — zero invention, zero reordering.
+2. If NO syllabus text/file is provided, USE GOOGLE SEARCH FIRST to find the EXACT official syllabus for the specific University + Degree + Semester + Paper Code (for example, DDU Gorakhpur University SOC-501N, AKTU BP503T, etc.). NEVER substitute another university's generic syllabus or reorder thinkers/units!
+3. Cover all exact syllabus units (typically 4 to 5) with 4 to 6 crisp topics per unit. Zero markdown fences, ONLY strict JSON.`;
+      const scanUser = `University: ${university}\nDegree: ${degree}\nSemester: ${semester}\nSubject: ${subject}\nPaper Code: ${paperCode || 'Auto'}\nSpecific Focus: ${topicFilter || 'Full Semester Paper'}\n${uploadedFile ? 'OFFICIAL SYLLABUS FILE ATTACHED: Read the attached image/PDF word-for-word and lock exact Unit 1..N titles & topics.' : (pastedSyllabus ? 'OFFICIAL PASTED SYLLABUS (FOLLOW 100% STRICTLY):\n' + pastedSyllabus.slice(0, 6000) : 'SEARCH THE LIVE WEB for the exact official NEP-2020 / university syllabus of "' + university + '" "' + degree + '" "' + semester + '" "' + (paperCode || subject) + '" and return the EXACT unit sequence without guessing from other universities.')}`;
+      const scanParts = uploadedFile ? [{ inlineData: { mimeType: uploadedFile.mimeType, data: uploadedFile.base64 } }, { text: scanUser }] : [{ text: scanUser }];
+      const raw = await api.callText(scanParts, scanSys, [], { temperature: 0.15, maxOutputTokens: 4096, thinkingLevel: 'medium', googleSearch: useLiveWebSearch });
       const parsed = parseJsonSafe(raw);
       const units = (parsed && Array.isArray(parsed.units) && parsed.units.length) ? parsed.units : [];
       if (!units.length) throw new Error('Empty syllabus');
-      pendingScanDraft = { subject, university, paperCode, degree, semester, pattern, lang, units };
+      pendingScanDraft = { subject, university, paperCode, degree, semester, pattern, lang, units, scanMode, verifiedSource: (parsed && parsed.verifiedSource) ? String(parsed.verifiedSource) : '' };
       setProg(false);
       renderPreviewDraft();
     } catch (err) {
@@ -42793,6 +43011,49 @@ Rules:
     if (m) { m.classList.remove('open'); m.style.display = ''; }
   });
 
+
+
+  // --- Syllabus Photo / PDF Uploader Binding ---
+  (function bindAcadSyllabusUploader() {
+    const btn = document.getElementById('ts-acad-file-btn');
+    const inp = document.getElementById('ts-acad-syllabus-file');
+    const pill = document.getElementById('ts-acad-file-pill');
+    const nameEl = document.getElementById('ts-acad-file-name');
+    const clr = document.getElementById('ts-acad-file-clear');
+    if (!btn || !inp || btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', () => inp.click());
+    inp.addEventListener('change', () => {
+      const f = inp.files && inp.files[0];
+      if (!f) return;
+      if (f.size > 12 * 1024 * 1024) {
+        if (typeof showToast === 'function') showToast('File too large (max 12 MB).');
+        inp.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        const b64 = res.includes(',') ? res.split(',')[1] : res;
+        window.__titanAcadSyllabusFileData = {
+          name: f.name,
+          mimeType: f.type || 'image/jpeg',
+          base64: b64
+        };
+        if (nameEl) nameEl.textContent = f.name.length > 26 ? f.name.slice(0, 23) + '...' : f.name;
+        if (pill) pill.classList.add('show');
+        if (typeof showToast === 'function') showToast('✓ Syllabus file attached — 100% exact unit extraction locked!');
+      };
+      reader.readAsDataURL(f);
+    });
+    if (clr) {
+      clr.addEventListener('click', () => {
+        window.__titanAcadSyllabusFileData = null;
+        inp.value = '';
+        if (pill) pill.classList.remove('show');
+      });
+    }
+  })();
 
   window.__titanGetActiveAcademicPodcastTopic = function() {
     const vault = loadAcadVault();
