@@ -42207,6 +42207,7 @@ ${closingNote}
 
   function renderActiveBook() {
     renderBookshelfSelect();
+    setTimeout(() => { if (typeof window.__titanSyncAppHeader === 'function') window.__titanSyncAppHeader(); }, 0);
     if (pendingScanDraft) { renderPreviewDraft(); return; }
     const vault = loadAcadVault();
     const book = vault.find(b => b.id === activeBookId);
@@ -43055,6 +43056,27 @@ Rules:
     }
   })();
 
+  window.__titanGetActiveAcademicHeader = function() {
+    if (pendingScanDraft) {
+      const d = pendingScanDraft;
+      return {
+        title: d.subject || 'Academic Studio',
+        subtitle: [d.university, [d.degree, d.semester].filter(Boolean).join(' '), d.paperCode, 'Syllabus Preview'].filter(Boolean).join(' · ')
+      };
+    }
+    const vault = loadAcadVault();
+    const book = vault.find(b => b.id === activeBookId);
+    if (book) {
+      return {
+        title: book.subject || 'Academic Studio',
+        subtitle: [book.university, [book.degree, book.semester].filter(Boolean).join(' '), book.paperCode].filter(Boolean).join(' · ')
+      };
+    }
+    return {
+      title: 'Academic Studio',
+      subtitle: 'PCI B.Pharm / D.Pharm & University Semester Engine'
+    };
+  };
   window.__titanGetActiveAcademicPodcastTopic = function() {
     const vault = loadAcadVault();
     const bk = vault.find(b => b.id === activeBookId) || vault[0];
@@ -43228,14 +43250,44 @@ Rules:
 
   // 2. Unified In-Place Top Universe Switcher (Competitive <-> Academic — ZERO modal jump!)
   const univTabs = document.querySelectorAll('.titan-univ-tab');
+  let __compHdrSnap = null;
+  function syncAppHeaderForUniverse() {
+    const hTitle = document.getElementById('app-chapter-title');
+    const hSub = document.getElementById('app-exam-subtitle');
+    if (!hTitle || !hSub) return;
+    const isAcad = document.body.classList.contains('titan-univ-academic');
+    if (isAcad) {
+      if (!__compHdrSnap) {
+        __compHdrSnap = { titleHtml: hTitle.innerHTML, subText: hSub.textContent };
+      }
+      const info = (typeof window.__titanGetActiveAcademicHeader === 'function')
+        ? window.__titanGetActiveAcademicHeader()
+        : { title: 'Academic Studio', subtitle: 'University Semester Engine' };
+      hTitle.textContent = info.title;
+      hSub.textContent = info.subtitle;
+    } else if (__compHdrSnap) {
+      hTitle.innerHTML = __compHdrSnap.titleHtml;
+      hSub.textContent = __compHdrSnap.subText;
+      __compHdrSnap = null;
+    }
+  }
+  window.__titanSyncAppHeader = syncAppHeaderForUniverse;
+
   function setStudyUniverse(univ) {
     const isAcad = univ === 'academic';
+    const wasAcad = document.body.classList.contains('titan-univ-academic');
+    if (!wasAcad && isAcad) {
+      const hTitle = document.getElementById('app-chapter-title');
+      const hSub = document.getElementById('app-exam-subtitle');
+      if (hTitle && hSub) __compHdrSnap = { titleHtml: hTitle.innerHTML, subText: hSub.textContent };
+    }
     document.body.classList.toggle('titan-univ-academic', isAcad);
     univTabs.forEach(t => {
       const on = t.getAttribute('data-univ') === (isAcad ? 'academic' : 'competitive');
       t.classList.toggle('active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    syncAppHeaderForUniverse();
   }
   window.__titanSetStudyUniverse = setStudyUniverse;
 
