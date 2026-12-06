@@ -14451,6 +14451,146 @@ body.theme-night .acad-truth-banner {
   flex-wrap: wrap;
 }
 </style>
+<style id="acad-luxury-prog-truth-styles">
+/* === FLUID ANIMATED PROGRESS BAR & SLEEK SINGLE-LINE TRUTH PILL === */
+@keyframes acadProgPulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.55); }
+  50% { transform: scale(1.18); opacity: 1; box-shadow: 0 0 0 6px rgba(124, 58, 237, 0); }
+}
+@keyframes acadLiquidShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+#titan-academic-home .acad-prog-bar {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--t-acad-bd);
+  background: var(--t-acad-soft);
+  margin-bottom: 10px;
+}
+#titan-academic-home .acad-prog-bar.active {
+  display: flex;
+}
+#titan-academic-home .acad-prog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+#titan-academic-home .acad-prog-label-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+#titan-academic-home .acad-prog-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #10b981);
+  flex-shrink: 0;
+  animation: acadProgPulse 1.4s ease-in-out infinite;
+}
+#titan-academic-home #acad-prog-text,
+#titan-academic-home #acad-home-prog-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#titan-academic-home #acad-prog-pct,
+#titan-academic-home #acad-home-prog-pct {
+  font-size: 0.76rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--t-acad-ink);
+  flex-shrink: 0;
+}
+#titan-academic-home .acad-prog-track {
+  flex: none !important;
+  display: block !important;
+  width: 100% !important;
+  height: 7px !important;
+  min-height: 7px !important;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+  position: relative;
+}
+#titan-academic-home .acad-prog-fill {
+  height: 100%;
+  width: 8%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 30%, #10b981 65%, #6366f1 100%);
+  background-size: 200% 100%;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: acadLiquidShimmer 1.6s linear infinite;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.45);
+}
+#titan-academic-home .acad-truth-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  padding: 7px 11px;
+  border-radius: 11px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.3;
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: #047857;
+  margin-bottom: 10px;
+}
+body[data-theme="dark"] #titan-academic-home .acad-truth-banner,
+body.theme-night #titan-academic-home .acad-truth-banner {
+  background: rgba(16, 185, 129, 0.10);
+  border-color: rgba(52, 211, 153, 0.28);
+  color: #6ee7b7;
+}
+#titan-academic-home .acad-truth-banner.is-warn {
+  background: rgba(245, 158, 11, 0.10);
+  border-color: rgba(245, 158, 11, 0.34);
+  color: #b45309;
+}
+body[data-theme="dark"] #titan-academic-home .acad-truth-banner.is-warn,
+body.theme-night #titan-academic-home .acad-truth-banner.is-warn {
+  background: rgba(245, 158, 11, 0.11);
+  border-color: rgba(251, 191, 36, 0.30);
+  color: #fcd34d;
+}
+#titan-academic-home .acad-truth-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+#titan-academic-home .acad-truth-action {
+  flex-shrink: 0;
+  font-size: 0.70rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  opacity: 0.92;
+}
+#titan-academic-home .acad-truth-action:hover {
+  opacity: 1;
+}
+</style>
 </head>
 <body data-universe="mcq">
 <div id="top-progress-bar"></div>
@@ -14595,9 +14735,14 @@ body.theme-night .acad-truth-banner {
         </div>
         <input type="search" class="acad-search" id="acad-home-search" placeholder="Search topic, unit, or keyword..." autocomplete="off" style="width:100%;box-sizing:border-box;">
         <div class="acad-prog-bar" id="acad-home-prog-bar">
-          <span id="acad-home-prog-text">Scanning syllabus...</span>
+          <div class="acad-prog-top">
+            <div class="acad-prog-label-wrap">
+              <span class="acad-prog-dot" aria-hidden="true"></span>
+              <span id="acad-home-prog-text">Scanning syllabus...</span>
+            </div>
+            <span id="acad-home-prog-pct">0%</span>
+          </div>
           <div class="acad-prog-track"><div class="acad-prog-fill" id="acad-home-prog-fill"></div></div>
-          <span id="acad-home-prog-pct">0%</span>
         </div>
         <div class="acad-print-popover" id="acad-home-print-pop">
           <span style="font-size:0.78rem;font-weight:800;color:var(--t-acad-ink);">🖨️ Royal White-Paper A4 PDF</span>
@@ -24640,20 +24785,35 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           if (useSearch) pl.tools = [{ google_search: {} }];
           return JSON.stringify(pl);
         };
+        window.__titanLastCallUsedSearch = false;
+        window.__titanLastSearchSources = [];
+        let activeSearchUsed = wantSearch;
         let resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: makePayload(false, wantSearch)
         });
-        if (!resp.ok && (wantSearch || resp.status === 400) && resp.status !== 401 && resp.status !== 429) {
-          const peekErr = await pgParseApiError(resp.clone());
-          const dropThink = /thinkingConfig|thinkingLevel|thinkingBudget/i.test(peekErr) || resp.status === 400;
-          const dropSearch = wantSearch;
-          if (dropThink || dropSearch) {
+        // Retry 1: If thinkingConfig caused HTTP 400, drop ONLY thinkingConfig while KEEPING google_search alive!
+        if (!resp.ok && resp.status === 400) {
+          const peekErr1 = await pgParseApiError(resp.clone());
+          if (!/API_KEY_INVALID|API key not valid/i.test(peekErr1)) {
+            const respKeepSearch = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: makePayload(true, wantSearch)
+            });
+            resp = respKeepSearch;
+          }
+        }
+        // Retry 2: ONLY if google_search itself is unsupported on this model/tier, fall back without tools
+        if (!resp.ok && wantSearch && resp.status !== 401 && resp.status !== 429) {
+          const peekErr2 = await pgParseApiError(resp.clone());
+          if (!/API_KEY_INVALID|API key not valid/i.test(peekErr2)) {
+            activeSearchUsed = false;
             resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: makePayload(dropThink, false)
+              body: makePayload(true, false)
             });
           }
         }
@@ -24673,9 +24833,21 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           continue;
         }
         const data = await resp.json();
-        const text = data && data.candidates && data.candidates[0] &&
-          data.candidates[0].content && data.candidates[0].content.parts
-          ? data.candidates[0].content.parts.filter(p => p && !p.thought && p.text).map(p => p.text).join('\n').trim()
+        const cand0 = data && data.candidates && data.candidates[0];
+        const gm = cand0 && cand0.groundingMetadata;
+        if (activeSearchUsed && gm) {
+          const chunks = Array.isArray(gm.groundingChunks) ? gm.groundingChunks : [];
+          const queries = Array.isArray(gm.webSearchQueries) ? gm.webSearchQueries : [];
+          if (chunks.length || queries.length) {
+            window.__titanLastCallUsedSearch = true;
+            window.__titanLastSearchSources = chunks
+              .map(c => (c && c.web && (c.web.title || c.web.uri)) || '')
+              .filter(Boolean)
+              .slice(0, 4);
+          }
+        }
+        const text = cand0 && cand0.content && cand0.content.parts
+          ? cand0.content.parts.filter(p => p && !p.thought && p.text).map(p => p.text).join('\n').trim()
           : '';
         if (text) {
           __pgCachedWorkingModel = m;
@@ -41596,9 +41768,14 @@ ${closingNote}
     </span>
   </div>
   <div class="acad-prog-bar" id="acad-prog-bar">
-    <span id="acad-prog-text">Scanning syllabus...</span>
+    <div class="acad-prog-top">
+      <div class="acad-prog-label-wrap">
+        <span class="acad-prog-dot" aria-hidden="true"></span>
+        <span id="acad-prog-text">Scanning syllabus...</span>
+      </div>
+      <span id="acad-prog-pct">0%</span>
+    </div>
     <div class="acad-prog-track"><div class="acad-prog-fill" id="acad-prog-fill"></div></div>
-    <span id="acad-prog-pct">0%</span>
   </div>
   <div class="acad-unit-tabs" id="acad-unit-tabs"></div>
   <div class="acad-body" id="acad-body"></div>
@@ -41974,13 +42151,30 @@ ${closingNote}
     });
   });
 
+  let _progCreepTimer = null;
+  let _progCurrentPct = 0;
   function setProg(on, txt, pct) {
     if (!progBar) return;
+    if (_progCreepTimer) { clearInterval(_progCreepTimer); _progCreepTimer = null; }
     progBar.classList.toggle('active', !!on);
+    if (!on) { _progCurrentPct = 0; return; }
     if (progText && txt) progText.textContent = txt;
-    const p = Math.max(4, Math.min(100, Math.round(pct || 0)));
-    if (progFill) progFill.style.width = `${p}%`;
-    if (progPct) progPct.textContent = `${p}%`;
+    const target = Math.max(6, Math.min(100, Math.round(pct || 0)));
+    _progCurrentPct = Math.max(target, _progCurrentPct > target && target < 25 ? target : target);
+    if (progFill) progFill.style.width = `${_progCurrentPct}%`;
+    if (progPct) progPct.textContent = `${_progCurrentPct}%`;
+    const ceiling = Math.min(94, target + 24);
+    if (_progCurrentPct < ceiling) {
+      _progCreepTimer = setInterval(() => {
+        if (!progBar || !progBar.classList.contains('active') || _progCurrentPct >= ceiling) {
+          if (_progCreepTimer) { clearInterval(_progCreepTimer); _progCreepTimer = null; }
+          return;
+        }
+        _progCurrentPct += 1;
+        if (progFill) progFill.style.width = `${_progCurrentPct}%`;
+        if (progPct) progPct.textContent = `${_progCurrentPct}%`;
+      }, 420);
+    }
   }
 
   function clearPendingNewBadgesForBook(bookId) {
@@ -42017,13 +42211,14 @@ ${closingNote}
     if (subEl) subEl.textContent = `${d.university} · ${d.degree} ${d.semester}${d.paperCode ? ' · ' + d.paperCode : ''} · ${d.pattern}`;
     if (unitTabsEl) unitTabsEl.innerHTML = '<span style="font-size:0.74rem;color:var(--t-acad-ink);font-weight:700;">Select Units to Generate (Sweet-Spot Topper Notes):</span>';
 
+    const isUnverifiedDraft = d.scanMode === 'direct';
     const truthLabel = d.scanMode === 'photo'
-      ? '📷 Locked from Your Official Syllabus Photo/PDF'
+      ? '📷 Official Syllabus Photo/PDF Locked'
       : (d.scanMode === 'pasted'
-          ? '📋 Locked from Your Pasted Official Syllabus'
-          : (d.scanMode === 'direct'
-              ? '✨ Direct AI Syllabus Draft — Verify or ✎ Edit any unit below'
-              : `🌐 Live Web-Searched Syllabus${d.verifiedSource ? ' · ' + esc(d.verifiedSource.slice(0, 48)) : ''}`));
+          ? '📋 Official Pasted Syllabus Locked'
+          : (isUnverifiedDraft
+              ? '⚠️ AI Draft — Verify units'
+              : `🌐 Web-Verified${d.verifiedSource ? ' · ' + esc(d.verifiedSource.slice(0, 38)) : ''}`));
 
     const unitsHtml = (d.units || []).map((u, i) => `
       <div class="acad-preview-card" data-edit-card="${i}">
@@ -42040,9 +42235,9 @@ ${closingNote}
       </div>`).join('');
 
     bodyEl.innerHTML = `
-      <div class="acad-truth-banner">
-        <span>${truthLabel}</span>
-        <span style="font-weight:600;opacity:0.88;">Tap ✎ Edit on any unit to fix before generating</span>
+      <div class="acad-truth-banner${isUnverifiedDraft ? ' is-warn' : ''}">
+        <span class="acad-truth-text">${truthLabel}</span>
+        <button type="button" class="acad-truth-action" id="acad-reupload-syllabus-btn">${isUnverifiedDraft ? '📷 Upload PDF' : '↺ Rescan'}</button>
       </div>
       ${unitsHtml}
       <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:6px;">
@@ -42100,6 +42295,14 @@ ${closingNote}
       if (lastEdit) lastEdit.click();
     });
 
+    document.getElementById('acad-reupload-syllabus-btn')?.addEventListener('click', () => {
+      const openBtn = document.getElementById('topic-sniper-btn');
+      if (openBtn) openBtn.click();
+      const cat = document.getElementById('ts-category');
+      if (cat) { cat.value = 'Academic Semester Exam'; cat.dispatchEvent(new Event('change')); }
+      const fBtn = document.getElementById('ts-acad-file-btn');
+      if (fBtn) setTimeout(() => { fBtn.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 180);
+    });
     document.getElementById('acad-cancel-preview')?.addEventListener('click', () => {
       pendingScanDraft = null;
       renderActiveBook();
@@ -42658,92 +42861,149 @@ ${closingNote}
     if (bodyEl) bodyEl.innerHTML = `<div style="text-align:center;padding:48px 16px;color:var(--t-acad-ink);font-weight:700;">${uploadedFile ? 'Extracting exact Units & Topics from your Syllabus Photo/PDF...' : (useLiveWebSearch ? 'Searching official university syllabus on the live web...' : 'Locking exact Units & Topics from your pasted syllabus...')}</div>`;
 
     try {
-      const scanSys = `You are a Strict Indian University NEP-2020 / CBCS Academic Syllabus Forensic Auditor. Return ONLY strict JSON: {"verifiedSource":"Official web source or Uploaded/Pasted","units":[{"unitNo":1,"title":"Exact Unit Title","topics":["Exact Topic 1","Exact Topic 2","Exact Topic 3","Exact Topic 4"]}]}.
-CRITICAL ACCURACY LAWS:
-1. If an uploaded syllabus image/PDF or pasted syllabus text is provided, extract EVERY Unit number, Unit title, and topic 100% VERBATIM — zero invention, zero reordering.
-2. If NO syllabus text/file is provided, USE GOOGLE SEARCH FIRST to find the EXACT official syllabus for the specific University + Degree + Semester + Paper Code (for example, DDU Gorakhpur University SOC-501N, AKTU BP503T, etc.). NEVER substitute another university's generic syllabus or reorder thinkers/units!
-3. Cover all exact syllabus units (typically 4 to 5) with 4 to 6 crisp topics per unit. Zero markdown fences, ONLY strict JSON.`;
-      const scanUser = `University: ${university}\nDegree: ${degree}\nSemester: ${semester}\nSubject: ${subject}\nPaper Code: ${paperCode || 'Auto'}\nSpecific Focus: ${topicFilter || 'Full Semester Paper'}\n${uploadedFile ? 'OFFICIAL SYLLABUS FILE ATTACHED: Read the attached image/PDF word-for-word and lock exact Unit 1..N titles & topics.' : (pastedSyllabus ? 'OFFICIAL PASTED SYLLABUS (FOLLOW 100% STRICTLY):\n' + pastedSyllabus.slice(0, 6000) : 'SEARCH THE LIVE WEB for the exact official NEP-2020 / university syllabus of "' + university + '" "' + degree + '" "' + semester + '" "' + (paperCode || subject) + '" and return the EXACT unit sequence without guessing from other universities.')}`;
+      const scanSys = `You are a Strict Indian University NEP-2020 / CBCS / PCI Academic Syllabus Forensic Auditor. Return ONLY strict JSON: {"verifiedSource":"Official web source or Uploaded/Pasted","units":[{"unitNo":1,"title":"Exact Unit Title","topics":["Exact Topic 1","Exact Topic 2","Exact Topic 3","Exact Topic 4"]}]}.
+CRITICAL ZERO-TRUNCATION & ACCURACY LAWS:
+1. Extract EVERY SINGLE UNIT in the official syllabus (all 4, 5, 6, or 8 units — NEVER stop at 4 units when the official syllabus has 5 or more units!).
+2. NEVER mix units, thinkers, or topics from a different semester (e.g., Sem 2/3/4) or a different university!
+3. If an uploaded syllabus image/PDF or pasted syllabus text is provided, copy EVERY Unit number, Unit title, and topic 100% VERBATIM — zero invention, zero omission, zero reordering.
+4. Zero markdown fences, ONLY strict JSON.`;
+
+      const scanUser = uploadedFile
+        ? `Extract 100% VERBATIM EVERY SINGLE UNIT (Unit 1, 2, 3, 4, 5... — DO NOT stop at 4 units!) from this attached official syllabus document/image for:\nUniversity: ${university}\nDegree & Semester: ${degree} — ${semester}\nPaper Code: ${paperCode || 'N/A'}\nSubject: ${subject}\nDo NOT reorder units, omit any unit, or mix topics from another semester.`
+        : (pastedSyllabus
+            ? `Extract 100% VERBATIM EVERY SINGLE UNIT (Unit 1, 2, 3, 4, 5... — DO NOT stop at 4 units!) from this pasted official syllabus for:\nUniversity: ${university}\nDegree & Semester: ${degree} — ${semester}\nPaper Code: ${paperCode || 'N/A'}\nSubject: ${subject}\n\nOFFICIAL PASTED SYLLABUS:\n${pastedSyllabus.slice(0, 9000)}`
+            : `Search the official web for the EXACT syllabus of:\nUniversity: ${university}\nDegree & Semester: ${degree} — ${semester}\nPaper Code: ${paperCode || 'N/A'}\nSubject: ${subject}\nExam Pattern: ${pattern}\n\nList EVERY SINGLE UNIT (Unit 1, Unit 2, Unit 3, Unit 4, Unit 5 — all units present in the official syllabus, NEVER stopping at 4 if 5+ exist, and NEVER mixing units from another semester or another university). For each unit, write the exact Unit number, exact Unit title, and all exact sub-topics/thinkers.`);
+
       const extractUnitsBulletproof = (rawText) => {
-        const s = String(rawText || '').trim();
-        if (!s) return { units: [], verifiedSource: '' };
-        // 1. Try strict object JSON
-        try {
-          const obj = parseJsonSafe(s);
-          if (obj && Array.isArray(obj.units) && obj.units.length) {
-            return { units: obj.units, verifiedSource: obj.verifiedSource ? String(obj.verifiedSource) : '' };
-          }
-          if (Array.isArray(obj) && obj.length && obj[0] && (obj[0].title || obj[0].topics)) {
-            return { units: obj, verifiedSource: '' };
-          }
-        } catch (_) {}
-        // 2. Try bare JSON array extraction
-        try {
-          const a1 = s.indexOf('['), a2 = s.lastIndexOf(']');
-          if (a1 !== -1 && a2 > a1) {
-            const arr = JSON.parse(s.slice(a1, a2 + 1).replace(/,\s*([}\]])/g, '$1'));
-            if (Array.isArray(arr) && arr.length && arr[0] && (arr[0].title || arr[0].topics)) {
-              return { units: arr, verifiedSource: '' };
-            }
-          }
-        } catch (_) {}
-        // 3. Salvage Markdown / Plain-Text Grounded Syllabus ("Unit 1: ..." + bullets)
-        const lines = s.replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean);
-        const salvaged = [];
+        const clean = String(rawText || '').replace(/```json\s*/gi, '').replace(/```/g, '').trim();
+        const tryParseObj = (str) => {
+          try {
+            const p = JSON.parse(str);
+            if (Array.isArray(p) && p.length) return { units: p, verifiedSource: '' };
+            if (p && Array.isArray(p.units) && p.units.length) return { units: p.units, verifiedSource: p.verifiedSource || '' };
+          } catch (_) {}
+          return null;
+        };
+        let out = tryParseObj(clean);
+        if (!out) {
+          const i1 = clean.indexOf('{'), i2 = clean.lastIndexOf('}');
+          if (i1 !== -1 && i2 > i1) out = tryParseObj(clean.slice(i1, i2 + 1));
+        }
+        if (!out) {
+          const a1 = clean.indexOf('['), a2 = clean.lastIndexOf(']');
+          if (a1 !== -1 && a2 > a1) out = tryParseObj(clean.slice(a1, a2 + 1));
+        }
+        if (out && out.units.length) {
+          out.units = out.units
+            .map((u, idx) => ({
+              unitNo: Number(u && u.unitNo) || (idx + 1),
+              title: String((u && (u.title || u.name)) || `Unit ${idx + 1}`).replace(/^\s*unit\s*[\dIVX]+[\s:.-]*/i, '').trim() || `Unit ${idx + 1}`,
+              topics: Array.isArray(u && u.topics) ? u.topics.map(t => String(t || '').trim()).filter(Boolean) : []
+            }))
+            .filter(u => u.title);
+          return out;
+        }
+        // Prose / Markdown salvage (preserves ALL units: Unit 1, 2, 3, 4, 5, 6...)
+        const lines = clean.split(/\r?\n/);
+        const units = [];
         let cur = null;
-        for (const ln of lines) {
-          const um = ln.match(/^(?:[#*\-\s]*)?(?:Unit|Module|Block|Chapter)\s*[-–—:.]?\s*(\d+|[IVX]+)\s*[:\-–—.]\s*(.+)$/i);
-          if (um) {
-            if (cur) salvaged.push(cur);
-            const cleanTitle = um[2].replace(/\*\*/g, '').replace(/\[\d+\]/g, '').trim();
-            cur = { unitNo: salvaged.length + 1, title: cleanTitle || ('Unit ' + (salvaged.length + 1)), topics: [] };
-          } else if (cur && (/^[-*•·\d.)]/.test(ln) || ln.length < 110)) {
-            const tp = ln.replace(/^[-*•·]+\s*/, '').replace(/^\d+[.)]\s*/, '').replace(/\*\*/g, '').replace(/\[\d+\]/g, '').trim();
-            if (tp.length >= 3 && tp.length <= 140 && !/^verifiedSource|^```|^\{|^\}/i.test(tp)) {
-              cur.topics.push(tp);
-            }
+        let vSrc = '';
+        for (const rawLine of lines) {
+          const line = rawLine.replace(/\[\d+\]/g, '').trim();
+          if (!line) continue;
+          const srcM = line.match(/^SOURCE\s*:\s*(.+)$/i);
+          if (srcM) { vSrc = srcM[1].trim(); continue; }
+          const uM = line.match(/^(?:#{1,4}\s*)?(?:\*\*|__)?(?:Unit|Module|Chapter)\s*([IVX\d]+)\s*[:.\-–—]?\s*(.+?)(?:\*\*|__)?$/i);
+          if (uM) {
+            cur = { unitNo: units.length + 1, title: uM[2].replace(/\*\*|__/g, '').trim() || `Unit ${units.length + 1}`, topics: [] };
+            units.push(cur);
+            continue;
+          }
+          if (cur) {
+            const tClean = line.replace(/^[-*•\d.)]+\s*/, '').replace(/\*\*|__/g, '').trim();
+            if (tClean && tClean.length > 2 && tClean.length < 180) cur.topics.push(tClean);
           }
         }
-        if (cur) salvaged.push(cur);
-        const validSalvaged = salvaged.filter(u => u.title).map((u, idx) => ({
-          unitNo: idx + 1,
-          title: u.title,
-          topics: u.topics.length ? u.topics.slice(0, 8) : [u.title]
-        }));
-        return { units: validSalvaged, verifiedSource: '' };
+        return { units, verifiedSource: vSrc };
       };
 
       const scanParts = uploadedFile ? [{ inlineData: { mimeType: uploadedFile.mimeType, data: uploadedFile.base64 } }, { text: scanUser }] : [{ text: scanUser }];
       let extracted = { units: [], verifiedSource: '' };
       let pass1Raw = '';
       let finalScanMode = scanMode;
+      let pass1UsedWeb = false;
+      let pass1WebSources = [];
 
-      // PASS 1: Primary scan (Live Web Search Grounding when no file/paste, or Multimodal/Pasted)
-      try {
-        pass1Raw = await api.callText(scanParts, scanSys, [], { temperature: 0.15, maxOutputTokens: 4096, thinkingLevel: 'medium', googleSearch: useLiveWebSearch });
-        extracted = extractUnitsBulletproof(pass1Raw);
-      } catch (e1) {
-        if (String(e1 && e1.message) === 'NO_API_KEY') throw e1;
-        pass1Raw = '';
-      }
+      // PASS 1: When searching live web, let Google Search run UNRESTRICTED (no strict-JSON constraint that cripples search!)
+      if (useLiveWebSearch) {
+        const webResearchSys = `You are an Indian University Official Syllabus Researcher with live Google Search.
+Search Google thoroughly for the exact official university syllabus PDF or webpage matching the exact University, Degree, Semester, Paper Code, and Subject.
+CRITICAL RULES:
+- List EVERY SINGLE UNIT present in the official syllabus (if it has 5 units, output ALL 5 units; if 6, output ALL 6 — NEVER drop Unit 5 or truncate!).
+- Strictly keep ONLY units belonging to the requested Semester and Paper Code — NEVER mix topics from another semester or another university.
+- Format cleanly as:
+SOURCE: <official webpage/PDF name or URL>
+Unit 1: <Exact Official Unit Title>
+- <Exact Topic 1>
+- <Exact Topic 2>
+(continue through the final unit)`;
+        try {
+          pass1Raw = await api.callText(scanParts, webResearchSys, [], { temperature: 0.1, maxOutputTokens: 6144, thinkingLevel: 'medium', googleSearch: true });
+          pass1UsedWeb = !!window.__titanLastCallUsedSearch;
+          pass1WebSources = Array.isArray(window.__titanLastSearchSources) ? window.__titanLastSearchSources.slice(0, 3) : [];
+        } catch (e1) {
+          if (String(e1 && e1.message) === 'NO_API_KEY') throw e1;
+          pass1Raw = '';
+        }
 
-      // PASS 2: If Pass 1 returned grounded prose without valid units, structure that exact prose; else run clean direct scan
-      if (!extracted.units.length) {
-        setProg(true, 'Structuring exact university units...', 62);
-        if (pass1Raw && pass1Raw.length > 50) {
+        if (pass1Raw && pass1Raw.length > 60) {
+          setProg(true, pass1UsedWeb ? 'Locking all web-verified university units...' : 'Structuring exact university units...', 62);
+          try {
+            const structRaw = await api.callText(
+              [{ text: `Convert this researched syllabus into STRICT JSON {"verifiedSource":"${(pass1WebSources[0] || '').replace(/"/g, '')}","units":[{"unitNo":1,"title":"...","topics":["..."]}]}. CRITICAL: Preserve EVERY SINGLE UNIT (if 5 or 6 units are present, output ALL 5 or 6 — NEVER drop the last unit or merge units!):\n\n${pass1Raw.slice(0, 8500)}` }],
+              'Return ONLY valid JSON with keys "verifiedSource" and "units". Preserve 100% of units and topics. Zero markdown fences.',
+              [],
+              { temperature: 0.08, maxOutputTokens: 6144, googleSearch: false }
+            );
+            extracted = extractUnitsBulletproof(structRaw);
+          } catch (e2) {
+            extracted = extractUnitsBulletproof(pass1Raw);
+          }
+          if (!extracted.units.length) extracted = extractUnitsBulletproof(pass1Raw);
+          if (pass1UsedWeb) {
+            finalScanMode = 'web_grounded';
+            if (!extracted.verifiedSource && pass1WebSources[0]) extracted.verifiedSource = pass1WebSources[0];
+          } else {
+            finalScanMode = 'direct';
+          }
+        }
+      } else {
+        // Photo/PDF or Pasted Official Syllabus: direct verbatim extraction
+        try {
+          pass1Raw = await api.callText(scanParts, scanSys, [], { temperature: 0.1, maxOutputTokens: 6144, thinkingLevel: 'medium', googleSearch: false });
+          extracted = extractUnitsBulletproof(pass1Raw);
+        } catch (e1) {
+          if (String(e1 && e1.message) === 'NO_API_KEY') throw e1;
+          pass1Raw = '';
+        }
+        if (!extracted.units.length && pass1Raw && pass1Raw.length > 50) {
+          setProg(true, 'Locking all official syllabus units...', 62);
           const structRaw = await api.callText(
-            [{ text: `Convert this university syllabus text into STRICT JSON {"verifiedSource":"Web Grounded","units":[{"unitNo":1,"title":"...","topics":["..."]}]} without losing any unit or thinker:\n\n${pass1Raw.slice(0, 6500)}` }],
-            'Return ONLY valid minified JSON with key "units". No markdown fences, no commentary.',
+            [{ text: `Convert this official syllabus into STRICT JSON {"verifiedSource":"Official Uploaded/Pasted","units":[{"unitNo":1,"title":"...","topics":["..."]}]}. Preserve EVERY SINGLE UNIT (do not drop Unit 5 or any unit!):\n\n${pass1Raw.slice(0, 8500)}` }],
+            'Return ONLY valid JSON with key "units". No markdown fences.',
             [],
-            { temperature: 0.1, maxOutputTokens: 4096, googleSearch: false }
+            { temperature: 0.08, maxOutputTokens: 6144, googleSearch: false }
           );
           extracted = extractUnitsBulletproof(structRaw);
         }
-        if (!extracted.units.length) {
-          finalScanMode = uploadedFile ? 'photo' : (pastedSyllabus ? 'pasted' : 'direct');
-          const fallbackRaw = await api.callText(scanParts, scanSys, [], { temperature: 0.2, maxOutputTokens: 4096, googleSearch: false });
-          extracted = extractUnitsBulletproof(fallbackRaw);
-        }
+      }
+
+      // Final Fallback if still empty
+      if (!extracted.units.length) {
+        setProg(true, 'Building complete syllabus draft...', 72);
+        finalScanMode = uploadedFile ? 'photo' : (pastedSyllabus ? 'pasted' : 'direct');
+        const fallbackRaw = await api.callText(scanParts, scanSys, [], { temperature: 0.15, maxOutputTokens: 6144, googleSearch: false });
+        extracted = extractUnitsBulletproof(fallbackRaw);
       }
 
       const units = extracted.units;
