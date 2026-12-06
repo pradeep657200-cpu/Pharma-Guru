@@ -8849,6 +8849,7 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
           <button type="button" class="ctrl-btn" id="btn-open-voice" title="Titan Guru — Live Interactive Voice Tutor Settings">🎙️ Titan Guru</button>
           <button type="button" class="ctrl-btn" id="btn-start-voice-quiz" title="Hands-Free Voice Quiz Mode — Reads Q &amp; Options, Confirms &amp; Locks by Voice, Auto-Advances Batch">🎯 Voice Quiz</button>
           <button type="button" class="ctrl-btn btn-success" id="btn-export-html" title="Download standalone HTML file with current chapter baked in for sharing">📦 Share HTML</button>
+          <button type="button" class="ctrl-btn" id="btn-open-backup-vault" title="1-Tap Full Backup & Restore of all Progress, Mistake DNA, Podcast History & Notes (.json)">🛡️ Backup</button>
         </div>
         <div class="ctrl-row-utility">
           <div class="ctrl-toggles-row">
@@ -30686,6 +30687,305 @@ body.theme-night .pm-chat-pod-btn {
   background: rgba(245, 158, 11, 0.18);
   color: #FDE68A;
 }
+/* === DIRECT FULL WAV STUDIO DOWNLOAD (2026+ GLASSMORPHIC) === */
+.pm-ready-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+.pm-direct-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 260px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.16));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #D1FAE5;
+  font-size: 0.80rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.pm-direct-dl-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(52, 211, 153, 0.72);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(6, 182, 212, 0.24));
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+.pm-direct-dl-btn:active { transform: scale(0.97); }
+.pm-direct-dl-btn.is-busy {
+  border-color: rgba(251, 191, 36, 0.58);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.20), rgba(16, 185, 129, 0.16));
+  color: #FEF3C7;
+}
+.pm-direct-dl-panel {
+  width: 100%;
+  max-width: 290px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+.pm-direct-dl-panel.hidden { display: none !important; }
+.pm-direct-dl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.70rem;
+  font-weight: 700;
+  color: #E2E8F0;
+}
+.pm-direct-dl-pct {
+  color: #34D399;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.pm-direct-dl-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+.pm-direct-dl-fill {
+  height: 100%;
+  width: 4%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10B981, #06B6D4, #34D399);
+  background-size: 200% 100%;
+  animation: pmDlShimmer 2s linear infinite;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes pmDlShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.pm-direct-dl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.65rem;
+  color: rgba(203, 213, 225, 0.75);
+}
+.pm-direct-dl-stop {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  background: rgba(239, 68, 68, 0.14);
+  color: #FCA5A5;
+  font-size: 0.64rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pm-direct-dl-stop:hover { background: rgba(239, 68, 68, 0.28); }
+.pm-tl-right-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pm-direct-dl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.40);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.14));
+  color: #A7F3D0;
+  font-size: 0.64rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+}
+.pm-direct-dl-chip:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(6, 182, 212, 0.24));
+  border-color: rgba(52, 211, 153, 0.70);
+}
+.pm-direct-dl-chip:active { transform: scale(0.95); }
+.pm-direct-dl-chip.is-busy {
+  border-color: rgba(251, 191, 36, 0.60);
+  background: rgba(245, 158, 11, 0.20);
+  color: #FDE68A;
+}
+/* === UNIQUE HOME-SCREEN CONTINUE LISTENING FLOATING GLASS DOCK === */
+.pm-continue-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom, 14px));
+  transform: translateX(-50%) translateY(0);
+  width: calc(100% - 20px);
+  max-width: 420px;
+  z-index: 9400;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px 9px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.90), rgba(30, 27, 75, 0.88));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.52), 0 0 0 1px rgba(52, 211, 153, 0.14) inset, inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #F8FAFC;
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+}
+.pm-continue-dock.hidden { display: none !important; }
+.pm-cd-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.5px;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(16, 185, 129, 0.22));
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  padding-bottom: 6px;
+  box-sizing: border-box;
+}
+.pm-cd-eq span {
+  width: 3px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #34D399, #A78BFA);
+  animation: pmCdBounce 1.15s ease-in-out infinite;
+}
+.pm-cd-eq span:nth-child(1) { height: 7px; animation-delay: 0s; }
+.pm-cd-eq span:nth-child(2) { height: 13px; animation-delay: 0.18s; }
+.pm-cd-eq span:nth-child(3) { height: 9px; animation-delay: 0.36s; }
+@keyframes pmCdBounce {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.78; }
+  50% { transform: scaleY(1.15); opacity: 1; }
+}
+.pm-cd-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pm-cd-kicker { font-size: 0.60rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: #6EE7B7; line-height: 1.1; }
+.pm-cd-title { font-size: 0.77rem; font-weight: 800; color: #F8FAFC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.pm-cd-sub { font-size: 0.64rem; color: rgba(203, 213, 225, 0.80); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+.pm-cd-bar { width: 100%; height: 3px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; margin-top: 2px; }
+.pm-cd-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10B981, #8B5CF6); transition: width 0.3s ease; }
+.pm-cd-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.pm-cd-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  transition: transform 0.14s ease, filter 0.16s ease;
+}
+.pm-cd-resume:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.pm-cd-resume:active { transform: scale(0.95); }
+.pm-cd-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.12);
+  color: #CBD5E1;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.pm-cd-close:hover { background: rgba(239, 68, 68, 0.24); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.45); }
+/* === 1-TAP FULL BACKUP & RESTORE VAULT MODAL === */
+.titan-bk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  box-sizing: border-box;
+}
+.titan-bk-overlay.hidden { display: none !important; }
+.titan-bk-card {
+  width: 100%;
+  max-width: 410px;
+  border-radius: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.96));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  padding: 18px;
+  color: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+}
+.titan-bk-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.titan-bk-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.titan-bk-icon {
+  width: 36px; height: 36px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.24));
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0;
+}
+.titan-bk-title { font-size: 0.96rem; font-weight: 800; color: #F8FAFC; line-height: 1.2; }
+.titan-bk-sub { font-size: 0.72rem; color: rgba(203, 213, 225, 0.76); margin-top: 2px; }
+.titan-bk-close {
+  width: 30px; height: 30px; border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(148, 163, 184, 0.12);
+  color: #E2E8F0; font-size: 0.85rem; font-weight: 800; cursor: pointer;
+}
+.titan-bk-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.titan-bk-stat { padding: 9px 8px; border-radius: 12px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.18); text-align: center; }
+.titan-bk-stat-val { font-size: 0.96rem; font-weight: 800; color: #34D399; }
+.titan-bk-stat-lbl { font-size: 0.62rem; color: rgba(203, 213, 225, 0.75); margin-top: 2px; }
+.titan-bk-actions { display: flex; flex-direction: column; gap: 9px; }
+.titan-bk-btn {
+  width: 100%; padding: 11px 14px; border-radius: 14px; font-size: 0.82rem; font-weight: 800;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: transform 0.14s ease, filter 0.16s ease; box-sizing: border-box;
+}
+.titan-bk-btn.primary { border: 1px solid rgba(52, 211, 153, 0.55); background: linear-gradient(135deg, #10B981, #0EA5E9); color: #FFFFFF; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28); }
+.titan-bk-btn.secondary { border: 1px solid rgba(167, 139, 250, 0.45); background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(59, 130, 246, 0.18)); color: #EDE9FE; }
+.titan-bk-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.titan-bk-btn:active { transform: scale(0.98); }
+.titan-bk-confirm { padding: 11px 12px; border-radius: 14px; border: 1px solid rgba(251, 191, 36, 0.45); background: rgba(245, 158, 11, 0.12); display: flex; flex-direction: column; gap: 8px; font-size: 0.75rem; color: #FEF3C7; }
+.titan-bk-confirm.hidden { display: none !important; }
+.titan-bk-confirm-row { display: flex; gap: 8px; }
+.titan-bk-note { font-size: 0.67rem; color: rgba(148, 163, 184, 0.85); line-height: 1.4; text-align: center; }
+@media (max-width: 360px) {
+  .pm-continue-dock { padding: 8px 9px; gap: 8px; }
+  .pm-cd-resume { padding: 6px 10px; font-size: 0.69rem; }
+}
 @media (max-width: 420px) {
   .pm-scope-bar { gap: 4px; }
   .pm-scope-pill { padding: 4px 8px; font-size: 0.68rem; gap: 4px; }
@@ -31183,10 +31483,27 @@ body.theme-night .pm-chat-pod-btn {
         <span class="pm-ready-badge">✓ Studio Mastered &amp; Ready</span>
         <div style="font-weight:800;font-size:1.0rem;color:#F8FAFC;line-height:1.3;" id="pm-ready-play-title">Episode Ready</div>
         <div style="font-size:0.78rem;color:rgba(226,232,240,0.74);line-height:1.45;" id="pm-ready-play-sub">Guru &amp; Sona are ready · Tap Play to begin</div>
-        <button type="button" class="pm-play-big-btn" id="pm-btn-play-now">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          <span>Play Episode</span>
-        </button>
+        <div class="pm-ready-actions">
+          <button type="button" class="pm-play-big-btn" id="pm-btn-play-now">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>Play Episode</span>
+          </button>
+          <button type="button" class="pm-direct-dl-btn" id="pm-btn-direct-dl-ready" title="Render entire episode and download full 24kHz WAV without playing">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="pm-direct-dl-ready-lbl">Direct Full WAV Download</span>
+          </button>
+          <div class="pm-direct-dl-panel hidden" id="pm-direct-dl-panel" aria-live="polite">
+            <div class="pm-direct-dl-top">
+              <span id="pm-direct-dl-status">Preparing full audio...</span>
+              <span class="pm-direct-dl-pct" id="pm-direct-dl-pct">0%</span>
+            </div>
+            <div class="pm-direct-dl-track"><div class="pm-direct-dl-fill" id="pm-direct-dl-fill"></div></div>
+            <div class="pm-direct-dl-foot">
+              <span id="pm-direct-dl-sub">Auto-saving to Offline Vault</span>
+              <button type="button" class="pm-direct-dl-stop" id="pm-btn-direct-dl-cancel">Stop</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -31496,7 +31813,13 @@ body.theme-night .pm-chat-pod-btn {
                 <span class="pm-journey-dot" aria-hidden="true"></span>
                 <span class="pm-live-timer" id="pm-live-timer">00:00</span>
               </span>
-              <span class="pm-live-total" id="pm-live-total">0 / 0 Covered</span>
+              <span class="pm-tl-right-wrap">
+                <span class="pm-live-total" id="pm-live-total">0 / 0 Covered</span>
+                <button type="button" class="pm-direct-dl-chip" id="pm-btn-direct-dl-live" title="Render remaining parts &amp; download full episode WAV">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span id="pm-direct-dl-live-lbl">Full WAV</span>
+                </button>
+              </span>
             </div>
             <span class="pm-journey-rail" aria-hidden="true"><span class="pm-journey-fill" id="pm-live-journey-fill"></span></span>
           </div>
@@ -31655,6 +31978,16 @@ body.theme-night .pm-chat-pod-btn {
   const topicListEl = document.getElementById('pm-topic-list');
   const btnDownloadAudio = document.getElementById('pm-btn-download-audio');
   const btnDownloadAudioEnd = document.getElementById('pm-btn-download-audio-end');
+  const btnDirectDlReady = document.getElementById('pm-btn-direct-dl-ready');
+  const directDlReadyLbl = document.getElementById('pm-direct-dl-ready-lbl');
+  const directDlPanel = document.getElementById('pm-direct-dl-panel');
+  const directDlStatus = document.getElementById('pm-direct-dl-status');
+  const directDlPct = document.getElementById('pm-direct-dl-pct');
+  const directDlFill = document.getElementById('pm-direct-dl-fill');
+  const directDlSub = document.getElementById('pm-direct-dl-sub');
+  const btnDirectDlCancel = document.getElementById('pm-btn-direct-dl-cancel');
+  const btnDirectDlLive = document.getElementById('pm-btn-direct-dl-live');
+  const directDlLiveLbl = document.getElementById('pm-direct-dl-live-lbl');
   const dlLabelEl = document.getElementById('pm-dl-label');
   let selectedVaultPackId = '';
   let selectedVaultTopicKey = '';
@@ -33513,6 +33846,7 @@ Return STRICT JSON only.`;
     else hist.unshift(entry);
     hist.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     savePodcastHistory(hist);
+    if (typeof window.__pmRefreshContinueDock === 'function') window.__pmRefreshContinueDock();
   }
   function deletePodcastHistoryItem(id) {
     const hist = loadPodcastHistory().filter(x => x.id !== id);
@@ -33536,6 +33870,7 @@ Return STRICT JSON only.`;
     });
     pmVaultDeleteEpisode(id);
     renderHistoryPanel();
+    if (typeof window.__pmRefreshContinueDock === 'function') window.__pmRefreshContinueDock();
   }
   function setHistoryOpen(open) {
     const next = !!open;
@@ -34547,18 +34882,146 @@ Return STRICT JSON only.`;
         try { URL.revokeObjectURL(url); } catch (_) {}
       }, 4000);
 
-      const totalWavSec = Math.round(orderedBufs.reduce((acc, b) => acc + (b && b.duration ? b.duration : 0), 0) + Math.max(0, orderedBufs.length - 1) * 0.22);
+      const totalWavSec = Math.round(orderedPcm16.reduce((acc, arr) => acc + (arr ? arr.length / 24000 : 0), 0) + Math.max(0, orderedPcm16.length - 1) * 0.22);
       const durLbl = formatJourneyTime(totalWavSec * 1000);
-      const isFull = orderedBufs.length >= total;
+      const isFull = orderedPcm16.length >= total;
       if (typeof showToast === 'function') {
         showToast(isFull
           ? `Saved complete pure episode (${durLbl} WAV · doubts excluded)!`
-          : `Saved ${orderedBufs.length}/${total} played parts (${durLbl} WAV · 0 API · doubts excluded).`);
+          : `Saved ${orderedPcm16.length}/${total} ready parts (${durLbl} WAV · 0 API · doubts excluded).`);
       }
     } finally {
       isExportingEpisodeAudio = false;
       cancelAudioExportFlag = false;
       setDownloadBtnVisual(false, 'WAV');
+    }
+  }
+
+  let isDirectFullRendering = false;
+  let cancelDirectFullFlag = false;
+
+  function syncDirectDlUi(active, doneCount, totalCount, subText) {
+    const pct = totalCount > 0 ? Math.min(100, Math.round((doneCount / totalCount) * 100)) : 0;
+    if (btnDirectDlReady) btnDirectDlReady.classList.toggle('is-busy', !!active);
+    if (directDlReadyLbl) {
+      directDlReadyLbl.textContent = active ? `Rendering Full WAV (${doneCount}/${totalCount})...` : 'Direct Full WAV Download';
+    }
+    if (directDlPanel) directDlPanel.classList.toggle('hidden', !active);
+    if (directDlStatus) directDlStatus.textContent = active ? `Rendering Part ${Math.min(totalCount, doneCount + 1)} of ${totalCount}` : 'Ready';
+    if (directDlPct) directDlPct.textContent = `${pct}%`;
+    if (directDlFill) directDlFill.style.width = `${Math.max(4, pct)}%`;
+    if (directDlSub && subText) directDlSub.textContent = subText;
+    if (btnDirectDlLive) btnDirectDlLive.classList.toggle('is-busy', !!active);
+    if (directDlLiveLbl) {
+      directDlLiveLbl.textContent = active ? `${doneCount}/${totalCount} · Stop` : 'Full WAV';
+    }
+  }
+
+  async function renderAndDownloadFullEpisodeWav() {
+    if (isDirectFullRendering) {
+      cancelDirectFullFlag = true;
+      if (typeof showToast === 'function') showToast('Stopping full render — saving completed parts...');
+      return;
+    }
+    if (!masterSegments || !masterSegments.length) {
+      if (typeof showToast === 'function') showToast('Start the episode first so the script is ready.');
+      return;
+    }
+    const myGen = sessionGen;
+    const total = masterSegments.length;
+    const epKey = (activeCtx && activeCtx.memKey) ? activeCtx.memKey : '';
+    isDirectFullRendering = true;
+    cancelDirectFullFlag = false;
+    syncDirectDlUi(true, 0, total, 'Checking Offline Vault...');
+
+    const orderedPcm16 = [];
+    let quotaStopped = false;
+    try {
+      const vaultByIdx = new Map();
+      if (epKey) {
+        const savedRows = await pmVaultLoadEpisodeRecords(epKey);
+        savedRows.forEach(r => { if (r && r.pcm16) vaultByIdx.set(Number(r.segIdx), new Int16Array(r.pcm16)); });
+      }
+
+      for (let i = 0; i < total; i++) {
+        if (cancelDirectFullFlag || myGen !== sessionGen) break;
+        syncDirectDlUi(true, i, total, vaultByIdx.has(i) || episodeDecodedAudioMap.has(i) ? `Part ${i + 1} loaded from Vault (0 API)` : `Synthesizing Part ${i + 1}/${total} & saving to Vault...`);
+
+        const memBuf = episodeDecodedAudioMap.get(i) || null;
+        if (memBuf) {
+          orderedPcm16.push(resampleAudioBufferTo24kInt16(memBuf));
+          continue;
+        }
+        if (vaultByIdx.has(i)) {
+          orderedPcm16.push(vaultByIdx.get(i));
+          continue;
+        }
+
+        let buf = null;
+        for (let attempt = 0; attempt < 2 && !buf; attempt++) {
+          if (cancelDirectFullFlag || myGen !== sessionGen) break;
+          try {
+            const p = prefetchSegmentAudio(i, myGen, 0);
+            buf = p ? await p : null;
+          } catch (err) {
+            if (err && err.isDailyQuota) {
+              quotaStopped = true;
+              break;
+            }
+            if (attempt === 0 && !cancelDirectFullFlag && myGen === sessionGen) {
+              syncDirectDlUi(true, i, total, 'Rotating backup API key (RPM pause)...');
+              await new Promise(r => setTimeout(r, 2200));
+            }
+          }
+        }
+        if (buf) {
+          episodeDecodedAudioMap.set(i, buf);
+          orderedPcm16.push(resampleAudioBufferTo24kInt16(buf));
+        } else {
+          break;
+        }
+      }
+
+      if (!orderedPcm16.length) {
+        if (typeof showToast === 'function') {
+          showToast(quotaStopped
+            ? 'Free daily TTS quota reached — add a backup API key or retry after reset.'
+            : 'Could not render audio right now. Please check your API key.');
+        }
+        return;
+      }
+
+      syncDirectDlUi(true, orderedPcm16.length, total, 'Stitching 24kHz WAV file...');
+      const wavBlob = stitchPcm16ChunksToWavBlob(orderedPcm16, 0.22, 24000);
+      if (!wavBlob) return;
+      const rawTitle = (activeCtx && activeCtx.chapterTitle) ? activeCtx.chapterTitle : 'Pharma_Podcast';
+      const safeName = rawTitle.replace(/[^a-zA-Z0-9ऀ-ॿ]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'Pharma_Podcast';
+      const url = URL.createObjectURL(wavBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${safeName}_Full_Podcast.wav`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        try { document.body.removeChild(a); } catch (_) {}
+        try { URL.revokeObjectURL(url); } catch (_) {}
+      }, 4000);
+
+      const totalWavSec = Math.round(orderedPcm16.reduce((acc, arr) => acc + (arr ? arr.length / 24000 : 0), 0) + Math.max(0, orderedPcm16.length - 1) * 0.22);
+      const durLbl = formatJourneyTime(totalWavSec * 1000);
+      if (typeof showToast === 'function') {
+        if (orderedPcm16.length >= total) {
+          showToast(`Full Episode Downloaded (${durLbl} · ${total}/${total} parts saved to Vault)!`);
+        } else if (quotaStopped) {
+          showToast(`Quota limit hit — saved ${orderedPcm16.length}/${total} parts (${durLbl} WAV). Remaining parts will resume from Vault!`);
+        } else {
+          showToast(`Saved ${orderedPcm16.length}/${total} ready parts (${durLbl} WAV) to device & Vault.`);
+        }
+      }
+    } finally {
+      isDirectFullRendering = false;
+      cancelDirectFullFlag = false;
+      syncDirectDlUi(false, 0, total, '');
     }
   }
 
@@ -37560,7 +38023,39 @@ ${closingNote}
   });
   if (btnMic) btnMic.addEventListener('click', toggleMic);
   if (btnDownloadAudio) btnDownloadAudio.addEventListener('click', downloadCurrentEpisodeAudio);
-  if (btnDownloadAudioEnd) btnDownloadAudioEnd.addEventListener('click', downloadCurrentEpisodeAudio);
+  if (btnDownloadAudioEnd) btnDownloadAudioEnd.addEventListener('click', renderAndDownloadFullEpisodeWav);
+  if (btnDirectDlReady) btnDirectDlReady.addEventListener('click', renderAndDownloadFullEpisodeWav);
+  if (btnDirectDlLive) btnDirectDlLive.addEventListener('click', renderAndDownloadFullEpisodeWav);
+  if (btnDirectDlCancel) btnDirectDlCancel.addEventListener('click', () => { cancelDirectFullFlag = true; });
+  window.__pmGetLatestHistoryItem = function() {
+    const hist = loadPodcastHistory();
+    return (hist && hist.length && hist[0] && hist[0].ctxSnapshot) ? hist[0] : null;
+  };
+  window.__pmCheckVaultSegCount = function(epId) {
+    try { return pmVaultCountEpisodeSegments(epId); } catch (_) { return Promise.resolve(0); }
+  };
+  window.__pmResumeHistoryById = function(itemId) {
+    const hist = loadPodcastHistory();
+    const item = hist.find(x => x && x.id === itemId) || hist[0];
+    if (!item || !item.ctxSnapshot) return;
+    if (typeof openPodcastMehfil === 'function') openPodcastMehfil();
+    else if (modal) modal.classList.add('open');
+    if (typeof isMinimized !== 'undefined') isMinimized = false;
+    historyOpen = false;
+    if (historyPanelEl) historyPanelEl.classList.remove('open');
+    currentUniverseMode = 'doc';
+    customEpisodeCtx = item.ctxSnapshot;
+    activeCtx = item.ctxSnapshot;
+    episodeMem = loadEpisodeMemory(activeCtx);
+    if (item.completed) {
+      episodeMem.coveredIndices = [];
+      episodeMem.scriptCursor = 0;
+      episodeMem.elapsedMs = 0;
+      saveEpisodeMemory(activeCtx, episodeMem);
+    }
+    masterScript = [];
+    connectDualLiveSessions(0, false);
+  };
   const btnErrSaveWav = document.getElementById('pm-btn-err-save-wav');
   if (btnErrSaveWav) btnErrSaveWav.addEventListener('click', downloadCurrentEpisodeAudio);
   if (vaultTriggerEl && vaultDdEl) {
@@ -38879,6 +39374,279 @@ body.theme-night .tsl-ol-btn.done { color: #6ee7b7; }
         setProgress(false);
       }
       if (typeof renderPackSwitcherBar === 'function') renderPackSwitcherBar();
+    });
+  }
+})();
+</script>
+
+<!-- === HOME-SCREEN CONTINUE LISTENING FLOATING GLASS DOCK === -->
+<div class="pm-continue-dock hidden no-print" id="pm-continue-dock" role="region" aria-label="Continue Listening Podcast">
+  <div class="pm-cd-eq" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="pm-cd-meta">
+    <div class="pm-cd-kicker" id="pm-cd-kicker">Continue Listening</div>
+    <div class="pm-cd-title" id="pm-cd-title">Podcast Episode</div>
+    <div class="pm-cd-sub" id="pm-cd-sub">Tap Resume to jump back in</div>
+    <div class="pm-cd-bar"><div class="pm-cd-bar-fill" id="pm-cd-bar-fill" style="width:15%;"></div></div>
+  </div>
+  <div class="pm-cd-actions">
+    <button type="button" class="pm-cd-resume" id="pm-cd-btn-resume">▶ Resume</button>
+    <button type="button" class="pm-cd-close" id="pm-cd-btn-close" title="Hide for this session" aria-label="Dismiss Continue Listening">✕</button>
+  </div>
+</div>
+
+<!-- === 1-TAP FULL BACKUP & RESTORE VAULT MODAL === -->
+<div class="titan-bk-overlay hidden no-print" id="titan-backup-modal" role="dialog" aria-modal="true" aria-label="Full Backup and Restore Vault">
+  <div class="titan-bk-card">
+    <div class="titan-bk-head">
+      <div class="titan-bk-title-wrap">
+        <div class="titan-bk-icon" aria-hidden="true">🛡️</div>
+        <div>
+          <div class="titan-bk-title">1-Tap Backup &amp; Restore</div>
+          <div class="titan-bk-sub">Save or move all your Pharma Guru study data across devices</div>
+        </div>
+      </div>
+      <button type="button" class="titan-bk-close" id="titan-bk-close" aria-label="Close Backup Modal">✕</button>
+    </div>
+    <div class="titan-bk-stats">
+      <div class="titan-bk-stat"><div class="titan-bk-stat-val" id="titan-bk-stat-keys">0</div><div class="titan-bk-stat-lbl">Saved Items</div></div>
+      <div class="titan-bk-stat"><div class="titan-bk-stat-val" id="titan-bk-stat-pods">0</div><div class="titan-bk-stat-lbl">Podcasts</div></div>
+      <div class="titan-bk-stat"><div class="titan-bk-stat-val" id="titan-bk-stat-size">0 KB</div><div class="titan-bk-stat-lbl">Vault Size</div></div>
+    </div>
+    <div class="titan-bk-actions">
+      <button type="button" class="titan-bk-btn primary" id="titan-bk-btn-export">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Download Full Backup (.json)</span>
+      </button>
+      <button type="button" class="titan-bk-btn secondary" id="titan-bk-btn-import">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Restore from Backup (.json)</span>
+      </button>
+      <input type="file" id="titan-bk-file-input" accept=".json,application/json" style="display:none;" />
+    </div>
+    <div class="titan-bk-confirm hidden" id="titan-bk-confirm-box">
+      <div id="titan-bk-confirm-msg">Ready to restore backup?</div>
+      <div class="titan-bk-confirm-row">
+        <button type="button" class="titan-bk-btn primary" id="titan-bk-confirm-apply" style="padding:8px 10px;font-size:0.76rem;">Confirm Restore</button>
+        <button type="button" class="titan-bk-btn secondary" id="titan-bk-confirm-cancel" style="padding:8px 10px;font-size:0.76rem;">Cancel</button>
+      </div>
+    </div>
+    <div class="titan-bk-note">Includes Progress, Mistake DNA, Starred Questions, Saved Notes, Podcast History &amp; Scripts. API keys stay strictly private on your device.</div>
+  </div>
+</div>
+
+<script id="titan-foresight-engine">
+(function() {
+  const dock = document.getElementById('pm-continue-dock');
+  const cdKicker = document.getElementById('pm-cd-kicker');
+  const cdTitle = document.getElementById('pm-cd-title');
+  const cdSub = document.getElementById('pm-cd-sub');
+  const cdFill = document.getElementById('pm-cd-bar-fill');
+  const cdResume = document.getElementById('pm-cd-btn-resume');
+  const cdClose = document.getElementById('pm-cd-btn-close');
+  let activeDockItemId = '';
+
+  function isAnyFullscreenModalOpen() {
+    const pm1 = document.getElementById('podcast-mehfil-modal');
+    if (pm1 && pm1.classList.contains('open')) return true;
+    const pm2 = document.getElementById('podcast-modal');
+    if (pm2 && pm2.classList.contains('open')) return true;
+    const bk = document.getElementById('titan-backup-modal');
+    if (bk && !bk.classList.contains('hidden')) return true;
+    return false;
+  }
+
+  window.__pmRefreshContinueDock = function() {
+    if (!dock) return;
+    try {
+      if (sessionStorage.getItem('pm_pharma_continue_dismissed') === '1') {
+        dock.classList.add('hidden');
+        return;
+      }
+    } catch (_) {}
+    if (isAnyFullscreenModalOpen()) {
+      dock.classList.add('hidden');
+      return;
+    }
+    const item = (typeof window.__pmGetLatestHistoryItem === 'function') ? window.__pmGetLatestHistoryItem() : null;
+    if (!item || !item.id) {
+      dock.classList.add('hidden');
+      return;
+    }
+    activeDockItemId = item.id;
+    const total = Math.max(1, Number(item.count || 0));
+    const done = Math.min(total, Number(item.doneCount || 0));
+    const pct = item.completed ? 100 : Math.max(8, Math.round((done / total) * 100));
+    if (cdKicker) cdKicker.textContent = item.completed ? 'Ready to Replay' : 'Continue Listening';
+    if (cdTitle) cdTitle.textContent = item.title || 'Podcast Episode';
+    if (cdSub) cdSub.textContent = item.completed ? 'Completed · Tap to replay' : `${done}/${total} Covered`;
+    if (cdFill) cdFill.style.width = `${pct}%`;
+    if (cdResume) cdResume.textContent = item.completed ? '↺ Replay' : '▶ Resume';
+    dock.classList.remove('hidden');
+
+    if (typeof window.__pmCheckVaultSegCount === 'function') {
+      window.__pmCheckVaultSegCount(item.id).then((cnt) => {
+        if (cnt > 0 && cdSub && activeDockItemId === item.id && !cdSub.textContent.includes('0 API')) {
+          cdSub.textContent += ' · Offline Ready (0 API)';
+        }
+      }).catch(() => {});
+    }
+  };
+
+  if (cdResume) {
+    cdResume.addEventListener('click', () => {
+      dock.classList.add('hidden');
+      if (typeof window.__pmResumeHistoryById === 'function') window.__pmResumeHistoryById(activeDockItemId);
+    });
+  }
+  if (cdClose) {
+    cdClose.addEventListener('click', () => {
+      try { sessionStorage.setItem('pm_pharma_continue_dismissed', '1'); } catch (_) {}
+      dock.classList.add('hidden');
+    });
+  }
+
+  ['podcast-mehfil-modal', 'podcast-modal'].forEach((mid) => {
+    const el = document.getElementById(mid);
+    if (el && typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => { window.__pmRefreshContinueDock(); }).observe(el, { attributes: true, attributeFilter: ['class'] });
+    }
+  });
+  setTimeout(() => { window.__pmRefreshContinueDock(); }, 600);
+
+  // === 1-TAP FULL BACKUP & RESTORE VAULT (PHARMA GURU) ===
+  const bkModal = document.getElementById('titan-backup-modal');
+  const bkOpenBtn = document.getElementById('btn-open-backup-vault');
+  const bkCloseBtn = document.getElementById('titan-bk-close');
+  const bkExportBtn = document.getElementById('titan-bk-btn-export');
+  const bkImportBtn = document.getElementById('titan-bk-btn-import');
+  const bkFileInput = document.getElementById('titan-bk-file-input');
+  const bkConfirmBox = document.getElementById('titan-bk-confirm-box');
+  const bkConfirmMsg = document.getElementById('titan-bk-confirm-msg');
+  const bkConfirmApply = document.getElementById('titan-bk-confirm-apply');
+  const bkConfirmCancel = document.getElementById('titan-bk-confirm-cancel');
+  const bkStatKeys = document.getElementById('titan-bk-stat-keys');
+  const bkStatPods = document.getElementById('titan-bk-stat-pods');
+  const bkStatSize = document.getElementById('titan-bk-stat-size');
+  let pendingRestoreData = null;
+
+  function isSecretKey(k) {
+    return /(?:api[_-]?key|gemini[_-]?key|key[_-]?pool|secret|token|password)/i.test(String(k || ''));
+  }
+
+  function collectBackupEntries() {
+    const entries = {};
+    let totalBytes = 0;
+    let podCount = 0;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || isSecretKey(k)) continue;
+        const v = localStorage.getItem(k);
+        if (typeof v !== 'string') continue;
+        entries[k] = v;
+        totalBytes += (k.length + v.length) * 2;
+        if (k.includes('podcast_history') || k.includes('pm_hist')) {
+          try { const a = JSON.parse(v); if (Array.isArray(a)) podCount = Math.max(podCount, a.length); } catch (_) {}
+        }
+      }
+    } catch (_) {}
+    return { entries, keyCount: Object.keys(entries).length, podCount, kb: Math.max(1, Math.round(totalBytes / 1024)) };
+  }
+
+  function refreshBackupStats() {
+    const s = collectBackupEntries();
+    if (bkStatKeys) bkStatKeys.textContent = String(s.keyCount);
+    if (bkStatPods) bkStatPods.textContent = String(s.podCount);
+    if (bkStatSize) bkStatSize.textContent = `${s.kb} KB`;
+  }
+
+  function openBackupModal() {
+    if (!bkModal) return;
+    pendingRestoreData = null;
+    if (bkConfirmBox) bkConfirmBox.classList.add('hidden');
+    refreshBackupStats();
+    bkModal.classList.remove('hidden');
+    window.__pmRefreshContinueDock();
+  }
+  function closeBackupModal() {
+    if (!bkModal) return;
+    bkModal.classList.add('hidden');
+    pendingRestoreData = null;
+    window.__pmRefreshContinueDock();
+  }
+
+  if (bkOpenBtn) bkOpenBtn.addEventListener('click', openBackupModal);
+  if (bkCloseBtn) bkCloseBtn.addEventListener('click', closeBackupModal);
+  if (bkModal) bkModal.addEventListener('click', (e) => { if (e.target === bkModal) closeBackupModal(); });
+
+  if (bkExportBtn) {
+    bkExportBtn.addEventListener('click', () => {
+      const snap = collectBackupEntries();
+      const payload = {
+        __titanBackupV1: true,
+        appScope: 'pharma',
+        exportedAt: new Date().toISOString(),
+        keyCount: snap.keyCount,
+        data: snap.entries
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const d = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `Pharma_Guru_Backup_${d}.json`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (_) {} }, 3000);
+      if (typeof showToast === 'function') showToast(`Backup downloaded (${snap.keyCount} items · ${snap.kb} KB)!`);
+    });
+  }
+
+  if (bkImportBtn && bkFileInput) {
+    bkImportBtn.addEventListener('click', () => { bkFileInput.value = ''; bkFileInput.click(); });
+    bkFileInput.addEventListener('change', (ev) => {
+      const f = ev.target && ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          if (!parsed || !parsed.__titanBackupV1 || !parsed.data || typeof parsed.data !== 'object') {
+            if (typeof showToast === 'function') showToast('Invalid backup file format.');
+            return;
+          }
+          const keys = Object.keys(parsed.data).filter(k => !isSecretKey(k));
+          pendingRestoreData = parsed.data;
+          const dt = parsed.exportedAt ? String(parsed.exportedAt).slice(0, 10) : 'Unknown date';
+          if (bkConfirmMsg) bkConfirmMsg.textContent = `Found ${keys.length} saved items from ${dt}. Restore now?`;
+          if (bkConfirmBox) bkConfirmBox.classList.remove('hidden');
+        } catch (_) {
+          if (typeof showToast === 'function') showToast('Could not read backup JSON file.');
+        }
+      };
+      reader.readAsText(f);
+    });
+  }
+
+  if (bkConfirmCancel) {
+    bkConfirmCancel.addEventListener('click', () => {
+      pendingRestoreData = null;
+      if (bkConfirmBox) bkConfirmBox.classList.add('hidden');
+    });
+  }
+  if (bkConfirmApply) {
+    bkConfirmApply.addEventListener('click', () => {
+      if (!pendingRestoreData) return;
+      let count = 0;
+      Object.keys(pendingRestoreData).forEach((k) => {
+        if (isSecretKey(k)) return;
+        try {
+          localStorage.setItem(k, String(pendingRestoreData[k]));
+          count++;
+        } catch (_) {}
+      });
+      if (typeof showToast === 'function') showToast(`Restored ${count} items! Refreshing...`);
+      setTimeout(() => { try { location.reload(); } catch (_) {} }, 650);
     });
   }
 })();
