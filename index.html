@@ -24744,7 +24744,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       openVoiceModal();
       throw new Error('NO_API_KEY');
     }
-    const baseModels = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash'];
+    const wantSearchGlobal = !!(genOpts && genOpts.googleSearch);
+    const baseModels = wantSearchGlobal
+      ? ['gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-carbon', 'gemini-3.8-flash', 'gemini-3.6-flash']
+      : ['gemini-4-hydrogen', 'gemini-4-neon', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash'];
     const models = await pgGetRankedModels(cleanKey, baseModels);
 
     const contents = [];
@@ -24805,10 +24808,15 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
             resp = respKeepSearch;
           }
         }
-        // Retry 2: ONLY if google_search itself is unsupported on this model/tier, fall back without tools
+        // Retry 2: If google_search failed on THIS model and more models remain, try the NEXT model with google_search first!
+        // Only drop google_search on the very last model in the list.
         if (!resp.ok && wantSearch && resp.status !== 401 && resp.status !== 429) {
           const peekErr2 = await pgParseApiError(resp.clone());
           if (!/API_KEY_INVALID|API key not valid/i.test(peekErr2)) {
+            if (i < models.length - 1) {
+              lastErr = peekErr2;
+              continue;
+            }
             activeSearchUsed = false;
             resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
               method: 'POST',
@@ -42217,7 +42225,7 @@ ${closingNote}
       : (d.scanMode === 'pasted'
           ? '📋 Official Pasted Syllabus Locked'
           : (isUnverifiedDraft
-              ? '⚠️ AI Draft — Verify units'
+              ? '⚠️ Exact PDF not on web — Upload syllabus'
               : `🌐 Web-Verified${d.verifiedSource ? ' · ' + esc(d.verifiedSource.slice(0, 38)) : ''}`));
 
     const unitsHtml = (d.units || []).map((u, i) => `
@@ -42936,14 +42944,16 @@ CRITICAL ZERO-TRUNCATION & ACCURACY LAWS:
 
       // PASS 1: When searching live web, let Google Search run UNRESTRICTED (no strict-JSON constraint that cripples search!)
       if (useLiveWebSearch) {
-        const webResearchSys = `You are an Indian University Official Syllabus Researcher with live Google Search.
-Search Google thoroughly for the exact official university syllabus PDF or webpage matching the exact University, Degree, Semester, Paper Code, and Subject.
-CRITICAL RULES:
-- List EVERY SINGLE UNIT present in the official syllabus (if it has 5 units, output ALL 5 units; if 6, output ALL 6 — NEVER drop Unit 5 or truncate!).
-- Strictly keep ONLY units belonging to the requested Semester and Paper Code — NEVER mix topics from another semester or another university.
-- Format cleanly as:
-SOURCE: <official webpage/PDF name or URL>
-Unit 1: <Exact Official Unit Title>
+        const webResearchSys = `You are an Indian University Official Syllabus Forensic Auditor with live Google Search.
+Search Google thoroughly for the EXACT unit-by-unit official syllabus matching the requested University, Degree, Semester, Paper Code, and Subject.
+CRITICAL ZERO-BLUFF RULES:
+1. Check whether your Google Search results ACTUALLY contain the unit-by-unit breakdown for THIS exact University + Paper Code (not merely the paper title or another paper/semester).
+2. On line 1, output strictly: EXACT_UNITS_FOUND: YES  (ONLY if the exact official unit list was genuinely found in search results) OR  EXACT_UNITS_FOUND: NO  (if search only returned course title/brochure/other semester).
+3. List EVERY SINGLE UNIT (if 5 units exist, output ALL 5; if 6, output ALL 6 — NEVER stop at 4 units and NEVER mix topics from another semester!).
+4. Format cleanly as:
+EXACT_UNITS_FOUND: YES or NO
+SOURCE: <exact webpage/PDF title or domain>
+Unit 1: <Exact Unit Title>
 - <Exact Topic 1>
 - <Exact Topic 2>
 (continue through the final unit)`;
@@ -42970,7 +42980,8 @@ Unit 1: <Exact Official Unit Title>
             extracted = extractUnitsBulletproof(pass1Raw);
           }
           if (!extracted.units.length) extracted = extractUnitsBulletproof(pass1Raw);
-          if (pass1UsedWeb) {
+          const exactFlagNo = /EXACT_UNITS_FOUND\s*:\s*NO/i.test(pass1Raw);
+          if (pass1UsedWeb && !exactFlagNo) {
             finalScanMode = 'web_grounded';
             if (!extracted.verifiedSource && pass1WebSources[0]) extracted.verifiedSource = pass1WebSources[0];
           } else {
