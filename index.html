@@ -40679,10 +40679,16 @@ body.theme-night .acad-unlock-victory-txt { color: #6EE7B7; }
 
 
 /* === MASTER TOPBAR ALWAYS VISIBLE IN ACADEMIC + CRISP SOUND OFF CONTRAST === */
-body.titan-univ-academic #titan-master-topbar {
+body.titan-univ-academic:not([data-universe="pdf"]):not([data-universe="chat"]) #titan-master-topbar {
   display: flex !important;
   visibility: visible !important;
   opacity: 1 !important;
+}
+body[data-universe="pdf"] #titan-academic-home,
+body[data-universe="chat"] #titan-academic-home,
+body[data-universe="pdf"] #titan-master-topbar,
+body[data-universe="chat"] #titan-master-topbar {
+  display: none !important;
 }
 #btn-toggle-sound:not(.active),
 #titan-slot-audio-theme #btn-toggle-sound:not(.active) {
