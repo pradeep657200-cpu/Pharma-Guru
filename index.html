@@ -14806,10 +14806,7 @@ body.theme-night #acad-live-dock {
   cursor: pointer;
 }
 @media (min-width: 640px) {
-  #acad-live-dock.minimized {
-    left: 20px;
-    transform: none;
-  }
+  
 }
 #acad-live-dock.minimized .ald-body,
 #acad-live-dock.minimized .ald-steps,
@@ -15720,17 +15717,71 @@ body.theme-night .acad-pod-item-s { color: #94A3B8; }
   transition: opacity 0.35s ease, border-radius 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, left 0.26s cubic-bezier(0.22, 1, 0.36, 1), top 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 #acad-live-dock.minimized {
-  width: auto !important;
-  min-width: 112px;
-  max-width: 170px;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
-  padding: 7px 12px 7px 9px !important;
-  border-radius: 999px !important;
-  touch-action: none !important;
-  user-select: none !important;
-  -webkit-user-select: none !important;
-  cursor: grab !important;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(139, 92, 246, 0.34), 0 0 18px rgba(124, 58, 237, 0.22) !important;
+  left: auto;
+  right: 16px;
+  bottom: 84px;
+  top: auto;
+  transform: none;
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+  max-width: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 50% !important;
+  display: flex;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  background: radial-gradient(circle at 30% 25%, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98)) !important;
+  border: 2px solid rgba(167, 139, 250, 0.72) !important;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.38), 0 4px 14px rgba(0, 0, 0, 0.52), inset 0 1px 1px rgba(255, 255, 255, 0.24) !important;
+}
+#acad-live-dock.minimized .ald-head {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#acad-live-dock.minimized .ald-brand,
+#acad-live-dock.minimized .ald-right-meta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#acad-live-dock.minimized .ald-title-txt {
+  display: none !important;
+}
+#acad-live-dock.minimized .ald-orb {
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 !important;
+}
+#acad-live-dock.minimized .ald-mini-expand {
+  display: inline-block !important;
+  font-size: 0.65rem !important;
+  font-weight: 800 !important;
+  color: #FDE68A !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1 !important;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
 }
 #acad-live-dock.minimized.is-dragging {
   cursor: grabbing !important;
@@ -16134,12 +16185,12 @@ body:not(.theme-night) .acad-mcq-card {
 }
 </style>
 <style id="shastrya-cinema-intro-css">
-/* === SHASTRYA ARCHITECTURAL CINEMA INTRO & BESPOKE EMBLEM v1 === */
+/* === SHASTRYA ARCHITECTURAL CINEMA INTRO — MASTERPIECE EDITION v2 === */
 .brand-emblem {
   cursor: pointer;
   background: linear-gradient(145deg, #1E1B4B 0%, #312E81 55%, #4338CA 100%) !important;
-  border: 1px solid rgba(251, 191, 36, 0.42) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 14px rgba(30, 27, 75, 0.35) !important;
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px rgba(30, 27, 75, 0.36) !important;
 }
 
 #shastrya-cinema-intro {
@@ -16150,15 +16201,15 @@ body:not(.theme-night) .acad-mcq-card {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 42%, #131B3A 0%, #070B1E 54%, #03050F 100%);
+  background: radial-gradient(ellipse at 50% 38%, #151C42 0%, #090D24 52%, #030510 100%);
   overflow: hidden;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.66s cubic-bezier(0.22, 1, 0.36, 1);
 }
 #shastrya-cinema-intro.is-leaving {
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.045);
   pointer-events: none;
 }
 #shastrya-cinema-intro.is-gone {
@@ -16178,147 +16229,192 @@ body:not(.theme-night) .acad-mcq-card {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 18px;
 }
 .sh-aura {
   position: absolute;
-  width: 260px;
-  height: 260px;
+  width: 320px;
+  height: 320px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(124, 58, 237, 0.16) 44%, transparent 72%);
-  filter: blur(22px);
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, rgba(139, 92, 246, 0.18) 42%, transparent 72%);
+  filter: blur(28px);
   opacity: 0;
-  transform: scale(0.65);
-  animation: shAuraBloom 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  transform: scale(0.55);
+  animation: shAuraBloom 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
   pointer-events: none;
 }
+.sh-arch-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .sh-arch-svg {
-  width: min(210px, 56vw);
-  height: min(210px, 56vw);
+  width: min(252px, 68vw);
+  height: min(252px, 68vw);
   overflow: visible;
-  filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.24));
+  filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.26));
 }
 
-/* Step-by-Step Architectural Line Drawing */
+/* Step-by-Step Taj/Nalanda Architectural Construction */
 .sh-draw {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.sh-orbit-group {
+  transform-origin: 120px 120px;
+  animation: shSlowOrbit 28s linear infinite;
+}
 .sh-ring-outer {
-  stroke-dasharray: 540;
-  stroke-dashoffset: 540;
-  animation: shStrokeDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+  stroke-dasharray: 690;
+  stroke-dashoffset: 690;
+  animation: shStrokeDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
 }
-.sh-ring-inner {
-  stroke-dasharray: 440;
-  stroke-dashoffset: 440;
-  animation: shStrokeDraw 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+.sh-ring-filigree {
+  opacity: 0;
+  animation: shFadeIn 0.8s ease 0.25s forwards;
 }
-.sh-arch-base {
+.sh-lotus {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: shStrokeDraw 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+}
+.sh-plinth {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: shStrokeDraw 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards;
+}
+.sh-chhatri {
   stroke-dasharray: 180;
   stroke-dashoffset: 180;
-  animation: shStrokeDraw 0.45s ease-out 0.38s forwards;
+  animation: shStrokeDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
 }
-.sh-arch-pillar {
-  stroke-dasharray: 160;
-  stroke-dashoffset: 160;
-  animation: shStrokeDraw 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+.sh-pillar {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: shStrokeDraw 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.58s forwards;
 }
-.sh-arch-dome {
-  stroke-dasharray: 320;
-  stroke-dashoffset: 320;
-  animation: shStrokeDraw 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
+.sh-arch-main {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: shStrokeDraw 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
 }
-.sh-arch-finial {
-  stroke-dasharray: 80;
-  stroke-dashoffset: 80;
-  animation: shStrokeDraw 0.4s ease-out 1.05s forwards;
+.sh-arch-inner {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation: shStrokeDraw 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.86s forwards;
+}
+.sh-finial {
+  stroke-dasharray: 110;
+  stroke-dashoffset: 110;
+  animation: shStrokeDraw 0.48s ease-out 1.12s forwards;
 }
 .sh-book-left {
-  stroke-dasharray: 220;
-  stroke-dashoffset: 220;
-  animation: shStrokeDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.92s forwards;
-}
-.sh-book-right {
-  stroke-dasharray: 220;
-  stroke-dashoffset: 220;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
   animation: shStrokeDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.02s forwards;
 }
-.sh-book-leaves {
-  stroke-dasharray: 120;
-  stroke-dashoffset: 120;
-  animation: shStrokeDraw 0.48s ease-out 1.18s forwards;
+.sh-book-right {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: shStrokeDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.10s forwards;
 }
-.sh-quill-flame {
-  stroke-dasharray: 150;
-  stroke-dashoffset: 150;
-  animation: shStrokeDraw 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.24s forwards, shFlameFill 0.5s ease 1.52s forwards;
+.sh-book-leaves {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: shStrokeDraw 0.5s ease-out 1.28s forwards;
 }
 .sh-book-fill {
   opacity: 0;
-  animation: shFadeIn 0.55s ease 1.42s forwards;
+  animation: shFadeIn 0.6s ease 1.44s forwards;
+}
+.sh-quill-flame {
+  stroke-dasharray: 170;
+  stroke-dashoffset: 170;
+  animation: shStrokeDraw 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.32s forwards, shFlameFill 0.55s ease 1.6s forwards;
+}
+.sh-flame-halo {
+  opacity: 0;
+  transform-origin: 120px 98px;
+  animation: shFlameBloom 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.56s forwards;
 }
 
-/* Prestige Movie-Title Typography Reveal */
+/* Prestige Brushed-Gold Movie Title Typography */
 .sh-wordmark {
-  margin-top: 14px;
+  margin-top: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.04em;
+  gap: 0.03em;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.72rem, 6.8vw, 2.45rem);
+  font-size: clamp(1.85rem, 7.2vw, 2.65rem);
   font-weight: 700;
-  letter-spacing: 0.28em;
-  padding-left: 0.28em;
-  color: #FEF3C7;
-  text-shadow: 0 2px 20px rgba(245, 158, 11, 0.35);
-  animation: shTrackSettle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.48s both;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+  animation: shTrackSettle 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.58s both;
 }
 .sh-wordmark span {
   display: inline-block;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FDE68A 46%, #F59E0B 82%, #B45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(245, 158, 11, 0.38));
   opacity: 0;
-  transform: translateY(14px) scale(0.92);
-  animation: shLetterRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 1.48s) forwards;
+  transform: translateY(15px) scale(0.90);
+  animation: shLetterRise 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 1.58s) forwards;
 }
-.sh-rule {
-  width: 148px;
-  height: 1.5px;
-  margin-top: 10px;
-  background: linear-gradient(90deg, transparent, #F59E0B, #FDE68A, #F59E0B, transparent);
-  transform: scaleX(0);
+.sh-divider-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 11px;
   opacity: 0;
-  animation: shRuleExpand 0.62s cubic-bezier(0.22, 1, 0.36, 1) 1.88s forwards;
+  transform: scaleX(0.2);
+  animation: shRuleExpand 0.68s cubic-bezier(0.22, 1, 0.36, 1) 2.02s forwards;
+}
+.sh-divider-line {
+  width: 68px;
+  height: 1.3px;
+  background: linear-gradient(90deg, transparent, #F59E0B, #FDE68A);
+}
+.sh-divider-line.right {
+  background: linear-gradient(90deg, #FDE68A, #F59E0B, transparent);
+}
+.sh-divider-gem {
+  width: 6px;
+  height: 6px;
+  background: #FDE68A;
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
 }
 .sh-devanagari {
-  margin-top: 8px;
+  margin-top: 9px;
   font-family: 'Noto Serif Devanagari', Georgia, serif;
-  font-size: 0.96rem;
+  font-size: 1.04rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  color: rgba(253, 230, 138, 0.82);
+  letter-spacing: 0.16em;
+  color: rgba(254, 243, 199, 0.88);
+  text-shadow: 0 0 16px rgba(245, 158, 11, 0.32);
   opacity: 0;
-  transform: translateY(6px);
-  animation: shSubFade 0.55s ease 2.02s forwards;
-}
-.sh-skip-hint {
-  position: absolute;
-  bottom: max(22px, env(safe-area-inset-bottom, 22px));
-  font-family: system-ui, sans-serif;
-  font-size: 0.70rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(148, 163, 184, 0.55);
-  opacity: 0;
-  animation: shFadeIn 0.5s ease 0.8s forwards;
+  transform: translateY(7px);
+  animation: shSubFade 0.58s ease 2.18s forwards;
 }
 
+@keyframes shSlowOrbit {
+  to { transform: rotate(360deg); }
+}
 @keyframes shStrokeDraw {
   to { stroke-dashoffset: 0; }
 }
 @keyframes shFlameFill {
   to { fill: url(#shGoldFill); }
+}
+@keyframes shFlameBloom {
+  from { opacity: 0; transform: scale(0.45); }
+  to { opacity: 1; transform: scale(1); }
 }
 @keyframes shFadeIn {
   to { opacity: 1; }
@@ -16340,62 +16436,122 @@ body:not(.theme-night) .acad-mcq-card {
   to { opacity: 1; transform: translateY(0); }
 }
 </style>
+
+<style id="shastrya-320-polish-patch">
+/* Master Auditor Surgical Heal: Zero overflow during intro leave & zero 320px Universe Switcher clipping */
+#shastrya-cinema-intro {
+  overflow: hidden !important;
+  max-width: 100vw !important;
+}
+#shastrya-cinema-intro.is-leaving {
+  transform: none !important;
+}
+#shastrya-cinema-intro .sh-stage {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#shastrya-cinema-intro.is-leaving .sh-stage {
+  transform: scale(1.045) !important;
+}
+@media (max-width: 350px) {
+  .pg-uni-switcher {
+    gap: 3px !important;
+    padding: 3px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .pg-uni-btn {
+    padding: 7px 3px !important;
+    font-size: 0.70rem !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+  }
+}
+</style>
 </head>
 <body data-universe="mcq">
-<!-- SHASTRYA ARCHITECTURAL CINEMA INTRO -->
-<div id="shastrya-cinema-intro" role="presentation" aria-label="Shastrya Opening Intro">
+<!-- SHASTRYA ARCHITECTURAL CINEMA INTRO (MASTERPIECE EDITION) -->
+<div id="shastrya-cinema-intro" role="presentation" aria-label="Shastrya">
   <canvas id="shastrya-intro-canvas" aria-hidden="true"></canvas>
   <div class="sh-stage">
     <div class="sh-aura" aria-hidden="true"></div>
-    <svg class="sh-arch-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="shGoldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FDE68A"/>
-          <stop offset="50%" stop-color="#F59E0B"/>
-          <stop offset="100%" stop-color="#D97706"/>
-        </linearGradient>
-        <linearGradient id="shGoldFill" x1="50%" y1="0%" x2="50%" y2="100%">
-          <stop offset="0%" stop-color="#FEF3C7"/>
-          <stop offset="55%" stop-color="#F59E0B"/>
-          <stop offset="100%" stop-color="#B45309"/>
-        </linearGradient>
-        <linearGradient id="shBookGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="rgba(253, 230, 138, 0.20)"/>
-          <stop offset="100%" stop-color="rgba(124, 58, 237, 0.16)"/>
-        </linearGradient>
-      </defs>
-      <!-- 1. Concentric Nalanda Astrolabe Rings -->
-      <circle class="sh-draw sh-ring-outer" cx="100" cy="100" r="85" stroke="url(#shGoldStroke)" stroke-width="0.9" stroke-opacity="0.45"/>
-      <circle class="sh-draw sh-ring-inner" cx="100" cy="100" r="70" stroke="url(#shGoldStroke)" stroke-width="0.7" stroke-opacity="0.28"/>
+    <div class="sh-arch-wrap">
+      <svg class="sh-arch-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="shGoldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFBEB"/>
+            <stop offset="42%" stop-color="#FDE68A"/>
+            <stop offset="78%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#B45309"/>
+          </linearGradient>
+          <linearGradient id="shGoldFill" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#FFFDF5"/>
+            <stop offset="45%" stop-color="#FBBF24"/>
+            <stop offset="100%" stop-color="#B45309"/>
+          </linearGradient>
+          <linearGradient id="shBookGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(254, 243, 199, 0.24)"/>
+            <stop offset="100%" stop-color="rgba(139, 92, 246, 0.18)"/>
+          </linearGradient>
+          <radialGradient id="shFlameRadial" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(253, 224, 71, 0.55)"/>
+            <stop offset="55%" stop-color="rgba(245, 158, 11, 0.16)"/>
+            <stop offset="100%" stop-color="rgba(245, 158, 11, 0)"/>
+          </radialGradient>
+        </defs>
 
-      <!-- 2. Architectural Plinth & Twin Heritage Pillars -->
-      <path class="sh-draw sh-arch-base" d="M44 156 H156 M50 162 H150" stroke="url(#shGoldStroke)" stroke-width="1.6"/>
-      <path class="sh-draw sh-arch-pillar" d="M56 156 V96 M62 156 V98 M144 156 V96 M138 156 V98" stroke="url(#shGoldStroke)" stroke-width="1.5"/>
+        <!-- 1. Calibrated Nalanda Astrolabe & Orbiting Filigree -->
+        <circle class="sh-draw sh-ring-outer" cx="120" cy="120" r="108" stroke="url(#shGoldStroke)" stroke-width="0.9" stroke-opacity="0.45"/>
+        <g class="sh-orbit-group sh-ring-filigree">
+          <circle cx="120" cy="120" r="98" fill="none" stroke="url(#shGoldStroke)" stroke-width="0.8" stroke-dasharray="2.5 7.5" stroke-opacity="0.48"/>
+          <circle cx="120" cy="22" r="2.1" fill="#FDE68A"/>
+          <circle cx="218" cy="120" r="1.7" fill="#F59E0B"/>
+          <circle cx="120" cy="218" r="2.1" fill="#FDE68A"/>
+          <circle cx="22" cy="120" r="1.7" fill="#F59E0B"/>
+        </g>
 
-      <!-- 3. Sweeping Pointed Indian Archway + Kalash Finial -->
-      <path class="sh-draw sh-arch-dome" d="M56 96 C56 64 78 44 100 32 C122 44 144 64 144 96" stroke="url(#shGoldStroke)" stroke-width="2.1"/>
-      <path class="sh-draw sh-arch-dome" d="M62 98 C64 70 82 52 100 41 C118 52 136 70 138 98" stroke="url(#shGoldStroke)" stroke-width="1.1" stroke-opacity="0.65"/>
-      <path class="sh-draw sh-arch-finial" d="M100 32 V21 M96 25 Q100 18 104 25" stroke="url(#shGoldStroke)" stroke-width="1.8"/>
+        <!-- 2. Sacred Lotus Geometry Halo -->
+        <path class="sh-draw sh-lotus" d="M120 34 Q138 66 120 96 Q102 66 120 34 Z M120 34 Q158 58 164 102 M120 34 Q82 58 76 102" stroke="url(#shGoldStroke)" stroke-width="0.7" stroke-opacity="0.30"/>
 
-      <!-- 4. Sacred Open Tome (Left & Right Folios + Inner Leaves) -->
-      <path class="sh-book-fill" d="M68 134 Q84 126 100 136 Q116 126 132 134 V104 Q116 96 100 107 Q84 96 68 104 Z" fill="url(#shBookGlow)"/>
-      <path class="sh-draw sh-book-left" d="M100 136 Q84 126 68 134 V104 Q84 96 100 107 V136" stroke="url(#shGoldStroke)" stroke-width="2.1"/>
-      <path class="sh-draw sh-book-right" d="M100 136 Q116 126 132 134 V104 Q116 96 100 107" stroke="url(#shGoldStroke)" stroke-width="2.1"/>
-      <path class="sh-draw sh-book-leaves" d="M75 113 Q86 108 95 114 M75 121 Q86 116 95 122 M125 113 Q114 108 105 114 M125 121 Q114 116 105 122" stroke="url(#shGoldStroke)" stroke-width="1.15" stroke-opacity="0.78"/>
+        <!-- 3. Stepped Marble-Gold Plinth & Foundation -->
+        <path class="sh-draw sh-plinth" d="M36 186 H204 M44 192 H196 M56 197 H184" stroke="url(#shGoldStroke)" stroke-width="1.5"/>
 
-      <!-- 5. Rising Golden Quill-Flame Spire -->
-      <path class="sh-draw sh-quill-flame" d="M100 102 C93 92 93 78 100 62 C107 78 107 92 100 102 Z" stroke="url(#shGoldStroke)" stroke-width="2"/>
-    </svg>
+        <!-- 4. Flanking Heritage Chhatri Pavilions (Left & Right Mini Domes) -->
+        <path class="sh-draw sh-chhatri" d="M46 186 V150 M58 186 V150 M43 150 Q52 132 61 150 M52 135 V129" stroke="url(#shGoldStroke)" stroke-width="1.2" stroke-opacity="0.72"/>
+        <path class="sh-draw sh-chhatri" d="M182 186 V150 M194 186 V150 M179 150 Q188 132 197 150 M188 135 V129" stroke="url(#shGoldStroke)" stroke-width="1.2" stroke-opacity="0.72"/>
+
+        <!-- 5. Twin Fluted Main Pillars -->
+        <path class="sh-draw sh-pillar" d="M68 186 V112 M75 186 V114 M172 186 V112 M165 186 V114" stroke="url(#shGoldStroke)" stroke-width="1.6"/>
+
+        <!-- 6. Grand Pointed Nalanda Archway + Inner Cusped Rib + Triple Kalash Finial -->
+        <path class="sh-draw sh-arch-main" d="M68 112 C68 74 94 50 120 36 C146 50 172 74 172 112" stroke="url(#shGoldStroke)" stroke-width="2.2"/>
+        <path class="sh-draw sh-arch-inner" d="M75 114 C77 82 98 60 120 48 C142 60 163 82 165 114" stroke="url(#shGoldStroke)" stroke-width="1.15" stroke-opacity="0.72"/>
+        <path class="sh-draw sh-finial" d="M120 36 V20 M115 28 Q120 22 125 28 M117 22 Q120 17 123 22" stroke="url(#shGoldStroke)" stroke-width="1.8"/>
+
+        <!-- 7. Sacred Open Tome (Left & Right Folios + Delicate Leaf Lines) -->
+        <path class="sh-book-fill" d="M84 162 Q102 152 120 164 Q138 152 156 162 V126 Q138 117 120 129 Q102 117 84 126 Z" fill="url(#shBookGlow)"/>
+        <path class="sh-draw sh-book-left" d="M120 164 Q102 152 84 162 V126 Q102 117 120 129 V164" stroke="url(#shGoldStroke)" stroke-width="2.1"/>
+        <path class="sh-draw sh-book-right" d="M120 164 Q138 152 156 162 V126 Q138 117 120 129" stroke="url(#shGoldStroke)" stroke-width="2.1"/>
+        <path class="sh-draw sh-book-leaves" d="M92 136 Q105 130 114 137 M92 145 Q105 139 114 146 M92 153 Q105 148 114 154 M148 136 Q135 130 126 137 M148 145 Q135 139 126 146 M148 153 Q135 148 126 154" stroke="url(#shGoldStroke)" stroke-width="1.1" stroke-opacity="0.78"/>
+
+        <!-- 8. Igniting Molten-Gold Quill-Flame + Radiant Halo -->
+        <circle class="sh-flame-halo" cx="120" cy="98" r="30" fill="url(#shFlameRadial)"/>
+        <path class="sh-draw sh-quill-flame" d="M120 123 C111 111 111 94 120 74 C129 94 129 111 120 123 Z" stroke="url(#shGoldStroke)" stroke-width="2.1"/>
+      </svg>
+    </div>
 
     <div class="sh-wordmark" aria-label="SHASTRYA">
-      <span style="--d:1.46s">S</span><span style="--d:1.52s">H</span><span style="--d:1.58s">A</span><span style="--d:1.64s">S</span><span style="--d:1.70s">T</span><span style="--d:1.76s">R</span><span style="--d:1.82s">Y</span><span style="--d:1.88s">A</span>
+      <span style="--d:1.58s">S</span><span style="--d:1.64s">H</span><span style="--d:1.70s">A</span><span style="--d:1.76s">S</span><span style="--d:1.82s">T</span><span style="--d:1.88s">R</span><span style="--d:1.94s">Y</span><span style="--d:2.00s">A</span>
     </div>
-    <div class="sh-rule" aria-hidden="true"></div>
+    <div class="sh-divider-row" aria-hidden="true">
+      <span class="sh-divider-line"></span>
+      <span class="sh-divider-gem"></span>
+      <span class="sh-divider-line right"></span>
+    </div>
     <div class="sh-devanagari">शास्त्र्य</div>
   </div>
-  <div class="sh-skip-hint">Tap anywhere to enter</div>
 </div>
-
 <div id="top-progress-bar"></div>
 
 <div class="app-wrap">
@@ -43442,7 +43598,7 @@ ${closingNote}
 
     <div class="ald-right-meta">
       <span class="ald-timer" id="ald-timer">00:00</span>
-      <span class="ald-mini-expand" id="ald-mini-pct">0% ↗</span>
+      <span class="ald-mini-expand" id="ald-mini-pct">0%</span>
       <button type="button" class="ald-min-btn" id="ald-min-btn" title="Minimize while studying" aria-label="Minimize progress dock">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
@@ -43676,7 +43832,7 @@ ${closingNote}
     </div>
     <div class="ald-right-meta">
       <span class="ald-timer" id="ald-timer">00:00</span>
-      <span class="ald-mini-expand" id="ald-mini-pct">0% ↗</span>
+      <span class="ald-mini-expand" id="ald-mini-pct">0%</span>
       <button type="button" class="ald-min-btn" id="ald-min-btn" title="Minimize while studying" aria-label="Minimize progress dock">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
@@ -44188,8 +44344,10 @@ ${closingNote}
       });
     }
 
+    let _wasIdleOnDown = false;
     _dockEl.addEventListener('pointerdown', (e) => {
       if (!_dockEl.classList.contains('minimized')) return;
+      _wasIdleOnDown = _dockEl.classList.contains('is-idle-fade');
       _armDockAutoFade();
       _dragActive = true;
       _dragMoved = false;
@@ -44227,13 +44385,20 @@ ${closingNote}
         // Magnetic snap to nearest left/right screen edge
         const r = _dockEl.getBoundingClientRect();
         const snapLeft = (r.left + r.width / 2) < (window.innerWidth / 2)
-          ? 10
-          : Math.max(10, window.innerWidth - r.width - 10);
+          ? 12
+          : Math.max(12, window.innerWidth - 58 - 12);
         _dockEl.style.left = snapLeft + 'px';
+        _dockEl.style.right = 'auto';
+        _dockEl.style.bottom = 'auto';
         _armDockAutoFade();
       } else if (_dockEl.classList.contains('minimized')) {
-        _dockEl.classList.remove('minimized');
-        _resetDockPos();
+        if (_wasIdleOnDown) {
+          // First tap on faded orb wakes it smoothly without jarring full-screen jump
+          _armDockAutoFade();
+        } else {
+          _dockEl.classList.remove('minimized', 'is-idle-fade');
+          _resetDockPos();
+        }
       }
     };
     _dockEl.addEventListener('pointerup', _endDrag);
@@ -44246,7 +44411,7 @@ ${closingNote}
     if (progPct) progPct.textContent = `${p}%`;
     if (_dockFill) _dockFill.style.width = `${p}%`;
     if (_dockPct) _dockPct.textContent = `${p}%`;
-    if (_dockMiniPct) _dockMiniPct.textContent = `${p}% ↗`;
+    if (_dockMiniPct) _dockMiniPct.textContent = `${p}%`;
     if (txt) {
       const cleanTxt = String(txt).replace(/\s+/g, ' ').trim();
       if (progText) progText.textContent = cleanTxt;
@@ -46133,7 +46298,7 @@ STRICT RULES:
           frame.contentWindow.focus();
           frame.contentWindow.print();
         } catch (_) {
-          // Graceful fallback to direct Royal A4 Book download if OS WebView blocks print()
+          // Graceful fallback to direct Shastrya Notes download if OS WebView blocks print()
           printRoyalAcademicPdf(scope, 'download');
         }
       };
@@ -47191,7 +47356,7 @@ STRICT RULES:
   let goneTimer = 0;
   let active = false;
 
-  function startDust() {
+  function startStarlight() {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -47201,29 +47366,60 @@ STRICT RULES:
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = w < 520 ? 34 : 56;
-    const motes = Array.from({ length: count }, () => ({
+
+    const count = w < 520 ? 44 : 74;
+    const nodes = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       r: 0.7 + Math.random() * 1.9,
-      vy: -(0.18 + Math.random() * 0.45),
-      vx: (Math.random() - 0.5) * 0.22,
-      a: 0.18 + Math.random() * 0.62,
-      gold: Math.random() > 0.28
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: -(0.16 + Math.random() * 0.48),
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.03 + Math.random() * 0.04,
+      gold: Math.random() > 0.22
     }));
+
+    const maxDist = w < 520 ? 86 : 112;
     const tick = () => {
       if (!active) return;
       ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < motes.length; i++) {
-        const m = motes[i];
-        m.x += m.vx;
-        m.y += m.vy;
-        if (m.y < -8) { m.y = h + 8; m.x = Math.random() * w; }
+
+      // Gossamer golden constellation threads
+      ctx.lineWidth = 0.6;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        a.phase += a.speed;
+        if (a.y < -10) { a.y = h + 10; a.x = Math.random() * w; }
+        if (a.x < -10) a.x = w + 10;
+        if (a.x > w + 10) a.x = -10;
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < maxDist * maxDist) {
+            const alpha = (1 - Math.sqrt(d2) / maxDist) * 0.16;
+            ctx.strokeStyle = `rgba(251, 191, 36, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Twinkling golden & soft-violet starlight motes
+      for (let i = 0; i < nodes.length; i++) {
+        const m = nodes[i];
+        const alpha = 0.22 + 0.58 * (0.5 + 0.5 * Math.sin(m.phase));
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
         ctx.fillStyle = m.gold
-          ? `rgba(253, 224, 71, ${m.a})`
-          : `rgba(196, 181, 253, ${m.a * 0.8})`;
+          ? `rgba(253, 224, 71, ${alpha.toFixed(3)})`
+          : `rgba(196, 181, 253, ${(alpha * 0.85).toFixed(3)})`;
         ctx.fill();
       }
       rafId = requestAnimationFrame(tick);
@@ -47240,7 +47436,7 @@ STRICT RULES:
     clearTimeout(goneTimer);
     goneTimer = setTimeout(() => {
       overlay.classList.add('is-gone');
-    }, 620);
+    }, 640);
   }
 
   function playIntro() {
@@ -47248,15 +47444,14 @@ STRICT RULES:
     clearTimeout(goneTimer);
     if (rafId) cancelAnimationFrame(rafId);
     overlay.classList.remove('is-gone', 'is-leaving');
-    // Reset SVG/CSS animations cleanly for replay
     const stage = overlay.querySelector('.sh-stage');
     if (stage) {
       const clone = stage.cloneNode(true);
       stage.parentNode.replaceChild(clone, stage);
     }
     active = true;
-    startDust();
-    closeTimer = setTimeout(dismissIntro, 2850);
+    startStarlight();
+    closeTimer = setTimeout(dismissIntro, 3250);
   }
 
   overlay.addEventListener('click', dismissIntro);
