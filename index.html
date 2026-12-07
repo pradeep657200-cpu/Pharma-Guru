@@ -15053,6 +15053,336 @@ body.titan-univ-academic:not([data-universe="chat"]):not([data-universe="pdf"]) 
   justify-content: flex-start !important;
 }
 </style>
+<style id="royal-library-matrix-styles">
+/* === ROYAL ACADEMIC LIBRARY + VERTICAL CHAPTER MATRIX v1 === */
+.acad-subj-shelf {
+  display: none;
+  margin-bottom: 10px;
+}
+.acad-subj-shelf.has-multi {
+  display: block;
+}
+.acad-shelf-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--t-acad-bd, rgba(124, 58, 237, 0.24));
+  background: var(--t-card, rgba(255,255,255,0.75));
+  color: var(--ink, #0F172A);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.acad-shelf-toggle:hover {
+  border-color: var(--t-acad-ink, #7C3AED);
+}
+.acad-shelf-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.acad-shelf-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: var(--t-acad-bg, rgba(124, 58, 237, 0.12));
+  color: var(--t-acad-ink, #7C3AED);
+}
+.acad-shelf-list {
+  display: none;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+.acad-subj-shelf.is-open .acad-shelf-list {
+  display: flex;
+}
+.acad-shelf-card {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--bd, rgba(148,163,184,0.22));
+  background: var(--t-card, rgba(255,255,255,0.8));
+  color: var(--ink, #0F172A);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.acad-shelf-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #6366F1, #8B5CF6);
+  opacity: 0.45;
+}
+.acad-shelf-card.is-active {
+  border-color: rgba(124, 58, 237, 0.55);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.12);
+}
+.acad-shelf-card.is-active::before {
+  opacity: 1;
+}
+.acad-shelf-card:active { transform: scale(0.99); }
+.acad-shelf-meta {
+  flex: 1;
+  min-width: 0;
+}
+.acad-shelf-title {
+  font-size: 0.83rem;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.acad-shelf-sub {
+  font-size: 0.7rem;
+  color: var(--muted, #64748B);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.acad-shelf-pill {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  background: rgba(99, 102, 241, 0.12);
+  color: #6366F1;
+}
+body.theme-night .acad-shelf-pill {
+  background: rgba(129, 140, 248, 0.18);
+  color: #C7D2FE;
+}
+
+/* Vertical Chapter Matrix inside #acad-unit-tabs */
+#acad-unit-tabs.acad-vmatrix-host {
+  display: block !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  margin-bottom: 12px !important;
+  border: none !important;
+  background: transparent !important;
+}
+.acad-vmatrix {
+  border-radius: 15px;
+  border: 1px solid var(--t-acad-bd, rgba(124, 58, 237, 0.24));
+  background: var(--t-card, rgba(255,255,255,0.85));
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+body.theme-night .acad-vmatrix {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(139, 92, 246, 0.28);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+.acad-vm-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  color: var(--ink, #0F172A);
+  text-align: left;
+  cursor: pointer;
+}
+body.theme-night .acad-vm-bar { color: #F8FAFC; }
+.acad-vm-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(99, 102, 241, 0.28);
+}
+.acad-vm-num.is-done {
+  background: linear-gradient(135deg, #059669, #10B981);
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
+}
+.acad-vm-info {
+  flex: 1;
+  min-width: 0;
+}
+.acad-vm-title {
+  font-size: 0.83rem;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.acad-vm-meta {
+  font-size: 0.69rem;
+  color: var(--muted, #64748B);
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+body.theme-night .acad-vm-meta { color: #94A3B8; }
+.acad-vm-toggle-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: var(--t-acad-bg, rgba(124, 58, 237, 0.11));
+  color: var(--t-acad-ink, #7C3AED);
+  border: 1px solid var(--t-acad-bd, rgba(124, 58, 237, 0.22));
+}
+body.theme-night .acad-vm-toggle-pill {
+  background: rgba(139, 92, 246, 0.18);
+  color: #DDD6FE;
+  border-color: rgba(167, 139, 250, 0.30);
+}
+.acad-vm-chev {
+  transition: transform 0.22s ease;
+}
+.acad-vmatrix.is-expanded .acad-vm-chev {
+  transform: rotate(180deg);
+}
+.acad-vm-list {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 10px 10px;
+  border-top: 1px solid var(--bd, rgba(148, 163, 184, 0.16));
+}
+.acad-vmatrix.is-expanded .acad-vm-list {
+  display: flex;
+}
+.acad-vm-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(148, 163, 184, 0.07);
+  color: var(--ink, #0F172A);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+body.theme-night .acad-vm-row {
+  background: rgba(30, 41, 59, 0.55);
+  color: #F1F5F9;
+}
+.acad-vm-row:hover {
+  border-color: rgba(124, 58, 237, 0.32);
+}
+.acad-vm-row.is-active {
+  background: rgba(124, 58, 237, 0.11);
+  border-color: rgba(124, 58, 237, 0.45);
+}
+body.theme-night .acad-vm-row.is-active {
+  background: rgba(124, 58, 237, 0.20);
+  border-color: rgba(167, 139, 250, 0.45);
+}
+.acad-vm-row-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(100, 116, 139, 0.14);
+  color: var(--muted, #475569);
+}
+body.theme-night .acad-vm-row-num {
+  background: rgba(148, 163, 184, 0.16);
+  color: #CBD5E1;
+}
+.acad-vm-row.is-active .acad-vm-row-num {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFFFFF;
+}
+.acad-vm-row-num.is-done {
+  background: linear-gradient(135deg, #059669, #10B981);
+  color: #FFFFFF;
+}
+.acad-vm-row-body {
+  flex: 1;
+  min-width: 0;
+}
+.acad-vm-row-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  word-break: break-word;
+}
+.acad-vm-row-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.acad-vm-mini-track {
+  flex: 1;
+  max-width: 110px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.24);
+  overflow: hidden;
+}
+.acad-vm-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366F1, #10B981);
+  transition: width 0.3s ease;
+}
+.acad-vm-row-stat {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--muted, #64748B);
+  white-space: nowrap;
+}
+body.theme-night .acad-vm-row-stat { color: #94A3B8; }
+.acad-vm-badge {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.16);
+  color: #7C3AED;
+}
+body.theme-night .acad-vm-badge {
+  background: rgba(167, 139, 250, 0.22);
+  color: #DDD6FE;
+}
+</style>
 </head>
 <body data-universe="mcq">
 <div id="top-progress-bar"></div>
@@ -42297,6 +42627,7 @@ ${closingNote}
     </div>
     <div class="acad-prog-track"><div class="acad-prog-fill" id="acad-prog-fill"></div></div>
   </div>
+  <div class="acad-subj-shelf" id="acad-subject-shelf"></div>
   <div class="acad-unit-tabs" id="acad-unit-tabs"></div>
   <div class="acad-body" id="acad-body"></div>
 </div>
@@ -42836,7 +43167,8 @@ ${closingNote}
     if (typeof window.__titanSyncAppHeader === 'function') window.__titanSyncAppHeader();
     if (titleEl) titleEl.textContent = `🎓 ${d.subject} — Syllabus Lock`;
     if (subEl) subEl.textContent = `${d.university} · ${d.degree} ${d.semester}${d.paperCode ? ' · ' + d.paperCode : ''} · ${d.pattern}`;
-    if (unitTabsEl) unitTabsEl.innerHTML = '<span style="font-size:0.74rem;color:var(--t-acad-ink);font-weight:700;">Select Units to Generate (Sweet-Spot Topper Notes):</span>';
+    const _shPrev = document.getElementById('acad-subject-shelf'); if (_shPrev) { _shPrev.className = 'acad-subj-shelf'; _shPrev.innerHTML = ''; }
+    if (unitTabsEl) { unitTabsEl.classList.remove('acad-vmatrix-host'); unitTabsEl.innerHTML = '<span style="font-size:0.74rem;color:var(--t-acad-ink);font-weight:700;">Select Units to Generate (Sweet-Spot Topper Notes):</span>'; }
 
     const isUnverifiedDraft = d.scanMode === 'direct';
     const truthLabel = d.scanMode === 'pdf_sniped'
@@ -43075,7 +43407,8 @@ ${closingNote}
     if (!book) {
       if (titleEl) titleEl.textContent = '🎓 University Semester Studio';
       if (subEl) subEl.textContent = 'Select Semester / Academic in Topic Sniper to build your first notebook';
-      if (unitTabsEl) unitTabsEl.innerHTML = '';
+      const _shEmp = document.getElementById('acad-subject-shelf'); if (_shEmp) { _shEmp.className = 'acad-subj-shelf'; _shEmp.innerHTML = ''; }
+      if (unitTabsEl) { unitTabsEl.classList.remove('acad-vmatrix-host'); unitTabsEl.innerHTML = ''; }
       if (bodyEl) {
         bodyEl.innerHTML = `
           <div class="acad-empty-clean">
@@ -43098,10 +43431,118 @@ ${closingNote}
     const units = book.units || [];
     if (activeUnitIdx >= units.length) activeUnitIdx = 0;
 
+    // Render Visual Multi-Subject Shelf whenever 2+ subjects exist in Academic Vault
+    const shelfEl = document.getElementById('acad-subject-shelf');
+    if (shelfEl) {
+      const allBooks = loadAcadVault();
+      if (allBooks.length >= 2) {
+        const wasShelfOpen = shelfEl.classList.contains('is-open');
+        shelfEl.className = 'acad-subj-shelf has-multi' + (wasShelfOpen ? ' is-open' : '');
+        shelfEl.innerHTML = `
+          <button type="button" class="acad-shelf-toggle" id="acad-shelf-toggle-btn">
+            <span class="acad-shelf-left">
+              <span>📚 Academic Library</span>
+              <span class="acad-shelf-count">${allBooks.length} Subjects</span>
+            </span>
+            <span style="font-size:0.72rem;color:var(--t-acad-ink);">${wasShelfOpen ? 'Hide ▴' : 'Switch Book ▾'}</span>
+          </button>
+          <div class="acad-shelf-list">
+            ${allBooks.map(b => {
+              const uCnt = (b.units || []).length;
+              const totN = (b.units || []).reduce((s, u) => s + ((u.notes || []).length), 0);
+              const mastN = (b.units || []).reduce((s, u) => s + ((u.notes || []).filter(n => n.mastered).length), 0);
+              const isCur = b.id === activeBookId;
+              return `<button type="button" class="acad-shelf-card ${isCur ? 'is-active' : ''}" data-shelf-book="${esc(b.id)}">
+                <div class="acad-shelf-meta">
+                  <div class="acad-shelf-title">${esc(sanitizeAcademicIndic(b.subject))}</div>
+                  <div class="acad-shelf-sub">${esc(b.semester || '')}${b.paperCode ? ' · ' + esc(b.paperCode) : ''} · ${uCnt} Unit${uCnt === 1 ? '' : 's'}</div>
+                </div>
+                <span class="acad-shelf-pill">${totN ? `${mastN}/${totN} ✓` : `${uCnt}U`}</span>
+              </button>`;
+            }).join('')}
+          </div>`;
+        const tBtn = shelfEl.querySelector('#acad-shelf-toggle-btn');
+        if (tBtn) tBtn.addEventListener('click', () => {
+          shelfEl.classList.toggle('is-open');
+          const lbl = tBtn.querySelector('span:last-child');
+          if (lbl) lbl.textContent = shelfEl.classList.contains('is-open') ? 'Hide ▴' : 'Switch Book ▾';
+        });
+        shelfEl.querySelectorAll('[data-shelf-book]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeBookId = btn.getAttribute('data-shelf-book');
+            activeUnitIdx = 0;
+            activeNoteIdx = 0;
+            shelfEl.classList.remove('is-open');
+            renderActiveBook();
+          });
+        });
+      } else {
+        shelfEl.className = 'acad-subj-shelf';
+        shelfEl.innerHTML = '';
+      }
+    }
+
+    // Render Royal Vertical Chapter Matrix (replaces cramped horizontal 1-line strip!)
     if (unitTabsEl) {
-      unitTabsEl.innerHTML = units.map((u, idx) =>
-        `<button type="button" class="acad-utab ${idx === activeUnitIdx ? 'active' : ''}" data-utab="${idx}">Unit ${u.unitNo || (idx + 1)} · ${esc(String(u.title || '').slice(0, 24))}</button>`
-      ).join('');
+      const curU = units[activeUnitIdx] || units[0];
+      const curUNo = curU ? (curU.unitNo || (activeUnitIdx + 1)) : 1;
+      const curNotes = curU && Array.isArray(curU.notes) ? curU.notes : [];
+      const curMast = curNotes.filter(n => n.mastered).length;
+      const curDone = curNotes.length > 0 && curMast === curNotes.length;
+      const curMcqCnt = curU && Array.isArray(curU.mcqs) && curU.mcqs.length
+        ? curU.mcqs.length
+        : curNotes.reduce((s, n) => s + ((n.masteryQs || []).length), 0);
+
+      unitTabsEl.classList.add('acad-vmatrix-host');
+      unitTabsEl.innerHTML = `
+        <div class="acad-vmatrix" id="acad-vmatrix-box">
+          <button type="button" class="acad-vm-bar" id="acad-vm-toggle" aria-expanded="false">
+            <span class="acad-vm-num ${curDone ? 'is-done' : ''}">${curDone ? '✓' : String(curUNo).padStart(2, '0')}</span>
+            <span class="acad-vm-info">
+              <div class="acad-vm-title">Unit ${curUNo} · ${esc(sanitizeAcademicIndic(curU ? (curU.title || '') : ''))}</div>
+              <div class="acad-vm-meta">
+                <span>${curMast}/${curNotes.length} Mastered</span>
+                <span>·</span>
+                <span>${curMcqCnt} MCQs</span>
+              </div>
+            </span>
+            <span class="acad-vm-toggle-pill">
+              <span>${units.length} Unit${units.length === 1 ? '' : 's'}</span>
+              <svg class="acad-vm-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="acad-vm-list" role="list">
+            ${units.map((u, idx) => {
+              const uNo = u.unitNo || (idx + 1);
+              const uNotes = Array.isArray(u.notes) ? u.notes : [];
+              const uMast = uNotes.filter(n => n.mastered).length;
+              const uDone = uNotes.length > 0 && uMast === uNotes.length;
+              const uPct = uNotes.length ? Math.round((uMast / uNotes.length) * 100) : 0;
+              const uMcqs = Array.isArray(u.mcqs) && u.mcqs.length ? u.mcqs.length : uNotes.reduce((s, n) => s + ((n.masteryQs || []).length), 0);
+              const isAct = idx === activeUnitIdx;
+              return `<button type="button" class="acad-vm-row ${isAct ? 'is-active' : ''}" data-utab="${idx}">
+                <span class="acad-vm-row-num ${uDone ? 'is-done' : ''}">${uDone ? '✓' : String(uNo).padStart(2, '0')}</span>
+                <span class="acad-vm-row-body">
+                  <div class="acad-vm-row-title">Unit ${uNo}: ${esc(sanitizeAcademicIndic(u.title || ''))}</div>
+                  <div class="acad-vm-row-sub">
+                    <span class="acad-vm-mini-track"><span class="acad-vm-mini-fill" style="width:${uPct}%;"></span></span>
+                    <span class="acad-vm-row-stat">${uMast}/${uNotes.length} Qs · ${uMcqs} MCQs</span>
+                  </div>
+                </span>
+                ${isAct ? '<span class="acad-vm-badge">Reading</span>' : '<span style="color:var(--muted);font-weight:800;font-size:0.9rem;">›</span>'}
+              </button>`;
+            }).join('')}
+          </div>
+        </div>`;
+
+      const vmBox = unitTabsEl.querySelector('#acad-vmatrix-box');
+      const vmToggle = unitTabsEl.querySelector('#acad-vm-toggle');
+      if (vmBox && vmToggle) {
+        vmToggle.addEventListener('click', () => {
+          const open = vmBox.classList.toggle('is-expanded');
+          vmToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
       unitTabsEl.querySelectorAll('[data-utab]').forEach(btn => {
         btn.addEventListener('click', () => {
           activeUnitIdx = Number(btn.getAttribute('data-utab'));
@@ -43814,14 +44255,18 @@ Rules:
 5. Return ONLY strict JSON:
 {"notes":[{"topic":"Exact Question","weight":"15 Marks · Long","frequency":"🔥 Most Expected PYQ","keywords":["Keyword 1","Keyword 2","Keyword 3","Keyword 4"],"intro":"crisp 2-3 sentence exam opening","bodyMarkdown":"structured textbook-grade answer with ### headings, bullets, optional table/LaTeX, and backticked keywords","example":"vivid everyday Indian example / case study","examTip":"examiner scoring tip + 1-line memory hook","conclusion":"balanced 2-sentence conclusion"}]}`;
 
-    const s3Sys = `You are an Exhaustive University MCQ Examiner.
+    const s3Sys = `You are an Exhaustive University MCQ Examiner (Zero-Knowledge Blind-Test Standard).
 Task: For EVERY SINGLE Descriptive Question & Answer provided, extract EVERY possible high-yield, unambiguous MCQ that can be asked from that answer (every thinker, year, book, formula, IS code, law, limit, classification, or mechanism — typically 3 to 5 crisp MCQs per question).
-Rules:
+STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
 1. Every MCQ must have exactly 4 clean options, 0-based "ansIdx", and "sourceQIdx" (0-based index of the parent question).
-2. No filler, no vague traps — pure factual & conceptual recall straight from the answer.
-3. ${langRule}
-4. Return ONLY strict JSON:
-{"mcqs":[{"sourceQIdx":0,"q":"crisp MCQ stem","opts":["Option A","Option B","Option C","Option D"],"ansIdx":0}]}`;
+2. EQUAL LENGTH PARITY (±15%): All 4 options (A, B, C, D) MUST have nearly identical word count, character length, and grammatical structure. NEVER make the correct option noticeably longer or more detailed than the 3 distractors!
+3. ZERO PARENTHETICAL GIVEAWAYS: NEVER add extra bracketed explanations or translations like "(मालिक)" or "(Working Class)" ONLY to the correct option. Keep all 4 options equally crisp, clean, and parallel (e.g., if Option A is "पूंजीपति और श्रमिक", then B, C, D must also be clean 2-noun pairs of similar length).
+4. PLAUSIBLE DOMAIN DISTRACTORS: All 3 wrong options must be genuine academic terms, thinkers, years, or concepts from the same subject—never weak or silly fillers.
+5. BALANCED ANSWER KEY: Distribute "ansIdx" evenly across 0, 1, 2, and 3 (never put most answers on 0).
+6. STRICT UNICODE: Write Hindi words ONLY in pure Devanagari Unicode (U+0900-U+097F — NEVER mix Bengali like ঐ or Gujarati letters).
+7. ${langRule}
+8. Return ONLY strict JSON:
+{"mcqs":[{"sourceQIdx":0,"q":"crisp MCQ stem","opts":["Option A","Option B","Option C","Option D"],"ansIdx":2}]}`;
 
     try {
       for (let i = 0; i < total; i++) {
@@ -43859,8 +44304,16 @@ Rules:
             rawMcqs.forEach(m => {
               if (!m || !m.q || !Array.isArray(m.opts) || m.opts.length < 2) return;
               const qIdx = Math.max(0, Math.min(notesArr.length - 1, Number(m.sourceQIdx || 0)));
-              const ansIdx = Math.max(0, Math.min(m.opts.length - 1, Number(m.ansIdx || 0)));
-              const cleanMq = { q: m.q, opts: m.opts.slice(0, 4), ansIdx };
+              const rawOpts = m.opts.slice(0, 4).map(o => sanitizeAcademicIndic(String(o || '').trim()));
+              const origAns = Math.max(0, Math.min(rawOpts.length - 1, Number(m.ansIdx || 0)));
+              // Fisher-Yates runtime shuffle so correct answers distribute evenly across A/B/C/D!
+              const tagged = rawOpts.map((txt, idx) => ({ txt, ok: idx === origAns }));
+              for (let si = tagged.length - 1; si > 0; si--) {
+                const sj = Math.floor(Math.random() * (si + 1));
+                const tmp = tagged[si]; tagged[si] = tagged[sj]; tagged[sj] = tmp;
+              }
+              const ansIdx = Math.max(0, tagged.findIndex(x => x.ok));
+              const cleanMq = { q: sanitizeAcademicIndic(m.q), opts: tagged.map(x => x.txt), ansIdx };
               if (!Array.isArray(notesArr[qIdx].masteryQs)) notesArr[qIdx].masteryQs = [];
               notesArr[qIdx].masteryQs.push(cleanMq);
               unitMcqs.push({
@@ -43899,14 +44352,49 @@ Rules:
         units: builtUnits
       };
       const vault = loadAcadVault().filter(b => !b.isDemo);
-      vault.unshift(bookObj);
-      saveAcadVault(vault);
-      activeBookId = bookObj.id;
-      activeUnitIdx = 0;
+      const normKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '');
+      const matchIdx = vault.findIndex(b => {
+        if (bookObj.paperCode && b.paperCode && normKey(b.paperCode) === normKey(bookObj.paperCode)) return true;
+        return normKey(b.subject) === normKey(bookObj.subject) && normKey(b.semester) === normKey(bookObj.semester);
+      });
+      let mergedIntoExisting = false;
+      if (matchIdx >= 0) {
+        // Smart-merge newly generated units into the existing Subject Book (zero duplicate clutter!)
+        const existing = vault[matchIdx];
+        const mergedUnits = Array.isArray(existing.units) ? existing.units.slice() : [];
+        builtUnits.forEach(nu => {
+          const uMatch = mergedUnits.findIndex(eu => Number(eu.unitNo) === Number(nu.unitNo) || normKey(eu.title) === normKey(nu.title));
+          if (uMatch >= 0) mergedUnits[uMatch] = nu;
+          else mergedUnits.push(nu);
+        });
+        mergedUnits.sort((a, b) => (Number(a.unitNo) || 99) - (Number(b.unitNo) || 99));
+        existing.units = mergedUnits;
+        existing.lastUpgradedAt = Date.now();
+        if (bookObj.paperCode && !existing.paperCode) existing.paperCode = bookObj.paperCode;
+        vault.splice(matchIdx, 1);
+        vault.unshift(existing);
+        saveAcadVault(vault);
+        activeBookId = existing.id;
+        // Jump straight to the first newly added/updated unit!
+        const firstNewNo = builtUnits[0] ? Number(builtUnits[0].unitNo) : 1;
+        const jumpIdx = existing.units.findIndex(u => Number(u.unitNo) === firstNewNo);
+        activeUnitIdx = jumpIdx >= 0 ? jumpIdx : 0;
+        mergedIntoExisting = true;
+      } else {
+        vault.unshift(bookObj);
+        saveAcadVault(vault);
+        activeBookId = bookObj.id;
+        activeUnitIdx = 0;
+      }
       pendingScanDraft = null;
       setProg(false);
       renderActiveBook();
-      if (typeof showToast === 'function') showToast(`🎓 Built ${bookObj.subject} (${builtUnits.length} Units · Q&A + All MCQs Ready)!`);
+      if (typeof showToast === 'function') {
+        const finalBook = vault[0];
+        showToast(mergedIntoExisting
+          ? `✨ Updated ${finalBook.subject} — Now ${finalBook.units.length} Units in 1 Book!`
+          : `🎓 Built ${bookObj.subject} (${builtUnits.length} Units · Q&A + All MCQs Ready)!`);
+      }
     } catch (err) {
       setProg(false);
       if (typeof showToast === 'function') showToast('Unit generation hit a snag — retry in a moment.');
