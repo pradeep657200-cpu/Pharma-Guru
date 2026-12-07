@@ -40720,9 +40720,16 @@ Return STRICT JSON only.`;
     const coveredSet = new Set(episodeMem.coveredIndices);
     const doneCount = coveredSet.size;
     if (progLabel) {
-      progLabel.textContent = doneCount >= total && total > 0
-        ? `All ${total} Concepts Covered · Q&A Open`
-        : `Episode Flow · ${doneCount} / ${total} Covered`;
+      if (activeCtx.isAcademicDeep) {
+        const pctFlow = total > 0 ? Math.min(100, Math.round((doneCount / total) * 100)) : 0;
+        progLabel.textContent = doneCount >= total && total > 0
+          ? 'Unit Masterclass Complete · Q&A Open'
+          : `Unit Masterclass · ${pctFlow}%`;
+      } else {
+        progLabel.textContent = doneCount >= total && total > 0
+          ? `All ${total} Concepts Covered · Q&A Open`
+          : `Episode Flow · ${doneCount} / ${total} Covered`;
+      }
     }
     if (progDots) {
       progDots.innerHTML = '';
@@ -41372,7 +41379,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
     if (partChipsEl) {
       if (totalChunks > 8) {
-        partChipsEl.innerHTML = `<span class="pm-part-chip active" id="pm-compact-chapter-pill">Chapter ${startChunk + 1} of ${totalChunks}</span>`;
+        const initLbl = isAcadDeep && ctx.questionCount
+          ? `Preparing Question 1 of ${ctx.questionCount}`
+          : `Preparing Audio Studio...`;
+        partChipsEl.innerHTML = `<span class="pm-part-chip active" id="pm-compact-chapter-pill">${initLbl}</span>`;
       } else {
         partChipsEl.innerHTML = Array.from({ length: totalChunks }, (_, idx) =>
           `<span class="pm-part-chip" data-pm-part="${idx}">Part ${idx + 1}</span>`
@@ -41389,10 +41399,20 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       setLoaderStep(1);
       pmLoaderPct = Math.min(76, 30 + Math.round(((ch + 0.3) / totalChunks) * 44));
       paintLoaderMeter();
+      const pctNow = Math.max(3, Math.min(99, Math.round(((ch + 0.5) / totalChunks) * 100)));
       if (partChipsEl) {
         if (totalChunks > 8) {
           const cp = document.getElementById('pm-compact-chapter-pill');
-          if (cp) cp.textContent = `${isAcadDeep ? 'Deep Chapter' : 'Chapter'} ${ch + 1} of ${totalChunks}`;
+          if (cp) {
+            if (isAcadDeep) {
+              const qn = slice[0] && slice[0].qNum;
+              cp.textContent = (qn && ctx.questionCount)
+                ? `Question ${qn} of ${ctx.questionCount} · ${pctNow}%`
+                : `Connecting Key MCQs · ${pctNow}%`;
+            } else {
+              cp.textContent = `Studio Progress · ${pctNow}%`;
+            }
+          }
         } else {
           partChipsEl.querySelectorAll('.pm-part-chip').forEach((el, idx) => {
             el.classList.toggle('done', idx < ch);
@@ -41402,17 +41422,19 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       }
       if (connectingMsg) {
         connectingMsg.textContent = isAcadDeep
-          ? `Crafting Deep Masterclass (${ch + 1}/${totalChunks})...`
+          ? `Crafting Your Unit Masterclass...`
           : `Writing Studio Dialogue (${ch + 1}/${totalChunks})...`;
       }
       if (miniTextEl && isMinimized) {
-        miniTextEl.textContent = `${ch + 1}/${totalChunks}`;
-        if (miniPillEl) miniPillEl.title = `Crafting Studio Dialogue (${ch + 1}/${totalChunks})...`;
+        miniTextEl.textContent = isAcadDeep ? `${pctNow}%` : `${ch + 1}/${totalChunks}`;
+        if (miniPillEl) miniPillEl.title = isAcadDeep ? `Crafting Unit Masterclass (${pctNow}%)...` : `Crafting Studio Dialogue (${ch + 1}/${totalChunks})...`;
       }
       const tkEl = document.getElementById('pm-loader-ticker');
       if (tkEl) {
         const labelSrc = (isAcadDeep && slice[0] && slice[0].sectionTitle) ? slice[0].sectionTitle : (slice[0] ? slice[0].topic : '');
-        tkEl.textContent = `${isAcadDeep ? 'Chapter' : 'Part'} ${ch + 1}/${totalChunks} · ${sanitizeForSpokenContext(labelSrc).slice(0, 42)}`;
+        tkEl.textContent = isAcadDeep
+          ? sanitizeForSpokenContext(labelSrc).slice(0, 48)
+          : `Part ${ch + 1}/${totalChunks} · ${sanitizeForSpokenContext(labelSrc).slice(0, 42)}`;
       }
 
       if (isAcadDeep && ch > startChunk) {
@@ -41568,7 +41590,7 @@ ${closingNote}
     if (partChipsEl) {
       if (totalChunks > 8) {
         const cp = document.getElementById('pm-compact-chapter-pill');
-        if (cp) { cp.textContent = `All ${totalChunks} Chapters Mastered ✓`; cp.classList.remove('active'); cp.classList.add('done'); }
+        if (cp) { cp.textContent = isAcadDeep ? 'Unit Masterclass Ready ✓' : 'Studio Dialogue Ready ✓'; cp.classList.remove('active'); cp.classList.add('done'); }
       } else {
         partChipsEl.querySelectorAll('.pm-part-chip').forEach(el => {
           el.classList.remove('active');
@@ -41733,7 +41755,9 @@ ${closingNote}
     if (lobbyMeta) {
       lobbyMeta.textContent = (currentUniverseMode === 'pyq' && currentScope === 'bytopic')
         ? `${activeCtx.count} PYQs · Full Topic Mastery`
-        : `${activeCtx.scopeLabel} · ${activeCtx.count} Concepts`;
+        : (activeCtx.isAcademicDeep
+            ? activeCtx.scopeLabel
+            : `${activeCtx.scopeLabel} · ${activeCtx.count} Concepts`);
     }
 
     const doneCount = episodeMem.coveredIndices.length;
@@ -43265,7 +43289,7 @@ ${closingNote}
           readyPlaySub.textContent = startSeg > 0
             ? 'Saved progress ready · Tap Play to resume'
             : (activeCtx && activeCtx.isAcademicDeep && activeCtx.questionCount
-                ? `${activeCtx.questionCount} Questions · ${activeCtx.count} Deep Chapters ready · Tap Play`
+                ? `${activeCtx.questionCount} Questions${activeCtx.mcqCount ? ` + ${activeCtx.mcqCount} MCQs` : ''} ready · Tap Play`
                 : (activeCtx && activeCtx.count
                     ? `${activeCtx.count} concepts ready · Tap Play to begin`
                     : 'Guru & Sona are ready · Tap Play to begin'));
@@ -43441,7 +43465,7 @@ ${closingNote}
       const launchGen = sessionGen;
       setLoaderStep(1);
       setUiState('connecting');
-      if (connectingMsg) connectingMsg.textContent = `Crafting Studio Dialogue (${activeCtx.count} Concepts)...`;
+      if (connectingMsg) connectingMsg.textContent = activeCtx.isAcademicDeep ? 'Crafting Your Unit Masterclass...' : `Crafting Studio Dialogue (${activeCtx.count} Concepts)...`;
       try {
         masterScript = await synthesizeMasterScript(activeCtx, forceFreshResearch, launchGen);
         if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return;
@@ -47595,59 +47619,45 @@ ${docStyles}
 
     const readyUnits = book.units.filter(u => u && u.status !== 'pending_retry');
     const pool = readyUnits.length ? readyUnits : book.units;
-    const picked = new Set([Math.min(activeUnitIdx, pool.length - 1)]);
+    let selectedIdx = Math.min(Math.max(0, activeUnitIdx), pool.length - 1);
     if (titleElP) titleElP.textContent = sanitizeAcademicIndic(book.subject);
+    if (toggleAllBtn) toggleAllBtn.style.display = 'none';
 
     const syncUI = () => {
       listEl.innerHTML = pool.map((u, idx) => {
         const uNo = u.unitNo || (idx + 1);
-        const isOn = picked.has(idx);
+        const isOn = (idx === selectedIdx);
         const qCnt = (u.notes || []).length;
-        return `<div class="acad-pod-item ${isOn ? 'is-picked' : ''}" data-pod-idx="${idx}" role="checkbox" aria-checked="${isOn ? 'true' : 'false'}" tabindex="0">
+        const mCnt = Array.isArray(u.mcqs) ? u.mcqs.filter(m => m && m.q).length : 0;
+        const metaTxt = `${qCnt} Question${qCnt === 1 ? '' : 's'}${mCnt ? ` · ${mCnt} MCQs` : ''}`;
+        return `<div class="acad-pod-item ${isOn ? 'is-picked' : ''}" data-pod-idx="${idx}" role="radio" aria-checked="${isOn ? 'true' : 'false'}" tabindex="0">
           <span class="acad-pod-chk">✓</span>
           <div class="acad-pod-item-body">
             <div class="acad-pod-item-t">Unit ${uNo}: ${esc(sanitizeAcademicIndic(u.title || ''))}</div>
-            <div class="acad-pod-item-s">${qCnt} Q&amp;A${(u.topics && u.topics.length) ? ' · ' + esc(sanitizeAcademicIndic(u.topics[0]).slice(0, 42)) : ''}</div>
+            <div class="acad-pod-item-s">${metaTxt}</div>
           </div>
         </div>`;
       }).join('');
       listEl.querySelectorAll('[data-pod-idx]').forEach(el => {
         el.addEventListener('click', () => {
-          const i = Number(el.getAttribute('data-pod-idx'));
-          if (picked.has(i)) picked.delete(i);
-          else picked.add(i);
+          selectedIdx = Number(el.getAttribute('data-pod-idx'));
           syncUI();
         });
       });
-      const cnt = picked.size;
-      if (toggleAllBtn) { toggleAllBtn.style.display = pool.length > 1 ? 'inline-flex' : 'none'; toggleAllBtn.textContent = (cnt === pool.length) ? '1 Unit' : `All ${pool.length}`; }
-      launchBtn.disabled = cnt === 0;
+      const selU = pool[selectedIdx];
+      const selNo = selU ? (selU.unitNo || (selectedIdx + 1)) : 1;
+      launchBtn.disabled = !selU;
       if (launchLbl) {
-        launchLbl.textContent = cnt === 0
-          ? 'Select at least 1 Unit'
-          : (cnt === pool.length && pool.length > 1
-              ? `Start Full Subject Podcast (${cnt} Units)`
-              : `Start Podcast (${cnt} Unit${cnt === 1 ? '' : 's'})`);
+        launchLbl.textContent = `Open Unit ${selNo} Podcast`;
       }
     };
 
-    if (toggleAllBtn) {
-      toggleAllBtn.onclick = () => {
-        if (picked.size === pool.length) {
-          picked.clear();
-          picked.add(Math.min(activeUnitIdx, pool.length - 1));
-        } else {
-          pool.forEach((_, idx) => picked.add(idx));
-        }
-        syncUI();
-      };
-    }
     const closeSheet = () => overlay.classList.remove('open');
     if (closeBtn) closeBtn.onclick = closeSheet;
     overlay.onclick = (e) => { if (e.target === overlay) closeSheet(); };
 
     launchBtn.onclick = () => {
-      const chosen = Array.from(picked).sort((a, b) => a - b).map(i => pool[i]).filter(Boolean);
+      const chosen = pool[selectedIdx] ? [pool[selectedIdx]] : [];
       if (!chosen.length) return;
       const cleanSubj = sanitizeAcademicIndic(book.subject || 'Academic Subject').replace(/`([^`]+)`/g, '$1').trim();
       const unitTags = chosen.length === 1
@@ -47747,8 +47757,8 @@ ${docStyles}
         return [qClean, ansTxt ? `सही उत्तर: ${ansTxt}` : '', noteTxt ? `तथ्य: ${noteTxt}` : ''].filter(Boolean).join(' — ');
       };
 
-      const MAX_ACAD_CHAPTERS = chosen.length === 1 ? 36 : 45;
-      const pairHeadings = chosen.length > 1;
+      const MAX_ACAD_CHAPTERS = 120;
+      const pairHeadings = false;
       let totalLongQuestions = 0;
       let totalMcqsIncluded = 0;
 
@@ -47797,6 +47807,7 @@ ${docStyles}
             idx: items.length,
             id: `acad_u${uNo}_q${ni + 1}_found`,
             role: 'foundation',
+            qNum: ni + 1,
             parentQuestion: qText,
             sectionTitle: `बड़ी तस्वीर और मूल समझ (प्रश्न ${ni + 1})`,
             topic: uTitle,
@@ -47820,6 +47831,7 @@ ${docStyles}
               idx: items.length,
               id: `acad_u${uNo}_q${ni + 1}_h${si + 1}`,
               role: 'heading_deep_dive',
+              qNum: ni + 1,
               parentQuestion: qText,
               sectionTitle: secTitle,
               topic: uTitle,
@@ -47841,6 +47853,7 @@ ${docStyles}
               idx: items.length,
               id: `acad_u${uNo}_q${ni + 1}_blue`,
               role: 'blueprint_and_bridge',
+              qNum: ni + 1,
               parentQuestion: qText,
               sectionTitle: `एग्जाम हॉल ब्लूप्रिंट और मुख्य तथ्य (प्रश्न ${ni + 1})`,
               topic: uTitle,
