@@ -40623,7 +40623,9 @@ Return STRICT JSON only.`;
         }
 
         let buf = null;
-        for (let attempt = 0; attempt < 3 && !buf; attempt++) {
+        const maxDlAtt = 6;
+        const rlWaitSchedule = [22000, 42000, 64000, 64000, 64000];
+        for (let attempt = 0; attempt < maxDlAtt && !buf; attempt++) {
           if (job.cancelled) break;
           try {
             const apiKey = getApiKeySafe();
@@ -40631,7 +40633,7 @@ Return STRICT JSON only.`;
             const freshBuf = await synthesizeMultiSpeakerTts(item.turns, apiKey, -1);
             if (freshBuf) {
               buf = freshBuf;
-              if (job.epKey) pmVaultSaveSegment(job.epKey, i, freshBuf);
+              if (job.epKey) await pmVaultSaveSegment(job.epKey, i, freshBuf);
               if (activeCtx && activeCtx.memKey === job.epKey) {
                 episodeDecodedAudioMap.set(i, freshBuf);
               }
@@ -40641,18 +40643,21 @@ Return STRICT JSON only.`;
               quotaStopped = true;
               break;
             }
-            if (attempt < 2 && !job.cancelled) {
-              const waitMs = (err && err.isRateLimit) ? (4500 * (attempt + 1)) : 1800;
-              syncDirectDlUi(job, 'Taking a brief breather...');
-              await new Promise(r => setTimeout(r, waitMs));
+            if (attempt < maxDlAtt - 1 && !job.cancelled) {
+              const waitMs = (err && err.isRateLimit) ? (rlWaitSchedule[attempt] || 64000) : (2200 * (attempt + 1));
+              const totalWaitSec = Math.max(1, Math.round(waitMs / 1000));
+              for (let rem = totalWaitSec; rem > 0 && !job.cancelled; rem--) {
+                syncDirectDlUi(job, `Studio breather (${rem}s) · ${orderedPcm16.length}/${job.total} parts safely saved`);
+                await new Promise(r => setTimeout(r, 1000));
+              }
             }
           }
         }
         if (buf) {
           orderedPcm16.push(resampleAudioBufferTo24kInt16(buf));
           job.done = i + 1;
-          syncDirectDlUi(job, 'Progress saved automatically · Tap Play anytime');
-          if (i + 1 < job.total && !job.cancelled) await new Promise(r => setTimeout(r, 450));
+          syncDirectDlUi(job, `${job.done}/${job.total} parts saved · Tap Play anytime`);
+          if (i + 1 < job.total && !job.cancelled) await new Promise(r => setTimeout(r, 650));
         } else {
           break;
         }
@@ -40667,10 +40672,20 @@ Return STRICT JSON only.`;
         return;
       }
 
-      syncDirectDlUi(job, 'Finalizing your offline audio...');
+      if (orderedPcm16.length < job.total) {
+        const savedPct = job.total > 0 ? Math.round((orderedPcm16.length / job.total) * 100) : 0;
+        if (typeof showToast === 'function' && !job.cancelled) {
+          showToast(quotaStopped
+            ? `Daily API limit reached at ${orderedPcm16.length}/${job.total} parts (${savedPct}%) — all parts are safely saved! Add a backup key or resume later.`
+            : `Paused at ${orderedPcm16.length}/${job.total} parts (${savedPct}%) — all parts are safely saved! Tap Save Offline Audio to continue.`);
+        }
+        return;
+      }
+
+      syncDirectDlUi(job, 'Finalizing your complete offline audio...');
       const wavBlob = stitchPcm16ChunksToWavBlob(orderedPcm16, 0.22, 24000);
       if (!wavBlob) return;
-      const safeName = job.title.replace(/[^a-zA-Z0-9ऀ-ॿ]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'Podcast_Mehfil';
+      const safeName = job.title.replace(/[^a-zA-Z0-9\u0900-\u097F]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'Podcast_Mehfil';
       const url = URL.createObjectURL(wavBlob);
       const a = document.createElement('a');
       a.href = url;
@@ -40685,14 +40700,7 @@ Return STRICT JSON only.`;
       const totalWavSec = Math.round(orderedPcm16.reduce((acc, arr) => acc + (arr ? arr.length / 24000 : 0), 0) + Math.max(0, orderedPcm16.length - 1) * 0.22);
       const durLbl = formatJourneyTime(totalWavSec * 1000);
       if (typeof showToast === 'function') {
-        const savedPct = job.total > 0 ? Math.round((orderedPcm16.length / job.total) * 100) : 100;
-        if (orderedPcm16.length >= job.total) {
-          showToast(`Saved Offline: "${job.title}" (${durLbl})`);
-        } else if (quotaStopped) {
-          showToast(`Saved ${savedPct}% (${durLbl}) offline — the rest will resume automatically later.`);
-        } else {
-          showToast(`Paused at ${savedPct}% (${durLbl}) — saved progress will resume right where you left off.`);
-        }
+        showToast(`Complete Full Episode Saved: "${job.title}" (${durLbl} WAV)!`);
       }
     } finally {
       releaseDownloadWakeLock();
