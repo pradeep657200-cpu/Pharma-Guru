@@ -15791,10 +15791,7 @@ body.theme-night .acad-pod-item-s { color: #94A3B8; }
 #acad-live-dock.minimized.is-idle-fade {
   opacity: 0.34 !important;
 }
-#acad-live-dock.minimized:hover,
-#acad-live-dock.minimized:active {
-  opacity: 1 !important;
-}
+/* sticky-touch hover removed; handled cleanly by shastrya-glass-orb-v3-css */
 #acad-live-dock.minimized .ald-title,
 #acad-live-dock.minimized .ald-timer {
   display: none !important;
@@ -16469,6 +16466,333 @@ body:not(.theme-night) .acad-mcq-card {
   }
 }
 </style>
+
+<style id="shastrya-glass-orb-v3-css">
+/* === SHASTRYA LUXURY FROSTED GLASS PROGRESS ORB v3 + UNBREAKABLE EXPANDED ANCHOR === */
+
+/* 1. Unbreakable Expanded Card Anchoring (NEVER flies off screen after orb drag!) */
+#acad-live-dock:not(.minimized) {
+  transition: opacity 0.22s ease !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 16px !important;
+  top: auto !important;
+  transform: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: auto !important;
+  max-width: 440px !important;
+  opacity: 1 !important;
+}
+@media (min-width: 640px) {
+  #acad-live-dock:not(.minimized) {
+    left: 50% !important;
+    right: auto !important;
+    bottom: 20px !important;
+    top: auto !important;
+    transform: translateX(-50%) !important;
+    width: 430px !important;
+  }
+}
+
+/* 2. Hide SVG Ring when Expanded; Show ONLY in Minimized Orb */
+#acad-live-dock .ald-ring-svg {
+  display: none;
+}
+
+/* 3. Luxury 54x54px Theme-Adaptive Frosted Ceramic-Glass Progress Orb */
+#acad-live-dock.minimized {
+  width: 54px !important;
+  height: 54px !important;
+  min-width: 54px !important;
+  max-width: 54px !important;
+  min-height: 54px !important;
+  max-height: 54px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+  touch-action: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grab !important;
+  /* Light / Warm Paper Theme: Luminous Frosted Pearl Ceramic-Glass */
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(20px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
+  border: 1px solid rgba(124, 58, 237, 0.16) !important;
+  box-shadow:
+    0 10px 26px rgba(30, 27, 75, 0.18),
+    0 2px 6px rgba(124, 58, 237, 0.10),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease !important;
+}
+
+/* Dark / Night Theme: Smoked Obsidian-Gold Frosted Glass */
+body[data-theme="dark"] #acad-live-dock.minimized,
+body.theme-night #acad-live-dock.minimized {
+  background: rgba(15, 23, 42, 0.88) !important;
+  border: 1px solid rgba(167, 139, 250, 0.28) !important;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.52),
+    0 0 18px rgba(124, 58, 237, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* SVG Circular Progress Ring around perimeter */
+#acad-live-dock.minimized .ald-ring-svg {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 54px !important;
+  height: 54px !important;
+  pointer-events: none !important;
+}
+#acad-live-dock.minimized .ald-ring-track {
+  stroke: rgba(124, 58, 237, 0.12);
+}
+body[data-theme="dark"] #acad-live-dock.minimized .ald-ring-track,
+body.theme-night #acad-live-dock.minimized .ald-ring-track {
+  stroke: rgba(255, 255, 255, 0.12);
+}
+#acad-live-dock.minimized .ald-ring-arc {
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 0 3px rgba(124, 58, 237, 0.35));
+}
+
+/* Hide clunky stacked spinner in minimized mode — Ring IS the live indicator! */
+#acad-live-dock.minimized .ald-orb,
+#acad-live-dock.minimized .ald-title-txt,
+#acad-live-dock.minimized .ald-timer,
+#acad-live-dock.minimized .ald-min-btn,
+#acad-live-dock.minimized .ald-brand {
+  display: none !important;
+}
+
+/* Dead-Center Crisp Percentage inside the Ring */
+#acad-live-dock.minimized .ald-head,
+#acad-live-dock.minimized .ald-right-meta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+#acad-live-dock.minimized .ald-mini-expand {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1 !important;
+  color: #1E1B4B !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body[data-theme="dark"] #acad-live-dock.minimized .ald-mini-expand,
+body.theme-night #acad-live-dock.minimized .ald-mini-expand {
+  color: #FDE68A !important;
+}
+
+/* Drag state */
+#acad-live-dock.minimized.is-dragging {
+  cursor: grabbing !important;
+  transition: none !important;
+  transform: scale(1.06) !important;
+  opacity: 1 !important;
+}
+
+/* TRUE Auto-Fade on Android Touch (NO sticky :hover override!) */
+#acad-live-dock.minimized.is-idle-fade {
+  opacity: 0.28 !important;
+}
+#acad-live-dock.minimized.is-idle-fade:hover {
+  opacity: 0.28 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #acad-live-dock.minimized.is-idle-fade:hover {
+    opacity: 1 !important;
+  }
+}
+</style>
+
+<style id="shastrya-clean-podcast-acad-css">
+/* 1. Never clutter main/reading screens with unsolicited bottom Continue Listening bar */
+#pm-continue-dock {
+  display: none !important;
+}
+
+/* 2. Sleek Inside-Podcast Continue Listening Card */
+.pm-lobby-continue-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(16, 185, 129, 0.10));
+  border: 1px solid rgba(139, 92, 246, 0.30);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+}
+.pm-lobby-continue-card.hidden {
+  display: none !important;
+}
+.pm-lcc-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pm-lcc-kicker {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #10B981;
+}
+.pm-lcc-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink, #0f172a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-theme="dark"] .pm-lcc-title,
+body.theme-night .pm-lcc-title {
+  color: #F8FAFC;
+}
+.pm-lcc-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted, #64748b);
+}
+.pm-lcc-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+  margin-top: 3px;
+}
+.pm-lcc-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #7C3AED, #10B981);
+  transition: width 0.3s ease;
+}
+.pm-lcc-btn {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.30);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pm-lcc-btn:active {
+  transform: scale(0.96);
+}
+
+/* 3. Academic Studio Hero Toolbar: Prominent Podcast Pill + Compact Books Switcher (Zero Truncated Title!) */
+.acad-zen-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+#acad-home-btn-podcast.acad-zen-pod-hero {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 112px !important;
+  height: 38px !important;
+  padding: 0 14px !important;
+  border-radius: 12px !important;
+  border: none !important;
+  background: linear-gradient(135deg, #EA580C 0%, #C026D3 55%, #7C3AED 100%) !important;
+  color: #FFFFFF !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  box-shadow: 0 6px 16px rgba(192, 38, 211, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  cursor: pointer !important;
+  transition: transform 0.16s ease, box-shadow 0.2s ease !important;
+}
+#acad-home-btn-podcast.acad-zen-pod-hero:active {
+  transform: scale(0.96) !important;
+}
+#acad-home-btn-podcast.acad-zen-pod-hero svg {
+  color: #FFFFFF !important;
+  flex-shrink: 0;
+}
+.acad-book-switcher-wrap {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  flex: 0 0 38px !important;
+  border-radius: 11px !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  background: var(--card, #ffffff) !important;
+  color: var(--ink, #0f172a) !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+}
+body[data-theme="dark"] .acad-book-switcher-wrap,
+body.theme-night .acad-book-switcher-wrap {
+  background: rgba(30, 41, 59, 0.85) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #E2E8F0 !important;
+}
+.acad-book-switcher-wrap select#acad-home-book-select {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  opacity: 0 !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 2 !important;
+}
+@media (max-width: 420px) {
+  #acad-home-btn-podcast.acad-zen-pod-hero { height: 36px !important; font-size: 0.80rem !important; padding: 0 10px !important; }
+  .acad-book-switcher-wrap { width: 35px !important; height: 36px !important; flex: 0 0 35px !important; border-radius: 10px !important; }
+}
+@media (max-width: 375px) {
+  .acad-zen-bar { gap: 4px !important; }
+  #acad-home-btn-podcast.acad-zen-pod-hero { min-width: 0 !important; padding: 0 8px !important; font-size: 0.76rem !important; gap: 4px !important; height: 34px !important; }
+  #acad-home-btn-new.acad-zen-new { padding: 0 8px !important; font-size: 0.72rem !important; height: 34px !important; }
+  .acad-zen-bar .acad-zen-icon-btn, .acad-book-switcher-wrap { width: 32px !important; flex: 0 0 32px !important; height: 34px !important; border-radius: 9px !important; }
+}
+</style>
 </head>
 <body data-universe="mcq">
 <!-- SHASTRYA ARCHITECTURAL CINEMA INTRO (MASTERPIECE EDITION) -->
@@ -16682,9 +17006,9 @@ body:not(.theme-night) .acad-mcq-card {
     <section id="titan-academic-home" class="no-print" aria-label="Academic Semester Workspace">
       <div class="acad-home-card-shell">
         <div class="acad-zen-bar">
-          <select class="acad-select" id="acad-home-book-select" aria-label="Saved Semester Subjects"></select>
+          <button type="button" class="acad-zen-pod-hero" id="acad-home-btn-podcast" title="Podcast Studio" aria-label="Podcast Studio"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>Podcast</span></button>
           <button type="button" class="acad-btn royal acad-zen-new" id="acad-home-btn-new" title="Add New Subject"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> New</button>
-          <button type="button" class="acad-zen-icon-btn" id="acad-home-btn-podcast" title="Podcast Studio (1 Unit or Multi-Unit Combo)" aria-label="Podcast Studio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></button>
+          <span class="acad-book-switcher-wrap" title="Switch Saved Subject"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><select class="acad-select" id="acad-home-book-select" aria-label="Switch Saved Subject"></select></span>
           <button type="button" class="acad-zen-icon-btn" id="acad-home-btn-search-toggle" title="Search topic, unit, or keyword" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
           <button type="button" class="acad-zen-icon-btn" id="acad-home-btn-more" title="Studio Tools (PDF, Upgrade, Delete)" aria-label="Studio Tools"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/><circle cx="5" cy="12" r="1.4"/></svg></button>
           <div class="acad-more-menu" id="acad-more-menu" role="menu">
@@ -36107,6 +36431,15 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
             <input type="text" class="pm-topic-opt-input" id="pm-topic-exam-input" placeholder="Exam / Goal (Optional — e.g., GPAT, NIPER, Pharmacist, Casual)" />
           </div>
         </div>
+        <div class="pm-lobby-continue-card hidden" id="pm-lobby-continue-card">
+          <div class="pm-lcc-info">
+            <div class="pm-lcc-kicker" id="pm-lcc-kicker">Continue Listening</div>
+            <div class="pm-lcc-title" id="pm-lcc-title">Podcast Episode</div>
+            <div class="pm-lcc-sub" id="pm-lcc-sub">0/0 Covered</div>
+            <div class="pm-lcc-bar"><div class="pm-lcc-bar-fill" id="pm-lcc-bar-fill" style="width:0%"></div></div>
+          </div>
+          <button type="button" class="pm-lcc-btn" id="pm-lcc-btn-resume">▶ Resume</button>
+        </div>
         <div class="pm-resume-banner hidden" id="pm-resume-banner"></div>
         <div class="pm-lobby-actions">
           <button type="button" class="pm-action-btn" id="pm-btn-start">
@@ -36205,7 +36538,7 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
           <span>Restart Episode</span>
         </button>
         <button type="button" class="pm-action-btn blue hidden" id="pm-btn-set-key">Set Gemini API Key</button>
-        <button type="button" class="pm-action-btn secondary hidden" id="pm-btn-err-save-wav" title="Save already-played clean episode audio as WAV (0 API calls)">
+        <button type="button" class="pm-action-btn secondary hidden" id="pm-btn-err-save-wav" title="Save episode audio as WAV">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span id="pm-btn-err-save-wav-label">Download Audio</span>
         </button>
@@ -38632,7 +38965,7 @@ Return STRICT JSON only.`;
       wavHistBtn.style.color = '#6ee7b7';
       wavHistBtn.style.borderColor = 'rgba(52,211,153,0.4)';
       wavHistBtn.textContent = '⬇ WAV';
-      wavHistBtn.title = 'Download saved offline 24kHz WAV audio (0 API)';
+      wavHistBtn.title = 'Download saved offline WAV audio';
       wavHistBtn.onclick = () => downloadEpisodeWavFromVault(item.id, item.title);
       acts.appendChild(wavHistBtn);
       pmVaultCountEpisodeSegments(item.id).then((cnt) => {
@@ -39585,7 +39918,7 @@ Return STRICT JSON only.`;
       if (typeof showToast === 'function') {
         showToast(isFull
           ? `Saved complete pure episode (${durLbl} WAV · doubts excluded)!`
-          : `Saved ${orderedPcm16.length}/${total} ready parts (${durLbl} WAV · 0 API · doubts excluded).`);
+          : `Saved ${orderedPcm16.length}/${total} ready parts (${durLbl} WAV · Saved Offline).`);
       }
     } finally {
       isExportingEpisodeAudio = false;
@@ -39683,7 +40016,7 @@ Return STRICT JSON only.`;
         if (job.cancelled) break;
         const item = segSnapshot[i];
         const hasCached = !!(item.memBuf || vaultByIdx.has(i));
-        syncDirectDlUi(job, hasCached ? `Part ${i + 1} loaded from Vault (0 API)` : `Rendering Part ${i + 1}/${job.total} in background...`);
+        syncDirectDlUi(job, hasCached ? `Part ${i + 1} loaded from Saved Audio` : `Rendering Part ${i + 1}/${job.total} in background...`);
 
         if (item.memBuf) {
           orderedPcm16.push(resampleAudioBufferTo24kInt16(item.memBuf));
@@ -40218,11 +40551,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   "items": [
     {
       "topic": "Specific atomic sub-topic title (never a giant vague chapter heading)",
-      "qText": "Simple spoken Devanagari Hindi mein ek mazedaar curiosity sawaal ya mukhya baat (only technical term in English)",
+      "qText": "सरल देवनागरी हिंदी में एक रोचक सवाल या मुख्य बात (केवल technical term English में)",
       "ans": "Exact authoritative fact / drug class / IP-BP standard / Schedule / value",
-      "trap": "Simple spoken Devanagari Hindi mein woh aam galti ya confusion jo exam mein students kar dete hain (only technical term in English)",
+      "trap": "सरल देवनागरी हिंदी में वह आम गलती या confusion जो परीक्षा में छात्र कर देते हैं (केवल technical term English में)",
       "hook": "Simple spoken Devanagari Hindi mein ek mazedaar desi kahani ya udaharan (rasoi, gaon ki sadak, barish ki mitti, cycle ka brake, kumhar ka chaak) jisse 5 second mein baat dimaag mein chhap jaye",
-      "exp": "Simple spoken Devanagari Hindi mein iska asli practical kaaran aur exam se juda seedha fayda (only technical term in English)"
+      "exp": "सरल देवनागरी हिंदी में इसका असली practical कारण और परीक्षा से जुड़ा सीधा फ़ायदा (केवल technical term English में)"
     }
   ]
 }`;
@@ -43823,6 +44156,17 @@ ${closingNote}
 
 <!-- Floating Bottom Live Textbook Studio Dock -->
 <div id="acad-live-dock" role="status" aria-live="polite">
+  <svg class="ald-ring-svg" viewBox="0 0 54 54" aria-hidden="true">
+    <defs>
+      <linearGradient id="aldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7C3AED"/>
+        <stop offset="52%" stop-color="#2563EB"/>
+        <stop offset="100%" stop-color="#10B981"/>
+      </linearGradient>
+    </defs>
+    <circle class="ald-ring-track" cx="27" cy="27" r="23" fill="none" stroke-width="3.2"/>
+    <circle class="ald-ring-arc" id="ald-ring-arc" cx="27" cy="27" r="23" fill="none" stroke="url(#aldRingGrad)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="144.51" stroke-dashoffset="135" transform="rotate(-90 27 27)"/>
+  </svg>
   <div class="ald-head">
     <div class="ald-brand">
       <span class="ald-orb" aria-hidden="true">
@@ -44318,7 +44662,7 @@ ${closingNote}
         if (_dockEl && _dockEl.classList.contains('minimized') && !_dockEl.classList.contains('is-dragging')) {
           _dockEl.classList.add('is-idle-fade');
         }
-      }, 3200);
+      }, 2400);
     }
   }
   function _resetDockPos() {
@@ -44386,7 +44730,7 @@ ${closingNote}
         const r = _dockEl.getBoundingClientRect();
         const snapLeft = (r.left + r.width / 2) < (window.innerWidth / 2)
           ? 12
-          : Math.max(12, window.innerWidth - 58 - 12);
+          : Math.max(12, window.innerWidth - 54 - 12);
         _dockEl.style.left = snapLeft + 'px';
         _dockEl.style.right = 'auto';
         _dockEl.style.bottom = 'auto';
@@ -44412,6 +44756,8 @@ ${closingNote}
     if (_dockFill) _dockFill.style.width = `${p}%`;
     if (_dockPct) _dockPct.textContent = `${p}%`;
     if (_dockMiniPct) _dockMiniPct.textContent = `${p}%`;
+    const _ringArc = document.getElementById('ald-ring-arc');
+    if (_ringArc) { const circ = 144.51; _ringArc.style.strokeDashoffset = String(Math.max(0, circ * (1 - p / 100)).toFixed(2)); }
     if (txt) {
       const cleanTxt = String(txt).replace(/\s+/g, ' ').trim();
       if (progText) progText.textContent = cleanTxt;
@@ -44431,7 +44777,7 @@ ${closingNote}
       if (_dockFoot) {
         _dockFoot.textContent = isScan
           ? '● Locking exact university units & sub-topics...'
-          : (p >= 70 ? '● Polishing Objective MCQs & Mastery-Gate...' : '● Drag pill when minimized · Auto-saves');
+          : (p >= 70 ? '● Polishing Objective MCQs & Mastery-Gate...' : '● Auto-saving units in background');
       }
     }
   }
@@ -44443,11 +44789,13 @@ ${closingNote}
       if (_progElapsedTimer) { clearInterval(_progElapsedTimer); _progElapsedTimer = null; }
       _progStartTs = 0;
       _progCurrentPct = 0;
-      if (_dockEl) { _dockEl.classList.remove('active', 'minimized'); }
+      if (_dockEl) { _dockEl.classList.remove('active', 'minimized'); _resetDockPos(); }
       document.body.classList.remove('acad-dock-open');
       return;
     }
     if (_dockEl) {
+      if (!_dockEl.classList.contains('minimized')) _resetDockPos();
+      else _armDockAutoFade();
       _dockEl.classList.add('active');
       document.body.classList.add('acad-dock-open');
     }
@@ -45626,10 +45974,28 @@ Unit 1: <Exact Unit Title>
     const builtUnits = [];
     const total = selectedIndices.length;
 
-    const isPureEnglish = draft.lang === 'English';
+    const isPureEnglish = String(draft.lang || '').trim().toLowerCase() === 'english';
     const langRule = isPureEnglish
-      ? 'LANGUAGE LAW (100% PURE ENGLISH): Write EVERY question, heading, explanation, table, example, and MCQ strictly in crystal-clear, high-scoring Indian University Exam English. Zero Hindi.'
-      : 'LANGUAGE LAW (KHAN-SIR-STYLE EASY HINDI + LATIN ENGLISH TERMS): Write all explanations in effortless, crystal-clear everyday Devanagari Hindi so even a first-time learner understands instantly and can write smoothly in the exam hall — ZERO heavy Sanskritized Hindi. Keep EVERY English technical term, thinker name, book title, law, formula, apparatus, and scientific keyword strictly in English Latin script wrapped in backticks (e.g., `Social Facts`, `IS 456:2000`, `Pharmacology`). NEVER transliterate English words into Devanagari.';
+      ? 'LANGUAGE LAW (100% PURE ACADEMIC ENGLISH): Write EVERY question, heading, explanation, table, example, and MCQ strictly in crystal-clear, high-scoring Indian University Exam English. Zero Hindi.'
+      : 'STRICT DEVANAGARI SCRIPT LAW (ZERO ROMAN HINGLISH — HARD BAN!): Write EVERY question stem, heading, intro, bullet, explanation, example, examTip, conclusion, and MCQ in pure **देवनागरी हिंदी (Devanagari Unicode U+0900–U+097F)** mixed naturally with standard English technical terms in Latin script wrapped in backticks (e.g., `Enlightenment`, `Social Facts`, `IS 456:2000`, `Pharmacology`). ABSOLUTE HARD BAN on WhatsApp/Chat Roman Hinglish (NEVER write Hindi words like "ka, ke, ki, mein, hai, tha, thi, aur, par, se, jisne, hota, pehle, samajh" in English/Roman letters — NOT EVEN A SINGLE WORD!). ❌ FORBIDDEN: "18th century ka Enlightenment European history mein ek aisi revolution thi..." ✅ REQUIRED: "18वीं सदी का `Enlightenment` यूरोपीय इतिहास की एक ऐसी बौद्धिक क्रांति थी, जिसने `Traditional Authority` को चुनौती दी और `Reason` व `Scientific Method` को केंद्र में स्थापित किया।" Keep English technical terms strictly in English Latin script — NEVER transliterate English words into Devanagari.';
+    // Deterministic Runtime Anti-Roman-Hinglish Guard (zero WhatsApp Hinglish ever reaches screen!)
+    function _hasRomanHinglishLeak(obj) {
+      if (isPureEnglish || !obj) return false;
+      const sample = JSON.stringify(obj);
+      const devaCount = (sample.match(/[\u0900-\u097F]/g) || []).length;
+      const romanHits = (sample.match(/\b(?:mein|hai|hain|tha|thi|the|aur|hota|hoti|hote|jisne|jismein|karke|pehle|baad|chahiye|sakta|sakti|samajh|chunauti|vishwas|ekshatradhipatya|dwara|ke\s+liye|ki\s+tarah|ka\s+ek|ke\s+baad)\b/gi) || []).length;
+      return romanHits >= 4 || (sample.length > 220 && devaCount < 25);
+    }
+    async function _enforceDevanagariIfLeaked(rawObj, runner) {
+      if (!_hasRomanHinglishLeak(rawObj) || typeof runner !== 'function') return rawObj;
+      try {
+        const fixSys = `You are a strict Devanagari Hindi Script Editor. Convert ALL Romanized/WhatsApp Hindi words ("ka, ke, ki, mein, aur, hai, tha, thi, jisne, hota...") in the given JSON into natural, crisp, exam-ready **देवनागरी हिंदी (Devanagari Unicode)** while keeping EVERY English technical term, thinker name, book title, code, formula, and backticked \`Keyword\` strictly in English Latin script. Preserve the EXACT JSON structure, keys, Markdown formatting, tables, and LaTeX. Return ONLY valid JSON.`;
+        const fixed = await runner(`Convert ALL Roman Hinglish to pure देवनागरी हिंदी + English technical terms:\n${JSON.stringify(rawObj)}`, fixSys, { temperature: 0.15, maxOutputTokens: 16384, thinkingLevel: 'low', _skipDevaGuard: true });
+        if (fixed && typeof fixed === 'object') return fixed;
+      } catch (_) {}
+      return rawObj;
+    }
+
 
     const s1Sys = `You are a Chief University Paper Setter for ${draft.university} (${draft.degree} ${draft.semester}).
 Task: From the given Unit topics, curate ONLY the genuinely high-yield, exam-guaranteed University Exam Questions (15-Mark Long, 8-Mark Medium, and 2-5 Mark Short Notes).
@@ -45673,7 +46039,11 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
             temperature: attempt === 0 ? optsObj.temperature : Math.min(0.22, optsObj.temperature || 0.25)
           });
           const rawOut = await api.callText([{ text: promptTxt }], sysTxt, [], runOpts);
-          return parseJsonSafe(rawOut);
+          const parsedOut = parseJsonSafe(rawOut);
+          if (!(optsObj && optsObj._skipDevaGuard) && _hasRomanHinglishLeak(parsedOut)) {
+            return await _enforceDevanagariIfLeaked(parsedOut, callJsonResilient);
+          }
+          return parsedOut;
         } catch (e) {
           lastE = e;
           if (String(e && e.message || '') === 'NO_API_KEY') throw e;
@@ -45911,9 +46281,9 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
     }
     if (!api || typeof api.callText !== 'function') return;
     acadBusy = true;
-    const langRule = (book.lang === 'english')
+    const langRule = (String(book.lang || '').trim().toLowerCase() === 'english')
       ? 'Write strictly in crisp, formal Academic English.'
-      : 'Write in clean natural Hinglish (Devanagari Hindi for explanations + English technical terms in Latin script). NEVER transliterate English terms into Devanagari.';
+      : 'STRICT DEVANAGARI SCRIPT LAW (HARD BAN ON ROMAN HINGLISH): Write ALL Hindi sentences, question stems, options, and explanations strictly in pure **देवनागरी हिंदी (Devanagari Unicode U+0900–U+097F)**, keeping ONLY standard English technical terms/thinkers/laws/codes in English Latin script. NEVER write WhatsApp/Chat Roman Hinglish (zero "ka, ke, ki, mein, hai, aur, hota" in English letters) and NEVER transliterate English technical terms into Devanagari.';
     const boostSys = `You are an Exhaustive UGC-NET / JRF / University Honours & Competitive MCQ Examiner (Zero-Knowledge Blind-Test Standard).
 Task: For EVERY SINGLE Descriptive Question & Answer provided below, extract EVERY POSSIBLE high-yield, unambiguous MCQ from its FULL text (thinkers, years, books, definitions, classifications, laws, formulas, IS codes, drug mechanisms, assertion-reason, and exam traps).
 VOLUME TARGET: Generate **6 to 10+ exhaustive MCQs PER Descriptive Question** (NO low cap!).
@@ -47150,37 +47520,46 @@ STRICT RULES:
   }
 
   window.__pmRefreshContinueDock = function() {
-    if (!dock) return;
-    try {
-      if (sessionStorage.getItem('pm_pharma_continue_dismissed') === '1') {
-        dock.classList.add('hidden');
-        return;
-      }
-    } catch (_) {}
-    if (isAnyFullscreenModalOpen()) {
-      dock.classList.add('hidden');
-      return;
-    }
+    // Never pop up unsolicited bottom dock on main/reading screens
+    if (dock) dock.classList.add('hidden');
+    // Populate clean Continue Listening card INSIDE Podcast Modal instead
+    const lcc = document.getElementById('pm-lobby-continue-card');
+    if (!lcc) return;
     const item = (typeof window.__pmGetLatestHistoryItem === 'function') ? window.__pmGetLatestHistoryItem() : null;
     if (!item || !item.id) {
-      dock.classList.add('hidden');
+      lcc.classList.add('hidden');
       return;
     }
     activeDockItemId = item.id;
     const total = Math.max(1, Number(item.count || 0));
     const done = Math.min(total, Number(item.doneCount || 0));
     const pct = item.completed ? 100 : Math.max(8, Math.round((done / total) * 100));
-    if (cdKicker) cdKicker.textContent = item.completed ? 'Ready to Replay' : 'Continue Listening';
-    if (cdTitle) cdTitle.textContent = item.title || 'Podcast Episode';
-    if (cdSub) cdSub.textContent = item.completed ? 'Completed · Tap to replay' : `${done}/${total} Covered`;
-    if (cdFill) cdFill.style.width = `${pct}%`;
-    if (cdResume) cdResume.textContent = item.completed ? '↺ Replay' : '▶ Resume';
-    dock.classList.remove('hidden');
+    const lk = document.getElementById('pm-lcc-kicker');
+    const lt = document.getElementById('pm-lcc-title');
+    const ls = document.getElementById('pm-lcc-sub');
+    const lf = document.getElementById('pm-lcc-bar-fill');
+    const lb = document.getElementById('pm-lcc-btn-resume');
+    if (lk) lk.textContent = item.completed ? 'Ready to Replay' : 'Continue Listening';
+    if (lt) lt.textContent = item.title || 'Podcast Episode';
+    if (ls) ls.textContent = item.completed ? 'Completed · Tap to replay' : `${done}/${total} Covered`;
+    if (lf) lf.style.width = `${pct}%`;
+    if (lb) {
+      lb.textContent = item.completed ? '↺ Replay' : '▶ Resume';
+      if (!lb.dataset.boundLcc) {
+        lb.dataset.boundLcc = '1';
+        lb.addEventListener('click', () => {
+          if (typeof window.__pmResumeHistoryById === 'function' && activeDockItemId) {
+            window.__pmResumeHistoryById(activeDockItemId);
+          }
+        });
+      }
+    }
+    lcc.classList.remove('hidden');
 
     if (typeof window.__pmCheckVaultSegCount === 'function') {
       window.__pmCheckVaultSegCount(item.id).then((cnt) => {
-        if (cnt > 0 && cdSub && activeDockItemId === item.id && !cdSub.textContent.includes('0 API')) {
-          cdSub.textContent += ' · Offline Ready (0 API)';
+        if (cnt > 0 && ls && activeDockItemId === item.id && !ls.textContent.includes('Saved Offline')) {
+          ls.textContent += ' · Saved Offline';
         }
       }).catch(() => {});
     }
