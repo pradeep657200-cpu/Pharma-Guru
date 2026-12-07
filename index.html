@@ -17044,6 +17044,136 @@ body[data-universe="chat"] .shastrya-creator-footer {
   }
 }
 
+
+/* === SILICON-VALLEY BOTTOM CONTINUE LISTENING MINI-DOCK (PODCAST LOBBY ONLY) === */
+#pm-state-ready {
+  position: relative;
+  padding-bottom: 92px !important;
+}
+#pm-lobby-continue-card.pm-lobby-continue-card {
+  position: fixed !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  max-width: 440px !important;
+  width: auto !important;
+  margin: 0 auto !important;
+  z-index: 40 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 10px 12px !important;
+  border-radius: 16px !important;
+  background: rgba(15, 23, 42, 0.92) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  text-align: left !important;
+}
+#pm-lobby-continue-card.pm-lobby-continue-card.hidden {
+  display: none !important;
+}
+#pm-lobby-continue-card .pm-lcc-info {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+#pm-lobby-continue-card .pm-lcc-kicker {
+  font-size: 0.60rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.10em !important;
+  text-transform: uppercase !important;
+  color: #34D399 !important;
+  line-height: 1.1 !important;
+}
+#pm-lobby-continue-card .pm-lcc-title {
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+  color: #F8FAFC !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  line-height: 1.25 !important;
+}
+#pm-lobby-continue-card .pm-lcc-sub {
+  font-size: 0.67rem !important;
+  font-weight: 600 !important;
+  color: #94A3B8 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#pm-lobby-continue-card .pm-lcc-bar {
+  height: 2.5px !important;
+  margin-top: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(148, 163, 184, 0.22) !important;
+  overflow: hidden !important;
+}
+#pm-lobby-continue-card .pm-lcc-bar-fill {
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #10B981, #34D399) !important;
+}
+#pm-lobby-continue-card .pm-lcc-actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  flex-shrink: 0 !important;
+}
+#pm-lobby-continue-card .pm-lcc-btn {
+  padding: 7px 12px !important;
+  border-radius: 999px !important;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, #10B981, #059669) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.34) !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+#pm-lobby-continue-card .pm-lcc-close {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(244, 63, 94, 0.36) !important;
+  background: rgba(244, 63, 94, 0.14) !important;
+  color: #FB7185 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.76rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  transition: background 0.18s ease, transform 0.15s ease, color 0.18s ease !important;
+}
+#pm-lobby-continue-card .pm-lcc-close:hover {
+  background: rgba(244, 63, 94, 0.26) !important;
+  color: #FDA4AF !important;
+}
+#pm-lobby-continue-card .pm-lcc-close:active {
+  transform: scale(0.90) !important;
+}
+@media (max-width: 360px) {
+  #pm-lobby-continue-card.pm-lobby-continue-card {
+    left: 8px !important;
+    right: 8px !important;
+    padding: 9px 10px !important;
+    gap: 8px !important;
+  }
+  #pm-lobby-continue-card .pm-lcc-btn {
+    padding: 6px 10px !important;
+    font-size: 0.71rem !important;
+  }
+}
+
 </style>
 </head>
 <body data-universe="mcq">
@@ -36675,15 +36805,6 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
             <input type="text" class="pm-topic-opt-input" id="pm-topic-exam-input" placeholder="Exam / Goal (Optional — e.g., GPAT, NIPER, Pharmacist, Casual)" />
           </div>
         </div>
-        <div class="pm-lobby-continue-card hidden" id="pm-lobby-continue-card">
-          <div class="pm-lcc-info">
-            <div class="pm-lcc-kicker" id="pm-lcc-kicker">Continue Listening</div>
-            <div class="pm-lcc-title" id="pm-lcc-title">Podcast Episode</div>
-            <div class="pm-lcc-sub" id="pm-lcc-sub">0/0 Covered</div>
-            <div class="pm-lcc-bar"><div class="pm-lcc-bar-fill" id="pm-lcc-bar-fill" style="width:0%"></div></div>
-          </div>
-          <button type="button" class="pm-lcc-btn" id="pm-lcc-btn-resume">▶ Resume</button>
-        </div>
         <div class="pm-resume-banner hidden" id="pm-resume-banner"></div>
         <div class="pm-lobby-actions">
           <button type="button" class="pm-action-btn" id="pm-btn-start">
@@ -36703,6 +36824,18 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
           </div>
         </div>
         <div class="pm-notes-drawer" id="pm-lobby-notes-drawer" style="margin-top:10px;max-height:46vh;overflow-y:auto;text-align:left;"></div>
+      </div>
+      <div class="pm-lobby-continue-card hidden" id="pm-lobby-continue-card" role="region" aria-label="Continue Listening">
+        <div class="pm-lcc-info">
+          <div class="pm-lcc-kicker" id="pm-lcc-kicker">Continue Listening</div>
+          <div class="pm-lcc-title" id="pm-lcc-title">Podcast Episode</div>
+          <div class="pm-lcc-sub" id="pm-lcc-sub">0/0 Covered</div>
+          <div class="pm-lcc-bar"><div class="pm-lcc-bar-fill" id="pm-lcc-bar-fill" style="width:0%"></div></div>
+        </div>
+        <div class="pm-lcc-actions">
+          <button type="button" class="pm-lcc-btn" id="pm-lcc-btn-resume">▶ Resume</button>
+          <button type="button" class="pm-lcc-close" id="pm-lcc-btn-close" title="Dismiss forever" aria-label="Dismiss Continue Listening">✕</button>
+        </div>
       </div>
     </div>
 
@@ -40989,24 +41122,28 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     return fb;
   }
 
-  function hasHeavyEnglishSentence(turns) {
+  function hasHeavyEnglishSentence(turns, isAcademicDeep) {
     if (!Array.isArray(turns) || !turns.length) return false;
     let phraseBad = 0;
     let jargonTurns = 0;
     let totalLatin = 0;
     let totalDeva = 0;
+    const maxEngPerTurn = isAcademicDeep ? 14 : 8;
     for (const row of turns) {
       const t = stripV38VocalTags(row && (row.t || row.text) || '');
       // Allow 2-5 word English Pharma Exam Technical Terms (e.g. First-Pass Hepatic Metabolism, Sustained Release Matrix Tablet),
       // while still flagging full English prose sentences (6+ consecutive English words).
       if (/(?:\b[A-Za-z]{2,}\b\s+){5,}\b[A-Za-z]{2,}\b/.test(t)) phraseBad++;
       const engWords = t.match(/\b[A-Za-z]{3,}\b/g) || [];
-      if (engWords.length >= 8) jargonTurns++;
+      if (engWords.length >= maxEngPerTurn) jargonTurns++;
       totalLatin += (t.match(/[A-Za-z]/g) || []).length;
       totalDeva += (t.match(/[\u0900-\u097F]/g) || []).length;
     }
     const totalAlpha = totalLatin + totalDeva;
     const latinRatio = totalAlpha > 0 ? (totalLatin / totalAlpha) : 0;
+    if (isAcademicDeep) {
+      return phraseBad >= 3 || jargonTurns >= 6 || latinRatio > 0.38;
+    }
     return phraseBad >= 2 || jargonTurns >= 3 || latinRatio > 0.28;
   }
 
@@ -41115,6 +41252,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
+    const isAcadDeep = !!ctx.isAcademicDeep;
     const scriptKey = MEM_PREFIX + 'script_v14::' + ctx.memKey;
     if (!forceFresh) {
       try {
@@ -41122,7 +41260,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         if (cached) {
           const parsed = JSON.parse(cached);
           if (parsed && parsed.fingerprint === ctx.fingerprint && Array.isArray(parsed.turns) && parsed.turns.length >= 2) {
-            if (!hasHeavyEnglishSentence(parsed.turns)) {
+            if (!hasHeavyEnglishSentence(parsed.turns, isAcadDeep)) {
               return dedupeRepeatedTurnsAndSentences(parsed.turns);
             }
           }
@@ -41136,7 +41274,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       return polishMasterScriptTurns(buildFallbackTurns(ctx.items), ctx);
     }
 
-    const CHUNK_SIZE = 2;
+    const CHUNK_SIZE = isAcadDeep ? 1 : 2;
     const totalChunks = Math.max(1, Math.ceil(ctx.items.length / CHUNK_SIZE));
     const partialKey = MEM_PREFIX + 'script_partial_v14::' + ctx.memKey;
     let allRawTurns = [];
@@ -41189,6 +41327,18 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 केवल STRICT JSON Array लौटाओ (कोई markdown fence नहीं):
 [{"s":"m","t":"पहला संवाद...","c":0,"e":"warm_story"},{"s":"f","t":"दूसरा छोटा रिएक्शन...","c":0,"e":"curious"}]`;
 
+    const activeSysPrompt = isAcadDeep ? (scriptSysPrompt + `
+
+🎓 अकादमिक डीप-डाइव मास्टरक्लास नियम (अति महत्वपूर्ण — ज़रा भी जल्दबाज़ी मना है!):
+- इस भाग में केवल 1 संपूर्ण यूनिवर्सिटी लॉन्ग-आंसर प्रश्न दिया गया है। तुम्हें इसे 2 मिनट में निपटाना नहीं है — बल्कि एक इत्मीनान भरे, जादुई ऑडियो मास्टरक्लास की तरह 18 से 24 स्वाभाविक पिंग-पॉन्ग संवादों ("m" और "f") में गहराई से खोलना है!
+- गुरु ("m") के हर मुख्य संवाद में 2 से 4 स्वाभाविक, रसदार बोलचाल के वाक्य हों (सिर्फ़ 5–6 शब्दों के अधूरे टुकड़े नहीं), और सोना ("f") पहली बार पढ़ने वाले जिज्ञासु छात्र की तरह असली शक, तुलना और छोटे क्रॉस-सवाल पूछे जब तक बात 100% दिमाग़ में उतर न जाए।
+- हर प्रश्न में यह 4-अंक वाला सहज कहानी प्रवाह रखो (बिना किसी रोबोटिक हेडिंग या मेटा-घोषणा के):
+  1. कौतूहल और बड़ी तस्वीर: किसी रोज़मर्रा के जीवंत भारतीय दृश्य या सवाल से शुरुआत करो, फिर पूरे टॉपिक का असली मर्म सरल हिंदी में रखो।
+  2. गहरा देसी उदाहरण + सोना की उलझन: किसी बिल्कुल ताज़ा घर-गाँव-बाज़ार के अनुभव से कॉन्सेप्ट का पूरा लॉजिक दिमाग़ में तस्वीर की तरह छाप दो।
+  3. नोट्स की हर एक [Heading] और बिंदु की इत्मीनान से सैर: नीचे दिए गए संपूर्ण विस्तृत नोट्स में जितनी भी [Heading], विचारक (Thinkers), सन् (Years), सिद्धांत, तुलना (Comparisons), या फ़ॉर्मूले हैं — एक भी मत छोड़ना! हर एक को कहानी के प्रवाह में बारी-बारी से मक्खन की तरह समझाओ और असली अंग्रेज़ी Exam Keywords स्वाभाविक रूप से बीच में पिरोओ।
+  4. एग्जाम हॉल ब्लूप्रिंट + न भूलने वाला मेमोरी हुक: प्रश्न पूरा होने से पहले दोस्ताना अंदाज़ में समेटो कि कल एग्जाम कॉपी में किन 4–5 मुख्य बिंदुओं और अंग्रेज़ी शब्दों को क्रम से लिखना है, और एक अनोखा मेमोरी हुक पक्का कर दो।
+- कभी भी "15 मार्क्स", "कमज़ोर छात्र", "प्रोफ़ेसर" या "रट लो" जैसे रूखे मेटा-शब्द मत बोलो — 100% असली गुरु और सोना की आत्मीय महफ़िल रखो।`) : scriptSysPrompt;
+
     if (partChipsEl) {
       partChipsEl.innerHTML = Array.from({ length: totalChunks }, (_, idx) =>
         `<span class="pm-part-chip" data-pm-part="${idx}">Part ${idx + 1}</span>`
@@ -41220,7 +41370,23 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         tkEl.textContent = `Part ${ch + 1}/${totalChunks} · ${sanitizeForSpokenContext(slice[0].topic).slice(0, 42)}`;
       }
 
+      if (isAcadDeep && ch > startChunk) {
+        await new Promise(r => setTimeout(r, 1500));
+      }
       const itemsBlock = slice.map(it => {
+        if (isAcadDeep) {
+          return [
+            `c=${it.idx}`,
+            `यूनिट/अध्याय: ${sanitizeForSpokenContext(it.topic)}`,
+            it.qText ? `संपूर्ण मुख्य प्रश्न: ${sanitizeForSpokenContext(it.qText)}` : '',
+            it.enHint ? `महत्वपूर्ण अंग्रेज़ी Exam Keywords (कहानी में स्वाभाविक पिरोओ): ${it.enHint}` : '',
+            it.ans ? `मूल परिचय (Big Picture): ${sanitizeForSpokenContext(it.ans)}` : '',
+            it.exp ? `संपूर्ण विस्तृत नोट्स (एक-एक [Heading], विचारक, सन्, तुलना और बिंदु पूरा विस्तार से समझाना है — कुछ भी मत छोड़ना):\n${String(it.exp).split('\n').map(l => sanitizeForSpokenContext(l)).filter(Boolean).join('\n')}` : '',
+            it.trap ? `असली रोज़मर्रा का भारतीय उदाहरण: ${sanitizeForSpokenContext(it.trap)}` : '',
+            it.hook ? `एग्जाम टिप / मेमोरी हुक: ${sanitizeForSpokenContext(it.hook)}` : '',
+            it.conclusion ? `निष्कर्ष: ${sanitizeForSpokenContext(it.conclusion)}` : ''
+          ].filter(Boolean).join('\n');
+        }
         const bits = [
           `c=${it.idx}`,
           `विषय: ${sanitizeForSpokenContext(it.topic)}`,
@@ -41235,7 +41401,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       }).join('\n');
 
       const nextSliceItem = (ch < totalChunks - 1) ? ctx.items[(ch + 1) * CHUNK_SIZE] : null;
-      const nextBridgeHint = nextSliceItem ? sanitizeForSpokenContext(nextSliceItem.topic || '').slice(0, 70) : '';
+      const nextBridgeHint = nextSliceItem ? sanitizeForSpokenContext(isAcadDeep ? (nextSliceItem.qText || nextSliceItem.topic || '') : (nextSliceItem.topic || '')).slice(0, 85) : '';
       const continuityNote = ch === 0
         ? 'यह एपिसोड की शुरुआत है — बिना किसी "स्वागत है" या भूमिका के सीधे एक दिलचस्प रोज़मर्रा के सवाल या तस्वीर से Cold-Open करो!'
         : `पिछले भाग के आख़िरी संवाद ये रहे (इन्हें या इनके किसी भी वाक्य को दोबारा मत दोहराना — बल्कि ठीक इसी बात की कड़ी पकड़कर स्वाभाविक रूप से आगे बढ़ो):\n${prevTail.map(x => `${x.s === 'm' ? 'गुरु' : 'सोना'}: ${x.t}`).join('\n')}`;
@@ -41245,19 +41411,27 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
       const topicMasteryNote = ctx.isTopicMastery
         ? '🎯 फुल-टॉपिक मास्टरी नियम: ये सारे बिंदु इसी एक टॉपिक के असली PYQ सवालों का निचोड़ हैं। इन्हें कभी "सवाल 1, ऑप्शन A, ऑप्शन B" की तरह रटकर मत दोहराना — बल्कि एक जीवंत कहानी और बिल्कुल नए देसी उदाहरणों में पिरोकर पूरे टॉपिक को एक धार में समझाओ ताकि हर सवाल का कॉन्सेप्ट, मान, कोड और ट्रैप सुनते ही दिमाग़ में छप जाए!'
-        : '';
+        : (isAcadDeep
+          ? '🎓 संपूर्ण यूनिवर्सिटी मास्टरक्लास नियम: यह कोई छोटा 1-मार्क सवाल नहीं है — यह एक पूरा विस्तृत लॉन्ग-आंसर प्रश्न है। इत्मीनान से, बिना भागे, नीचे दिए गए नोट्स की हर एक [Heading], हर विचारक, हर उदाहरण और हर एग्जाम कीवर्ड को 18 से 24 जीवंत पिंग-पॉन्ग संवादों में इतनी गहराई और मिठास से खोलो कि बिना किताब खोले भी सुनने वाले को पूरा उत्तर पानी की तरह याद हो जाए!'
+          : '');
+      const paceRule = isAcadDeep
+        ? '- इत्मीनान भरी गहरी रफ़्तार: गुरु के हर मुख्य संवाद में 2–4 स्वाभाविक, रसदार बोलचाल के वाक्य हों ताकि एक-एक [Heading] और विचार गहराई से खुले — जल्दबाज़ी में ऊपर-ऊपर से मत निकलना!'
+        : '- धीमी, शांत, और सांस लेने लायक रफ़्तार रखो: हर संवाद छोटा और शीशे जैसा साफ़ हो (एक लाइन में एक ही बात)।';
+      const turnTargetPrompt = isAcadDeep
+        ? 'इस पूरे प्रश्न का संपूर्ण मास्टरक्लास (ज़रा भी जल्दबाज़ी मत करो — पूरे 18 से 24 जीवंत, गहरे और इत्मीनान भरे पिंग-पॉन्ग संवाद लिखो ताकि नोट्स की एक भी [Heading] या कीवर्ड न छूटे, और सही "c" इंडेक्स व विविध "e" भाव रखो):'
+        : 'इस भाग के बिंदु (जल्दबाज़ी बिल्कुल मत करो — हर बिंदु पर 6–8 जीवंत, मज़ेदार और गहरे पिंग-पॉन्ग संवाद लिखो ताकि पूरा दृश्य आँखों के सामने जीवित हो जाए और सही "c" इंडेक्स व विविध "e" भाव रखो):';
       const userPrompt = `मुख्य अध्याय: ${sanitizeForSpokenContext(ctx.chapterTitle)} (${ctx.targetExam})
 ${topicMasteryNote}
 ${continuityNote}
 
 ⚠️ सख़्त हिंदी और शांत रफ़्तार नियम:
-- नीचे दिए बिंदुओं में कोई भी अंग्रेज़ी वाक्य हो, तो उसे 100% सरल रोज़मर्रा की बोलचाल वाली हिंदी में बदलकर ही संवाद लिखना — कभी अंग्रेज़ी शब्द या तकिया कलाम मत ठूँसना।
-- धीमी, शांत, और सांस लेने लायक रफ़्तार रखो: हर संवाद छोटा और शीशे जैसा साफ़ हो (एक लाइन में एक ही बात)।
-- अगर इस भाग के दोनों बिंदु एक ही तथ्य से जुड़े हों, तो एक ही बात को दो बार मत दोहराना — उन्हें मिलाकर एक ही सहज कहानी में समझाओ।
+- नीचे दिए बिंदुओं में कोई भी अंग्रेज़ी वाक्य हो, तो उसे 100% सरल रोज़मर्रा की बोलचाल वाली हिंदी में बदलकर ही संवाद लिखना — कभी अंग्रेज़ी वाक्य या तकिया कलाम मत ठूँसना (सिर्फ़ असली Exam Keywords व तकनीकी नाम स्वाभाविक रूप से बीच में बोलो)।
+${paceRule}
+- अगर इस भाग के बिंदु एक ही तथ्य से जुड़े हों, तो एक ही बात को दो बार मत दोहराना — उन्हें मिलाकर एक ही सहज कहानी में समझाओ।
 - नेचुरल स्टोरी-ब्रिज: एक बिंदु से अगले बिंदु पर जाते समय पिछले तर्क या जिज्ञासा से ही अगली बात जोड़ो, अचानक नया सवाल मत थोपो।
 - असली इंसान वाली केमिस्ट्री (ज़ीरो तकिया-कलाम): सोना सिर्फ़ हामी भरने वाली रोबोट नहीं है — कभी वह पाठक के मन का असली शक या छोटा क्रॉस-सवाल पूछे जिसे गुरु मुस्कुराते हुए साफ़ करे; कोई भी रिएक्शन शब्द या शुरुआत पूरे एपिसोड में दोबारा मत दोहराना।
 - नेचुरल ब्रेथ-रिदम: जहाँ इंसान सच में रुककर सोचता है या असली ट्विस्ट खोलता है, वहाँ स्वाभाविक कॉमा या हल्का डैश (—) रखो ताकि आवाज़ में असली ठहराव और ज़िंदादिली रहे।
-इस भाग के बिंदु (जल्दबाज़ी बिल्कुल मत करो — हर बिंदु पर 6–8 जीवंत, मज़ेदार और गहरे पिंग-पॉन्ग संवाद लिखो ताकि पूरा दृश्य आँखों के सामने जीवित हो जाए और सही "c" इंडेक्स व विविध "e" भाव रखो):
+${turnTargetPrompt}
 ${itemsBlock}
 
 ${closingNote}
@@ -41267,20 +41441,26 @@ ${closingNote}
       for (let att = 0; att < 3 && !chunkTurns; att++) {
         if (launchGen !== sessionGen) return [];
         try {
-          if (att > 0) await new Promise(r => setTimeout(r, 1200 * att));
+          if (att > 0) await new Promise(r => setTimeout(r, 1500 * att));
           const retryGuard = att > 0
-            ? '\n\n⚠️ सख़्त सुधार: पिछले ड्राफ्ट में अंग्रेज़ी शब्द ज़्यादा आ गए थे! इस बार 95% सीधी बोलचाल की देसी हिंदी में लिखो। एक साथ 3 अंग्रेज़ी शब्द बिल्कुल मत लिखो और हर तकनीकी नाम को पहले घर-बाज़ार के सरल उदाहरण से समझाओ।'
+            ? '\n\n⚠️ सख़्त सुधार: पिछले ड्राफ्ट में अंग्रेज़ी शब्द ज़्यादा आ गए थे या संवाद अधूरे रह गए थे! इस बार 90%+ सीधी बोलचाल की देसी हिंदी में लिखो और पूरा गहराई से समझाओ।'
             : '';
-          const resp = await window.__titanBatchApi.callText([{ text: userPrompt + retryGuard }], scriptSysPrompt, [], {
+          const resp = await window.__titanBatchApi.callText([{ text: userPrompt + retryGuard }], activeSysPrompt, [], {
             temperature: att === 0 ? 0.72 : 0.48,
-            maxOutputTokens: 8192,
+            maxOutputTokens: isAcadDeep ? 16384 : 8192,
             thinkingLevel: att === 0 ? 'high' : 'medium'
           });
           const candTurns = parseScriptTurnsRobust(resp);
-          if (candTurns && candTurns.length && (!hasHeavyEnglishSentence(candTurns) || att === 2)) {
+          if (candTurns && candTurns.length && (!hasHeavyEnglishSentence(candTurns, isAcadDeep) || att === 2)) {
             chunkTurns = candTurns;
           }
-        } catch (_) {}
+        } catch (err) {
+          const msg = String(err && err.message || err || '');
+          if (/429|quota|rate|resource_exhausted/i.test(msg)) {
+            if (connectingMsg) connectingMsg.textContent = `Studio breather (${ch + 1}/${totalChunks})...`;
+            await new Promise(r => setTimeout(r, 14000 * (att + 1)));
+          }
+        }
       }
       if (!chunkTurns || !chunkTurns.length) {
         chunkTurns = buildFallbackTurns(slice);
@@ -41289,6 +41469,9 @@ ${closingNote}
         try {
           if (connectingMsg) connectingMsg.textContent = `Polishing Dialogue (${ch + 1}/${totalChunks})...`;
           if (tkEl) tkEl.textContent = `Part ${ch + 1}/${totalChunks} · Storytelling Polish & Audit`;
+          const deepPreserveRule = isAcadDeep
+            ? '\n6. गहराई और लंबाई अटल है: इस अकादमिक मास्टरक्लास को कभी छोटा या संक्षिप्त मत करना — एक भी [Heading], विचारक, सन्, एग्जाम कीवर्ड या संवाद की संख्या कम मत होने देना; जहाँ कोई बिंदु थोड़ा जल्दी निकला हो वहाँ उसे और रसदार व गहरा बनाओ।'
+            : '';
           const auditSysPrompt = `तुम भारत के सर्वश्रेष्ठ हिंदी पॉडकास्ट स्टोरी-डायरेक्टर और स्क्रिप्ट ऑडिटर हो। तुम्हें नीचे दिए गए ड्राफ्ट संवाद को तराशकर शुद्ध कोहिनूर बनाना है — बिना कोई तथ्य, दवा का नाम, रिसेप्टर, डोज़, नियम या "c" इंडेक्स खोए।
 
 5-पॉइंट कोहिनूर ऑडिट नियम:
@@ -41296,17 +41479,18 @@ ${closingNote}
 2. अनपढ़ से टॉपर तक 100% स्पष्टता: जहाँ कोई बात तेज़ी से या रूखे ढंग से निकली हो, वहाँ एक सटीक, मज़ेदार रोज़मर्रा का भारतीय दृश्य या सोना का हल्का-फुल्का चुटकीला क्रॉस-सवाल जोड़ो ताकि सुनने वाला दुनिया भूल जाए और आगे किसी और को भी समझा सके।
 3. असली दोस्ताना केमिस्ट्री: गुरु ("m", पुल्लिंग) और सोना ("f", स्त्रीलिंग) की बात में हल्की मस्ती, जिज्ञासा और चौंकाने वाला "अरे हाँ!" एहसास रहे — कोई ब्रैकेट स्टेज डायरेक्शन नहीं, कोई मेटा-बात नहीं, कोई अंग्रेज़ी वाक्य नहीं (सिर्फ़ ज़रूरी Exam Term नाम)।
 4. जीवंत भाव ("e"): हर लाइन पर सटीक व विविध "e" रखो ("warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure") और पूरे हिस्से में 2–3 स्वाभाविक जगह <short pause> या <chuckle> रहने दो।
-5. सटीकता अटल है: सभी तथ्य, दवा के नाम, मैकेनिज़्म, मान और "c" इंडेक्स 100% सही व सुरक्षित रहें।
+5. सटीकता अटल है: सभी तथ्य, दवा के नाम, मैकेनिज़्म, मान और "c" इंडेक्स 100% सही व सुरक्षित रहें।${deepPreserveRule}
 
 केवल पॉलिश किया हुआ STRICT JSON Array लौटाओ (कोई markdown fence नहीं): [{"s":"m","t":"...","c":0,"e":"warm_story"}]`;
           const auditUserPrompt = `मूल तथ्य संदर्भ:\n${itemsBlock}\n\nड्राफ्ट स्क्रिप्ट जिसे तराशना है:\n${JSON.stringify(chunkTurns)}`;
           const polishedResp = await window.__titanBatchApi.callText([{ text: auditUserPrompt }], auditSysPrompt, [], {
             temperature: 0.64,
-            maxOutputTokens: 8192,
+            maxOutputTokens: isAcadDeep ? 16384 : 8192,
             thinkingLevel: 'medium'
           });
           const auditedTurns = parseScriptTurnsRobust(polishedResp);
-          if (auditedTurns && auditedTurns.length >= Math.max(4, Math.floor(chunkTurns.length * 0.75)) && !hasHeavyEnglishSentence(auditedTurns)) {
+          const minAudited = isAcadDeep ? Math.max(12, Math.floor(chunkTurns.length * 0.85)) : Math.max(4, Math.floor(chunkTurns.length * 0.75));
+          if (auditedTurns && auditedTurns.length >= minAudited && !hasHeavyEnglishSentence(auditedTurns, isAcadDeep)) {
             chunkTurns = auditedTurns;
           }
         } catch (_) {}
@@ -46412,7 +46596,7 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
       // Automatic Pass-2 Recovery Sweep for any unit that hit a transient 429/network hiccup!
       const pendingSlots = builtUnits.map((bu, bi) => ({ bu, bi })).filter(x => x.bu.status === 'pending_retry');
       if (pendingSlots.length && pendingSlots.length < builtUnits.length) {
-        setProg(true, `⚡ Auto-Recovering ${pendingSlots.length} skipped unit${pendingSlots.length > 1 ? 's' : ''} (rate-limit cooldown)...`, 92);
+        setProg(true, `⚡ Completing ${pendingSlots.length} remaining unit${pendingSlots.length > 1 ? 's' : ''}...`, 92);
         await new Promise(r => setTimeout(r, 3500));
         for (const slot of pendingSlots) {
           const u = slot.bu;
@@ -47423,34 +47607,46 @@ ${docStyles}
         .trim()
         .slice(0, maxLen);
 
+      const cleanRichMarkdown = (txt, maxLen) => sanitizeAcademicIndic(String(txt || ''))
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/^\s*#{1,4}\s+(.+)$/gm, '\n[Heading: $1]\n')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/[*_~>]+/g, ' ')
+        .replace(/[ \t]+/g, ' ')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()
+        .slice(0, maxLen);
+
       chosen.forEach((u, ui) => {
         const uNo = u.unitNo || (ui + 1);
-        const uTitle = cleanPlain(u.title || `Unit ${uNo}`, 80);
+        const uTitle = cleanPlain(u.title || `Unit ${uNo}`, 100);
         if (uTitle && topics.indexOf(uTitle) === -1) topics.push(uTitle);
         const notesList = Array.isArray(u.notes) && u.notes.length
           ? u.notes
           : (Array.isArray(u.topics) ? u.topics.map(t => ({ topic: t, intro: uTitle })) : [{ topic: uTitle, intro: uTitle }]);
 
         notesList.forEach((n, ni) => {
-          if (items.length >= 18) return;
-          const qText = cleanPlain(n.topic || uTitle, 190);
-          const ansCore = cleanPlain(n.intro || n.conclusion || uTitle, 180);
-          const bodySnippet = cleanPlain(n.bodyMarkdown || '', 280);
-          const analogy = cleanPlain(n.example || '', 170);
-          const hook = cleanPlain(n.examTip || '', 160);
+          if (items.length >= 25) return;
+          const qText = cleanPlain(n.topic || uTitle, 280);
+          const ansCore = cleanPlain(n.intro || n.conclusion || uTitle, 650);
+          const bodyFull = cleanRichMarkdown(n.bodyMarkdown || '', 3800);
+          const analogy = cleanPlain(n.example || '', 650);
+          const hook = cleanPlain(n.examTip || '', 450);
+          const conclusion = cleanPlain(n.conclusion || '', 450);
           const kwArr = Array.isArray(n.keywords)
-            ? n.keywords.map(k => cleanPlain(k, 32)).filter(Boolean).slice(0, 8)
+            ? n.keywords.map(k => cleanPlain(k, 40)).filter(Boolean).slice(0, 12)
             : [];
           items.push({
             idx: items.length,
             id: `acad_u${uNo}_q${ni + 1}`,
             topic: uTitle,
             qText,
-            enHint: '',
+            enHint: kwArr.join(', '),
             ans: ansCore,
             trap: analogy,
             hook,
-            exp: bodySnippet || ansCore,
+            exp: bodyFull || ansCore,
+            conclusion,
             keywords: kwArr
           });
         });
@@ -47458,13 +47654,14 @@ ${docStyles}
 
       const memKey = 'acad_' + (String(book.id || cleanSubj) + '_' + chosen.map(u => u.unitNo).join('_'))
         .toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
-      const fp = `${memKey}::${items.length}::${items.map(x => x.qText.slice(0, 14)).join('|').slice(0, 80)}`;
+      const fp = `deep_v2::${memKey}::${items.length}::${items.map(x => x.qText.slice(0, 14)).join('|').slice(0, 80)}`;
       const acadCtx = {
         memKey,
         fingerprint: fp,
         chapterTitle: shortTitle,
         targetExam,
         scopeLabel,
+        isAcademicDeep: true,
         count: items.length,
         topics: topics.slice(0, 8),
         items
@@ -47849,14 +48046,31 @@ ${docStyles}
     return false;
   }
 
+  const PM_DISMISS_KEY = 'shastrya_pm_dismissed_id_v1';
+  function getDismissedPodId() {
+    if (window.__shastryaPmDismissedId) return String(window.__shastryaPmDismissedId);
+    try {
+      const v = (typeof safeGetStorage === 'function') ? safeGetStorage(PM_DISMISS_KEY) : localStorage.getItem(PM_DISMISS_KEY);
+      if (v) { window.__shastryaPmDismissedId = String(v); return String(v); }
+    } catch (_) {}
+    return '';
+  }
+  function setDismissedPodId(id) {
+    window.__shastryaPmDismissedId = String(id || '');
+    try {
+      if (typeof safeSetStorage === 'function') safeSetStorage(PM_DISMISS_KEY, String(id || ''));
+      else localStorage.setItem(PM_DISMISS_KEY, String(id || ''));
+    } catch (_) {}
+  }
+
   window.__pmRefreshContinueDock = function() {
     // Never pop up unsolicited bottom dock on main/reading screens
     if (dock) dock.classList.add('hidden');
-    // Populate clean Continue Listening card INSIDE Podcast Modal instead
+    // Populate independent bottom Continue Listening mini-dock INSIDE Podcast Mehfil Lobby only
     const lcc = document.getElementById('pm-lobby-continue-card');
     if (!lcc) return;
     const item = (typeof window.__pmGetLatestHistoryItem === 'function') ? window.__pmGetLatestHistoryItem() : null;
-    if (!item || !item.id) {
+    if (!item || !item.id || getDismissedPodId() === String(item.id)) {
       lcc.classList.add('hidden');
       return;
     }
@@ -47869,6 +48083,7 @@ ${docStyles}
     const ls = document.getElementById('pm-lcc-sub');
     const lf = document.getElementById('pm-lcc-bar-fill');
     const lb = document.getElementById('pm-lcc-btn-resume');
+    const lc = document.getElementById('pm-lcc-btn-close');
     if (lk) lk.textContent = item.completed ? 'Ready to Replay' : 'Continue Listening';
     if (lt) lt.textContent = item.title || 'Podcast Episode';
     if (ls) ls.textContent = item.completed ? 'Completed · Tap to replay' : `${done}/${total} Covered`;
@@ -47883,6 +48098,14 @@ ${docStyles}
           }
         });
       }
+    }
+    if (lc && !lc.dataset.boundLccClose) {
+      lc.dataset.boundLccClose = '1';
+      lc.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (activeDockItemId) setDismissedPodId(activeDockItemId);
+        lcc.classList.add('hidden');
+      });
     }
     lcc.classList.remove('hidden');
 
