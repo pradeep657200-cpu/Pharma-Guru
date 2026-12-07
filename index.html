@@ -15419,6 +15419,45 @@ body.theme-night .acad-obj-reset-btn {
   border-color: rgba(167, 139, 250, 0.35);
 }
 </style>
+<style id="pending-unit-retry-styles">
+/* === ZERO-SKIP PENDING UNIT RETRY CARD === */
+.acad-vm-row-num.is-pending {
+  background: linear-gradient(135deg, #D97706, #F59E0B) !important;
+  color: #FFFFFF !important;
+}
+.acad-vm-badge.is-pending {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #D97706 !important;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+body.theme-night .acad-vm-badge.is-pending {
+  color: #FCD34D !important;
+}
+.acad-retry-unit-card {
+  border-radius: 16px;
+  border: 1px dashed rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.08);
+  padding: 22px 16px;
+  text-align: center;
+  margin-top: 8px;
+}
+.acad-retry-unit-btn {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.32);
+}
+</style>
 </head>
 <body data-universe="mcq">
 <div id="top-progress-bar"></div>
@@ -43011,7 +43050,11 @@ ${closingNote}
       const val = JSON.stringify(arr || []);
       if (typeof safeSetStorage === 'function') safeSetStorage(ACAD_VAULT_KEY, val);
       else localStorage.setItem(ACAD_VAULT_KEY, val);
-    } catch (_) {}
+    } catch (e) {
+      if (typeof showToast === 'function' && /quota|storage/i.test(String(e && e.name || e && e.message || ''))) {
+        showToast('⚠️ Browser storage full — delete 1 old subject to save new books!');
+      }
+    }
   }
 
   function esc(s) {
@@ -43598,20 +43641,21 @@ ${closingNote}
               const uNo = u.unitNo || (idx + 1);
               const uNotes = Array.isArray(u.notes) ? u.notes : [];
               const uMast = uNotes.filter(n => n.mastered).length;
-              const uDone = uNotes.length > 0 && uMast === uNotes.length;
+              const isPending = u.status === 'pending_retry' || (!uNotes.length && !((u.mcqs || []).length));
+              const uDone = !isPending && uNotes.length > 0 && uMast === uNotes.length;
               const uPct = uNotes.length ? Math.round((uMast / uNotes.length) * 100) : 0;
               const uMcqs = Array.isArray(u.mcqs) && u.mcqs.length ? u.mcqs.length : uNotes.reduce((s, n) => s + ((n.masteryQs || []).length), 0);
               const isAct = idx === activeUnitIdx;
               return `<button type="button" class="acad-vm-row ${isAct ? 'is-active' : ''}" data-utab="${idx}">
-                <span class="acad-vm-row-num ${uDone ? 'is-done' : ''}">${uDone ? '✓' : String(uNo).padStart(2, '0')}</span>
+                <span class="acad-vm-row-num ${isPending ? 'is-pending' : (uDone ? 'is-done' : '')}">${isPending ? '!' : (uDone ? '✓' : String(uNo).padStart(2, '0'))}</span>
                 <span class="acad-vm-row-body">
                   <div class="acad-vm-row-title">Unit ${uNo}: ${esc(sanitizeAcademicIndic(u.title || ''))}</div>
                   <div class="acad-vm-row-sub">
                     <span class="acad-vm-mini-track"><span class="acad-vm-mini-fill" style="width:${uPct}%;"></span></span>
-                    <span class="acad-vm-row-stat">${uMast}/${uNotes.length} Qs · ${uMcqs} MCQs</span>
+                    <span class="acad-vm-row-stat">${isPending ? 'Tap to Generate' : `${uMast}/${uNotes.length} Qs · ${uMcqs} MCQs`}</span>
                   </div>
                 </span>
-                ${isAct ? '<span class="acad-vm-badge">Reading</span>' : '<span style="color:var(--muted);font-weight:800;font-size:0.9rem;">›</span>'}
+                ${isPending ? '<span class="acad-vm-badge is-pending">↻ Retry</span>' : (isAct ? '<span class="acad-vm-badge">Reading</span>' : '<span style="color:var(--muted);font-weight:800;font-size:0.9rem;">›</span>')}
               </button>`;
             }).join('')}
           </div>
@@ -43673,7 +43717,15 @@ ${closingNote}
 
     if (activeAcadMode === 'descriptive') {
       if (!notes.length) {
-        outHtml += '<div style="text-align:center;padding:34px;color:var(--muted);font-size:0.84rem;">No descriptive questions match right now — clear search or click 🔄 Upgrade.</div>';
+        if (!q && (curUnit.status === 'pending_retry' || !allNotes.length)) {
+          outHtml += `<div class="acad-retry-unit-card">
+            <div style="font-size:0.92rem;font-weight:800;color:var(--ink);">Unit ${curUnit.unitNo || (activeUnitIdx + 1)}: ${esc(sanitizeAcademicIndic(curUnit.title || ''))}</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">Network ya API rate-limit ki wajah se yeh unit ruk gayi thi — baaki units safe hain.</div>
+            <button type="button" class="acad-retry-unit-btn" id="acad-retry-single-unit-btn">⚡ Generate Unit ${curUnit.unitNo || (activeUnitIdx + 1)} Now</button>
+          </div>`;
+        } else {
+          outHtml += '<div style="text-align:center;padding:24px;color:var(--muted);font-size:0.84rem;">No matching notes in this unit.</div>';
+        }
       } else {
         const highestUnlocked = getHighestUnlockedIdx(allNotes);
         if (activeNoteIdx >= allNotes.length) activeNoteIdx = 0;
@@ -43816,6 +43868,28 @@ ${closingNote}
         renderActiveBook();
       });
     });
+    
+    const retrySingleBtn = bodyEl.querySelector('#acad-retry-single-unit-btn');
+    if (retrySingleBtn) {
+      retrySingleBtn.addEventListener('click', () => {
+        pendingScanDraft = {
+          subject: book.subject,
+          university: book.university,
+          paperCode: book.paperCode || '',
+          degree: book.degree || 'M.A.',
+          semester: book.semester || 'Semester 1',
+          lang: book.lang || 'Hinglish',
+          scanMode: 'pasted',
+          units: [{
+            unitNo: curUnit.unitNo || (activeUnitIdx + 1),
+            title: curUnit.title || `Unit ${activeUnitIdx + 1}`,
+            topics: Array.isArray(curUnit.topics) && curUnit.topics.length ? curUnit.topics : [curUnit.title || `Unit ${activeUnitIdx + 1}`]
+          }]
+        };
+        generateSelectedAcademicUnits(pendingScanDraft, [0]);
+      });
+    }
+
     bodyEl.querySelectorAll('[data-jump-q]').forEach(btn => {
       btn.addEventListener('click', () => {
         activeNoteIdx = Number(btn.getAttribute('data-jump-q'));
@@ -43905,8 +43979,8 @@ ${closingNote}
       panel.innerHTML = '<div style="font-size:0.8rem;color:var(--t-acad-ink);font-weight:700;padding:10px 2px;">🧪 Crafting Anti-Cheat Recall MCQs strictly from this answer...</div>';
       try {
         const noteContext = `${note.topic}\n${note.intro || ''}\n${note.bodyMarkdown || (note.headings || []).map(h => h.h + ': ' + h.p).join('\n')}\n${note.example || ''}\n${note.shortNote || ''}`;
-        const tSys = `Create 4 sharp, unambiguous recall MCQs strictly based on the provided descriptive note. Vary ansIdx across 0, 1, 2, 3. Return ONLY strict JSON: {"qs":[{"q":"crisp question","opts":["Option A","Option B","Option C","Option D"],"ansIdx":1}]}`;
-        const raw = await api.callText([{ text: noteContext.slice(0, 4500) }], tSys, [], { temperature: 0.25, maxOutputTokens: 2048, thinkingLevel: 'low' });
+        const tSys = `Create 4 sharp, unambiguous recall MCQs strictly based on the provided descriptive note. Keep all 4 options equal in length (±15%) with ZERO parenthetical giveaways on the correct answer, use pure Devanagari Unicode for Hindi, and vary ansIdx across 0, 1, 2, 3. Return ONLY strict JSON: {"qs":[{"q":"crisp question","opts":["Option A","Option B","Option C","Option D"],"ansIdx":2}]}`;
+        const raw = await api.callText([{ text: noteContext.slice(0, 4500) }], tSys, [], { temperature: 0.25, maxOutputTokens: 3072, thinkingLevel: 'low', jsonMode: true });
         const parsed = parseJsonSafe(raw);
         testQs = (parsed && Array.isArray(parsed.qs)) ? parsed.qs.filter(x => x && x.q && Array.isArray(x.opts) && x.opts.length >= 2) : [];
         if (testQs.length) {
@@ -44365,17 +44439,19 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
 
     const callJsonResilient = async (promptTxt, sysTxt, optsObj) => {
       let lastE = null;
-      for (let attempt = 0; attempt < 2; attempt++) {
+      const waits = [1600, 4200];
+      for (let attempt = 0; attempt < 3; attempt++) {
         try {
           const runOpts = Object.assign({}, optsObj, {
-            jsonMode: true,
+            jsonMode: attempt < 2,
             temperature: attempt === 0 ? optsObj.temperature : Math.min(0.22, optsObj.temperature || 0.25)
           });
           const rawOut = await api.callText([{ text: promptTxt }], sysTxt, [], runOpts);
           return parseJsonSafe(rawOut);
         } catch (e) {
           lastE = e;
-          if (attempt === 0) await new Promise(r => setTimeout(r, 1100));
+          if (String(e && e.message || '') === 'NO_API_KEY') throw e;
+          if (attempt < 2) await new Promise(r => setTimeout(r, waits[attempt]));
         }
       }
       throw lastE || new Error('Generation retry failed');
@@ -44450,16 +44526,72 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
             title: u.title,
             topics: u.topics || [],
             notes: notesArr,
-            mcqs: unitMcqs
+            mcqs: unitMcqs,
+            status: 'ready'
           });
         } catch (unitErr) {
           failedUnitCount++;
           lastGenErrMsg = String(unitErr && unitErr.message || 'API error');
           if (lastGenErrMsg === 'NO_API_KEY') throw unitErr;
+          // ZERO-SILENT-SKIP: Keep the unit slot intact so Pass-2 Sweep or 1-tap Retry can fill it!
+          builtUnits.push({
+            unitNo: u.unitNo || (i + 1),
+            title: u.title,
+            topics: u.topics || [],
+            notes: [],
+            mcqs: [],
+            status: 'pending_retry',
+            lastError: lastGenErrMsg
+          });
         }
-        if (i + 1 < total) await new Promise(r => setTimeout(r, 450));
+        if (i + 1 < total) await new Promise(r => setTimeout(r, 1400));
       }
-      if (!builtUnits.length) {
+
+      // Automatic Pass-2 Recovery Sweep for any unit that hit a transient 429/network hiccup!
+      const pendingSlots = builtUnits.map((bu, bi) => ({ bu, bi })).filter(x => x.bu.status === 'pending_retry');
+      if (pendingSlots.length && pendingSlots.length < builtUnits.length) {
+        setProg(true, `⚡ Auto-Recovering ${pendingSlots.length} skipped unit${pendingSlots.length > 1 ? 's' : ''} (rate-limit cooldown)...`, 92);
+        await new Promise(r => setTimeout(r, 3500));
+        for (const slot of pendingSlots) {
+          const u = slot.bu;
+          try {
+            setProg(true, `⚡ Recovering Unit ${u.unitNo}: ${String(u.title || '').slice(0, 26)}...`, 95);
+            const s1P = `University: ${draft.university} (${draft.degree} ${draft.semester})\nSubject: ${draft.subject}${draft.paperCode ? ' (' + draft.paperCode + ')' : ''}\nUnit ${u.unitNo}: ${u.title}\nSyllabus Topics:\n${(u.topics || []).map((t, ti) => `${ti + 1}. ${t}`).join('\n')}`;
+            let p1 = {};
+            try { p1 = await callJsonResilient(s1P, s1Sys, { temperature: 0.3, maxOutputTokens: 4096, thinkingLevel: 'low' }); } catch (_) {}
+            const qL = Array.isArray(p1.questions) && p1.questions.length
+              ? p1.questions
+              : (u.topics && u.topics.length ? u.topics : [u.title || `Unit ${u.unitNo} Core Concepts`]).map(t => ({ topic: t, weight: '15 Marks · Long', frequency: '🔥 Most Expected', focusPoints: [] }));
+            const s2P = `University: ${draft.university} (${draft.degree} ${draft.semester})\nSubject: ${draft.subject}\nUnit ${u.unitNo}: ${u.title}\nQuestions to Answer:\n${qL.map((qItem, qi) => `${qi + 1}. [${qItem.weight || '15 Marks'}] ${qItem.topic}`).join('\n')}`;
+            const p2 = await callJsonResilient(s2P, s2Sys, { temperature: 0.3, maxOutputTokens: 16384, thinkingLevel: 'low' });
+            const nArr = Array.isArray(p2.notes) ? p2.notes : [];
+            if (!nArr.length) throw new Error('EMPTY_NOTES_RESPONSE');
+            let uMcqs = [];
+            try {
+              const s3C = nArr.map((n, ni) => `[Q${ni}] ${n.topic}\nIntro: ${n.intro || ''}\nBody: ${String(n.bodyMarkdown || '').slice(0, 1200)}`).join('\n\n---\n\n');
+              const p3 = await callJsonResilient(s3C.slice(0, 14000), s3Sys, { temperature: 0.25, maxOutputTokens: 8192, thinkingLevel: 'low' });
+              (Array.isArray(p3.mcqs) ? p3.mcqs : []).forEach(m => {
+                if (!m || !m.q || !Array.isArray(m.opts) || m.opts.length < 2) return;
+                const qIdx = Math.max(0, Math.min(nArr.length - 1, Number(m.sourceQIdx || 0)));
+                const rawOpts = m.opts.slice(0, 4).map(o => sanitizeAcademicIndic(String(o || '').trim()));
+                const origAns = Math.max(0, Math.min(rawOpts.length - 1, Number(m.ansIdx || 0)));
+                const tagged = rawOpts.map((txt, idx) => ({ txt, ok: idx === origAns }));
+                for (let si = tagged.length - 1; si > 0; si--) { const sj = Math.floor(Math.random() * (si + 1)); const tmp = tagged[si]; tagged[si] = tagged[sj]; tagged[sj] = tmp; }
+                const ansIdx = Math.max(0, tagged.findIndex(x => x.ok));
+                const cleanMq = { q: sanitizeAcademicIndic(m.q), opts: tagged.map(x => x.txt), ansIdx };
+                if (!Array.isArray(nArr[qIdx].masteryQs)) nArr[qIdx].masteryQs = [];
+                nArr[qIdx].masteryQs.push(cleanMq);
+                uMcqs.push({ sourceQ: `Q${qIdx + 1}`, q: cleanMq.q, opts: cleanMq.opts, ansIdx: cleanMq.ansIdx, ans: cleanMq.opts[cleanMq.ansIdx] || '' });
+              });
+            } catch (_) {}
+            builtUnits[slot.bi] = { unitNo: u.unitNo, title: u.title, topics: u.topics || [], notes: nArr, mcqs: uMcqs, status: 'ready' };
+            failedUnitCount = Math.max(0, failedUnitCount - 1);
+          } catch (_) {}
+        }
+      }
+
+      const readyCount = builtUnits.filter(bu => bu.status !== 'pending_retry').length;
+      if (!readyCount) {
         throw new Error(lastGenErrMsg || 'No units could be generated');
       }
 
@@ -44517,9 +44649,12 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
       renderActiveBook();
       if (typeof showToast === 'function') {
         const finalBook = vault[0];
-        showToast(mergedIntoExisting
-          ? `✨ Updated ${finalBook.subject} — Now ${finalBook.units.length} Units in 1 Book!`
-          : `🎓 Built ${bookObj.subject} (${builtUnits.length} Units · Q&A + All MCQs Ready)!`);
+        const stillPending = finalBook.units.filter(u => u.status === 'pending_retry').length;
+        showToast(stillPending
+          ? `⚠️ ${finalBook.units.length - stillPending}/${finalBook.units.length} Units Ready — Tap amber ↻ Retry unit to complete!`
+          : (mergedIntoExisting
+              ? `✨ Updated ${finalBook.subject} — Now ${finalBook.units.length} Units in 1 Book!`
+              : `🎓 Built ${bookObj.subject} (${builtUnits.length}/${builtUnits.length} Units · Q&A + All MCQs Ready)!`));
       }
     } catch (err) {
       setProg(false);
@@ -44553,7 +44688,7 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
       const diffSys = `You are a University Syllabus & Exam Auditor (${curYear}). Return ONLY strict JSON: {"status":"UP_TO_DATE"|"UPGRADED","newNotes":[...same note schema...],"newMcqs":[...same mcq schema...]}. Check if any critical NEP-2020 sub-topic, thinker, or recent university exam question is genuinely missing from this Unit. NEVER repeat existing topics. NEVER invent filler. If already complete, return {"status":"UP_TO_DATE","newNotes":[],"newMcqs":[]}.`;
       const diffUser = `University: ${book.university} (${book.degree} ${book.semester})\nSubject: ${book.subject}\nUnit ${unit.unitNo}: ${unit.title}\nExisting Topics Already Covered (DO NOT REPEAT):\n${existingTopics.join('\n')}\nExisting MCQs Already Covered:\n${existingMcqs.slice(0, 20).join('\n')}\nMax 2 genuinely missing high-yield topics and/or 3 new MCQs. Return UP_TO_DATE if nothing critical is missing.`;
 
-      const raw = await api.callText([{ text: diffUser }], diffSys, [], { temperature: 0.25, maxOutputTokens: 6144, thinkingLevel: 'medium' });
+      const raw = await api.callText([{ text: diffUser }], diffSys, [], { temperature: 0.25, maxOutputTokens: 12288, thinkingLevel: 'low', jsonMode: true });
       const parsed = parseJsonSafe(raw);
       const newNotes = Array.isArray(parsed.newNotes) ? parsed.newNotes.filter(n => n && n.topic) : [];
       const newMcqs = Array.isArray(parsed.newMcqs) ? parsed.newMcqs.filter(m => m && m.q && m.ans) : [];
