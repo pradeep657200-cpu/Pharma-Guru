@@ -14746,6 +14746,313 @@ body.theme-night .ts-unit-row {
   gap: 5px;
 }
 </style>
+<style id="acad-live-dock-styles">
+/* === LUXURY FLOATING BOTTOM LIVE TEXTBOOK STUDIO DOCK (ALL 4 THEMES) === */
+@keyframes acadDockIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes acadOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+#acad-live-dock {
+  position: fixed;
+  left: 12px;
+  right: 76px;
+  bottom: 14px;
+  z-index: 9400;
+  display: none;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px 14px 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(124, 58, 237, 0.28);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(124, 58, 237, 0.10);
+  color: #0f172a;
+  animation: acadDockIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: 440px;
+}
+@media (min-width: 640px) {
+  #acad-live-dock {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 430px;
+  }
+}
+body[data-theme="dark"] #acad-live-dock,
+body.theme-night #acad-live-dock {
+  background: rgba(15, 23, 42, 0.92);
+  border-color: rgba(139, 92, 246, 0.38);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 24px rgba(124, 58, 237, 0.18);
+  color: #f8fafc;
+}
+#acad-live-dock.active {
+  display: flex;
+}
+#acad-live-dock.minimized {
+  right: auto;
+  width: auto !important;
+  max-width: calc(100vw - 92px);
+  padding: 8px 13px;
+  border-radius: 999px;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+@media (min-width: 640px) {
+  #acad-live-dock.minimized {
+    left: 20px;
+    transform: none;
+  }
+}
+#acad-live-dock.minimized .ald-body,
+#acad-live-dock.minimized .ald-steps,
+#acad-live-dock.minimized .ald-foot,
+#acad-live-dock.minimized .ald-min-btn {
+  display: none !important;
+}
+#acad-live-dock:not(.minimized) .ald-mini-expand {
+  display: none !important;
+}
+.ald-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.ald-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.ald-orb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6, #10b981);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
+}
+.ald-orb svg {
+  color: #ffffff;
+  animation: acadOrbitSpin 2.2s linear infinite;
+}
+.ald-title-txt {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ald-right-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ald-timer {
+  font-size: 0.69rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.12);
+  color: #6d28d9;
+}
+body[data-theme="dark"] .ald-timer,
+body.theme-night .ald-timer {
+  background: rgba(139, 92, 246, 0.22);
+  color: #c4b5fd;
+}
+.ald-min-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.8;
+}
+.ald-min-btn:hover { opacity: 1; }
+.ald-mini-expand {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #8b5cf6;
+  white-space: nowrap;
+}
+.ald-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.ald-step {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 4px 5px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #64748b;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.25s ease;
+}
+body[data-theme="dark"] .ald-step,
+body.theme-night .ald-step {
+  background: rgba(148, 163, 184, 0.10);
+  color: #94a3b8;
+}
+.ald-step.is-active {
+  background: rgba(124, 58, 237, 0.15);
+  border-color: rgba(124, 58, 237, 0.45);
+  color: #6d28d9;
+}
+body[data-theme="dark"] .ald-step.is-active,
+body.theme-night .ald-step.is-active {
+  background: rgba(139, 92, 246, 0.22);
+  border-color: rgba(167, 139, 250, 0.55);
+  color: #e9d5ff;
+}
+.ald-step.is-done {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.36);
+  color: #047857;
+}
+body[data-theme="dark"] .ald-step.is-done,
+body.theme-night .ald-step.is-done {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.40);
+  color: #6ee7b7;
+}
+.ald-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ald-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ald-status-txt {
+  font-size: 0.74rem;
+  font-weight: 700;
+  opacity: 0.92;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.ald-pct {
+  font-size: 0.76rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #7c3aed;
+  flex-shrink: 0;
+}
+body[data-theme="dark"] .ald-pct,
+body.theme-night .ald-pct {
+  color: #c4b5fd;
+}
+.ald-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+.ald-fill {
+  height: 100%;
+  width: 10%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 30%, #10b981 65%, #6366f1 100%);
+  background-size: 200% 100%;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: acadLiquidShimmer 1.5s linear infinite;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
+}
+.ald-foot {
+  font-size: 0.67rem;
+  font-weight: 600;
+  opacity: 0.72;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Hide old top progress bar whenever floating bottom dock is active to prevent duplication */
+body.acad-dock-open #titan-academic-home #acad-home-prog-bar {
+  display: none !important;
+}
+</style>
+<style id="doordrishti-polish-styles">
+/* === DOORDRISHTI POLISH v1: Cross-Universe Genie Lamp Clearance & Academic Typography === */
+body[data-universe="chat"] #genie-lamp-dock,
+body.titan-univ-academic[data-universe="chat"] #genie-lamp-dock {
+  bottom: calc(176px + env(safe-area-inset-bottom, 0px)) !important;
+  right: 12px !important;
+  transform: scale(0.84) !important;
+  opacity: 0.90 !important;
+  z-index: 1005 !important;
+}
+body[data-universe="chat"] #genie-lamp-dock:hover,
+body.titan-univ-academic[data-universe="chat"] #genie-lamp-dock:hover {
+  opacity: 1 !important;
+  transform: scale(0.92) !important;
+}
+body[data-universe="pdf"] #genie-lamp-dock,
+body.titan-univ-academic[data-universe="pdf"] #genie-lamp-dock {
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  right: 12px !important;
+  transform: scale(0.86) !important;
+  opacity: 0.90 !important;
+}
+body.titan-univ-academic:not([data-universe="chat"]):not([data-universe="pdf"]) #genie-lamp-dock {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  right: 10px !important;
+  transform: scale(0.86) !important;
+  opacity: 0.94 !important;
+}
+body.titan-univ-academic:not([data-universe="chat"]):not([data-universe="pdf"]) #genie-lamp-dock:hover {
+  opacity: 1 !important;
+  transform: scale(0.96) !important;
+}
+/* Sleek, tight inline technical term pills inside Academic answers (never bloated) */
+.acad-rich-body code {
+  padding: 1px 6px !important;
+  border-radius: 6px !important;
+  font-size: 0.9em !important;
+  line-height: 1.35 !important;
+  vertical-align: baseline !important;
+}
+/* Clean full-width single primary CTA in Academic card footer */
+.acad-card-foot.acad-focus-foot {
+  justify-content: flex-start !important;
+}
+</style>
 </head>
 <body data-universe="mcq">
 <div id="top-progress-bar"></div>
@@ -20123,6 +20430,9 @@ function formatQuestionContextSnippet(q) {
     const resTag = rec.status === 'correct' ? 'CORRECT' : 'WRONG';
     statusBlock = `STATUS: ALREADY LOCKED ON SCREEN — Student selected Option ${selLetter} (${resTag}). NEVER ask "ताला लगा दें क्या?" or offer to lock an option for this question!\nCorrect Answer: Option ${corrLetter} (${cleanTextForSpeech(q.opts[q.ans])})\nConcept: ${cleanTextForSpeech(q.flowHtml || q.ankiFact || '')}\nHook: ${cleanTextForSpeech(q.hook || '')}`;
   }
+  if (q && q.__isAcademicNote) {
+    return `ACTIVE ACADEMIC QUESTION (LOCKED TO SINGLE QUESTION ON SCREEN):\nSubject: ${q.acadSubject || ''}\nUnit: ${q.acadUnit || ''}\nQuestion / Topic: ${cleanTextForSpeech(q.en || '')}\nMarks: ${q.acadMarks || '10-15 Marks'}\nKeywords: ${q.acadKeywords || ''}\nTextbook Answer on Screen:\n${cleanTextForSpeech(q.flowHtml || '')}\nExam Tip: ${cleanTextForSpeech(q.hook || '')}\nRULE: Stay 100% locked to THIS single Academic question & answer shown on screen. Explain it clearly in warm conversational Hindi with everyday Indian examples and exam-writing tips. Never ask for MCQ A/B/C/D option lock unless the student asks.`;
+  }
   return `ACTIVE QUESTION (Q#${q.id}):\nEnglish: ${cleanTextForSpeech(q.en || q.hi)}\nHindi: ${cleanTextForSpeech(q.hi || '')}\nOptions: ${optsTxt}\n${statusBlock}`;
 }
 
@@ -21131,6 +21441,12 @@ window.toggleLampVoiceAssistant = function() {
     if (typeof window.__startChatLiveFromLamp === 'function') window.__startChatLiveFromLamp();
     return;
   }
+  if (activeUni === 'mcq' && document.body.classList.contains('titan-univ-academic')) {
+    if (typeof window.__startAcademicLiveFromLamp === 'function') {
+      window.__startAcademicLiveFromLamp();
+      return;
+    }
+  }
   unlockGuruAudioSync();
   guruSessionMode = 'tutor';
   const q = window.findActiveViewportQuestion();
@@ -21159,7 +21475,7 @@ async function startTitanGuruLive(q, qidTag, btnEl) {
   if (btnEl) { btnEl.classList.add('is-loading'); btnEl.textContent = '⏳'; }
   const dock = document.getElementById('guru-live-dock');
   const titleEl = document.getElementById('guru-dock-title');
-  if (titleEl) titleEl.textContent = guruSessionMode === 'chat_live' ? '🧞 Ask Guru Live' : guruSessionMode === 'doc_live' ? '🧞 Doc Live Genie' : (q ? `${guruSessionMode === 'quiz' ? '🎯 Voice Quiz' : 'Titan Guru'} · Q#${q.id}` : 'Titan Guru · Live');
+  if (titleEl) titleEl.textContent = guruSessionMode === 'chat_live' ? '🧞 Ask Guru Live' : guruSessionMode === 'doc_live' ? '🧞 Doc Live Genie' : (q && q.__isAcademicNote ? `🎓 Genie · U${q.acadUnitNo} Q${q.acadQNo}` : (q ? `${guruSessionMode === 'quiz' ? '🎯 Voice Quiz' : 'Titan Guru'} · Q#${q.id}` : 'Titan Guru · Live'));
   if (dock) dock.style.display = 'flex';
   setGuruCaption('');
   if (typeof window.showLiveLampGenie === 'function') window.showLiveLampGenie('thinking');
@@ -41761,6 +42077,30 @@ ${closingNote}
     <div class="doc-date">${todayStr}</div>
   </header>
   ${secHtml.join('')}
+
+    <div class="ald-right-meta">
+      <span class="ald-timer" id="ald-timer">00:00</span>
+      <span class="ald-mini-expand" id="ald-mini-pct">0% ↗</span>
+      <button type="button" class="ald-min-btn" id="ald-min-btn" title="Minimize while studying" aria-label="Minimize progress dock">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="ald-steps" id="ald-steps">
+    <span class="ald-step" data-ald-s="1">1. Exam Qs</span>
+    <span class="ald-step" data-ald-s="2">2. Notes</span>
+    <span class="ald-step" data-ald-s="3">3. MCQs</span>
+  </div>
+  <div class="ald-body">
+    <div class="ald-status-row">
+      <span class="ald-status-txt" id="ald-status-txt">Preparing university syllabus...</span>
+      <span class="ald-pct" id="ald-pct">0%</span>
+    </div>
+    <div class="ald-track"><div class="ald-fill" id="ald-fill"></div></div>
+  </div>
+  <div class="ald-foot" id="ald-foot">✦ Minimize &amp; keep studying · Auto-saves</div>
+</div>
+
 </body>
 </html>`;
   }
@@ -41961,6 +42301,37 @@ ${closingNote}
   <div class="acad-body" id="acad-body"></div>
 </div>
 
+<!-- Floating Bottom Live Textbook Studio Dock -->
+<div id="acad-live-dock" role="status" aria-live="polite">
+  <div class="ald-head">
+    <div class="ald-brand">
+      <span class="ald-orb" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+      </span>
+      <span class="ald-title-txt" id="ald-title-txt">Crafting Textbook</span>
+    </div>
+    <div class="ald-right-meta">
+      <span class="ald-timer" id="ald-timer">00:00</span>
+      <span class="ald-mini-expand" id="ald-mini-pct">0% ↗</span>
+      <button type="button" class="ald-min-btn" id="ald-min-btn" title="Minimize while studying" aria-label="Minimize progress dock">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="ald-steps" id="ald-steps">
+    <span class="ald-step" data-ald-s="1">1. Exam Qs</span>
+    <span class="ald-step" data-ald-s="2">2. Notes</span>
+    <span class="ald-step" data-ald-s="3">3. MCQs</span>
+  </div>
+  <div class="ald-body">
+    <div class="ald-status-row">
+      <span class="ald-status-txt" id="ald-status-txt">Preparing university syllabus...</span>
+      <span class="ald-pct" id="ald-pct">0%</span>
+    </div>
+    <div class="ald-track"><div class="ald-fill" id="ald-fill"></div></div>
+  </div>
+  <div class="ald-foot" id="ald-foot">✦ Minimize &amp; keep studying · Auto-saves</div>
+</div>
 <script>
 (function initRoyalAcademicSemesterEngine() {
   const ACAD_VAULT_KEY = 'titan_pharma_acad_semester_vault_v1';
@@ -42332,28 +42703,104 @@ ${closingNote}
   });
 
   let _progCreepTimer = null;
+  let _progElapsedTimer = null;
+  let _progStartTs = 0;
   let _progCurrentPct = 0;
+  const _dockEl = document.getElementById('acad-live-dock');
+  const _dockTitle = document.getElementById('ald-title-txt');
+  const _dockTimer = document.getElementById('ald-timer');
+  const _dockMiniPct = document.getElementById('ald-mini-pct');
+  const _dockStatus = document.getElementById('ald-status-txt');
+  const _dockPct = document.getElementById('ald-pct');
+  const _dockFill = document.getElementById('ald-fill');
+  const _dockSteps = document.getElementById('ald-steps');
+  const _dockFoot = document.getElementById('ald-foot');
+  const _dockMinBtn = document.getElementById('ald-min-btn');
+
+  if (_dockEl && !_dockEl.dataset.bound) {
+    _dockEl.dataset.bound = '1';
+    if (_dockMinBtn) {
+      _dockMinBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        _dockEl.classList.add('minimized');
+      });
+    }
+    _dockEl.addEventListener('click', () => {
+      if (_dockEl.classList.contains('minimized')) _dockEl.classList.remove('minimized');
+    });
+  }
+
+  function _syncDockVisual(pctVal, txt) {
+    const p = Math.max(6, Math.min(100, Math.round(pctVal || 0)));
+    if (progFill) progFill.style.width = `${p}%`;
+    if (progPct) progPct.textContent = `${p}%`;
+    if (_dockFill) _dockFill.style.width = `${p}%`;
+    if (_dockPct) _dockPct.textContent = `${p}%`;
+    if (_dockMiniPct) _dockMiniPct.textContent = `${p}% ↗`;
+    if (txt) {
+      const cleanTxt = String(txt).replace(/\s+/g, ' ').trim();
+      if (progText) progText.textContent = cleanTxt;
+      if (_dockStatus) _dockStatus.textContent = cleanTxt;
+      const isScan = /scan|search|snipe|structur|pars|lock|draft/i.test(cleanTxt) && !/stage\s*[123]/i.test(cleanTxt);
+      if (_dockTitle) _dockTitle.textContent = isScan ? 'Syllabus Radar Active' : 'Crafting Textbook';
+      if (_dockSteps) {
+        _dockSteps.style.display = isScan ? 'none' : 'grid';
+        const sMatch = cleanTxt.match(/Stage\s*([123])/i);
+        const curS = sMatch ? Number(sMatch[1]) : (p >= 75 ? 3 : (p >= 35 ? 2 : 1));
+        _dockSteps.querySelectorAll('.ald-step').forEach(el => {
+          const sn = Number(el.getAttribute('data-ald-s'));
+          el.classList.toggle('is-done', sn < curS);
+          el.classList.toggle('is-active', sn === curS);
+        });
+      }
+      if (_dockFoot) {
+        _dockFoot.textContent = isScan
+          ? '✦ Locking exact university units & sub-topics...'
+          : (p >= 70 ? '✦ Polishing Objective MCQs & Mastery-Gate...' : '✦ Minimize & keep studying · Auto-saves');
+      }
+    }
+  }
+
   function setProg(on, txt, pct) {
-    if (!progBar) return;
     if (_progCreepTimer) { clearInterval(_progCreepTimer); _progCreepTimer = null; }
-    progBar.classList.toggle('active', !!on);
-    if (!on) { _progCurrentPct = 0; return; }
-    if (progText && txt) progText.textContent = txt;
+    if (progBar) progBar.classList.toggle('active', !!on);
+    if (!on) {
+      if (_progElapsedTimer) { clearInterval(_progElapsedTimer); _progElapsedTimer = null; }
+      _progStartTs = 0;
+      _progCurrentPct = 0;
+      if (_dockEl) { _dockEl.classList.remove('active', 'minimized'); }
+      document.body.classList.remove('acad-dock-open');
+      return;
+    }
+    if (_dockEl) {
+      _dockEl.classList.add('active');
+      document.body.classList.add('acad-dock-open');
+    }
+    if (!_progStartTs) {
+      _progStartTs = Date.now();
+      if (_dockTimer) _dockTimer.textContent = '00:00';
+      if (_progElapsedTimer) clearInterval(_progElapsedTimer);
+      _progElapsedTimer = setInterval(() => {
+        if (!_progStartTs || !_dockEl || !_dockEl.classList.contains('active')) return;
+        const sec = Math.max(0, Math.floor((Date.now() - _progStartTs) / 1000));
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        if (_dockTimer) _dockTimer.textContent = `${mm}:${ss}`;
+      }, 1000);
+    }
     const target = Math.max(6, Math.min(100, Math.round(pct || 0)));
-    _progCurrentPct = Math.max(target, _progCurrentPct > target && target < 25 ? target : target);
-    if (progFill) progFill.style.width = `${_progCurrentPct}%`;
-    if (progPct) progPct.textContent = `${_progCurrentPct}%`;
-    const ceiling = Math.min(94, target + 24);
+    _progCurrentPct = target;
+    _syncDockVisual(_progCurrentPct, txt);
+    const ceiling = Math.min(95, target + 18);
     if (_progCurrentPct < ceiling) {
       _progCreepTimer = setInterval(() => {
-        if (!progBar || !progBar.classList.contains('active') || _progCurrentPct >= ceiling) {
+        if (!_dockEl || !_dockEl.classList.contains('active') || _progCurrentPct >= ceiling) {
           if (_progCreepTimer) { clearInterval(_progCreepTimer); _progCreepTimer = null; }
           return;
         }
         _progCurrentPct += 1;
-        if (progFill) progFill.style.width = `${_progCurrentPct}%`;
-        if (progPct) progPct.textContent = `${_progCurrentPct}%`;
-      }, 420);
+        _syncDockVisual(_progCurrentPct);
+      }, 460);
     }
   }
 
@@ -42575,12 +43022,36 @@ ${closingNote}
     if (typeof showToast === 'function') showToast('📖 Demo Book loaded: Pharmacology-II (BP503T) — B.Pharm 5th Sem');
   }
 
+
+  function sanitizeAcademicIndic(text) {
+    if (text === null || text === undefined) return '';
+    let s = String(text);
+    // Normalize stray Bengali/Assamese (U+0980..U+09E3) -> Devanagari (U+0900..U+0963)
+    // and stray Gujarati (U+0A80..U+0AE3) -> Devanagari (U+0900..U+0963)
+    // e.g. 'ঐतिहासिक' (Bengali ঐ U+0990) -> 'ऐतिहासिक' (Devanagari ऐ U+0910)
+    s = s.replace(/[\u0981-\u09E3]/g, ch => {
+      const cp = ch.charCodeAt(0);
+      const mapped = cp - 0x80;
+      return (mapped >= 0x0901 && mapped <= 0x0963) ? String.fromCharCode(mapped) : ch;
+    });
+    s = s.replace(/[\u0A81-\u0AE3]/g, ch => {
+      const cp = ch.charCodeAt(0);
+      const mapped = cp - 0x180;
+      return (mapped >= 0x0901 && mapped <= 0x0963) ? String.fromCharCode(mapped) : ch;
+    });
+    return s;
+  }
+  function cleanAcademicKeyword(k) {
+    return sanitizeAcademicIndic(String(k || '').replace(/[`*_~"'<>]+/g, '').replace(/\s+/g, ' ').trim());
+  }
+
   function renderRichAcademicText(mdText) {
     if (!mdText) return '';
+    const cleanMd = sanitizeAcademicIndic(mdText);
     if (typeof window.__pgRenderColorfulGuruCard === 'function') {
-      return `<div class="acad-rich-body">${window.__pgRenderColorfulGuruCard(mdText)}</div>`;
+      return `<div class="acad-rich-body">${window.__pgRenderColorfulGuruCard(cleanMd)}</div>`;
     }
-    return `<div class="acad-sec-p">${esc(mdText).replace(/\n/g, '<br>')}</div>`;
+    return `<div class="acad-sec-p">${esc(cleanMd).replace(/\n/g, '<br>')}</div>`;
   }
 
   function getHighestUnlockedIdx(notes) {
@@ -42715,7 +43186,7 @@ ${closingNote}
                   <span class="acad-marks-pill" style="background:rgba(100,116,139,0.14);color:var(--muted);">🔒 Locked</span>
                 </div>
                 <div class="acad-note-head">
-                  <div class="acad-note-title">Q${realIdx + 1}. ${esc(n.topic)}</div>
+                  <div class="acad-note-title">Q${realIdx + 1}. ${esc(sanitizeAcademicIndic(n.topic))}</div>
                 </div>
                 <div class="acad-locked-wall">
                   <div class="acad-lock-icon">🔒</div>
@@ -42728,13 +43199,13 @@ ${closingNote}
           }
 
           const kwHtml = Array.isArray(n.keywords) && n.keywords.length
-            ? `<div class="acad-kw-strip">${n.keywords.map(k => `<span class="acad-kw-pill">${esc(k)}</span>`).join('')}</div>`
+            ? `<div class="acad-kw-strip">${n.keywords.map(k => cleanAcademicKeyword(k)).filter(Boolean).map(k => `<span class="acad-kw-pill">${esc(k)}</span>`).join('')}</div>`
             : '';
           const secs = (!n.bodyMarkdown && Array.isArray(n.headings) && n.headings.length)
             ? `<div class="acad-sec-list">${n.headings.map(h => `
                 <div class="acad-sec-item">
-                  <div class="acad-sec-h">${esc(h.h)}</div>
-                  <div class="acad-sec-p">${esc(h.p)}</div>
+                  <div class="acad-sec-h">${esc(sanitizeAcademicIndic(h.h))}</div>
+                  <div class="acad-sec-p">${esc(sanitizeAcademicIndic(h.p))}</div>
                 </div>`).join('')}</div>`
             : '';
           const richBody = n.bodyMarkdown ? renderRichAcademicText(n.bodyMarkdown) : '';
@@ -42753,7 +43224,7 @@ ${closingNote}
                 ${n.mastered ? '<span class="acad-mastered-pill">🏆 Mastered ✓</span>' : ''}
               </div>
               <div class="acad-note-head">
-                <div class="acad-note-title">Q${realIdx + 1}. ${esc(n.topic)}</div>
+                <div class="acad-note-title">Q${realIdx + 1}. ${esc(sanitizeAcademicIndic(n.topic))}</div>
               </div>
               <div class="acad-blur-lock-banner" id="acad-lock-banner-${realIdx}">
                 <span>🔒 Answer Blurred — Solve all MCQs (100%) to unlock ${hasNext ? 'Q' + nextNum : 'Unit Trophy'}</span>
@@ -42767,11 +43238,10 @@ ${closingNote}
                 ${n.example ? `<div class="acad-example-box"><strong>Real-Life Example:</strong> ${renderRichAcademicText(n.example)}</div>` : ''}
                 ${n.examTip ? `<div class="acad-short-box"><strong>Examiner Tip &amp; Memory Hook:</strong> ${renderRichAcademicText(n.examTip)}</div>` : ''}
                 ${n.conclusion ? `<div class="acad-sec-p"><strong>Conclusion:</strong> ${renderRichAcademicText(n.conclusion)}</div>` : ''}
-                ${n.shortNote ? `<div class="acad-short-box"><strong>5-Mark Quick Revision:</strong> ${esc(n.shortNote)}</div>` : ''}
+                ${n.shortNote ? `<div class="acad-short-box"><strong>5-Mark Quick Revision:</strong> ${esc(sanitizeAcademicIndic(n.shortNote))}</div>` : ''}
               </div>
               <div class="acad-card-foot acad-focus-foot">
                 <div class="acad-foot-left">${primaryCta}</div>
-                <button type="button" class="acad-genie-btn acad-genie-sleek" data-ask-genie-note="${realIdx}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg> Ask Genie</button>
               </div>
               <div class="acad-test-panel" id="acad-test-panel-${realIdx}"></div>
             </article>`;
@@ -43012,6 +43482,59 @@ ${closingNote}
       inp.focus();
     }
   }
+
+
+  window.__startAcademicLiveFromLamp = function () {
+    const vault = loadAcadVault();
+    const book = vault.find(b => b.id === activeBookId);
+    const unit = book && book.units ? book.units[activeUnitIdx] : null;
+    if (!book || !unit) {
+      if (typeof showToast === 'function') {
+        showToast('🎓 पहले कोई Academic Subject खोलो — फिर चराग़ उस सवाल पर लॉक हो जाएगा!');
+      }
+      return;
+    }
+    const notes = Array.isArray(unit.notes) ? unit.notes : [];
+    const highestUnlocked = getHighestUnlockedIdx(notes);
+    const safeIdx = Math.min(Math.max(0, activeNoteIdx), Math.max(0, highestUnlocked));
+    const note = notes[safeIdx];
+    if (!note) {
+      if (typeof showToast === 'function') {
+        showToast('🎓 इस Unit के Notes पहले Generate करो, फिर चराग़ सवाल पर लॉक होगा!');
+      }
+      return;
+    }
+    const bodyText = [
+      note.intro ? sanitizeAcademicIndic(note.intro) : '',
+      note.bodyMarkdown ? sanitizeAcademicIndic(note.bodyMarkdown) : '',
+      Array.isArray(note.headings) ? note.headings.map(h => `${sanitizeAcademicIndic(h.h)}: ${sanitizeAcademicIndic(h.p)}`).join('\n') : '',
+      note.conclusion ? `Conclusion: ${sanitizeAcademicIndic(note.conclusion)}` : '',
+      note.shortNote ? `5-Mark Quick Revision: ${sanitizeAcademicIndic(note.shortNote)}` : ''
+    ].filter(Boolean).join('\n\n');
+
+    const acadQ = {
+      __isAcademicNote: true,
+      id: `U${unit.unitNo || (activeUnitIdx + 1)}·Q${safeIdx + 1}`,
+      acadUnitNo: unit.unitNo || (activeUnitIdx + 1),
+      acadQNo: safeIdx + 1,
+      acadSubject: `${book.subject} (${book.university || ''} ${book.degree || ''} ${book.semester || ''})`.trim(),
+      acadUnit: `Unit ${unit.unitNo || (activeUnitIdx + 1)}: ${sanitizeAcademicIndic(unit.title || '')}`,
+      acadMarks: note.marks || '10-15 Marks',
+      acadKeywords: Array.isArray(note.keywords) ? note.keywords.map(cleanAcademicKeyword).filter(Boolean).join(', ') : '',
+      en: sanitizeAcademicIndic(note.topic || ''),
+      hi: sanitizeAcademicIndic(note.topic || ''),
+      opts: [],
+      ans: 0,
+      flowHtml: bodyText.slice(0, 3800),
+      ankiFact: sanitizeAcademicIndic(note.intro || note.shortNote || ''),
+      hook: sanitizeAcademicIndic(note.examTip || '')
+    };
+    if (typeof unlockGuruAudioSync === 'function') unlockGuruAudioSync();
+    if (typeof guruSessionMode !== 'undefined') guruSessionMode = 'tutor';
+    if (typeof startTitanGuruLive === 'function') {
+      startTitanGuruLive(acadQ, `acad_${book.id}_${activeUnitIdx}_${safeIdx}`, null);
+    }
+  };
 
   // --- 4. Phase 1: Scan University Units ---
   window.__titanLaunchAcademicScanner = async function () {
@@ -43486,15 +44009,15 @@ Rules:
         <h2>Unit ${u.unitNo || (ui + 1)}: ${esc(u.title)}</h2>
         ${(u.notes || []).map((n, ni) => `
           <div class="n-card">
-            <h3>Q${ni + 1}. ${esc(n.topic)} <span class="w-tag">${esc(n.weight || '15 Marks')}</span></h3>
+            <h3>Q${ni + 1}. ${esc(sanitizeAcademicIndic(n.topic))} <span class="w-tag">${esc(n.weight || '15 Marks')}</span></h3>
             ${(n.keywords && n.keywords.length) ? `<div class="kw-row">${n.keywords.map(k => `<span class="kw-chip">${esc(k)}</span>`).join('')}</div>` : ''}
             ${n.intro ? `<div class="intro">${formatAcademicMarkdownForPrint(n.intro)}</div>` : ''}
             ${n.bodyMarkdown ? `<div class="rich-body">${formatAcademicMarkdownForPrint(n.bodyMarkdown)}</div>` : ''}
-            ${(!n.bodyMarkdown && n.headings && n.headings.length) ? n.headings.map(h => `<div class="pt"><strong>${esc(h.h)}:</strong> ${esc(h.p)}</div>`).join('') : ''}
+            ${(!n.bodyMarkdown && n.headings && n.headings.length) ? n.headings.map(h => `<div class="pt"><strong>${esc(sanitizeAcademicIndic(h.h))}:</strong> ${esc(sanitizeAcademicIndic(h.p))}</div>`).join('') : ''}
             ${n.example ? `<div class="ex"><strong>Real-Life Example:</strong> ${formatAcademicMarkdownForPrint(n.example)}</div>` : ''}
             ${n.examTip ? `<div class="sn"><strong>Examiner Tip &amp; Memory Hook:</strong> ${formatAcademicMarkdownForPrint(n.examTip)}</div>` : ''}
             ${n.conclusion ? `<div class="conc"><strong>Conclusion:</strong> ${formatAcademicMarkdownForPrint(n.conclusion)}</div>` : ''}
-            ${n.shortNote ? `<div class="sn"><strong>5-Mark Quick Revision:</strong> ${esc(n.shortNote)}</div>` : ''}
+            ${n.shortNote ? `<div class="sn"><strong>5-Mark Quick Revision:</strong> ${esc(sanitizeAcademicIndic(n.shortNote))}</div>` : ''}
           </div>`).join('')}
         ${(u.mcqs || []).length ? `
           <div class="mcq-sec">
