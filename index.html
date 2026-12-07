@@ -19782,7 +19782,7 @@ function formatMathExpr(raw) {
   s = replaceCmd1(s, '\\textbf', a => `<strong>${a}</strong>`);
   s = replaceCmd1(s, '\\textit', a => `<em>${a}</em>`);
   s = replaceCmd1(s, '\\operatorname', a => a);
-  s = replaceCmd1(s, '\\ce', a => a);
+  s = replaceCmd1(s, '\\ce', a => a.replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>'));
 
   // 5. Superscripts & Subscripts (supports ^{...}, _{...}, ^2, _2, H_2O, f_{ck}, 10^{-4})
   s = s.replace(/\^\{([^{}]+)\}/g, (_, inner) => `<sup>${formatMathExpr(inner)}</sup>`);
