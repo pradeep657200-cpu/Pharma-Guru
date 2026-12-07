@@ -10570,6 +10570,22 @@ body.theme-night .pm-chat-pod-btn {
 .pm-hist-btn.del { border-color: rgba(244, 63, 94, 0.45); color: #FDA4AF; }
 
 /* Draggable Floating Circular Live Orb (Topic-Sniper Style) */
+@keyframes pmGalaxySpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes pmGalaxyPulse {
+  0%, 100% { transform: scale(1); opacity: 0.88; }
+  50% { transform: scale(1.09); opacity: 1; }
+}
+@keyframes pmDlBounce {
+  0%, 100% { transform: translateY(-1.5px); }
+  50% { transform: translateY(2.2px); }
+}
+@keyframes pmWaveBar {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1.15); }
+}
 #pm-mini-pill {
   position: fixed;
   right: 16px;
@@ -10579,16 +10595,16 @@ body.theme-night .pm-chat-pod-btn {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  width: 58px;
-  height: 58px;
+  gap: 1px;
+  width: 64px;
+  height: 64px;
   padding: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98));
-  border: 1.5px solid rgba(251, 191, 36, 0.55);
-  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.32), 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  background: radial-gradient(circle at 32% 24%, rgba(30, 27, 75, 0.96), rgba(9, 13, 28, 0.98) 72%);
+  border: 1.5px solid rgba(167, 139, 250, 0.42);
+  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.34), 0 4px 16px rgba(0, 0, 0, 0.58), inset 0 1px 2px rgba(255, 255, 255, 0.24);
   color: #F8FAFC;
-  font-size: 0.62rem;
+  font-size: 0.60rem;
   font-weight: 800;
   line-height: 1.05;
   touch-action: none;
@@ -10596,13 +10612,76 @@ body.theme-night .pm-chat-pod-btn {
   -webkit-user-select: none;
   cursor: grab;
   overflow: visible;
-  transition: box-shadow 0.25s ease, transform 0.2s ease, opacity 0.45s ease;
+  transition: box-shadow 0.3s ease, transform 0.2s ease, opacity 0.55s ease, border-color 0.3s ease;
 }
-#pm-mini-pill:active { cursor: grabbing; transform: scale(0.95); }
+#pm-mini-pill::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(167, 139, 250, 0.0), rgba(167, 139, 250, 0.65), rgba(52, 211, 153, 0.72), rgba(251, 191, 36, 0.65), rgba(167, 139, 250, 0.0));
+  filter: blur(4px);
+  opacity: 0.58;
+  z-index: -1;
+  pointer-events: none;
+  animation: pmGalaxySpin 5.5s linear infinite;
+}
+#pm-mini-pill.is-downloading {
+  border-color: rgba(52, 211, 153, 0.68);
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.38), 0 4px 16px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+#pm-mini-pill.is-crafting {
+  border-color: rgba(167, 139, 250, 0.72);
+  box-shadow: 0 10px 28px rgba(139, 92, 246, 0.42), 0 4px 16px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+#pm-mini-pill.is-ready {
+  border-color: rgba(251, 191, 36, 0.78);
+  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.42), 0 4px 16px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.28);
+}
+#pm-mini-pill:active { cursor: grabbing; transform: scale(0.94); }
 #pm-mini-pill.open { display: flex; }
 #pm-mini-pill.ghost-faded {
   opacity: 0.34;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+#pm-mini-pill.ghost-faded::before { opacity: 0.22; }
+.pm-orb-galaxy-svg {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  pointer-events: none;
+  overflow: visible;
+}
+.pm-orb-orbit-stars {
+  transform-origin: 34px 34px;
+  animation: pmGalaxySpin 7.5s linear infinite;
+}
+.pm-orb-ring-fill {
+  transition: stroke-dashoffset 0.35s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+  transform: rotate(-90deg);
+  transform-origin: 34px 34px;
+}
+.pm-mini-orb-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  z-index: 1;
+}
+.pm-mini-orb-ic .pm-ic-dl { animation: pmDlBounce 1.3s ease-in-out infinite; }
+.pm-mini-orb-ic .pm-ic-craft { animation: pmGalaxyPulse 1.8s ease-in-out infinite; transform-origin: center; }
+.pm-mini-orb-ic .pm-ic-wave rect { transform-origin: center; animation: pmWaveBar 0.9s ease-in-out infinite; }
+.pm-mini-orb-ic .pm-ic-wave rect:nth-child(2) { animation-delay: 0.18s; }
+.pm-mini-orb-ic .pm-ic-wave rect:nth-child(3) { animation-delay: 0.34s; }
+#pm-mini-text {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #F8FAFC;
+  z-index: 1;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 #pm-mini-pill:hover,
 #pm-mini-pill:active,
@@ -11804,7 +11883,7 @@ body.theme-night .pm-chat-pod-btn {
   color: #ECFDF5;
   box-sizing: border-box;
 }
-.pm-bg-dl-pill.hidden { display: none !important; }
+.pm-bg-dl-pill, .pm-bg-dl-pill.hidden { display: none !important; }
 body:has(#podcast-mehfil-modal.open) .pm-bg-dl-pill { top: max(66px, calc(env(safe-area-inset-top, 12px) + 58px)); }
 .pm-bg-dl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pm-bg-dl-info { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
@@ -37291,10 +37370,28 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
   </div>
 </div>
 
-<div id="pm-mini-pill" class="no-print" role="region" aria-label="Background Podcast Player" title="Tap to open · Drag to move">
-  <span class="pm-mini-orb-ic">🎙️</span>
+<div id="pm-mini-pill" class="no-print" role="region" aria-label="Cosmic Podcast Orb" title="Tap to open · Drag to move">
+  <svg class="pm-orb-galaxy-svg" viewBox="0 0 68 68" aria-hidden="true">
+    <defs>
+      <linearGradient id="pmOrbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#34D399"/>
+        <stop offset="50%" stop-color="#A78BFA"/>
+        <stop offset="100%" stop-color="#FBBF24"/>
+      </linearGradient>
+    </defs>
+    <circle cx="34" cy="34" r="30" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2.2"/>
+    <circle id="pm-orb-ring-fill" class="pm-orb-ring-fill" cx="34" cy="34" r="30" fill="none" stroke="url(#pmOrbGrad)" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5"/>
+    <g class="pm-orb-orbit-stars">
+      <circle cx="34" cy="3.5" r="2.1" fill="#FDE68A"/>
+      <circle cx="62" cy="45" r="1.5" fill="#6EE7B7"/>
+      <circle cx="11" cy="51" r="1.4" fill="#C4B5FD"/>
+    </g>
+  </svg>
+  <span class="pm-mini-orb-ic" id="pm-mini-orb-ic">
+    <svg class="pm-ic-wave" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="7" width="3" height="10" rx="1.5" fill="#FBBF24"/><rect x="10.5" y="4" width="3" height="16" rx="1.5" fill="#34D399"/><rect x="16" y="8" width="3" height="8" rx="1.5" fill="#A78BFA"/></svg>
+  </span>
   <span class="pm-mini-text" id="pm-mini-text">LIVE</span>
-  <button type="button" class="pm-mini-stop" id="pm-mini-stop" title="Stop Podcast">✕</button>
+  <button type="button" class="pm-mini-stop" id="pm-mini-stop" title="Stop or Cancel">✕</button>
 </div>
 <script id="podcast-mehfil-engine">
 (function() {
@@ -39429,14 +39526,47 @@ Return STRICT JSON only.`;
     clearMiniPillGhostTimer();
     if (miniPillEl) miniPillEl.classList.remove('ghost-faded');
   }
+  const PM_ORB_ICONS = {
+    downloading: '<svg class="pm-ic-dl" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 11.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14" stroke="#34D399"/></svg>',
+    crafting: '<svg class="pm-ic-craft" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 14.3 9.7 21.5 12 14.3 14.3 12 21.5 9.7 14.3 2.5 12 9.7 9.7 12 2.5Z" fill="url(#pmOrbGrad)"/><circle cx="19" cy="5.5" r="1.4" fill="#FDE68A"/></svg>',
+    ready: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1.8"/><path d="m8.2 12.3 2.6 2.7 5.2-5.6"/></svg>',
+    live: '<svg class="pm-ic-wave" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="7" width="3" height="10" rx="1.5" fill="#FBBF24"/><rect x="10.5" y="4" width="3" height="16" rx="1.5" fill="#34D399"/><rect x="16" y="8" width="3" height="8" rx="1.5" fill="#A78BFA"/></svg>'
+  };
+  let lastOrbMode = '';
+  let orbReadyHideTimer = null;
+  function setCosmicOrbVisual(mode, labelText, pctVal, wakePulse) {
+    if (!miniPillEl) return;
+    const m = mode || 'live';
+    miniPillEl.classList.toggle('is-downloading', m === 'downloading');
+    miniPillEl.classList.toggle('is-crafting', m === 'crafting');
+    miniPillEl.classList.toggle('is-ready', m === 'ready');
+    const icEl = document.getElementById('pm-mini-orb-ic');
+    if (icEl && lastOrbMode !== m) {
+      icEl.innerHTML = PM_ORB_ICONS[m] || PM_ORB_ICONS.live;
+      lastOrbMode = m;
+    }
+    if (miniTextEl && typeof labelText === 'string') {
+      miniTextEl.textContent = labelText;
+    }
+    const ringEl = document.getElementById('pm-orb-ring-fill');
+    if (ringEl) {
+      const p = (typeof pctVal === 'number' && !isNaN(pctVal)) ? Math.max(4, Math.min(100, pctVal)) : (m === 'ready' ? 100 : 100);
+      const circ = 188.5;
+      ringEl.style.strokeDashoffset = String((circ * (1 - p / 100)).toFixed(1));
+    }
+    if (wakePulse) {
+      wakeMiniPillFromGhost();
+      scheduleMiniPillGhostFade();
+    }
+  }
   function scheduleMiniPillGhostFade() {
     clearMiniPillGhostTimer();
     if (!miniPillEl || !miniPillEl.classList.contains('open')) return;
     miniPillGhostTimer = setTimeout(() => {
-      if (miniPillEl && miniPillEl.classList.contains('open') && isMinimized) {
+      if (miniPillEl && miniPillEl.classList.contains('open') && (isMinimized || activeBgDlJob || miniPillEl.classList.contains('is-ready'))) {
         miniPillEl.classList.add('ghost-faded');
       }
-    }, 4000);
+    }, 3600);
   }
   function pushPmBackHistoryGuard() {
     if (pmBackHistoryPushed) return;
@@ -39473,18 +39603,24 @@ Return STRICT JSON only.`;
       if (miniPillEl.style.left) {
         const curL = parseFloat(miniPillEl.style.left) || 16;
         const curT = parseFloat(miniPillEl.style.top) || 84;
-        const maxX = Math.max(8, window.innerWidth - 66);
-        const maxY = Math.max(8, window.innerHeight - 66);
+        const maxX = Math.max(8, window.innerWidth - 74);
+        const maxY = Math.max(8, window.innerHeight - 74);
         miniPillEl.style.left = Math.max(8, Math.min(maxX, curL)) + 'px';
         miniPillEl.style.top = Math.max(8, Math.min(maxY, curT)) + 'px';
       }
-      if (miniTextEl) {
-        if (isGeneratingNotes) {
-          miniTextEl.textContent = 'NOTES...';
-        } else {
-          const lbl = (liveText && liveText.textContent) ? liveText.textContent : 'LIVE';
-          miniTextEl.textContent = lbl.slice(0, 7);
-        }
+      if (activeBgDlJob) {
+        const dlPct = activeBgDlJob.total > 0 ? Math.min(100, Math.round((activeBgDlJob.done / activeBgDlJob.total) * 100)) : 0;
+        setCosmicOrbVisual('downloading', `${dlPct}%`, dlPct, true);
+      } else if (stateConnecting && !stateConnecting.classList.contains('hidden')) {
+        const cPct = Math.max(5, Math.min(99, Math.round(pmLoaderPct || 15)));
+        setCosmicOrbVisual('crafting', `${cPct}%`, cPct, true);
+      } else if (isGeneratingNotes) {
+        setCosmicOrbVisual('crafting', 'NOTES', 65, true);
+      } else if ((statePlayReady && !statePlayReady.classList.contains('hidden')) || (stateReady && !stateReady.classList.contains('hidden'))) {
+        setCosmicOrbVisual('ready', 'READY', 100, true);
+      } else {
+        const lbl = (liveText && liveText.textContent) ? liveText.textContent.trim().slice(0, 6) : 'LIVE';
+        setCosmicOrbVisual('live', lbl || 'LIVE', 100, true);
       }
     }
   }
@@ -39544,6 +39680,7 @@ Return STRICT JSON only.`;
     miniStopBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); });
     miniStopBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (activeBgDlJob) cancelActiveBgDownload();
       closePodcastMehfil();
     });
   }
@@ -40320,13 +40457,21 @@ Return STRICT JSON only.`;
     const isSameEp = active && activeCtx && activeCtx.memKey && (activeCtx.memKey === job.epKey);
 
     const modalOpen = !!(modal && modal.classList.contains('open') && !isMinimized);
-    const readyScreenVisible = modalOpen && typeof statePlayReady !== 'undefined' && !!(statePlayReady && !statePlayReady.classList.contains('hidden'));
-    const hideRedundantTopPill = !active || (isSameEp && readyScreenVisible);
-
-    if (bgPill) bgPill.classList.toggle('hidden', hideRedundantTopPill);
-    if (bgTitle && active) bgTitle.textContent = `⬇ ${job.title}`;
-    if (bgCount && active) bgCount.textContent = `${pct}%`;
-    if (bgFill) bgFill.style.width = `${Math.max(4, pct)}%`;
+    if (bgPill) bgPill.classList.add('hidden');
+    if (active && !modalOpen && miniPillEl) {
+      if (orbReadyHideTimer) { clearTimeout(orbReadyHideTimer); orbReadyHideTimer = null; }
+      const wasClosed = !miniPillEl.classList.contains('open');
+      miniPillEl.classList.add('open');
+      miniPillEl.title = `Saving Offline (${pct}%) · Tap to open`;
+      setCosmicOrbVisual('downloading', `${pct}%`, pct, wasClosed);
+      if (!miniPillGhostTimer && !miniPillEl.classList.contains('ghost-faded')) scheduleMiniPillGhostFade();
+    } else if (!active && !isMinimized && miniPillEl && miniPillEl.classList.contains('is-downloading')) {
+      setCosmicOrbVisual('ready', 'READY', 100, true);
+      if (orbReadyHideTimer) clearTimeout(orbReadyHideTimer);
+      orbReadyHideTimer = setTimeout(() => {
+        if (!isMinimized && !activeBgDlJob && miniPillEl) miniPillEl.classList.remove('open');
+      }, 4500);
+    }
 
     if (btnDirectDlReady) btnDirectDlReady.classList.toggle('is-busy', isSameEp);
     if (directDlReadyLbl) {
@@ -41148,12 +41293,22 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   }
 
   function buildInstantFallbackScript(sliceItems) {
+    const cleanFb = (s) => String(s || '')
+      .replace(/(?:प्रश्न|सवाल|क्वेश्चन|Question|Q\.?)\s*\d+\s*[:.)\-—]+\s*/gi, '')
+      .replace(/(?:\d+\.?\s*)?(?:भूमिका|प्रस्तावना|परिचय|निष्कर्ष|हेडिंग\s*\d*)\s*[:.\-—]+\s*/gi, '')
+      .replace(/(?:10|दस)[-\s]*(?:सेकंड|second)\s*(?:मेमोरी\s*हुक|memory\s*hook)\s*[:\-—]*/gi, '')
+      .replace(/(?:एग्जामिनर|परीक्षक)[^।!?]*(?:अंक|नंबर|मार्क्स)[^।!?]*[।!?]?/gi, '')
+      .replace(/कॉपी\s*में\s*लिखने\s*का\s*सटीक\s*क्रम\s*[:\-—]*/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
     const fb = [];
     (sliceItems || []).forEach((it) => {
-      const t1 = it.hook ? `${it.hook} — यही तो ${it.topic} की असली कहानी है।` : `सोचो ज़रा, ${it.topic} को रोज़मर्रा की ज़िंदगी से जोड़कर देखें तो क्या दिखता है?`;
-      const t2 = `अच्छा, इसके पीछे की असली बात थोड़ा और करीब से समझें तो क्या निकलता है?`;
-      const t3 = `${it.ans || it.qText || it.topic} — बस यही सटीक बात दिमाग़ में पक्की रखनी है।`;
-      const t4 = it.trap ? `और दोस्त, यहाँ ध्यान रखना — ${it.trap}` : `बिल्कुल साफ़ हो गया, अब अगली मज़ेदार बात देखते हैं।`;
+      const top = cleanFb(it.sectionTitle || it.topic || 'इस विषय');
+      const core = cleanFb(it.ans || it.conclusion || it.qText || top).slice(0, 220);
+      const t1 = `ज़रा इस पहलू को असली ज़िंदगी की नज़र से देखो — ${top} के पीछे एक बड़ी दिलचस्प कहानी छिपी है।`;
+      const t2 = `हाँ, इसे थोड़ा और करीब से समझें तो असली बात क्या निकलकर आती है?`;
+      const t3 = `${core || top} — जब तुम इसे इस तरह जोड़कर देखते हो, तो पूरी तस्वीर खुद-ब-खुद साफ़ हो जाती है।`;
+      const t4 = `बिल्कुल सही बात है, अब इसी कड़ी से आगे बढ़ते हैं।`;
       fb.push({ s: 'm', t: t1, c: it.idx, e: 'warm_story' }, { s: 'f', t: t2, c: it.idx, e: 'curious' }, { s: 'm', t: t3, c: it.idx, e: 'soft_secret' }, { s: 'f', t: t4, c: it.idx, e: 'aha_excited' });
     });
     return fb;
@@ -41191,7 +41346,12 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       /(?:एग्जाम|परीक्षा)\s*में\s*(?:ऐसे\s*ही|सीधे)\s*छपेगा[।!?,\s]*/gi,
       /(?:यह|ये)\s*(?:सीधे|सीधा)\s*नंबर\s*दिलाता\s*है[।!?,\s]*/gi,
       /(?:तकनीकी|टेक्निकल|किताबी|विज्ञान\s*की|फार्मेसी\s*की|दवा\s*की|सरल|आसान)\s*भाषा\s*में(?:\s*(?:बोलें|कहें)\s*तो)?[,:\s—-]*/gi,
-      /(?:आसान|सीधे|सरल)\s*शब्दों\s*में(?:\s*(?:बोलें|कहें)\s*तो)?[,:\s—-]*/gi
+      /(?:आसान|सीधे|सरल)\s*शब्दों\s*में(?:\s*(?:बोलें|कहें)\s*तो)?[,:\s—-]*/gi,
+      /(?:एग्जामिनर|परीक्षक)[^।!?]*(?:अंक|नंबर|मार्क्स)[^।!?]*[।!?]?\s*/gi,
+      /(?:10|दस)[-\s]*(?:सेकंड|second)\s*(?:मेमोरी\s*हुक|memory\s*hook)\s*[:\-—,\s]*/gi,
+      /(?:उत्तर\s*लिखते\s*समय|कॉपी\s*में\s*(?:इसे\s*)?(?:ज़रूर|अवश्य)\s*लिखें|अंडरलाइन\s*(?:ज़रूर\s*)?करें)[^।!?]*[।!?]?\s*/gi,
+      /^(?:प्रश्न|सवाल|क्वेश्चन|Question|Q\.?)\s*\d+\s*[:.)\-—]+\s*/gi,
+      /^(?:भूमिका|प्रस्तावना|परिचय|निष्कर्ष|उपसंहार|हेडिंग\s*\d*)\s*[:.\-—]+\s*/gi
     ];
     const roboticSelfOpeners = /^(?:(?:देखो|अच्छा|सुनो|हाँ)[,\s]+)?(?:मैं\s+(?:तुम्हें\s+)?बताता\s+हूँ|मैं\s+(?:तुम्हें\s+)?बताती\s+हूँ|मैं\s+कहता\s+हूँ|मैं\s+कहती\s+हूँ|मैं\s+सोचती\s+हूँ|मैं\s+कुछ\s+कहती\s+हूँ|चलो\s+अब\s+समझते\s+हैं|आइए\s+जानते\s+हैं)[,!।:\s-]*/i;
     const leadClichés = /^(?:अरे वाह|बिल्कुल सही|बहुत बढ़िया|हाँ बिल्कुल|सही पकड़ा|एकदम सही पकड़ा|कमाल है)[,!।\s]*/i;
@@ -41375,7 +41535,9 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   - अगर यह "heading_deep_dive" भाग है: तो केवल इसी एक हेडिंग के हर विचारक (Thinker), सन् (Year), कारण-प्रभाव, तुलना और लॉजिक को गहराई से खोलो — एक भी तथ्य मत छोड़ना!
   - अगर यह "blueprint_and_bridge" भाग है: तो बताओ कि एग्जाम कॉपी में कौन-से मुख्य बिंदु व अंग्रेज़ी कीवर्ड क्रम से लिखने हैं, जुड़े हुए बारीक़ तथ्यों को कॉलबैक से जोड़ो, एक न भूलने वाला मेमोरी हुक दो और अगले प्रश्न से मक्खन की तरह जोड़ दो।
   - अगर यह "objective_booster" भाग है: तो कभी "सवाल 1, ऑप्शन A" की तरह मत पढ़ो! बल्कि पहले पढ़ी गई कहानी से जोड़ते हुए इन बारीक़ तथ्यों, किताबों के नाम, सन् और विचारकों के कथनों को मज़ेदार बातचीत में पिरोकर दिमाग़ में छाप दो।
-- कभी भी "15 मार्क्स", "कमज़ोर छात्र", "प्रोफ़ेसर" या "रट लो" जैसे रूखे मेटा-शब्द मत बोलो — 100% असली गुरु और सोना की आत्मीय महफ़िल रखो।`) : scriptSysPrompt;
+- 🚫 शून्य किताबी वाचन और शून्य एग्जामिनर मेटा-बयान (सबसे सख़्त बैन!):
+  - तुम कोई टेक्स्ट-रीडर नहीं हो! कभी भी "प्रश्न 1 / Question 2 / सवाल 3", "भूमिका", "निष्कर्ष", "हेडिंग", "10 सेकंड मेमोरी हुक", "एग्जामिनर पूरे 10 अंक देता है", "कॉपी में ज़रूर लिखें", "अंडरलाइन करें", या "उत्तर लिखते समय" जैसे किताबी/क्लासरूम शब्द मुँह से मत निकालो!
+  - नोट्स में अगर ऐसी कोई लाइन हो भी, तो उसे चुपचाप अनदेखा करो और सिर्फ़ असली ज्ञान, कहानी, विचारकों और उदाहरणों को मक्खन जैसी दोस्ताना बातचीत में घोलकर बोलो — 100% असली गुरु और सोना की हिप्नोटिक महफ़िल!`) : scriptSysPrompt;
 
     if (partChipsEl) {
       if (totalChunks > 8) {
@@ -41425,9 +41587,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           ? `Crafting Your Unit Masterclass...`
           : `Writing Studio Dialogue (${ch + 1}/${totalChunks})...`;
       }
-      if (miniTextEl && isMinimized) {
-        miniTextEl.textContent = isAcadDeep ? `${pctNow}%` : `${ch + 1}/${totalChunks}`;
-        if (miniPillEl) miniPillEl.title = isAcadDeep ? `Crafting Unit Masterclass (${pctNow}%)...` : `Crafting Studio Dialogue (${ch + 1}/${totalChunks})...`;
+      if (miniPillEl && isMinimized && !activeBgDlJob) {
+        const lblM = isAcadDeep ? `${pctNow}%` : `${pctNow}%`;
+        miniPillEl.title = isAcadDeep ? `Crafting Unit Masterclass (${pctNow}%)...` : `Crafting Studio Dialogue (${pctNow}%)...`;
+        setCosmicOrbVisual('crafting', lblM, pctNow, false);
       }
       const tkEl = document.getElementById('pm-loader-ticker');
       if (tkEl) {
@@ -41438,7 +41601,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       }
 
       if (isAcadDeep && ch > startChunk) {
-        await new Promise(r => setTimeout(r, 1500));
+        await new Promise(r => setTimeout(r, 2200));
       }
       const itemsBlock = slice.map(it => {
         if (isAcadDeep) {
@@ -41513,27 +41676,28 @@ ${closingNote}
 सिर्फ़ STRICT JSON Array लौटाओ।`;
 
       let chunkTurns = null;
-      for (let att = 0; att < 3 && !chunkTurns; att++) {
+      const maxAtt = isAcadDeep ? 5 : 3;
+      for (let att = 0; att < maxAtt && !chunkTurns; att++) {
         if (launchGen !== sessionGen) return [];
         try {
-          if (att > 0) await new Promise(r => setTimeout(r, 1500 * att));
+          if (att > 0) await new Promise(r => setTimeout(r, 2000 * att));
           const retryGuard = att > 0
-            ? '\n\n⚠️ सख़्त सुधार: पिछले ड्राफ्ट में अंग्रेज़ी शब्द ज़्यादा आ गए थे या संवाद अधूरे रह गए थे! इस बार 90%+ सीधी बोलचाल की देसी हिंदी में लिखो और पूरा गहराई से समझाओ।'
+            ? '\n\n⚠️ सख़्त सुधार: केवल वैध STRICT JSON Array लौटाओ, 90%+ सीधी बोलचाल की देसी हिंदी में लिखो, और कभी भी "Question 2 / भूमिका / एग्जामिनर / मेमोरी हुक" जैसे किताबी शब्द मत बोलो।'
             : '';
           const resp = await window.__titanBatchApi.callText([{ text: userPrompt + retryGuard }], activeSysPrompt, [], {
-            temperature: att === 0 ? 0.72 : 0.48,
+            temperature: att === 0 ? 0.72 : (att === 1 ? 0.56 : 0.45),
             maxOutputTokens: isAcadDeep ? 16384 : 8192,
-            thinkingLevel: att === 0 ? 'high' : 'medium'
+            thinkingLevel: att === 0 ? 'high' : (att === 1 ? 'medium' : 'low')
           });
           const candTurns = parseScriptTurnsRobust(resp);
-          if (candTurns && candTurns.length && (!hasHeavyEnglishSentence(candTurns, isAcadDeep) || att === 2)) {
+          if (candTurns && candTurns.length && (!hasHeavyEnglishSentence(candTurns, isAcadDeep) || att >= maxAtt - 2)) {
             chunkTurns = candTurns;
           }
         } catch (err) {
           const msg = String(err && err.message || err || '');
           if (/429|quota|rate|resource_exhausted/i.test(msg)) {
-            if (connectingMsg) connectingMsg.textContent = `Studio breather (${ch + 1}/${totalChunks})...`;
-            await new Promise(r => setTimeout(r, 14000 * (att + 1)));
+            if (connectingMsg) connectingMsg.textContent = isAcadDeep ? 'Taking a brief studio breather...' : `Studio breather (${ch + 1}/${totalChunks})...`;
+            await new Promise(r => setTimeout(r, Math.min(45000, 14000 * (att + 1))));
           }
         }
       }
@@ -43294,8 +43458,9 @@ ${closingNote}
                     ? `${activeCtx.count} concepts ready · Tap Play to begin`
                     : 'Guru & Sona are ready · Tap Play to begin'));
         }
-        if (miniTextEl && isMinimized) {
-          miniTextEl.textContent = '✓ Episode Ready · Tap to Play';
+        if (miniPillEl && isMinimized && !activeBgDlJob) {
+          miniPillEl.title = 'Episode Ready · Tap to Play';
+          setCosmicOrbVisual('ready', 'READY', 100, true);
         }
         setUiState('playready');
       } catch (err) {
@@ -47681,10 +47846,21 @@ ${docStyles}
         .trim()
         .slice(0, maxLen);
 
+      const stripReaderMeta = (s) => String(s || '')
+        .replace(/(?:^|\n)\s*(?:प्रश्न|सवाल|क्वेश्चन|Question|Q\.?)\s*\d+\s*[:.)\-—]+\s*/gi, ' ')
+        .replace(/(?:^|\n)\s*(?:\d+\.?\s*)?(?:भूमिका|प्रस्तावना|परिचय|निष्कर्ष|उपसंहार|हेडिंग\s*\d*)\s*[:.\-—]+\s*/gi, ' ')
+        .replace(/(?:10|दस)[-\s]*(?:सेकंड|second)\s*(?:मेमोरी\s*हुक|memory\s*hook)\s*[:\-—]*\s*/gi, '')
+        .replace(/(?:एग्जामिनर|परीक्षक)[^।!?\n]*(?:अंक|नंबर|मार्क्स)[^।!?\n]*[।!?]?/gi, '')
+        .replace(/(?:इसे|इसको|उत्तर\s*में|कॉपी\s*में)[^।!?\n]*(?:ज़रूर\s*लिखें|अवश्य\s*लिखें|अंडरलाइन\s*करें|पूरे\s*अंक|पूरे\s*नंबर)[^।!?\n]*[।!?]?/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
       const cleanRichMarkdown = (txt, maxLen) => sanitizeAcademicIndic(String(txt || ''))
         .replace(/`([^`]+)`/g, '$1')
         .replace(/\*\*([^*]+)\*\*/g, '$1')
         .replace(/[*_~>]+/g, ' ')
+        .replace(/(?:10|दस)[-\s]*(?:सेकंड|second)\s*(?:मेमोरी\s*हुक|memory\s*hook)\s*[:\-—]*/gi, '')
+        .replace(/(?:एग्जामिनर|परीक्षक)[^।!?\n]*(?:अंक|नंबर|मार्क्स)[^।!?\n]*[।!?]?/gi, '')
         .replace(/[ \t]+/g, ' ')
         .replace(/\n{3,}/g, '\n\n')
         .trim()
@@ -47775,11 +47951,11 @@ ${docStyles}
         notesList.forEach((n, ni) => {
           if (items.length >= MAX_ACAD_CHAPTERS) return;
           totalLongQuestions++;
-          const qText = cleanPlain(n.topic || uTitle, 280);
-          const introText = cleanPlain(n.intro || '', 850);
-          const analogy = cleanPlain(n.example || '', 750);
-          const hook = cleanPlain(n.examTip || '', 480);
-          const conclusion = cleanPlain(n.conclusion || '', 480);
+          const qText = stripReaderMeta(cleanPlain(n.topic || uTitle, 280));
+          const introText = stripReaderMeta(cleanPlain(n.intro || '', 850));
+          const analogy = stripReaderMeta(cleanPlain(n.example || '', 750));
+          const hook = stripReaderMeta(cleanPlain(n.examTip || '', 480));
+          const conclusion = stripReaderMeta(cleanPlain(n.conclusion || '', 480));
           const kwArr = Array.isArray(n.keywords)
             ? n.keywords.map(k => cleanPlain(k, 40)).filter(Boolean).slice(0, 12)
             : [];
@@ -47809,24 +47985,27 @@ ${docStyles}
             role: 'foundation',
             qNum: ni + 1,
             parentQuestion: qText,
-            sectionTitle: `बड़ी तस्वीर और मूल समझ (प्रश्न ${ni + 1})`,
+            sectionTitle: qText.slice(0, 56),
             topic: uTitle,
             qText,
             enHint: kwStr,
-            ans: introText || cleanPlain(n.conclusion || uTitle, 500),
+            ans: introText || stripReaderMeta(cleanPlain(n.conclusion || uTitle, 500)),
             trap: analogy,
             hook: '',
-            exp: sections.length ? `आगे हम इस प्रश्न के ये मुख्य पहलू एक-एक करके खोलेंगे: ${sections.map(s => s.title).filter(Boolean).join(', ')}` : (introText || uTitle),
+            exp: introText || uTitle,
             conclusion: '',
             keywords: kwArr
           });
 
-          // CHAPTERS B1..Bk: Dedicated Deep-Dive Chapter per Heading (or paired for multi-unit)
+          // CHAPTERS B1..Bk: Dedicated Deep-Dive Chapter per Thematic Aspect
           const step = pairHeadings ? 2 : 1;
           for (let si = 0; si < sections.length && items.length < MAX_ACAD_CHAPTERS - 1; si += step) {
             const grp = sections.slice(si, si + step);
-            const secTitle = grp.map(s => s.title).filter(Boolean).join(' और ') || `मुख्य विस्तार ${si + 1}`;
-            const secBody = grp.map(s => (s.title ? `[Heading: ${s.title}]\n${s.body}` : s.body)).join('\n\n').slice(0, 2800);
+            const secTitle = stripReaderMeta(grp.map(s => s.title).filter(Boolean).join(' और ')) || qText.slice(0, 48);
+            const secBody = grp.map(s => {
+              const cleanT = stripReaderMeta(s.title);
+              return cleanT ? `${cleanT}: ${s.body}` : s.body;
+            }).join('\n\n').slice(0, 2800);
             items.push({
               idx: items.length,
               id: `acad_u${uNo}_q${ni + 1}_h${si + 1}`,
@@ -47835,7 +48014,7 @@ ${docStyles}
               parentQuestion: qText,
               sectionTitle: secTitle,
               topic: uTitle,
-              qText: `${qText} — भाग: ${secTitle}`,
+              qText: secTitle,
               enHint: kwStr,
               ans: '',
               trap: '',
@@ -47846,23 +48025,22 @@ ${docStyles}
             });
           }
 
-          // CHAPTER C: Exam-Hall Answer Blueprint + Conclusion + Linked Objective Cross-Connections
+          // CHAPTER C: Story Synthesis + Natural Callback Facts + Seamless Bridge
           if (items.length < MAX_ACAD_CHAPTERS && (conclusion || hook || matchedMcqs.length || sections.length >= 2)) {
-            const headingsList = sections.map(s => s.title).filter(Boolean).join(' → ');
             items.push({
               idx: items.length,
               id: `acad_u${uNo}_q${ni + 1}_blue`,
               role: 'blueprint_and_bridge',
               qNum: ni + 1,
               parentQuestion: qText,
-              sectionTitle: `एग्जाम हॉल ब्लूप्रिंट और मुख्य तथ्य (प्रश्न ${ni + 1})`,
+              sectionTitle: `सारांश और मुख्य कड़ियाँ`,
               topic: uTitle,
               qText,
               enHint: kwStr,
-              ans: headingsList ? `कॉपी में लिखने का सटीक क्रम: ${headingsList}` : '',
+              ans: conclusion || '',
               trap: '',
               hook,
-              exp: matchedMcqs.length ? `इसी प्रश्न से जुड़े महत्वपूर्ण ऑब्जेक्टिव तथ्य (बिना दोहराए स्वाभाविक कॉलबैक की तरह जोड़ो):\n${matchedMcqs.map((l, k) => `${k + 1}. ${l}`).join('\n')}` : '',
+              exp: matchedMcqs.length ? matchedMcqs.map((l, k) => `${k + 1}. ${l}`).join('\n') : '',
               conclusion,
               keywords: kwArr
             });
@@ -47903,7 +48081,7 @@ ${docStyles}
 
       const memKey = 'acad_' + (String(book.id || cleanSubj) + '_' + chosen.map(u => u.unitNo).join('_'))
         .toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
-      const fp = `deep_v3::${memKey}::${items.length}::${totalLongQuestions}q_${totalMcqsIncluded}m::${items.map(x => x.id).join('|').slice(0, 72)}`;
+      const fp = `deep_v4::${memKey}::${items.length}::${totalLongQuestions}q_${totalMcqsIncluded}m::${items.map(x => x.id).join('|').slice(0, 72)}`;
       const acadCtx = {
         memKey,
         fingerprint: fp,
