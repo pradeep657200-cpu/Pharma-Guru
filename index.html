@@ -38188,7 +38188,46 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
     }, fadeMs + 25);
   }
 
-  function trimSilenceEdges(float32, trimLead, trimTrail) {
+  function polishStudioPcmChunk(float32, sr = 24000) {
+    if (!float32 || float32.length < 240) return float32;
+    const n = float32.length;
+    // 1. Measure active speech RMS (ignore near-silent gaps) for uniform studio loudness across 60+ min
+    let sumSq = 0;
+    let activeCount = 0;
+    for (let i = 0; i < n; i++) {
+      const v = float32[i];
+      const av = v < 0 ? -v : v;
+      if (av > 0.012) {
+        sumSq += v * v;
+        activeCount++;
+      }
+    }
+    const out = new Float32Array(float32);
+    if (activeCount > 120) {
+      const rms = Math.sqrt(sumSq / activeCount);
+      if (rms > 0.005) {
+        const targetRms = 0.165; // Studio podcast loudness (~ -15.6 dBFS)
+        const gain = Math.max(0.82, Math.min(1.38, targetRms / rms));
+        for (let i = 0; i < n; i++) {
+          let s = out[i] * gain;
+          // Soft-knee peak limiter above 0.90 so voices never clip or distort
+          if (s > 0.90) s = 0.90 + 0.08 * Math.tanh((s - 0.90) / 0.15);
+          else if (s < -0.90) s = -0.90 + 0.08 * Math.tanh((s + 0.90) / 0.15);
+          out[i] = s;
+        }
+      }
+    }
+    // 2. 8ms click-free edge fade-in & fade-out for seamless segment stitching
+    const fadeSamples = Math.min(Math.round((sr || 24000) * 0.008), Math.floor(n / 8));
+    for (let i = 0; i < fadeSamples; i++) {
+      const w = i / fadeSamples;
+      out[i] *= w;
+      out[n - 1 - i] *= w;
+    }
+    return out;
+  }
+
+  function trimSilenceEdges(float32, trimLead, trimTrail, sr = 24000) {
     const thr = 0.010;
     let start = 0;
     let end = float32.length;
@@ -38200,8 +38239,10 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
       while (end > start && Math.abs(float32[end - 1]) < thr) end--;
       end = Math.min(float32.length, end + 840);
     }
-    if (end - start < 240) return float32;
-    return (start === 0 && end === float32.length) ? float32 : float32.subarray(start, end);
+    const sliced = (end - start < 240)
+      ? float32
+      : ((start === 0 && end === float32.length) ? float32 : float32.subarray(start, end));
+    return polishStudioPcmChunk(sliced, sr);
   }
 
   function queuePcm24kAudio(base64Str, speaker, opts) {
@@ -39528,7 +39569,7 @@ Return STRICT JSON only.`;
   }
   const PM_ORB_ICONS = {
     downloading: '<svg class="pm-ic-dl" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 11.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14" stroke="#34D399"/></svg>',
-    crafting: '<svg class="pm-ic-craft" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 14.3 9.7 21.5 12 14.3 14.3 12 21.5 9.7 14.3 2.5 12 9.7 9.7 12 2.5Z" fill="url(#pmOrbGrad)"/><circle cx="19" cy="5.5" r="1.4" fill="#FDE68A"/></svg>',
+    crafting: '<svg class="pm-ic-craft" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#pmOrbGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.6" fill="#A78BFA" fill-opacity="0.25"/><rect x="17" y="13" width="4" height="6" rx="1.6" fill="#FBBF24" fill-opacity="0.25"/><path d="M10 15.5v-3M12 17v-6M14 15.5v-3" stroke="#FDE68A" stroke-width="1.9"/></svg>',
     ready: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1.8"/><path d="m8.2 12.3 2.6 2.7 5.2-5.6"/></svg>',
     live: '<svg class="pm-ic-wave" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="7" width="3" height="10" rx="1.5" fill="#FBBF24"/><rect x="10.5" y="4" width="3" height="16" rx="1.5" fill="#34D399"/><rect x="16" y="8" width="3" height="8" rx="1.5" fill="#A78BFA"/></svg>'
   };
@@ -41535,16 +41576,21 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   - अगर यह "heading_deep_dive" भाग है: तो केवल इसी एक हेडिंग के हर विचारक (Thinker), सन् (Year), कारण-प्रभाव, तुलना और लॉजिक को गहराई से खोलो — एक भी तथ्य मत छोड़ना!
   - अगर यह "blueprint_and_bridge" भाग है: तो बताओ कि एग्जाम कॉपी में कौन-से मुख्य बिंदु व अंग्रेज़ी कीवर्ड क्रम से लिखने हैं, जुड़े हुए बारीक़ तथ्यों को कॉलबैक से जोड़ो, एक न भूलने वाला मेमोरी हुक दो और अगले प्रश्न से मक्खन की तरह जोड़ दो।
   - अगर यह "objective_booster" भाग है: तो कभी "सवाल 1, ऑप्शन A" की तरह मत पढ़ो! बल्कि पहले पढ़ी गई कहानी से जोड़ते हुए इन बारीक़ तथ्यों, किताबों के नाम, सन् और विचारकों के कथनों को मज़ेदार बातचीत में पिरोकर दिमाग़ में छाप दो।
+- 🌱 असली श्रोता की जगह + स्वाभाविक गूँज (Healthy Echo, Zero Reset):
+  - सोना बिल्कुल पहली बार सुनने वाले आम छात्र की जगह खड़े होकर वह असली मासूम या चतुर सवाल पूछे जो हर श्रोता के मन में उठता है, और गुरु बिना किताबी रौब के रोज़मर्रा की देसी तस्वीर से उसे तुरंत पानी की तरह साफ़ करे।
+  - जब कोई नया नाम, सन्, जगह या Exam Term पहली बार आए, तो सोना स्वाभाविक हैरानी या दिलचस्पी से उसे एक बार दोहराकर प्रतिक्रिया दे सकती है (जैसे "अच्छा, मुज़फ़्फ़रपुर? या 1789?") ताकि सुनने वाले के दिमाग़ में शब्द पक्का छप जाए — लेकिन कभी किसी पुराने कॉन्सेप्ट को बीच में फिर से शून्य से मत पढ़ाना!
 - 🚫 शून्य किताबी वाचन और शून्य एग्जामिनर मेटा-बयान (सबसे सख़्त बैन!):
   - तुम कोई टेक्स्ट-रीडर नहीं हो! कभी भी "प्रश्न 1 / Question 2 / सवाल 3", "भूमिका", "निष्कर्ष", "हेडिंग", "10 सेकंड मेमोरी हुक", "एग्जामिनर पूरे 10 अंक देता है", "कॉपी में ज़रूर लिखें", "अंडरलाइन करें", या "उत्तर लिखते समय" जैसे किताबी/क्लासरूम शब्द मुँह से मत निकालो!
   - नोट्स में अगर ऐसी कोई लाइन हो भी, तो उसे चुपचाप अनदेखा करो और सिर्फ़ असली ज्ञान, कहानी, विचारकों और उदाहरणों को मक्खन जैसी दोस्ताना बातचीत में घोलकर बोलो — 100% असली गुरु और सोना की हिप्नोटिक महफ़िल!`) : scriptSysPrompt;
 
     if (partChipsEl) {
-      if (totalChunks > 8) {
-        const initLbl = isAcadDeep && ctx.questionCount
-          ? `Preparing Question 1 of ${ctx.questionCount}`
-          : `Preparing Audio Studio...`;
-        partChipsEl.innerHTML = `<span class="pm-part-chip active" id="pm-compact-chapter-pill">${initLbl}</span>`;
+      if (isAcadDeep && ctx.questionCount) {
+        const qChips = Array.from({ length: ctx.questionCount }, (_, idx) =>
+          `<span class="pm-part-chip${idx === 0 ? ' active' : ''}" data-pm-qpart="${idx + 1}">Part ${idx + 1}</span>`
+        ).join('');
+        partChipsEl.innerHTML = `${qChips}<span class="pm-part-chip active" id="pm-compact-chapter-pill">0%</span>`;
+      } else if (totalChunks > 8) {
+        partChipsEl.innerHTML = `<span class="pm-part-chip active" id="pm-compact-chapter-pill">Preparing Audio Studio...</span>`;
       } else {
         partChipsEl.innerHTML = Array.from({ length: totalChunks }, (_, idx) =>
           `<span class="pm-part-chip" data-pm-part="${idx}">Part ${idx + 1}</span>`
@@ -41553,6 +41599,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       partChipsEl.classList.remove('hidden');
     }
 
+    const coveredConcepts = [];
     if (isAcadDeep && typeof acquireDownloadWakeLock === 'function') acquireDownloadWakeLock();
     try {
     for (let ch = startChunk; ch < totalChunks; ch++) {
@@ -41563,18 +41610,19 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       paintLoaderMeter();
       const pctNow = Math.max(3, Math.min(99, Math.round(((ch + 0.5) / totalChunks) * 100)));
       if (partChipsEl) {
-        if (totalChunks > 8) {
+        if (isAcadDeep && ctx.questionCount) {
+          const qn = slice[0] && slice[0].qNum;
+          const activePart = (qn && ctx.questionCount) ? Math.min(ctx.questionCount, Math.max(1, qn)) : ctx.questionCount;
+          partChipsEl.querySelectorAll('[data-pm-qpart]').forEach((el) => {
+            const pNo = Number(el.getAttribute('data-pm-qpart')) || 1;
+            el.classList.toggle('done', pNo < activePart);
+            el.classList.toggle('active', pNo === activePart);
+          });
           const cp = document.getElementById('pm-compact-chapter-pill');
-          if (cp) {
-            if (isAcadDeep) {
-              const qn = slice[0] && slice[0].qNum;
-              cp.textContent = (qn && ctx.questionCount)
-                ? `Question ${qn} of ${ctx.questionCount} · ${pctNow}%`
-                : `Connecting Key MCQs · ${pctNow}%`;
-            } else {
-              cp.textContent = `Studio Progress · ${pctNow}%`;
-            }
-          }
+          if (cp) cp.textContent = `${pctNow}%`;
+        } else if (totalChunks > 8) {
+          const cp = document.getElementById('pm-compact-chapter-pill');
+          if (cp) cp.textContent = `Studio Progress · ${pctNow}%`;
         } else {
           partChipsEl.querySelectorAll('.pm-part-chip').forEach((el, idx) => {
             el.classList.toggle('done', idx < ch);
@@ -41640,9 +41688,12 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
       const nextSliceItem = (ch < totalChunks - 1) ? ctx.items[(ch + 1) * CHUNK_SIZE] : null;
       const nextBridgeHint = nextSliceItem ? sanitizeForSpokenContext(isAcadDeep ? (nextSliceItem.qText || nextSliceItem.topic || '') : (nextSliceItem.topic || '')).slice(0, 85) : '';
+      const coveredLine = (coveredConcepts.length > 0)
+        ? `\nपहले समझाए जा चुके हिस्से (इन्हें फिर से शून्य से मत पढ़ाना — ज़रूरत हो तो केवल 1 लाइन का स्वाभाविक कॉलबैक देकर सीधे नए पहलू पर आगे बढ़ो): ${coveredConcepts.slice(-8).join(' | ')}`
+        : '';
       const continuityNote = ch === 0
         ? 'यह एपिसोड की शुरुआत है — बिना किसी "स्वागत है" या भूमिका के सीधे एक दिलचस्प रोज़मर्रा के सवाल या तस्वीर से Cold-Open करो!'
-        : `पिछले भाग के आख़िरी संवाद ये रहे (इन्हें या इनके किसी भी वाक्य को दोबारा मत दोहराना — बल्कि ठीक इसी बात की कड़ी पकड़कर स्वाभाविक रूप से आगे बढ़ो):\n${prevTail.map(x => `${x.s === 'm' ? 'गुरु' : 'सोना'}: ${x.t}`).join('\n')}`;
+        : `पिछले भाग के आख़िरी संवाद ये रहे (इन्हें या इनके किसी भी वाक्य को दोबारा मत दोहराना — बल्कि ठीक इसी बात की कड़ी पकड़कर स्वाभाविक रूप से आगे बढ़ो):\n${prevTail.map(x => `${x.s === 'm' ? 'गुरु' : 'सोना'}: ${x.t}`).join('\n')}${coveredLine}`;
       const closingNote = (ch === totalChunks - 1)
         ? 'यह आख़िरी भाग है — आख़िरी बात पूरी करने के बाद 2 शांत, प्यारे वाक्यों में दोस्त से पूछो कि क्या कोई सवाल बचा है और स्नेह से समापन करो।'
         : `आख़िरी लाइन पर चर्चा को इतनी स्वाभाविक जिज्ञासा या हल्के सवाल पर छोड़ो कि अगला विषय${nextBridgeHint ? ` ("${nextBridgeHint}")` : ''} बिना किसी झटके या हेडिंग के ठीक इसी कड़ी से मक्खन की तरह जुड़ जाए (कभी "अगले भाग में" मत बोलना)।`;
@@ -41707,7 +41758,15 @@ ${closingNote}
         // PASS 2: KOHINOOR STORYTELLING DIRECTOR & AUDITOR (Non-destructive — safely falls back to Pass 1 if anything fails)
         try {
           if (connectingMsg) connectingMsg.textContent = `Polishing Dialogue (${ch + 1}/${totalChunks})...`;
-          if (tkEl) tkEl.textContent = `Part ${ch + 1}/${totalChunks} · Storytelling Polish & Audit`;
+          if (tkEl) {
+            if (isAcadDeep && ctx.questionCount) {
+              const qn2 = slice[0] && slice[0].qNum;
+              const ap2 = (qn2 && ctx.questionCount) ? Math.min(ctx.questionCount, Math.max(1, qn2)) : ctx.questionCount;
+              tkEl.textContent = `Part ${ap2} of ${ctx.questionCount} · Refining Flow`;
+            } else {
+              tkEl.textContent = `Part ${ch + 1}/${totalChunks} · Storytelling Polish`;
+            }
+          }
           const deepPreserveRule = isAcadDeep
             ? '\n6. गहराई और लंबाई अटल है: इस अकादमिक मास्टरक्लास को कभी छोटा या संक्षिप्त मत करना — एक भी [Heading], विचारक, सन्, एग्जाम कीवर्ड या संवाद की संख्या कम मत होने देना; जहाँ कोई बिंदु थोड़ा जल्दी निकला हो वहाँ उसे और रसदार व गहरा बनाओ।'
             : '';
@@ -41737,6 +41796,10 @@ ${closingNote}
       const cleanChunk = polishMasterScriptTurns(chunkTurns, ctx);
       allRawTurns = dedupeRepeatedTurnsAndSentences(allRawTurns.concat(cleanChunk));
       prevTail = allRawTurns.slice(-3);
+      try {
+        const covLbl = sanitizeForSpokenContext((slice[0] && (slice[0].sectionTitle || slice[0].qText || slice[0].topic)) || '').slice(0, 52);
+        if (covLbl && !coveredConcepts.includes(covLbl)) coveredConcepts.push(covLbl);
+      } catch (_) {}
       // Save incremental per-part checkpoint so progress is NEVER lost even on refresh/network drop!
       try {
         const ckpt = JSON.stringify({ fingerprint: ctx.fingerprint, totalChunks, nextChunk: ch + 1, turns: allRawTurns });
@@ -41752,9 +41815,16 @@ ${closingNote}
       else localStorage.removeItem(partialKey);
     } catch (_) {}
     if (partChipsEl) {
-      if (totalChunks > 8) {
+      if (isAcadDeep && ctx.questionCount) {
+        partChipsEl.querySelectorAll('[data-pm-qpart]').forEach(el => {
+          el.classList.remove('active');
+          el.classList.add('done');
+        });
         const cp = document.getElementById('pm-compact-chapter-pill');
-        if (cp) { cp.textContent = isAcadDeep ? 'Unit Masterclass Ready ✓' : 'Studio Dialogue Ready ✓'; cp.classList.remove('active'); cp.classList.add('done'); }
+        if (cp) { cp.textContent = '100% Ready ✓'; cp.classList.remove('active'); cp.classList.add('done'); }
+      } else if (totalChunks > 8) {
+        const cp = document.getElementById('pm-compact-chapter-pill');
+        if (cp) { cp.textContent = 'Studio Dialogue Ready ✓'; cp.classList.remove('active'); cp.classList.add('done'); }
       } else {
         partChipsEl.querySelectorAll('.pm-part-chip').forEach(el => {
           el.classList.remove('active');
@@ -42288,7 +42358,15 @@ ${closingNote}
     const isRiffWav = byteLen >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46;
     if (isRiffWav || mime.includes('wav') || mime.includes('mp3') || mime.includes('mpeg') || mime.includes('ogg') || mime.includes('webm')) {
       try {
-        return await ctx.decodeAudioData(bytes.buffer.slice(0));
+        const decodedAb = await ctx.decodeAudioData(bytes.buffer.slice(0));
+        if (decodedAb && decodedAb.numberOfChannels >= 1 && decodedAb.length >= 240) {
+          const ch0 = decodedAb.getChannelData(0);
+          const polished = trimSilenceEdges(ch0, true, true, decodedAb.sampleRate || 24000);
+          const outAb = ctx.createBuffer(1, polished.length, decodedAb.sampleRate || 24000);
+          outAb.copyToChannel(polished, 0);
+          return outAb;
+        }
+        return decodedAb;
       } catch (_) {
         if (isRiffWav && byteLen > 44) {
           const pcmBytes = bytes.subarray(44);
@@ -42315,7 +42393,7 @@ ${closingNote}
     for (let i = 0; i < sampleCount; i++) {
       float32[i] = view.getInt16(i * 2, true) / 32768.0;
     }
-    float32 = trimSilenceEdges(float32, true, true);
+    float32 = trimSilenceEdges(float32, true, true, sampleRate);
     const audioBuf = ctx.createBuffer(1, float32.length, sampleRate);
     audioBuf.copyToChannel(float32, 0);
     return audioBuf;
