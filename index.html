@@ -15458,6 +15458,261 @@ body.theme-night .acad-vm-badge.is-pending {
   box-shadow: 0 6px 18px rgba(99, 102, 241, 0.32);
 }
 </style>
+<style id="sv-unified-sniper-pod-styles">
+/* === SILICON VALLEY UNIFIED ACADEMIC SNIPER + PODCAST UNIT PICKER v1 === */
+/* 1. Dissolve nested box-in-box on .ts-acad-panel so ALL fields share ONE seamless surface */
+.ts-acad-panel {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  margin-top: 0 !important;
+  gap: 13px !important;
+}
+/* 2. Identical luxury input/select geometry across top & bottom fields */
+#ts-modal .ts-input,
+#ts-modal .ts-select,
+#ts-modal .ts-acad-select {
+  border-radius: 12px !important;
+  min-height: 44px !important;
+  padding: 10px 13px !important;
+  border: 1px solid var(--t-border, rgba(148, 163, 184, 0.22)) !important;
+  background: var(--t-inset-bg, rgba(15, 23, 42, 0.55)) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+body.theme-night #ts-modal .ts-input,
+body.theme-night #ts-modal .ts-select,
+body.theme-night #ts-modal .ts-acad-select {
+  background: rgba(15, 23, 42, 0.65) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+#ts-modal.ts-academic-active .ts-input:focus,
+#ts-modal.ts-academic-active .ts-select:focus,
+#ts-modal.ts-academic-active .ts-acad-select:focus,
+body.titan-univ-academic #ts-modal .ts-input:focus {
+  border-color: #8B5CF6 !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.20) !important;
+}
+/* 3. Zero clutter: remove redundant green promo banner & preachy unit-builder footer text */
+.ts-acad-auto-pill,
+#ts-acad-unit-builder .ts-ub-foot {
+  display: none !important;
+}
+/* 4. Cohesive Royal Violet-Indigo accent for Academic Sniper buttons & active language tab */
+body.titan-univ-academic #ts-acad-lang .ts-seg-btn.active,
+.ts-acad-panel.active #ts-acad-lang .ts-seg-btn.active {
+  background: linear-gradient(135deg, #6366F1, #7C3AED) !important;
+  border-color: transparent !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.30) !important;
+}
+body.titan-univ-academic #ts-btn-generate,
+body.titan-univ-academic .ts-go-btn {
+  background: linear-gradient(135deg, #6366F1, #7C3AED) !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.34) !important;
+}
+/* 5. Clean single-level surface for Unit-Wise Syllabus Lock */
+#ts-acad-unit-builder {
+  border-radius: 14px !important;
+  padding: 13px !important;
+  border: 1px solid rgba(139, 92, 246, 0.28) !important;
+  background: rgba(124, 58, 237, 0.06) !important;
+}
+body.theme-night #ts-acad-unit-builder {
+  background: rgba(30, 27, 75, 0.38) !important;
+  border-color: rgba(139, 92, 246, 0.28) !important;
+}
+/* 6. Academic Toolbar Podcast Button */
+#titan-academic-home.acad-is-empty #acad-home-btn-podcast { display: none !important; }
+#acad-home-btn-podcast {
+  border-color: rgba(139, 92, 246, 0.36);
+  background: rgba(124, 58, 237, 0.11);
+  color: var(--t-acad-ink, #7C3AED);
+}
+body.theme-night #acad-home-btn-podcast {
+  background: rgba(139, 92, 246, 0.18);
+  color: #DDD6FE;
+  border-color: rgba(167, 139, 250, 0.36);
+}
+
+/* 7. Academic Podcast Multi-Unit Combination Picker Sheet */
+#acad-pod-picker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 12px;
+}
+#acad-pod-picker-overlay.open {
+  display: flex;
+}
+@media (min-width: 640px) {
+  #acad-pod-picker-overlay { align-items: center; }
+}
+.acad-pod-sheet {
+  width: 100%;
+  max-width: 420px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  border: 1px solid rgba(139, 92, 246, 0.30);
+  background: var(--card, #FFFFFF);
+  color: var(--ink, #0F172A);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+body.theme-night .acad-pod-sheet {
+  background: #0F172A;
+  color: #F8FAFC;
+  border-color: rgba(139, 92, 246, 0.34);
+}
+.acad-pod-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--bd, rgba(148, 163, 184, 0.16));
+}
+.acad-pod-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  min-width: 0;
+  flex: 1;
+}
+.acad-pod-title span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.acad-pod-head-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.acad-pod-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 92, 246, 0.32);
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--t-acad-ink, #7C3AED);
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+body.theme-night .acad-pod-pill {
+  color: #DDD6FE;
+  background: rgba(139, 92, 246, 0.20);
+}
+.acad-pod-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.24));
+  background: transparent;
+  color: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.acad-pod-list {
+  padding: 12px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.acad-pod-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.20));
+  background: rgba(148, 163, 184, 0.06);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.acad-pod-item.is-picked {
+  border-color: rgba(139, 92, 246, 0.55);
+  background: rgba(124, 58, 237, 0.12);
+}
+body.theme-night .acad-pod-item.is-picked {
+  background: rgba(124, 58, 237, 0.22);
+  border-color: rgba(167, 139, 250, 0.55);
+}
+.acad-pod-chk {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: transparent;
+}
+.acad-pod-item.is-picked .acad-pod-chk {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+.acad-pod-item-body {
+  flex: 1;
+  min-width: 0;
+}
+.acad-pod-item-t {
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.28;
+}
+.acad-pod-item-s {
+  font-size: 0.69rem;
+  color: var(--muted, #64748B);
+  margin-top: 2px;
+}
+body.theme-night .acad-pod-item-s { color: #94A3B8; }
+.acad-pod-foot {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--bd, rgba(148, 163, 184, 0.16));
+}
+.acad-pod-launch-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 13px;
+  border: none;
+  background: linear-gradient(135deg, #6366F1, #7C3AED);
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.34);
+}
+.acad-pod-launch-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+</style>
 </head>
 <body data-universe="mcq">
 <div id="top-progress-bar"></div>
@@ -15587,6 +15842,7 @@ body.theme-night .acad-vm-badge.is-pending {
           <div class="acad-inline-tools">
             <button type="button" class="acad-btn upgrade" id="acad-home-btn-upgrade" title="Check &amp; merge only new syllabus/exam updates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Upgrade</button>
             <button type="button" class="acad-btn" id="acad-home-btn-blur" title="Blur MCQ answers for Active Recall" style="display:none;">👁️ Blur</button>
+            <button type="button" class="acad-btn" id="acad-home-btn-podcast" title="Podcast Studio (1 Unit or Multi-Unit Combo)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg> Podcast</button>
             <button type="button" class="acad-btn" id="acad-home-btn-print" title="Export A4 PDF"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> PDF</button>
           </div>
         </div>
@@ -42741,6 +42997,30 @@ ${closingNote}
   </div>
   <div class="ald-foot" id="ald-foot">✦ Minimize &amp; keep studying · Auto-saves</div>
 </div>
+
+<!-- Academic Podcast Multi-Unit Combination Picker -->
+<div id="acad-pod-picker-overlay" class="no-print" role="dialog" aria-modal="true" aria-label="Select Podcast Units">
+  <div class="acad-pod-sheet">
+    <div class="acad-pod-head">
+      <div class="acad-pod-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        <span id="acad-pod-sheet-title">Podcast Units</span>
+      </div>
+      <div class="acad-pod-head-acts">
+        <button type="button" class="acad-pod-pill" id="acad-pod-toggle-all">Select All</button>
+        <button type="button" class="acad-pod-close" id="acad-pod-close-btn" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="acad-pod-list" id="acad-pod-unit-list"></div>
+    <div class="acad-pod-foot">
+      <button type="button" class="acad-pod-launch-btn" id="acad-pod-launch-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span id="acad-pod-launch-lbl">Start Podcast</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function initRoyalAcademicSemesterEngine() {
   const ACAD_VAULT_KEY = 'titan_pharma_acad_semester_vault_v1';
@@ -45191,6 +45471,109 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
       subtitle: 'PCI B.Pharm / D.Pharm & University Semester Engine'
     };
   };
+  
+  // --- Academic Podcast Multi-Unit Combination Picker ---
+  window.__titanOpenAcademicPodcastPicker = function () {
+    const vault = loadAcadVault();
+    const book = vault.find(b => b.id === activeBookId) || vault[0];
+    if (!book || !Array.isArray(book.units) || !book.units.length) {
+      if (typeof showToast === 'function') showToast('🎓 पहले कोई Academic Subject खोलो!');
+      return;
+    }
+    const overlay = document.getElementById('acad-pod-picker-overlay');
+    const listEl = document.getElementById('acad-pod-unit-list');
+    const titleElP = document.getElementById('acad-pod-sheet-title');
+    const toggleAllBtn = document.getElementById('acad-pod-toggle-all');
+    const closeBtn = document.getElementById('acad-pod-close-btn');
+    const launchBtn = document.getElementById('acad-pod-launch-btn');
+    const launchLbl = document.getElementById('acad-pod-launch-lbl');
+    if (!overlay || !listEl || !launchBtn) return;
+
+    const readyUnits = book.units.filter(u => u && u.status !== 'pending_retry');
+    const pool = readyUnits.length ? readyUnits : book.units;
+    const picked = new Set([Math.min(activeUnitIdx, pool.length - 1)]);
+    if (titleElP) titleElP.textContent = sanitizeAcademicIndic(book.subject);
+
+    const syncUI = () => {
+      listEl.innerHTML = pool.map((u, idx) => {
+        const uNo = u.unitNo || (idx + 1);
+        const isOn = picked.has(idx);
+        const qCnt = (u.notes || []).length;
+        return `<div class="acad-pod-item ${isOn ? 'is-picked' : ''}" data-pod-idx="${idx}" role="checkbox" aria-checked="${isOn ? 'true' : 'false'}" tabindex="0">
+          <span class="acad-pod-chk">✓</span>
+          <div class="acad-pod-item-body">
+            <div class="acad-pod-item-t">Unit ${uNo}: ${esc(sanitizeAcademicIndic(u.title || ''))}</div>
+            <div class="acad-pod-item-s">${qCnt} Q&amp;A${(u.topics && u.topics.length) ? ' · ' + esc(sanitizeAcademicIndic(u.topics[0]).slice(0, 42)) : ''}</div>
+          </div>
+        </div>`;
+      }).join('');
+      listEl.querySelectorAll('[data-pod-idx]').forEach(el => {
+        el.addEventListener('click', () => {
+          const i = Number(el.getAttribute('data-pod-idx'));
+          if (picked.has(i)) picked.delete(i);
+          else picked.add(i);
+          syncUI();
+        });
+      });
+      const cnt = picked.size;
+      if (toggleAllBtn) { toggleAllBtn.style.display = pool.length > 1 ? 'inline-flex' : 'none'; toggleAllBtn.textContent = (cnt === pool.length) ? '1 Unit' : `All ${pool.length}`; }
+      launchBtn.disabled = cnt === 0;
+      if (launchLbl) {
+        launchLbl.textContent = cnt === 0
+          ? 'Select at least 1 Unit'
+          : (cnt === pool.length && pool.length > 1
+              ? `Start Full Subject Podcast (${cnt} Units)`
+              : `Start Podcast (${cnt} Unit${cnt === 1 ? '' : 's'})`);
+      }
+    };
+
+    if (toggleAllBtn) {
+      toggleAllBtn.onclick = () => {
+        if (picked.size === pool.length) {
+          picked.clear();
+          picked.add(Math.min(activeUnitIdx, pool.length - 1));
+        } else {
+          pool.forEach((_, idx) => picked.add(idx));
+        }
+        syncUI();
+      };
+    }
+    const closeSheet = () => overlay.classList.remove('open');
+    if (closeBtn) closeBtn.onclick = closeSheet;
+    overlay.onclick = (e) => { if (e.target === overlay) closeSheet(); };
+
+    launchBtn.onclick = () => {
+      const chosen = Array.from(picked).sort((a, b) => a - b).map(i => pool[i]).filter(Boolean);
+      if (!chosen.length) return;
+      const unitTags = chosen.map(u => `Unit ${u.unitNo}`).join(', ');
+      const unitDetails = chosen.map(u => {
+        const topics = (u.notes && u.notes.length)
+          ? u.notes.map(n => sanitizeAcademicIndic(n.topic)).slice(0, 4).join('; ')
+          : (u.topics || []).slice(0, 4).join('; ');
+        return `Unit ${u.unitNo} (${sanitizeAcademicIndic(u.title)}): ${topics}`;
+      }).join(' | ');
+      const prefillTopic = `${sanitizeAcademicIndic(book.subject)} [${unitTags}] — ${unitDetails}`.slice(0, 460);
+      const prefillExam = `${book.university || ''} ${book.degree || ''} ${book.semester || ''}`.trim();
+      closeSheet();
+      if (typeof window.openPodcastMehfil === 'function') {
+        window.openPodcastMehfil('batch', { universe: 'topic', prefillTopic, prefillExam });
+        setTimeout(() => { const exInp = document.getElementById('pm-topic-exam-input'); if (exInp && prefillExam) exInp.value = prefillExam; }, 60);
+      }
+    };
+
+    syncUI();
+    overlay.classList.add('open');
+  };
+
+  const homePodBtn = document.getElementById('acad-home-btn-podcast');
+  if (homePodBtn) {
+    homePodBtn.addEventListener('click', () => {
+      if (typeof window.__titanOpenAcademicPodcastPicker === 'function') {
+        window.__titanOpenAcademicPodcastPicker();
+      }
+    });
+  }
+
   window.__titanGetActiveAcademicPodcastTopic = function() {
     const vault = loadAcadVault();
     const bk = vault.find(b => b.id === activeBookId) || vault[0];
@@ -45441,11 +45824,10 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
   if (topPodBtn) {
     topPodBtn.addEventListener('click', (e) => {
       if (!document.body.classList.contains('titan-univ-academic')) return;
-      const acadTopic = (typeof window.__titanGetActiveAcademicPodcastTopic === 'function') ? window.__titanGetActiveAcademicPodcastTopic() : '';
-      if (acadTopic && typeof window.openPodcastMehfil === 'function') {
+      if (typeof window.__titanOpenAcademicPodcastPicker === 'function') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        window.openPodcastMehfil('batch', { universe: 'topic', prefillTopic: acadTopic });
+        window.__titanOpenAcademicPodcastPicker();
       }
     }, true);
   }
