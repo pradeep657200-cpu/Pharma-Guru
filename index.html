@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
   <link rel="apple-touch-icon" href="./icon-512.png">
-  <title>Pharma Guru v4.5 — PYQ-Sniper &amp; Ask Guru</title>
+  <title>Pharma Guru — PYQ-Sniper &amp; Ask Guru</title>
 <style>
 :root {
   --bg: #F4F1EA;
@@ -16834,6 +16834,168 @@ body.theme-night .acad-book-switcher-wrap {
   opacity: 1 !important;
   position: static !important;
 }
+
+/* === SHASTRYA ZERO-EARTHQUAKE TOP NAV & LUXURY CREATOR FOOTER === */
+.top-header .pg-universe-bar {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+.top-header .titan-master-topbar {
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+}
+.top-header .header-row-1 {
+  margin-top: 2px !important;
+  margin-bottom: 10px !important;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+  transition: background 0.22s ease, border-color 0.22s ease;
+}
+body.theme-night .top-header .header-row-1 {
+  background: rgba(30, 41, 59, 0.52);
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+}
+body.theme-sage .top-header .header-row-1 {
+  background: rgba(244, 249, 244, 0.68);
+  border-color: rgba(100, 130, 105, 0.20);
+}
+body.theme-stage .top-header .header-row-1 {
+  background: rgba(250, 248, 236, 0.72);
+  border-color: rgba(145, 135, 95, 0.20);
+}
+.top-header .vault-hero-card {
+  margin-top: 0 !important;
+  margin-bottom: 10px !important;
+}
+
+/* Permanently hide non-interactive Round / Auto-Saved dead pills (DOM preserved for JS) */
+.header-badges,
+#round-badge,
+#save-badge {
+  display: none !important;
+}
+
+/* Smooth, calm cross-fade when switching between Competitive & Academic below locked nav */
+@keyframes shastryaCalmFadeIn {
+  from { opacity: 0.82; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+body.titan-univ-academic #titan-academic-home {
+  animation: shastryaCalmFadeIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body:not(.titan-univ-academic) .vault-hero-card,
+body:not(.titan-univ-academic) .controls-bar {
+  animation: shastryaCalmFadeIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Keep Doc Reader & Ask Guru top bar crisp */
+body[data-universe="pdf"] .top-header .pg-universe-bar,
+body[data-universe="chat"] .top-header .pg-universe-bar {
+  margin-bottom: 0 !important;
+}
+
+/* === SUPER-PREMIUM BOTTOM CREATOR SIGNATURE FOOTER === */
+.shastrya-creator-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 26px auto 0;
+  padding: 22px 16px calc(74px + env(safe-area-inset-bottom, 0px));
+  max-width: 100%;
+  text-align: center;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.shastrya-creator-footer::before {
+  content: "";
+  display: block;
+  width: min(260px, 72%);
+  height: 1px;
+  margin-bottom: 6px;
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.38), transparent);
+}
+body.theme-night .shastrya-creator-footer::before {
+  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.32), transparent);
+}
+.scf-brand-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted, #64748B);
+  opacity: 0.78;
+}
+.scf-gem {
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.45);
+}
+.scf-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(248, 250, 252, 0.76));
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.015em;
+  pointer-events: none;
+}
+.scf-pill .scf-name {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, #0F172A 0%, #334155 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.scf-pill .scf-heart {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 5px rgba(244, 63, 94, 0.42));
+}
+body.theme-night .scf-pill {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.82));
+  border-color: rgba(245, 158, 11, 0.24);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #94A3B8;
+}
+body.theme-night .scf-pill .scf-name {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FBBF24 55%, #F8FAFC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+body.theme-sage .scf-pill {
+  background: linear-gradient(180deg, rgba(246, 250, 246, 0.92), rgba(236, 244, 237, 0.84));
+  border-color: rgba(100, 130, 105, 0.26);
+}
+body.theme-stage .scf-pill {
+  background: linear-gradient(180deg, rgba(253, 251, 242, 0.92), rgba(246, 242, 224, 0.84));
+  border-color: rgba(150, 138, 92, 0.26);
+}
+body[data-universe="pdf"] .shastrya-creator-footer,
+body[data-universe="chat"] .shastrya-creator-footer {
+  display: none !important;
+}
+
 </style>
 </head>
 <body data-universe="mcq">
@@ -16923,6 +17085,26 @@ body.theme-night .acad-book-switcher-wrap {
 <div class="app-wrap">
   <!-- Clean Top Control Header -->
   <header class="top-header no-print">
+    
+    <!-- Row 1: Rock-Solid 3-Universe Switcher (0px Jump Across Universes) -->
+    <nav class="pg-universe-bar no-print" id="pg-universe-bar" aria-label="Study Universes">
+      <button type="button" class="pg-uni-btn active" data-uni="mcq" id="btn-uni-mcq"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span>PYQ Vault</span></button>
+      <button type="button" class="pg-uni-btn" data-uni="pdf" id="btn-uni-pdf"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span>Doc Reader</span></button>
+      <button type="button" class="pg-uni-btn" data-uni="chat" id="btn-uni-chat"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 10h.01"/><path d="M14.5 10h.01"/></svg><span>Ask Guru</span></button>
+    </nav>
+
+    <!-- Row 2: Rock-Solid Competitive / Academic Toggle & Settings (0px Jump) -->
+    <div class="titan-master-topbar mcq-only-el" id="titan-master-topbar">
+      <div class="titan-univ-switch" role="tablist" aria-label="Study Universe">
+        <button type="button" class="titan-univ-tab active" data-univ="competitive" role="tab" aria-selected="true">🏛️ Competitive</button>
+        <button type="button" class="titan-univ-tab" data-univ="academic" role="tab" aria-selected="false">🎓 Academic</button>
+      </div>
+      <button type="button" class="titan-settings-trigger" id="btn-master-settings-drawer" title="Control Center &amp; Settings" aria-label="Open Settings Control Center">
+        <svg class="titan-gear-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+
+    <!-- Row 3: Subject Hero Header (Sits Cleanly Below Locked Nav) -->
     <div class="header-row-1">
       <div class="brand-block">
         <div class="brand-emblem" title="Replay Shastrya Intro" onclick="if(window.__playShastryaIntro)window.__playShastryaIntro()">
@@ -16940,14 +17122,9 @@ body.theme-night .acad-book-switcher-wrap {
           </svg>
         </div>
         <div>
-          <h1 class="brand-title" id="app-chapter-title">Pharma Guru <span class="pg-ver-pill">v4.5</span></h1>
+          <h1 class="brand-title" id="app-chapter-title">Pharma Guru</h1>
           <div class="chapter-sub">
             <span id="app-exam-subtitle">AKTU B.Pharm / GPAT / All-India Competitive PYQ Engine</span>
-            <span class="creator-sig-static" aria-label="Created by Pradeep Prajapati">
-              <span>Created by</span>
-              <svg class="sig-heart-svg" width="13" height="13" viewBox="0 0 24 24" fill="url(#sigHeartGrad)" aria-hidden="true"><defs><linearGradient id="sigHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FB7185"/><stop offset="55%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#E11D48"/></linearGradient></defs><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-              <span class="cs-name">Pradeep Prajapati</span>
-            </span>
           </div>
         </div>
       </div>
@@ -16957,14 +17134,7 @@ body.theme-night .acad-book-switcher-wrap {
       </div>
     </div>
 
-    <!-- 3-Universe Navigation Switcher -->
-    <nav class="pg-universe-bar no-print" id="pg-universe-bar" aria-label="Study Universes">
-      <button type="button" class="pg-uni-btn active" data-uni="mcq" id="btn-uni-mcq"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span>PYQ Vault</span></button>
-      <button type="button" class="pg-uni-btn" data-uni="pdf" id="btn-uni-pdf"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span>Doc Reader</span></button>
-      <button type="button" class="pg-uni-btn" data-uni="chat" id="btn-uni-chat"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 10h.01"/><path d="M14.5 10h.01"/></svg><span>Ask Guru</span></button>
-    </nav>
-
-    <!-- Prominent Study Vault Manager Command Card -->
+    <!-- Row 4: Competitive-Only Study Vault Manager -->
     <button type="button" class="vault-hero-card mcq-only-el" id="btn-open-vault" title="Switch Vaults, Manage Subjects & Packs, Reorder, Rename or Delete">
       <div class="vault-hero-left">
         <span class="vault-hero-icon" aria-hidden="true"><svg class="ui-svg-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M6 10v11"/><path d="M10 10v11"/><path d="M14 10v11"/><path d="M18 10v11"/></svg></span>
@@ -16979,16 +17149,6 @@ body.theme-night .acad-book-switcher-wrap {
       </div>
       <span class="vault-hero-cta"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Vaults ▾</span></span>
     </button>
-
-    <div class="titan-master-topbar mcq-only-el" id="titan-master-topbar">
-      <div class="titan-univ-switch" role="tablist" aria-label="Study Universe">
-        <button type="button" class="titan-univ-tab active" data-univ="competitive" role="tab" aria-selected="true">🏛️ Competitive</button>
-        <button type="button" class="titan-univ-tab" data-univ="academic" role="tab" aria-selected="false">🎓 Academic</button>
-      </div>
-      <button type="button" class="titan-settings-trigger" id="btn-master-settings-drawer" title="Control Center &amp; Settings" aria-label="Open Settings Control Center">
-        <svg class="titan-gear-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      </button>
-    </div>
     
 
     <div class="controls-bar mcq-only-el">
@@ -17675,6 +17835,29 @@ body.theme-night .acad-book-switcher-wrap {
       </div>
     </div>
   </section>
+
+  <!-- Super-Premium Static App Footer Signature -->
+  <footer class="shastrya-creator-footer no-print" id="shastrya-creator-footer" aria-label="Created by Pradeep Prajapati">
+    <div class="scf-brand-line" aria-hidden="true">
+      <span class="scf-gem"></span>
+      <span>SHASTRYA · शास्त्र्य</span>
+      <span class="scf-gem"></span>
+    </div>
+    <div class="scf-pill">
+      <span>Created by</span>
+      <svg class="scf-heart" width="14" height="14" viewBox="0 0 24 24" fill="url(#scfHeartGrad)" aria-hidden="true">
+        <defs>
+          <linearGradient id="scfHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FB7185"/>
+            <stop offset="55%" stop-color="#F43F5E"/>
+            <stop offset="100%" stop-color="#E11D48"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+      <span class="scf-name">Pradeep Prajapati</span>
+    </div>
+  </footer>
 </div>
 
 <!-- Breathing Live Journey Cutscene Overlay (Runs on Next Batch Unlock!) -->
@@ -25269,7 +25452,6 @@ function renderPackSwitcherBar() {
   const headHtml = `<div class="pack-switcher-head">
     <div style="display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap;">
       <button type="button" class="ol-head-launch-btn" data-open-oneliners="${escapeHtml(curPackObj ? curPackObj.id : '')}" title="Open Full-Screen Colorful One-Liner Notes">⚡ One-Liner Notes</button>
-      <button type="button" class="ol-head-launch-btn acad-pill" id="btn-open-acad-studio-bar" data-open-acad-studio="1" title="Open Pharmacy Semester Notes Vault">🎓 Semester Notes</button>
       <span class="ol-pack-cnt-pill">${activePacks.length} Packs</span>
     </div>
     <button type="button" class="ctrl-btn" data-toggle-pgrid="1" style="padding:2px 8px; font-size:0.72rem;">${packGridCollapsed ? '▼ Show Packs' : '▲ Minimize'}</button>
@@ -32042,45 +32224,6 @@ ${chosenLens}
   </div>
 </div>
 
-<!-- === 3. HANDS-FREE ACTIVE RECALL PODCAST MODAL === -->
-<div class="bsn-overlay no-print" id="podcast-modal" role="dialog" aria-modal="true" aria-labelledby="pod-title">
-  <div class="bsn-sheet">
-    <div class="bsn-head">
-      <div>
-        <div class="bsn-eyebrow">HANDS-FREE ACTIVE RECALL</div>
-        <h3 class="bsn-title" id="pod-title">🎧 5-Min Revision Podcast</h3>
-        <p class="bsn-sub">सवाल सुनो → Pause में मन में जवाब सोचो → फिर सही उत्तर और Desi Hook सुनो</p>
-      </div>
-      <button type="button" class="bsn-close-btn" id="btn-pod-close" aria-label="Close">✕</button>
-    </div>
-    <div class="bsn-toolbar">
-      <div class="bsn-tool-group">
-        <button type="button" class="bsn-mini-btn pod-src-btn is-speaking" data-pod-src="wrong">❌ Wrong &amp; Star</button>
-        <button type="button" class="bsn-mini-btn pod-src-btn" data-pod-src="batch">📦 Current Batch</button>
-        <button type="button" class="bsn-mini-btn pod-src-btn" data-pod-src="all">📚 Full Pack</button>
-      </div>
-      <div class="bsn-tool-group">
-        <button type="button" class="bsn-mini-btn pod-gap-btn is-speaking" data-pod-gap="3">3s Pause</button>
-        <button type="button" class="bsn-mini-btn pod-gap-btn" data-pod-gap="5">5s Pause</button>
-      </div>
-    </div>
-    <div class="bsn-body">
-      <div class="pod-stage" id="pod-stage">
-        <div class="pod-waves" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-        <div><span class="pod-phase-pill" id="pod-phase-pill">Ready to Play</span></div>
-        <div class="pod-q-text" id="pod-q-text">ऊपर से source चुनें और ▶ Play दबाएँ!</div>
-        <div class="pod-ans-box" id="pod-ans-box"></div>
-        <div class="pod-controls">
-          <button type="button" class="pod-ctrl-btn" id="btn-pod-prev">⏮ Prev</button>
-          <button type="button" class="pod-ctrl-btn primary" id="btn-pod-play">▶ Play Podcast</button>
-          <button type="button" class="pod-ctrl-btn" id="btn-pod-next">⏭ Next</button>
-          <button type="button" class="pod-ctrl-btn" id="btn-pod-stop">⏹</button>
-        </div>
-      </div>
-      <div style="text-align:center; font-size:0.78rem; color:var(--muted);" id="pod-counter-lbl">0 / 0 Questions in Queue</div>
-    </div>
-  </div>
-</div>
 
 <!-- === 3. IN-DOC PYQ STUDIO & STAGING VAULT MODAL (FULL-SCREEN V3) === -->
 <div class="bsn-overlay no-print" id="doc-pyq-modal" role="dialog" aria-modal="true" aria-labelledby="dpyq-title">
@@ -33772,9 +33915,9 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
     if (btnOpenPod) btnOpenPod.addEventListener('click', () => {
       stopPodcast();
       buildPodcastQueue();
-      podModal.classList.add('open');
+      if (podModal) podModal.classList.add('open');
     });
-    if (btnPodClose) btnPodClose.addEventListener('click', () => { stopPodcast(); podModal.classList.remove('open'); });
+    if (btnPodClose) btnPodClose.addEventListener('click', () => { stopPodcast(); if (podModal) podModal.classList.remove('open'); });
     if (btnPodPlay) btnPodPlay.addEventListener('click', () => {
       if (podPlaying) { stopPodcast(); return; }
       if (!podQueue.length) buildPodcastQueue();
@@ -36262,17 +36405,6 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
 
 <!-- Doc Reader Podcast Mode Popover -->
 <div id="pm-doc-popover" class="no-print" role="dialog" aria-label="Doc Reader Podcast Mode"></div>
-
-<!-- Desktop Floating Podcast Mehfil Trigger (Custom SVG) -->
-<button type="button" id="pm-fab-btn" class="no-print" title="Live Dual-Host Podcast Mehfil (Guru & Sona)">
-  <span class="pm-fab-dot"></span>
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FCD34D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
-    <path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/>
-    <path d="M4.5 7.5a9.5 9.5 0 0 0 0 7"/><path d="M19.5 7.5a9.5 9.5 0 0 1 0 7"/>
-  </svg>
-  <span class="pm-fab-label">Podcast Mehfil</span>
-</button>
 
 <!-- Full-Screen Live Dual-AI Podcast Mehfil Studio -->
 <div id="podcast-mehfil-modal" class="no-print" role="dialog" aria-modal="true" aria-labelledby="pm-studio-title">
@@ -44013,7 +44145,7 @@ ${closingNote}
     </div>
     <div class="ald-track"><div class="ald-fill" id="ald-fill"></div></div>
   </div>
-  <div class="ald-foot" id="ald-foot">● Drag pill when minimized · Auto-saves</div>
+  <div class="ald-foot" id="ald-foot">Auto-saving to your library</div>
 </div>
 
 
@@ -44177,46 +44309,6 @@ ${closingNote}
 })();
 </script>
 
-<!-- === ROYAL ACADEMIC SEMESTER STUDIO MODAL === -->
-<div class="acad-modal no-print" id="acad-studio-modal" role="dialog" aria-label="University Semester Notes Studio">
-  <div class="acad-topbar">
-    <div class="acad-brand">
-      <div class="acad-title" id="acad-studio-title">🎓 University Semester Studio</div>
-      <div class="acad-sub" id="acad-studio-sub">Unit-by-Unit Exam Blueprints &amp; Revision</div>
-    </div>
-    <div class="acad-acts">
-      <button type="button" class="acad-btn upgrade" id="acad-btn-upgrade" title="Check &amp; merge only new syllabus/exam updates">🔄 Upgrade</button>
-      <button type="button" class="acad-btn" id="acad-btn-podcast" title="Listen to this Unit in Podcast Mehfil">🎙️ Podcast</button>
-      <button type="button" class="acad-btn" id="acad-btn-blur" title="Blur MCQ answers for Active Recall">👁️ Blur</button>
-      <button type="button" class="acad-btn" id="acad-btn-print" title="Print Royal White-Paper A4 PDF">🖨️ PDF</button>
-      <button type="button" class="acad-btn" id="acad-btn-close" aria-label="Close">✕</button>
-    </div>
-  </div>
-  <div class="acad-shelf-bar">
-    <select class="acad-select" id="acad-book-select" aria-label="Saved Semester Subjects"></select>
-    <input type="search" class="acad-search" id="acad-search-inp" placeholder="🔍 Search topic, thinker, keyword..." autocomplete="off">
-    <button type="button" class="acad-btn royal" id="acad-btn-new">+ New Subject</button>
-    <button type="button" class="acad-btn danger" id="acad-btn-del" title="Delete selected subject">🗑️</button>
-    <span class="acad-del-confirm" id="acad-del-confirm">
-      <span>Delete?</span>
-      <button type="button" class="acad-btn danger" id="acad-del-yes" style="padding:3px 7px;">Yes</button>
-      <button type="button" class="acad-btn" id="acad-del-no" style="padding:3px 7px;">No</button>
-    </span>
-  </div>
-  <div class="acad-prog-bar" id="acad-prog-bar">
-    <div class="acad-prog-top">
-      <div class="acad-prog-label-wrap">
-        <span class="acad-prog-dot" aria-hidden="true"></span>
-        <span id="acad-prog-text">Scanning syllabus...</span>
-      </div>
-      <span id="acad-prog-pct">0%</span>
-    </div>
-    <div class="acad-prog-track"><div class="acad-prog-fill" id="acad-prog-fill"></div></div>
-  </div>
-  <div class="acad-subj-shelf" id="acad-subject-shelf"></div>
-  <div class="acad-unit-tabs" id="acad-unit-tabs"></div>
-  <div class="acad-body" id="acad-body"></div>
-</div>
 
 <!-- Floating Bottom Live Textbook Studio Dock -->
 <div id="acad-live-dock" role="status" aria-live="polite">
@@ -44258,7 +44350,7 @@ ${closingNote}
     </div>
     <div class="ald-track"><div class="ald-fill" id="ald-fill"></div></div>
   </div>
-  <div class="ald-foot" id="ald-foot">● Drag pill when minimized · Auto-saves</div>
+  <div class="ald-foot" id="ald-foot">Auto-saving to your library</div>
 </div>
 
 <!-- Academic Podcast Multi-Unit Combination Picker -->
@@ -45141,6 +45233,18 @@ ${closingNote}
   function cleanAcademicKeyword(k) {
     return sanitizeAcademicIndic(String(k || '').replace(/[`*_~"'<>]+/g, '').replace(/\s+/g, ' ').trim());
   }
+  function renderAcadInline(text) {
+    if (text === null || text === undefined) return '';
+    // Strip stray backticks (`Term`) so ugly inverted commas never appear in titles, options, or MCQs
+    let s = sanitizeAcademicIndic(String(text)).replace(/`([^`]+)`/g, '$1');
+    // Balance stray odd inline $ delimiters safely before math rendering
+    const noDisp = s.replace(/\$\$[\s\S]*?\$\$/g, '');
+    const dCnt = (noDisp.split('\\$').join('').match(/\$/g) || []).length;
+    if (dCnt % 2 === 1) s += '$';
+    let out = (typeof renderRichMath === 'function') ? renderRichMath(s) : esc(s);
+    out = out.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+    return out;
+  }
 
   function renderRichAcademicText(mdText) {
     if (!mdText) return '';
@@ -45401,7 +45505,7 @@ ${closingNote}
                   <span class="acad-marks-pill" style="background:rgba(100,116,139,0.14);color:var(--muted);">🔒 Locked</span>
                 </div>
                 <div class="acad-note-head">
-                  <div class="acad-note-title">Q${realIdx + 1}. ${esc(sanitizeAcademicIndic(n.topic))}</div>
+                  <div class="acad-note-title">Q${realIdx + 1}. ${renderAcadInline(n.topic)}</div>
                 </div>
                 <div class="acad-locked-wall">
                   <div class="acad-lock-icon">🔒</div>
@@ -45419,8 +45523,8 @@ ${closingNote}
           const secs = (!n.bodyMarkdown && Array.isArray(n.headings) && n.headings.length)
             ? `<div class="acad-sec-list">${n.headings.map(h => `
                 <div class="acad-sec-item">
-                  <div class="acad-sec-h">${esc(sanitizeAcademicIndic(h.h))}</div>
-                  <div class="acad-sec-p">${esc(sanitizeAcademicIndic(h.p))}</div>
+                  <div class="acad-sec-h">${renderAcadInline(h.h)}</div>
+                  <div class="acad-sec-p">${renderAcadInline(h.p)}</div>
                 </div>`).join('')}</div>`
             : '';
           const richBody = n.bodyMarkdown ? renderRichAcademicText(n.bodyMarkdown) : '';
@@ -45439,7 +45543,7 @@ ${closingNote}
                 ${n.mastered ? '<span class="acad-mastered-pill">🏆 Mastered ✓</span>' : ''}
               </div>
               <div class="acad-note-head">
-                <div class="acad-note-title">Q${realIdx + 1}. ${esc(sanitizeAcademicIndic(n.topic))}</div>
+                <div class="acad-note-title">Q${realIdx + 1}. ${renderAcadInline(n.topic)}</div>
               </div>
               <div class="acad-blur-lock-banner" id="acad-lock-banner-${realIdx}">
                 <span>🔒 Answer Blurred — Solve all MCQs (100%) to unlock ${hasNext ? 'Q' + nextNum : 'Unit Trophy'}</span>
@@ -45453,7 +45557,7 @@ ${closingNote}
                 ${n.example ? `<div class="acad-example-box"><strong>Real-Life Example:</strong> ${renderRichAcademicText(n.example)}</div>` : ''}
                 ${n.examTip ? `<div class="acad-short-box"><strong>Examiner Tip &amp; Memory Hook:</strong> ${renderRichAcademicText(n.examTip)}</div>` : ''}
                 ${n.conclusion ? `<div class="acad-sec-p"><strong>Conclusion:</strong> ${renderRichAcademicText(n.conclusion)}</div>` : ''}
-                ${n.shortNote ? `<div class="acad-short-box"><strong>5-Mark Quick Revision:</strong> ${esc(sanitizeAcademicIndic(n.shortNote))}</div>` : ''}
+                ${n.shortNote ? `<div class="acad-short-box"><strong>5-Mark Quick Revision:</strong> ${renderAcadInline(n.shortNote)}</div>` : ''}
               </div>
               <div class="acad-card-foot acad-focus-foot">
                 <div class="acad-foot-left">${primaryCta}</div>
@@ -45484,15 +45588,15 @@ ${closingNote}
         }
         const ansIdx = Math.max(0, tagged.findIndex(x => x.ok));
         const opts = tagged.map((item, oi) =>
-          `<button type="button" class="acad-mcq-opt-btn" data-omcq="${idx}" data-oi="${oi}" data-ans="${ansIdx}"><span class="acad-opt-badge">${String.fromCharCode(65 + oi)}</span><span>${esc(item.txt)}</span></button>`
+          `<button type="button" class="acad-mcq-opt-btn" data-omcq="${idx}" data-oi="${oi}" data-ans="${ansIdx}"><span class="acad-opt-badge">${String.fromCharCode(65 + oi)}</span><span>${renderAcadInline(item.txt)}</span></button>`
         ).join('');
         const ansText = (tagged[ansIdx] && tagged[ansIdx].txt) ? tagged[ansIdx].txt : sanitizeAcademicIndic(m.ans || '');
         outHtml += `
           <div class="acad-mcq-card" data-omcq-card="${idx}">
             ${m.sourceQ ? `<span class="acad-mcq-src-tag">From ${esc(m.sourceQ)}</span>` : ''}
-            <div class="acad-mcq-q">${idx + 1}. ${esc(m.q)} ${m.isNewUpgrade ? '<span class="titan-new-badge">NEW</span>' : ''}</div>
+            <div class="acad-mcq-q">${idx + 1}. ${renderAcadInline(m.q)} ${m.isNewUpgrade ? '<span class="titan-new-badge">NEW</span>' : ''}</div>
             ${opts ? `<div class="acad-mcq-opts">${opts}</div>` : ''}
-            <span class="acad-mcq-ans">✓ ${esc(ansText)}${m.note ? ' — ' + esc(sanitizeAcademicIndic(m.note)) : ''}</span>
+            <span class="acad-mcq-ans">✓ ${renderAcadInline(ansText)}${m.note ? ' — ' + renderAcadInline(m.note) : ''}</span>
           </div>`;
       });
       outHtml += `</div>`;
@@ -45650,9 +45754,9 @@ ${closingNote}
       <span id="acad-tprog-${noteIdx}" class="acad-marks-pill">0/${testQs.length}</span>
     </div>` + testQs.map((qObj, qi) => `
       <div class="acad-tq-box" data-tqi="${qi}">
-        <div class="acad-tq-q">${qi + 1}. ${esc(qObj.q)}</div>
+        <div class="acad-tq-q">${qi + 1}. ${renderAcadInline(qObj.q)}</div>
         <div class="acad-tq-opts">
-          ${qObj.opts.map((opt, oi) => `<button type="button" class="acad-tq-opt" data-tqi="${qi}" data-oi="${oi}"><span class="acad-opt-badge">${String.fromCharCode(65 + oi)}</span><span>${esc(opt)}</span></button>`).join('')}
+          ${qObj.opts.map((opt, oi) => `<button type="button" class="acad-tq-opt" data-tqi="${qi}" data-oi="${oi}"><span class="acad-opt-badge">${String.fromCharCode(65 + oi)}</span><span>${renderAcadInline(opt)}</span></button>`).join('')}
         </div>
       </div>`).join('') + `<div id="acad-victory-${noteIdx}"></div>`;
 
@@ -46049,8 +46153,8 @@ Unit 1: <Exact Unit Title>
 
     const isPureEnglish = String(draft.lang || '').trim().toLowerCase() === 'english';
     const langRule = isPureEnglish
-      ? 'LANGUAGE LAW (100% PURE ACADEMIC ENGLISH): Write EVERY question, heading, explanation, table, example, and MCQ strictly in crystal-clear, high-scoring Indian University Exam English. Zero Hindi.'
-      : 'STRICT DEVANAGARI SCRIPT LAW (ZERO ROMAN HINGLISH — HARD BAN!): Write EVERY question stem, heading, intro, bullet, explanation, example, examTip, conclusion, and MCQ in pure **देवनागरी हिंदी (Devanagari Unicode U+0900–U+097F)** mixed naturally with standard English technical terms in Latin script wrapped in backticks (e.g., `Enlightenment`, `Social Facts`, `IS 456:2000`, `Pharmacology`). ABSOLUTE HARD BAN on WhatsApp/Chat Roman Hinglish (NEVER write Hindi words like "ka, ke, ki, mein, hai, tha, thi, aur, par, se, jisne, hota, pehle, samajh" in English/Roman letters — NOT EVEN A SINGLE WORD!). ❌ FORBIDDEN: "18th century ka Enlightenment European history mein ek aisi revolution thi..." ✅ REQUIRED: "18वीं सदी का `Enlightenment` यूरोपीय इतिहास की एक ऐसी बौद्धिक क्रांति थी, जिसने `Traditional Authority` को चुनौती दी और `Reason` व `Scientific Method` को केंद्र में स्थापित किया।" Keep English technical terms strictly in English Latin script — NEVER transliterate English words into Devanagari.';
+      ? 'LANGUAGE LAW (100% CRYSTAL-CLEAR ACADEMIC ENGLISH): Write EVERY question, heading, explanation, analogy, table, formula, and MCQ in crisp, effortless, high-scoring Indian University Exam English. Never wrap ordinary English words in backticks or quotes in titles or MCQs. Zero Hindi.'
+      : 'STRICT DEVANAGARI SCRIPT + EFFORTLESS CLARITY LAW (ZERO ROMAN HINGLISH — HARD BAN!): Write EVERY Hindi sentence, explanation, question stem, heading, intro, bullet, analogy, examTip, conclusion, and MCQ in smooth, conversational, crystal-clear **देवनागरी हिंदी (Devanagari Unicode U+0900–U+097F)** — simple everyday spoken clarity so even a student studying 1 night before the exam grasps every concept in 5 seconds, NEVER stiff bookish Sanskritized walls! Keep EVERY high-scoring English academic/technical term, thinker name, law, theorem, IS code, drug class, and formula intact in plain English Latin script (e.g., Enlightenment, Social Facts, IS 456:2000, Bending Moment, Pharmacology) — NEVER transliterate English technical terms into Devanagari, and NEVER wrap English words in backticks (`) or single quotes in question titles, intros, or MCQs! ABSOLUTE HARD BAN on WhatsApp/Chat Roman Hinglish (NEVER write Hindi words like "ka, ke, ki, mein, hai, tha, thi, aur, par, se, jisne, hota, pehle, samajh" in Roman letters — NOT EVEN A SINGLE WORD!). ❌ FORBIDDEN: "18th century ka Enlightenment European history mein ek aisi revolution thi..." ✅ REQUIRED: "18वीं सदी का Enlightenment यूरोपीय इतिहास की एक ऐसी बौद्धिक क्रांति थी, जिसने अंधविश्वास को छोड़कर Reason (तर्क) और Scientific Method (वैज्ञानिक सोच) को सबसे ऊपर रखा।"';
     // Deterministic Runtime Anti-Roman-Hinglish Guard (zero WhatsApp Hinglish ever reaches screen!)
     function _hasRomanHinglishLeak(obj) {
       if (isPureEnglish || !obj) return false;
@@ -46078,14 +46182,21 @@ Rules:
 3. Return ONLY strict JSON:
 {"questions":[{"topic":"Exact exam-style question stem","weight":"15 Marks · Long | 8 Marks · Medium | 5 Marks · Short","frequency":"🔥 Most Expected PYQ | ⭐ Repeated PYQ","focusPoints":["key sub-concept 1","key sub-concept 2"]}]}`;
 
-    const s2Sys = `You are an acclaimed Indian University Textbook Author writing answers better than Vidya Guide / standard university reference books.
+    const s2Sys = `You are India's most beloved Master Educator and University Exam Topper Coach — famous for making even a first-time or weakest student studying 1 night before the exam understand the toughest concepts effortlessly ("मक्खन जैसी साफ़ समझ") while equipping them with the exact exam-winning English terminology, crisp headings, tables, formulas, and memory hooks that make examiners award 85–95% marks.
 Rules:
-1. Write a rich, visually structured, exam-hall topper answer for EACH question in the list, tailored strictly to ${draft.degree} ${draft.semester} (${draft.university}).
+1. Write a deeply clear, captivating, exam-hall topper answer for EACH question in the list, tailored strictly to ${draft.degree} ${draft.semester} (${draft.university}).
 2. ${langRule}
-3. Use clean Markdown inside "bodyMarkdown": numbered ### subheadings, bullet points, a Markdown comparison table wherever 2+ concepts/types are compared, clean KaTeX LaTeX ($...$ / $$...$$) for formulas/equations/numericals (if applicable to the degree), and wrap high-value exam keywords in backticks (\`Keyword\`) so they render as colored highlight pills.
-4. Zero meta-language, zero clichés, zero fluff.
+3. PEDAGOGY & READABILITY (NON-NEGOTIABLE):
+   - Open "intro" with a crisp 2–3 line "सीधी बात" core insight that makes the concept click immediately in plain everyday language before going deeper.
+   - Inside "bodyMarkdown": use numbered ### exam-copyable headings and tight 2–3 line bullet points (NEVER dense 8-line textbook paragraphs!). Whenever you introduce a technical English term, follow it naturally with its 1-line simple meaning so the student truly understands it and remembers it in the exam hall.
+   - Use **bold** for key phrases, and wrap ONLY the 2–4 highest-scoring core exam keywords per heading in backticks (\`Keyword\`) inside "bodyMarkdown" (NEVER put backticks in "topic", "intro", "example", "examTip", "conclusion", or MCQs!).
+   - Include a clean Markdown comparison table whenever 2+ theories, types, methods, structures, or drugs are compared.
+   - STEM / TECHNICAL / QUANTITATIVE LATEX LOCK (B.Sc / M.Sc / B.Tech / B.Pharm / Engineering / Economics): Whenever formulas, derivations, equations, chemical reactions, or numericals apply, write textbook-grade double-escaped LaTeX ($...$ inline, $$...$$ centered equations like "$$M_{max} = \\frac{wL^2}{8}$$" or "$\\sigma = \\frac{M}{Z}$" or "$\\ce{H2SO4}$"), define every symbol cleanly, and include a crisp step-by-step solved numerical if exam-relevant.
+   - In "example": give a vivid, unforgettable everyday Indian real-life analogy or case study (e.g., traffic rules, cricket team, bridge pillar, pressure cooker, smartphone RAM, bank account, village panchayat) so the student never needs blind rote mugging.
+   - In "examTip": give a 10-second Exam Hall Memory Hook (smart mnemonic or keyword chain) + exact examiner scoring secret.
+4. Zero meta-language, zero teacher/AI names, zero cheesy catchphrases ("बच्चों सुनो", etc.), zero filler fluff.
 5. Return ONLY strict JSON:
-{"notes":[{"topic":"Exact Question","weight":"15 Marks · Long","frequency":"🔥 Most Expected PYQ","keywords":["Keyword 1","Keyword 2","Keyword 3","Keyword 4"],"intro":"crisp 2-3 sentence exam opening","bodyMarkdown":"structured textbook-grade answer with ### headings, bullets, optional table/LaTeX, and backticked keywords","example":"vivid everyday Indian example / case study","examTip":"examiner scoring tip + 1-line memory hook","conclusion":"balanced 2-sentence conclusion"}]}`;
+{"notes":[{"topic":"Exact Question (NO backticks)","weight":"15 Marks · Long","frequency":"🔥 Most Expected PYQ","keywords":["Keyword 1","Keyword 2","Keyword 3","Keyword 4"],"intro":"crisp 2-3 line core idea opening (NO backticks)","bodyMarkdown":"effortless, captivating exam-topper answer with ### headings, crisp bullets, optional comparison table & LaTeX","example":"vivid everyday Indian analogy / real-life case study (NO backticks)","examTip":"10-second memory hook + examiner scoring secret (NO backticks)","conclusion":"crisp 2-sentence exam conclusion (NO backticks)"}]}`;
 
     const s3Sys = `You are an Exhaustive UGC-NET / JRF / University Honours & Competitive MCQ Examiner (Zero-Knowledge Blind-Test Standard).
 Task: For EVERY SINGLE Descriptive Question & Answer provided below, extract EVERY POSSIBLE high-yield, unambiguous MCQ that can be framed from its FULL text—every thinker, philosopher, scientist, year, book/treatise, definition, classification, stage/sequence, IS code, formula, drug/mechanism, law, assertion-reason, and conceptual exam trap!
@@ -46098,8 +46209,9 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
 4. PLAUSIBLE DOMAIN DISTRACTORS: All 3 wrong options must be genuine academic terms, thinkers, years, or concepts from the same domain—never weak or silly fillers.
 5. BALANCED ANSWER KEY: Distribute "ansIdx" evenly across 0, 1, 2, and 3.
 6. STRICT UNICODE: Write Hindi words ONLY in pure Devanagari Unicode (U+0900-U+097F — NEVER mix Bengali like ঐ or Gujarati letters).
-7. ${langRule}
-8. Return ONLY strict JSON:
+7. TEXTBOOK LATEX & ZERO BACKTICKS: Wrap any math/chemistry formulas in clean double-escaped LaTeX ($...$, e.g. "$\\frac{wL^2}{8}$", "$\\ce{H2SO4}$"). NEVER wrap ordinary English words in backticks or single quotes!
+8. ${langRule}
+9. Return ONLY strict JSON:
 {"mcqs":[{"sourceQIdx":0,"q":"crisp MCQ stem","opts":["Option A","Option B","Option C","Option D"],"ansIdx":2,"note":"crisp 1-line explanation"}]}`;
 
     const callJsonResilient = async (promptTxt, sysTxt, optsObj) => {
@@ -46355,8 +46467,8 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
     if (!api || typeof api.callText !== 'function') return;
     acadBusy = true;
     const langRule = (String(book.lang || '').trim().toLowerCase() === 'english')
-      ? 'Write strictly in crisp, formal Academic English.'
-      : 'STRICT DEVANAGARI SCRIPT LAW (HARD BAN ON ROMAN HINGLISH): Write ALL Hindi sentences, question stems, options, and explanations strictly in pure **देवनागरी हिंदी (Devanagari Unicode U+0900–U+097F)**, keeping ONLY standard English technical terms/thinkers/laws/codes in English Latin script. NEVER write WhatsApp/Chat Roman Hinglish (zero "ka, ke, ki, mein, hai, aur, hota" in English letters) and NEVER transliterate English technical terms into Devanagari.';
+      ? 'Write strictly in crisp, formal Academic English. Use clean double-escaped LaTeX ($...$) for any math/chemistry formulas. NEVER wrap ordinary English words in backticks.'
+      : 'STRICT DEVANAGARI SCRIPT LAW (HARD BAN ON ROMAN HINGLISH): Write ALL Hindi sentences, question stems, options, and explanations strictly in pure **देवनागरी हिंदी (Devanagari Unicode U+0900–U+097F)**, keeping standard English technical terms/thinkers/laws/codes in plain English Latin script WITHOUT backticks (`) or single quotes. Use clean double-escaped LaTeX ($...$) for any math/chemistry formulas. NEVER write WhatsApp/Chat Roman Hinglish (zero "ka, ke, ki, mein, hai, aur, hota" in English letters) and NEVER transliterate English technical terms into Devanagari.';
     const boostSys = `You are an Exhaustive UGC-NET / JRF / University Honours & Competitive MCQ Examiner (Zero-Knowledge Blind-Test Standard).
 Task: For EVERY SINGLE Descriptive Question & Answer provided below, extract EVERY POSSIBLE high-yield, unambiguous MCQ from its FULL text (thinkers, years, books, definitions, classifications, laws, formulas, IS codes, drug mechanisms, assertion-reason, and exam traps).
 VOLUME TARGET: Generate **6 to 10+ exhaustive MCQs PER Descriptive Question** (NO low cap!).
@@ -46588,7 +46700,7 @@ STRICT RULES:
       const notesHtml = (u.notes || []).map((n, ni) => `
         <article class="n-card">
           <div class="q-head">
-            <h3><span class="q-num">Q${ni + 1}.</span> ${esc(sanitizeAcademicIndic(n.topic))}</h3>
+            <h3><span class="q-num">Q${ni + 1}.</span> ${renderAcadInline(n.topic)}</h3>
             <span class="w-tag">${esc(n.weight || '15 Marks')}</span>
           </div>
           ${(n.keywords && n.keywords.length) ? `<div class="kw-row">${n.keywords.map(k => `<span class="kw-chip">${esc(sanitizeAcademicIndic(k))}</span>`).join('')}</div>` : ''}
@@ -46598,7 +46710,7 @@ STRICT RULES:
           ${n.example ? `<div class="callout-ex"><strong>Real-Life Example:</strong> ${formatAcademicMarkdownForPrint(n.example)}</div>` : ''}
           ${n.examTip ? `<div class="callout-gold"><strong>Examiner Tip &amp; Memory Hook:</strong> ${formatAcademicMarkdownForPrint(n.examTip)}</div>` : ''}
           ${n.conclusion ? `<div class="conc"><strong>Conclusion:</strong> ${formatAcademicMarkdownForPrint(n.conclusion)}</div>` : ''}
-          ${n.shortNote ? `<div class="callout-gold"><strong>5-Mark Quick Revision:</strong> ${esc(sanitizeAcademicIndic(n.shortNote))}</div>` : ''}
+          ${n.shortNote ? `<div class="callout-gold"><strong>5-Mark Quick Revision:</strong> ${renderAcadInline(n.shortNote)}</div>` : ''}
         </article>`).join('');
 
       const mcqsList = Array.isArray(u.mcqs) ? u.mcqs : [];
@@ -46609,13 +46721,13 @@ STRICT RULES:
             ${mcqsList.map((m, mi) => {
               const opts = Array.isArray(m.opts) ? m.opts : [];
               const optsHtml = opts.length
-                ? `<div class="mq-opts">${opts.map((o, oi) => `<span><strong>(${String.fromCharCode(65 + oi)})</strong> ${esc(sanitizeAcademicIndic(o))}</span>`).join('')}</div>`
+                ? `<div class="mq-opts">${opts.map((o, oi) => `<span><strong>(${String.fromCharCode(65 + oi)})</strong> ${renderAcadInline(o)}</span>`).join('')}</div>`
                 : '';
               const ansTxt = m.ans || (opts[m.ansIdx] || '');
               return `<div class="mq">
-                <div class="mq-stem"><strong>${mi + 1}.</strong> ${esc(sanitizeAcademicIndic(m.q))}</div>
+                <div class="mq-stem"><strong>${mi + 1}.</strong> ${renderAcadInline(m.q)}</div>
                 ${optsHtml}
-                <div class="mq-ans">✓ Answer: ${esc(sanitizeAcademicIndic(ansTxt))}${m.note ? ' — ' + esc(sanitizeAcademicIndic(m.note)) : ''}</div>
+                <div class="mq-ans">✓ Answer: ${renderAcadInline(ansTxt)}${m.note ? ' — ' + renderAcadInline(m.note) : ''}</div>
               </div>`;
             }).join('')}
           </div>
@@ -46663,6 +46775,13 @@ STRICT RULES:
         .w-tag { font-family: system-ui, sans-serif; background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; font-size: 7.8pt; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
         .kw-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
         .kw-chip { font-family: system-ui, sans-serif; font-size: 7.8pt; font-weight: 700; background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; padding: 1px 7px; border-radius: 4px; }
+        .m-math { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 1.04em; letter-spacing: 0.01em; }
+        .m-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.12; font-size: 0.9em; }
+        .m-num { padding: 0 4px 1px; border-bottom: 1.3px solid currentColor; text-align: center; }
+        .m-den { padding: 1px 4px 0; text-align: center; }
+        .m-sqrt-wrap { display: inline-flex; align-items: baseline; white-space: nowrap; }
+        .m-rad { font-size: 1.12em; margin-right: 1px; }
+        .m-sqrt { border-top: 1.3px solid currentColor; padding: 0 3px 0 2px; line-height: 1.15; }
         .intro { margin-bottom: 7px; }
         .rich-body ul, .rich-body ol { margin: 4px 0 8px; padding-left: 20px; }
         .rich-body li { margin-bottom: 3px; }
@@ -47520,20 +47639,6 @@ STRICT RULES:
   <div class="pm-bg-dl-track"><div class="pm-bg-dl-fill" id="pm-bg-dl-fill"></div></div>
 </div>
 
-<!-- === HOME-SCREEN CONTINUE LISTENING FLOATING GLASS DOCK === -->
-<div class="pm-continue-dock hidden no-print" id="pm-continue-dock" role="region" aria-label="Continue Listening Podcast">
-  <div class="pm-cd-eq" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="pm-cd-meta">
-    <div class="pm-cd-kicker" id="pm-cd-kicker">Continue Listening</div>
-    <div class="pm-cd-title" id="pm-cd-title">Podcast Episode</div>
-    <div class="pm-cd-sub" id="pm-cd-sub">Tap Resume to jump back in</div>
-    <div class="pm-cd-bar"><div class="pm-cd-bar-fill" id="pm-cd-bar-fill" style="width:15%;"></div></div>
-  </div>
-  <div class="pm-cd-actions">
-    <button type="button" class="pm-cd-resume" id="pm-cd-btn-resume">▶ Resume</button>
-    <button type="button" class="pm-cd-close" id="pm-cd-btn-close" title="Hide for this session" aria-label="Dismiss Continue Listening">✕</button>
-  </div>
-</div>
 
 <!-- === 1-TAP FULL BACKUP & RESTORE VAULT MODAL === -->
 <div class="titan-bk-overlay hidden no-print" id="titan-backup-modal" role="dialog" aria-modal="true" aria-label="Full Backup and Restore Vault">
