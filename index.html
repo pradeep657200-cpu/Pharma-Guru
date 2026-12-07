@@ -25606,6 +25606,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
             temperature: (genOpts && typeof genOpts.temperature === 'number') ? genOpts.temperature : 0.45,
             maxOutputTokens: (genOpts && genOpts.maxOutputTokens) ? genOpts.maxOutputTokens : 8192
           };
+          if (genOpts && genOpts.jsonMode && !(genOpts && genOpts.googleSearch) && !skipThinking) {
+            base.responseMimeType = 'application/json';
+          }
           if (skipThinking) return base;
           if (/^gemini-(?:3|4)/i.test(m)) {
             base.thinkingConfig = { thinkingLevel: reqThinkingLvl || 'low' };
@@ -43019,9 +43022,52 @@ ${closingNote}
     const m = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
     if (m) txt = m[1].trim();
     const fObj = txt.indexOf('{');
+    if (fObj !== -1) txt = txt.slice(fObj);
     const lObj = txt.lastIndexOf('}');
-    if (fObj !== -1 && lObj > fObj) txt = txt.slice(fObj, lObj + 1);
-    return JSON.parse(txt.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ' ').replace(/,\s*([}\]])/g, '$1'));
+    const baseClean = (s) => s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ' ').replace(/,\s*([}\]])/g, '$1');
+
+    // Layer 1: Direct parse
+    try {
+      const slice1 = (lObj > 0) ? txt.slice(0, lObj + 1) : txt;
+      return JSON.parse(baseClean(slice1));
+    } catch (_) {}
+
+    // Layer 2: Escape raw unescaped newlines/tabs inside JSON string literals
+    const escapeInsideStrings = (s) => {
+      let out = '', inStr = false, escNext = false;
+      for (let i = 0; i < s.length; i++) {
+        const c = s[i];
+        if (escNext) { out += c; escNext = false; continue; }
+        if (c === '\\') { out += c; escNext = true; continue; }
+        if (c === '"') { inStr = !inStr; out += c; continue; }
+        if (inStr && c === '\n') { out += '\\n'; continue; }
+        if (inStr && c === '\r') { continue; }
+        if (inStr && c === '\t') { out += '\\t'; continue; }
+        out += c;
+      }
+      return out;
+    };
+    const repaired = baseClean(escapeInsideStrings(txt));
+    try {
+      const l2 = repaired.lastIndexOf('}');
+      if (l2 > 0) return JSON.parse(repaired.slice(0, l2 + 1));
+    } catch (_) {}
+
+    // Layer 3: Truncated-JSON Auto-Salvage (recovers all complete objects in truncated "notes"/"mcqs"/"questions" arrays!)
+    let cut = repaired.length;
+    for (let tries = 0; tries < 24; tries++) {
+      const lastBrace = repaired.lastIndexOf('}', cut - 1);
+      if (lastBrace <= 0) break;
+      const candidate = repaired.slice(0, lastBrace + 1).replace(/,\s*$/, '');
+      for (const suffix of [']}', ']}]}', '}]}', '}', '']) {
+        try {
+          const obj = JSON.parse(candidate + suffix);
+          if (obj && typeof obj === 'object') return obj;
+        } catch (_) {}
+      }
+      cut = lastBrace;
+    }
+    throw new Error('JSON_PARSE_FAILED');
   }
 
   // --- 3. Unified In-Place Academic Home DOM & State ---
@@ -44317,38 +44363,61 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
 8. Return ONLY strict JSON:
 {"mcqs":[{"sourceQIdx":0,"q":"crisp MCQ stem","opts":["Option A","Option B","Option C","Option D"],"ansIdx":2}]}`;
 
+    const callJsonResilient = async (promptTxt, sysTxt, optsObj) => {
+      let lastE = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const runOpts = Object.assign({}, optsObj, {
+            jsonMode: true,
+            temperature: attempt === 0 ? optsObj.temperature : Math.min(0.22, optsObj.temperature || 0.25)
+          });
+          const rawOut = await api.callText([{ text: promptTxt }], sysTxt, [], runOpts);
+          return parseJsonSafe(rawOut);
+        } catch (e) {
+          lastE = e;
+          if (attempt === 0) await new Promise(r => setTimeout(r, 1100));
+        }
+      }
+      throw lastE || new Error('Generation retry failed');
+    };
+
+    let failedUnitCount = 0;
+    let lastGenErrMsg = '';
     try {
       for (let i = 0; i < total; i++) {
         const u = draft.units[selectedIndices[i]];
         const basePct = (i / total) * 100;
         const stepPct = 100 / total;
-
-        // STAGE 1: High-Yield Exam Questions
-        setProg(true, `Unit ${u.unitNo || (i + 1)}/${total} · 🔍 Stage 1/3: Curating High-Yield Exam Questions...`, Math.round(basePct + stepPct * 0.15));
-        const s1Prompt = `University: ${draft.university} (${draft.degree} ${draft.semester})\nSubject: ${draft.subject}${draft.paperCode ? ' (' + draft.paperCode + ')' : ''}\nUnit ${u.unitNo || (i + 1)}: ${u.title}\nSyllabus Topics:\n${(u.topics || []).map((t, ti) => `${ti + 1}. ${t}`).join('\n')}`;
-        const raw1 = await api.callText([{ text: s1Prompt }], s1Sys, [], { temperature: 0.3, maxOutputTokens: 3072, thinkingLevel: 'low' });
-        const parsed1 = parseJsonSafe(raw1);
-        const qList = Array.isArray(parsed1.questions) && parsed1.questions.length
-          ? parsed1.questions
-          : (u.topics || []).map(t => ({ topic: t, weight: '15 Marks · Long', frequency: '🔥 Most Expected', focusPoints: [] }));
-
-        // STAGE 2: Textbook-Grade Descriptive Answers
-        setProg(true, `Unit ${u.unitNo || (i + 1)}/${total} · 📖 Stage 2/3: Writing Textbook-Grade Answers (${qList.length} Qs)...`, Math.round(basePct + stepPct * 0.50));
-        const s2Prompt = `University: ${draft.university} (${draft.degree} ${draft.semester})\nSubject: ${draft.subject}\nUnit ${u.unitNo || (i + 1)}: ${u.title}\nQuestions to Answer:\n${qList.map((qItem, qi) => `${qi + 1}. [${qItem.weight || '15 Marks'}] ${qItem.topic}${qItem.focusPoints && qItem.focusPoints.length ? ' (Cover: ' + qItem.focusPoints.join(', ') + ')' : ''}`).join('\n')}`;
-        const raw2 = await api.callText([{ text: s2Prompt }], s2Sys, [], { temperature: 0.35, maxOutputTokens: 8192, thinkingLevel: 'medium' });
-        const parsed2 = parseJsonSafe(raw2);
-        const notesArr = Array.isArray(parsed2.notes) ? parsed2.notes : [];
-
-        // STAGE 3: Exhaustive Question-Linked MCQs (Auto-populates Blur-Lock Mastery Test + Objective MCQs Tab!)
-        setProg(true, `Unit ${u.unitNo || (i + 1)}/${total} · 🎯 Stage 3/3: Extracting All Possible MCQs...`, Math.round(basePct + stepPct * 0.82));
-        let unitMcqs = [];
-        if (notesArr.length) {
-          const s3Context = notesArr.map((n, ni) =>
-            `[Q${ni}] ${n.topic}\nKeywords: ${(n.keywords || []).join(', ')}\nIntro: ${n.intro || ''}\nBody: ${String(n.bodyMarkdown || '').slice(0, 1400)}\nExample: ${n.example || ''}\nTip: ${n.examTip || ''}`
-          ).join('\n\n---\n\n');
+        try {
+          // STAGE 1: High-Yield Exam Questions (with safe fallback to syllabus topics)
+          setProg(true, `Unit ${u.unitNo || (i + 1)}/${total} · 🔍 Stage 1/3: Curating High-Yield Exam Questions...`, Math.round(basePct + stepPct * 0.15));
+          const s1Prompt = `University: ${draft.university} (${draft.degree} ${draft.semester})\nSubject: ${draft.subject}${draft.paperCode ? ' (' + draft.paperCode + ')' : ''}\nUnit ${u.unitNo || (i + 1)}: ${u.title}\nSyllabus Topics:\n${(u.topics || []).map((t, ti) => `${ti + 1}. ${t}`).join('\n')}`;
+          let parsed1 = {};
           try {
-            const raw3 = await api.callText([{ text: s3Context.slice(0, 14000) }], s3Sys, [], { temperature: 0.25, maxOutputTokens: 6144, thinkingLevel: 'low' });
-            const parsed3 = parseJsonSafe(raw3);
+            parsed1 = await callJsonResilient(s1Prompt, s1Sys, { temperature: 0.3, maxOutputTokens: 4096, thinkingLevel: 'low' });
+          } catch (_) {
+            parsed1 = {};
+          }
+          const qList = Array.isArray(parsed1.questions) && parsed1.questions.length
+            ? parsed1.questions
+            : (u.topics && u.topics.length ? u.topics : [u.title || `Unit ${u.unitNo || (i + 1)} Core Concepts`]).map(t => ({ topic: t, weight: '15 Marks · Long', frequency: '🔥 Most Expected', focusPoints: [] }));
+
+          // STAGE 2: Textbook-Grade Descriptive Answers (16384 maxOutputTokens + JSON mode + auto-retry + truncation salvage!)
+          setProg(true, `Unit ${u.unitNo || (i + 1)}/${total} · 📖 Stage 2/3: Writing Textbook-Grade Answers (${qList.length} Qs)...`, Math.round(basePct + stepPct * 0.50));
+          const s2Prompt = `University: ${draft.university} (${draft.degree} ${draft.semester})\nSubject: ${draft.subject}\nUnit ${u.unitNo || (i + 1)}: ${u.title}\nQuestions to Answer:\n${qList.map((qItem, qi) => `${qi + 1}. [${qItem.weight || '15 Marks'}] ${qItem.topic}${qItem.focusPoints && qItem.focusPoints.length ? ' (Cover: ' + qItem.focusPoints.join(', ') + ')' : ''}`).join('\n')}`;
+          const parsed2 = await callJsonResilient(s2Prompt, s2Sys, { temperature: 0.32, maxOutputTokens: 16384, thinkingLevel: 'low' });
+          const notesArr = Array.isArray(parsed2.notes) ? parsed2.notes : [];
+          if (!notesArr.length) throw new Error('EMPTY_NOTES_RESPONSE');
+
+          // STAGE 3: Exhaustive Question-Linked MCQs (Auto-populates Blur-Lock Mastery Test + Objective MCQs Tab!)
+          setProg(true, `Unit ${u.unitNo || (i + 1)}/${total} · 🎯 Stage 3/3: Extracting All Possible MCQs...`, Math.round(basePct + stepPct * 0.82));
+          let unitMcqs = [];
+          if (notesArr.length) {
+            const s3Context = notesArr.map((n, ni) =>
+              `[Q${ni}] ${n.topic}\nKeywords: ${(n.keywords || []).join(', ')}\nIntro: ${n.intro || ''}\nBody: ${String(n.bodyMarkdown || '').slice(0, 1400)}\nExample: ${n.example || ''}\nTip: ${n.examTip || ''}`
+            ).join('\n\n---\n\n');
+            try {
+              const parsed3 = await callJsonResilient(s3Context.slice(0, 14000), s3Sys, { temperature: 0.25, maxOutputTokens: 8192, thinkingLevel: 'low' });
             const rawMcqs = Array.isArray(parsed3.mcqs) ? parsed3.mcqs : [];
             rawMcqs.forEach(m => {
               if (!m || !m.q || !Array.isArray(m.opts) || m.opts.length < 2) return;
@@ -44376,14 +44445,22 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
           } catch (_) {}
         }
 
-        builtUnits.push({
-          unitNo: u.unitNo || (i + 1),
-          title: u.title,
-          topics: u.topics || [],
-          notes: notesArr,
-          mcqs: unitMcqs
-        });
-        if (i + 1 < total) await new Promise(r => setTimeout(r, 400));
+          builtUnits.push({
+            unitNo: u.unitNo || (i + 1),
+            title: u.title,
+            topics: u.topics || [],
+            notes: notesArr,
+            mcqs: unitMcqs
+          });
+        } catch (unitErr) {
+          failedUnitCount++;
+          lastGenErrMsg = String(unitErr && unitErr.message || 'API error');
+          if (lastGenErrMsg === 'NO_API_KEY') throw unitErr;
+        }
+        if (i + 1 < total) await new Promise(r => setTimeout(r, 450));
+      }
+      if (!builtUnits.length) {
+        throw new Error(lastGenErrMsg || 'No units could be generated');
       }
 
       const bookObj = {
@@ -44446,7 +44523,12 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
       }
     } catch (err) {
       setProg(false);
-      if (typeof showToast === 'function') showToast('Unit generation hit a snag — retry in a moment.');
+      const msg = String(err && err.message || '');
+      if (typeof showToast === 'function') {
+        if (msg === 'NO_API_KEY') showToast('🔑 पहले Settings में Gemini API Key डालो!');
+        else if (/429|quota|rate/i.test(msg)) showToast('⏳ API Rate Limit — 15 second रुक कर फिर से Generate दबाओ!');
+        else showToast(`⚠️ Generation interrupted (${msg.slice(0, 46) || 'Network/JSON'}) — tap Generate again!`);
+      }
     } finally {
       acadBusy = false;
     }
