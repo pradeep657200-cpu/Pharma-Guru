@@ -40320,7 +40320,7 @@ Return STRICT JSON only.`;
     const isSameEp = active && activeCtx && activeCtx.memKey && (activeCtx.memKey === job.epKey);
 
     const modalOpen = !!(modal && modal.classList.contains('open') && !isMinimized);
-    const readyScreenVisible = modalOpen && !!(readyWrap && !readyWrap.classList.contains('hidden'));
+    const readyScreenVisible = modalOpen && typeof statePlayReady !== 'undefined' && !!(statePlayReady && !statePlayReady.classList.contains('hidden'));
     const hideRedundantTopPill = !active || (isSameEp && readyScreenVisible);
 
     if (bgPill) bgPill.classList.toggle('hidden', hideRedundantTopPill);
