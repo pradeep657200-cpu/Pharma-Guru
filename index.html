@@ -16996,6 +16996,54 @@ body[data-universe="chat"] .shastrya-creator-footer {
   display: none !important;
 }
 
+
+/* === PROTECTIVE PODCAST LOBBY TITLE CLAMP (ZERO WALL-OF-TEXT EVER) === */
+#pm-lobby-title {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: clamp(1.06rem, 4.3vw, 1.32rem) !important;
+  line-height: 1.34 !important;
+  max-height: 4.2em !important;
+  word-break: break-word !important;
+}
+
+
+/* === SHASTRYA ACADEMIC PRINT ISOLATION (100% ANDROID + iOS + DESKTOP SAFE) === */
+#shastrya-acad-print-root {
+  display: none;
+}
+@media print {
+  html,
+  body.shastrya-printing-acad,
+  body.theme-night.shastrya-printing-acad,
+  body.theme-sage.shastrya-printing-acad,
+  body.theme-stage.shastrya-printing-acad {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #0F172A !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.shastrya-printing-acad > *:not(#shastrya-acad-print-root) {
+    display: none !important;
+  }
+  body.shastrya-printing-acad #shastrya-acad-print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    overflow: visible !important;
+  }
+}
+
 </style>
 </head>
 <body data-universe="mcq">
@@ -41539,7 +41587,7 @@ ${closingNote}
       launchCurrentUniverseMehfil(true);
       return;
     }
-    activeCtx = collectDynamicBatchContext(currentScope);
+    activeCtx = (currentUniverseMode === 'acad' && customEpisodeCtx) ? customEpisodeCtx : collectDynamicBatchContext(currentScope);
     clearEpisodeMemory(activeCtx);
     episodeMem = { fingerprint: activeCtx.fingerprint, coveredIndices: [], transcriptTail: [], scriptCursor: 0, userDoubts: [], updatedAt: Date.now() };
     launchCurrentUniverseMehfil(true);
@@ -42855,7 +42903,7 @@ ${closingNote}
     startBgKeepAlive();
     const myGen = sessionGen;
 
-    if (currentUniverseMode === 'doc' || currentUniverseMode === 'topic') {
+    if (currentUniverseMode === 'doc' || currentUniverseMode === 'topic' || currentUniverseMode === 'acad') {
       if (!customEpisodeCtx || !Array.isArray(customEpisodeCtx.items) || !customEpisodeCtx.items.length) {
         launchCurrentUniverseMehfil(false);
         return;
@@ -43020,7 +43068,7 @@ ${closingNote}
     const o = opts || {};
     currentUniverseMode = o.universe || 'pyq';
     customDocData = o.docData || null;
-    customEpisodeCtx = null;
+    customEpisodeCtx = o.acadCtx || null;
     selectedStudioVaultId = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
     closeAllStudioDropdowns();
     if (scopeOverride) currentScope = scopeOverride;
@@ -43134,8 +43182,8 @@ ${closingNote}
       setUiState('error');
       return;
     }
-    if (currentUniverseMode === 'pyq') {
-      activeCtx = collectDynamicBatchContext(currentScope);
+    if (currentUniverseMode === 'pyq' || (currentUniverseMode === 'acad' && customEpisodeCtx)) {
+      activeCtx = (currentUniverseMode === 'acad' && customEpisodeCtx) ? customEpisodeCtx : collectDynamicBatchContext(currentScope);
       episodeMem = loadEpisodeMemory(activeCtx);
       if (!forceFreshResearch && activeCtx.count > 0 && episodeMem.coveredIndices.length >= activeCtx.count) {
         startMultiSpeakerStudio(false);
@@ -45464,7 +45512,7 @@ ${closingNote}
         if (!q && (curUnit.status === 'pending_retry' || !allNotes.length)) {
           outHtml += `<div class="acad-retry-unit-card">
             <div style="font-size:0.92rem;font-weight:800;color:var(--ink);">Unit ${curUnit.unitNo || (activeUnitIdx + 1)}: ${esc(sanitizeAcademicIndic(curUnit.title || ''))}</div>
-            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">Network ya API rate-limit ki wajah se yeh unit ruk gayi thi — baaki units safe hain.</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">यह यूनिट अभी तैयार नहीं हुई है — नीचे टैप करके इसे तुरंत जनरेट करें।</div>
             <button type="button" class="acad-retry-unit-btn" id="acad-retry-single-unit-btn">⚡ Generate Unit ${curUnit.unitNo || (activeUnitIdx + 1)} Now</button>
           </div>`;
         } else {
@@ -46216,11 +46264,16 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
 
     const callJsonResilient = async (promptTxt, sysTxt, optsObj) => {
       let lastE = null;
-      const waits = [1600, 4200];
-      for (let attempt = 0; attempt < 3; attempt++) {
+      const normalWaits = [2000, 4500, 8000];
+      const rateLimitWaits = [16000, 32000, 48000];
+      const isRateLimitErr = (err) => {
+        const msg = String((err && (err.message || err.status)) || err || '').toLowerCase();
+        return /429|rate|quota|resource_exhausted|too many|overloaded|503|limit/.test(msg);
+      };
+      for (let attempt = 0; attempt < 4; attempt++) {
         try {
           const runOpts = Object.assign({}, optsObj, {
-            jsonMode: attempt < 2,
+            jsonMode: attempt < 3,
             temperature: attempt === 0 ? optsObj.temperature : Math.min(0.22, optsObj.temperature || 0.25)
           });
           const rawOut = await api.callText([{ text: promptTxt }], sysTxt, [], runOpts);
@@ -46232,7 +46285,15 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
         } catch (e) {
           lastE = e;
           if (String(e && e.message || '') === 'NO_API_KEY') throw e;
-          if (attempt < 2) await new Promise(r => setTimeout(r, waits[attempt]));
+          if (attempt < 3) {
+            const rl = isRateLimitErr(e);
+            const waitMs = rl ? rateLimitWaits[attempt] : normalWaits[attempt];
+            if (rl) {
+              const secs = Math.round(waitMs / 1000);
+              setProg(true, `⏳ अगली यूनिट तैयार की जा रही है (${secs}s)...`, undefined);
+            }
+            await new Promise(r => setTimeout(r, waitMs));
+          }
         }
       }
       throw lastE || new Error('Generation retry failed');
@@ -46243,7 +46304,7 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
       const collected = [];
       if (!Array.isArray(notesList) || !notesList.length) return collected;
       const seenStems = new Set();
-      const CHUNK_SIZE = 2;
+      const CHUNK_SIZE = 4;
       const totalChunks = Math.ceil(notesList.length / CHUNK_SIZE);
       for (let c = 0; c < totalChunks; c++) {
         const startIdx = c * CHUNK_SIZE;
@@ -46329,6 +46390,7 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
             mcqs: unitMcqs,
             status: 'ready'
           });
+          if (i + 1 < total) await new Promise(r => setTimeout(r, 2500));
         } catch (unitErr) {
           failedUnitCount++;
           lastGenErrMsg = String(unitErr && unitErr.message || 'API error');
@@ -46743,82 +46805,99 @@ STRICT RULES:
       </section>`;
     }).join('');
 
+    const printInnerHtml = `
+      <div class="acad-doc-root">
+        <div class="dl-bar no-print">
+          <span><strong>Shastrya</strong> · ${esc(book.subject)}</span>
+          <button type="button" onclick="window.print()">Save as PDF</button>
+        </div>
+        <header class="royal-cover">
+          <div class="rc-eyebrow">SHASTRYA ◆ STUDY NOTES</div>
+          <h1>${esc(book.subject)}${book.paperCode ? ' (' + esc(book.paperCode) + ')' : ''}</h1>
+          <div class="rc-meta">${esc(book.university)} · ${esc(book.degree)} · ${esc(book.semester)}</div>
+          <div class="rc-stats">
+            <span class="rc-pill">${esc(scopeLabel)}</span>
+            <span class="rc-pill">${totalQs} Descriptive Answers</span>
+            <span class="rc-pill">${totalMcqs} Objective MCQs</span>
+          </div>
+        </header>
+        ${tocHtml}
+        ${unitsHtml}
+        <footer class="royal-foot">Created on <strong>Shastrya</strong> · ${esc(book.subject)}</footer>
+      </div>`;
+
+    const docStyles = `
+        @page { size: A4; margin: 14mm 13mm 15mm; }
+        .acad-doc-root, .acad-doc-root * { box-sizing: border-box; }
+        .acad-doc-root { font-family: Georgia, 'Noto Serif Devanagari', 'Segoe UI', system-ui, serif; color: #0F172A; line-height: 1.62; font-size: 10.3pt; background: #FFFFFF; }
+        .acad-doc-root .dl-bar { position: sticky; top: 0; z-index: 99; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #1E1B4B; color: #FFFFFF; padding: 10px 16px; border-radius: 10px; margin-bottom: 16px; font-family: system-ui, sans-serif; }
+        .acad-doc-root .dl-bar button { background: linear-gradient(135deg, #F59E0B, #D97706); color: #1E1B4B; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
+        .acad-doc-root .royal-cover { border: 2px solid #1E1B4B; border-top: 6px solid #1E1B4B; padding: 16px 20px; border-radius: 6px; margin-bottom: 16px; background: #FFFFFF; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .royal-cover::after { content: ''; display: block; height: 3px; background: linear-gradient(90deg, #B45309, #F59E0B, #B45309); margin-top: 10px; border-radius: 2px; }
+        .acad-doc-root .rc-eyebrow { font-family: system-ui, sans-serif; font-size: 7.8pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #B45309; margin-bottom: 4px; }
+        .acad-doc-root .royal-cover h1 { margin: 0; font-size: 18pt; color: #1E1B4B; line-height: 1.25; }
+        .acad-doc-root .rc-meta { font-family: system-ui, sans-serif; font-size: 9pt; color: #334155; margin-top: 6px; font-weight: 600; }
+        .acad-doc-root .rc-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-family: system-ui, sans-serif; }
+        .acad-doc-root .rc-pill { background: #EEF2FF; color: #312E81; border: 1px solid #C7D2FE; padding: 3px 9px; border-radius: 999px; font-size: 8pt; font-weight: 700; }
+        .acad-doc-root .royal-toc { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid #D97706; border-radius: 6px; padding: 11px 15px; margin-bottom: 16px; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .royal-toc-title { font-family: system-ui, sans-serif; font-size: 8.5pt; font-weight: 800; letter-spacing: 0.1em; color: #92400E; margin-bottom: 6px; }
+        .acad-doc-root .royal-toc ol { margin: 0; padding-left: 18px; font-size: 9.4pt; }
+        .acad-doc-root .royal-toc li { margin-bottom: 3px; }
+        .acad-doc-root .toc-u { font-weight: 700; color: #1E1B4B; }
+        .acad-doc-root .toc-meta { color: #64748B; font-size: 8.5pt; font-family: system-ui, sans-serif; }
+        .acad-doc-root .u-break { break-before: page; page-break-before: always; }
+        .acad-doc-root .u-banner { display: flex; align-items: center; gap: 10px; background: #1E1B4B; color: #FFFFFF; padding: 9px 14px; border-radius: 6px; border-left: 5px solid #F59E0B; margin: 14px 0 12px; break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .acad-doc-root .u-badge { font-family: system-ui, sans-serif; background: #F59E0B; color: #1E1B4B; font-size: 8pt; font-weight: 900; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+        .acad-doc-root .u-banner h2 { margin: 0; font-size: 12pt; font-weight: 700; color: #FFFFFF; }
+        /* Publisher-grade natural flow: NEVER lock tall 15-mark cards to 1 page! */
+        .acad-doc-root .n-card { border: 1px solid #CBD5E1; border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; break-inside: auto; page-break-inside: auto; background: #FFFFFF; }
+        .acad-doc-root .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+        .acad-doc-root .q-head h3 { margin: 0; font-size: 11.2pt; color: #0F172A; line-height: 1.38; }
+        .acad-doc-root .q-num { color: #4338CA; }
+        .acad-doc-root .w-tag { font-family: system-ui, sans-serif; background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; font-size: 7.8pt; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+        .acad-doc-root .kw-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .kw-chip { font-family: system-ui, sans-serif; font-size: 7.8pt; font-weight: 700; background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; padding: 1px 7px; border-radius: 4px; }
+        .acad-doc-root p, .acad-doc-root li, .acad-doc-root .intro, .acad-doc-root .conc { orphans: 3; widows: 3; }
+        .acad-doc-root .guru-rich-card { display: block; color: #0F172A; }
+        .acad-doc-root .guru-rich-h2, .acad-doc-root .guru-rich-h3 { font-family: system-ui, 'Noto Sans Devanagari', sans-serif; font-weight: 800; color: #1E1B4B; margin: 10px 0 4px; font-size: 10.4pt; break-after: avoid; page-break-after: avoid; }
+        .acad-doc-root .guru-tech-pill { display: inline; font-weight: 700; color: #312E81; background: #EEF2FF; padding: 0 4px; border-radius: 3px; }
+        .acad-doc-root .guru-table-wrap { width: 100%; overflow: visible; margin: 8px 0; }
+        .acad-doc-root .guru-rich-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6px 0; }
+        .acad-doc-root .guru-rich-table th, .acad-doc-root .guru-rich-table td { border: 1px solid #CBD5E1; padding: 5px 8px; text-align: left; vertical-align: top; }
+        .acad-doc-root .guru-rich-table th { background: #F1F5F9; color: #1E1B4B; font-weight: 800; }
+        .acad-doc-root .guru-rich-table tr { break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .m-math { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 1.04em; letter-spacing: 0.01em; }
+        .acad-doc-root .m-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.12; font-size: 0.9em; }
+        .acad-doc-root .m-num { padding: 0 4px 1px; border-bottom: 1.3px solid currentColor; text-align: center; }
+        .acad-doc-root .m-den { padding: 1px 4px 0; text-align: center; }
+        .acad-doc-root .m-sqrt-wrap { display: inline-flex; align-items: baseline; white-space: nowrap; }
+        .acad-doc-root .m-rad { font-size: 1.12em; margin-right: 1px; }
+        .acad-doc-root .m-sqrt { border-top: 1.3px solid currentColor; padding: 0 3px 0 2px; line-height: 1.15; }
+        .acad-doc-root .intro { margin-bottom: 7px; }
+        .acad-doc-root .rich-body ul, .acad-doc-root .rich-body ol { margin: 4px 0 8px; padding-left: 20px; }
+        .acad-doc-root .rich-body li { margin-bottom: 3px; }
+        .acad-doc-root .callout-ex { background: #F0F9FF; border-left: 3.5px solid #0284C7; padding: 7px 11px; margin: 8px 0; border-radius: 0 5px 5px 0; font-size: 9.6pt; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .callout-gold { background: #FFFBEB; border-left: 3.5px solid #D97706; padding: 7px 11px; margin: 8px 0; border-radius: 0 5px 5px 0; font-size: 9.6pt; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .conc { border-top: 1px dashed #CBD5E1; padding-top: 6px; margin-top: 8px; font-size: 9.8pt; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .mcq-sec { margin-top: 14px; border: 1px solid #CBD5E1; border-radius: 6px; break-inside: auto; page-break-inside: auto; }
+        .acad-doc-root .mcq-sec-hdr { font-family: system-ui, sans-serif; background: #312E81; color: #FFFFFF; font-size: 9.5pt; font-weight: 800; padding: 7px 12px; break-after: avoid; page-break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .acad-doc-root .mcq-grid { padding: 10px 12px; }
+        .acad-doc-root .mq { padding: 7px 0; border-bottom: 1px solid #E2E8F0; break-inside: avoid; page-break-inside: avoid; font-size: 9.4pt; }
+        .acad-doc-root .mq:last-child { border-bottom: none; }
+        .acad-doc-root .mq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin: 4px 0 4px 12px; font-size: 9pt; color: #1E293B; }
+        .acad-doc-root .mq-ans { font-family: system-ui, sans-serif; color: #047857; font-weight: 700; font-size: 8.6pt; margin-left: 12px; }
+        .acad-doc-root .royal-foot { text-align: center; font-family: system-ui, sans-serif; font-size: 8.2pt; color: #64748B; border-top: 1px solid #CBD5E1; margin-top: 18px; padding-top: 8px; break-inside: avoid; page-break-inside: avoid; }
+        @media print {
+          .acad-doc-root .no-print { display: none !important; }
+        }`;
+
     const docHtml = `<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
       <title>${esc(book.subject)} — ${esc(scopeLabel)}</title>
       <style>
-        @page { size: A4; margin: 14mm 13mm 15mm; }
-        * { box-sizing: border-box; }
-        body { font-family: Georgia, 'Noto Serif Devanagari', 'Segoe UI', system-ui, serif; color: #0F172A; line-height: 1.62; font-size: 10.3pt; margin: 0; background: #FFFFFF; padding: 18px; }
-        .dl-bar { position: sticky; top: 0; z-index: 99; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #1E1B4B; color: #FFFFFF; padding: 10px 16px; border-radius: 10px; margin-bottom: 16px; font-family: system-ui, sans-serif; }
-        .dl-bar button { background: linear-gradient(135deg, #F59E0B, #D97706); color: #1E1B4B; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
-        .royal-cover { border: 2px solid #1E1B4B; border-top: 6px solid #1E1B4B; padding: 16px 20px; border-radius: 6px; margin-bottom: 18px; background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%); position: relative; }
-        .royal-cover::after { content: ''; display: block; height: 3px; background: linear-gradient(90deg, #B45309, #F59E0B, #B45309); margin-top: 12px; border-radius: 2px; }
-        .rc-eyebrow { font-family: system-ui, sans-serif; font-size: 7.8pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #B45309; margin-bottom: 4px; }
-        .royal-cover h1 { margin: 0; font-size: 19pt; color: #1E1B4B; line-height: 1.25; }
-        .rc-meta { font-family: system-ui, sans-serif; font-size: 9pt; color: #334155; margin-top: 6px; font-weight: 600; }
-        .rc-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-family: system-ui, sans-serif; }
-        .rc-pill { background: #EEF2FF; color: #312E81; border: 1px solid #C7D2FE; padding: 3px 9px; border-radius: 999px; font-size: 8pt; font-weight: 700; }
-        .royal-toc { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid #D97706; border-radius: 6px; padding: 12px 16px; margin-bottom: 18px; }
-        .royal-toc-title { font-family: system-ui, sans-serif; font-size: 8.5pt; font-weight: 800; letter-spacing: 0.1em; color: #92400E; margin-bottom: 6px; }
-        .royal-toc ol { margin: 0; padding-left: 18px; font-size: 9.5pt; }
-        .royal-toc li { margin-bottom: 4px; }
-        .toc-u { font-weight: 700; color: #1E1B4B; }
-        .toc-meta { color: #64748B; font-size: 8.6pt; font-family: system-ui, sans-serif; }
-        .u-break { page-break-before: always; }
-        .u-banner { display: flex; align-items: center; gap: 10px; background: #1E1B4B; color: #FFFFFF; padding: 9px 14px; border-radius: 6px; border-left: 5px solid #F59E0B; margin: 16px 0 12px; }
-        .u-badge { font-family: system-ui, sans-serif; background: #F59E0B; color: #1E1B4B; font-size: 8pt; font-weight: 900; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
-        .u-banner h2 { margin: 0; font-size: 12.5pt; font-weight: 700; color: #FFFFFF; }
-        .n-card { border: 1px solid #CBD5E1; border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; page-break-inside: avoid; background: #FFFFFF; }
-        .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; margin-bottom: 8px; }
-        .q-head h3 { margin: 0; font-size: 11.2pt; color: #0F172A; line-height: 1.38; }
-        .q-num { color: #4338CA; }
-        .w-tag { font-family: system-ui, sans-serif; background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; font-size: 7.8pt; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-        .kw-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-        .kw-chip { font-family: system-ui, sans-serif; font-size: 7.8pt; font-weight: 700; background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; padding: 1px 7px; border-radius: 4px; }
-        .m-math { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 1.04em; letter-spacing: 0.01em; }
-        .m-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.12; font-size: 0.9em; }
-        .m-num { padding: 0 4px 1px; border-bottom: 1.3px solid currentColor; text-align: center; }
-        .m-den { padding: 1px 4px 0; text-align: center; }
-        .m-sqrt-wrap { display: inline-flex; align-items: baseline; white-space: nowrap; }
-        .m-rad { font-size: 1.12em; margin-right: 1px; }
-        .m-sqrt { border-top: 1.3px solid currentColor; padding: 0 3px 0 2px; line-height: 1.15; }
-        .intro { margin-bottom: 7px; }
-        .rich-body ul, .rich-body ol { margin: 4px 0 8px; padding-left: 20px; }
-        .rich-body li { margin-bottom: 3px; }
-        .callout-ex { background: #F0F9FF; border-left: 3.5px solid #0284C7; padding: 7px 11px; margin: 8px 0; border-radius: 0 5px 5px 0; font-size: 9.6pt; }
-        .callout-gold { background: #FFFBEB; border-left: 3.5px solid #D97706; padding: 7px 11px; margin: 8px 0; border-radius: 0 5px 5px 0; font-size: 9.6pt; }
-        .conc { border-top: 1px dashed #CBD5E1; padding-top: 6px; margin-top: 8px; font-size: 9.8pt; }
-        .mcq-sec { margin-top: 14px; border: 1px solid #CBD5E1; border-radius: 6px; overflow: hidden; }
-        .mcq-sec-hdr { font-family: system-ui, sans-serif; background: #312E81; color: #FFFFFF; font-size: 9.5pt; font-weight: 800; padding: 7px 12px; }
-        .mcq-grid { padding: 10px 12px; }
-        .mq { padding: 7px 0; border-bottom: 1px solid #E2E8F0; page-break-inside: avoid; font-size: 9.4pt; }
-        .mq:last-child { border-bottom: none; }
-        .mq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin: 4px 0 4px 12px; font-size: 9pt; color: #1E293B; }
-        .mq-ans { font-family: system-ui, sans-serif; color: #047857; font-weight: 700; font-size: 8.6pt; margin-left: 12px; }
-        .royal-foot { text-align: center; font-family: system-ui, sans-serif; font-size: 8.2pt; color: #64748B; border-top: 1px solid #CBD5E1; margin-top: 18px; padding-top: 8px; }
-        @media print {
-          body { padding: 0; }
-          .no-print { display: none !important; }
-        }
-      </style></head><body>
-      <div class="dl-bar no-print">
-        <span><strong>Shastrya</strong> · ${esc(book.subject)}</span>
-        <button type="button" onclick="window.print()">Save as PDF</button>
-      </div>
-      <header class="royal-cover">
-        <div class="rc-eyebrow">SHASTRYA ◆ STUDY NOTES</div>
-        <h1>${esc(book.subject)}${book.paperCode ? ' (' + esc(book.paperCode) + ')' : ''}</h1>
-        <div class="rc-meta">${esc(book.university)} · ${esc(book.degree)} · ${esc(book.semester)}</div>
-        <div class="rc-stats">
-          <span class="rc-pill">${esc(scopeLabel)}</span>
-          <span class="rc-pill">${totalQs} Descriptive Answers</span>
-          <span class="rc-pill">${totalMcqs} Objective MCQs</span>
-        </div>
-      </header>
-      ${tocHtml}
-      ${unitsHtml}
-      <footer class="royal-foot">Created on <strong>Shastrya</strong> · ${esc(book.subject)}</footer>
-      </body></html>`;
+        body { margin: 0; background: #FFFFFF; padding: 18px; }
+        @media print { body { padding: 0; } }
+${docStyles}
+      </style></head><body>${printInnerHtml}</body></html>`;
 
     if (mode === 'download') {
       try {
@@ -46833,39 +46912,49 @@ STRICT RULES:
         setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1200);
         if (typeof showToast === 'function') showToast('⬇️ Shastrya notes downloaded! Open it & tap Save as PDF.');
       } catch (e) {
-        if (typeof showToast === 'function') showToast('⚠️ Download blocked — try Print PDF button.');
+        if (typeof showToast === 'function') showToast('⚠️ Download blocked — try Save as PDF button.');
       }
       return;
     }
 
-    // Unbreakable Same-Page Hidden Print Iframe (Never blocked by Android/iOS popup blockers!)
+    // 100% Android Chrome / iOS Safari / Desktop Print-Root Isolation (ZERO Competitive Pack Leak!)
     try {
-      let frame = document.getElementById('acad-royal-print-iframe');
-      if (frame) frame.remove();
-      frame = document.createElement('iframe');
-      frame.id = 'acad-royal-print-iframe';
-      frame.setAttribute('aria-hidden', 'true');
-      frame.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none;';
-      document.body.appendChild(frame);
-      const fDoc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-      if (!fDoc) throw new Error('IFRAME_UNAVAILABLE');
-      fDoc.open();
-      fDoc.write(docHtml);
-      fDoc.close();
-      let printed = false;
-      const triggerPrint = () => {
-        if (printed) return;
-        printed = true;
-        try {
-          frame.contentWindow.focus();
-          frame.contentWindow.print();
-        } catch (_) {
-          // Graceful fallback to direct Shastrya Notes download if OS WebView blocks print()
-          printRoyalAcademicPdf(scope, 'download');
-        }
+      let pRoot = document.getElementById('shastrya-acad-print-root');
+      if (!pRoot) {
+        pRoot = document.createElement('div');
+        pRoot.id = 'shastrya-acad-print-root';
+        document.body.appendChild(pRoot);
+      }
+      pRoot.innerHTML = `<style id="shastrya-acad-print-style">@media print { html, body, body.theme-night, body.theme-sage, body.theme-stage, body.shastrya-printing-acad, body.titan-superapp-clean.theme-night.shastrya-printing-acad { background: #FFFFFF !important; background-color: #FFFFFF !important; background-image: none !important; color: #0F172A !important; } }\n${docStyles}</style>${printInnerHtml}`;
+      const prevTitle = document.title;
+      const cleanDocTitle = `${String(book.subject || 'Study Notes').trim()} — ${scopeLabel} | Shastrya`;
+      document.title = cleanDocTitle;
+      document.body.classList.add('shastrya-printing-acad');
+
+      let cleaned = false;
+      const cleanupPrint = () => {
+        if (cleaned) return;
+        cleaned = true;
+        document.body.classList.remove('shastrya-printing-acad');
+        document.title = prevTitle;
+        if (pRoot) pRoot.innerHTML = '';
+        window.removeEventListener('afterprint', cleanupPrint);
       };
-      frame.onload = () => setTimeout(triggerPrint, 120);
-      setTimeout(triggerPrint, 450);
+      const onFocusReturn = () => { setTimeout(cleanupPrint, 600); };
+      window.addEventListener('afterprint', cleanupPrint, { once: true });
+      window.addEventListener('focus', onFocusReturn, { once: true });
+      setTimeout(() => {
+        try {
+          window.print();
+        } catch (_) {
+          window.removeEventListener('focus', onFocusReturn);
+          cleanupPrint();
+          printRoyalAcademicPdf(scope, 'download');
+          return;
+        }
+        // Safe long failsafe (60s) only if browser never fires afterprint or focus
+        setTimeout(cleanupPrint, 60000);
+      }, 90);
     } catch (_) {
       printRoyalAcademicPdf(scope, 'download');
     }
@@ -47312,19 +47401,78 @@ STRICT RULES:
     launchBtn.onclick = () => {
       const chosen = Array.from(picked).sort((a, b) => a - b).map(i => pool[i]).filter(Boolean);
       if (!chosen.length) return;
-      const unitTags = chosen.map(u => `Unit ${u.unitNo}`).join(', ');
-      const unitDetails = chosen.map(u => {
-        const topics = (u.notes && u.notes.length)
-          ? u.notes.map(n => sanitizeAcademicIndic(n.topic)).slice(0, 4).join('; ')
-          : (u.topics || []).slice(0, 4).join('; ');
-        return `Unit ${u.unitNo} (${sanitizeAcademicIndic(u.title)}): ${topics}`;
-      }).join(' | ');
-      const prefillTopic = `${sanitizeAcademicIndic(book.subject)} [${unitTags}] — ${unitDetails}`.slice(0, 460);
-      const prefillExam = `${book.university || ''} ${book.degree || ''} ${book.semester || ''}`.trim();
+      const cleanSubj = sanitizeAcademicIndic(book.subject || 'Academic Subject').replace(/`([^`]+)`/g, '$1').trim();
+      const unitTags = chosen.length === 1
+        ? `Unit ${chosen[0].unitNo || 1}`
+        : `Units ${chosen.map(u => u.unitNo).join(', ')}`;
+      const shortTitle = chosen.length === 1
+        ? `${cleanSubj} — Unit ${chosen[0].unitNo || 1}`
+        : `${cleanSubj} (${unitTags})`;
+      const scopeLabel = chosen.length === 1
+        ? `Unit ${chosen[0].unitNo || 1}: ${sanitizeAcademicIndic(chosen[0].title || '').replace(/`([^`]+)`/g, '$1').slice(0, 62)}`
+        : `${chosen.length} Units · Full Revision`;
+      const targetExam = `${book.university || ''} ${book.degree || ''} ${book.semester || ''}`.trim() || 'University Semester Exam';
+
+      // Pack 100% of selected Unit(s) Descriptive Notes directly into Guru & Sona Dual-Host Engine!
+      const items = [];
+      const topics = [];
+      const cleanPlain = (txt, maxLen) => sanitizeAcademicIndic(String(txt || ''))
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/[#*_~>|]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, maxLen);
+
+      chosen.forEach((u, ui) => {
+        const uNo = u.unitNo || (ui + 1);
+        const uTitle = cleanPlain(u.title || `Unit ${uNo}`, 80);
+        if (uTitle && topics.indexOf(uTitle) === -1) topics.push(uTitle);
+        const notesList = Array.isArray(u.notes) && u.notes.length
+          ? u.notes
+          : (Array.isArray(u.topics) ? u.topics.map(t => ({ topic: t, intro: uTitle })) : [{ topic: uTitle, intro: uTitle }]);
+
+        notesList.forEach((n, ni) => {
+          if (items.length >= 18) return;
+          const qText = cleanPlain(n.topic || uTitle, 190);
+          const ansCore = cleanPlain(n.intro || n.conclusion || uTitle, 180);
+          const bodySnippet = cleanPlain(n.bodyMarkdown || '', 280);
+          const analogy = cleanPlain(n.example || '', 170);
+          const hook = cleanPlain(n.examTip || '', 160);
+          const kwArr = Array.isArray(n.keywords)
+            ? n.keywords.map(k => cleanPlain(k, 32)).filter(Boolean).slice(0, 8)
+            : [];
+          items.push({
+            idx: items.length,
+            id: `acad_u${uNo}_q${ni + 1}`,
+            topic: uTitle,
+            qText,
+            enHint: '',
+            ans: ansCore,
+            trap: analogy,
+            hook,
+            exp: bodySnippet || ansCore,
+            keywords: kwArr
+          });
+        });
+      });
+
+      const memKey = 'acad_' + (String(book.id || cleanSubj) + '_' + chosen.map(u => u.unitNo).join('_'))
+        .toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
+      const fp = `${memKey}::${items.length}::${items.map(x => x.qText.slice(0, 14)).join('|').slice(0, 80)}`;
+      const acadCtx = {
+        memKey,
+        fingerprint: fp,
+        chapterTitle: shortTitle,
+        targetExam,
+        scopeLabel,
+        count: items.length,
+        topics: topics.slice(0, 8),
+        items
+      };
+
       closeSheet();
       if (typeof window.openPodcastMehfil === 'function') {
-        window.openPodcastMehfil('batch', { universe: 'topic', prefillTopic, prefillExam });
-        setTimeout(() => { const exInp = document.getElementById('pm-topic-exam-input'); if (exInp && prefillExam) exInp.value = prefillExam; }, 60);
+        window.openPodcastMehfil('batch', { universe: 'acad', acadCtx });
       }
     };
 
