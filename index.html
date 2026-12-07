@@ -16793,6 +16793,48 @@ body.theme-night .acad-book-switcher-wrap {
   .acad-zen-bar .acad-zen-icon-btn, .acad-book-switcher-wrap { width: 32px !important; flex: 0 0 32px !important; height: 34px !important; border-radius: 9px !important; }
 }
 </style>
+
+<style id="shastrya-silicon-valley-fix-css">
+/* 1. Clean Empty State when 0 Academic subjects exist (no dead toolbar, no floating delete, no empty tabs) */
+#titan-academic-home.is-acad-empty .acad-zen-bar,
+#titan-academic-home.is-acad-empty .acad-home-search-drawer,
+#titan-academic-home.is-acad-empty .acad-more-menu,
+#titan-academic-home.is-acad-empty .acad-mode-switch,
+#titan-academic-home.is-acad-empty .acad-mode-bar {
+  display: none !important;
+}
+
+/* 2. Clean Subject Switcher inside ⋯ Studio Menu (shown only when 2+ subjects saved) */
+.acad-menu-subj-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+.acad-menu-subj-wrap.is-single {
+  display: none !important;
+}
+.acad-menu-subj-lbl {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #64748b);
+}
+.acad-menu-subj-wrap select#acad-home-book-select {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  padding: 0 24px 0 9px !important;
+  opacity: 1 !important;
+  position: static !important;
+}
+</style>
 </head>
 <body data-universe="mcq">
 <!-- SHASTRYA ARCHITECTURAL CINEMA INTRO (MASTERPIECE EDITION) -->
@@ -17008,10 +17050,13 @@ body.theme-night .acad-book-switcher-wrap {
         <div class="acad-zen-bar">
           <button type="button" class="acad-zen-pod-hero" id="acad-home-btn-podcast" title="Podcast Studio" aria-label="Podcast Studio"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>Podcast</span></button>
           <button type="button" class="acad-btn royal acad-zen-new" id="acad-home-btn-new" title="Add New Subject"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> New</button>
-          <span class="acad-book-switcher-wrap" title="Switch Saved Subject"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><select class="acad-select" id="acad-home-book-select" aria-label="Switch Saved Subject"></select></span>
           <button type="button" class="acad-zen-icon-btn" id="acad-home-btn-search-toggle" title="Search topic, unit, or keyword" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
           <button type="button" class="acad-zen-icon-btn" id="acad-home-btn-more" title="Studio Tools (PDF, Upgrade, Delete)" aria-label="Studio Tools"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/><circle cx="5" cy="12" r="1.4"/></svg></button>
           <div class="acad-more-menu" id="acad-more-menu" role="menu">
+            <div class="acad-menu-subj-wrap is-single" id="acad-menu-subj-wrap">
+              <span class="acad-menu-subj-lbl">Switch Subject</span>
+              <select class="acad-select" id="acad-home-book-select" aria-label="Switch Saved Subject"></select>
+            </div>
             <button type="button" class="acad-btn" id="acad-home-btn-print" title="Export A4 PDF"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Export PDF</button>
             <button type="button" class="acad-btn upgrade" id="acad-home-btn-upgrade" title="Check &amp; merge only new syllabus/exam updates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Upgrade Unit Notes</button>
             <button type="button" class="acad-btn" id="acad-home-btn-blur" title="Blur MCQ answers for Active Recall" style="display:none;">👁️ Blur</button>
@@ -23404,6 +23449,25 @@ function getCurrentCompanion(batchIdx) {
   return LIVING_CREATURES[Math.abs(offset) % LIVING_CREATURES.length];
 }
 function applyVisualPrefs() {
+  let _masterTheme = window.__shastryaMasterTheme || null;
+  let _masterFs = Number(window.__shastryaMasterFs || 0);
+  try {
+    if (!_masterTheme) _masterTheme = (typeof safeGetStorage === 'function' ? safeGetStorage('shastrya_master_theme_v1') : null) || localStorage.getItem('shastrya_master_theme_v1');
+    if (!_masterFs) _masterFs = Number((typeof safeGetStorage === 'function' ? safeGetStorage('shastrya_master_fontsize_v1') : 0) || localStorage.getItem('shastrya_master_fontsize_v1'));
+  } catch (_) {}
+  if (_masterTheme && ['paper', 'sage', 'stage', 'night'].includes(_masterTheme)) {
+    appState.theme = _masterTheme;
+  }
+  if (_masterFs >= 14 && _masterFs <= 24) {
+    appState.fontSize = _masterFs;
+  }
+  let _masterSnd = window.__shastryaMasterSound ?? null;
+  try {
+    if (_masterSnd === null) _masterSnd = (typeof safeGetStorage === 'function' ? safeGetStorage('shastrya_master_sound_v1') : null) ?? localStorage.getItem('shastrya_master_sound_v1');
+  } catch (_) {}
+  if (_masterSnd === '1' || _masterSnd === '0') {
+    appState.soundOn = (_masterSnd === '1');
+  }
   document.body.classList.remove('theme-sage', 'theme-stage', 'theme-night');
   if (appState.theme === 'sage') document.body.classList.add('theme-sage');
   else if (appState.theme === 'stage') document.body.classList.add('theme-stage');
@@ -25534,12 +25598,12 @@ function bindEvents() {
 
   ['paper', 'sage', 'stage', 'night'].forEach(t => {
     document.getElementById('btn-theme-' + t).addEventListener('click', () => {
-      appState.theme = t; saveState(); applyVisualPrefs();
+      window.__shastryaMasterTheme = t; try { if (typeof safeSetStorage === 'function') safeSetStorage('shastrya_master_theme_v1', t); localStorage.setItem('shastrya_master_theme_v1', t); } catch (_) {} appState.theme = t; saveState(); applyVisualPrefs();
       if (typeof window.playMagicSfx === 'function') window.playMagicSfx('theme');
     });
   });
 
-  document.getElementById('btn-font-dec').addEventListener('click', () => { appState.fontSize = Math.max(14, appState.fontSize - 1); saveState(); applyVisualPrefs(); });
+  document.getElementById('btn-font-dec').addEventListener('click', () => { appState.fontSize = Math.max(14, appState.fontSize - 1); window.__shastryaMasterFs = appState.fontSize; try { if (typeof safeSetStorage === 'function') safeSetStorage('shastrya_master_fontsize_v1', String(appState.fontSize)); localStorage.setItem('shastrya_master_fontsize_v1', String(appState.fontSize)); } catch (_) {} saveState(); applyVisualPrefs(); });
   document.getElementById('btn-font-inc').addEventListener('click', () => { appState.fontSize = Math.min(23, appState.fontSize + 1); saveState(); applyVisualPrefs(); });
   document.getElementById('btn-toggle-recall').addEventListener('click', () => {
     appState.recallBlur = !appState.recallBlur; saveState(); renderAll(false);
@@ -25548,7 +25612,7 @@ function bindEvents() {
   document.getElementById('btn-toggle-cbt').addEventListener('click', toggleCBTMode);
   document.getElementById('btn-cbt-submit').addEventListener('click', submitCBTTest);
   document.getElementById('btn-toggle-autonext').addEventListener('click', () => { appState.autoNext = !appState.autoNext; saveState(); applyVisualPrefs(); });
-  document.getElementById('btn-toggle-sound').addEventListener('click', () => { appState.soundOn = !appState.soundOn; saveState(); applyVisualPrefs(); });
+  document.getElementById('btn-toggle-sound').addEventListener('click', () => { appState.soundOn = !appState.soundOn; window.__shastryaMasterSound = appState.soundOn ? '1' : '0'; try { if (typeof safeSetStorage === 'function') safeSetStorage('shastrya_master_sound_v1', window.__shastryaMasterSound); localStorage.setItem('shastrya_master_sound_v1', window.__shastryaMasterSound); } catch (_) {} saveState(); applyVisualPrefs(); });
   document.getElementById('btn-toggle-viewmode').addEventListener('click', () => {
     appState.viewMode = appState.viewMode === 'batch' ? 'all' : 'batch'; saveState(); renderAll(false);
   });
@@ -44842,6 +44906,15 @@ ${closingNote}
 
   function renderBookshelfSelect() {
     const vault = loadAcadVault();
+    const acadRoot = document.getElementById('titan-academic-home');
+    if (acadRoot) acadRoot.classList.toggle('is-acad-empty', !vault.length && !pendingScanDraft);
+    const subjWrap = document.getElementById('acad-menu-subj-wrap');
+    if (subjWrap) subjWrap.classList.toggle('is-single', vault.length <= 1);
+    if (!vault.length) {
+      const mm = document.getElementById('acad-more-menu');
+      if (mm) mm.classList.remove('open');
+      if (delConfirm) delConfirm.classList.remove('open');
+    }
     if (!bookSel) return;
     if (!vault.length) {
       bookSel.innerHTML = '<option value="">No saved semester subjects yet</option>';
@@ -47216,6 +47289,10 @@ STRICT RULES:
     activeBookId = vault.length ? vault[0].id : null;
     activeUnitIdx = 0;
     if (delConfirm) delConfirm.classList.remove('open');
+    const _mmClose = document.getElementById('acad-more-menu');
+    if (_mmClose) _mmClose.classList.remove('open');
+    const _sdClose = document.getElementById('acad-home-search-drawer');
+    if (_sdClose) _sdClose.classList.remove('open');
     renderActiveBook();
     if (typeof showToast === 'function') showToast('Deleted semester subject from Academic Vault.');
   });
