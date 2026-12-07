@@ -41521,11 +41521,12 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
 
     const CHUNK_SIZE = isAcadDeep ? 1 : 2;
-    const totalChunks = Math.max(1, Math.ceil(ctx.items.length / CHUNK_SIZE));
     const partialKey = MEM_PREFIX + 'script_partial_v14::' + ctx.memKey;
     let allRawTurns = [];
     let prevTail = [];
     let startChunk = 0;
+    let workingItems = ctx.items;
+    let unitMemoryLedger = [];
     if (forceFresh) {
       try {
         if (typeof safeRemoveStorage === 'function') safeRemoveStorage(partialKey);
@@ -41536,14 +41537,102 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         const rawPart = (typeof safeGetStorage === 'function') ? safeGetStorage(partialKey) : localStorage.getItem(partialKey);
         if (rawPart) {
           const pp = JSON.parse(rawPart);
-          if (pp && pp.fingerprint === ctx.fingerprint && pp.totalChunks === totalChunks && Array.isArray(pp.turns) && pp.turns.length && typeof pp.nextChunk === 'number' && pp.nextChunk > 0 && pp.nextChunk < totalChunks) {
+          const restoredItems = (Array.isArray(pp && pp.storyItems) && pp.storyItems.length) ? pp.storyItems : ctx.items;
+          const expectedTotal = Math.max(1, Math.ceil(restoredItems.length / CHUNK_SIZE));
+          if (pp && pp.fingerprint === ctx.fingerprint && pp.totalChunks === expectedTotal && Array.isArray(pp.turns) && pp.turns.length && typeof pp.nextChunk === 'number' && pp.nextChunk > 0 && pp.nextChunk < expectedTotal) {
+            workingItems = restoredItems;
             allRawTurns = pp.turns;
-            prevTail = allRawTurns.slice(-2);
+            prevTail = allRawTurns.slice(-3);
             startChunk = pp.nextChunk;
+            if (Array.isArray(pp.unitMemoryLedger)) unitMemoryLedger = pp.unitMemoryLedger.slice(0, 48);
           }
         }
       } catch (_) {}
     }
+
+    // STAGE 0 (ACADEMIC UNIFIED STORY-DIRECTOR): Inspect ALL unit questions & MCQs holistically,
+    // deduplicate overlapping concepts across Q1..QN, reorder into ONE seamless zero-to-mastery documentary arc!
+    if (isAcadDeep && startChunk === 0 && ctx.items.length >= 4) {
+      try {
+        if (connectingMsg) connectingMsg.textContent = 'Designing Unified Unit Story Arc...';
+        const tk0 = document.getElementById('pm-loader-ticker');
+        if (tk0) tk0.textContent = 'Organizing full unit into one seamless narrative';
+        const targetMinScenes = Math.max(8, Math.min(ctx.items.length, Math.round(ctx.items.length * 0.78)));
+        const targetMaxScenes = Math.max(targetMinScenes + 2, ctx.items.length);
+        const qCountSafe = Math.max(1, Number(ctx.questionCount) || 5);
+        const unitDigest = ctx.items.map((it, i) => {
+          const ttl = sanitizeForSpokenContext(it.sectionTitle || it.parentQuestion || it.qText || it.topic || '').slice(0, 95);
+          const bodySnip = sanitizeForSpokenContext(it.exp || it.ans || '').slice(0, 260);
+          const kwSnip = sanitizeForSpokenContext(it.enHint || '').slice(0, 90);
+          return `[#${i} | Q${it.qNum || qCountSafe} | ${it.role || 'deep'}] ${ttl}${kwSnip ? ' | Terms: ' + kwSnip : ''}${bodySnip ? ' | Core: ' + bodySnip : ''}`;
+        }).join('\n');
+        const directorSys = `You are India's greatest Educational Documentary Story-Architect.
+You are given ALL raw notes and MCQs of an ENTIRE University Unit (${qCountSafe} overlapping long-answer questions + MCQs).
+Your mission: Merge, deduplicate, and re-sequence the ENTIRE unit into ONE unified, chronological, cause-and-effect "Zero-to-Mastery" audio documentary storyboard so even a complete beginner listening for the first time experiences a hypnotic movie-like flow — NEVER ${qCountSafe} separate Q&A essays glued together!
+
+NON-NEGOTIABLE RULES:
+1. ZERO CONTENT LOSS & ZERO SHRINKING: Plan between ${targetMinScenes} and ${targetMaxScenes} rich scenes covering 100% of all unique thinkers, years, books, laws, formulas, mechanisms, and MCQs from [#0..#${ctx.items.length - 1}]. Every input index MUST appear in at least one scene's "src" array.
+2. DEDUPLICATE OVERLAPS ACROSS QUESTIONS: If Q1, Q2, and Q3 all mention the same event/concept (e.g., French Revolution, Enlightenment, Auguste Comte), teach its full origin ONCE in the earliest logical scene ("teachFresh"), and in later scenes put it ONLY in "callbackOnly" so the hosts never restart it from zero!
+3. CAUSAL STORY ORDER + CREATIVE BRIDGES: Arrange scenes from foundational real-world spark -> historical/conceptual roots -> core thinkers/mechanisms -> deeper contrasts -> synthesis & fine facts. If a beginner needs a crisp missing background link between two syllabus ideas, invent a clean, accurate bridge in "bridgeHook".
+4. CLEAN STORY TITLES: Never use "Question 1", "भूमिका", "निष्कर्ष", "Exam Tip", or guidebook labels in "sceneTitle".
+5. MAP "partNo" sequentially from 1 to ${qCountSafe} across the arc so progress moves smoothly from Part 1 to Part ${qCountSafe}.
+
+Return ONLY strict JSON:
+{"scenes":[{"partNo":1,"sceneTitle":"short natural story title","role":"origin_story|deep_dive|turning_point|synthesis_vault","src":[0],"teachFresh":"exact NEW facts, thinkers, years, formulas, terms to unfold deeply here","callbackOnly":"already-taught ideas to reference in 1 line only (empty string if none)","bridgeHook":"how this scene connects naturally from previous scene + fresh everyday Indian curiosity angle"}]}`;
+        const planRaw = await window.__titanBatchApi.callText(
+          [{ text: `Unit: ${sanitizeForSpokenContext(ctx.chapterTitle)}\nTotal Raw Blocks: ${ctx.items.length}\n\n${unitDigest}` }],
+          directorSys, [],
+          { temperature: 0.35, maxOutputTokens: 16384, thinkingLevel: 'high', jsonMode: true }
+        );
+        if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return [];
+        let planObj = null;
+        try {
+          const cleanedJson = String(planRaw || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+          const fBrace = cleanedJson.indexOf('{');
+          const lBrace = cleanedJson.lastIndexOf('}');
+          planObj = JSON.parse(fBrace >= 0 && lBrace > fBrace ? cleanedJson.slice(fBrace, lBrace + 1) : cleanedJson);
+        } catch (_) { planObj = null; }
+        const rawScenes = (planObj && Array.isArray(planObj.scenes)) ? planObj.scenes : [];
+        if (rawScenes.length >= Math.max(4, Math.floor(ctx.items.length * 0.45))) {
+          const coveredSet = new Set();
+          const builtPlan = rawScenes.map((sc, sIdx) => {
+            const srcArr = (Array.isArray(sc.src) ? sc.src : [sIdx])
+              .map(x => Number(x))
+              .filter(x => Number.isInteger(x) && x >= 0 && x < ctx.items.length);
+            const primaryIdx = srcArr.length ? srcArr[0] : Math.min(ctx.items.length - 1, sIdx);
+            srcArr.forEach(x => coveredSet.add(x));
+            const mergedExp = srcArr.map(x => ctx.items[x] && ctx.items[x].exp).filter(Boolean).join('\n\n').slice(0, 3400);
+            const mergedAns = srcArr.map(x => ctx.items[x] && ctx.items[x].ans).filter(Boolean).join(' | ').slice(0, 900);
+            const mergedEnHint = Array.from(new Set(srcArr.map(x => ctx.items[x] && ctx.items[x].enHint).filter(Boolean))).join(', ').slice(0, 320);
+            const mergedTrap = srcArr.map(x => ctx.items[x] && ctx.items[x].trap).filter(Boolean)[0] || '';
+            const mergedHook = srcArr.map(x => ctx.items[x] && ctx.items[x].hook).filter(Boolean)[0] || '';
+            const baseIt = ctx.items[primaryIdx] || ctx.items[0];
+            return Object.assign({}, baseIt, {
+              idx: primaryIdx,
+              qNum: Math.max(1, Math.min(qCountSafe, Number(sc.partNo) || baseIt.qNum || 1)),
+              role: String(sc.role || baseIt.role || 'deep_dive'),
+              sectionTitle: String(sc.sceneTitle || baseIt.sectionTitle || baseIt.topic || '').slice(0, 90),
+              exp: mergedExp || baseIt.exp || '',
+              ans: mergedAns || baseIt.ans || '',
+              enHint: mergedEnHint || baseIt.enHint || '',
+              trap: mergedTrap || baseIt.trap || '',
+              hook: mergedHook || baseIt.hook || '',
+              teachFresh: String(sc.teachFresh || '').slice(0, 900),
+              callbackOnly: String(sc.callbackOnly || '').slice(0, 420),
+              bridgeHook: String(sc.bridgeHook || '').slice(0, 420),
+              isUnifiedScene: true
+            });
+          });
+          // Safety net: append any source item omitted by the architect so 0% syllabus is ever lost
+          for (let i = 0; i < ctx.items.length; i++) {
+            if (!coveredSet.has(i)) builtPlan.push(ctx.items[i]);
+          }
+          workingItems = builtPlan;
+        }
+      } catch (_) {}
+    }
+
+    const totalChunks = Math.max(1, Math.ceil(workingItems.length / CHUNK_SIZE));
 
     const scriptSysPrompt = `तुम भारत के सबसे सहज, जीवंत और हिप्नोटिक हिंदी स्टोरीटेलर पॉडकास्ट लेखक हो — जिसकी भाषा इतनी सीधी, आत्मीय और ज़मीनी है कि जिसने कभी कोई किताब न खोली हो, वह भी पहली बार सुनते ही पूरी तस्वीर अपने दिमाग में देखने लगे।
 
@@ -41588,7 +41677,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
   - सोना बिल्कुल पहली बार सुनने वाले आम छात्र की जगह खड़े होकर वह असली मासूम या चतुर सवाल पूछे जो हर श्रोता के मन में उठता है, और गुरु बिना किताबी रौब के रोज़मर्रा की देसी तस्वीर से उसे तुरंत पानी की तरह साफ़ करे।
   - जब कोई नया नाम, सन्, जगह या Exam Term पहली बार आए, तो सोना स्वाभाविक हैरानी या दिलचस्पी से उसे एक बार दोहराकर प्रतिक्रिया दे सकती है (जैसे "अच्छा, मुज़फ़्फ़रपुर? या 1789?") ताकि सुनने वाले के दिमाग़ में शब्द पक्का छप जाए — लेकिन कभी किसी पुराने कॉन्सेप्ट को बीच में फिर से शून्य से मत पढ़ाना!
 - 🚫 शून्य किताबी वाचन और शून्य एग्जामिनर मेटा-बयान (सबसे सख़्त बैन!):
-  - तुम कोई टेक्स्ट-रीडर नहीं हो! कभी भी "प्रश्न 1 / Question 2 / सवाल 3", "भूमिका", "निष्कर्ष", "हेडिंग", "10 सेकंड मेमोरी हुक", "एग्जामिनर पूरे 10 अंक देता है", "कॉपी में ज़रूर लिखें", "अंडरलाइन करें", या "उत्तर लिखते समय" जैसे किताबी/क्लासरूम शब्द मुँह से मत निकालो!
+  - तुम कोई टेक्स्ट-रीडर या गाइडबुक नहीं हो! कभी भी "प्रश्न 1 / Question 2 / सवाल 3", "भूमिका", "निष्कर्ष", "हेडिंग", "10 सेकंड मेमोरी हुक", "एग्जामिनर पूरे 10 अंक देता है", "एग्जाम में ऐसे लिखना", "यह रट लो", "कॉपी में ज़रूर लिखें", "अंडरलाइन करें", या "उत्तर लिखते समय" जैसे किताबी/क्लासरूम शब्द मुँह से मत निकालो!
+  - पूरी यूनिट को एक ही अखंड, साँस थाम लेने वाली डॉक्यूमेंट्री कहानी की तरह बुनो — अगर दो अवधारणाओं के बीच कोई बैकग्राउंड कड़ी गायब लगे, तो अपनी समझ से 1–2 वाक्यों का सटीक और सहज पुल खुद जोड़ो ताकि पहली बार सुनने वाले के दिमाग़ में पूरी फ़िल्म साफ़ चले।
   - नोट्स में अगर ऐसी कोई लाइन हो भी, तो उसे चुपचाप अनदेखा करो और सिर्फ़ असली ज्ञान, कहानी, विचारकों और उदाहरणों को मक्खन जैसी दोस्ताना बातचीत में घोलकर बोलो — 100% असली गुरु और सोना की हिप्नोटिक महफ़िल!`) : scriptSysPrompt;
 
     if (partChipsEl) {
@@ -41607,12 +41697,11 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       partChipsEl.classList.remove('hidden');
     }
 
-    const coveredConcepts = [];
     if (isAcadDeep && typeof acquireDownloadWakeLock === 'function') acquireDownloadWakeLock();
     try {
     for (let ch = startChunk; ch < totalChunks; ch++) {
       if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return [];
-      const slice = ctx.items.slice(ch * CHUNK_SIZE, (ch + 1) * CHUNK_SIZE);
+      const slice = workingItems.slice(ch * CHUNK_SIZE, (ch + 1) * CHUNK_SIZE);
       setLoaderStep(1);
       pmLoaderPct = Math.min(76, 30 + Math.round(((ch + 0.3) / totalChunks) * 44));
       paintLoaderMeter();
@@ -41662,23 +41751,28 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const itemsBlock = slice.map(it => {
         if (isAcadDeep) {
           const roleLabels = {
-            foundation: 'भाग प्रकार: foundation (बड़ी तस्वीर + देसी उदाहरण से पूरे प्रश्न की मजबूत नींव रखो)',
-            heading_deep_dive: 'भाग प्रकार: heading_deep_dive (केवल इसी हेडिंग के हर विचारक, सन्, तर्क और पहलू को गहराई से खोलो — पिछली बात दोहराओ मत, सिर्फ़ कड़ी जोड़ो)',
-            blueprint_and_bridge: 'भाग प्रकार: blueprint_and_bridge (एग्जाम कॉपी ब्लूप्रिंट + जुड़े हुए बारीक़ तथ्य कॉलबैक से + मेमोरी हुक)',
-            objective_booster: 'भाग प्रकार: objective_booster (पहले पढ़ी गई यूनिट की कहानी से जोड़कर इन बारीक़ सन्, किताबों और विचारकों को मज़ेदार अंदाज़ में पक्का करो)'
+            origin_story: 'सीन प्रकार: origin_story (बिल्कुल नए सुनने वाले के लिए ताज़ा देसी तस्वीर से पूरी कहानी की जड़ और चिंगारी जगाओ)',
+            deep_dive: 'सीन प्रकार: deep_dive (इस सीन के हर नए विचारक, सन्, तर्क और पहलू को बिना भागे गहराई और मिठास से खोलो)',
+            turning_point: 'सीन प्रकार: turning_point (पिछली कड़ी से बड़ा मोड़ जोड़ते हुए नए विचार और तुलना को दिमाग़ में छाप दो)',
+            synthesis_vault: 'सीन प्रकार: synthesis_vault (पूरी कहानी के बचे बारीक़ तथ्यों, किताबों, सन् और विचारकों को मज़ेदार बातचीत में पक्का करो)',
+            foundation: 'सीन प्रकार: foundation (बड़ी तस्वीर + देसी उदाहरण से मजबूत नींव रखो)',
+            heading_deep_dive: 'सीन प्रकार: heading_deep_dive (केवल इसी हिस्से के हर विचारक, सन्, तर्क और पहलू को गहराई से खोलो)',
+            blueprint_and_bridge: 'सीन प्रकार: blueprint_and_bridge (जुड़े बारीक़ तथ्यों को कॉलबैक से जोड़ो और अगली कड़ी से मक्खन की तरह जोड़ दो)',
+            objective_booster: 'सीन प्रकार: objective_booster (पहले की कहानी से जोड़कर इन बारीक़ सन्, किताबों और विचारकों को मज़ेदार अंदाज़ में पक्का करो)'
           };
           return [
             `c=${it.idx}`,
-            it.role && roleLabels[it.role] ? roleLabels[it.role] : '',
-            `यूनिट/अध्याय: ${sanitizeForSpokenContext(it.topic)}`,
-            it.parentQuestion ? `मुख्य प्रश्न संदर्भ: ${sanitizeForSpokenContext(it.parentQuestion)}` : '',
-            it.sectionTitle ? `वर्तमान उप-खंड: ${sanitizeForSpokenContext(it.sectionTitle)}` : '',
-            it.enHint ? `महत्वपूर्ण अंग्रेज़ी Exam Keywords (स्वाभाविक पिरोओ): ${it.enHint}` : '',
+            it.role && roleLabels[it.role] ? roleLabels[it.role] : 'सीन प्रकार: गहरा अकादमिक विस्तार',
+            it.sectionTitle ? `इस सीन की कहानी: ${sanitizeForSpokenContext(it.sectionTitle)}` : `विषय संदर्भ: ${sanitizeForSpokenContext(it.topic)}`,
+            it.bridgeHook ? `स्टोरी-ब्रिज व ज़रूरी बैकग्राउंड कड़ी (अगर नया सुनने वाला अटक सकता है तो सहज भूमिका जोड़ो): ${sanitizeForSpokenContext(it.bridgeHook)}` : '',
+            it.teachFresh ? `इस सीन में जो नया और गहरा खोलना है (100% कवर करो): ${sanitizeForSpokenContext(it.teachFresh)}` : '',
+            it.callbackOnly ? `⚠️ पहले समझाया जा चुका (सिर्फ़ 1 लाइन का स्वाभाविक कॉलबैक दो — दोबारा शून्य से कभी मत पढ़ाना!): ${sanitizeForSpokenContext(it.callbackOnly)}` : '',
+            it.enHint ? `ज़रूरी अंग्रेज़ी टर्म्स (कहानी के प्रवाह में स्वाभाविक बोलो): ${it.enHint}` : '',
             it.ans ? `मूल संदर्भ: ${sanitizeForSpokenContext(it.ans)}` : '',
-            it.exp ? `इस उप-खंड की संपूर्ण सामग्री (एक भी विचारक, सन्, तुलना या तथ्य मत छोड़ना):\n${String(it.exp).split('\n').map(l => sanitizeForSpokenContext(l)).filter(Boolean).join('\n')}` : '',
-            it.trap ? `असली रोज़मर्रा का भारतीय उदाहरण: ${sanitizeForSpokenContext(it.trap)}` : '',
-            it.hook ? `एग्जाम टिप / मेमोरी हुक: ${sanitizeForSpokenContext(it.hook)}` : '',
-            it.conclusion ? `निष्कर्ष: ${sanitizeForSpokenContext(it.conclusion)}` : ''
+            it.exp ? `विस्तृत स्रोत सामग्री (केवल नया ज्ञान कहानी में घोलो, गाइडबुक या रटने की बात मत बोलो):\n${String(it.exp).split('\n').map(l => sanitizeForSpokenContext(l)).filter(Boolean).join('\n')}` : '',
+            it.trap ? `ताज़ा देसी उदाहरण का बीज: ${sanitizeForSpokenContext(it.trap)}` : '',
+            it.hook ? `याद रखने का स्वाभाविक सूत्र (बिना "मेमोरी हुक" या "रट लो" बोले कहानी में घोलो): ${sanitizeForSpokenContext(it.hook)}` : '',
+            it.conclusion ? `कहानी का सार: ${sanitizeForSpokenContext(it.conclusion)}` : ''
           ].filter(Boolean).join('\n');
         }
         const bits = [
@@ -41694,10 +41788,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         return bits.join(' | ');
       }).join('\n');
 
-      const nextSliceItem = (ch < totalChunks - 1) ? ctx.items[(ch + 1) * CHUNK_SIZE] : null;
-      const nextBridgeHint = nextSliceItem ? sanitizeForSpokenContext(isAcadDeep ? (nextSliceItem.qText || nextSliceItem.topic || '') : (nextSliceItem.topic || '')).slice(0, 85) : '';
-      const coveredLine = (coveredConcepts.length > 0)
-        ? `\nपहले समझाए जा चुके हिस्से (इन्हें फिर से शून्य से मत पढ़ाना — ज़रूरत हो तो केवल 1 लाइन का स्वाभाविक कॉलबैक देकर सीधे नए पहलू पर आगे बढ़ो): ${coveredConcepts.slice(-8).join(' | ')}`
+      const nextSliceItem = (ch < totalChunks - 1) ? workingItems[(ch + 1) * CHUNK_SIZE] : null;
+      const nextBridgeHint = nextSliceItem ? sanitizeForSpokenContext(isAcadDeep ? (nextSliceItem.sectionTitle || nextSliceItem.qText || nextSliceItem.topic || '') : (nextSliceItem.topic || '')).slice(0, 85) : '';
+      const coveredLine = (unitMemoryLedger.length > 0)
+        ? `\nपूरे यूनिट की अब तक की यात्रा (Full-Unit Memory Ledger — ये सभी हिस्से Scene 1 से अब तक पूरी तरह समझाए जा चुके हैं; इनमें से किसी को भी दोबारा शून्य से मत पढ़ाना और न ही पुरानी मिसाल दोहराना — ज़रूरत हो तो केवल 1 लाइन का स्वाभाविक कॉलबैक देकर सीधे नए पहलू पर आगे बढ़ो):\n- ${unitMemoryLedger.join('\n- ')}`
         : '';
       const continuityNote = ch === 0
         ? 'यह एपिसोड की शुरुआत है — बिना किसी "स्वागत है" या भूमिका के सीधे एक दिलचस्प रोज़मर्रा के सवाल या तस्वीर से Cold-Open करो!'
@@ -41805,12 +41899,25 @@ ${closingNote}
       allRawTurns = dedupeRepeatedTurnsAndSentences(allRawTurns.concat(cleanChunk));
       prevTail = allRawTurns.slice(-3);
       try {
-        const covLbl = sanitizeForSpokenContext((slice[0] && (slice[0].sectionTitle || slice[0].qText || slice[0].topic)) || '').slice(0, 52);
-        if (covLbl && !coveredConcepts.includes(covLbl)) coveredConcepts.push(covLbl);
+        const it0 = slice[0] || {};
+        const covLbl = sanitizeForSpokenContext(it0.sectionTitle || it0.parentQuestion || it0.qText || it0.topic || '').slice(0, 56);
+        const kwTag = sanitizeForSpokenContext(it0.enHint || '').slice(0, 48);
+        const memEntry = kwTag ? `${covLbl} (${kwTag})` : covLbl;
+        if (memEntry && !unitMemoryLedger.includes(memEntry)) {
+          unitMemoryLedger.push(memEntry);
+          if (unitMemoryLedger.length > 36) unitMemoryLedger.shift();
+        }
       } catch (_) {}
-      // Save incremental per-part checkpoint so progress is NEVER lost even on refresh/network drop!
+      // Save incremental per-part checkpoint (including Unified Storyboard & Full-Unit Memory Ledger!)
       try {
-        const ckpt = JSON.stringify({ fingerprint: ctx.fingerprint, totalChunks, nextChunk: ch + 1, turns: allRawTurns });
+        const ckpt = JSON.stringify({
+          fingerprint: ctx.fingerprint,
+          totalChunks,
+          nextChunk: ch + 1,
+          turns: allRawTurns,
+          unitMemoryLedger,
+          storyItems: (isAcadDeep && workingItems !== ctx.items) ? workingItems : undefined
+        });
         if (typeof safeSetStorage === 'function') safeSetStorage(partialKey, ckpt);
         else localStorage.setItem(partialKey, ckpt);
       } catch (_) {}
@@ -48167,7 +48274,7 @@ ${docStyles}
 
       const memKey = 'acad_' + (String(book.id || cleanSubj) + '_' + chosen.map(u => u.unitNo).join('_'))
         .toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
-      const fp = `deep_v4::${memKey}::${items.length}::${totalLongQuestions}q_${totalMcqsIncluded}m::${items.map(x => x.id).join('|').slice(0, 72)}`;
+      const fp = `deep_v5::${memKey}::${items.length}::${totalLongQuestions}q_${totalMcqsIncluded}m::${items.map(x => x.id).join('|').slice(0, 72)}`;
       const acadCtx = {
         memKey,
         fingerprint: fp,
