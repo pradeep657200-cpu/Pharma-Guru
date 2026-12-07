@@ -15383,6 +15383,42 @@ body.theme-night .acad-vm-badge {
   color: #DDD6FE;
 }
 </style>
+<style id="obj-mcq-antispoiler-styles">
+/* === OBJECTIVE MCQ ANTI-SPOILER LOCK === */
+.acad-mcq-ans {
+  display: none !important;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  cursor: default !important;
+}
+.acad-mcq-ans.revealed {
+  display: inline-flex !important;
+  animation: acadAnsReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes acadAnsReveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.acad-obj-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--t-acad-bd, rgba(124, 58, 237, 0.28));
+  background: var(--t-acad-bg, rgba(124, 58, 237, 0.12));
+  color: var(--t-acad-ink, #7C3AED);
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+body.theme-night .acad-obj-reset-btn {
+  color: #DDD6FE;
+  background: rgba(139, 92, 246, 0.20);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+</style>
 </head>
 <body data-universe="mcq">
 <div id="top-progress-bar"></div>
@@ -43690,23 +43726,34 @@ ${closingNote}
       }
     } else if (mcqs.length) {
       outHtml += `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-        <div style="font-size:0.88rem;font-weight:800;color:var(--ok-ink);">🎯 All Possible Objective MCQs (Unit ${curUnit.unitNo || (activeUnitIdx + 1)} · ${mcqs.length} Qs)</div>
-        <span id="acad-obj-score-pill" class="acad-marks-pill" style="font-size:0.74rem;">Score: 0/${mcqs.length}</span>
+        <div style="font-size:0.88rem;font-weight:800;color:var(--ok-ink);">🎯 Objective Practice MCQs (Unit ${curUnit.unitNo || (activeUnitIdx + 1)} · ${mcqs.length} Qs)</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span id="acad-obj-score-pill" class="acad-marks-pill" style="font-size:0.74rem;">Score: 0/${mcqs.length}</span>
+          <button type="button" id="acad-obj-reset-btn" class="acad-obj-reset-btn" title="Shuffle & Retry Quiz">↻ Retry</button>
+        </div>
       </div><div class="acad-mcq-grid">`;
       mcqs.forEach((m, idx) => {
-        const ansIdx = typeof m.ansIdx === 'number'
+        const origAnsIdx = typeof m.ansIdx === 'number'
           ? m.ansIdx
           : Math.max(0, (m.opts || []).findIndex(o => String(o).trim().toLowerCase() === String(m.ans || '').trim().toLowerCase()));
-        const opts = (m.opts || []).map((o, oi) =>
-          `<button type="button" class="acad-mcq-opt-btn" data-omcq="${idx}" data-oi="${oi}" data-ans="${ansIdx}"><span class="acad-opt-badge">${String.fromCharCode(65 + oi)}</span><span>${esc(o)}</span></button>`
+        const rawList = Array.isArray(m.opts) ? m.opts.map(o => sanitizeAcademicIndic(o)) : [];
+        // Live Fisher-Yates shuffle on render so even older saved books randomize A/B/C/D!
+        const tagged = rawList.map((txt, oi) => ({ txt, ok: oi === origAnsIdx }));
+        for (let si = tagged.length - 1; si > 0; si--) {
+          const sj = Math.floor(Math.random() * (si + 1));
+          const tmp = tagged[si]; tagged[si] = tagged[sj]; tagged[sj] = tmp;
+        }
+        const ansIdx = Math.max(0, tagged.findIndex(x => x.ok));
+        const opts = tagged.map((item, oi) =>
+          `<button type="button" class="acad-mcq-opt-btn" data-omcq="${idx}" data-oi="${oi}" data-ans="${ansIdx}"><span class="acad-opt-badge">${String.fromCharCode(65 + oi)}</span><span>${esc(item.txt)}</span></button>`
         ).join('');
-        const ansText = m.ans || ((m.opts && m.opts[ansIdx]) ? m.opts[ansIdx] : '');
+        const ansText = (tagged[ansIdx] && tagged[ansIdx].txt) ? tagged[ansIdx].txt : sanitizeAcademicIndic(m.ans || '');
         outHtml += `
           <div class="acad-mcq-card" data-omcq-card="${idx}">
             ${m.sourceQ ? `<span class="acad-mcq-src-tag">From ${esc(m.sourceQ)}</span>` : ''}
             <div class="acad-mcq-q">${idx + 1}. ${esc(m.q)} ${m.isNewUpgrade ? '<span class="titan-new-badge">✨ NEW</span>' : ''}</div>
             ${opts ? `<div class="acad-mcq-opts">${opts}</div>` : ''}
-            <span class="acad-mcq-ans" onclick="this.classList.toggle('revealed')">✓ ${esc(ansText)}${m.note ? ' — ' + esc(m.note) : ''}</span>
+            <span class="acad-mcq-ans">✓ ${esc(ansText)}${m.note ? ' — ' + esc(sanitizeAcademicIndic(m.note)) : ''}</span>
           </div>`;
       });
       outHtml += `</div>`;
@@ -43741,6 +43788,8 @@ ${closingNote}
     });
 
     // Interactive Competitive-Grade Objective MCQs tab with Sound + Haptics + Live Score!
+    const resetObjBtn = bodyEl.querySelector('#acad-obj-reset-btn');
+    if (resetObjBtn) resetObjBtn.addEventListener('click', () => renderActiveBook());
     let objRightCount = 0;
     const objDoneSet = new Set();
     bodyEl.querySelectorAll('.acad-mcq-opt-btn').forEach(btn => {
