@@ -36883,7 +36883,7 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
           </button>
           <button type="button" class="pm-direct-dl-btn" id="pm-btn-direct-dl-ready" title="Render entire episode and download full 24kHz WAV without playing">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span id="pm-direct-dl-ready-lbl">Direct Full WAV Download</span>
+            <span id="pm-direct-dl-ready-lbl">Save Offline Audio</span>
           </button>
           <div class="pm-direct-dl-panel hidden" id="pm-direct-dl-panel" aria-live="polite">
             <div class="pm-direct-dl-top">
@@ -39464,6 +39464,7 @@ Return STRICT JSON only.`;
     isMinimized = true;
     modal.classList.remove('open');
     document.body.style.overflow = '';
+    if (activeBgDlJob) syncDirectDlUi(activeBgDlJob);
     if (miniPillEl) {
       miniPillEl.classList.add('open');
       wakeMiniPillFromGhost();
@@ -40318,39 +40319,65 @@ Return STRICT JSON only.`;
     const pct = totalCount > 0 ? Math.min(100, Math.round((doneCount / totalCount) * 100)) : 0;
     const isSameEp = active && activeCtx && activeCtx.memKey && (activeCtx.memKey === job.epKey);
 
-    if (bgPill) bgPill.classList.toggle('hidden', !active);
+    const modalOpen = !!(modal && modal.classList.contains('open') && !isMinimized);
+    const readyScreenVisible = modalOpen && !!(readyWrap && !readyWrap.classList.contains('hidden'));
+    const hideRedundantTopPill = !active || (isSameEp && readyScreenVisible);
+
+    if (bgPill) bgPill.classList.toggle('hidden', hideRedundantTopPill);
     if (bgTitle && active) bgTitle.textContent = `⬇ ${job.title}`;
-    if (bgCount && active) bgCount.textContent = `${doneCount}/${totalCount} · ${pct}%`;
+    if (bgCount && active) bgCount.textContent = `${pct}%`;
     if (bgFill) bgFill.style.width = `${Math.max(4, pct)}%`;
 
     if (btnDirectDlReady) btnDirectDlReady.classList.toggle('is-busy', isSameEp);
     if (directDlReadyLbl) {
-      directDlReadyLbl.textContent = isSameEp ? `Downloading in Background (${doneCount}/${totalCount})...` : 'Direct Full WAV Download';
+      directDlReadyLbl.textContent = isSameEp ? `Saving Offline · ${pct}%` : 'Save Offline Audio';
     }
     if (directDlPanel) directDlPanel.classList.toggle('hidden', !isSameEp);
-    if (directDlStatus && isSameEp) directDlStatus.textContent = `Rendering Part ${Math.min(totalCount, doneCount + 1)} of ${totalCount}`;
+    if (directDlStatus && isSameEp) {
+      directDlStatus.textContent = pct >= 98 ? 'Finalizing Audio File' : 'Preparing Offline Audio';
+    }
     if (directDlPct && isSameEp) directDlPct.textContent = `${pct}%`;
     if (directDlFill && isSameEp) directDlFill.style.width = `${Math.max(4, pct)}%`;
     if (directDlSub && isSameEp && subText) directDlSub.textContent = subText;
     if (btnDirectDlLive) btnDirectDlLive.classList.toggle('is-busy', isSameEp);
     if (directDlLiveLbl) {
-      directDlLiveLbl.textContent = isSameEp ? `${doneCount}/${totalCount} · Bg` : 'Full WAV';
+      directDlLiveLbl.textContent = isSameEp ? `Saving ${pct}%` : 'Save Audio';
     }
   }
+
+  let dlWakeLockSentinel = null;
+  async function acquireDownloadWakeLock() {
+    try {
+      if (navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
+        dlWakeLockSentinel = await navigator.wakeLock.request('screen');
+      }
+    } catch (_) { dlWakeLockSentinel = null; }
+  }
+  function releaseDownloadWakeLock() {
+    try {
+      if (dlWakeLockSentinel) { dlWakeLockSentinel.release(); dlWakeLockSentinel = null; }
+    } catch (_) { dlWakeLockSentinel = null; }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && activeBgDlJob && !activeBgDlJob.cancelled) {
+      acquireDownloadWakeLock();
+    }
+  });
 
   function cancelActiveBgDownload() {
     if (!activeBgDlJob) return;
     activeBgDlJob.cancelled = true;
-    if (typeof showToast === 'function') showToast(`Stopping "${activeBgDlJob.title}" — saving completed parts...`);
+    if (typeof showToast === 'function') showToast(`Paused "${activeBgDlJob.title}" — your progress is safely saved.`);
   }
 
   async function renderAndDownloadFullEpisodeWav() {
     if (activeBgDlJob) {
       const sameEp = activeCtx && activeCtx.memKey && activeCtx.memKey === activeBgDlJob.epKey;
+      const pPct = activeBgDlJob.total > 0 ? Math.round((activeBgDlJob.done / activeBgDlJob.total) * 100) : 0;
       if (sameEp) {
-        if (typeof showToast === 'function') showToast(`Already downloading in background (${activeBgDlJob.done}/${activeBgDlJob.total}) — you can minimize or play another episode!`);
+        if (typeof showToast === 'function') showToast(`Saving offline (${pPct}%) — tap Play Episode anytime while it saves!`);
       } else {
-        if (typeof showToast === 'function') showToast(`"${activeBgDlJob.title}" is downloading in background (${activeBgDlJob.done}/${activeBgDlJob.total}). Tap ✕ on top bar to cancel it first.`);
+        if (typeof showToast === 'function') showToast(`"${activeBgDlJob.title}" is saving (${pPct}%). Cancel it first to start another.`);
       }
       return;
     }
@@ -40375,13 +40402,14 @@ Return STRICT JSON only.`;
       cancelled: false
     };
     activeBgDlJob = job;
-    syncDirectDlUi(job, 'Background download started — you can play another episode!');
+    syncDirectDlUi(job, 'Keep this screen open · Tap Play anytime');
     if (typeof showToast === 'function') {
-      showToast(`Background WAV download started (${job.total} parts) — feel free to minimize or play another episode!`);
+      showToast('Saving full audio for offline listening — you can also hit Play right now!');
     }
 
     const orderedPcm16 = [];
     let quotaStopped = false;
+    await acquireDownloadWakeLock();
     try {
       const vaultByIdx = new Map();
       if (job.epKey) {
@@ -40393,18 +40421,18 @@ Return STRICT JSON only.`;
         if (job.cancelled) break;
         const item = segSnapshot[i];
         const hasCached = !!(item.memBuf || vaultByIdx.has(i));
-        syncDirectDlUi(job, hasCached ? `Part ${i + 1} loaded from Saved Audio` : `Rendering Part ${i + 1}/${job.total} in background...`);
+        syncDirectDlUi(job, hasCached ? 'Resuming from saved progress...' : 'Keep this screen open · Tap Play anytime');
 
         if (item.memBuf) {
           orderedPcm16.push(resampleAudioBufferTo24kInt16(item.memBuf));
           job.done = i + 1;
-          syncDirectDlUi(job, `Part ${i + 1}/${job.total} ready`);
+          syncDirectDlUi(job, 'Keep this screen open · Tap Play anytime');
           continue;
         }
         if (vaultByIdx.has(i)) {
           orderedPcm16.push(vaultByIdx.get(i));
           job.done = i + 1;
-          syncDirectDlUi(job, `Part ${i + 1}/${job.total} ready from Vault`);
+          syncDirectDlUi(job, 'Resuming from saved progress...');
           continue;
         }
 
@@ -40429,7 +40457,7 @@ Return STRICT JSON only.`;
             }
             if (attempt < 2 && !job.cancelled) {
               const waitMs = (err && err.isRateLimit) ? (4500 * (attempt + 1)) : 1800;
-              syncDirectDlUi(job, `Waiting ${Math.round(waitMs / 1000)}s (API key rotation)...`);
+              syncDirectDlUi(job, 'Taking a brief breather...');
               await new Promise(r => setTimeout(r, waitMs));
             }
           }
@@ -40437,7 +40465,7 @@ Return STRICT JSON only.`;
         if (buf) {
           orderedPcm16.push(resampleAudioBufferTo24kInt16(buf));
           job.done = i + 1;
-          syncDirectDlUi(job, `Saved Part ${i + 1}/${job.total} to Offline Vault`);
+          syncDirectDlUi(job, 'Progress saved automatically · Tap Play anytime');
           if (i + 1 < job.total && !job.cancelled) await new Promise(r => setTimeout(r, 450));
         } else {
           break;
@@ -40447,13 +40475,13 @@ Return STRICT JSON only.`;
       if (!orderedPcm16.length) {
         if (typeof showToast === 'function') {
           showToast(quotaStopped
-            ? 'Free daily TTS quota reached — add a backup API key or retry after reset.'
-            : 'Background download could not render audio right now.');
+            ? 'Daily voice limit reached — add a backup key or retry later.'
+            : 'Could not save audio right now — please try again.');
         }
         return;
       }
 
-      syncDirectDlUi(job, 'Stitching 24kHz WAV file...');
+      syncDirectDlUi(job, 'Finalizing your offline audio...');
       const wavBlob = stitchPcm16ChunksToWavBlob(orderedPcm16, 0.22, 24000);
       if (!wavBlob) return;
       const safeName = job.title.replace(/[^a-zA-Z0-9ऀ-ॿ]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48) || 'Podcast_Mehfil';
@@ -40471,15 +40499,17 @@ Return STRICT JSON only.`;
       const totalWavSec = Math.round(orderedPcm16.reduce((acc, arr) => acc + (arr ? arr.length / 24000 : 0), 0) + Math.max(0, orderedPcm16.length - 1) * 0.22);
       const durLbl = formatJourneyTime(totalWavSec * 1000);
       if (typeof showToast === 'function') {
+        const savedPct = job.total > 0 ? Math.round((orderedPcm16.length / job.total) * 100) : 100;
         if (orderedPcm16.length >= job.total) {
-          showToast(`Full Episode Downloaded: "${job.title}" (${durLbl} · ${job.total}/${job.total} in Vault)!`);
+          showToast(`Saved Offline: "${job.title}" (${durLbl})`);
         } else if (quotaStopped) {
-          showToast(`Quota limit hit — saved ${orderedPcm16.length}/${job.total} parts (${durLbl} WAV). Rest will resume from Vault!`);
+          showToast(`Saved ${savedPct}% (${durLbl}) offline — the rest will resume automatically later.`);
         } else {
-          showToast(`Stopped — saved ${orderedPcm16.length}/${job.total} ready parts (${durLbl} WAV) to device & Vault.`);
+          showToast(`Paused at ${savedPct}% (${durLbl}) — saved progress will resume right where you left off.`);
         }
       }
     } finally {
+      releaseDownloadWakeLock();
       activeBgDlJob = null;
       syncDirectDlUi(null, '');
     }
@@ -41329,23 +41359,30 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
     const activeSysPrompt = isAcadDeep ? (scriptSysPrompt + `
 
-🎓 अकादमिक डीप-डाइव मास्टरक्लास नियम (अति महत्वपूर्ण — ज़रा भी जल्दबाज़ी मना है!):
-- इस भाग में केवल 1 संपूर्ण यूनिवर्सिटी लॉन्ग-आंसर प्रश्न दिया गया है। तुम्हें इसे 2 मिनट में निपटाना नहीं है — बल्कि एक इत्मीनान भरे, जादुई ऑडियो मास्टरक्लास की तरह 18 से 24 स्वाभाविक पिंग-पॉन्ग संवादों ("m" और "f") में गहराई से खोलना है!
-- गुरु ("m") के हर मुख्य संवाद में 2 से 4 स्वाभाविक, रसदार बोलचाल के वाक्य हों (सिर्फ़ 5–6 शब्दों के अधूरे टुकड़े नहीं), और सोना ("f") पहली बार पढ़ने वाले जिज्ञासु छात्र की तरह असली शक, तुलना और छोटे क्रॉस-सवाल पूछे जब तक बात 100% दिमाग़ में उतर न जाए।
-- हर प्रश्न में यह 4-अंक वाला सहज कहानी प्रवाह रखो (बिना किसी रोबोटिक हेडिंग या मेटा-घोषणा के):
-  1. कौतूहल और बड़ी तस्वीर: किसी रोज़मर्रा के जीवंत भारतीय दृश्य या सवाल से शुरुआत करो, फिर पूरे टॉपिक का असली मर्म सरल हिंदी में रखो।
-  2. गहरा देसी उदाहरण + सोना की उलझन: किसी बिल्कुल ताज़ा घर-गाँव-बाज़ार के अनुभव से कॉन्सेप्ट का पूरा लॉजिक दिमाग़ में तस्वीर की तरह छाप दो।
-  3. नोट्स की हर एक [Heading] और बिंदु की इत्मीनान से सैर: नीचे दिए गए संपूर्ण विस्तृत नोट्स में जितनी भी [Heading], विचारक (Thinkers), सन् (Years), सिद्धांत, तुलना (Comparisons), या फ़ॉर्मूले हैं — एक भी मत छोड़ना! हर एक को कहानी के प्रवाह में बारी-बारी से मक्खन की तरह समझाओ और असली अंग्रेज़ी Exam Keywords स्वाभाविक रूप से बीच में पिरोओ।
-  4. एग्जाम हॉल ब्लूप्रिंट + न भूलने वाला मेमोरी हुक: प्रश्न पूरा होने से पहले दोस्ताना अंदाज़ में समेटो कि कल एग्जाम कॉपी में किन 4–5 मुख्य बिंदुओं और अंग्रेज़ी शब्दों को क्रम से लिखना है, और एक अनोखा मेमोरी हुक पक्का कर दो।
+🎓 अकादमिक डीप-डाइव मास्टरक्लास नियम (अति महत्वपूर्ण — हर उप-खंड पर इत्मीनान से गहराई!):
+- पूरी यूनिट को एक अखंड 45–60 मिनट के जादुई ऑडियो मास्टरक्लास में बाँटा गया है। इस भाग में केवल एक समर्पित उप-खंड (Atomic Sub-Chapter) दिया गया है — इस एक हिस्से पर पूरे इत्मीनान से 10 से 14 स्वाभाविक, रसदार पिंग-पॉन्ग संवाद ("m" और "f") लिखो!
+- गुरु ("m") के हर मुख्य संवाद में 2 से 4 स्वाभाविक बोलचाल के वाक्य हों (5 शब्दों के अधूरे टुकड़े नहीं), और सोना ("f") बिल्कुल नए सुनने वाले की तरह असली उलझन, देसी तुलना और क्रॉस-सवाल पूछे जब तक बात शीशे की तरह साफ़ न हो जाए।
+- ज़ीरो बनावटी दोहराव, 100% स्मार्ट टीचर-स्टाइल कनेक्शन:
+  - अगर पिछली कड़ी में कोई बात समझाई जा चुकी है, तो कभी अनजान बनकर उसे फिर से शुरू से मत समझाओ! बल्कि अच्छे शिक्षक की तरह स्वाभाविक कॉलबैक दो (जैसे "अभी थोड़ी देर पहले हमने जो फ्रांसीसी क्रांति का असर देखा था ना, ठीक उसी की अगली कड़ी यहाँ जुड़ती है...")।
+  - अगर यह "foundation" भाग है: तो पहले ज़िंदगी की किसी ताज़ा देसी मिसाल से पूरे प्रश्न की बड़ी तस्वीर और असली मर्म दिमाग़ में बैठाओ।
+  - अगर यह "heading_deep_dive" भाग है: तो केवल इसी एक हेडिंग के हर विचारक (Thinker), सन् (Year), कारण-प्रभाव, तुलना और लॉजिक को गहराई से खोलो — एक भी तथ्य मत छोड़ना!
+  - अगर यह "blueprint_and_bridge" भाग है: तो बताओ कि एग्जाम कॉपी में कौन-से मुख्य बिंदु व अंग्रेज़ी कीवर्ड क्रम से लिखने हैं, जुड़े हुए बारीक़ तथ्यों को कॉलबैक से जोड़ो, एक न भूलने वाला मेमोरी हुक दो और अगले प्रश्न से मक्खन की तरह जोड़ दो।
+  - अगर यह "objective_booster" भाग है: तो कभी "सवाल 1, ऑप्शन A" की तरह मत पढ़ो! बल्कि पहले पढ़ी गई कहानी से जोड़ते हुए इन बारीक़ तथ्यों, किताबों के नाम, सन् और विचारकों के कथनों को मज़ेदार बातचीत में पिरोकर दिमाग़ में छाप दो।
 - कभी भी "15 मार्क्स", "कमज़ोर छात्र", "प्रोफ़ेसर" या "रट लो" जैसे रूखे मेटा-शब्द मत बोलो — 100% असली गुरु और सोना की आत्मीय महफ़िल रखो।`) : scriptSysPrompt;
 
     if (partChipsEl) {
-      partChipsEl.innerHTML = Array.from({ length: totalChunks }, (_, idx) =>
-        `<span class="pm-part-chip" data-pm-part="${idx}">Part ${idx + 1}</span>`
-      ).join('');
+      if (totalChunks > 8) {
+        partChipsEl.innerHTML = `<span class="pm-part-chip active" id="pm-compact-chapter-pill">Chapter ${startChunk + 1} of ${totalChunks}</span>`;
+      } else {
+        partChipsEl.innerHTML = Array.from({ length: totalChunks }, (_, idx) =>
+          `<span class="pm-part-chip" data-pm-part="${idx}">Part ${idx + 1}</span>`
+        ).join('');
+      }
       partChipsEl.classList.remove('hidden');
     }
 
+    if (isAcadDeep && typeof acquireDownloadWakeLock === 'function') acquireDownloadWakeLock();
+    try {
     for (let ch = startChunk; ch < totalChunks; ch++) {
       if (launchGen !== sessionGen || (!modal.classList.contains('open') && !isMinimized)) return [];
       const slice = ctx.items.slice(ch * CHUNK_SIZE, (ch + 1) * CHUNK_SIZE);
@@ -41353,21 +41390,29 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       pmLoaderPct = Math.min(76, 30 + Math.round(((ch + 0.3) / totalChunks) * 44));
       paintLoaderMeter();
       if (partChipsEl) {
-        partChipsEl.querySelectorAll('.pm-part-chip').forEach((el, idx) => {
-          el.classList.toggle('done', idx < ch);
-          el.classList.toggle('active', idx === ch);
-        });
+        if (totalChunks > 8) {
+          const cp = document.getElementById('pm-compact-chapter-pill');
+          if (cp) cp.textContent = `${isAcadDeep ? 'Deep Chapter' : 'Chapter'} ${ch + 1} of ${totalChunks}`;
+        } else {
+          partChipsEl.querySelectorAll('.pm-part-chip').forEach((el, idx) => {
+            el.classList.toggle('done', idx < ch);
+            el.classList.toggle('active', idx === ch);
+          });
+        }
       }
       if (connectingMsg) {
-        connectingMsg.textContent = `Writing Studio Dialogue (${ch + 1}/${totalChunks})...`;
+        connectingMsg.textContent = isAcadDeep
+          ? `Crafting Deep Masterclass (${ch + 1}/${totalChunks})...`
+          : `Writing Studio Dialogue (${ch + 1}/${totalChunks})...`;
       }
       if (miniTextEl && isMinimized) {
         miniTextEl.textContent = `${ch + 1}/${totalChunks}`;
-        if (miniPillEl) miniPillEl.title = `Writing Studio Dialogue (${ch + 1}/${totalChunks})...`;
+        if (miniPillEl) miniPillEl.title = `Crafting Studio Dialogue (${ch + 1}/${totalChunks})...`;
       }
       const tkEl = document.getElementById('pm-loader-ticker');
       if (tkEl) {
-        tkEl.textContent = `Part ${ch + 1}/${totalChunks} · ${sanitizeForSpokenContext(slice[0].topic).slice(0, 42)}`;
+        const labelSrc = (isAcadDeep && slice[0] && slice[0].sectionTitle) ? slice[0].sectionTitle : (slice[0] ? slice[0].topic : '');
+        tkEl.textContent = `${isAcadDeep ? 'Chapter' : 'Part'} ${ch + 1}/${totalChunks} · ${sanitizeForSpokenContext(labelSrc).slice(0, 42)}`;
       }
 
       if (isAcadDeep && ch > startChunk) {
@@ -41375,13 +41420,21 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       }
       const itemsBlock = slice.map(it => {
         if (isAcadDeep) {
+          const roleLabels = {
+            foundation: 'भाग प्रकार: foundation (बड़ी तस्वीर + देसी उदाहरण से पूरे प्रश्न की मजबूत नींव रखो)',
+            heading_deep_dive: 'भाग प्रकार: heading_deep_dive (केवल इसी हेडिंग के हर विचारक, सन्, तर्क और पहलू को गहराई से खोलो — पिछली बात दोहराओ मत, सिर्फ़ कड़ी जोड़ो)',
+            blueprint_and_bridge: 'भाग प्रकार: blueprint_and_bridge (एग्जाम कॉपी ब्लूप्रिंट + जुड़े हुए बारीक़ तथ्य कॉलबैक से + मेमोरी हुक)',
+            objective_booster: 'भाग प्रकार: objective_booster (पहले पढ़ी गई यूनिट की कहानी से जोड़कर इन बारीक़ सन्, किताबों और विचारकों को मज़ेदार अंदाज़ में पक्का करो)'
+          };
           return [
             `c=${it.idx}`,
+            it.role && roleLabels[it.role] ? roleLabels[it.role] : '',
             `यूनिट/अध्याय: ${sanitizeForSpokenContext(it.topic)}`,
-            it.qText ? `संपूर्ण मुख्य प्रश्न: ${sanitizeForSpokenContext(it.qText)}` : '',
-            it.enHint ? `महत्वपूर्ण अंग्रेज़ी Exam Keywords (कहानी में स्वाभाविक पिरोओ): ${it.enHint}` : '',
-            it.ans ? `मूल परिचय (Big Picture): ${sanitizeForSpokenContext(it.ans)}` : '',
-            it.exp ? `संपूर्ण विस्तृत नोट्स (एक-एक [Heading], विचारक, सन्, तुलना और बिंदु पूरा विस्तार से समझाना है — कुछ भी मत छोड़ना):\n${String(it.exp).split('\n').map(l => sanitizeForSpokenContext(l)).filter(Boolean).join('\n')}` : '',
+            it.parentQuestion ? `मुख्य प्रश्न संदर्भ: ${sanitizeForSpokenContext(it.parentQuestion)}` : '',
+            it.sectionTitle ? `वर्तमान उप-खंड: ${sanitizeForSpokenContext(it.sectionTitle)}` : '',
+            it.enHint ? `महत्वपूर्ण अंग्रेज़ी Exam Keywords (स्वाभाविक पिरोओ): ${it.enHint}` : '',
+            it.ans ? `मूल संदर्भ: ${sanitizeForSpokenContext(it.ans)}` : '',
+            it.exp ? `इस उप-खंड की संपूर्ण सामग्री (एक भी विचारक, सन्, तुलना या तथ्य मत छोड़ना):\n${String(it.exp).split('\n').map(l => sanitizeForSpokenContext(l)).filter(Boolean).join('\n')}` : '',
             it.trap ? `असली रोज़मर्रा का भारतीय उदाहरण: ${sanitizeForSpokenContext(it.trap)}` : '',
             it.hook ? `एग्जाम टिप / मेमोरी हुक: ${sanitizeForSpokenContext(it.hook)}` : '',
             it.conclusion ? `निष्कर्ष: ${sanitizeForSpokenContext(it.conclusion)}` : ''
@@ -41418,7 +41471,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         ? '- इत्मीनान भरी गहरी रफ़्तार: गुरु के हर मुख्य संवाद में 2–4 स्वाभाविक, रसदार बोलचाल के वाक्य हों ताकि एक-एक [Heading] और विचार गहराई से खुले — जल्दबाज़ी में ऊपर-ऊपर से मत निकलना!'
         : '- धीमी, शांत, और सांस लेने लायक रफ़्तार रखो: हर संवाद छोटा और शीशे जैसा साफ़ हो (एक लाइन में एक ही बात)।';
       const turnTargetPrompt = isAcadDeep
-        ? 'इस पूरे प्रश्न का संपूर्ण मास्टरक्लास (ज़रा भी जल्दबाज़ी मत करो — पूरे 18 से 24 जीवंत, गहरे और इत्मीनान भरे पिंग-पॉन्ग संवाद लिखो ताकि नोट्स की एक भी [Heading] या कीवर्ड न छूटे, और सही "c" इंडेक्स व विविध "e" भाव रखो):'
+        ? 'इस समर्पित उप-खंड का गहरा मास्टरक्लास (ज़रा भी जल्दबाज़ी मत करो — पूरे 10 से 14 जीवंत, रसदार और इत्मीनान भरे पिंग-पॉन्ग संवाद लिखो, पिछली कड़ी से स्वाभाविक कॉलबैक जोड़ते हुए, और सही "c" इंडेक्स व विविध "e" भाव रखो):'
         : 'इस भाग के बिंदु (जल्दबाज़ी बिल्कुल मत करो — हर बिंदु पर 6–8 जीवंत, मज़ेदार और गहरे पिंग-पॉन्ग संवाद लिखो ताकि पूरा दृश्य आँखों के सामने जीवित हो जाए और सही "c" इंडेक्स व विविध "e" भाव रखो):';
       const userPrompt = `मुख्य अध्याय: ${sanitizeForSpokenContext(ctx.chapterTitle)} (${ctx.targetExam})
 ${topicMasteryNote}
@@ -41489,7 +41542,7 @@ ${closingNote}
             thinkingLevel: 'medium'
           });
           const auditedTurns = parseScriptTurnsRobust(polishedResp);
-          const minAudited = isAcadDeep ? Math.max(12, Math.floor(chunkTurns.length * 0.85)) : Math.max(4, Math.floor(chunkTurns.length * 0.75));
+          const minAudited = isAcadDeep ? Math.max(8, Math.floor(chunkTurns.length * 0.85)) : Math.max(4, Math.floor(chunkTurns.length * 0.75));
           if (auditedTurns && auditedTurns.length >= minAudited && !hasHeavyEnglishSentence(auditedTurns, isAcadDeep)) {
             chunkTurns = auditedTurns;
           }
@@ -41505,15 +41558,23 @@ ${closingNote}
         else localStorage.setItem(partialKey, ckpt);
       } catch (_) {}
     }
+    } finally {
+      if (isAcadDeep && !activeBgDlJob && typeof releaseDownloadWakeLock === 'function') releaseDownloadWakeLock();
+    }
     try {
       if (typeof safeRemoveStorage === 'function') safeRemoveStorage(partialKey);
       else localStorage.removeItem(partialKey);
     } catch (_) {}
     if (partChipsEl) {
-      partChipsEl.querySelectorAll('.pm-part-chip').forEach(el => {
-        el.classList.remove('active');
-        el.classList.add('done');
-      });
+      if (totalChunks > 8) {
+        const cp = document.getElementById('pm-compact-chapter-pill');
+        if (cp) { cp.textContent = `All ${totalChunks} Chapters Mastered ✓`; cp.classList.remove('active'); cp.classList.add('done'); }
+      } else {
+        partChipsEl.querySelectorAll('.pm-part-chip').forEach(el => {
+          el.classList.remove('active');
+          el.classList.add('done');
+        });
+      }
     }
 
     let finalTurns = polishMasterScriptTurns(allRawTurns, ctx);
@@ -43203,9 +43264,11 @@ ${closingNote}
         if (readyPlaySub) {
           readyPlaySub.textContent = startSeg > 0
             ? 'Saved progress ready · Tap Play to resume'
-            : (activeCtx && activeCtx.count
-                ? `${activeCtx.count} concepts ready · Tap Play to begin`
-                : 'Guru & Sona are ready · Tap Play to begin');
+            : (activeCtx && activeCtx.isAcademicDeep && activeCtx.questionCount
+                ? `${activeCtx.questionCount} Questions · ${activeCtx.count} Deep Chapters ready · Tap Play`
+                : (activeCtx && activeCtx.count
+                    ? `${activeCtx.count} concepts ready · Tap Play to begin`
+                    : 'Guru & Sona are ready · Tap Play to begin'));
         }
         if (miniTextEl && isMinimized) {
           miniTextEl.textContent = '✓ Episode Ready · Tap to Play';
@@ -43346,6 +43409,7 @@ ${closingNote}
     teardownSessions();
     modal.classList.remove('open');
     document.body.style.overflow = '';
+    if (activeBgDlJob) syncDirectDlUi(activeBgDlJob);
     if (!skipMusicResume && typeof window.resumeFocusMusicAfterGenie === 'function') {
       try { window.resumeFocusMusicAfterGenie(); } catch (e) {}
     }
@@ -47609,13 +47673,84 @@ ${docStyles}
 
       const cleanRichMarkdown = (txt, maxLen) => sanitizeAcademicIndic(String(txt || ''))
         .replace(/`([^`]+)`/g, '$1')
-        .replace(/^\s*#{1,4}\s+(.+)$/gm, '\n[Heading: $1]\n')
         .replace(/\*\*([^*]+)\*\*/g, '$1')
         .replace(/[*_~>]+/g, ' ')
         .replace(/[ \t]+/g, ' ')
         .replace(/\n{3,}/g, '\n\n')
         .trim()
         .slice(0, maxLen);
+
+      const splitMarkdownIntoSections = (rawMd) => {
+        const src = sanitizeAcademicIndic(String(rawMd || '')).replace(/`([^`]+)`/g, '$1').trim();
+        if (!src) return [];
+        const lines = src.split(/\r?\n/);
+        const sections = [];
+        let curTitle = '';
+        let curLines = [];
+        const flush = () => {
+          const body = cleanRichMarkdown(curLines.join('\n'), 2400);
+          if (body && body.length >= 25) {
+            sections.push({ title: cleanPlain(curTitle, 110), body });
+          }
+        };
+        for (const ln of lines) {
+          const hm = ln.match(/^\s*#{1,4}\s+(.+)$/);
+          if (hm) {
+            flush();
+            curTitle = hm[1].trim();
+            curLines = [];
+          } else {
+            curLines.push(ln);
+          }
+        }
+        flush();
+        // If no markdown headings were used, split long prose into 2-3 balanced paragraph blocks
+        if (sections.length <= 1 && src.length > 650) {
+          const paras = src.split(/\n\s*\n+/).map(p => cleanRichMarkdown(p, 1600)).filter(p => p.length >= 40);
+          if (paras.length >= 2) {
+            const grouped = [];
+            let buf = '';
+            for (const p of paras) {
+              if (buf && (buf.length + p.length) > 780) {
+                grouped.push({ title: '', body: buf });
+                buf = p;
+              } else {
+                buf = buf ? (buf + '\n\n' + p) : p;
+              }
+            }
+            if (buf) grouped.push({ title: '', body: buf });
+            return grouped;
+          }
+        }
+        // Merge tiny headings (<140 chars) into the next section so every chapter has real depth
+        const merged = [];
+        for (let i = 0; i < sections.length; i++) {
+          const s = sections[i];
+          if (merged.length && merged[merged.length - 1].body.length < 140) {
+            const prev = merged[merged.length - 1];
+            prev.title = prev.title && s.title ? `${prev.title} & ${s.title}` : (prev.title || s.title);
+            prev.body = (prev.body + '\n\n' + (s.title ? `[Heading: ${s.title}]\n` : '') + s.body).slice(0, 2600);
+          } else {
+            merged.push({ title: s.title, body: s.body });
+          }
+        }
+        return merged;
+      };
+
+      const formatMcqFactLine = (m) => {
+        if (!m || !m.q) return '';
+        const qClean = cleanPlain(m.q, 180);
+        const ansTxt = (Array.isArray(m.opts) && typeof m.ansIdx === 'number' && m.opts[m.ansIdx])
+          ? cleanPlain(m.opts[m.ansIdx], 110)
+          : cleanPlain(m.ans || m.answer || '', 110);
+        const noteTxt = cleanPlain(m.note || m.explanation || '', 170);
+        return [qClean, ansTxt ? `सही उत्तर: ${ansTxt}` : '', noteTxt ? `तथ्य: ${noteTxt}` : ''].filter(Boolean).join(' — ');
+      };
+
+      const MAX_ACAD_CHAPTERS = chosen.length === 1 ? 36 : 45;
+      const pairHeadings = chosen.length > 1;
+      let totalLongQuestions = 0;
+      let totalMcqsIncluded = 0;
 
       chosen.forEach((u, ui) => {
         const uNo = u.unitNo || (ui + 1);
@@ -47624,44 +47759,147 @@ ${docStyles}
         const notesList = Array.isArray(u.notes) && u.notes.length
           ? u.notes
           : (Array.isArray(u.topics) ? u.topics.map(t => ({ topic: t, intro: uTitle })) : [{ topic: uTitle, intro: uTitle }]);
+        const unitMcqs = Array.isArray(u.mcqs) ? u.mcqs.filter(m => m && m.q) : [];
+        const usedMcqIdx = new Set();
 
         notesList.forEach((n, ni) => {
-          if (items.length >= 25) return;
+          if (items.length >= MAX_ACAD_CHAPTERS) return;
+          totalLongQuestions++;
           const qText = cleanPlain(n.topic || uTitle, 280);
-          const ansCore = cleanPlain(n.intro || n.conclusion || uTitle, 650);
-          const bodyFull = cleanRichMarkdown(n.bodyMarkdown || '', 3800);
-          const analogy = cleanPlain(n.example || '', 650);
-          const hook = cleanPlain(n.examTip || '', 450);
-          const conclusion = cleanPlain(n.conclusion || '', 450);
+          const introText = cleanPlain(n.intro || '', 850);
+          const analogy = cleanPlain(n.example || '', 750);
+          const hook = cleanPlain(n.examTip || '', 480);
+          const conclusion = cleanPlain(n.conclusion || '', 480);
           const kwArr = Array.isArray(n.keywords)
             ? n.keywords.map(k => cleanPlain(k, 40)).filter(Boolean).slice(0, 12)
             : [];
+          const kwStr = kwArr.join(', ');
+
+          // Match up to 3 relevant Objective MCQs to weave organically into this Question's Blueprint
+          const kwTokens = (qText + ' ' + kwStr).toLowerCase().split(/[^a-z0-9\u0900-\u097f]+/).filter(w => w.length >= 4);
+          const matchedMcqs = [];
+          for (let mi = 0; mi < unitMcqs.length && matchedMcqs.length < 3; mi++) {
+            if (usedMcqIdx.has(mi)) continue;
+            const hay = (String(unitMcqs[mi].q || '') + ' ' + String(unitMcqs[mi].note || '')).toLowerCase();
+            let hits = 0;
+            for (const tk of kwTokens) { if (hay.includes(tk)) hits++; }
+            if (hits >= 2 || (hits >= 1 && kwTokens.length <= 4)) {
+              usedMcqIdx.add(mi);
+              const line = formatMcqFactLine(unitMcqs[mi]);
+              if (line) { matchedMcqs.push(line); totalMcqsIncluded++; }
+            }
+          }
+
+          const sections = splitMarkdownIntoSections(n.bodyMarkdown || '');
+
+          // CHAPTER A: Foundation + Big Picture + Vivid Indian Analogy
           items.push({
             idx: items.length,
-            id: `acad_u${uNo}_q${ni + 1}`,
+            id: `acad_u${uNo}_q${ni + 1}_found`,
+            role: 'foundation',
+            parentQuestion: qText,
+            sectionTitle: `बड़ी तस्वीर और मूल समझ (प्रश्न ${ni + 1})`,
             topic: uTitle,
             qText,
-            enHint: kwArr.join(', '),
-            ans: ansCore,
+            enHint: kwStr,
+            ans: introText || cleanPlain(n.conclusion || uTitle, 500),
             trap: analogy,
-            hook,
-            exp: bodyFull || ansCore,
-            conclusion,
+            hook: '',
+            exp: sections.length ? `आगे हम इस प्रश्न के ये मुख्य पहलू एक-एक करके खोलेंगे: ${sections.map(s => s.title).filter(Boolean).join(', ')}` : (introText || uTitle),
+            conclusion: '',
             keywords: kwArr
           });
+
+          // CHAPTERS B1..Bk: Dedicated Deep-Dive Chapter per Heading (or paired for multi-unit)
+          const step = pairHeadings ? 2 : 1;
+          for (let si = 0; si < sections.length && items.length < MAX_ACAD_CHAPTERS - 1; si += step) {
+            const grp = sections.slice(si, si + step);
+            const secTitle = grp.map(s => s.title).filter(Boolean).join(' और ') || `मुख्य विस्तार ${si + 1}`;
+            const secBody = grp.map(s => (s.title ? `[Heading: ${s.title}]\n${s.body}` : s.body)).join('\n\n').slice(0, 2800);
+            items.push({
+              idx: items.length,
+              id: `acad_u${uNo}_q${ni + 1}_h${si + 1}`,
+              role: 'heading_deep_dive',
+              parentQuestion: qText,
+              sectionTitle: secTitle,
+              topic: uTitle,
+              qText: `${qText} — भाग: ${secTitle}`,
+              enHint: kwStr,
+              ans: '',
+              trap: '',
+              hook: '',
+              exp: secBody,
+              conclusion: '',
+              keywords: kwArr
+            });
+          }
+
+          // CHAPTER C: Exam-Hall Answer Blueprint + Conclusion + Linked Objective Cross-Connections
+          if (items.length < MAX_ACAD_CHAPTERS && (conclusion || hook || matchedMcqs.length || sections.length >= 2)) {
+            const headingsList = sections.map(s => s.title).filter(Boolean).join(' → ');
+            items.push({
+              idx: items.length,
+              id: `acad_u${uNo}_q${ni + 1}_blue`,
+              role: 'blueprint_and_bridge',
+              parentQuestion: qText,
+              sectionTitle: `एग्जाम हॉल ब्लूप्रिंट और मुख्य तथ्य (प्रश्न ${ni + 1})`,
+              topic: uTitle,
+              qText,
+              enHint: kwStr,
+              ans: headingsList ? `कॉपी में लिखने का सटीक क्रम: ${headingsList}` : '',
+              trap: '',
+              hook,
+              exp: matchedMcqs.length ? `इसी प्रश्न से जुड़े महत्वपूर्ण ऑब्जेक्टिव तथ्य (बिना दोहराए स्वाभाविक कॉलबैक की तरह जोड़ो):\n${matchedMcqs.map((l, k) => `${k + 1}. ${l}`).join('\n')}` : '',
+              conclusion,
+              keywords: kwArr
+            });
+          }
         });
+
+        // UNIT FINALE BONUS: Group remaining unused Objective MCQs into 4-5 MCQ Rapid-Connector Chapters
+        const leftoverMcqs = [];
+        for (let mi = 0; mi < unitMcqs.length; mi++) {
+          if (!usedMcqIdx.has(mi)) {
+            const line = formatMcqFactLine(unitMcqs[mi]);
+            if (line) leftoverMcqs.push(line);
+          }
+        }
+        const MCQ_GROUP = 5;
+        for (let bi = 0; bi < leftoverMcqs.length && items.length < MAX_ACAD_CHAPTERS; bi += MCQ_GROUP) {
+          const batch = leftoverMcqs.slice(bi, bi + MCQ_GROUP);
+          totalMcqsIncluded += batch.length;
+          const bNo = Math.floor(bi / MCQ_GROUP) + 1;
+          items.push({
+            idx: items.length,
+            id: `acad_u${uNo}_mcq_${bNo}`,
+            role: 'objective_booster',
+            parentQuestion: `${uTitle} — ऑब्जेक्टिव फ़ैक्ट कनेक्टर ${bNo}`,
+            sectionTitle: `यूनिट ${uNo} के बारीक़ तथ्य, सन् और विचारक (भाग ${bNo})`,
+            topic: uTitle,
+            qText: `${uTitle} के महत्वपूर्ण वन-लाइनर और एग्जाम-हॉल तथ्य`,
+            enHint: '',
+            ans: '',
+            trap: '',
+            hook: '',
+            exp: batch.map((l, k) => `${k + 1}. ${l}`).join('\n'),
+            conclusion: '',
+            keywords: []
+          });
+        }
       });
 
       const memKey = 'acad_' + (String(book.id || cleanSubj) + '_' + chosen.map(u => u.unitNo).join('_'))
         .toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').slice(0, 56);
-      const fp = `deep_v2::${memKey}::${items.length}::${items.map(x => x.qText.slice(0, 14)).join('|').slice(0, 80)}`;
+      const fp = `deep_v3::${memKey}::${items.length}::${totalLongQuestions}q_${totalMcqsIncluded}m::${items.map(x => x.id).join('|').slice(0, 72)}`;
       const acadCtx = {
         memKey,
         fingerprint: fp,
         chapterTitle: shortTitle,
         targetExam,
-        scopeLabel,
+        scopeLabel: `${scopeLabel} · ${totalLongQuestions} Questions${totalMcqsIncluded ? ` + ${totalMcqsIncluded} MCQs` : ''}`,
         isAcademicDeep: true,
+        questionCount: totalLongQuestions,
+        mcqCount: totalMcqsIncluded,
         count: items.length,
         topics: topics.slice(0, 8),
         items
