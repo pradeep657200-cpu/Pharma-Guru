@@ -51118,19 +51118,69 @@ ${docStyles}
     const instantReady = cachedMan && cachedMan[uKey];
     const isAudioPlaying = !!(audioEl && !audioEl.paused && !audioEl.ended);
 
+    // Lazy-create Creator-only 1-Tap Rebuild button (↻) + inline Confirm bar (zero manual GitHub edits!)
+    let rebuildBtn = document.getElementById('pm-cloud-rebuild');
+    let rebuildConfirm = document.getElementById('pm-cloud-rebuild-confirm');
+    if (!rebuildBtn && gearBtn && gearBtn.parentElement) {
+      rebuildBtn = document.createElement('button');
+      rebuildBtn.id = 'pm-cloud-rebuild';
+      rebuildBtn.type = 'button';
+      rebuildBtn.className = 'pm-cloud-gear hidden';
+      rebuildBtn.title = 'Rebuild this episode fresh';
+      rebuildBtn.setAttribute('aria-label', 'Rebuild episode');
+      rebuildBtn.textContent = '↻';
+      gearBtn.parentElement.insertBefore(rebuildBtn, gearBtn);
+
+      rebuildConfirm = document.createElement('div');
+      rebuildConfirm.id = 'pm-cloud-rebuild-confirm';
+      rebuildConfirm.className = 'hidden';
+      rebuildConfirm.style.cssText = 'display:none;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding:7px 10px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);font-size:0.74rem;color:#FDE68A;flex-wrap:wrap;';
+      rebuildConfirm.innerHTML = '<span>Rebuild fresh episode?</span><button type="button" id="pm-cloud-rebuild-yes" style="padding:4px 10px;border-radius:999px;border:none;background:#F59E0B;color:#0F172A;font-weight:800;font-size:0.72rem;cursor:pointer;">Yes, Rebuild</button><button type="button" id="pm-cloud-rebuild-no" style="padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#CBD5E1;font-weight:700;font-size:0.72rem;cursor:pointer;">Cancel</button>';
+      dock.appendChild(rebuildConfirm);
+
+      rebuildBtn.addEventListener('click', () => {
+        if (!rebuildConfirm) return;
+        const show = rebuildConfirm.style.display === 'none';
+        rebuildConfirm.style.display = show ? 'flex' : 'none';
+        rebuildConfirm.classList.toggle('hidden', !show);
+      });
+      const noBtn = document.getElementById('pm-cloud-rebuild-no');
+      const yesBtn = document.getElementById('pm-cloud-rebuild-yes');
+      if (noBtn) noBtn.addEventListener('click', () => {
+        rebuildConfirm.style.display = 'none';
+        rebuildConfirm.classList.add('hidden');
+      });
+      if (yesBtn) yesBtn.addEventListener('click', () => {
+        rebuildConfirm.style.display = 'none';
+        rebuildConfirm.classList.add('hidden');
+        dispatchCloudJob(true);
+      });
+    }
+    const isEntryStaleForPending = (entry, pend) => !!(
+      pend && entry && entry.mp3Url && (
+        (pend.prevCompletedAt && entry.completedAt === pend.prevCompletedAt) ||
+        (entry.completedAt && Date.parse(entry.completedAt) < (Number(pend.startedAt) || 0) - 5000)
+      )
+    );
+    const instantStale = isEntryStaleForPending(instantReady, pending);
+
     // 0ms SYNCHRONOUS PAINT (ZERO flash of Start Mehfil or disappearing dock on refresh!)
     if (gearBtn) gearBtn.classList.toggle('hidden', !creator);
-    if (instantReady && instantReady.mp3Url) {
+    if (rebuildBtn) rebuildBtn.classList.add('hidden');
+    if (rebuildConfirm) { rebuildConfirm.style.display = 'none'; rebuildConfirm.classList.add('hidden'); }
+    if (instantReady && instantReady.mp3Url && !instantStale) {
       dock.classList.remove('hidden', 'is-building');
       dock.classList.add('is-ready');
       const mins = Math.max(1, Math.round((Number(instantReady.durationSec) || 0) / 60));
       const mb = ((Number(instantReady.sizeBytes) || 0) / (1024 * 1024)).toFixed(1);
+      const bustUrl = instantReady.mp3Url + (instantReady.completedAt ? ('?v=' + encodeURIComponent(instantReady.completedAt)) : '');
       if (btnLbl) btnLbl.textContent = '▶ Play Episode';
       if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready to listen offline`; subEl.classList.remove('hidden'); }
       actBtn.className = 'pm-cloud-btn emerald';
       actBtn.dataset.mode = 'play';
-      actBtn.dataset.mp3 = instantReady.mp3Url;
-      if (dlLink) { dlLink.href = instantReady.mp3Url; dlLink.setAttribute('download', uKey + '.mp3'); dlLink.classList.remove('hidden'); }
+      actBtn.dataset.mp3 = bustUrl;
+      if (dlLink) { dlLink.href = bustUrl; dlLink.setAttribute('download', uKey + '.mp3'); dlLink.classList.remove('hidden'); }
+      if (rebuildBtn) rebuildBtn.classList.toggle('hidden', !creator);
       syncLobbyApiGuard('ready', uKey);
     } else if (creator && pending) {
       dock.classList.remove('hidden', 'is-ready');
@@ -51184,7 +51234,9 @@ ${docStyles}
     if (subEl) { subEl.classList.add('hidden'); subEl.textContent = ''; }
     actBtn.className = 'pm-cloud-btn';
 
-    if (readyEntry && readyEntry.mp3Url) {
+    const readyStale = isEntryStaleForPending(readyEntry, pending);
+    if (rebuildBtn) rebuildBtn.classList.add('hidden');
+    if (readyEntry && readyEntry.mp3Url && !readyStale) {
       stopPoll();
       if (pending) {
         delete jobs[uKey];
@@ -51195,16 +51247,18 @@ ${docStyles}
       dock.classList.add('is-ready');
       const mins = Math.max(1, Math.round((Number(readyEntry.durationSec) || 0) / 60));
       const mb = ((Number(readyEntry.sizeBytes) || 0) / (1024 * 1024)).toFixed(1);
+      const bustUrl = readyEntry.mp3Url + (readyEntry.completedAt ? ('?v=' + encodeURIComponent(readyEntry.completedAt)) : '');
       if (btnLbl) btnLbl.textContent = '▶ Play Episode';
       if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready to listen offline`; subEl.classList.remove('hidden'); }
       actBtn.classList.add('emerald');
       actBtn.dataset.mode = 'play';
-      actBtn.dataset.mp3 = readyEntry.mp3Url;
+      actBtn.dataset.mp3 = bustUrl;
       if (dlLink) {
-        dlLink.href = readyEntry.mp3Url;
+        dlLink.href = bustUrl;
         dlLink.setAttribute('download', uKey + '.mp3');
         dlLink.classList.remove('hidden');
       }
+      if (rebuildBtn) rebuildBtn.classList.toggle('hidden', !creator);
       syncLobbyApiGuard('ready', uKey);
       return;
     }
@@ -51279,7 +51333,7 @@ ${docStyles}
     }
   }
 
-  async function dispatchCloudJob() {
+  async function dispatchCloudJob(isRebuild) {
     const cfg = loadCfg();
     if (!cfg.repo || !cfg.token) {
       openSetup();
@@ -51335,7 +51389,9 @@ ${docStyles}
       if (!wfResp.ok) throw new Error('Workflow trigger failed (' + wfResp.status + ') — upload ' + WORKFLOW_FILE + ' to .github/workflows/.');
 
       const jobs = loadJobs();
-      jobs[uKey] = { jobId, startedAt: Date.now() };
+      const prevMan = loadCachedManifest();
+      const prevCompletedAt = (prevMan && prevMan[uKey] && prevMan[uKey].completedAt) || '';
+      jobs[uKey] = { jobId, startedAt: Date.now(), prevCompletedAt: isRebuild ? prevCompletedAt : '' };
       saveJobs(jobs);
       if (typeof showToast === 'function') showToast('Preparing in background — you can safely close the app.');
       await refreshDock(false);
