@@ -42555,7 +42555,6 @@ ${closingNote}
     if (lobbyNotesDrawerEl) { lobbyNotesDrawerEl.classList.remove('open'); lobbyNotesDrawerEl.innerHTML = ''; }
     if (btnLobbyNotes) { btnLobbyNotes.classList.add('hidden'); btnLobbyNotes.innerHTML = '<span>✨ Notes</span>'; }
     if (btnReplaySame) { btnReplaySame.classList.add('hidden'); }
-    if (window.__shastryaCloudStudio) window.__shastryaCloudStudio.refresh();
 
     function syncTopicCacheControls() {
       if (currentUniverseMode !== 'topic') return;
@@ -42723,6 +42722,7 @@ ${closingNote}
       btnRestartFresh.classList.toggle('hidden', !(hasPartial || isCompleted || hasSavedScript));
     }
     setUiState('ready');
+    if (window.__shastryaCloudStudio) window.__shastryaCloudStudio.refresh();
   }
 
   function restartBatchEpisodeFresh() {
@@ -44596,6 +44596,7 @@ ${closingNote}
   if (btnStart) btnStart.addEventListener('click', () => { ensurePlayCtx(); launchCurrentUniverseMehfil(false); });
   window.__pmGetCloudContext = function() {
     if (activeCtx && Array.isArray(activeCtx.items) && activeCtx.items.length) return activeCtx;
+    if (customEpisodeCtx && Array.isArray(customEpisodeCtx.items) && customEpisodeCtx.items.length) return customEpisodeCtx;
     if (currentUniverseMode === 'pyq' && typeof collectDynamicBatchContext === 'function') {
       return collectDynamicBatchContext(currentScope);
     }
@@ -50902,6 +50903,37 @@ ${docStyles}
     if (modal) modal.classList.remove('open');
   }
 
+  let pollTimer = null;
+  function stopPoll() {
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  }
+  function startPoll() {
+    if (pollTimer) return;
+    pollTimer = setInterval(() => {
+      if (document.hidden) return;
+      refreshDock(true);
+    }, 25000);
+  }
+
+  async function fetchLatestWorkflowRun(cfg) {
+    if (!cfg || !cfg.repo || !cfg.token) return null;
+    try {
+      const resp = await fetch(
+        `https://api.github.com/repos/${cfg.repo.trim()}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=1&ts=${Date.now()}`,
+        {
+          headers: {
+            'Authorization': 'Bearer ' + cfg.token.trim(),
+            'Accept': 'application/vnd.github+json'
+          },
+          cache: 'no-store'
+        }
+      );
+      if (!resp.ok) return null;
+      const data = await resp.json();
+      return (data && Array.isArray(data.workflow_runs) && data.workflow_runs[0]) || null;
+    } catch (_) { return null; }
+  }
+
   async function refreshDock(forceManifest) {
     const ctx = (typeof window.__pmGetCloudContext === 'function') ? window.__pmGetCloudContext() : null;
     const uKey = makeUnitKey(ctx);
@@ -50919,7 +50951,12 @@ ${docStyles}
     actBtn.className = 'pm-cloud-btn';
 
     if (readyEntry && readyEntry.mp3Url) {
-      if (pending) { delete jobs[uKey]; saveJobs(jobs); }
+      stopPoll();
+      if (pending) {
+        delete jobs[uKey];
+        saveJobs(jobs);
+        if (typeof showToast === 'function') showToast('Studio MP3 is ready to listen!');
+      }
       dock.classList.remove('hidden');
       dock.classList.add('is-ready');
       const mins = Math.max(1, Math.round((Number(readyEntry.durationSec) || 0) / 60));
@@ -50937,15 +50974,43 @@ ${docStyles}
     } else if (creator && pending) {
       dock.classList.remove('hidden');
       dock.classList.add('is-building');
-      if (btnLbl) btnLbl.textContent = 'Preparing Episode... (↻)';
-      if (subEl) { subEl.textContent = 'Safe to close app & go offline · Ready in 10–20 min'; subEl.classList.remove('hidden'); }
+      const elapsedMin = Math.max(0, Math.floor((Date.now() - (Number(pending.startedAt) || Date.now())) / 60000));
+      const run = await fetchLatestWorkflowRun(loadCfg());
+      if (run && run.status === 'completed' && run.conclusion && run.conclusion !== 'success') {
+        // Real crash/failure detected — never stay stuck on "Preparing..." forever!
+        stopPoll();
+        delete jobs[uKey];
+        saveJobs(jobs);
+        dock.classList.remove('is-building');
+        if (btnLbl) btnLbl.textContent = 'Retry Background Craft';
+        if (subEl) {
+          subEl.textContent = `Last run stopped (${run.conclusion}) · Check GEMINI_API_KEYS secret & retry`;
+          subEl.classList.remove('hidden');
+        }
+        actBtn.dataset.mode = 'build';
+        return;
+      }
+      if (run && run.status === 'completed' && run.conclusion === 'success') {
+        // GitHub Pages CDN can take ~30-60s after push to serve manifest.json
+        if (btnLbl) btnLbl.textContent = 'Publishing MP3...';
+        if (subEl) { subEl.textContent = 'Audio finished · Syncing link (auto-checks every 25s)'; subEl.classList.remove('hidden'); }
+      } else if (run && run.status === 'in_progress') {
+        if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Crafting Audio · ${elapsedMin}m` : 'Crafting Audio...';
+        if (subEl) { subEl.textContent = 'Safe to close app · Auto-updates when ready'; subEl.classList.remove('hidden'); }
+      } else {
+        if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Starting Studio · ${elapsedMin}m` : 'Starting Studio...';
+        if (subEl) { subEl.textContent = 'Safe to close app · Auto-checks every 25s'; subEl.classList.remove('hidden'); }
+      }
       actBtn.classList.add('building');
       actBtn.dataset.mode = 'refresh';
+      startPoll();
     } else if (creator) {
+      stopPoll();
       dock.classList.remove('hidden');
-      if (btnLbl) btnLbl.textContent = 'Craft in Background';
+      if (btnLbl) btnLbl.textContent = 'Prepare Offline MP3';
       actBtn.dataset.mode = 'build';
     } else {
+      stopPoll();
       dock.classList.add('hidden');
     }
   }
