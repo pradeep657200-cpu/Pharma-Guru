@@ -39592,8 +39592,8 @@ Return STRICT JSON only.`;
       id,
       MEM_PREFIX + 'script_v15::' + id,
       MEM_PREFIX + 'script_partial_v15::' + id,
-      MEM_PREFIX + 'script_v14::' + id,
-      MEM_PREFIX + 'script_partial_v14::' + id,
+      MEM_PREFIX + 'script_v15::' + id,
+      MEM_PREFIX + 'script_partial_v15::' + id,
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
       MEM_PREFIX + 'script_v6::' + id,
@@ -41766,7 +41766,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         }
       }
       const joined = kept.join(' ').trim();
-      if (!joined || joined.length < 4) continue;
+      if (!joined || joined.length < 2) continue;
       if (deduped.length && deduped[deduped.length - 1].s === row.s) {
         deduped[deduped.length - 1].t = (deduped[deduped.length - 1].t + ' ' + joined).trim();
         if (typeof row.c === 'number') deduped[deduped.length - 1].c = row.c;
@@ -41785,7 +41785,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       const txt = cleanSpokenScriptLine(row.t || row.text || '');
       const cIdx = (typeof row.c === 'number' && row.c >= 0 && row.c < ctx.items.length) ? row.c : 0;
       const emo = (typeof row.e === 'string' && TTS_EMOTION_DIRECTIVES[row.e.trim()]) ? row.e.trim() : '';
-      if (!txt || txt.length < 3) continue;
+      if (!txt || txt.length < 2) continue;
       if (out.length && out[out.length - 1].s === spk) {
         out[out.length - 1].t = (out[out.length - 1].t + ' ' + txt).trim();
         out[out.length - 1].c = cIdx;
@@ -41799,7 +41799,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
     const isAcadDeep = !!ctx.isAcademicDeep;
-    const scriptKey = MEM_PREFIX + 'script_v14::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v15::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -41821,7 +41821,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
 
     const CHUNK_SIZE = isAcadDeep ? 1 : 2;
-    const partialKey = MEM_PREFIX + 'script_partial_v14::' + ctx.memKey;
+    const partialKey = MEM_PREFIX + 'script_partial_v15::' + ctx.memKey;
     let allRawTurns = [];
     let prevTail = [];
     let startChunk = 0;
@@ -42232,7 +42232,7 @@ ${closingNote}
             thinkingLevel: 'medium'
           });
           const auditedTurns = parseScriptTurnsRobust(polishedResp);
-          const minAudited = isAcadDeep ? Math.max(8, Math.floor(chunkTurns.length * 0.85)) : Math.max(4, Math.floor(chunkTurns.length * 0.75));
+          const minAudited = isAcadDeep ? Math.max(sliceComp === 'crisp' ? 5 : 8, Math.floor(chunkTurns.length * (sliceComp === 'crisp' ? 0.80 : 0.85))) : Math.max(4, Math.floor(chunkTurns.length * 0.75));
           if (auditedTurns && auditedTurns.length >= minAudited && !hasHeavyEnglishSentence(auditedTurns, isAcadDeep)) {
             chunkTurns = auditedTurns;
           }
@@ -42466,8 +42466,8 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v14::' + activeCtx.memKey;
-      const skp14 = MEM_PREFIX + 'script_partial_v14::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v15::' + activeCtx.memKey;
+      const skp14 = MEM_PREFIX + 'script_partial_v15::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
     } catch (_) {}
@@ -42515,8 +42515,8 @@ ${closingNote}
       const keysToWipe = [
         MEM_PREFIX + 'script_v15::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v15::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_v14::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v14::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v15::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v15::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v6::' + activeCtx.memKey,
@@ -43978,7 +43978,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v14::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v15::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
@@ -49573,6 +49573,8 @@ ${docStyles}
     pipes: [],
     spawnTimer: 0,
     shake: 0,
+    overTime: 0,
+    popups: [],
     trail: []
   };
   function resetSky() {
@@ -49586,11 +49588,13 @@ ${docStyles}
     sky.wing = 0;
     sky.pipes = [];
     sky.trail = [];
+    sky.popups = [];
     sky.spawnTimer = 0.35;
     sky.shake = 0;
+    sky.overTime = 0;
   }
   function flapSky() {
-    if (sky.state === 'over') { resetSky(); return; }
+    if (sky.state === 'over') { if (sky.overTime < 0.45) return; resetSky(); return; }
     if (sky.state === 'ready') sky.state = 'play';
     sky.vy = -Math.min(435, Math.max(345, H * 0.53));
     sky.wing = 1;
@@ -49602,6 +49606,12 @@ ${docStyles}
     sky.blinkTimer -= dt;
     if (sky.blinkTimer < -0.11) sky.blinkTimer = 2.2 + Math.random() * 2.5;
     if (sky.shake > 0) sky.shake = Math.max(0, sky.shake - dt * 3);
+    if (sky.state === 'over') sky.overTime += dt;
+    for (let i = sky.popups.length - 1; i >= 0; i--) {
+      sky.popups[i].y -= 42 * dt;
+      sky.popups[i].life -= dt;
+      if (sky.popups[i].life <= 0) sky.popups.splice(i, 1);
+    }
 
     const worldSpeed = sky.state === 'play' ? Math.min(280, 165 + sky.score * 3.2) : 62;
     sky.scrollX += worldSpeed * dt;
@@ -49646,6 +49656,7 @@ ${docStyles}
       if (!p.passed && p.x + p.w < sky.bx) {
         p.passed = true;
         sky.score += 1;
+        sky.popups.push({ x: sky.bx + 10, y: sky.by - 22, text: '+1', color: '#FDE68A', life: 0.75, max: 0.75 });
         if (sky.score > sky.best) {
           if (sky.best > 0 && !sky.newBestHit) {
             sky.newBestHit = true;
@@ -49662,6 +49673,7 @@ ${docStyles}
         if (Math.hypot(sky.bx - ox, sky.by - oy) < r + 15) {
           p.orbTaken = true;
           sky.score += 3;
+          sky.popups.push({ x: ox, y: oy - 10, text: '+3 ★', color: '#38BDF8', life: 0.9, max: 0.9 });
           if (sky.score > sky.best) {
             if (sky.best > 0 && !sky.newBestHit) {
               sky.newBestHit = true;
@@ -49696,7 +49708,7 @@ ${docStyles}
     ctx.beginPath();
     ctx.moveTo(-stepW, H);
     for (let x = -stepW - off; x <= W + stepW * 2; x += stepW) {
-      const idx = Math.floor((x + sky.scrollX * offsetFactor) / stepW);
+      const idx = Math.round((x + sky.scrollX * offsetFactor) / stepW);
       const h1 = Math.sin(idx * 1.73) * amp + Math.cos(idx * 0.91) * (amp * 0.55);
       ctx.lineTo(x, H - baseH - Math.abs(h1));
     }
@@ -49871,12 +49883,28 @@ ${docStyles}
     ctx.fillStyle = '#FBBF24';
     ctx.beginPath(); ctx.moveTo(15, -2); ctx.lineTo(25, 1.5); ctx.lineTo(15, 5); ctx.closePath(); ctx.fill();
 
-    // Articulated Wing
-    const wingLift = sky.wing * 8 + Math.sin(performance.now() * 0.012) * 1.5;
-    ctx.fillStyle = '#FFFBEB';
+    // Articulated Multi-Feather Wing
+    const wingLift = sky.wing * 9 + Math.sin(performance.now() * 0.012) * 1.6;
+    const wingAng = -0.32 - sky.wing * 0.65;
+    ctx.save();
+    ctx.translate(-3, 2 - wingLift * 0.45);
+    ctx.rotate(wingAng);
+    const wingG = ctx.createLinearGradient(-12, -6, 10, 6);
+    wingG.addColorStop(0, '#FEF3C7');
+    wingG.addColorStop(0.6, '#FBBF24');
+    wingG.addColorStop(1, '#F97316');
+    ctx.fillStyle = wingG;
     ctx.beginPath();
-    ctx.ellipse(-3, 2 - wingLift, 9.5, 5, -0.35 - sky.wing * 0.55, 0, Math.PI * 2);
+    ctx.moveTo(6, 0);
+    ctx.quadraticCurveTo(-2, -11 - wingLift * 0.35, -14, -5 - wingLift * 0.25);
+    ctx.quadraticCurveTo(-8, 1, -12, 4);
+    ctx.quadraticCurveTo(-2, 7, 6, 2);
+    ctx.closePath();
     ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 251, 235, 0.72)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
 
     // Expressive Blinking Eye
     if (sky.blinkTimer < 0) {
@@ -49891,6 +49919,17 @@ ${docStyles}
       ctx.beginPath(); ctx.arc(9.1, -4.3, 0.9, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
+
+    // Floating +1 / +3 Popups
+    for (const pop of sky.popups) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, pop.life / pop.max);
+      ctx.textAlign = 'center';
+      ctx.font = '900 16px system-ui, sans-serif';
+      ctx.fillStyle = pop.color;
+      ctx.fillText(pop.text, pop.x, pop.y);
+      ctx.restore();
+    }
 
     // HUD Score + Best + Last Score
     ctx.textAlign = 'center';
@@ -49943,6 +49982,7 @@ ${docStyles}
     extraUsed: false, // +1 peg helper used this level
     won: false,
     flyAnim: null,    // { color, fromX, fromY, toX, toY, t, dur, destPeg }
+    landBounce: null, // { pegIdx, t }
     pegRects: [],
     btnRects: []
   };
@@ -50007,6 +50047,11 @@ ${docStyles}
     const allDone = ring.pegs.every(p => p.length === 0 || isPegSolved(p));
     if (allDone && !ring.won) {
       ring.won = true;
+      if (ring.level + 1 > ring.bestLv) {
+        ring.bestLv = ring.level + 1;
+        saveNum('shastrya_arc_ring_best', ring.bestLv);
+      }
+      saveNum('shastrya_arc_ring_lv', ring.level + 1);
       playTone(523, 0.12, 'triangle', 0.08, 784);
       setTimeout(() => playTone(784, 0.18, 'triangle', 0.09, 1046), 110);
       spawnBurst(W * 0.5, H * 0.45, '#FDE047', 34, 1.3);
@@ -50133,6 +50178,7 @@ ${docStyles}
         ring.pegs[dest].push(ring.flyAnim.color);
         const pr = ring.pegRects[dest];
         ring.flyAnim = null;
+        ring.landBounce = { pegIdx: dest, t: 0.18 };
         if (isPegSolved(ring.pegs[dest])) {
           playTone(784, 0.14, 'triangle', 0.08, 1174);
           if (pr) spawnBurst(pr.cx, pr.baseY - pr.h * 0.5, CANDY_PALETTE[ring.pegs[dest][0]].top, 20, 1.0);
@@ -50141,6 +50187,10 @@ ${docStyles}
         }
         checkRingWin();
       }
+    }
+    if (ring.landBounce) {
+      ring.landBounce.t -= dt;
+      if (ring.landBounce.t <= 0) ring.landBounce = null;
     }
   }
 
@@ -50197,12 +50247,27 @@ ${docStyles}
     ctx.fillText(`BEST LV. ${ring.bestLv}  ·  MOVES ${ring.moves}`, W * 0.5, 112);
 
     ring.pegRects = getPegLayout();
+    // Draw subtle brushed metallic workbench shelves beneath each row
+    const shelfYs = Array.from(new Set(ring.pegRects.map(r => Math.round(r.baseY))));
+    for (const sy of shelfYs) {
+      const shW = Math.min(W - 18, 620);
+      const shX = (W - shW) * 0.5;
+      const shG = ctx.createLinearGradient(0, sy + 2, 0, sy + 15);
+      shG.addColorStop(0, 'rgba(51, 65, 85, 0.52)');
+      shG.addColorStop(1, 'rgba(15, 23, 42, 0.15)');
+      ctx.fillStyle = shG;
+      ctx.beginPath(); ctx.roundRect(shX, sy + 2, shW, 11, 6); ctx.fill();
+    }
+    const selTopColor = (ring.selected >= 0 && ring.pegs[ring.selected] && ring.pegs[ring.selected].length)
+      ? ring.pegs[ring.selected][ring.pegs[ring.selected].length - 1]
+      : -1;
     for (const pr of ring.pegRects) {
       const peg = ring.pegs[pr.idx];
       const solved = isPegSolved(peg);
       const isSel = ring.selected === pr.idx;
-      const ringW = Math.min(64, Math.max(40, pr.w * 0.88));
-      const ringH = Math.min(22, Math.max(16, pr.h * 0.175));
+      const isValidDest = selTopColor >= 0 && !isSel && peg.length < 4 && (peg.length === 0 || peg[peg.length - 1] === selTopColor);
+      const ringW = Math.min(64, Math.max(28, pr.w * 0.88));
+      const ringH = Math.min(22, Math.max(14, pr.h * 0.175));
 
       // Polished Metallic Bolt Shaft
       const shaftG = ctx.createLinearGradient(pr.cx - 6, 0, pr.cx + 6, 0);
@@ -50226,7 +50291,7 @@ ${docStyles}
       baseG.addColorStop(0, solved ? '#059669' : (isSel ? '#D97706' : '#334155'));
       baseG.addColorStop(1, solved ? '#064E3B' : (isSel ? '#92400E' : '#1E293B'));
       ctx.fillStyle = baseG;
-      ctx.strokeStyle = solved ? '#34D399' : (isSel ? '#FBBF24' : 'rgba(148, 163, 184, 0.35)');
+      ctx.strokeStyle = solved ? '#34D399' : (isSel ? '#FBBF24' : (isValidDest ? 'rgba(56, 189, 248, 0.85)' : 'rgba(148, 163, 184, 0.35)'));
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.roundRect(pr.cx - pr.w * 0.52, pr.baseY - 8, pr.w * 1.04, 13, 6);
@@ -50236,10 +50301,12 @@ ${docStyles}
       // Draw stacked Candy Rings
       for (let k = 0; k < peg.length; k++) {
         const lift = (isSel && k === peg.length - 1);
+        const isLanding = (ring.landBounce && ring.landBounce.pegIdx === pr.idx && k === peg.length - 1);
+        const squash = isLanding ? Math.sin((ring.landBounce.t / 0.18) * Math.PI) : 0;
         const ry = lift
           ? (pr.baseY - pr.h - 22 + Math.sin(performance.now() * 0.008) * 3)
-          : (pr.baseY - 10 - (k * (ringH + 3)) - ringH * 0.5);
-        drawCandyRing(pr.cx, ry, ringW, ringH, peg[k], lift);
+          : (pr.baseY - 10 - (k * (ringH + 3)) - ringH * 0.5 + squash * 2.5);
+        drawCandyRing(pr.cx, ry, ringW * (1 + squash * 0.09), ringH * (1 - squash * 0.14), peg[k], lift);
       }
 
       // Golden Lock Cap if Bolt is Solved!
@@ -50262,7 +50329,7 @@ ${docStyles}
       const cx = f.fromX + (f.toX - f.fromX) * ease;
       const arcLift = Math.sin(u * Math.PI) * 56;
       const cy = f.fromY + (f.toY - f.fromY) * ease - arcLift;
-      const rw = Math.min(64, Math.max(40, (ring.pegRects[0]?.w || 56) * 0.88));
+      const rw = Math.min(64, Math.max(28, (ring.pegRects[0]?.w || 56) * 0.88));
       const rh = Math.min(22, Math.max(16, (ring.pegRects[0]?.h || 110) * 0.175));
       drawCandyRing(cx, cy, rw, rh, f.color, true);
     }
@@ -50324,12 +50391,19 @@ ${docStyles}
   }
 
   function resize() {
-    W = window.innerWidth || 360;
-    H = window.innerHeight || 640;
+    const r = overlay.getBoundingClientRect();
+    W = Math.round(r.width || window.innerWidth || 360);
+    H = Math.round(r.height || window.innerHeight || 640);
     DPR = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (sky.state === 'ready') {
+      sky.bx = Math.max(82, Math.min(130, W * 0.28));
+      sky.by = H * 0.46;
+    }
   }
 
   function loop(ts) {
@@ -50374,9 +50448,9 @@ ${docStyles}
   }
 
   function openArcade(mode) {
-    resize();
     isOpen = true;
     overlay.classList.add('open');
+    resize();
     setGame(mode || activeGame);
     lastTs = 0;
     if (rafId) cancelAnimationFrame(rafId);
