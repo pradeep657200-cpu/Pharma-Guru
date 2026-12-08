@@ -17451,131 +17451,112 @@ body[data-universe="chat"] .shastrya-creator-footer {
 .pm-arc-pad-btn:active { background: rgba(245, 158, 11, 0.45); transform: scale(0.92); }
 
 
-/* === SHASTRYA CLOUD STUDIO — FLAGSHIP AUDIO DOCK & SETUP SHEET === */
+/* === SHASTRYA CLOUD STUDIO — ULTRA-MINIMAL IN-CARD PILL & DARK PLAYER === */
 .pm-cloud-dock {
+  width: 100%;
+  box-sizing: border-box;
   margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 16px;
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(10, 14, 30, 0.88));
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  backdrop-filter: blur(12px);
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 8px;
-  text-align: left;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.pm-cloud-dock.is-ready {
-  border-color: rgba(52, 211, 153, 0.48);
-  background: linear-gradient(145deg, rgba(6, 78, 59, 0.36), rgba(10, 15, 34, 0.90));
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.14);
-}
-.pm-cloud-dock.is-building {
-  border-color: rgba(56, 189, 248, 0.45);
-  background: linear-gradient(145deg, rgba(12, 74, 110, 0.34), rgba(10, 15, 34, 0.90));
+.pm-cloud-dock.hidden,
+.pm-cloud-player.hidden,
+.pm-cloud-gear.hidden,
+.pm-cloud-btn.hidden,
+.pm-cloud-sub.hidden {
+  display: none !important;
 }
 .pm-cloud-row {
+  width: 100%;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.pm-cloud-meta {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-  flex: 1;
-}
-.pm-cloud-ic {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  color: #7DD3FC;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-}
-.pm-cloud-dock.is-ready .pm-cloud-ic {
-  background: rgba(16, 185, 129, 0.16);
-  border-color: rgba(52, 211, 153, 0.42);
-  color: #34D399;
-}
-.pm-cloud-title {
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: #F8FAFC;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-}
-.pm-cloud-sub {
-  font-size: 0.69rem;
-  color: rgba(203, 213, 225, 0.74);
-  line-height: 1.3;
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.pm-cloud-btns {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .pm-cloud-btn {
-  border: 1px solid rgba(251, 191, 36, 0.42);
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.24));
-  color: #FEF3C7;
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 6px 11px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.56);
+  color: rgba(226, 232, 240, 0.92);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 7px 14px;
   border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  transition: transform 0.16s ease, filter 0.16s ease;
+  gap: 6px;
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
   white-space: nowrap;
 }
 .pm-cloud-btn:active { transform: scale(0.96); }
 .pm-cloud-btn.emerald {
-  border-color: rgba(52, 211, 153, 0.58);
-  background: linear-gradient(135deg, #10B981, #059669);
-  color: #FFFFFF;
+  border-color: rgba(52, 211, 153, 0.52);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.34));
+  color: #D1FAE5;
+}
+.pm-cloud-btn.building {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(14, 116, 144, 0.22);
+  color: #BAE6FD;
 }
 .pm-cloud-btn.ghost {
-  border-color: rgba(148, 163, 184, 0.25);
-  background: rgba(15, 23, 42, 0.65);
-  color: #E2E8F0;
+  border-color: rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.48);
+  color: #CBD5E1;
 }
 .pm-cloud-gear {
-  width: 30px;
-  height: 30px;
+  width: 31px;
+  height: 31px;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  background: rgba(15, 23, 42, 0.62);
-  color: rgba(203, 213, 225, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.20);
+  background: rgba(15, 23, 42, 0.48);
+  color: rgba(203, 213, 225, 0.78);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
 }
+.pm-cloud-sub {
+  font-size: 0.68rem;
+  color: rgba(148, 163, 184, 0.85);
+  text-align: center;
+  line-height: 1.3;
+}
 .pm-cloud-player {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(7, 11, 24, 0.78);
+  border: 1px solid rgba(52, 211, 153, 0.28);
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 8px;
 }
-.pm-cloud-player audio {
+.pm-cloud-seek-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   width: 100%;
-  height: 34px;
-  border-radius: 999px;
+}
+.pm-cloud-time {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: rgba(203, 213, 225, 0.78);
+  font-variant-numeric: tabular-nums;
+  min-width: 34px;
+}
+.pm-cloud-range {
+  flex: 1;
+  accent-color: #34D399;
+  height: 4px;
+  cursor: pointer;
 }
 .pm-cloud-player-bar {
   display: flex;
@@ -17585,8 +17566,8 @@ body[data-universe="chat"] .shastrya-creator-footer {
 }
 .pm-cloud-chip {
   font-size: 0.68rem;
-  font-weight: 800;
-  padding: 4px 9px;
+  font-weight: 700;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid rgba(148, 163, 184, 0.22);
   background: rgba(15, 23, 42, 0.72);
@@ -37302,31 +37283,30 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
         </div>
         <div class="pm-cloud-dock hidden" id="pm-cloud-dock">
           <div class="pm-cloud-row">
-            <div class="pm-cloud-meta">
-              <span class="pm-cloud-ic" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-              </span>
-              <div style="min-width:0;flex:1;">
-                <div class="pm-cloud-title" id="pm-cloud-title">Background Studio</div>
-                <div class="pm-cloud-sub" id="pm-cloud-sub">Craft offline-safe · Instant MP3</div>
-              </div>
-            </div>
-            <div class="pm-cloud-btns">
-              <button type="button" class="pm-cloud-btn" id="pm-cloud-action-btn">Craft in Background</button>
-              <button type="button" class="pm-cloud-gear hidden" id="pm-cloud-gear-btn" title="Cloud Studio Settings" aria-label="Cloud Studio Settings">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              </button>
-            </div>
+            <button type="button" class="pm-cloud-btn" id="pm-cloud-action-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              <span id="pm-cloud-btn-lbl">Craft in Background</span>
+            </button>
+            <a class="pm-cloud-btn ghost hidden" id="pm-cloud-dl-mp3" download style="text-decoration:none;">↓ MP3</a>
+            <button type="button" class="pm-cloud-gear hidden" id="pm-cloud-gear-btn" title="Background Studio Settings" aria-label="Background Studio Settings">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
           </div>
+          <div class="pm-cloud-sub hidden" id="pm-cloud-sub"></div>
           <div class="pm-cloud-player hidden" id="pm-cloud-player">
-            <audio id="pm-cloud-audio" controls preload="metadata"></audio>
+            <audio id="pm-cloud-audio" preload="metadata" style="display:none;"></audio>
+            <div class="pm-cloud-seek-row">
+              <span class="pm-cloud-time" id="pm-cloud-cur">0:00</span>
+              <input type="range" class="pm-cloud-range" id="pm-cloud-seek" min="0" max="100" value="0" aria-label="Audio progress">
+              <span class="pm-cloud-time" id="pm-cloud-dur" style="text-align:right;">0:00</span>
+            </div>
             <div class="pm-cloud-player-bar">
+              <button type="button" class="pm-cloud-chip" id="pm-cloud-toggle">❚❚ Pause</button>
               <div style="display:flex;gap:5px;">
                 <button type="button" class="pm-cloud-chip" id="pm-cloud-rw">-15s</button>
                 <button type="button" class="pm-cloud-chip" id="pm-cloud-ff">+15s</button>
                 <button type="button" class="pm-cloud-chip" id="pm-cloud-spd">1.0x</button>
               </div>
-              <a class="pm-cloud-btn ghost" id="pm-cloud-dl-mp3" download style="text-decoration:none;padding:4px 10px;">↓ Save MP3</a>
             </div>
           </div>
         </div>
@@ -50808,9 +50788,13 @@ ${docStyles}
   const WORKFLOW_FILE = 'shastrya-cloud-studio.yml';
 
   const dock = document.getElementById('pm-cloud-dock');
-  const titleEl = document.getElementById('pm-cloud-title');
+  const btnLbl = document.getElementById('pm-cloud-btn-lbl');
   const subEl = document.getElementById('pm-cloud-sub');
   const actBtn = document.getElementById('pm-cloud-action-btn');
+  const seekEl = document.getElementById('pm-cloud-seek');
+  const curEl = document.getElementById('pm-cloud-cur');
+  const durEl = document.getElementById('pm-cloud-dur');
+  const toggleBtn = document.getElementById('pm-cloud-toggle');
   const gearBtn = document.getElementById('pm-cloud-gear-btn');
   const playerBox = document.getElementById('pm-cloud-player');
   const audioEl = document.getElementById('pm-cloud-audio');
@@ -50930,6 +50914,8 @@ ${docStyles}
     dock.classList.remove('is-ready', 'is-building');
     if (playerBox) playerBox.classList.add('hidden');
     if (gearBtn) gearBtn.classList.toggle('hidden', !creator);
+    if (dlLink) dlLink.classList.add('hidden');
+    if (subEl) { subEl.classList.add('hidden'); subEl.textContent = ''; }
     actBtn.className = 'pm-cloud-btn';
 
     if (readyEntry && readyEntry.mp3Url) {
@@ -50938,32 +50924,28 @@ ${docStyles}
       dock.classList.add('is-ready');
       const mins = Math.max(1, Math.round((Number(readyEntry.durationSec) || 0) / 60));
       const mb = ((Number(readyEntry.sizeBytes) || 0) / (1024 * 1024)).toFixed(1);
-      titleEl.textContent = 'Studio Audio Ready';
-      subEl.textContent = `${mins} min · ${mb} MB · Instant offline playback`;
-      actBtn.textContent = '▶ Listen Now';
+      if (btnLbl) btnLbl.textContent = '▶ Listen Studio MP3';
+      if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready offline`; subEl.classList.remove('hidden'); }
       actBtn.classList.add('emerald');
       actBtn.dataset.mode = 'play';
       actBtn.dataset.mp3 = readyEntry.mp3Url;
       if (dlLink) {
         dlLink.href = readyEntry.mp3Url;
         dlLink.setAttribute('download', uKey + '.mp3');
+        dlLink.classList.remove('hidden');
       }
     } else if (creator && pending) {
       dock.classList.remove('hidden');
       dock.classList.add('is-building');
-      titleEl.textContent = 'Preparing Episode...';
-      subEl.textContent = 'Safe to close app & go offline · Ready in 10–20 min';
-      actBtn.textContent = '↻ Check Status';
-      actBtn.classList.add('ghost');
+      if (btnLbl) btnLbl.textContent = 'Preparing Episode... (↻)';
+      if (subEl) { subEl.textContent = 'Safe to close app & go offline · Ready in 10–20 min'; subEl.classList.remove('hidden'); }
+      actBtn.classList.add('building');
       actBtn.dataset.mode = 'refresh';
     } else if (creator) {
       dock.classList.remove('hidden');
-      titleEl.textContent = 'Background Studio';
-      subEl.textContent = 'Runs while offline · Studio-mastered MP3';
-      actBtn.textContent = 'Craft in Background';
+      if (btnLbl) btnLbl.textContent = 'Craft in Background';
       actBtn.dataset.mode = 'build';
     } else {
-      // Normal user & episode not yet published in shared library -> keep 100% invisible (zero dev UI!)
       dock.classList.add('hidden');
     }
   }
@@ -50998,7 +50980,7 @@ ${docStyles}
     };
 
     actBtn.disabled = true;
-    actBtn.textContent = 'Sending...';
+    if (btnLbl) btnLbl.textContent = 'Sending...';
     try {
       const jsonStr = JSON.stringify(payloadObj);
       const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
@@ -51068,6 +51050,29 @@ ${docStyles}
   });
   if (rwBtn && audioEl) rwBtn.addEventListener('click', () => { audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 15); });
   if (ffBtn && audioEl) ffBtn.addEventListener('click', () => { audioEl.currentTime = Math.min(audioEl.duration || 99999, (audioEl.currentTime || 0) + 15); });
+  function fmtSec(s) {
+    const t = Math.max(0, Math.floor(Number(s) || 0));
+    const m = Math.floor(t / 60), sc = t % 60;
+    return m + ':' + (sc < 10 ? '0' : '') + sc;
+  }
+  if (toggleBtn && audioEl) {
+    toggleBtn.addEventListener('click', () => {
+      if (audioEl.paused) audioEl.play().catch(() => {});
+      else audioEl.pause();
+    });
+    audioEl.addEventListener('play', () => { toggleBtn.textContent = '❚❚ Pause'; });
+    audioEl.addEventListener('pause', () => { toggleBtn.textContent = '▶ Play'; });
+    audioEl.addEventListener('timeupdate', () => {
+      if (curEl) curEl.textContent = fmtSec(audioEl.currentTime);
+      if (durEl && audioEl.duration) durEl.textContent = fmtSec(audioEl.duration);
+      if (seekEl && audioEl.duration) seekEl.value = String(Math.round((audioEl.currentTime / audioEl.duration) * 100));
+    });
+    if (seekEl) {
+      seekEl.addEventListener('input', () => {
+        if (audioEl.duration) audioEl.currentTime = (Number(seekEl.value) / 100) * audioEl.duration;
+      });
+    }
+  }
   if (spdBtn && audioEl) spdBtn.addEventListener('click', () => {
     speedIdx = (speedIdx + 1) % speeds.length;
     audioEl.playbackRate = speeds[speedIdx];
