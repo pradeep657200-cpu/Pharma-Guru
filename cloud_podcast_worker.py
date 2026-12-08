@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """
-Shastrya Cloud Podcast Studio Worker (Broadcast-Grade v17.2 — Zero-Waste Checkpoint Edition)
+Shastrya Cloud Podcast Studio Worker (Broadcast-Grade v18.0 — Open-Throat Mehfil Edition)
 Runs on GitHub Actions (₹0/month, Offline-Safe, NotebookLM-Style Background Engine)
 Zero external pip dependencies — pure Python 3 stdlib + ffmpeg.
 
-Bulletproof Upgrades (v17.2):
-  - Smart RPM Cooldown (68s) vs. true Daily Quota (RPD) detection — NEVER bans keys on 1-min 429s!
-  - Zero-Waste Checkpointing: Caches drafted script + every rendered TTS audio batch in
-    cloud_jobs/cache/<unit_key>/ so a retry NEVER re-spends API calls on already completed work.
-  - 45% Fewer TTS Calls: 18-turn / 2400-char Mega-Batching with automatic half-split fallback.
-  - Broadcast Mastering via ffmpeg (-16 LUFS loudnorm, 96kbps studio MP3) + Manifest Update.
+Broadcast v18.0 Upgrades:
+  - Open-Throat Voices (Fenrir + Kore): Exact natural voice pair from Shastrya Live Studio,
+    strict clean `Guru:` / `Sona:` prefixes (ZERO per-line parenthetical acting tags that
+    caused clenched-teeth delivery or speaker-voice flips!).
+  - 12-Turn / 1500-Char Speaker-Locked TTS Batches with automatic half-split resilience.
+  - True Single-Arc Consolidation: Fixed the 0.45 scene-rejection bug so overlapping blocks
+    merge cleanly without 6x fake endings or fact loss.
+  - Zero-Risk Code Guardrails: Near-duplicate turn killer (difflib >= 0.84), self-address
+    name fixer (Sona↔Guru), and dynamic anti-takiya-kalam phrase memory across scenes.
+  - Retains full v17.2 Smart 68s RPM Cooldown + Compact MP3 Batch Checkpointing + -16 LUFS.
 """
 
 import argparse
 import base64
+import difflib
 import json
 import os
 import re
@@ -24,6 +29,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -40,16 +46,16 @@ TTS_MODELS = [
 ]
 DEAD_MODELS = set()
 
-TTS_EMOTION_DIRECTIVES = {
-    "warm_story": "Deliver with intimate unhurried fireside storytelling, a warm smile audible in the voice, natural breathing pauses, and effortless human cadence.",
-    "curious": "Deliver with genuine leaning-in curiosity, gentle rising inquisitive intonation, and authentic wonder.",
-    "aha_excited": "Deliver with a sudden delighted lightbulb realization, bright smiling energy, and crisp lively rhythm.",
-    "soft_secret": "Lower voice slightly with conspiratorial intimacy, pausing naturally just before the key reveal.",
-    "playful_tease": "Deliver with lighthearted close-friend banter and relaxed natural Indian chemistry.",
-    "deep_awe": "Slow the pace slightly with heartfelt, deeply moved, goosebump-worthy emotional weight.",
-    "gentle_reassure": "Deliver with warm empathetic reassurance, comforting close-friend calm, and zero rush.",
-    "thoughtful_sigh": "Deliver with a quiet, reflective, slightly poignant or sobering human tone, taking a gentle natural breath.",
-    "genuine_surprise": "Deliver with crisp, authentic, unscripted surprise and wide-eyed fascination, zero exaggerated theatrics.",
+TTS_VOICE_GURU = "Fenrir"
+TTS_VOICE_SONA = "Kore"
+
+COMMON_HINDI_STOPWORDS = {
+    "और", "है", "हैं", "था", "थी", "थे", "को", "की", "का", "के", "में", "से", "पर",
+    "ने", "तो", "भी", "ही", "यह", "वह", "ये", "वो", "एक", "कि", "जो", "इस", "उस",
+    "हम", "तुम", "आप", "मैं", "क्या", "क्यों", "कैसे", "जब", "तब", "अगर", "लेकिन",
+    "या", "ना", "नहीं", "हाँ", "जी", "अब", "फिर", "बहुत", "सब", "कुछ", "कर", "रहा",
+    "रही", "रहे", "होता", "होती", "होते", "गया", "गई", "गए", "दिया", "लिया", "कहा",
+    "बोल", "बात", "गुरु", "सोना",
 }
 
 
@@ -204,9 +210,10 @@ def sanitize_spoken_context(raw):
 
 def clean_spoken_line(raw):
     t = str(raw or "")
-    t = re.sub(r"<(?!/?(?:laugh|chuckle|gasp|sigh|short pause|breath)>)[^>]*>", " ", t, flags=re.I)
+    # Strip ALL XML/vocal tags so legacy 3.1/2.5 TTS never glitches or reads tags aloud
+    t = re.sub(r"<[^>]+>", " ", t)
     t = re.sub(r"\[(?:PERFORM|LIVE_DOUBT|GURU|SONA|M|F|INTERNAL|STAGE|SFX|PAUSE|LAUGH)[^\]]*\]\s*:?", "", t, flags=re.I)
-    t = re.sub(r"\([^)]*(?:हँसते|मुस्कुराते|रुककर|धीमे|पॉज़|pause|laugh|smile|chuckle|tone)[^)]*\)", "", t, flags=re.I)
+    t = re.sub(r"\([^)]*(?:हँसते|मुस्कुराते|रुककर|धीमे|पॉज़|pause|laugh|smile|chuckle|tone|whisper|soft)[^)]*\)", "", t, flags=re.I)
     t = re.sub(r"^(?:गुरु|सोना|Guru|Sona)\s*[:\-—]\s*", "", t, flags=re.I)
     t = re.sub(
         r"[^।!?]*(?:कॉलम\s*बना|टेबल\s*बना|प्रोफेसर\s*(?:खुश|नंबर|अंक)|(?:\d+|दस|पंद्रह|बीस)\s*(?:नंबर|अंक|मार्क्स)\s*(?:का\s*सवाल|मिलते|दिलाता)|यूनिवर्सिटी\s*(?:एग्जाम|परीक्षा)|अकादमी\s*में\s*आएगा|पिछले\s*लेक्चर\s*में|अगले\s*लेक्चर\s*में)[^।!?]*[।!?]?\s*",
@@ -217,6 +224,79 @@ def clean_spoken_line(raw):
     t = re.sub(r"[*_`#]", "", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t
+
+
+def fix_speaker_self_address(spk, txt):
+    """Strict vocative-only self-address fix: fixes Sona calling Guru 'सोना' or Guru calling Sona 'गुरु'
+    WITHOUT ever touching nouns like 'सोना और चाँदी' or proper names like 'गुरु नानक'."""
+    if not txt:
+        return txt
+    if spk == "f":
+        # 1) Preceded by explicit Hindi vocative callout
+        txt = re.sub(r"(^|[\s,।!?—-])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो)(\s+)सोना(?=[,!?।—\s-]|$)", r"\1\2\3गुरु", txt)
+        # 2) At sentence start immediately followed by punctuation
+        txt = re.sub(r"^सोना(?=\s*[,!?—-])", "गुरु", txt)
+        # 3) Preceded by comma or space and immediately followed by sentence/clause punctuation
+        txt = re.sub(r"([,])(\s*)सोना(?=[,!?।—-]|$)", r"\1\2गुरु", txt)
+        txt = re.sub(r"(\s+)सोना(?=[!?।—-](?:\s|$))", r"\1गुरु", txt)
+        txt = re.sub(r"(^|[\s,।!?—-])Sona(?=[,!?।—-])", r"\1Guru", txt)
+    else:
+        # 1) Preceded by explicit Hindi vocative callout
+        txt = re.sub(r"(^|[\s,।!?—-])(अरे|ओ|सुनो|देखो|यार|भाई|बताओ|रुको|समझो)(\s+)गुरु(?:\s*जी)?(?=[,!?।—\s-]|$)", r"\1\2\3सोना", txt)
+        # 2) At sentence start immediately followed by punctuation
+        txt = re.sub(r"^गुरु(?:\s*जी)?(?=\s*[,!?—-])", "सोना", txt)
+        # 3) Preceded by comma or space and immediately followed by sentence/clause punctuation
+        txt = re.sub(r"([,])(\s*)गुरु(?:\s*जी)?(?=[,!?।—-]|$)", r"\1\2सोना", txt)
+        txt = re.sub(r"(\s+)गुरु(?:\s*जी)?(?=[!?।—-](?:\s|$))", r"\1सोना", txt)
+        txt = re.sub(r"(^|[\s,।!?—-])Guru(?=[,!?।—-])", r"\1Sona", txt)
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def normalize_for_dedupe(txt):
+    return re.sub(r"[^a-z0-9\u0900-\u097f]+", " ", str(txt or "").lower()).strip()
+
+
+def is_duplicate_turn(txt, recent_turns, threshold=0.84):
+    """Drop verbatim or near-verbatim repeated dialogue turns (fixes back-to-back repeat glitches)."""
+    norm = normalize_for_dedupe(txt)
+    if len(norm) < 18:
+        return False
+    for prev in recent_turns[-14:]:
+        pnorm = normalize_for_dedupe(prev.get("t", ""))
+        if len(pnorm) < 18:
+            continue
+        if norm == pnorm:
+            return True
+        if len(norm) >= 28 and (norm in pnorm or pnorm in norm):
+            return True
+        if difflib.SequenceMatcher(None, norm, pnorm).ratio() >= threshold:
+            return True
+    return False
+
+
+def update_phrase_tracker(phrase_counts, turns):
+    """Track recurring 2-3 word Hindi starter/filler n-grams across scenes so the next scene naturally avoids them."""
+    for row in turns:
+        words = [w for w in re.findall(r"[\u0900-\u097f]{2,}", row.get("t", ""))]
+        if len(words) < 2:
+            continue
+        # Focus primarily on the opening 6 words of each turn (where takiya-kalam habits occur)
+        head = words[:6]
+        seen_in_turn = set()
+        for n in (2, 3):
+            for i in range(0, len(head) - n + 1):
+                gram = head[i : i + n]
+                if all(w in COMMON_HINDI_STOPWORDS for w in gram):
+                    continue
+                key = " ".join(gram)
+                if key not in seen_in_turn:
+                    seen_in_turn.add(key)
+                    phrase_counts[key] += 1
+
+
+def get_overused_phrases(phrase_counts, limit=10):
+    overused = [p for p, cnt in phrase_counts.most_common(40) if cnt >= 2]
+    return overused[:limit]
 
 
 def parse_json_robust(raw_text, expect_array=True):
@@ -236,22 +316,20 @@ def parse_json_robust(raw_text, expect_array=True):
 
 
 def _synthesize_tts_single(pool, turns):
+    # STRICT CLEAN `Guru:` / `Sona:` PREFIXES ONLY — zero parenthetical acting directives!
     lines = []
     for row in turns:
         spk = "Sona" if row.get("s") == "f" else "Guru"
-        emo = TTS_EMOTION_DIRECTIVES.get(row.get("e", ""), "")
-        txt = row.get("t", "").strip()
+        txt = clean_spoken_line(row.get("t", ""))
         if not txt:
             continue
-        if emo:
-            lines.append(f"{spk} ({emo}): {txt}")
-        else:
-            lines.append(f"{spk}: {txt}")
+        lines.append(f"{spk}: {txt}")
     script_body = "\n".join(lines)
+    # Exact proven open-throat studio lead from Shastrya Live Studio
     tts_prompt = (
-        "Perform this natural Hindi conversational podcast between Guru (warm male storyteller) "
-        "and Sona (expressive female co-host). Speak purely the dialogue lines with authentic "
-        "Indian conversational rhythm, natural breaths, and heartfelt warmth:\n\n" + script_body
+        "Speak this natural, warm, lively everyday North-Indian Hindi podcast conversation "
+        "between two close friends Guru (male) and Sona (female) with authentic Indian "
+        "conversational rhythm and zero robotic pauses:\n\n" + script_body
     )
 
     last_err = None
@@ -275,8 +353,8 @@ def _synthesize_tts_single(pool, turns):
                 "speechConfig": {
                     "multiSpeakerVoiceConfig": {
                         "speakerVoiceConfigs": [
-                            {"speaker": "Guru", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Orus"}}},
-                            {"speaker": "Sona", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Aoede"}}},
+                            {"speaker": "Guru", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": TTS_VOICE_GURU}}},
+                            {"speaker": "Sona", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": TTS_VOICE_SONA}}},
                         ]
                     }
                 },
@@ -314,11 +392,10 @@ def _synthesize_tts_single(pool, turns):
 
 
 def synthesize_tts_pcm(pool, turns):
-    """Render mega-batched multi-speaker PCM16 with automatic half-split resilience."""
+    """Render speaker-locked multi-speaker PCM16 with automatic half-split resilience."""
     try:
         return _synthesize_tts_single(pool, turns)
     except Exception as err:
-        # If batch was large (>6 turns) and failed on a non-quota error, split in half once
         msg = str(err).lower()
         if len(turns) >= 6 and not any(k in msg for k in ("perday", "daily", "quota", "429")):
             mid = len(turns) // 2
@@ -344,7 +421,7 @@ def build_podcast(job_path):
     cache_dir.mkdir(parents=True, exist_ok=True)
     cached_script_file = cache_dir / "script.json"
 
-    print(f"[Cloud Studio] Starting '{title}' ({unit_key}) with {len(raw_items)} blocks and {len(pool.keys)} keys.", flush=True)
+    print(f"[Cloud Studio v18] Starting '{title}' ({unit_key}) with {len(raw_items)} blocks and {len(pool.keys)} keys.", flush=True)
 
     # ZERO-WASTE CHECKPOINT 1: Reuse already-drafted script if present!
     all_turns = []
@@ -358,38 +435,50 @@ def build_podcast(job_path):
             all_turns = []
 
     if not all_turns:
-        # STAGE 1 & 2: Story Blueprint (Intro/Conclusion Consolidation + A->B->C)
-        tmin = max(min(len(raw_items), 3), min(len(raw_items), round(len(raw_items) * 0.45)))
-        tmax = max(tmin + 2, min(len(raw_items), round(len(raw_items) * 0.85)))
+        # STAGE 1 & 2: Natural Single-Arc Story Blueprint (Zero-Repeat Merging without Fact Loss)
+        tmin = max(min(len(raw_items), 3), min(10, round(len(raw_items) * 0.32)))
+        tmax = max(tmin + 2, min(len(raw_items), max(12, round(len(raw_items) * 0.65))))
         digest = "\n".join(
             f"[#{i}] {sanitize_spoken_context(it.get('sectionTitle') or it.get('topic') or '')[:95]} | "
             f"Terms: {sanitize_spoken_context(it.get('enHint') or '')[:90]} | "
             f"Core: {sanitize_spoken_context(it.get('exp') or it.get('ans') or '')[:260]}"
             for i, it in enumerate(raw_items)
         )
-        director_sys = f"""You are India's greatest Documentary & Conversational Podcast Story-Architect creating a timeless, value-neutral, YouTube/Spotify-grade audio documentary.
-Plan between {tmin} and {tmax} rich scenes covering 100% of unique facts, thinkers, years, formulas, drugs, and mechanisms from [#0..#{len(raw_items)-1}].
-MERGE repeated intros (प्रस्तावना/भूमिका) and conclusions (निष्कर्ष) into the ONE true Deep Dissection scene ("src": [idx1, idx2...]).
-Strict A -> B -> C progression, adaptive complexity ("crisp"|"medium"|"deep"), fresh subject-native grounded real-world scenes (zero fake fictional skits about thinkers), and fill any missing logical bridges.
+        director_sys = f"""You are India's finest conversational audio documentary architect crafting a single seamless podcast episode.
+Plan between {tmin} and {tmax} distinct, zero-repeat Story Chapters covering 100% of unique facts, thinkers, years, formulas, codes, drugs, and mechanisms from [#0..#{len(raw_items)-1}].
+CRITICAL RULES:
+- MERGE overlapping blocks, repeated intros (प्रस्तावना/भूमिका), and repeated conclusions (निष्कर्ष) into ONE unified chapter using "src": [idx1, idx2...].
+- NEVER create mid-episode wrap-ups or fake endings: ONLY Scene 1 opens the episode, and ONLY the final scene closes the episode.
+- Strict logical progression (A -> B -> C), zero repeated facts across chapters, and fresh everyday Indian analogies tailored to each concept.
 Return ONLY strict JSON:
-{{"scenes":[{{"sceneTitle":"...","complexity":"crisp|medium|deep","openingStyle":"naive_misconception|vivid_daily_scene|playful_debate|mystery_paradox|human_empathy","src":[0],"teachFresh":"...","callbackOnly":"","sensoryMovie":"...","weakestQuestion":"...","topperTakeaway":"...","bridgeHook":"..."}}]}}"""
+{{"scenes":[{{"sceneTitle":"...","complexity":"crisp|medium|deep","src":[0],"teachFresh":"...","everydayAnalogy":"...","curiousQuestion":"...","bridgeHook":"..."}}]}}"""
 
         bp_raw = call_gemini_text(pool, f"Unit: {title}\n\n{digest}", director_sys, json_mode=True, temperature=0.42)
         bp = parse_json_robust(bp_raw, expect_array=False) or {}
-        scenes = bp.get("scenes") if isinstance(bp.get("scenes"), list) and len(bp.get("scenes")) >= max(2, int(len(raw_items) * 0.45)) else []
+        # Accept any valid consolidated blueprint with >= min(len(raw_items), 3) scenes (fixes the old 0.45 rejection bug!)
+        cand_scenes = bp.get("scenes") if isinstance(bp.get("scenes"), list) else []
+        scenes = cand_scenes if len(cand_scenes) >= min(len(raw_items), 3) else []
         if not scenes:
             scenes = [{"sceneTitle": sanitize_spoken_context(it.get("sectionTitle") or it.get("topic") or f"Part {i+1}"), "complexity": "medium", "src": [i]} for i, it in enumerate(raw_items)]
 
-        # STAGE 3 & 4: Studio Dialogue + Kohinoor Purity
-        script_sys = """तुम भारत के सबसे सहज, आत्मीय और हिप्नोटिक हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m") और सोना ("f") के बीच 100% निष्पक्ष YouTube/Spotify ब्रॉडकास्ट बातचीत लिखो।
-- कोई परीक्षा, नंबर, कॉलम/टेबल, प्रोफेसर, यूनिवर्सिटी या "पिछले लेक्चर" की बात नहीं।
-- पानी जैसी आसान बोलचाल की हिंदी + हर ज़रूरी मूल Technical Term / Code / Thinker / Year एक बार स्पष्ट बोलो।
-- सच्ची ज़मीनी व ऐतिहासिक कहानियाँ (कोई बनावटी काल्पनिक किस्सा नहीं), विविध मानवीय भाव, स्वाभाविक भारतीय हुँकारी ("हम्म...", "अच्छा, फिर?", "ओह!") और अटल A -> B -> C प्रवाह।
-- हर संवाद में "e" चुनो: "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"।
-केवल STRICT JSON Array लौटाओ: [{"s":"m","t":"...","e":"warm_story"}]"""
+        print(f"[Cloud Studio v18] Blueprint consolidated {len(raw_items)} blocks into {len(scenes)} zero-repeat chapters.", flush=True)
+
+        # STAGE 3 & 4: Natural Pan-India Conversational Storytelling (Zero Catchphrase Templates!)
+        script_sys = """तुम भारत के सबसे सहज, जीवंत और दिलचस्प हिंदी पॉडकास्ट लेखक हो — गुरु ("m", शांत और हाज़िरजवाब दोस्त-गाइड) और सोना ("f", जिज्ञासु, तेज़-तर्रार और हँसमुख को-होस्ट) के बीच बिल्कुल असली बातचीत लिखो।
+
+कठोर सिद्धांत:
+1. कोई परीक्षा, नंबर, कॉपी, टेबल, प्रोफेसर, यूनिवर्सिटी या "पिछले लेक्चर" की बात नहीं।
+2. आसान, पानी जैसी आम बोलचाल की हिंदी — भारी किताबी संस्कृत अनुवाद से बचो। हर ज़रूरी अंग्रेज़ी/टेक्निकल टर्म, थिंकर, साल, कोड या फ़ॉर्मूला बातचीत के नैचुरल बहाव में ऐसे पिरोओ जैसे दो पढ़े-लिखे भारतीय दोस्त आम बातचीत में बोलते हैं (हर बार अलग अंदाज़ में, कभी एक ही साँचे में नहीं)।
+3. असली भारतीय रोज़मर्रा के उदाहरण (घर-परिवार, हॉस्टल, मोहल्ला, चाय की टपरी, दफ़्तर, क्रिकेट) और स्वस्थ, हल्का-फुल्का ह्यूमर — ताकि रात में थका हुआ श्रोता भी मुस्कुराते हुए, बिना बोर हुए सब कुछ दिमाग़ में बैठा ले। कोई अश्लीलता या बनावटी ड्रामा नहीं।
+4. ज़ीरो तकिया-कलाम: गुरु या सोना कभी एक ही तारीफ़ या प्रतिक्रिया बार-बार न दोहराएं।
+5. सटीक संबोधन: गुरु सामने वाले को सिर्फ़ "सोना" कह सकता है (कभी "गुरु" नहीं), और सोना सामने वाले को सिर्फ़ "गुरु" कह सकती है (कभी "सोना" नहीं)।
+6. बीच के सीन में कभी एपिसोड ख़त्म करने या "आख़िर में निचोड़" वाली बात मत लिखो — सीधा अगले हिस्से के लिए स्वाभाविक उत्सुकता छोड़ो।
+
+केवल STRICT JSON Array लौटाओ: [{"s":"m","t":"..."},{"s":"f","t":"..."}]"""
 
         memory_ledger = []
         seen_lines = set()
+        phrase_counts = Counter()
 
         for s_idx, sc in enumerate(scenes):
             src_indices = [int(x) for x in (sc.get("src") or [min(s_idx, len(raw_items) - 1)]) if isinstance(x, (int, float)) and 0 <= int(x) < len(raw_items)]
@@ -407,37 +496,56 @@ Return ONLY strict JSON:
                     if ln.strip():
                         deduped.append(ln.strip())
             comp = sc.get("complexity", "medium")
-            span = "6 से 9" if comp == "crisp" else ("14 से 20" if comp == "deep" else "10 से 14")
+            span = "6 से 9" if comp == "crisp" else ("12 से 16" if comp == "deep" else "9 से 12")
             tail_ctx = "\n".join(f"{'गुरु' if x['s']=='m' else 'सोना'}: {x['t']}" for x in all_turns[-3:])
-            mem_ctx = "\n".join(f"- {m}" for m in memory_ledger[-20:])
+            mem_ctx = "\n".join(f"- {m}" for m in memory_ledger[-18:])
+            overused = get_overused_phrases(phrase_counts)
+            ban_ctx = (", ".join(overused)) if overused else ""
+
+            arc_note = (
+                "यह पहला चैप्टर है — सीधे एक दिलचस्प हुक से बातचीत शुरू करो।"
+                if s_idx == 0 else (
+                    "यह आख़िरी चैप्टर है — नया कंटेंट पूरा करके 2-3 संवाद में एक यादगार, हल्का-फुल्का समापन करो।"
+                    if s_idx == len(scenes) - 1 else
+                    "यह बीच का चैप्टर है — पिछले संवाद से सीधा जुड़ो, कोई नकली समापन या पुराना रीकैप मत करो।"
+                )
+            )
+
             u_prompt = (
-                f"अध्याय: {title}\nसीन {s_idx+1}/{len(scenes)}: {sc.get('sceneTitle','')}\n"
-                f"गहराई: {comp} (ठीक {span} स्वाभाविक संवाद)\n"
-                f"अंदाज़: {sc.get('openingStyle','vivid_daily_scene')}\n"
-                f"ताज़ा दृश्य: {sc.get('sensoryMovie','')}\n"
-                f"भोला सवाल: {sc.get('weakestQuestion','')}\n"
-                f"निचोड़: {sc.get('topperTakeaway','')}\n"
-                f"नया ज्ञान: {sc.get('teachFresh','')}\n"
-                f"कॉलबैक (1 लाइन अधिकतम): {sc.get('callbackOnly','')}\n"
-                f"स्रोत: {'। '.join(deduped)[:3200]}\n"
-                + (f"\nअब तक कवर हो चुका:\n{mem_ctx}\n" if mem_ctx else "")
-                + (f"\nपिछले संवाद:\n{tail_ctx}\n" if tail_ctx else "")
+                f"अध्याय: {title}\nचैप्टर {s_idx+1}/{len(scenes)}: {sc.get('sceneTitle','')}\n"
+                f"पड़ाव: {arc_note}\n"
+                f"लम्बाई: ठीक {span} स्वाभाविक संवाद\n"
+                f"देसी संदर्भ: {sc.get('everydayAnalogy','')}\n"
+                f"जिज्ञासा: {sc.get('curiousQuestion','')}\n"
+                f"मुख्य नया विषय: {sc.get('teachFresh','')}\n"
+                f"अगला जुड़ाव: {sc.get('bridgeHook','')}\n"
+                f"स्रोत सामग्री: {'। '.join(deduped)[:3400]}\n"
+                + (f"\nअब तक कवर हो चुका (दोबारा मत दोहराना):\n{mem_ctx}\n" if mem_ctx else "")
+                + (f"\nये शब्द/वाक्यांश पहले आ चुके हैं, अब इनका इस्तेमाल मत करना: {ban_ctx}\n" if ban_ctx else "")
+                + (f"\nपिछले संवाद (यहीं से आगे बढ़ो):\n{tail_ctx}\n" if tail_ctx else "")
                 + "\nकेवल STRICT JSON Array लौटाओ।"
             )
-            raw_turns = call_gemini_text(pool, u_prompt, script_sys, json_mode=True, temperature=0.70)
+            raw_turns = call_gemini_text(pool, u_prompt, script_sys, json_mode=True, temperature=0.72)
             parsed = parse_json_robust(raw_turns, expect_array=True) or []
+            scene_turns = []
             for row in parsed:
                 if not isinstance(row, dict):
                     continue
+                spk = "f" if str(row.get("s", "")).lower() == "f" else "m"
                 txt = clean_spoken_line(row.get("t") or row.get("text") or "")
+                txt = fix_speaker_self_address(spk, txt)
                 if len(txt) < 2:
                     continue
-                spk = "f" if str(row.get("s", "")).lower() == "f" else "m"
-                emo = row.get("e", "") if row.get("e", "") in TTS_EMOTION_DIRECTIVES else "warm_story"
-                all_turns.append({"s": spk, "t": txt, "e": emo})
+                if is_duplicate_turn(txt, all_turns):
+                    print(f"[Cloud Studio v18] Dropped near-duplicate turn: {txt[:48]}...", flush=True)
+                    continue
+                turn_obj = {"s": spk, "t": txt}
+                all_turns.append(turn_obj)
+                scene_turns.append(turn_obj)
+            update_phrase_tracker(phrase_counts, scene_turns)
             if sc.get("sceneTitle"):
-                memory_ledger.append(str(sc["sceneTitle"])[:60])
-            print(f"[Cloud Studio] Scene {s_idx+1}/{len(scenes)} drafted ({len(all_turns)} total turns).", flush=True)
+                memory_ledger.append(str(sc["sceneTitle"])[:65])
+            print(f"[Cloud Studio v18] Chapter {s_idx+1}/{len(scenes)} drafted ({len(all_turns)} total turns).", flush=True)
 
         if len(all_turns) < 4:
             raise RuntimeError("Script synthesis produced too few turns.")
@@ -446,63 +554,76 @@ Return ONLY strict JSON:
         cached_script_file.write_text(json.dumps(all_turns, ensure_ascii=False), encoding="utf-8")
         print(f"[Cloud Studio] Script checkpoint saved ({len(all_turns)} turns).", flush=True)
 
-    # STAGE 5: Smart 18-turn / 2400-char Mega-Batch Multi-Speaker TTS (45% fewer API calls!)
+    # STAGE 5: Speaker-Locked 12-turn / 1500-char Multi-Speaker TTS Batching (zero voice drift!)
     batches = []
     cur, cur_chars = [], 0
     for row in all_turns:
         c = len(row["t"])
-        if cur and (len(cur) >= 18 or cur_chars + c > 2400):
+        if cur and (len(cur) >= 12 or cur_chars + c > 1500):
             batches.append(cur)
             cur, cur_chars = [], 0
         cur.append(row)
         cur_chars += c
     if cur:
         batches.append(cur)
+    # Prevent a 1-turn single-speaker tail batch from tripping multiSpeakerVoiceConfig
+    if len(batches) >= 2 and len(batches[-1]) == 1:
+        batches[-2].extend(batches.pop())
 
-    print(f"[Cloud Studio] Rendering {len(batches)} mega-batched TTS audio chunks...", flush=True)
-    pcm_chunks = []
-    silence_gap = b"\x00\x00" * int(24000 * 0.22)
+    print(f"[Cloud Studio v18] Rendering {len(batches)} speaker-locked TTS audio batches (Fenrir + Kore)...", flush=True)
+    sr, ch, bps = 24000, 1, 16
+    silence_gap = b"\x00\x00" * int(sr * 0.22)
+    batch_mp3s = []
     for b_idx, batch in enumerate(batches):
-        batch_file = cache_dir / f"b_{b_idx:03d}.pcm"
-        if batch_file.exists() and batch_file.stat().st_size > 2000:
-            pcm = batch_file.read_bytes()
-            print(f"[Cloud Studio] Audio batch {b_idx+1}/{len(batches)} RESUMED from cache ({len(pcm)} bytes) — 0 TTS calls!", flush=True)
+        batch_mp3 = cache_dir / f"b_{b_idx:03d}.mp3"
+        if batch_mp3.exists() and batch_mp3.stat().st_size > 1024:
+            print(f"[Cloud Studio] Audio batch {b_idx+1}/{len(batches)} RESUMED from compact MP3 cache ({batch_mp3.stat().st_size // 1024} KB) — 0 TTS calls!", flush=True)
         else:
-            pcm = synthesize_tts_pcm(pool, batch)
-            batch_file.write_bytes(pcm)
-            print(f"[Cloud Studio] Audio batch {b_idx+1}/{len(batches)} rendered & cached ({len(pcm)} bytes).", flush=True)
+            pcm = synthesize_tts_pcm(pool, batch) + silence_gap
+            tmp_wav = cache_dir / f"b_{b_idx:03d}.tmp.wav"
+            with open(tmp_wav, "wb") as wf:
+                wf.write(b"RIFF")
+                wf.write(struct.pack("<I", 36 + len(pcm)))
+                wf.write(b"WAVEfmt ")
+                wf.write(struct.pack("<IHHIIHH", 16, 1, ch, sr, sr * ch * (bps // 8), ch * (bps // 8), bps))
+                wf.write(b"data")
+                wf.write(struct.pack("<I", len(pcm)))
+                wf.write(pcm)
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", str(tmp_wav), "-codec:a", "libmp3lame", "-b:a", "96k", "-ar", "24000", "-ac", "1", str(batch_mp3)],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            tmp_wav.unlink(missing_ok=True)
+            print(f"[Cloud Studio] Audio batch {b_idx+1}/{len(batches)} rendered & cached ({batch_mp3.stat().st_size // 1024} KB).", flush=True)
             time.sleep(2.5)
-        pcm_chunks.append(pcm)
-        pcm_chunks.append(silence_gap)
+        batch_mp3s.append(batch_mp3)
 
-    # STAGE 6: Stitch WAV & Master Studio MP3 via ffmpeg (-16 LUFS)
+    # STAGE 6: Stitch Compact MP3 Batches & Master Clean Broadcast MP3 via ffmpeg (-16 LUFS, zero muffled EQ)
     out_dir = Path("cloud_podcasts")
     out_dir.mkdir(parents=True, exist_ok=True)
-    raw_pcm = b"".join(pcm_chunks)
-    wav_tmp = out_dir / f"{unit_key}.tmp.wav"
     mp3_path = out_dir / f"{unit_key}.mp3"
     script_path = out_dir / f"{unit_key}.json"
-
-    sr, ch, bps = 24000, 1, 16
-    with open(wav_tmp, "wb") as wf:
-        wf.write(b"RIFF")
-        wf.write(struct.pack("<I", 36 + len(raw_pcm)))
-        wf.write(b"WAVEfmt ")
-        wf.write(struct.pack("<IHHIIHH", 16, 1, ch, sr, sr * ch * (bps // 8), ch * (bps // 8), bps))
-        wf.write(b"data")
-        wf.write(struct.pack("<I", len(raw_pcm)))
-        wf.write(raw_pcm)
+    concat_list = cache_dir / "concat_list.txt"
+    concat_list.write_text("\n".join(f"file '{p.resolve().as_posix()}'" for p in batch_mp3s), encoding="utf-8")
 
     cmd = [
-        "ffmpeg", "-y", "-i", str(wav_tmp),
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
         "-af", "highpass=f=65,loudnorm=I=-16:TP=-1.5:LRA=11",
         "-codec:a", "libmp3lame", "-b:a", "96k", "-ar", "24000", "-ac", "1",
         str(mp3_path),
     ]
     subprocess.run(cmd, check=True)
-    wav_tmp.unlink(missing_ok=True)
 
-    duration_sec = round(len(raw_pcm) / (sr * 2), 1)
+    # Measure exact mastered duration via ffprobe (fallback to size estimate)
+    duration_sec = round(mp3_path.stat().st_size / 12000.0, 1)
+    try:
+        pr = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(mp3_path)],
+            capture_output=True, text=True, check=True,
+        )
+        duration_sec = round(float(pr.stdout.strip()), 1)
+    except Exception:
+        pass
     script_path.write_text(json.dumps({"unitKey": unit_key, "title": title, "domain": domain, "turns": all_turns}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Update cloud_podcasts/manifest.json
@@ -527,7 +648,7 @@ Return ONLY strict JSON:
 
     # Clean up temporary checkpoint cache after final MP3 succeeds
     shutil.rmtree(cache_dir, ignore_errors=True)
-    print(f"[Cloud Studio] SUCCESS! Mastered {mp3_path} ({mp3_path.stat().st_size // 1024} KB, {duration_sec}s).", flush=True)
+    print(f"[Cloud Studio v18] SUCCESS! Mastered {mp3_path} ({mp3_path.stat().st_size // 1024} KB, {duration_sec}s).", flush=True)
 
 
 if __name__ == "__main__":

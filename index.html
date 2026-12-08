@@ -9159,6 +9159,10 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
   width: 100%;
   margin-top: 2px;
 }
+.pm-lobby-actions.hidden,
+.pm-lobby-sub-actions.hidden {
+  display: none !important;
+}
 .pm-lobby-actions > #pm-btn-start {
   flex: 0 1 240px;
   min-width: 190px;
@@ -37969,15 +37973,15 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
   const TTS_STYLE_GURU = 'Deep resonant adult male North-Indian Hindi podcast host (strictly masculine baritone chest voice, zero female pitch drift), friendly calm mentor tone, lively natural conversational Indian rhythm, clear Indian-English pronunciation for technical terms.';
   const TTS_STYLE_SONA = 'Bright clear young adult female North-Indian Hindi podcast co-host (strictly feminine soprano-alto timbre, zero masculine pitch drift), curious expressive friendly tone, lively natural Indian conversational rhythm, clear Indian-English pronunciation for technical terms.';
   const TTS_EMOTION_DIRECTIVES = {
-    warm_story: 'Deliver with intimate unhurried fireside storytelling, a warm smile audible in the voice, natural breathing pauses, and effortless human cadence.',
-    curious: 'Deliver with genuine leaning-in curiosity, gentle rising inquisitive intonation, and authentic wonder as if discovering something fascinating.',
-    aha_excited: 'Deliver with a sudden delighted lightbulb realization, bright smiling energy, warm enthusiasm, and crisp lively rhythm.',
-    soft_secret: 'Lower voice slightly with playful conspiratorial intimacy, pausing naturally just before the key reveal so the listener leans in.',
-    playful_tease: 'Deliver with lighthearted close-friend banter, a subtle amused grin in the voice, and relaxed natural Indian chemistry.',
-    deep_awe: 'Slow the pace slightly with heartfelt, deeply moved, goosebump-worthy emotional weight and sincere resonant warmth.',
-    gentle_reassure: 'Deliver with warm empathetic reassurance, comforting close-friend calm, soft encouraging intonation, and zero rush.',
-    thoughtful_sigh: 'Deliver with a quiet, reflective, slightly poignant or sobering human tone, taking a gentle natural breath as if genuinely moved or thinking deeply.',
-    genuine_surprise: 'Deliver with crisp, authentic, unscripted surprise and wide-eyed fascination, zero exaggerated theatrics.'
+    warm_story: 'Speak clearly and openly with warm, relaxed everyday podcast storytelling and effortless Indian conversational cadence.',
+    curious: 'Speak clearly with natural, genuine curiosity and lively inquisitive tone.',
+    aha_excited: 'Speak openly with bright, energetic realization and crisp lively rhythm.',
+    soft_secret: 'Speak clearly with engaging, playful emphasis right before the key point, keeping full open-throat vocal clarity.',
+    playful_tease: 'Speak with lighthearted close-friend banter, warm humor, and relaxed natural Indian chemistry.',
+    deep_awe: 'Speak with steady, heartfelt resonance and clear, unhurried emphasis.',
+    gentle_reassure: 'Speak with warm, reassuring close-friend clarity and relaxed conversational pace.',
+    thoughtful_sigh: 'Speak with calm, reflective clarity and natural conversational rhythm.',
+    genuine_surprise: 'Speak with crisp, authentic surprise and natural vocal energy, zero exaggerated theatrics.'
   };
   function inferTurnEmotion(text, speaker) {
     const t = String(text || '');
@@ -50926,7 +50930,7 @@ ${docStyles}
   // Secret 5-tap unlock on Podcast Mehfil header title (for Creator only — invisible to normal users!)
   try {
     let tapCount = 0, tapTimer = null;
-    const pmHeadTitle = document.querySelector('#pm-modal .pm-title, #pm-modal h3');
+    const pmHeadTitle = (document.getElementById('pm-studio-title') || document.getElementById('pm-lobby-title'));
     if (pmHeadTitle) {
       pmHeadTitle.addEventListener('click', () => {
         tapCount++;
@@ -51025,10 +51029,10 @@ ${docStyles}
   let liveOverrideForUnit = null;
 
   function syncLobbyApiGuard(state, uKey) {
-    const lobbyWrap = document.querySelector('#pm-modal .pm-lobby-actions');
+    const lobbyWrap = document.querySelector('#pm-state-ready .pm-lobby-actions, .pm-lobby-actions');
     const startBtn = document.getElementById('pm-btn-start');
     const startLbl = document.getElementById('pm-btn-start-label');
-    const subWrap = document.querySelector('#pm-modal .pm-lobby-sub-actions');
+    const subWrap = document.querySelector('#pm-state-ready .pm-lobby-sub-actions, .pm-lobby-sub-actions');
     let liveToggle = document.getElementById('pm-cloud-live-toggle');
     if (!liveToggle && dock) {
       liveToggle = document.createElement('button');
@@ -51038,9 +51042,16 @@ ${docStyles}
       liveToggle.textContent = 'Need Live Q&A instead?';
       liveToggle.addEventListener('click', () => {
         liveOverrideForUnit = uKey;
-        if (lobbyWrap) lobbyWrap.classList.remove('hidden');
-        if (startBtn) { startBtn.disabled = false; startBtn.style.opacity = ''; startBtn.style.pointerEvents = ''; }
-        if (subWrap) subWrap.classList.remove('hidden');
+        if (lobbyWrap) { lobbyWrap.classList.remove('hidden'); lobbyWrap.style.display = ''; }
+        if (startBtn) {
+          startBtn.disabled = false;
+          startBtn.style.opacity = '';
+          startBtn.style.pointerEvents = '';
+          if (startBtn.dataset.origLbl && startLbl && startLbl.textContent === 'Offline Audio Preparing...') {
+            startLbl.textContent = startBtn.dataset.origLbl;
+          }
+        }
+        if (subWrap) { subWrap.classList.remove('hidden'); subWrap.style.display = ''; }
         liveToggle.style.display = 'none';
       });
       dock.appendChild(liveToggle);
@@ -51049,13 +51060,22 @@ ${docStyles}
     const overridden = !!(liveOverrideForUnit && liveOverrideForUnit === uKey);
 
     if (state === 'ready' && !overridden) {
-      // Zero Duplicate API Burn: Offline MP3 is ready, so hide live-API Start Mehfil by default!
-      if (lobbyWrap) lobbyWrap.classList.add('hidden');
+      // Zero Duplicate API Burn: Offline MP3 is ready, so hide Start Mehfil & Preparing button 100%!
+      if (lobbyWrap) { lobbyWrap.classList.add('hidden'); lobbyWrap.style.display = 'none'; }
+      if (subWrap) { subWrap.classList.add('hidden'); subWrap.style.display = 'none'; }
+      if (startBtn) {
+        startBtn.disabled = false;
+        startBtn.style.opacity = '';
+        startBtn.style.pointerEvents = '';
+        if (startBtn.dataset.origLbl && startLbl && startLbl.textContent === 'Offline Audio Preparing...') {
+          startLbl.textContent = startBtn.dataset.origLbl;
+        }
+      }
       if (liveToggle) liveToggle.style.display = 'inline-block';
       return;
     }
 
-    if (lobbyWrap) lobbyWrap.classList.remove('hidden');
+    if (lobbyWrap) { lobbyWrap.classList.remove('hidden'); lobbyWrap.style.display = ''; }
     if (liveToggle) liveToggle.style.display = 'none';
 
     if (state === 'building') {
@@ -51067,7 +51087,7 @@ ${docStyles}
         startBtn.style.pointerEvents = 'none';
         if (startLbl) startLbl.textContent = 'Offline Audio Preparing...';
       }
-      if (subWrap) subWrap.classList.add('hidden');
+      if (subWrap) { subWrap.classList.add('hidden'); subWrap.style.display = 'none'; }
       return;
     }
 
@@ -51080,7 +51100,7 @@ ${docStyles}
         startLbl.textContent = startBtn.dataset.origLbl;
       }
     }
-    if (subWrap) subWrap.classList.remove('hidden');
+    if (subWrap) { subWrap.classList.remove('hidden'); subWrap.style.display = ''; }
   }
 
   let refreshSeq = 0;
