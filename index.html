@@ -39852,10 +39852,10 @@ Return STRICT JSON only.`;
     savePodcastHistory(hist);
     [
       id,
-      MEM_PREFIX + 'script_v20::' + id,
-      MEM_PREFIX + 'script_partial_v20::' + id,
-      MEM_PREFIX + 'script_v20::' + id,
-      MEM_PREFIX + 'script_partial_v20::' + id,
+      MEM_PREFIX + 'script_v21::' + id,
+      MEM_PREFIX + 'script_partial_v21::' + id,
+      MEM_PREFIX + 'script_v21::' + id,
+      MEM_PREFIX + 'script_partial_v21::' + id,
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
       MEM_PREFIX + 'script_v6::' + id,
@@ -41969,7 +41969,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       /[^।!?]*(?:कॉलम\s*बना|टेबल\s*बना|प्रोफेसर\s*(?:खुश|नंबर|अंक)|परीक्षा\s*के\s*मैदान|(?:\d+|दस|पंद्रह|बीस)\s*(?:नंबर|अंक|मार्क्स)\s*(?:का\s*सवाल|मिलते|दिलाता)|यूनिवर्सिटी\s*(?:एग्जाम|परीक्षा)|अकादमी\s*में\s*आएगा|पिछले\s*लेक्चर\s*में|अगले\s*लेक्चर\s*में|यूनिट\s*(?:एक|दो|तीन|चार|पाँच|\d+)|अगली\s*यूनिट|पिछली\s*यूनिट)[^।!?]*[।!?]?\s*/gi
     ];
     const roboticSelfOpeners = /^(?:(?:देखो|अच्छा|सुनो|हाँ)[,\s]+)?(?:मैं\s+(?:तुम्हें\s+)?बताता\s+हूँ|मैं\s+(?:तुम्हें\s+)?बताती\s+हूँ|मैं\s+कहता\s+हूँ|मैं\s+कहती\s+हूँ|मैं\s+सोचती\s+हूँ|मैं\s+कुछ\s+कहती\s+हूँ|चलो\s+अब\s+समझते\s+हैं|आइए\s+जानते\s+हैं)[,!।:\s-]*/i;
-    const leadClichés = /^(?:अरे वाह|बिल्कुल सही|बहुत बढ़िया|हाँ बिल्कुल|सही पकड़ा|एकदम सही पकड़ा|कमाल है|बिल्कुल सही फरमाया|सही फरमाया|सटीक फरमाया|सटीक पकड़ा|शानदार पकड़ा|बिल्कुल सटीक नब्ज़ पकड़ ली|बात की नब्ज़ पकड़ ली|सटीक उपमा पकड़ी)[,!।\s]*/i;
+    const leadClichés = /^(?:अरे वाह|बिल्कुल सही|बहुत बढ़िया|हाँ बिल्कुल|शाबाश|बहुत अच्छे|बिल्कुल सही समझी|सही पकड़ा|सही पकड़ी|ठीक पकड़ी|सटीक पकड़ी|एकदम सही पकड़ा|कमाल है|बिल्कुल सही फरमाया|सही फरमाया|सटीक फरमाया|सटीक पकड़ा|शानदार पकड़ा|बिल्कुल सटीक नब्ज़ पकड़ ली|बात की नब्ज़ पकड़ ली|सटीक उपमा पकड़ी|यही तो असली पेंच है|रुकिए-रुकिए|रुको-रुको)[,!।—\s-]*/i;
     const seenLeads = new Map();
     return turns.map((row) => {
       let t = String(row.t || '');
@@ -42065,7 +42065,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
     const isAcadDeep = !!ctx.isAcademicDeep;
-    const scriptKey = MEM_PREFIX + 'script_v20::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v21::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -42087,7 +42087,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
 
     const CHUNK_SIZE = isAcadDeep ? 1 : 2;
-    const partialKey = MEM_PREFIX + 'script_partial_v20::' + ctx.memKey;
+    const partialKey = MEM_PREFIX + 'script_partial_v21::' + ctx.memKey;
     let allRawTurns = [];
     let prevTail = [];
     let startChunk = 0;
@@ -42129,8 +42129,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         if (connectingMsg) connectingMsg.textContent = 'Scanning Full Unit & Overlaps...';
         const tk0 = document.getElementById('pm-loader-ticker');
         if (tk0) tk0.textContent = 'Auditing all questions, mechanisms & repeated notes';
-        const targetMinScenes = Math.max(Math.min(ctx.items.length, 3), Math.min(ctx.items.length, Math.round(ctx.items.length * 0.45)));
-        const targetMaxScenes = Math.max(targetMinScenes + 2, Math.min(ctx.items.length, Math.round(ctx.items.length * 0.85)));
+        const targetMinScenes = Math.max(3, Math.min(7, ctx.items.length));
+        const targetMaxScenes = Math.max(targetMinScenes + 2, Math.min(11, ctx.items.length));
         const qCountSafe = Math.max(1, Number(ctx.questionCount) || 5);
         const unitDigest = ctx.items.map((it, i) => {
           const ttl = sanitizeForSpokenContext(it.sectionTitle || it.parentQuestion || it.qText || it.topic || '').slice(0, 95);
@@ -42144,28 +42144,23 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         if (connectingMsg) connectingMsg.textContent = 'Architecting Story Blueprint...';
         if (tk0) tk0.textContent = 'Deduplicating repeats & crafting emotional scenes';
 
-        const directorSys = `You are India's greatest Documentary & Conversational Podcast Story-Architect creating a timeless, value-neutral, YouTube/Spotify-grade audio documentary.
+        const directorSys = `You are a World-Class Hindi Narrative Podcast Architect & Cognitive Learning Designer (Spotify Narrative + NotebookLM Deep Dive level).
 You are given ALL raw study notes and facts of a complete Unit (${qCountSafe} overlapping blocks).
-Raw notes often contain classroom/exam-writing clutter (e.g., marks, columns, tables, "write in copy", "university exam", repeated intros/conclusions).
-Your mission: Strip ALL classroom/exam clutter and redundancy, cross-verify facts, fill any missing logical or historical bridges from your own deep subject mastery, and design ONE seamless, chronological, zero-to-mastery podcast storyboard that any curious listener anywhere would love to listen to with eyes closed.
+Your #1 mandate is TRUE ZERO-REPEAT A -> B -> C STORYTELLING.
 
-NON-NEGOTIABLE SWARM RULES:
-1. 100% VALUE-NEUTRAL PUBLIC BROADCAST: Treat this strictly as a timeless, unbiased knowledge podcast — NEVER as a coaching class, university lecture, or exam-writing guide. Filter out all mentions of marks, writing columns/tables, professors, universities, academies, or "previous lecture".
-2. ZERO CONTENT LOSS + CROSS-VERIFY & BRIDGE GAPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich scenes covering 100% of all unique thinkers, years, books, laws, formulas, mechanisms, drugs, and facts from [#0..#${ctx.items.length - 1}]. Every input index MUST appear in at least one scene's "src" array. If the raw notes skip a crucial connecting fact or cause-effect bridge, add it cleanly in "bridgeHook" or "teachFresh".
-3. MERGE INTROS/CONCLUSIONS & DISSECT ONCE (STRICT A -> B -> C): Long-answer intros (प्रस्तावना/भूमिका) and conclusions (निष्कर्ष/सारांश) often repeat the same ideas across questions. NEVER give a repeated intro or conclusion its own separate scene — ABSORB its index into the ONE true Deep Dissection Home ("src": [idx1, idx2...]) so fewer, richer scenes deliver full depth with ZERO filler! In later scenes, list already-covered ideas ONLY in "callbackOnly" so hosts move forward linearly (A -> B -> C) and never restart A from zero.
-4. ADAPTIVE DIFFICULTY-BASED DEPTH ("complexity"):
-   - "crisp": Straightforward single facts/dates (6–9 turns).
-   - "medium": Moderate concept with 1–2 nuances (10–14 turns).
-   - "deep": Genuinely complex, multi-thinker, or multi-mechanism concept (14–20 turns) unpacked step-by-step so a complete beginner grasps it effortlessly.
-5. 100% ORIGINAL SUBJECT-NATIVE ANALOGY ("sensoryMovie") & VARIED EMOTIONAL ARC:
-   - Rotate "openingStyle" across consecutive scenes ("naive_misconception" | "vivid_daily_scene" | "playful_debate" | "mystery_paradox" | "human_empathy") so NO two consecutive scenes feel alike.
-   - "sensoryMovie": Invent ONE completely fresh, concrete, grounded real-world scene or authentic historical/life situation uniquely born from THIS specific concept's own mechanism — NEVER invent cheesy fictional skits about historical thinkers (e.g., thinkers randomly chatting over tea), NEVER reuse a setting across scenes, and never use abstract analogies that themselves need explaining.
-   - "weakestQuestion": Craft a genuinely innocent, relatable beginner doubt a first-time listener secretly has here.
-   - "topperTakeaway": The crisp, unforgettable clarity this scene lands on (including exact technical terminology).
+NON-NEGOTIABLE v21.0 ETERNAL LOCK RULES:
+1. 100% VALUE-NEUTRAL PUBLIC BROADCAST: Strip ALL classroom/exam clutter (marks, columns, tables, professors, universities, "previous lecture", "unit 1").
+2. SEMANTIC MERGE & STRICT DISJOINT PARTITION (ZERO TOPIC LOOPING): Many Long Questions and MCQs overlap on the SAME core thinker, event, law, formula, code, or drug. Merge ALL overlapping items about the same concept into ONE single Deep-Dive Scene via "src": [idx1, idx2, ...]. Every index from 0 to ${ctx.items.length - 1} MUST appear in EXACTLY ONE scene's "src" array — NEVER split one thinker, revolution, code, or drug class across two scenes!
+3. FEW DEEP CHAPTERS > MANY SHALLOW LOOPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich, unhurried scenes covering 100% of unique facts, thinkers, years, books, laws, formulas, IS codes, drugs, and MCQ traps.
+4. TWO-WAY FRIEND CHEMISTRY ("interactionMode"): Rotate across scenes:
+   - "guru_leads" (~45%): Guru opens the visual story; Sona adds sharp logic, relatable examples, or playful challenges.
+   - "sona_leads" (~25% — REVERSE GEAR): Sona herself brings the opening real-life story, case study, or surprising fact, and Guru reacts and layers depth onto it.
+   - "friendly_debate" (~30%): Two viewpoints/methods exist — Guru and Sona playfully champion opposite sides before uniting on the truth.
+5. 12-SECOND COLD OPEN & 100% ORIGINAL EVERYDAY ANALOGIES: Scene 1 opens with a warm, smiling, thought-provoking 12-second everyday curiosity hook. Every scene's "sensoryMovie" MUST be a fresh, never-repeated, ultra-simple Indian daily-life picture that even a 10th-pass student visualizes in 10 seconds.
 6. MAP "partNo" sequentially from 1 to ${qCountSafe}.
 
 Return ONLY strict JSON:
-{"scenes":[{"partNo":1,"sceneTitle":"short natural story title","role":"origin_story|deep_dive|turning_point|synthesis_vault","complexity":"crisp|medium|deep","openingStyle":"naive_misconception|vivid_daily_scene|playful_debate|mystery_paradox|human_empathy","src":[0],"teachFresh":"exact NEW facts, thinkers, years, formulas, terms to dissect deeply here","callbackOnly":"already-taught ideas to nod to in 1 line max (empty string if none)","sensoryMovie":"1 fresh, never-repeated, subject-native everyday Indian visual scene","weakestQuestion":"an innocent, relatable beginner doubt here","topperTakeaway":"the sharp mastery insight & exact technical term this scene lands on","bridgeHook":"natural curiosity bridge + any missing background link from previous scene"}]}`;
+{"scenes":[{"partNo":1,"sceneTitle":"short natural story title","role":"origin_story|deep_dive|turning_point|synthesis_vault","interactionMode":"guru_leads|sona_leads|friendly_debate","complexity":"medium|deep","openingStyle":"naive_misconception|vivid_daily_scene|playful_debate|mystery_paradox|human_empathy","src":[0],"teachFresh":"exact NEW facts, thinkers, years, formulas, codes, drugs owned ONLY by this scene","callbackOnly":"already-taught ideas to nod to in 3-5 words max (empty string if none)","sensoryMovie":"1 fresh, never-repeated, ultra-simple everyday Indian visual scene","weakestQuestion":"secondary host's unique story, innocent beginner doubt, or subtle MCQ trap to bust naturally","topperTakeaway":"the sharp mastery insight & exact technical term this scene lands on","bridgeHook":"natural 1-line curiosity bridge to the next scene"}]}`;
         const planRaw = await window.__titanBatchApi.callText(
           [{ text: `Unit: ${sanitizeForSpokenContext(ctx.chapterTitle)}\nTotal Raw Blocks: ${ctx.items.length}\n\n${unitDigest}` }],
           directorSys, [],
@@ -42180,14 +42175,15 @@ Return ONLY strict JSON:
           planObj = JSON.parse(fBrace >= 0 && lBrace > fBrace ? cleanedJson.slice(fBrace, lBrace + 1) : cleanedJson);
         } catch (_) { planObj = null; }
         const rawScenes = (planObj && Array.isArray(planObj.scenes)) ? planObj.scenes : [];
-        if (rawScenes.length >= Math.max(2, Math.floor(ctx.items.length * 0.45))) {
+        if (rawScenes.length >= Math.max(2, targetMinScenes - 1)) {
           const coveredSet = new Set();
           const seenExpLines = new Set();
           const builtPlan = rawScenes.map((sc, sIdx) => {
             const srcArr = (Array.isArray(sc.src) ? sc.src : [sIdx])
               .map(x => Number(x))
-              .filter(x => Number.isInteger(x) && x >= 0 && x < ctx.items.length);
-            const primaryIdx = srcArr.length ? srcArr[0] : Math.min(ctx.items.length - 1, sIdx);
+              .filter(x => Number.isInteger(x) && x >= 0 && x < ctx.items.length && !coveredSet.has(x));
+            if (!srcArr.length) return null;
+            const primaryIdx = srcArr[0];
             srcArr.forEach(x => coveredSet.add(x));
             // Physical source deduplication across scenes so A->B->C never re-feeds identical boilerplate
             const rawExpBlocks = srcArr.map(x => ctx.items[x] && ctx.items[x].exp).filter(Boolean);
@@ -42215,6 +42211,7 @@ Return ONLY strict JSON:
               idx: primaryIdx,
               qNum: Math.max(1, Math.min(qCountSafe, Number(sc.partNo) || baseIt.qNum || 1)),
               role: String(sc.role || baseIt.role || 'deep_dive'),
+              interactionMode: String(sc.interactionMode || (sIdx % 3 === 2 ? 'sona_leads' : (sIdx % 3 === 1 ? 'friendly_debate' : 'guru_leads'))).slice(0, 24),
               complexity: compVal,
               openingStyle: String(sc.openingStyle || 'vivid_daily_scene').slice(0, 40),
               naiveQuestion: String(sc.weakestQuestion || sc.naiveQuestion || '').slice(0, 260),
@@ -42231,7 +42228,7 @@ Return ONLY strict JSON:
               bridgeHook: String(sc.bridgeHook || '').slice(0, 420),
               isUnifiedScene: true
             });
-          });
+          }).filter(Boolean);
           // Safety net: append any source item omitted by the architect so 0% syllabus is ever lost
           for (let i = 0; i < ctx.items.length; i++) {
             if (!coveredSet.has(i)) builtPlan.push(ctx.items[i]);
@@ -42243,37 +42240,34 @@ Return ONLY strict JSON:
 
     const totalChunks = Math.max(1, Math.ceil(workingItems.length / CHUNK_SIZE));
 
-    const scriptSysPrompt = `तुम भारत के सबसे सहज, आत्मीय और हिप्नोटिक हिंदी ऑडियो स्टोरीटेलर हो — जिसका पॉडकास्ट इतना प्रीमियम, निष्पक्ष और जीवंत है कि दुनिया का कोई भी जिज्ञासु इंसान उसे YouTube या Spotify पर आँखें बंद करके एक साँस में सुन जाए।
+    const scriptSysPrompt = `तुम भारत के सर्वश्रेष्ठ, सबसे आत्मीय और हिप्नोटिक हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m", शांत, गर्मजोशी से भरा, मुस्कुराता हुआ दोस्त) और सोना ("f", जिंदादिल, तेज़ दिमाग़, बराबरी की जिगरी दोस्त) के बीच शाम की चाय जैसी ऐसी दिलकश, सुकून भरी बातचीत लिखो कि सुनने वाला आँखें बंद करके पूरी दुनिया भूल जाए।
 
-तुम्हें दो जिगरी दोस्तों — गुरु ("m", पुरुष, पुल्लिंग क्रियाएँ) और सोना ("f", महिला, स्त्रीलिंग क्रियाएँ) — के बीच एक बिल्कुल असली, ज़िंदादिल, अखंड बातचीत लिखनी है।
-
-अल्ट्रा-नेचुरल ब्रॉडकास्ट के सुनहरे नियम:
-1. 100% निष्पक्ष, कालजयी ब्रॉडकास्ट (Value-Neutral Storytelling):
-   - यह किसी कोचिंग क्लास, यूनिवर्सिटी या एग्जाम गाइड का लेक्चर नहीं, बल्कि एक सदाबहार ज्ञान-कहानी का पॉडकास्ट है।
-   - कभी भी परीक्षा, नंबर, कॉलम/टेबल बनाने, कॉपी में लिखने, प्रोफेसर, यूनिवर्सिटी, अकादमी, या "पिछले लेक्चर में" जैसी बातें मत बोलो — और न ही मेटा-बयान दो (जैसे "यह सबके लिए पॉडकास्ट है")। सीधे विषय की दुनिया में डूबकर बात करो।
-2. पानी जैसी आसान बोलचाल की हिंदी + सटीक Technical Terminology:
-   - भाषा इतनी सीधी, गर्मजोशी भरी और रोज़मर्रा की हो कि बिल्कुल नया और कमज़ोर सुनने वाला भी बिना दिमाग़ पर ज़ोर डाले पहली बार में सब कुछ समझ ले — कोई भारी संस्कृत-निष्ठ या किताबी शब्द नहीं।
-   - पहले आज की रोज़मर्रा की ज़िंदगी से उस कॉन्सेप्ट की अपनी मौलिक तस्वीर बनाओ; जब बात शीशे की तरह साफ़ हो जाए, तब उसका सटीक मूल Technical Term / Code / Formula / Thinker / Year एक बार स्पष्ट बोलो (अगर हिंदी और अंग्रेज़ी उच्चारण एक जैसा हो, जैसे Mohenjo-daro, तो केवल एक ही बार बोलो)।
-3. सच्ची ज़मीनी कहानियाँ और विषय से जन्मी मौलिक मिसालें (Real Context, Zero Fake Fiction):
-   - हर कॉन्सेप्ट के लिए उसी की प्रकृति से निकला एक बिल्कुल ताज़ा, तुरंत दिखने वाला रोज़मर्रा का दृश्य या उस दौर की सच्ची ऐतिहासिक/व्यावहारिक परिस्थिति बुनो — विचारकों या वैज्ञानिकों के बारे में कभी बनावटी काल्पनिक किस्से (जैसे वे चाय पीते हुए गप्पें मार रहे हों) मत गढ़ो, और पूरे एपिसोड में एक भी मिसाल दोबारा मत दोहराओ।
-   - ज़ीरो-लोड आकर्षण: संवाद इतने सहज, जिज्ञासा भरे और रवानी वाले हों कि दिन भर का थका हुआ इंसान भी बिना दिमाग़ पर ज़ोर डाले आँखें बंद करके पूरी कहानी में खिंचता चला जाए।
-4. असली मानवीय केमिस्ट्री, विविध भाव और स्वाभाविक हुँकारी (Zero Forced Laughter / Zero Cliché Loops):
-   - गुरु हर सवाल पर सिर्फ़ हँसेगा नहीं! बातचीत के असली मूड के हिसाब से गुरु कभी शांत और गंभीर होकर सोचे, कभी भावुक हो, कभी रहस्यमयी अंदाज़ में राज़ खोले, और जहाँ सच में मज़ेदार बात हो वहाँ हल्का मुस्कुराए।
-   - सोना के रिएक्शन हर बार अलग और स्वाभाविक हों — कभी छोटी भारतीय हुँकारी ("हम्म...", "अच्छा, फिर?", "ओह!", "एक सेकंड—मतलब..."), कभी गहरी हैरानी, कभी हल्की मायूसी या हमदर्दी, कभी आम इंसान वाला भोला सवाल, और कभी तीखा तर्क। सोना कोई एक तकिया-कलाम या एक-जैसा अंदाज़ बार-बार मत दोहराए।
-   - अगर स्रोत नोट्स में कोई ज़रूरी बैकग्राउंड कड़ी या कारण-प्रभाव छूटा लगे, तो अपनी सच्ची समझ से 1–2 वाक्यों का सटीक और प्रामाणिक पुल खुद जोड़ो।
-5. अटल A -> B -> C रैखिक प्रवाह:
-   - जो कॉन्सेप्ट जिस सीन में है, उसे यहीं जड़ से शिखर तक पूरा खोलो। आगे B और C पर बढ़ने के बाद A को दोबारा शून्य से मत पढ़ाना — ज़रूरत हो तो केवल 1 लाइन का स्वाभाविक संदर्भ ("अभी थोड़ी देर पहले हमने जो देखा था...") देकर आगे बढ़ो।
-6. v20 सुकून और मक्खन नियम (Cloud Studio के साथ 100% समरूप):
-   - ज़ीरो शायराना और ज़ीरो भारी किताबी शब्द (10वीं पास दोस्त नियम): भारी उर्दू/शायराना शब्द (दंश, फ़लक, तकाज़ा, रूहानी, आलम, फ़रमाया, नब्ज़) और कठिन संस्कृतनिष्ठ शब्द (पदानुक्रम, वातानुकूलित, सावयवी सादृश्यता, कंक्रीटीकरण, विघटन, उत्तरजीविता, प्रतिमान) सख़्त मना हैं! ऐसे समझाओ जैसे 10वीं पास छोटे भाई को शाम की चाय पर बड़े प्यार से समझा रहे हो।
-   - न्यूज़पेपर रीडिंग नहीं — ज़िंदा एक्सप्रेशन और उतार-चढ़ाव: करीब 25–30% संवाद छोटे, प्यारे और ज़िंदादिल रिएक्शन हों (6–15 शब्द: "हम्म...", "हाहा, रुकिए-रुकिए!", "अच्छा?! सच में?", "ओह... अब समझी!") और बाकी आराम से बहने वाली आसान स्टोरीटेलिंग (22–40 शब्द), स्वाभाविक पॉज़ ("...") और ठहराव ("—") के साथ।
-   - शुरुआत हल्की, प्यारी और आसान: कभी भारी या उलझे उदाहरण से शुरू मत करो — सुबह की चाय, घर की रसोई, मोहल्ले की दुकान, साइकिल की चेन, मोबाइल नेटवर्क जैसे मीठे, तुरंत समझ आने वाले उदाहरण चुनो।
-   - नोट्स सिर्फ़ रीढ़ की हड्डी हैं — अपनी गहरी समझ से हर कॉन्सेप्ट का असली "क्यों?" और प्यारी बैकस्टोरी बिना बोझ के खोलो।
-   - ज़ीरो तकिया-कलाम और मेटा-लॉक: "सही पकड़ी", "ठीक पकड़ी", "सटीक पकड़ी", "सही फरमाया", "सटीक फरमाया", "सटीक पकड़ा", "नब्ज़ पकड़ ली", "शानदार पकड़ा", "उपमा पकड़ी", "यही तो असली पेंच", "परीक्षा के मैदान", "यूनिट एक", "अगली यूनिट" सख़्त मना हैं। हर संवाद की शुरुआत नाम से मत करो।
-   - सटीक संबोधन: गुरु सामने वाले को सिर्फ़ "सोना" कह सकता है (कभी "गुरु" नहीं), और सोना सिर्फ़ "गुरु" कह सकती है (कभी "सोना" नहीं)।
-   - हर संवाद में सटीक व विविध "e" चुनो: "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"।
+Broadcast v21.0 Eternal Lock — अटल नियम (100% पालन अनिवार्य):
+1. ज़ीरो रिपीट और A -> B -> C रैखिक बहाव:
+   - यह किसी कोचिंग क्लास, यूनिवर्सिटी या एग्जाम गाइड का लेक्चर नहीं, बल्कि कालजयी ज्ञान-कहानी का पॉडकास्ट है। परीक्षा, नंबर, कॉपी, टेबल, प्रोफेसर, यूनिवर्सिटी, "यूनिट एक", "अगली यूनिट", या "पिछले लेक्चर" जैसी बातें सख़्त मना हैं।
+   - जो तथ्य, साल, कोड या थिंकर पहले पढ़ाए जा चुके हैं या callbackOnly में हैं, उन्हें दोबारा कभी शून्य से मत समझाओ — ज़रूरत हो तो केवल 3–5 शब्दों में सहज संदर्भ देकर आगे बढ़ो।
+2. दो-तरफ़ा बराबरी की केमिस्ट्री (टीचर-स्टूडेंट सख़्त मना):
+   - सोना केवल सवाल पूछने या गुरु की बात दोहराने वाली स्टूडेंट नहीं है। दिए गए interactionMode का सख़्त पालन करो:
+     * guru_leads: गुरु कहानी का दृश्य खोले, सोना पैना तर्क, नया उदाहरण या मज़ेदार काउंटर-सवाल जोड़े।
+     * sona_leads (Reverse Gear): सोना खुद किसी रियल-लाइफ़ किस्से, डेटा या अनुभव से शुरुआत करे, और गुरु सच्ची जिज्ञासा से पूछे या उस पर गहरी परत जोड़े।
+     * friendly_debate: दोनों प्यार से दो अलग पक्ष लेकर हल्की नोकझोंक करें और फिर सच्चाई पर एक साथ आएँ।
+   - हर सीन में कम से कम एक बार गुरु खुद सोना से उसकी राय पूछे या उसकी किसी तेज़ बात पर सचमुच चौंके। गुरु के मुँह से "शाबाश", "बहुत अच्छे", "बिल्कुल सही समझी" जैसे क्लासरूम शब्द सख़्त मना हैं।
+3. 4-स्तरीय सीढ़ी (कमज़ोर छात्र से टॉपर तक):
+   - पहले सीन की शुरुआत 12 सेकंड के एक मुस्कुराने वाले रोज़मर्रा के जिज्ञासा सवाल (Cold Open) से करो।
+   - हर कॉन्सेप्ट को 4 कदम में खोलो: (क) 10 सेकंड का सरल रोज़मर्रा का दृश्य → (ख) असली "क्यों?" और ज़मीनी कहानी → (ग) सटीक तकनीकी टर्म, साल, कोड, फ़ॉर्मूला या ड्रग नाम पूरा और साफ़ बोलकर 1 आसान लाइन में खोलना → (घ) किसी कॉमन कन्फ्यूजन या ट्रैप को नैचुरल बातचीत में तोड़ना।
+4. शब्द-चयन के 3 स्तर:
+   - सख़्त मना (Tier 1): बनावटी शायराना/भारी उर्दू (दंश, फ़लक, तकाज़ा, रूहानी, आलम, फ़रमाया, नब्ज़) और बोझिल किताबी संस्कृत (अवधारणा, प्रतिमान, कंक्रीटीकरण, पदानुक्रम, विघटन, सावयवी सादृश्यता, उत्तरजीविता)।
+   - सीमित छूट (Tier 2): भावुक मोड़ पर आम बोलचाल के प्यारे, सुकून भरे हिंदी शब्द (छांव, जड़ें, मिठास, सुकून, आईना) 1–2 बार।
+   - अनिवार्य सटीकता (Tier 3): सिलेबस के हर तकनीकी शब्द को पूरा और सटीक बोलो — कभी अधूरा मत काटो।
+5. ज़िंदा रफ़्तार और विविध रिएक्शन (कोई रटा-रटाया जुमला नहीं):
+   - संवादों की लय में असली उतार-चढ़ाव रखो: ~30% छोटे स्वाभाविक रिएक्शन (4–12 शब्द — कभी हैरानी जताकर बीच में टोकना, कभी हल्की हँसी, कभी मज़ाकिया शक, कभी शांत सहमति, कभी एक कदम आगे का सवाल) + ~70% आराम से बहने वाले 25–42 शब्दों के दृश्य-प्रधान संवाद ("..." और "—" के स्वाभाविक ठहराव के साथ)।
+   - एक ही शुरुआती शब्द (बिल्कुल, अच्छा, यानी, मतलब, सही, वाह, ओह, हाँ) को पूरे सीन में 1 बार से ज़्यादा मत दोहराओ। "पूरी तस्वीर साफ़", "रुकिए-रुकिए", "सही पकड़ी", "सही फरमाया", "यही तो असली पेंच" सख़्त मना हैं।
+   - हर संवाद की शुरुआत सामने वाले के नाम से मत करो। गुरु सामने वाले को सिर्फ़ "सोना" कह सकता है, और सोना सिर्फ़ "गुरु" कह सकती है।
+6. हर संवाद में सटीक व विविध "e" चुनो:
+   "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"।
 
 केवल STRICT JSON Array लौटाओ (कोई markdown fence नहीं):
-[{"s":"m","t":"पहला संवाद...","c":0,"e":"warm_story"},{"s":"f","t":"दूसरा छोटा रिएक्शन...","c":0,"e":"curious"}]`;
+[{"s":"m","t":"...","c":0,"e":"warm_story"},{"s":"f","t":"...","c":0,"e":"curious"}]`;
 
     const activeSysPrompt = isAcadDeep ? (scriptSysPrompt + `
 
@@ -42367,6 +42361,7 @@ Return ONLY strict JSON:
             `c=${it.idx}`,
             it.role && roleLabels[it.role] ? roleLabels[it.role] : 'सीन प्रकार: गहरा अकादमिक विस्तार',
             it.sectionTitle ? `इस सीन की कहानी: ${sanitizeForSpokenContext(it.sectionTitle)}` : `विषय संदर्भ: ${sanitizeForSpokenContext(it.topic)}`,
+            it.interactionMode ? `केमिस्ट्री मोड (अनिवार्य): ${it.interactionMode}` : '',
             it.complexity ? `सीन की गहराई स्तर: ${it.complexity}` : '',
             it.openingStyle ? `इस सीन का अनोखा अंदाज़ व शुरुआत: ${it.openingStyle}` : '',
             it.naiveQuestion ? `कमज़ोर छात्र की तरफ़ से भोला/मज़ेदार सवाल: ${sanitizeForSpokenContext(it.naiveQuestion)}` : '',
@@ -42741,8 +42736,8 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v20::' + activeCtx.memKey;
-      const skp14 = MEM_PREFIX + 'script_partial_v20::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v21::' + activeCtx.memKey;
+      const skp14 = MEM_PREFIX + 'script_partial_v21::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
     } catch (_) {}
@@ -42789,10 +42784,10 @@ ${closingNote}
     segmentAudioCache.clear();
     if (activeCtx) {
       const keysToWipe = [
-        MEM_PREFIX + 'script_v20::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v20::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_v20::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v20::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v21::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v21::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v21::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v21::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v6::' + activeCtx.memKey,
@@ -43062,9 +43057,30 @@ ${closingNote}
       }
       return s.replace(/\s+/g, ' ').trim();
     };
+    const applyTtsPhonetics = (line) => {
+      let s = String(line || '');
+      const fixes = [
+        [/\bAlienation\b/gi, 'एलियनेशन'],
+        [/(?<!एलिय)एलियन(?=\s*(?:यानी|कहते|कहा|का\s*मतलब|की\s*भावना|या))/g, 'एलियनेशन'],
+        [/\bAnomie\b|एनिमी(?=\s*(?:फैल|यानी|कहते|कहा|का\s*मतलब|की\s*स्थिति))/gi, 'एनॉमी'],
+        [/\bBourgeoisie\b/gi, 'बुर्जुआज़ी'],
+        [/\bProletariat\b/gi, 'प्रोलीटेरिएट'],
+        [/\bPositivism\b/gi, 'पॉज़िटिविज़्म'],
+        [/\bAuguste\s+Comte\b/gi, 'ऑगस्ट कॉम्ट'],
+        [/\bDurkheim\b/gi, 'दुर्खीम'],
+        [/\bIS\s*[:\-]?\s*(\d{3,5})\b/g, 'आई-एस $1'],
+        [/\bC4AF\b/g, 'सी-फ़ोर-ए-एफ़'],
+        [/\bC3A\b/g, 'सी-थ्री-ए'],
+        [/\bC3S\b/g, 'सी-थ्री-एस'],
+        [/\bC2S\b/g, 'सी-टू-एस'],
+        [/\bMOA\b/g, 'मैकेनिज़्म ऑफ़ एक्शन']
+      ];
+      for (const [rx, rep] of fixes) s = s.replace(rx, rep);
+      return s;
+    };
     for (let i = 0; i < turns.length; i++) {
       const spk = turns[i].s === 'f' ? 'Sona' : 'Guru';
-      const t = fixVocativeSelfAddress(spk, cleanSpokenScriptLine(turns[i].t));
+      const t = applyTtsPhonetics(fixVocativeSelfAddress(spk, cleanSpokenScriptLine(turns[i].t)));
       if (!t) continue;
       if (spk === 'Guru') hasGuru = true;
       else hasSona = true;
@@ -44269,7 +44285,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v20::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v21::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
