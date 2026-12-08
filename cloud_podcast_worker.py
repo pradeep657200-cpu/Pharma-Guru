@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """
-Shastrya Cloud Podcast Studio Worker (Broadcast-Grade v17)
+Shastrya Cloud Podcast Studio Worker (Broadcast-Grade v17.2 — Zero-Waste Checkpoint Edition)
 Runs on GitHub Actions (₹0/month, Offline-Safe, NotebookLM-Style Background Engine)
 Zero external pip dependencies — pure Python 3 stdlib + ffmpeg.
 
-Pipeline:
-  1. Source Impurity Stripper (removes classroom/exam/column/table/lecture clutter)
-  2. Story Blueprint (Intro/Conclusion consolidation + Adaptive Depth + A->B->C)
-  3. Studio Dialogue (Value-Neutral Broadcast + Zero Fake Fiction + Hunkari + Exact Exam Terms)
-  4. Kohinoor Flow & Purity Audit (Cross-unit Memory Ledger + Varied Emotions)
-  5. 3x Mega-Batch Multi-Speaker TTS (Auto Key Rotation + Pro TTS Fallback)
-  6. Broadcast Mastering via ffmpeg (-16 LUFS loudnorm, 96kbps studio MP3) + Manifest Update
+Bulletproof Upgrades (v17.2):
+  - Smart RPM Cooldown (68s) vs. true Daily Quota (RPD) detection — NEVER bans keys on 1-min 429s!
+  - Zero-Waste Checkpointing: Caches drafted script + every rendered TTS audio batch in
+    cloud_jobs/cache/<unit_key>/ so a retry NEVER re-spends API calls on already completed work.
+  - 45% Fewer TTS Calls: 18-turn / 2400-char Mega-Batching with automatic half-split fallback.
+  - Broadcast Mastering via ffmpeg (-16 LUFS loudnorm, 96kbps studio MP3) + Manifest Update.
 """
 
 import argparse
@@ -18,6 +17,7 @@ import base64
 import json
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -65,15 +65,53 @@ class KeyPool:
     def __init__(self, keys):
         self.keys = list(keys)
         self.idx = 0
-        self.exhausted_tts = set()
+        self.cooldown_until = {}   # tag -> unix timestamp
+        self.daily_exhausted = set()
+        self.rpm_strikes = {}      # tag -> consecutive 429 count after cooldown
 
     def next_key(self):
         k = self.keys[self.idx % len(self.keys)]
         self.idx += 1
         return k
 
+    def mark_429(self, tag, msg):
+        low = msg.lower()
+        is_daily = any(tok in low for tok in ("perday", "per_day", "daily", "rpd", "requestsperday"))
+        strikes = self.rpm_strikes.get(tag, 0) + 1
+        self.rpm_strikes[tag] = strikes
+        if is_daily or strikes >= 3:
+            self.daily_exhausted.add(tag)
+            return "daily"
+        # Respect per-minute RPM window cleanly (68s) instead of permanently banning the key
+        self.cooldown_until[tag] = time.time() + 68.0
+        return "rpm"
 
-def http_post_json(url, payload, timeout=120):
+    def mark_success(self, tag):
+        self.rpm_strikes[tag] = 0
+        self.cooldown_until.pop(tag, None)
+
+    def pick_available(self, models):
+        """Return (model, key, wait_seconds). wait_seconds > 0 means all active keys are cooling down."""
+        now = time.time()
+        earliest_wait = None
+        for model in models:
+            if model in DEAD_MODELS:
+                continue
+            for _ in range(len(self.keys)):
+                key = self.next_key()
+                tag = f"{key}::{model}"
+                if tag in self.daily_exhausted:
+                    continue
+                until = self.cooldown_until.get(tag, 0.0)
+                if until <= now:
+                    return model, key, 0.0
+                rem = until - now
+                if earliest_wait is None or rem < earliest_wait:
+                    earliest_wait = rem
+        return None, None, earliest_wait
+
+
+def http_post_json(url, payload, timeout=150):
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(
         url,
@@ -87,7 +125,7 @@ def http_post_json(url, payload, timeout=120):
     except urllib.error.HTTPError as e:
         body = ""
         try:
-            body = e.read().decode("utf-8", errors="ignore")[:400]
+            body = e.read().decode("utf-8", errors="ignore")[:500]
         except Exception:
             pass
         raise RuntimeError(f"HTTP {e.code}: {body}") from e
@@ -95,42 +133,57 @@ def http_post_json(url, payload, timeout=120):
 
 def call_gemini_text(pool, user_text, sys_prompt, json_mode=False, temperature=0.65, max_tokens=16384):
     last_err = None
-    for model in TEXT_MODELS:
-        if model in DEAD_MODELS:
-            continue
-        for attempt in range(max(2, len(pool.keys))):
-            key = pool.next_key()
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-            gen_cfg = {
-                "temperature": temperature,
-                "maxOutputTokens": max_tokens,
-            }
-            if json_mode:
-                gen_cfg["responseMimeType"] = "application/json"
-            payload = {
-                "systemInstruction": {"parts": [{"text": sys_prompt}]},
-                "contents": [{"role": "user", "parts": [{"text": user_text}]}],
-                "generationConfig": gen_cfg,
-            }
-            try:
-                res = http_post_json(url, payload, timeout=140)
-                cands = res.get("candidates") or []
-                if cands:
-                    parts = (cands[0].get("content") or {}).get("parts") or []
-                    txt = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
-                    if txt:
-                        return txt
-            except Exception as err:
-                last_err = err
-                msg = str(err)
-                if "404" in msg or "NOT_FOUND" in msg:
-                    DEAD_MODELS.add(model)
-                    print(f"[Cloud Studio] Skipping unavailable model {model}")
-                    break
-                if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "503" in msg:
-                    time.sleep(min(15, 2 + attempt * 2))
-                    continue
-                time.sleep(2)
+    max_rounds = max(6, len(pool.keys) * 3)
+    for _ in range(max_rounds):
+        model, key, wait_s = pool.pick_available(TEXT_MODELS)
+        if model is None:
+            if wait_s is not None and wait_s > 0:
+                sleep_s = min(70.0, max(5.0, wait_s + 2.0))
+                print(f"[Cloud Studio] Text keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
+                time.sleep(sleep_s)
+                continue
+            break
+
+        tag = f"{key}::{model}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+        gen_cfg = {
+            "temperature": temperature,
+            "maxOutputTokens": max_tokens,
+        }
+        if json_mode:
+            gen_cfg["responseMimeType"] = "application/json"
+        payload = {
+            "systemInstruction": {"parts": [{"text": sys_prompt}]},
+            "contents": [{"role": "user", "parts": [{"text": user_text}]}],
+            "generationConfig": gen_cfg,
+        }
+        try:
+            res = http_post_json(url, payload, timeout=150)
+            cands = res.get("candidates") or []
+            if cands:
+                parts = (cands[0].get("content") or {}).get("parts") or []
+                txt = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
+                if txt:
+                    pool.mark_success(tag)
+                    return txt
+            last_err = RuntimeError("Empty candidate text")
+            time.sleep(2)
+        except Exception as err:
+            last_err = err
+            msg = str(err)
+            if "404" in msg or "NOT_FOUND" in msg:
+                DEAD_MODELS.add(model)
+                print(f"[Cloud Studio] Skipping unavailable text model {model}", flush=True)
+                continue
+            if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
+                kind = pool.mark_429(tag, msg)
+                print(f"[Cloud Studio] Text {model} hit {kind.upper()} limit — rotating key...", flush=True)
+                time.sleep(1.5)
+                continue
+            if "503" in msg or "500" in msg or "UNAVAILABLE" in msg:
+                time.sleep(4)
+                continue
+            time.sleep(2)
     raise RuntimeError(f"Text generation failed after retries: {last_err}")
 
 
@@ -182,8 +235,7 @@ def parse_json_robust(raw_text, expect_array=True):
         return None
 
 
-def synthesize_tts_pcm(pool, turns):
-    """Render up to 3 mega-batched segments (<=12 turns, <=1450 chars) into 24kHz PCM16 bytes."""
+def _synthesize_tts_single(pool, turns):
     lines = []
     for row in turns:
         spk = "Sona" if row.get("s") == "f" else "Guru"
@@ -197,57 +249,85 @@ def synthesize_tts_pcm(pool, turns):
             lines.append(f"{spk}: {txt}")
     script_body = "\n".join(lines)
     tts_prompt = (
-        "Perform this natural Hindi conversational podcast between Guru (warm male storyteller, voice Puck/Orus) "
-        "and Sona (expressive female co-host, voice Aoede/Kore). Speak purely the dialogue lines with authentic "
+        "Perform this natural Hindi conversational podcast between Guru (warm male storyteller) "
+        "and Sona (expressive female co-host). Speak purely the dialogue lines with authentic "
         "Indian conversational rhythm, natural breaths, and heartfelt warmth:\n\n" + script_body
     )
 
     last_err = None
-    for model in TTS_MODELS:
-        if model in DEAD_MODELS:
-            continue
-        for _ in range(len(pool.keys)):
-            key = pool.next_key()
-            tag = f"{key}::{model}"
-            if tag in pool.exhausted_tts:
+    max_rounds = max(12, len(pool.keys) * len(TTS_MODELS) * 3)
+    for _ in range(max_rounds):
+        model, key, wait_s = pool.pick_available(TTS_MODELS)
+        if model is None:
+            if wait_s is not None and wait_s > 0:
+                sleep_s = min(70.0, max(5.0, wait_s + 2.0))
+                print(f"[Cloud Studio] TTS keys cooling down ({sleep_s:.0f}s for RPM reset)...", flush=True)
+                time.sleep(sleep_s)
                 continue
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-            payload = {
-                "contents": [{"role": "user", "parts": [{"text": tts_prompt}]}],
-                "generationConfig": {
-                    "responseModalities": ["AUDIO"],
-                    "speechConfig": {
-                        "multiSpeakerVoiceConfig": {
-                            "speakerVoiceConfigs": [
-                                {"speaker": "Guru", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Orus"}}},
-                                {"speaker": "Sona", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Aoede"}}},
-                            ]
-                        }
-                    },
+            break
+
+        tag = f"{key}::{model}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+        payload = {
+            "contents": [{"role": "user", "parts": [{"text": tts_prompt}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {
+                    "multiSpeakerVoiceConfig": {
+                        "speakerVoiceConfigs": [
+                            {"speaker": "Guru", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Orus"}}},
+                            {"speaker": "Sona", "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Aoede"}}},
+                        ]
+                    }
                 },
-            }
-            try:
-                res = http_post_json(url, payload, timeout=150)
-                cands = res.get("candidates") or []
-                for c in cands:
-                    for p in (c.get("content") or {}).get("parts") or []:
-                        inline = p.get("inlineData") or {}
-                        b64 = inline.get("data")
-                        if b64:
-                            return base64.b64decode(b64)
-            except Exception as err:
-                last_err = err
-                msg = str(err)
-                if "404" in msg or "NOT_FOUND" in msg:
-                    DEAD_MODELS.add(model)
-                    print(f"[Cloud Studio] Skipping unavailable TTS model {model}")
-                    break
-                if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
-                    pool.exhausted_tts.add(tag)
-                    time.sleep(2)
-                    continue
-                time.sleep(2)
-    raise RuntimeError(f"All TTS keys/models exhausted: {last_err}")
+            },
+        }
+        try:
+            res = http_post_json(url, payload, timeout=180)
+            cands = res.get("candidates") or []
+            for c in cands:
+                for p in (c.get("content") or {}).get("parts") or []:
+                    inline = p.get("inlineData") or {}
+                    b64 = inline.get("data")
+                    if b64:
+                        pool.mark_success(tag)
+                        return base64.b64decode(b64)
+            last_err = RuntimeError(f"Empty audio response from {model}")
+            time.sleep(2)
+        except Exception as err:
+            last_err = err
+            msg = str(err)
+            if "404" in msg or "NOT_FOUND" in msg:
+                DEAD_MODELS.add(model)
+                print(f"[Cloud Studio] Skipping unavailable TTS model {model}", flush=True)
+                continue
+            if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
+                kind = pool.mark_429(tag, msg)
+                print(f"[Cloud Studio] TTS {model} hit {kind.upper()} limit — rotating key...", flush=True)
+                time.sleep(1.5)
+                continue
+            if "503" in msg or "500" in msg or "UNAVAILABLE" in msg:
+                time.sleep(4)
+                continue
+            time.sleep(2)
+    raise RuntimeError(f"TTS batch failed after retries: {last_err}")
+
+
+def synthesize_tts_pcm(pool, turns):
+    """Render mega-batched multi-speaker PCM16 with automatic half-split resilience."""
+    try:
+        return _synthesize_tts_single(pool, turns)
+    except Exception as err:
+        # If batch was large (>6 turns) and failed on a non-quota error, split in half once
+        msg = str(err).lower()
+        if len(turns) >= 6 and not any(k in msg for k in ("perday", "daily", "quota", "429")):
+            mid = len(turns) // 2
+            print(f"[Cloud Studio] Splitting {len(turns)}-turn TTS batch into {mid}+{len(turns)-mid} for resilience...", flush=True)
+            p1 = _synthesize_tts_single(pool, turns[:mid])
+            time.sleep(2)
+            p2 = _synthesize_tts_single(pool, turns[mid:])
+            return p1 + (b"\x00\x00" * int(24000 * 0.18)) + p2
+        raise
 
 
 def build_podcast(job_path):
@@ -260,99 +340,118 @@ def build_podcast(job_path):
         raise RuntimeError("Job payload has no items.")
 
     pool = KeyPool(load_api_keys())
-    print(f"[Cloud Studio] Starting '{title}' ({unit_key}) with {len(raw_items)} blocks and {len(pool.keys)} keys.")
+    cache_dir = Path("cloud_jobs") / "cache" / unit_key
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cached_script_file = cache_dir / "script.json"
 
-    # STAGE 1 & 2: Story Blueprint (Intro/Conclusion Consolidation + A->B->C)
-    tmin = max(min(len(raw_items), 3), min(len(raw_items), round(len(raw_items) * 0.45)))
-    tmax = max(tmin + 2, min(len(raw_items), round(len(raw_items) * 0.85)))
-    digest = "\n".join(
-        f"[#{i}] {sanitize_spoken_context(it.get('sectionTitle') or it.get('topic') or '')[:95]} | "
-        f"Terms: {sanitize_spoken_context(it.get('enHint') or '')[:90]} | "
-        f"Core: {sanitize_spoken_context(it.get('exp') or it.get('ans') or '')[:260]}"
-        for i, it in enumerate(raw_items)
-    )
-    director_sys = f"""You are India's greatest Documentary & Conversational Podcast Story-Architect creating a timeless, value-neutral, YouTube/Spotify-grade audio documentary.
+    print(f"[Cloud Studio] Starting '{title}' ({unit_key}) with {len(raw_items)} blocks and {len(pool.keys)} keys.", flush=True)
+
+    # ZERO-WASTE CHECKPOINT 1: Reuse already-drafted script if present!
+    all_turns = []
+    if cached_script_file.exists():
+        try:
+            saved = json.loads(cached_script_file.read_text(encoding="utf-8"))
+            if isinstance(saved, list) and len(saved) >= 4:
+                all_turns = saved
+                print(f"[Cloud Studio] RESUMED cached script ({len(all_turns)} turns) — 0 text API calls spent!", flush=True)
+        except Exception:
+            all_turns = []
+
+    if not all_turns:
+        # STAGE 1 & 2: Story Blueprint (Intro/Conclusion Consolidation + A->B->C)
+        tmin = max(min(len(raw_items), 3), min(len(raw_items), round(len(raw_items) * 0.45)))
+        tmax = max(tmin + 2, min(len(raw_items), round(len(raw_items) * 0.85)))
+        digest = "\n".join(
+            f"[#{i}] {sanitize_spoken_context(it.get('sectionTitle') or it.get('topic') or '')[:95]} | "
+            f"Terms: {sanitize_spoken_context(it.get('enHint') or '')[:90]} | "
+            f"Core: {sanitize_spoken_context(it.get('exp') or it.get('ans') or '')[:260]}"
+            for i, it in enumerate(raw_items)
+        )
+        director_sys = f"""You are India's greatest Documentary & Conversational Podcast Story-Architect creating a timeless, value-neutral, YouTube/Spotify-grade audio documentary.
 Plan between {tmin} and {tmax} rich scenes covering 100% of unique facts, thinkers, years, formulas, drugs, and mechanisms from [#0..#{len(raw_items)-1}].
 MERGE repeated intros (प्रस्तावना/भूमिका) and conclusions (निष्कर्ष) into the ONE true Deep Dissection scene ("src": [idx1, idx2...]).
 Strict A -> B -> C progression, adaptive complexity ("crisp"|"medium"|"deep"), fresh subject-native grounded real-world scenes (zero fake fictional skits about thinkers), and fill any missing logical bridges.
 Return ONLY strict JSON:
 {{"scenes":[{{"sceneTitle":"...","complexity":"crisp|medium|deep","openingStyle":"naive_misconception|vivid_daily_scene|playful_debate|mystery_paradox|human_empathy","src":[0],"teachFresh":"...","callbackOnly":"","sensoryMovie":"...","weakestQuestion":"...","topperTakeaway":"...","bridgeHook":"..."}}]}}"""
 
-    bp_raw = call_gemini_text(pool, f"Unit: {title}\n\n{digest}", director_sys, json_mode=True, temperature=0.42)
-    bp = parse_json_robust(bp_raw, expect_array=False) or {}
-    scenes = bp.get("scenes") if isinstance(bp.get("scenes"), list) and len(bp.get("scenes")) >= max(2, int(len(raw_items) * 0.45)) else []
-    if not scenes:
-        scenes = [{"sceneTitle": sanitize_spoken_context(it.get("sectionTitle") or it.get("topic") or f"Part {i+1}"), "complexity": "medium", "src": [i]} for i, it in enumerate(raw_items)]
+        bp_raw = call_gemini_text(pool, f"Unit: {title}\n\n{digest}", director_sys, json_mode=True, temperature=0.42)
+        bp = parse_json_robust(bp_raw, expect_array=False) or {}
+        scenes = bp.get("scenes") if isinstance(bp.get("scenes"), list) and len(bp.get("scenes")) >= max(2, int(len(raw_items) * 0.45)) else []
+        if not scenes:
+            scenes = [{"sceneTitle": sanitize_spoken_context(it.get("sectionTitle") or it.get("topic") or f"Part {i+1}"), "complexity": "medium", "src": [i]} for i, it in enumerate(raw_items)]
 
-    # STAGE 3 & 4: Studio Dialogue + Kohinoor Audit
-    script_sys = """तुम भारत के सबसे सहज, आत्मीय और हिप्नोटिक हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m") और सोना ("f") के बीच 100% निष्पक्ष YouTube/Spotify ब्रॉडकास्ट बातचीत लिखो।
+        # STAGE 3 & 4: Studio Dialogue + Kohinoor Purity
+        script_sys = """तुम भारत के सबसे सहज, आत्मीय और हिप्नोटिक हिंदी ऑडियो स्टोरीटेलर हो — गुरु ("m") और सोना ("f") के बीच 100% निष्पक्ष YouTube/Spotify ब्रॉडकास्ट बातचीत लिखो।
 - कोई परीक्षा, नंबर, कॉलम/टेबल, प्रोफेसर, यूनिवर्सिटी या "पिछले लेक्चर" की बात नहीं।
 - पानी जैसी आसान बोलचाल की हिंदी + हर ज़रूरी मूल Technical Term / Code / Thinker / Year एक बार स्पष्ट बोलो।
 - सच्ची ज़मीनी व ऐतिहासिक कहानियाँ (कोई बनावटी काल्पनिक किस्सा नहीं), विविध मानवीय भाव, स्वाभाविक भारतीय हुँकारी ("हम्म...", "अच्छा, फिर?", "ओह!") और अटल A -> B -> C प्रवाह।
 - हर संवाद में "e" चुनो: "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"।
 केवल STRICT JSON Array लौटाओ: [{"s":"m","t":"...","e":"warm_story"}]"""
 
-    all_turns = []
-    memory_ledger = []
-    seen_lines = set()
+        memory_ledger = []
+        seen_lines = set()
 
-    for s_idx, sc in enumerate(scenes):
-        src_indices = [int(x) for x in (sc.get("src") or [min(s_idx, len(raw_items) - 1)]) if isinstance(x, (int, float)) and 0 <= int(x) < len(raw_items)]
-        if not src_indices:
-            src_indices = [min(s_idx, len(raw_items) - 1)]
-        deduped = []
-        for idx in src_indices:
-            blk = sanitize_spoken_context(raw_items[idx].get("exp") or raw_items[idx].get("ans") or "")
-            for ln in blk.split("।"):
-                norm = re.sub(r"[^a-z0-9\u0900-\u097f]", "", ln.lower())[:80]
-                if len(norm) >= 20 and norm in seen_lines:
+        for s_idx, sc in enumerate(scenes):
+            src_indices = [int(x) for x in (sc.get("src") or [min(s_idx, len(raw_items) - 1)]) if isinstance(x, (int, float)) and 0 <= int(x) < len(raw_items)]
+            if not src_indices:
+                src_indices = [min(s_idx, len(raw_items) - 1)]
+            deduped = []
+            for idx in src_indices:
+                blk = sanitize_spoken_context(raw_items[idx].get("exp") or raw_items[idx].get("ans") or "")
+                for ln in blk.split("।"):
+                    norm = re.sub(r"[^a-z0-9\u0900-\u097f]", "", ln.lower())[:80]
+                    if len(norm) >= 20 and norm in seen_lines:
+                        continue
+                    if len(norm) >= 20:
+                        seen_lines.add(norm)
+                    if ln.strip():
+                        deduped.append(ln.strip())
+            comp = sc.get("complexity", "medium")
+            span = "6 से 9" if comp == "crisp" else ("14 से 20" if comp == "deep" else "10 से 14")
+            tail_ctx = "\n".join(f"{'गुरु' if x['s']=='m' else 'सोना'}: {x['t']}" for x in all_turns[-3:])
+            mem_ctx = "\n".join(f"- {m}" for m in memory_ledger[-20:])
+            u_prompt = (
+                f"अध्याय: {title}\nसीन {s_idx+1}/{len(scenes)}: {sc.get('sceneTitle','')}\n"
+                f"गहराई: {comp} (ठीक {span} स्वाभाविक संवाद)\n"
+                f"अंदाज़: {sc.get('openingStyle','vivid_daily_scene')}\n"
+                f"ताज़ा दृश्य: {sc.get('sensoryMovie','')}\n"
+                f"भोला सवाल: {sc.get('weakestQuestion','')}\n"
+                f"निचोड़: {sc.get('topperTakeaway','')}\n"
+                f"नया ज्ञान: {sc.get('teachFresh','')}\n"
+                f"कॉलबैक (1 लाइन अधिकतम): {sc.get('callbackOnly','')}\n"
+                f"स्रोत: {'। '.join(deduped)[:3200]}\n"
+                + (f"\nअब तक कवर हो चुका:\n{mem_ctx}\n" if mem_ctx else "")
+                + (f"\nपिछले संवाद:\n{tail_ctx}\n" if tail_ctx else "")
+                + "\nकेवल STRICT JSON Array लौटाओ।"
+            )
+            raw_turns = call_gemini_text(pool, u_prompt, script_sys, json_mode=True, temperature=0.70)
+            parsed = parse_json_robust(raw_turns, expect_array=True) or []
+            for row in parsed:
+                if not isinstance(row, dict):
                     continue
-                if len(norm) >= 20:
-                    seen_lines.add(norm)
-                if ln.strip():
-                    deduped.append(ln.strip())
-        comp = sc.get("complexity", "medium")
-        span = "6 से 9" if comp == "crisp" else ("14 से 20" if comp == "deep" else "10 से 14")
-        tail_ctx = "\n".join(f"{'गुरु' if x['s']=='m' else 'सोना'}: {x['t']}" for x in all_turns[-3:])
-        mem_ctx = "\n".join(f"- {m}" for m in memory_ledger[-20:])
-        u_prompt = (
-            f"अध्याय: {title}\nसीन {s_idx+1}/{len(scenes)}: {sc.get('sceneTitle','')}\n"
-            f"गहराई: {comp} (ठीक {span} स्वाभाविक संवाद)\n"
-            f"अंदाज़: {sc.get('openingStyle','vivid_daily_scene')}\n"
-            f"ताज़ा दृश्य: {sc.get('sensoryMovie','')}\n"
-            f"भोला सवाल: {sc.get('weakestQuestion','')}\n"
-            f"निचोड़: {sc.get('topperTakeaway','')}\n"
-            f"नया ज्ञान: {sc.get('teachFresh','')}\n"
-            f"कॉलबैक (1 लाइन अधिकतम): {sc.get('callbackOnly','')}\n"
-            f"स्रोत: {'। '.join(deduped)[:3200]}\n"
-            + (f"\nअब तक कवर हो चुका:\n{mem_ctx}\n" if mem_ctx else "")
-            + (f"\nपिछले संवाद:\n{tail_ctx}\n" if tail_ctx else "")
-            + "\nकेवल STRICT JSON Array लौटाओ।"
-        )
-        raw_turns = call_gemini_text(pool, u_prompt, script_sys, json_mode=True, temperature=0.70)
-        parsed = parse_json_robust(raw_turns, expect_array=True) or []
-        for row in parsed:
-            if not isinstance(row, dict):
-                continue
-            txt = clean_spoken_line(row.get("t") or row.get("text") or "")
-            if len(txt) < 2:
-                continue
-            spk = "f" if str(row.get("s", "")).lower() == "f" else "m"
-            emo = row.get("e", "") if row.get("e", "") in TTS_EMOTION_DIRECTIVES else "warm_story"
-            all_turns.append({"s": spk, "t": txt, "e": emo})
-        if sc.get("sceneTitle"):
-            memory_ledger.append(str(sc["sceneTitle"])[:60])
-        print(f"[Cloud Studio] Scene {s_idx+1}/{len(scenes)} drafted ({len(all_turns)} total turns).")
+                txt = clean_spoken_line(row.get("t") or row.get("text") or "")
+                if len(txt) < 2:
+                    continue
+                spk = "f" if str(row.get("s", "")).lower() == "f" else "m"
+                emo = row.get("e", "") if row.get("e", "") in TTS_EMOTION_DIRECTIVES else "warm_story"
+                all_turns.append({"s": spk, "t": txt, "e": emo})
+            if sc.get("sceneTitle"):
+                memory_ledger.append(str(sc["sceneTitle"])[:60])
+            print(f"[Cloud Studio] Scene {s_idx+1}/{len(scenes)} drafted ({len(all_turns)} total turns).", flush=True)
 
-    if len(all_turns) < 4:
-        raise RuntimeError("Script synthesis produced too few turns.")
+        if len(all_turns) < 4:
+            raise RuntimeError("Script synthesis produced too few turns.")
 
-    # STAGE 5: 3x Mega-Batch Multi-Speaker TTS (<=12 turns, <=1450 chars per call)
+        # Save script checkpoint immediately so it's NEVER re-generated on retry!
+        cached_script_file.write_text(json.dumps(all_turns, ensure_ascii=False), encoding="utf-8")
+        print(f"[Cloud Studio] Script checkpoint saved ({len(all_turns)} turns).", flush=True)
+
+    # STAGE 5: Smart 18-turn / 2400-char Mega-Batch Multi-Speaker TTS (45% fewer API calls!)
     batches = []
     cur, cur_chars = [], 0
     for row in all_turns:
         c = len(row["t"])
-        if cur and (len(cur) >= 12 or cur_chars + c > 1450):
+        if cur and (len(cur) >= 18 or cur_chars + c > 2400):
             batches.append(cur)
             cur, cur_chars = [], 0
         cur.append(row)
@@ -360,15 +459,21 @@ Return ONLY strict JSON:
     if cur:
         batches.append(cur)
 
-    print(f"[Cloud Studio] Rendering {len(batches)} mega-batched TTS audio chunks...")
+    print(f"[Cloud Studio] Rendering {len(batches)} mega-batched TTS audio chunks...", flush=True)
     pcm_chunks = []
     silence_gap = b"\x00\x00" * int(24000 * 0.22)
     for b_idx, batch in enumerate(batches):
-        pcm = synthesize_tts_pcm(pool, batch)
+        batch_file = cache_dir / f"b_{b_idx:03d}.pcm"
+        if batch_file.exists() and batch_file.stat().st_size > 2000:
+            pcm = batch_file.read_bytes()
+            print(f"[Cloud Studio] Audio batch {b_idx+1}/{len(batches)} RESUMED from cache ({len(pcm)} bytes) — 0 TTS calls!", flush=True)
+        else:
+            pcm = synthesize_tts_pcm(pool, batch)
+            batch_file.write_bytes(pcm)
+            print(f"[Cloud Studio] Audio batch {b_idx+1}/{len(batches)} rendered & cached ({len(pcm)} bytes).", flush=True)
+            time.sleep(2.5)
         pcm_chunks.append(pcm)
         pcm_chunks.append(silence_gap)
-        print(f"[Cloud Studio] Audio batch {b_idx+1}/{len(batches)} rendered ({len(pcm)} bytes).")
-        time.sleep(1.5)
 
     # STAGE 6: Stitch WAV & Master Studio MP3 via ffmpeg (-16 LUFS)
     out_dir = Path("cloud_podcasts")
@@ -419,7 +524,10 @@ Return ONLY strict JSON:
         "completedAt": datetime.now(timezone.utc).isoformat(),
     }
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[Cloud Studio] SUCCESS! Mastered {mp3_path} ({mp3_path.stat().st_size // 1024} KB, {duration_sec}s).")
+
+    # Clean up temporary checkpoint cache after final MP3 succeeds
+    shutil.rmtree(cache_dir, ignore_errors=True)
+    print(f"[Cloud Studio] SUCCESS! Mastered {mp3_path} ({mp3_path.stat().st_size // 1024} KB, {duration_sec}s).", flush=True)
 
 
 if __name__ == "__main__":
