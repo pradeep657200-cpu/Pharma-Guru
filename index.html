@@ -1446,7 +1446,7 @@ sub { bottom: -0.24em; }
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 2500;
+  z-index: 2147483645;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
@@ -20100,7 +20100,7 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
+  showToast._timer = setTimeout(() => t.classList.remove('show'), 4200);
 }
 function addUnique(arr, val) { if (!arr.includes(val)) arr.push(val); }
 function escapeHtml(s) {
@@ -40399,12 +40399,13 @@ Return STRICT JSON only.`;
     return new Blob([wavBuf], { type: 'audio/wav' });
   }
 
-  async function pmVaultSaveSegment(memKey, segIdx, audioBuf) {
-    if (!memKey || !audioBuf || typeof audioBuf.getChannelData !== 'function') return;
+  async function pmVaultSaveSegment(memKey, segIdx, audioBuf, extraMeta) {
+    if (!memKey || !audioBuf || audioBuf.__pmMergedSkip || typeof audioBuf.getChannelData !== 'function') return;
     try {
       const db = await openPmAudioVaultDb();
       if (!db) return;
       const pcm16 = resampleAudioBufferTo24kInt16(audioBuf);
+      const mergedNext = !!((extraMeta && extraMeta.mergedNext) || audioBuf.__pmMergedNext);
       await new Promise((resolve) => {
         const tx = db.transaction(PM_AUDIO_STORE, 'readwrite');
         tx.objectStore(PM_AUDIO_STORE).put({
@@ -40413,6 +40414,7 @@ Return STRICT JSON only.`;
           segIdx,
           sr: 24000,
           pcm16: pcm16.buffer,
+          mergedNext,
           savedAt: Date.now()
         });
         tx.oncomplete = () => resolve();
@@ -40433,7 +40435,12 @@ Return STRICT JSON only.`;
         req.onerror = () => resolve(null);
       });
       if (!rec || !rec.pcm16) return null;
-      return int16ArrayToAudioBuffer(rec.pcm16, rec.sr || 24000);
+      if (rec.pcm16.byteLength === 0 || rec.mergedIntoPrev) {
+        return { __pmMergedSkip: true, duration: 0 };
+      }
+      const ab = int16ArrayToAudioBuffer(rec.pcm16, rec.sr || 24000);
+      if (ab && rec.mergedNext) ab.__pmMergedNext = true;
+      return ab;
     } catch (_) {
       return null;
     }
@@ -40627,7 +40634,7 @@ Return STRICT JSON only.`;
       const orderedPcm16 = [];
       for (let i = 0; i < total; i++) {
         const memBuf = episodeDecodedAudioMap.get(i) || null;
-        if (memBuf) orderedPcm16.push(resampleAudioBufferTo24kInt16(memBuf));
+        if (memBuf && typeof memBuf.getChannelData === 'function') orderedPcm16.push(resampleAudioBufferTo24kInt16(memBuf));
         else if (vaultByIdx.has(i)) orderedPcm16.push(vaultByIdx.get(i));
       }
       if (!orderedPcm16.length && vaultByIdx.size > 0) {
@@ -40795,17 +40802,35 @@ Return STRICT JSON only.`;
         const hasCached = !!(item.memBuf || vaultByIdx.has(i));
         syncDirectDlUi(job, hasCached ? 'Resuming from saved progress...' : 'Keep this screen open · Tap Play anytime');
 
-        if (item.memBuf) {
+        if (item.memBuf && typeof item.memBuf.getChannelData === 'function') {
           orderedPcm16.push(resampleAudioBufferTo24kInt16(item.memBuf));
           job.done = i + 1;
           syncDirectDlUi(job, 'Keep this screen open · Tap Play anytime');
           continue;
         }
         if (vaultByIdx.has(i)) {
-          orderedPcm16.push(vaultByIdx.get(i));
+          const cachedPcm = vaultByIdx.get(i);
+          if (cachedPcm && cachedPcm.length > 0) orderedPcm16.push(cachedPcm);
           job.done = i + 1;
           syncDirectDlUi(job, 'Resuming from saved progress...');
           continue;
+        }
+
+        // SMART 2-SEGMENT SUPER-BATCHING: Combine 2 consecutive unsaved segments (<= 950 chars, <= 8 turns)
+        // into ONE single TTS API call -> cuts API quota usage by ~50% & 2x faster download, 100% compatible with old saved progress!
+        let batchSpan = 1;
+        let targetTurns = item.turns;
+        if (i + 1 < job.total) {
+          const nextItem = segSnapshot[i + 1];
+          const nextCached = !!(nextItem && (nextItem.memBuf || vaultByIdx.has(i + 1)));
+          if (nextItem && !nextCached) {
+            const combinedTurns = item.turns.concat(nextItem.turns);
+            const combinedChars = combinedTurns.reduce((a, t) => a + String(t.t || '').length, 0);
+            if (combinedTurns.length <= 8 && combinedChars <= 960) {
+              batchSpan = 2;
+              targetTurns = combinedTurns;
+            }
+          }
         }
 
         let buf = null;
@@ -40817,12 +40842,16 @@ Return STRICT JSON only.`;
             const apiKey = getApiKeySafe();
             if (!apiKey) throw new Error('No API key');
             let freshBuf = null;
-            // If a dense segment failed twice for non-rate-limit reasons (e.g. empty audio / 500), auto-split into 2 clean halves!
-            if (attempt >= 2 && item.turns.length >= 4 && !/429|cooldown|quota/i.test(lastSegErrMsg)) {
-              const mid = Math.ceil(item.turns.length / 2);
-              const b1 = await synthesizeMultiSpeakerTts(item.turns.slice(0, mid), apiKey, -1);
+            // If a 2-segment batch failed for non-rate-limit reasons, drop back to 1 segment cleanly!
+            if (attempt >= 1 && batchSpan === 2 && !/429|cooldown|quota/i.test(lastSegErrMsg)) {
+              batchSpan = 1;
+              targetTurns = item.turns;
+            }
+            if (attempt >= 2 && targetTurns.length >= 4 && !/429|cooldown|quota/i.test(lastSegErrMsg)) {
+              const mid = Math.ceil(targetTurns.length / 2);
+              const b1 = await synthesizeMultiSpeakerTts(targetTurns.slice(0, mid), apiKey, -1);
               if (b1 && !job.cancelled) {
-                const b2 = await synthesizeMultiSpeakerTts(item.turns.slice(mid), apiKey, -1);
+                const b2 = await synthesizeMultiSpeakerTts(targetTurns.slice(mid), apiKey, -1);
                 if (b2) {
                   const p1 = resampleAudioBufferTo24kInt16(b1);
                   const p2 = resampleAudioBufferTo24kInt16(b2);
@@ -40834,11 +40863,27 @@ Return STRICT JSON only.`;
                 }
               }
             } else {
-              freshBuf = await synthesizeMultiSpeakerTts(item.turns, apiKey, -1);
+              freshBuf = await synthesizeMultiSpeakerTts(targetTurns, apiKey, -1);
             }
             if (freshBuf) {
               buf = freshBuf;
-              if (job.epKey) await pmVaultSaveSegment(job.epKey, i, freshBuf);
+              if (batchSpan === 2) freshBuf.__pmMergedNext = true;
+              if (job.epKey) {
+                await pmVaultSaveSegment(job.epKey, i, freshBuf, batchSpan === 2 ? { mergedNext: true } : null);
+                if (batchSpan === 2) {
+                  // Save 0-length continuation marker for i+1 so both resumes & live playback skip i+1 with zero duplicate audio!
+                  try {
+                    const db2 = await openPmAudioVaultDb();
+                    if (db2) {
+                      await new Promise((res) => {
+                        const tx2 = db2.transaction(PM_AUDIO_STORE, 'readwrite');
+                        tx2.objectStore(PM_AUDIO_STORE).put({ id: `${job.epKey}::seg::${i + 1}`, memKey: job.epKey, segIdx: i + 1, sr: 24000, pcm16: new ArrayBuffer(0), mergedIntoPrev: true, savedAt: Date.now() });
+                        tx2.oncomplete = () => res(); tx2.onerror = () => res();
+                      });
+                    }
+                  } catch (_) {}
+                }
+              }
               if (activeCtx && activeCtx.memKey === job.epKey) {
                 episodeDecodedAudioMap.set(i, freshBuf);
               }
@@ -40855,7 +40900,7 @@ Return STRICT JSON only.`;
                 : ((err && err.isRateLimit) ? 64000 : Math.min(12000, 2500 * (attempt + 1)));
               const totalWaitSec = Math.max(1, Math.round(waitMs / 1000));
               for (let rem = totalWaitSec; rem > 0 && !job.cancelled; rem--) {
-                syncDirectDlUi(job, `Auto-resuming in ${rem}s · ${orderedPcm16.length}/${job.total} parts saved`);
+                syncDirectDlUi(job, `Auto-resuming in ${rem}s · ${job.done}/${job.total} parts saved`);
                 await new Promise(r => setTimeout(r, 1000));
               }
             }
@@ -40864,7 +40909,8 @@ Return STRICT JSON only.`;
         if (!buf && lastSegErrMsg) job.lastErr = lastSegErrMsg;
         if (buf) {
           orderedPcm16.push(resampleAudioBufferTo24kInt16(buf));
-          job.done = i + 1;
+          job.done = i + batchSpan;
+          if (batchSpan === 2) i++;
           syncDirectDlUi(job, `${job.done}/${job.total} parts saved · Tap Play anytime`);
           if (i + 1 < job.total && !job.cancelled) await new Promise(r => setTimeout(r, 650));
         } else {
@@ -40873,21 +40919,28 @@ Return STRICT JSON only.`;
       }
 
       if (!orderedPcm16.length) {
-        if (typeof showToast === 'function') {
-          showToast(quotaStopped
-            ? 'Daily voice limit reached — add a backup key or retry later.'
-            : 'Could not save audio right now — please try again.');
+        const zeroReason = job.lastErr ? ` (${job.lastErr})` : '';
+        const zeroMsg = quotaStopped
+          ? '0% saved · Daily Voice Limit reached on current keys — add a key from another Google Cloud project or resume tomorrow.'
+          : `0% saved · Could not save audio right now${zeroReason} — tap Save Offline Audio to retry.`;
+        const readySub0 = document.getElementById('pm-ready-play-sub');
+        if (readySub0) readySub0.textContent = zeroMsg;
+        if (typeof showToast === 'function' && !job.cancelled) {
+          showToast(zeroMsg);
         }
         return;
       }
 
-      if (orderedPcm16.length < job.total) {
-        const savedPct = job.total > 0 ? Math.round((orderedPcm16.length / job.total) * 100) : 0;
+      if (job.done < job.total) {
+        const savedPct = job.total > 0 ? Math.round((job.done / job.total) * 100) : 0;
+        const reasonTag = job.lastErr ? ` · ${job.lastErr}` : '';
+        const statusMsg = quotaStopped
+          ? `${savedPct}% saved offline · Daily Voice Limit reached on current keys — add a key from another Google Cloud project or resume tomorrow.`
+          : `${savedPct}% saved offline · Paused${reasonTag} — tap Save Offline Audio to resume.`;
+        const readySub = document.getElementById('pm-ready-play-sub');
+        if (readySub) readySub.textContent = statusMsg;
         if (typeof showToast === 'function' && !job.cancelled) {
-          const reasonTag = job.lastErr ? ` (${job.lastErr})` : '';
-          showToast(quotaStopped
-            ? `All keys hit Daily Voice Limit at ${orderedPcm16.length}/${job.total} (${savedPct}%) — progress safely saved!`
-            : `Paused at ${orderedPcm16.length}/${job.total} (${savedPct}%)${reasonTag} — progress safely saved, tap to resume.`);
+          showToast(statusMsg);
         }
         return;
       }
@@ -43206,9 +43259,28 @@ ${closingNote}
     }
 
     if (myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) return;
+    if (audioBuf && audioBuf.__pmMergedSkip) {
+      const nextSegS = masterSegments[segIdx + 1];
+      const nextConceptsS = nextSegS && Array.isArray(nextSegS.conceptIndices) ? nextSegS.conceptIndices : [];
+      if (activeCtx && episodeMem) {
+        const segConceptsS = Array.isArray(seg.conceptIndices) ? seg.conceptIndices : [seg.conceptIdx];
+        segConceptsS.forEach(ci => {
+          if (ci >= 0 && ci < activeCtx.count && !nextConceptsS.includes(ci) && !episodeMem.coveredIndices.includes(ci)) {
+            episodeMem.coveredIndices.push(ci);
+          }
+        });
+        episodeMem.scriptCursor = segIdx + 1;
+        saveEpisodeMemory(activeCtx, episodeMem);
+        renderProgressStrip();
+        upsertPodcastHistory(activeCtx, episodeMem);
+      }
+      segmentAudioCache.delete(segIdx);
+      playSegmentAt(segIdx + 1, myGen);
+      return;
+    }
     if (audioBuf) {
       episodeDecodedAudioMap.set(segIdx, audioBuf);
-      if (activeCtx && activeCtx.memKey) pmVaultSaveSegment(activeCtx.memKey, segIdx, audioBuf);
+      if (activeCtx && activeCtx.memKey) pmVaultSaveSegment(activeCtx.memKey, segIdx, audioBuf, audioBuf.__pmMergedNext ? { mergedNext: true } : null);
     }
 
     if (stateConnected && stateConnected.classList.contains('hidden')) {
@@ -43250,7 +43322,10 @@ ${closingNote}
       activeSegTimers.add(pfTimer);
     }
 
-    playDecodedBufferWithCues(audioBuf, seg.turns, myGen, myPlayGen, () => {
+    const cueTurns = (audioBuf && audioBuf.__pmMergedNext && masterSegments[segIdx + 1] && Array.isArray(masterSegments[segIdx + 1].turns))
+      ? seg.turns.concat(masterSegments[segIdx + 1].turns)
+      : seg.turns;
+    playDecodedBufferWithCues(audioBuf, cueTurns, myGen, myPlayGen, () => {
       if (myGen !== sessionGen || myPlayGen !== playbackGen || isPausedForDoubt) return;
       const nextSeg = masterSegments[segIdx + 1];
       const nextConcepts = nextSeg && Array.isArray(nextSeg.conceptIndices) ? nextSeg.conceptIndices : [];
