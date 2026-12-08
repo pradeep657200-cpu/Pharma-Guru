@@ -37285,7 +37285,7 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
           <div class="pm-cloud-row">
             <button type="button" class="pm-cloud-btn" id="pm-cloud-action-btn">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-              <span id="pm-cloud-btn-lbl">Craft in Background</span>
+              <span id="pm-cloud-btn-lbl">Prepare Offline Audio</span>
             </button>
             <a class="pm-cloud-btn ghost hidden" id="pm-cloud-dl-mp3" download style="text-decoration:none;">↓ MP3</a>
             <button type="button" class="pm-cloud-gear hidden" id="pm-cloud-gear-btn" title="Background Studio Settings" aria-label="Background Studio Settings">
@@ -50877,8 +50877,12 @@ ${docStyles}
   } catch (_) {}
 
   function makeUnitKey(ctx) {
-    const raw = (ctx && (ctx.memKey || ctx.chapterTitle)) || 'episode';
-    return String(raw).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 56) || 'episode';
+    const raw = String((ctx && (ctx.memKey || ctx.chapterTitle)) || 'episode').trim();
+    const ascii = raw.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 44);
+    let h = 2166136261;
+    for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+    const hex = (h >>> 0).toString(16).padStart(8, '0');
+    return (ascii ? ascii + '_' : 'ep_') + hex;
   }
 
   async function fetchManifest(force) {
@@ -50955,13 +50959,13 @@ ${docStyles}
       if (pending) {
         delete jobs[uKey];
         saveJobs(jobs);
-        if (typeof showToast === 'function') showToast('Studio MP3 is ready to listen!');
+        if (typeof showToast === 'function') showToast('Your offline audio is ready!');
       }
       dock.classList.remove('hidden');
       dock.classList.add('is-ready');
       const mins = Math.max(1, Math.round((Number(readyEntry.durationSec) || 0) / 60));
       const mb = ((Number(readyEntry.sizeBytes) || 0) / (1024 * 1024)).toFixed(1);
-      if (btnLbl) btnLbl.textContent = '▶ Listen Studio MP3';
+      if (btnLbl) btnLbl.textContent = '▶ Listen Offline';
       if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready offline`; subEl.classList.remove('hidden'); }
       actBtn.classList.add('emerald');
       actBtn.dataset.mode = 'play';
@@ -50976,30 +50980,30 @@ ${docStyles}
       dock.classList.add('is-building');
       const elapsedMin = Math.max(0, Math.floor((Date.now() - (Number(pending.startedAt) || Date.now())) / 60000));
       const run = await fetchLatestWorkflowRun(loadCfg());
-      if (run && run.status === 'completed' && run.conclusion && run.conclusion !== 'success') {
-        // Real crash/failure detected — never stay stuck on "Preparing..." forever!
+      const runTs = run && run.created_at ? Date.parse(run.created_at) : 0;
+      const isCurrentRun = !!(run && runTs && runTs >= ((Number(pending.startedAt) || 0) - 20000));
+      if (isCurrentRun && run.status === 'completed' && run.conclusion && run.conclusion !== 'success') {
         stopPoll();
         delete jobs[uKey];
         saveJobs(jobs);
         dock.classList.remove('is-building');
-        if (btnLbl) btnLbl.textContent = 'Retry Background Craft';
+        if (btnLbl) btnLbl.textContent = 'Try Again';
         if (subEl) {
-          subEl.textContent = `Last run stopped (${run.conclusion}) · Check GEMINI_API_KEYS secret & retry`;
+          subEl.textContent = 'Could not finish right now · Tap to try again';
           subEl.classList.remove('hidden');
         }
         actBtn.dataset.mode = 'build';
         return;
       }
-      if (run && run.status === 'completed' && run.conclusion === 'success') {
-        // GitHub Pages CDN can take ~30-60s after push to serve manifest.json
-        if (btnLbl) btnLbl.textContent = 'Publishing MP3...';
-        if (subEl) { subEl.textContent = 'Audio finished · Syncing link (auto-checks every 25s)'; subEl.classList.remove('hidden'); }
-      } else if (run && run.status === 'in_progress') {
-        if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Crafting Audio · ${elapsedMin}m` : 'Crafting Audio...';
-        if (subEl) { subEl.textContent = 'Safe to close app · Auto-updates when ready'; subEl.classList.remove('hidden'); }
+      if (isCurrentRun && run.status === 'completed' && run.conclusion === 'success') {
+        if (btnLbl) btnLbl.textContent = 'Finishing Up...';
+        if (subEl) { subEl.textContent = 'Almost ready · Updates automatically'; subEl.classList.remove('hidden'); }
+      } else if (isCurrentRun && run.status === 'in_progress') {
+        if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Preparing Audio · ${elapsedMin}m` : 'Preparing Audio...';
+        if (subEl) { subEl.textContent = 'You can close the app · Updates automatically'; subEl.classList.remove('hidden'); }
       } else {
-        if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Starting Studio · ${elapsedMin}m` : 'Starting Studio...';
-        if (subEl) { subEl.textContent = 'Safe to close app · Auto-checks every 25s'; subEl.classList.remove('hidden'); }
+        if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Starting · ${elapsedMin}m` : 'Starting...';
+        if (subEl) { subEl.textContent = 'You can close the app · Updates automatically'; subEl.classList.remove('hidden'); }
       }
       actBtn.classList.add('building');
       actBtn.dataset.mode = 'refresh';
@@ -51007,7 +51011,7 @@ ${docStyles}
     } else if (creator) {
       stopPoll();
       dock.classList.remove('hidden');
-      if (btnLbl) btnLbl.textContent = 'Prepare Offline MP3';
+      if (btnLbl) btnLbl.textContent = 'Prepare Offline Audio';
       actBtn.dataset.mode = 'build';
     } else {
       stopPoll();
@@ -51073,7 +51077,7 @@ ${docStyles}
       const jobs = loadJobs();
       jobs[uKey] = { jobId, startedAt: Date.now() };
       saveJobs(jobs);
-      if (typeof showToast === 'function') showToast('Queued in Cloud Studio! You can safely close the app or go offline.');
+      if (typeof showToast === 'function') showToast('Preparing in background — you can safely close the app.');
       await refreshDock(false);
     } catch (err) {
       if (typeof showToast === 'function') showToast(String(err && err.message || 'Cloud dispatch failed.'));
