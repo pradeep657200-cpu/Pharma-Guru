@@ -51004,14 +51004,76 @@ ${docStyles}
     } catch (_) { return null; }
   }
 
+  let liveOverrideForUnit = null;
+
+  function syncLobbyApiGuard(state, uKey) {
+    const lobbyWrap = document.querySelector('#pm-modal .pm-lobby-actions');
+    const startBtn = document.getElementById('pm-btn-start');
+    const startLbl = document.getElementById('pm-btn-start-label');
+    const subWrap = document.querySelector('#pm-modal .pm-lobby-sub-actions');
+    let liveToggle = document.getElementById('pm-cloud-live-toggle');
+    if (!liveToggle && dock) {
+      liveToggle = document.createElement('button');
+      liveToggle.id = 'pm-cloud-live-toggle';
+      liveToggle.type = 'button';
+      liveToggle.style.cssText = 'display:none;margin:8px auto 0;background:none;border:none;color:rgba(203,213,225,0.72);font-size:0.74rem;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px 8px;';
+      liveToggle.textContent = 'Need Live Q&A instead?';
+      liveToggle.addEventListener('click', () => {
+        liveOverrideForUnit = uKey;
+        if (lobbyWrap) lobbyWrap.classList.remove('hidden');
+        if (startBtn) { startBtn.disabled = false; startBtn.style.opacity = ''; startBtn.style.pointerEvents = ''; }
+        if (subWrap) subWrap.classList.remove('hidden');
+        liveToggle.style.display = 'none';
+      });
+      dock.appendChild(liveToggle);
+    }
+
+    const overridden = !!(liveOverrideForUnit && liveOverrideForUnit === uKey);
+
+    if (state === 'ready' && !overridden) {
+      // Zero Duplicate API Burn: Offline MP3 is ready, so hide live-API Start Mehfil by default!
+      if (lobbyWrap) lobbyWrap.classList.add('hidden');
+      if (liveToggle) liveToggle.style.display = 'inline-block';
+      return;
+    }
+
+    if (lobbyWrap) lobbyWrap.classList.remove('hidden');
+    if (liveToggle) liveToggle.style.display = 'none';
+
+    if (state === 'building') {
+      // Zero Duplicate API Burn: Lock Start Mehfil while background studio is actively crafting!
+      if (startBtn) {
+        if (!startBtn.dataset.origLbl && startLbl) startBtn.dataset.origLbl = startLbl.textContent;
+        startBtn.disabled = true;
+        startBtn.style.opacity = '0.42';
+        startBtn.style.pointerEvents = 'none';
+        if (startLbl) startLbl.textContent = 'Offline Audio Preparing...';
+      }
+      if (subWrap) subWrap.classList.add('hidden');
+      return;
+    }
+
+    // Idle state: restore normal Start Mehfil cleanly
+    if (startBtn) {
+      startBtn.disabled = false;
+      startBtn.style.opacity = '';
+      startBtn.style.pointerEvents = '';
+      if (startBtn.dataset.origLbl && startLbl && startLbl.textContent === 'Offline Audio Preparing...') {
+        startLbl.textContent = startBtn.dataset.origLbl;
+      }
+    }
+    if (subWrap) subWrap.classList.remove('hidden');
+  }
+
   async function refreshDock(forceManifest) {
     const ctx = (typeof window.__pmGetCloudContext === 'function') ? window.__pmGetCloudContext() : null;
     const uKey = makeUnitKey(ctx);
     const man = await fetchManifest(!!forceManifest);
     const readyEntry = man && man[uKey];
     const creator = isCreatorMode();
+    const cfg = loadCfg();
     const jobs = loadJobs();
-    const pending = creator ? jobs[uKey] : null;
+    let pending = creator ? jobs[uKey] : null;
 
     dock.classList.remove('is-ready', 'is-building');
     if (playerBox) playerBox.classList.add('hidden');
@@ -51031,8 +51093,8 @@ ${docStyles}
       dock.classList.add('is-ready');
       const mins = Math.max(1, Math.round((Number(readyEntry.durationSec) || 0) / 60));
       const mb = ((Number(readyEntry.sizeBytes) || 0) / (1024 * 1024)).toFixed(1);
-      if (btnLbl) btnLbl.textContent = '▶ Listen Offline';
-      if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready offline`; subEl.classList.remove('hidden'); }
+      if (btnLbl) btnLbl.textContent = '▶ Play Episode';
+      if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready to listen offline`; subEl.classList.remove('hidden'); }
       actBtn.classList.add('emerald');
       actBtn.dataset.mode = 'play';
       actBtn.dataset.mp3 = readyEntry.mp3Url;
@@ -51041,47 +51103,80 @@ ${docStyles}
         dlLink.setAttribute('download', uKey + '.mp3');
         dlLink.classList.remove('hidden');
       }
-    } else if (creator && pending) {
+      syncLobbyApiGuard('ready', uKey);
+      return;
+    }
+
+    // Always verify live GitHub Actions truth for Creator (without ever polluting a different unit!)
+    let liveRun = null;
+    if (creator && cfg && cfg.repo && cfg.token) {
+      liveRun = await fetchLatestWorkflowRun(cfg);
+    }
+    const liveActive = !!(liveRun && (liveRun.status === 'in_progress' || liveRun.status === 'queued' || liveRun.status === 'waiting'));
+    const otherPendingKey = Object.keys(jobs).find(k => k !== uKey && jobs[k] && jobs[k].startedAt);
+    if (creator && !pending && liveActive && !otherPendingKey) {
+      pending = { startedAt: liveRun.created_at ? Date.parse(liveRun.created_at) : Date.now(), syncedFromLive: true };
+      jobs[uKey] = pending;
+      saveJobs(jobs);
+    }
+
+    if (creator && pending) {
       dock.classList.remove('hidden');
       dock.classList.add('is-building');
-      const elapsedMin = Math.max(0, Math.floor((Date.now() - (Number(pending.startedAt) || Date.now())) / 60000));
-      const run = await fetchLatestWorkflowRun(loadCfg());
-      const runTs = run && run.created_at ? Date.parse(run.created_at) : 0;
-      const isCurrentRun = !!(run && runTs && runTs >= ((Number(pending.startedAt) || 0) - 20000));
-      if (isCurrentRun && run.status === 'completed' && run.conclusion && run.conclusion !== 'success') {
+      const runTs = liveRun && liveRun.created_at ? Date.parse(liveRun.created_at) : 0;
+      const isCurrentRun = !!(liveRun && runTs && runTs >= ((Number(pending.startedAt) || 0) - 30000));
+      const startRef = (isCurrentRun && runTs) ? runTs : (Number(pending.startedAt) || Date.now());
+      const elapsedMin = Math.max(0, Math.floor((Date.now() - startRef) / 60000));
+
+      if (isCurrentRun && liveRun.status === 'completed' && liveRun.conclusion && liveRun.conclusion !== 'success') {
         stopPoll();
         delete jobs[uKey];
         saveJobs(jobs);
         dock.classList.remove('is-building');
         if (btnLbl) btnLbl.textContent = 'Try Again';
         if (subEl) {
-          subEl.textContent = 'Could not finish right now · Tap to try again';
+          subEl.textContent = 'Background build stopped · Tap to retry (saved progress resumes)';
           subEl.classList.remove('hidden');
         }
         actBtn.dataset.mode = 'build';
+        syncLobbyApiGuard('idle', uKey);
         return;
       }
-      if (isCurrentRun && run.status === 'completed' && run.conclusion === 'success') {
+      if (isCurrentRun && liveRun.status === 'completed' && liveRun.conclusion === 'success') {
         if (btnLbl) btnLbl.textContent = 'Finishing Up...';
         if (subEl) { subEl.textContent = 'Almost ready · Updates automatically'; subEl.classList.remove('hidden'); }
-      } else if (isCurrentRun && run.status === 'in_progress') {
+      } else if (liveActive || (isCurrentRun && liveRun.status === 'in_progress')) {
         if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Preparing Audio · ${elapsedMin}m` : 'Preparing Audio...';
-        if (subEl) { subEl.textContent = 'You can close the app · Updates automatically'; subEl.classList.remove('hidden'); }
+        if (subEl) { subEl.textContent = 'Safe to switch apps or export · Updates automatically'; subEl.classList.remove('hidden'); }
       } else {
         if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Starting · ${elapsedMin}m` : 'Starting...';
-        if (subEl) { subEl.textContent = 'You can close the app · Updates automatically'; subEl.classList.remove('hidden'); }
+        if (subEl) { subEl.textContent = 'Safe to switch apps or export · Updates automatically'; subEl.classList.remove('hidden'); }
       }
       actBtn.classList.add('building');
       actBtn.dataset.mode = 'refresh';
+      syncLobbyApiGuard('building', uKey);
+      startPoll();
+    } else if (creator && liveActive && otherPendingKey) {
+      dock.classList.remove('hidden');
+      dock.classList.add('is-building');
+      const runTs = liveRun && liveRun.created_at ? Date.parse(liveRun.created_at) : Date.now();
+      const elapsedMin = Math.max(0, Math.floor((Date.now() - runTs) / 60000));
+      if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Studio Busy · ${elapsedMin}m` : 'Studio Busy...';
+      if (subEl) { subEl.textContent = 'Another episode is preparing · Queue opens once done'; subEl.classList.remove('hidden'); }
+      actBtn.classList.add('building');
+      actBtn.dataset.mode = 'refresh';
+      syncLobbyApiGuard('idle', uKey);
       startPoll();
     } else if (creator) {
       stopPoll();
       dock.classList.remove('hidden');
       if (btnLbl) btnLbl.textContent = 'Prepare Offline Audio';
       actBtn.dataset.mode = 'build';
+      syncLobbyApiGuard('idle', uKey);
     } else {
       stopPoll();
       dock.classList.add('hidden');
+      syncLobbyApiGuard('idle', uKey);
     }
   }
 
