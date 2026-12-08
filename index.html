@@ -50951,17 +50951,35 @@ ${docStyles}
     return (ascii ? ascii + '_' : 'ep_') + hex;
   }
 
+  const MANIFEST_CACHE_KEY = 'shastrya_pharma_cloud_manifest_cache_v1';
+  function loadCachedManifest() {
+    if (manifestCache && typeof manifestCache === 'object' && Object.keys(manifestCache).length) return manifestCache;
+    try {
+      const parsed = JSON.parse(localStorage.getItem(MANIFEST_CACHE_KEY) || '{}');
+      if (parsed && typeof parsed === 'object') { manifestCache = parsed; return parsed; }
+    } catch (_) {}
+    return {};
+  }
+  function saveCachedManifest(obj) {
+    manifestCache = obj || {};
+    try { localStorage.setItem(MANIFEST_CACHE_KEY, JSON.stringify(manifestCache)); } catch (_) {}
+  }
+
   async function fetchManifest(force) {
-    if (manifestCache && !force) return manifestCache;
+    const cached = loadCachedManifest();
+    if (!force && Object.keys(cached).length) return cached;
     try {
       const resp = await fetch('cloud_podcasts/manifest.json?ts=' + Date.now(), { cache: 'no-store' });
       if (resp.ok) {
-        manifestCache = await resp.json();
-        return manifestCache;
+        const fresh = await resp.json();
+        saveCachedManifest(fresh);
+        return fresh;
       }
     } catch (_) {}
-    return manifestCache || {};
+    return cached;
   }
+  // Silently pre-warm manifest cache on app boot for 0ms instant offline readiness
+  setTimeout(() => { fetchManifest(true).catch(() => {}); }, 800);
 
   function openSetup() {
     const cfg = loadCfg();
@@ -51065,18 +51083,82 @@ ${docStyles}
     if (subWrap) subWrap.classList.remove('hidden');
   }
 
+  let refreshSeq = 0;
+
   async function refreshDock(forceManifest) {
+    const mySeq = ++refreshSeq;
     const ctx = (typeof window.__pmGetCloudContext === 'function') ? window.__pmGetCloudContext() : null;
     const uKey = makeUnitKey(ctx);
-    const man = await fetchManifest(!!forceManifest);
-    const readyEntry = man && man[uKey];
     const creator = isCreatorMode();
     const cfg = loadCfg();
     const jobs = loadJobs();
     let pending = creator ? jobs[uKey] : null;
+    const otherPendingInstant = Object.keys(jobs).find(k => k !== uKey && jobs[k] && jobs[k].startedAt);
+    const cachedMan = loadCachedManifest();
+    const instantReady = cachedMan && cachedMan[uKey];
+    const isAudioPlaying = !!(audioEl && !audioEl.paused && !audioEl.ended);
+
+    // 0ms SYNCHRONOUS PAINT (ZERO flash of Start Mehfil or disappearing dock on refresh!)
+    if (gearBtn) gearBtn.classList.toggle('hidden', !creator);
+    if (instantReady && instantReady.mp3Url) {
+      dock.classList.remove('hidden', 'is-building');
+      dock.classList.add('is-ready');
+      const mins = Math.max(1, Math.round((Number(instantReady.durationSec) || 0) / 60));
+      const mb = ((Number(instantReady.sizeBytes) || 0) / (1024 * 1024)).toFixed(1);
+      if (btnLbl) btnLbl.textContent = '▶ Play Episode';
+      if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready to listen offline`; subEl.classList.remove('hidden'); }
+      actBtn.className = 'pm-cloud-btn emerald';
+      actBtn.dataset.mode = 'play';
+      actBtn.dataset.mp3 = instantReady.mp3Url;
+      if (dlLink) { dlLink.href = instantReady.mp3Url; dlLink.setAttribute('download', uKey + '.mp3'); dlLink.classList.remove('hidden'); }
+      syncLobbyApiGuard('ready', uKey);
+    } else if (creator && pending) {
+      dock.classList.remove('hidden', 'is-ready');
+      dock.classList.add('is-building');
+      const elapsed0 = Math.max(0, Math.floor((Date.now() - (Number(pending.startedAt) || Date.now())) / 60000));
+      if (btnLbl) btnLbl.textContent = elapsed0 > 0 ? `Preparing Audio · ${elapsed0}m` : 'Preparing Audio...';
+      if (subEl) { subEl.textContent = 'Safe to switch apps or export · Updates automatically'; subEl.classList.remove('hidden'); }
+      actBtn.className = 'pm-cloud-btn building';
+      actBtn.dataset.mode = 'refresh';
+      if (dlLink) dlLink.classList.add('hidden');
+      syncLobbyApiGuard('building', uKey);
+    } else if (creator && otherPendingInstant) {
+      dock.classList.remove('hidden', 'is-ready');
+      dock.classList.add('is-building');
+      const elapsed0 = Math.max(0, Math.floor((Date.now() - (Number(jobs[otherPendingInstant].startedAt) || Date.now())) / 60000));
+      if (btnLbl) btnLbl.textContent = elapsed0 > 0 ? `Studio Busy · ${elapsed0}m` : 'Studio Busy...';
+      if (subEl) { subEl.textContent = 'Another episode is preparing · Queue opens once done'; subEl.classList.remove('hidden'); }
+      actBtn.className = 'pm-cloud-btn building';
+      actBtn.dataset.mode = 'refresh';
+      if (dlLink) dlLink.classList.add('hidden');
+      syncLobbyApiGuard('idle', uKey);
+    } else if (creator) {
+      dock.classList.remove('hidden', 'is-ready', 'is-building');
+      if (btnLbl) btnLbl.textContent = 'Prepare Offline Audio';
+      if (subEl) { subEl.classList.add('hidden'); subEl.textContent = ''; }
+      actBtn.className = 'pm-cloud-btn';
+      actBtn.dataset.mode = 'build';
+      if (dlLink) dlLink.classList.add('hidden');
+      syncLobbyApiGuard('idle', uKey);
+    } else {
+      dock.classList.add('hidden');
+      dock.classList.remove('is-ready', 'is-building');
+      syncLobbyApiGuard('idle', uKey);
+    }
+
+    // Parallel live network reconciliation (never blocks 0ms UI!)
+    const [man, liveRunFetched] = await Promise.all([
+      fetchManifest(!!forceManifest),
+      (creator && cfg && cfg.repo && cfg.token) ? fetchLatestWorkflowRun(cfg) : Promise.resolve(null)
+    ]);
+    if (mySeq !== refreshSeq) return; // Discard stale out-of-order responses
+
+    const readyEntry = man && man[uKey];
+    Object.assign(jobs, loadJobs());
+    pending = creator ? jobs[uKey] : null;
 
     dock.classList.remove('is-ready', 'is-building');
-    if (playerBox) playerBox.classList.add('hidden');
+    if (playerBox && !isAudioPlaying) playerBox.classList.add('hidden');
     if (gearBtn) gearBtn.classList.toggle('hidden', !creator);
     if (dlLink) dlLink.classList.add('hidden');
     if (subEl) { subEl.classList.add('hidden'); subEl.textContent = ''; }
@@ -51107,11 +51189,8 @@ ${docStyles}
       return;
     }
 
-    // Always verify live GitHub Actions truth for Creator (without ever polluting a different unit!)
-    let liveRun = null;
-    if (creator && cfg && cfg.repo && cfg.token) {
-      liveRun = await fetchLatestWorkflowRun(cfg);
-    }
+    // Reuse parallel-fetched live GitHub Actions truth (zero duplicate network call!)
+    const liveRun = liveRunFetched;
     const liveActive = !!(liveRun && (liveRun.status === 'in_progress' || liveRun.status === 'queued' || liveRun.status === 'waiting'));
     const otherPendingKey = Object.keys(jobs).find(k => k !== uKey && jobs[k] && jobs[k].startedAt);
     if (creator && !pending && liveActive && !otherPendingKey) {
