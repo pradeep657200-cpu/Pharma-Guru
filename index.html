@@ -48100,13 +48100,44 @@ STRICT RULES:
 
     const printInnerHtml = `
       <div class="acad-doc-root">
+        <div class="sh-print-watermark" aria-hidden="true">
+          <svg viewBox="0 0 240 240" width="210" height="210" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="120" r="108" stroke="#1E1B4B" stroke-width="1.3" stroke-opacity="0.7"/>
+            <circle cx="120" cy="120" r="98" stroke="#1E1B4B" stroke-width="1.0" stroke-dasharray="3 7" stroke-opacity="0.65"/>
+            <path d="M36 186 H204 M44 192 H196 M56 197 H184" stroke="#1E1B4B" stroke-width="2"/>
+            <path d="M46 186 V150 M58 186 V150 M43 150 Q52 132 61 150 M52 135 V129" stroke="#1E1B4B" stroke-width="1.5"/>
+            <path d="M182 186 V150 M194 186 V150 M179 150 Q188 132 197 150 M188 135 V129" stroke="#1E1B4B" stroke-width="1.5"/>
+            <path d="M68 186 V112 M75 186 V114 M172 186 V112 M165 186 V114" stroke="#1E1B4B" stroke-width="2"/>
+            <path d="M68 112 C68 74 94 50 120 36 C146 50 172 74 172 112" stroke="#1E1B4B" stroke-width="2.6"/>
+            <path d="M75 114 C77 82 98 60 120 48 C142 60 163 82 165 114" stroke="#1E1B4B" stroke-width="1.4"/>
+            <path d="M120 36 V20 M115 28 Q120 22 125 28 M117 22 Q120 17 123 22" stroke="#1E1B4B" stroke-width="2"/>
+            <path d="M120 164 Q102 152 84 162 V126 Q102 117 120 129 V164" stroke="#1E1B4B" stroke-width="2.4"/>
+            <path d="M120 164 Q138 152 156 162 V126 Q138 117 120 129" stroke="#1E1B4B" stroke-width="2.4"/>
+            <path d="M92 136 Q105 130 114 137 M92 145 Q105 139 114 146 M148 136 Q135 130 126 137 M148 145 Q135 139 126 146" stroke="#1E1B4B" stroke-width="1.3"/>
+            <path d="M120 123 C111 111 111 94 120 74 C129 94 129 111 120 123 Z" stroke="#1E1B4B" stroke-width="2.4"/>
+          </svg>
+          <div class="sh-wm-title">SHASTRYA</div>
+          <div class="sh-wm-sub">शास्त्र्य</div>
+        </div>
         <div class="dl-bar no-print">
           <span><strong>Shastrya</strong> · ${esc(book.subject)}</span>
           <button type="button" onclick="window.print()">Save as PDF</button>
         </div>
         <header class="royal-cover">
-          <div class="rc-eyebrow">SHASTRYA ◆ STUDY NOTES</div>
-          <h1>${esc(book.subject)}${book.paperCode ? ' (' + esc(book.paperCode) + ')' : ''}</h1>
+          <div class="rc-brand-row">
+            <svg class="rc-crest" viewBox="0 0 240 240" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="120" cy="120" r="106" stroke="#B45309" stroke-width="4" stroke-opacity="0.45"/>
+              <path d="M52 186 H188 M68 186 V112 M172 186 V112" stroke="#1E1B4B" stroke-width="6" stroke-linecap="round"/>
+              <path d="M68 112 C68 74 94 50 120 36 C146 50 172 74 172 112" stroke="#1E1B4B" stroke-width="7" stroke-linecap="round"/>
+              <path d="M120 36 V20" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
+              <path d="M120 164 Q102 152 84 162 V126 Q102 117 120 129 V164 M120 164 Q138 152 156 162 V126 Q138 117 120 129" stroke="#B45309" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M120 122 C111 110 111 94 120 75 C129 94 129 110 120 122 Z" fill="#F59E0B" stroke="#B45309" stroke-width="4"/>
+            </svg>
+            <div class="rc-brand-text">
+              <div class="rc-eyebrow">SHASTRYA · शास्त्र्य ◆ STUDY NOTES</div>
+              <h1>${esc(book.subject)}${book.paperCode ? ' (' + esc(book.paperCode) + ')' : ''}</h1>
+            </div>
+          </div>
           <div class="rc-meta">${esc(book.university)} · ${esc(book.degree)} · ${esc(book.semester)}</div>
           <div class="rc-stats">
             <span class="rc-pill">${esc(scopeLabel)}</span>
@@ -48116,70 +48147,105 @@ STRICT RULES:
         </header>
         ${tocHtml}
         ${unitsHtml}
-        <footer class="royal-foot">Created on <strong>Shastrya</strong> · ${esc(book.subject)}</footer>
+        <footer class="royal-foot">Published via <strong>Shastrya (शास्त्र्य)</strong> · ${esc(book.subject)}</footer>
       </div>`;
 
     const docStyles = `
         @page { size: A4; margin: 14mm 13mm 15mm; }
-        .acad-doc-root, .acad-doc-root * { box-sizing: border-box; }
-        .acad-doc-root { font-family: Georgia, 'Noto Serif Devanagari', 'Segoe UI', system-ui, serif; color: #0F172A; line-height: 1.62; font-size: 10.3pt; background: #FFFFFF; }
-        .acad-doc-root .dl-bar { position: sticky; top: 0; z-index: 99; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #1E1B4B; color: #FFFFFF; padding: 10px 16px; border-radius: 10px; margin-bottom: 16px; font-family: system-ui, sans-serif; }
-        .acad-doc-root .dl-bar button { background: linear-gradient(135deg, #F59E0B, #D97706); color: #1E1B4B; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
-        .acad-doc-root .royal-cover { border: 2px solid #1E1B4B; border-top: 6px solid #1E1B4B; padding: 16px 20px; border-radius: 6px; margin-bottom: 16px; background: #FFFFFF; break-inside: avoid; page-break-inside: avoid; }
-        .acad-doc-root .royal-cover::after { content: ''; display: block; height: 3px; background: linear-gradient(90deg, #B45309, #F59E0B, #B45309); margin-top: 10px; border-radius: 2px; }
-        .acad-doc-root .rc-eyebrow { font-family: system-ui, sans-serif; font-size: 7.8pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #B45309; margin-bottom: 4px; }
-        .acad-doc-root .royal-cover h1 { margin: 0; font-size: 18pt; color: #1E1B4B; line-height: 1.25; }
-        .acad-doc-root .rc-meta { font-family: system-ui, sans-serif; font-size: 9pt; color: #334155; margin-top: 6px; font-weight: 600; }
+        .acad-doc-root, .acad-doc-root * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        .acad-doc-root { position: relative; font-family: 'Noto Serif Devanagari', Georgia, 'Segoe UI', system-ui, serif; color: #0B1220 !important; line-height: 1.64; font-size: 10.4pt; background: #FFFFFF !important; }
+        /* Balanced A1-Grade Shastrya Watermark (repeats cleanly on every printed A4 sheet, zero reading distraction) */
+        .acad-doc-root .sh-print-watermark { display: none; }
+        @media print {
+          .acad-doc-root .sh-print-watermark {
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: fixed !important;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-26deg);
+            opacity: 0.055 !important;
+            pointer-events: none !important;
+            user-select: none !important;
+            z-index: 0 !important;
+            text-align: center;
+          }
+        }
+        .acad-doc-root .sh-wm-title { font-family: Georgia, serif; font-size: 26pt; font-weight: 800; letter-spacing: 0.28em; color: #1E1B4B !important; margin-top: 4px; padding-left: 0.28em; }
+        .acad-doc-root .sh-wm-sub { font-family: 'Noto Serif Devanagari', Georgia, serif; font-size: 15pt; font-weight: 700; letter-spacing: 0.14em; color: #1E1B4B !important; margin-top: 2px; }
+        /* Keep all editorial content crisp above the watermark */
+        .acad-doc-root .royal-cover, .acad-doc-root .royal-toc, .acad-doc-root .u-banner, .acad-doc-root .n-card, .acad-doc-root .mcq-sec, .acad-doc-root .royal-foot { position: relative; z-index: 2; }
+        /* 100% Theme-Leak Immunity: Force Jet-Black Publication Ink even when printing from Night/Dark Mode */
+        .acad-doc-root p, .acad-doc-root li, .acad-doc-root span, .acad-doc-root div, .acad-doc-root td { color: #0B1220 !important; }
+        .acad-doc-root strong, .acad-doc-root b { color: #000000 !important; font-weight: 700 !important; }
+        .acad-doc-root em, .acad-doc-root i { color: #0F172A !important; }
+        .acad-doc-root .dl-bar { position: sticky; top: 0; z-index: 99; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #1E1B4B !important; color: #FFFFFF !important; padding: 10px 16px; border-radius: 10px; margin-bottom: 16px; font-family: system-ui, sans-serif; }
+        .acad-doc-root .dl-bar span, .acad-doc-root .dl-bar strong { color: #FFFFFF !important; }
+        .acad-doc-root .dl-bar button { background: linear-gradient(135deg, #F59E0B, #D97706); color: #1E1B4B !important; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
+        .acad-doc-root .royal-cover { border: 2px solid #1E1B4B !important; border-top: 6px solid #1E1B4B !important; padding: 15px 19px; border-radius: 6px; margin-bottom: 16px; background: #FFFFFF !important; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .royal-cover::after { content: ''; display: block; height: 3px; background: linear-gradient(90deg, #B45309, #F59E0B, #B45309) !important; margin-top: 10px; border-radius: 2px; }
+        .acad-doc-root .rc-brand-row { display: flex; align-items: center; gap: 12px; }
+        .acad-doc-root .rc-crest { flex-shrink: 0; }
+        .acad-doc-root .rc-brand-text { flex: 1; min-width: 0; }
+        .acad-doc-root .rc-eyebrow { font-family: system-ui, 'Noto Sans Devanagari', sans-serif; font-size: 7.8pt; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; color: #92400E !important; margin-bottom: 3px; }
+        .acad-doc-root .royal-cover h1 { margin: 0; font-size: 17.5pt; color: #1E1B4B !important; line-height: 1.24; font-weight: 800; }
+        .acad-doc-root .rc-meta { font-family: system-ui, sans-serif; font-size: 9pt; color: #1E293B !important; margin-top: 7px; font-weight: 700; }
         .acad-doc-root .rc-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-family: system-ui, sans-serif; }
-        .acad-doc-root .rc-pill { background: #EEF2FF; color: #312E81; border: 1px solid #C7D2FE; padding: 3px 9px; border-radius: 999px; font-size: 8pt; font-weight: 700; }
-        .acad-doc-root .royal-toc { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid #D97706; border-radius: 6px; padding: 11px 15px; margin-bottom: 16px; break-inside: avoid; page-break-inside: avoid; }
-        .acad-doc-root .royal-toc-title { font-family: system-ui, sans-serif; font-size: 8.5pt; font-weight: 800; letter-spacing: 0.1em; color: #92400E; margin-bottom: 6px; }
-        .acad-doc-root .royal-toc ol { margin: 0; padding-left: 18px; font-size: 9.4pt; }
-        .acad-doc-root .royal-toc li { margin-bottom: 3px; }
-        .acad-doc-root .toc-u { font-weight: 700; color: #1E1B4B; }
-        .acad-doc-root .toc-meta { color: #64748B; font-size: 8.5pt; font-family: system-ui, sans-serif; }
+        .acad-doc-root .rc-pill { background: #EEF2FF !important; color: #1E1B4B !important; border: 1px solid #A5B4FC !important; padding: 3px 10px; border-radius: 999px; font-size: 8pt; font-weight: 800; }
+        .acad-doc-root .royal-toc { background: #FFFBEB !important; border: 1px solid #F59E0B !important; border-left: 4px solid #B45309 !important; border-radius: 6px; padding: 11px 15px; margin-bottom: 16px; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .royal-toc-title { font-family: system-ui, sans-serif; font-size: 8.6pt; font-weight: 800; letter-spacing: 0.1em; color: #78350F !important; margin-bottom: 6px; }
+        .acad-doc-root .royal-toc ol { margin: 0; padding-left: 18px; font-size: 9.5pt; }
+        .acad-doc-root .royal-toc li { margin-bottom: 3px; color: #0B1220 !important; }
+        .acad-doc-root .toc-u { font-weight: 700; color: #1E1B4B !important; }
+        .acad-doc-root .toc-meta { color: #334155 !important; font-size: 8.6pt; font-family: system-ui, sans-serif; font-weight: 600; }
         .acad-doc-root .u-break { break-before: page; page-break-before: always; }
-        .acad-doc-root .u-banner { display: flex; align-items: center; gap: 10px; background: #1E1B4B; color: #FFFFFF; padding: 9px 14px; border-radius: 6px; border-left: 5px solid #F59E0B; margin: 14px 0 12px; break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .acad-doc-root .u-badge { font-family: system-ui, sans-serif; background: #F59E0B; color: #1E1B4B; font-size: 8pt; font-weight: 900; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
-        .acad-doc-root .u-banner h2 { margin: 0; font-size: 12pt; font-weight: 700; color: #FFFFFF; }
-        /* Publisher-grade natural flow: NEVER lock tall 15-mark cards to 1 page! */
-        .acad-doc-root .n-card { border: 1px solid #CBD5E1; border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; break-inside: auto; page-break-inside: auto; background: #FFFFFF; }
-        .acad-doc-root .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid #E2E8F0; padding-bottom: 6px; margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
-        .acad-doc-root .q-head h3 { margin: 0; font-size: 11.2pt; color: #0F172A; line-height: 1.38; }
-        .acad-doc-root .q-num { color: #4338CA; }
-        .acad-doc-root .w-tag { font-family: system-ui, sans-serif; background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; font-size: 7.8pt; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-        .acad-doc-root .kw-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid; }
-        .acad-doc-root .kw-chip { font-family: system-ui, sans-serif; font-size: 7.8pt; font-weight: 700; background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; padding: 1px 7px; border-radius: 4px; }
+        .acad-doc-root .u-banner { display: flex; align-items: center; gap: 10px; background: #1E1B4B !important; color: #FFFFFF !important; padding: 9px 14px; border-radius: 6px; border-left: 5px solid #F59E0B !important; margin: 14px 0 12px; break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+        .acad-doc-root .u-badge { font-family: system-ui, sans-serif; background: #F59E0B !important; color: #1E1B4B !important; font-size: 8pt; font-weight: 900; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+        .acad-doc-root .u-banner h2 { margin: 0; font-size: 12pt; font-weight: 700; color: #FFFFFF !important; }
+        /* Publisher-grade natural flow: transparent card bg lets subtle watermark breathe evenly across every page */
+        .acad-doc-root .n-card { border: 1.2px solid #94A3B8 !important; border-radius: 6px; padding: 12px 15px; margin-bottom: 14px; break-inside: auto; page-break-inside: auto; background: transparent !important; }
+        .acad-doc-root .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1.5px solid #CBD5E1 !important; padding-bottom: 6px; margin-bottom: 9px; break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+        .acad-doc-root .q-head h3 { margin: 0; font-size: 11.4pt; color: #000000 !important; line-height: 1.38; font-weight: 800; }
+        .acad-doc-root .q-num { color: #1E1B4B !important; font-weight: 900; }
+        .acad-doc-root .w-tag { font-family: system-ui, sans-serif; background: #FEF3C7 !important; color: #78350F !important; border: 1px solid #D97706 !important; font-size: 7.8pt; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+        .acad-doc-root .kw-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .kw-chip { font-family: system-ui, sans-serif; font-size: 7.9pt; font-weight: 700; background: #F1F5F9 !important; color: #0F172A !important; border: 1px solid #94A3B8 !important; padding: 1.5px 7px; border-radius: 4px; }
         .acad-doc-root p, .acad-doc-root li, .acad-doc-root .intro, .acad-doc-root .conc { orphans: 3; widows: 3; }
-        .acad-doc-root .guru-rich-card { display: block; color: #0F172A; }
-        .acad-doc-root .guru-rich-h2, .acad-doc-root .guru-rich-h3 { font-family: system-ui, 'Noto Sans Devanagari', sans-serif; font-weight: 800; color: #1E1B4B; margin: 10px 0 4px; font-size: 10.4pt; break-after: avoid; page-break-after: avoid; }
-        .acad-doc-root .guru-tech-pill { display: inline; font-weight: 700; color: #312E81; background: #EEF2FF; padding: 0 4px; border-radius: 3px; }
+        .acad-doc-root .guru-rich-card { display: block !important; color: #0B1220 !important; background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; font-size: 10.4pt !important; line-height: 1.64 !important; }
+        .acad-doc-root .guru-rich-card p { margin: 0 0 7px !important; color: #0B1220 !important; }
+        .acad-doc-root .guru-rich-card strong, .acad-doc-root .guru-rich-card b { color: #000000 !important; font-weight: 700 !important; }
+        .acad-doc-root .guru-rich-h2, .acad-doc-root .guru-rich-h3 { display: block !important; font-family: system-ui, 'Noto Sans Devanagari', sans-serif !important; font-weight: 800 !important; color: #1E1B4B !important; background: transparent !important; border: none !important; border-bottom: 1px solid #CBD5E1 !important; border-radius: 0 !important; padding: 0 0 2px 0 !important; margin: 11px 0 5px !important; font-size: 10.6pt !important; break-after: avoid; page-break-after: avoid; }
+        .acad-doc-root .guru-tech-pill { display: inline !important; font-weight: 700 !important; color: #1E1B4B !important; background: #EEF2FF !important; border: 1px solid #C7D2FE !important; padding: 0 4px !important; border-radius: 3px !important; }
         .acad-doc-root .guru-table-wrap { width: 100%; overflow: visible; margin: 8px 0; }
-        .acad-doc-root .guru-rich-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6px 0; }
-        .acad-doc-root .guru-rich-table th, .acad-doc-root .guru-rich-table td { border: 1px solid #CBD5E1; padding: 5px 8px; text-align: left; vertical-align: top; }
-        .acad-doc-root .guru-rich-table th { background: #F1F5F9; color: #1E1B4B; font-weight: 800; }
+        .acad-doc-root .guru-rich-table { width: 100%; border-collapse: collapse; font-size: 9.2pt; margin: 6px 0; background: #FFFFFF !important; }
+        .acad-doc-root .guru-rich-table th, .acad-doc-root .guru-rich-table td { border: 1px solid #94A3B8 !important; padding: 5.5px 8px; text-align: left; vertical-align: top; color: #0B1220 !important; }
+        .acad-doc-root .guru-rich-table th { background: #E0E7FF !important; color: #1E1B4B !important; font-weight: 800 !important; }
+        .acad-doc-root .guru-rich-table tbody tr:nth-child(even) td { background: #F8FAFC !important; }
         .acad-doc-root .guru-rich-table tr { break-inside: avoid; page-break-inside: avoid; }
-        .acad-doc-root .m-math { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 1.04em; letter-spacing: 0.01em; }
+        .acad-doc-root .m-math { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-size: 1.04em; letter-spacing: 0.01em; color: #000000 !important; }
         .acad-doc-root .m-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.12; font-size: 0.9em; }
-        .acad-doc-root .m-num { padding: 0 4px 1px; border-bottom: 1.3px solid currentColor; text-align: center; }
+        .acad-doc-root .m-num { padding: 0 4px 1px; border-bottom: 1.3px solid #000000; text-align: center; }
         .acad-doc-root .m-den { padding: 1px 4px 0; text-align: center; }
         .acad-doc-root .m-sqrt-wrap { display: inline-flex; align-items: baseline; white-space: nowrap; }
         .acad-doc-root .m-rad { font-size: 1.12em; margin-right: 1px; }
-        .acad-doc-root .m-sqrt { border-top: 1.3px solid currentColor; padding: 0 3px 0 2px; line-height: 1.15; }
-        .acad-doc-root .intro { margin-bottom: 7px; }
+        .acad-doc-root .m-sqrt { border-top: 1.3px solid #000000; padding: 0 3px 0 2px; line-height: 1.15; }
+        .acad-doc-root .intro { margin-bottom: 8px; color: #0B1220 !important; }
         .acad-doc-root .rich-body ul, .acad-doc-root .rich-body ol { margin: 4px 0 8px; padding-left: 20px; }
-        .acad-doc-root .rich-body li { margin-bottom: 3px; }
-        .acad-doc-root .callout-ex { background: #F0F9FF; border-left: 3.5px solid #0284C7; padding: 7px 11px; margin: 8px 0; border-radius: 0 5px 5px 0; font-size: 9.6pt; break-inside: avoid; page-break-inside: avoid; }
-        .acad-doc-root .callout-gold { background: #FFFBEB; border-left: 3.5px solid #D97706; padding: 7px 11px; margin: 8px 0; border-radius: 0 5px 5px 0; font-size: 9.6pt; break-inside: avoid; page-break-inside: avoid; }
-        .acad-doc-root .conc { border-top: 1px dashed #CBD5E1; padding-top: 6px; margin-top: 8px; font-size: 9.8pt; break-inside: avoid; page-break-inside: avoid; }
-        .acad-doc-root .mcq-sec { margin-top: 14px; border: 1px solid #CBD5E1; border-radius: 6px; break-inside: auto; page-break-inside: auto; }
-        .acad-doc-root .mcq-sec-hdr { font-family: system-ui, sans-serif; background: #312E81; color: #FFFFFF; font-size: 9.5pt; font-weight: 800; padding: 7px 12px; break-after: avoid; page-break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .acad-doc-root .mcq-grid { padding: 10px 12px; }
-        .acad-doc-root .mq { padding: 7px 0; border-bottom: 1px solid #E2E8F0; break-inside: avoid; page-break-inside: avoid; font-size: 9.4pt; }
-        .acad-doc-root .mq:last-child { border-bottom: none; }
-        .acad-doc-root .mq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin: 4px 0 4px 12px; font-size: 9pt; color: #1E293B; }
-        .acad-doc-root .mq-ans { font-family: system-ui, sans-serif; color: #047857; font-weight: 700; font-size: 8.6pt; margin-left: 12px; }
-        .acad-doc-root .royal-foot { text-align: center; font-family: system-ui, sans-serif; font-size: 8.2pt; color: #64748B; border-top: 1px solid #CBD5E1; margin-top: 18px; padding-top: 8px; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .rich-body li { margin-bottom: 3.5px; color: #0B1220 !important; }
+        .acad-doc-root .callout-ex { background: #F0F9FF !important; border: 1px solid #BAE6FD !important; border-left: 4px solid #0369A1 !important; padding: 7.5px 11px; margin: 8px 0; border-radius: 0 5px 5px 0; font-size: 9.8pt; color: #0B1220 !important; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .callout-gold { background: #FFFBEB !important; border: 1px solid #FDE68A !important; border-left: 4px solid #B45309 !important; padding: 7.5px 11px; margin: 8px 0; border-radius: 0 5px 5px 0; font-size: 9.8pt; color: #0B1220 !important; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .conc { border-top: 1.2px dashed #64748B !important; padding-top: 7px; margin-top: 9px; font-size: 10pt; color: #0B1220 !important; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .mcq-sec { margin-top: 14px; border: 1.2px solid #94A3B8 !important; border-radius: 6px; background: transparent !important; break-inside: auto; page-break-inside: auto; }
+        .acad-doc-root .mcq-sec-hdr { font-family: system-ui, sans-serif; background: #1E1B4B !important; color: #FFFFFF !important; font-size: 9.6pt; font-weight: 800; padding: 7.5px 12px; border-radius: 5px 5px 0 0; break-after: avoid; page-break-after: avoid; }
+        .acad-doc-root .mcq-grid { padding: 10px 13px; }
+        .acad-doc-root .mq { padding: 7.5px 0; border-bottom: 1px solid #CBD5E1 !important; break-inside: avoid; page-break-inside: avoid; font-size: 9.6pt; color: #0B1220 !important; }
+        .acad-doc-root .mq:last-child { border-bottom: none !important; }
+        .acad-doc-root .mq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin: 4px 0 4px 12px; font-size: 9.2pt; color: #0B1220 !important; }
+        .acad-doc-root .mq-ans { font-family: system-ui, sans-serif; color: #065F46 !important; font-weight: 800; font-size: 8.8pt; margin-left: 12px; }
+        .acad-doc-root .royal-foot { text-align: center; font-family: system-ui, 'Noto Sans Devanagari', sans-serif; font-size: 8.4pt; color: #334155 !important; border-top: 1.2px solid #94A3B8 !important; margin-top: 18px; padding-top: 8px; break-inside: avoid; page-break-inside: avoid; }
+        .acad-doc-root .royal-foot strong { color: #1E1B4B !important; }
         @media print {
           .acad-doc-root .no-print { display: none !important; }
         }`;
