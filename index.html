@@ -40809,13 +40809,33 @@ Return STRICT JSON only.`;
         }
 
         let buf = null;
+        let lastSegErrMsg = '';
         const maxDlAtt = 14;
         for (let attempt = 0; attempt < maxDlAtt && !buf; attempt++) {
           if (job.cancelled) break;
           try {
             const apiKey = getApiKeySafe();
             if (!apiKey) throw new Error('No API key');
-            const freshBuf = await synthesizeMultiSpeakerTts(item.turns, apiKey, -1);
+            let freshBuf = null;
+            // If a dense segment failed twice for non-rate-limit reasons (e.g. empty audio / 500), auto-split into 2 clean halves!
+            if (attempt >= 2 && item.turns.length >= 4 && !/429|cooldown|quota/i.test(lastSegErrMsg)) {
+              const mid = Math.ceil(item.turns.length / 2);
+              const b1 = await synthesizeMultiSpeakerTts(item.turns.slice(0, mid), apiKey, -1);
+              if (b1 && !job.cancelled) {
+                const b2 = await synthesizeMultiSpeakerTts(item.turns.slice(mid), apiKey, -1);
+                if (b2) {
+                  const p1 = resampleAudioBufferTo24kInt16(b1);
+                  const p2 = resampleAudioBufferTo24kInt16(b2);
+                  const gap = Math.round(24000 * 0.16);
+                  const merged = new Int16Array(p1.length + gap + p2.length);
+                  merged.set(p1, 0);
+                  merged.set(p2, p1.length + gap);
+                  freshBuf = int16ArrayToAudioBuffer(merged.buffer, 24000);
+                }
+              }
+            } else {
+              freshBuf = await synthesizeMultiSpeakerTts(item.turns, apiKey, -1);
+            }
             if (freshBuf) {
               buf = freshBuf;
               if (job.epKey) await pmVaultSaveSegment(job.epKey, i, freshBuf);
@@ -40824,6 +40844,7 @@ Return STRICT JSON only.`;
               }
             }
           } catch (err) {
+            lastSegErrMsg = String((err && err.message) || err || '').slice(0, 90);
             if (err && err.isDailyQuota) {
               quotaStopped = true;
               break;
@@ -40840,6 +40861,7 @@ Return STRICT JSON only.`;
             }
           }
         }
+        if (!buf && lastSegErrMsg) job.lastErr = lastSegErrMsg;
         if (buf) {
           orderedPcm16.push(resampleAudioBufferTo24kInt16(buf));
           job.done = i + 1;
@@ -40862,9 +40884,10 @@ Return STRICT JSON only.`;
       if (orderedPcm16.length < job.total) {
         const savedPct = job.total > 0 ? Math.round((orderedPcm16.length / job.total) * 100) : 0;
         if (typeof showToast === 'function' && !job.cancelled) {
+          const reasonTag = job.lastErr ? ` (${job.lastErr})` : '';
           showToast(quotaStopped
-            ? `Daily API limit reached at ${orderedPcm16.length}/${job.total} parts (${savedPct}%) — all parts are safely saved! Add a backup key or resume later.`
-            : `Paused at ${orderedPcm16.length}/${job.total} parts (${savedPct}%) — all parts are safely saved! Tap Save Offline Audio to continue.`);
+            ? `All keys hit Daily Voice Limit at ${orderedPcm16.length}/${job.total} (${savedPct}%) — progress safely saved!`
+            : `Paused at ${orderedPcm16.length}/${job.total} (${savedPct}%)${reasonTag} — progress safely saved, tap to resume.`);
         }
         return;
       }
@@ -42841,8 +42864,18 @@ ${closingNote}
       }
     }
     const finalErr = new Error(lastErr ? lastErr.message : 'All TTS models unavailable');
-    finalErr.isRateLimit = rateLimitHits > 0 && (rateLimitHits >= candidates.length || !!(lastErr && lastErr.isRateLimit));
-    finalErr.isDailyQuota = (candidates.length > 0 && dailyQuotaHits >= candidates.length);
+    const nowEnd = Date.now();
+    const stillCooling = cooledPairs.filter(p => !ttsDailyExhausted.has(p.bucket));
+    if (stillCooling.length > 0) {
+      // Other keys are STILL ALIVE in 60s RPM cooldown — NEVER falsely declare Daily Quota exhausted!
+      const soonestMs = Math.min(...stillCooling.map(p => Math.max(2000, (ttsCooldownUntil.get(p.bucket) || nowEnd) - nowEnd)));
+      finalErr.isRateLimit = true;
+      finalErr.isDailyQuota = false;
+      finalErr.retryAfterMs = soonestMs + 1500;
+    } else {
+      finalErr.isRateLimit = rateLimitHits > 0 && (rateLimitHits >= candidates.length || !!(lastErr && lastErr.isRateLimit));
+      finalErr.isDailyQuota = (candidates.length > 0 && dailyQuotaHits >= candidates.length);
+    }
     throw finalErr;
   }
 
