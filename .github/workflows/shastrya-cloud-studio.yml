@@ -1,1 +1,66 @@
+name: Shastrya Cloud Podcast Studio
 
+on:
+  workflow_dispatch:
+    inputs:
+      payload_path:
+        description: "Path to queued unit JSON payload (e.g. cloud_jobs/job_123.json)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shastrya-cloud-studio
+  cancel-in-progress: false
+
+jobs:
+  craft-podcast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout Shastrya Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify Python & ffmpeg
+        run: |
+          python3 --version
+          command -v ffmpeg >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          ffmpeg -version | head -n 1
+
+      - name: Run Broadcast v17.2 Cloud Podcast Worker
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+        run: |
+          python3 cloud_podcast_worker.py --job-path "${{ inputs.payload_path }}"
+
+      - name: Save Checkpoint on Partial Failure (Zero Wasted API Calls)
+        if: failure()
+        run: |
+          if [ -d "cloud_jobs/cache" ]; then
+            git config user.name "Shastrya Cloud Studio"
+            git config user.email "studio@shastrya.local"
+            git add cloud_jobs/cache/ || true
+            git commit -m "Cloud Studio: Save Partial Checkpoint [skip ci]" || exit 0
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 4
+            done
+          fi
+
+      - name: Clean Up Queued Job & Publish Mastered MP3
+        if: success()
+        run: |
+          rm -f "${{ inputs.payload_path }}"
+          git config user.name "Shastrya Cloud Studio"
+          git config user.email "studio@shastrya.local"
+          git add cloud_podcasts/
+          git add -A cloud_jobs/ || true
+          git commit -m "Cloud Studio: Mastered Podcast Ready [skip ci]" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            sleep 4
+          done
