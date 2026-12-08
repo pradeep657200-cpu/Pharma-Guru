@@ -17450,6 +17450,205 @@ body[data-universe="chat"] .shastrya-creator-footer {
 }
 .pm-arc-pad-btn:active { background: rgba(245, 158, 11, 0.45); transform: scale(0.92); }
 
+
+/* === SHASTRYA CLOUD STUDIO — FLAGSHIP AUDIO DOCK & SETUP SHEET === */
+.pm-cloud-dock {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(10, 14, 30, 0.88));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.pm-cloud-dock.is-ready {
+  border-color: rgba(52, 211, 153, 0.48);
+  background: linear-gradient(145deg, rgba(6, 78, 59, 0.36), rgba(10, 15, 34, 0.90));
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.14);
+}
+.pm-cloud-dock.is-building {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: linear-gradient(145deg, rgba(12, 74, 110, 0.34), rgba(10, 15, 34, 0.90));
+}
+.pm-cloud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pm-cloud-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+.pm-cloud-ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #7DD3FC;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pm-cloud-dock.is-ready .pm-cloud-ic {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.42);
+  color: #34D399;
+}
+.pm-cloud-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #F8FAFC;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+.pm-cloud-sub {
+  font-size: 0.69rem;
+  color: rgba(203, 213, 225, 0.74);
+  line-height: 1.3;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-cloud-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.pm-cloud-btn {
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.24));
+  color: #FEF3C7;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.16s ease, filter 0.16s ease;
+  white-space: nowrap;
+}
+.pm-cloud-btn:active { transform: scale(0.96); }
+.pm-cloud-btn.emerald {
+  border-color: rgba(52, 211, 153, 0.58);
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+}
+.pm-cloud-btn.ghost {
+  border-color: rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.65);
+  color: #E2E8F0;
+}
+.pm-cloud-gear {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.62);
+  color: rgba(203, 213, 225, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.pm-cloud-player {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pm-cloud-player audio {
+  width: 100%;
+  height: 34px;
+  border-radius: 999px;
+}
+.pm-cloud-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pm-cloud-chip {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.72);
+  color: #E2E8F0;
+  cursor: pointer;
+}
+.pm-cloud-setup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483610;
+  background: rgba(3, 6, 18, 0.76);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.pm-cloud-setup-backdrop.open { display: flex; }
+.pm-cloud-setup-card {
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(160deg, #0F172A, #080D1E);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 22px;
+  padding: 20px;
+  color: #F8FAFC;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pm-cloud-setup-card h4 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.pm-cloud-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pm-cloud-field label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(203, 213, 225, 0.85);
+}
+.pm-cloud-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(2, 6, 23, 0.72);
+  color: #F8FAFC;
+  font-size: 0.82rem;
+  outline: none;
+}
+.pm-cloud-field input:focus {
+  border-color: #38BDF8;
+}
+
 </style>
 </head>
 <body data-universe="mcq">
@@ -37101,6 +37300,36 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
             </button>
           </div>
         </div>
+        <div class="pm-cloud-dock hidden" id="pm-cloud-dock">
+          <div class="pm-cloud-row">
+            <div class="pm-cloud-meta">
+              <span class="pm-cloud-ic" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </span>
+              <div style="min-width:0;flex:1;">
+                <div class="pm-cloud-title" id="pm-cloud-title">Background Studio</div>
+                <div class="pm-cloud-sub" id="pm-cloud-sub">Craft offline-safe · Instant MP3</div>
+              </div>
+            </div>
+            <div class="pm-cloud-btns">
+              <button type="button" class="pm-cloud-btn" id="pm-cloud-action-btn">Craft in Background</button>
+              <button type="button" class="pm-cloud-gear hidden" id="pm-cloud-gear-btn" title="Cloud Studio Settings" aria-label="Cloud Studio Settings">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="pm-cloud-player hidden" id="pm-cloud-player">
+            <audio id="pm-cloud-audio" controls preload="metadata"></audio>
+            <div class="pm-cloud-player-bar">
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="pm-cloud-chip" id="pm-cloud-rw">-15s</button>
+                <button type="button" class="pm-cloud-chip" id="pm-cloud-ff">+15s</button>
+                <button type="button" class="pm-cloud-chip" id="pm-cloud-spd">1.0x</button>
+              </div>
+              <a class="pm-cloud-btn ghost" id="pm-cloud-dl-mp3" download style="text-decoration:none;padding:4px 10px;">↓ Save MP3</a>
+            </div>
+          </div>
+        </div>
         <div class="pm-notes-drawer" id="pm-lobby-notes-drawer" style="margin-top:10px;max-height:46vh;overflow-y:auto;text-align:left;"></div>
       </div>
       <div class="pm-lobby-continue-card hidden" id="pm-lobby-continue-card" role="region" aria-label="Continue Listening">
@@ -37766,7 +37995,9 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
     soft_secret: 'Lower voice slightly with playful conspiratorial intimacy, pausing naturally just before the key reveal so the listener leans in.',
     playful_tease: 'Deliver with lighthearted close-friend banter, a subtle amused grin in the voice, and relaxed natural Indian chemistry.',
     deep_awe: 'Slow the pace slightly with heartfelt, deeply moved, goosebump-worthy emotional weight and sincere resonant warmth.',
-    gentle_reassure: 'Deliver with warm empathetic reassurance, comforting close-friend calm, soft encouraging intonation, and zero rush.'
+    gentle_reassure: 'Deliver with warm empathetic reassurance, comforting close-friend calm, soft encouraging intonation, and zero rush.',
+    thoughtful_sigh: 'Deliver with a quiet, reflective, slightly poignant or sobering human tone, taking a gentle natural breath as if genuinely moved or thinking deeply.',
+    genuine_surprise: 'Deliver with crisp, authentic, unscripted surprise and wide-eyed fascination, zero exaggerated theatrics.'
   };
   function inferTurnEmotion(text, speaker) {
     const t = String(text || '');
@@ -39590,10 +39821,10 @@ Return STRICT JSON only.`;
     savePodcastHistory(hist);
     [
       id,
-      MEM_PREFIX + 'script_v15::' + id,
-      MEM_PREFIX + 'script_partial_v15::' + id,
-      MEM_PREFIX + 'script_v15::' + id,
-      MEM_PREFIX + 'script_partial_v15::' + id,
+      MEM_PREFIX + 'script_v17::' + id,
+      MEM_PREFIX + 'script_partial_v17::' + id,
+      MEM_PREFIX + 'script_v17::' + id,
+      MEM_PREFIX + 'script_partial_v17::' + id,
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
       MEM_PREFIX + 'script_v6::' + id,
@@ -39973,6 +40204,9 @@ Return STRICT JSON only.`;
       .replace(/\(\s*Internal\s*:[^)]*\)/gi, ' ')
       .replace(/(?:⚡|📌|🎯|💡|🔥|✅|❌|🧠|🔍|🎙️|📑|🎬)?\s*\b(?:Trap\s*Diff|Exam\s*Trap|Common\s*Trap|Common\s*Confusion|Memory\s*Hook|Desi\s*Hook|Brain[- ]?Weld\s*Hook|Checkpoint\s*\d*|Concept\s*\d+|Milestone\s*\d*|Point\s*\d+|Question\s*\d+|Q\s*\d+|Deeper\s*Why|Key\s*Fact|Core\s*Fact|Everyday\s*Picture|Analogy|Blueprint|Option\s*[A-D]|Correct\s*Answer)\s*[:\-—]?\s*/gi, ' ')
       .replace(/(?:^|[\n—–-])\s*Answer\s*:\s*/gi, ' ')
+      // Strip classroom / answer-writing / exam-coaching impurities at the source so the broadcast stays 100% value-neutral & YouTube-ready
+      .replace(/[^।!?\n]*(?:कॉलम\s*बना|टेबल\s*बना|सारणी\s*बना|अंडरलाइन\s*(?:ज़रूर\s*)?करें|कॉपी\s*में\s*(?:ज़रूर\s*|ऐसे\s*)?लिख|उत्तर\s*लिखते\s*समय|एग्जाम\s*में\s*(?:ऐसे|यही|अक्सर|सीधे)|परीक्षा\s*में\s*(?:ऐसे|यही|अक्सर|सीधे)|(?:\d+|दस|पंद्रह|बीस)\s*(?:नंबर|अंक|मार्क्स)\s*(?:का\s*सवाल|मिलते|दिलाता|देता)|प्रोफेसर\s*खुश|एग्जामिनर[^।!?\n]*(?:अंक|नंबर|मार्क्स|खुश)|पिछले\s*लेक्चर|अगले\s*लेक्चर|इस\s*लेक्चर\s*में|यूनिवर्सिटी\s*(?:एग्जाम|परीक्षा)|10\s*सेकंड\s*मेमोरी\s*हुक)[^।!?\n]*[।!?]?/gi, ' ')
+      .replace(/(?:^|[\n])\s*(?:प्रश्न|सवाल|क्वेश्चन|भूमिका|प्रस्तावना|निष्कर्ष|उपसंहार|हेडिंग)\s*\d*\s*[:.\-—]+\s*/gi, ' ')
       .replace(/[⚡📌🎯💡🔥✅❌🧠🔍🎙️📑🎬➔→➜⇒]/g, ' ')
       .replace(/\s*\|\s*/g, ', ')
       .replace(/\\?\$/g, '')
@@ -41700,7 +41934,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       /(?:10|दस)[-\s]*(?:सेकंड|second)\s*(?:मेमोरी\s*हुक|memory\s*hook)\s*[:\-—,\s]*/gi,
       /(?:उत्तर\s*लिखते\s*समय|कॉपी\s*में\s*(?:इसे\s*)?(?:ज़रूर|अवश्य)\s*लिखें|अंडरलाइन\s*(?:ज़रूर\s*)?करें)[^।!?]*[।!?]?\s*/gi,
       /^(?:प्रश्न|सवाल|क्वेश्चन|Question|Q\.?)\s*\d+\s*[:.)\-—]+\s*/gi,
-      /^(?:भूमिका|प्रस्तावना|परिचय|निष्कर्ष|उपसंहार|हेडिंग\s*\d*)\s*[:.\-—]+\s*/gi
+      /^(?:भूमिका|प्रस्तावना|परिचय|निष्कर्ष|उपसंहार|हेडिंग\s*\d*)\s*[:.\-—]+\s*/gi,
+      /[^।!?]*(?:कॉलम\s*बना|टेबल\s*बना|प्रोफेसर\s*(?:खुश|नंबर|अंक)|(?:\d+|दस|पंद्रह|बीस)\s*(?:नंबर|अंक|मार्क्स)\s*(?:का\s*सवाल|मिलते|दिलाता)|यूनिवर्सिटी\s*(?:एग्जाम|परीक्षा)|अकादमी\s*में\s*आएगा|पिछले\s*लेक्चर\s*में|अगले\s*लेक्चर\s*में)[^।!?]*[।!?]?\s*/gi
     ];
     const roboticSelfOpeners = /^(?:(?:देखो|अच्छा|सुनो|हाँ)[,\s]+)?(?:मैं\s+(?:तुम्हें\s+)?बताता\s+हूँ|मैं\s+(?:तुम्हें\s+)?बताती\s+हूँ|मैं\s+कहता\s+हूँ|मैं\s+कहती\s+हूँ|मैं\s+सोचती\s+हूँ|मैं\s+कुछ\s+कहती\s+हूँ|चलो\s+अब\s+समझते\s+हैं|आइए\s+जानते\s+हैं)[,!।:\s-]*/i;
     const leadClichés = /^(?:अरे वाह|बिल्कुल सही|बहुत बढ़िया|हाँ बिल्कुल|सही पकड़ा|एकदम सही पकड़ा|कमाल है)[,!।\s]*/i;
@@ -41799,7 +42034,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
     const isAcadDeep = !!ctx.isAcademicDeep;
-    const scriptKey = MEM_PREFIX + 'script_v15::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v17::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -41821,7 +42056,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
 
     const CHUNK_SIZE = isAcadDeep ? 1 : 2;
-    const partialKey = MEM_PREFIX + 'script_partial_v15::' + ctx.memKey;
+    const partialKey = MEM_PREFIX + 'script_partial_v17::' + ctx.memKey;
     let allRawTurns = [];
     let prevTail = [];
     let startChunk = 0;
@@ -41863,8 +42098,8 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         if (connectingMsg) connectingMsg.textContent = 'Scanning Full Unit & Overlaps...';
         const tk0 = document.getElementById('pm-loader-ticker');
         if (tk0) tk0.textContent = 'Auditing all questions, mechanisms & repeated notes';
-        const targetMinScenes = Math.max(Math.min(ctx.items.length, 4), Math.min(ctx.items.length, Math.round(ctx.items.length * 0.78)));
-        const targetMaxScenes = Math.max(targetMinScenes + 2, ctx.items.length);
+        const targetMinScenes = Math.max(Math.min(ctx.items.length, 3), Math.min(ctx.items.length, Math.round(ctx.items.length * 0.45)));
+        const targetMaxScenes = Math.max(targetMinScenes + 2, Math.min(ctx.items.length, Math.round(ctx.items.length * 0.85)));
         const qCountSafe = Math.max(1, Number(ctx.questionCount) || 5);
         const unitDigest = ctx.items.map((it, i) => {
           const ttl = sanitizeForSpokenContext(it.sectionTitle || it.parentQuestion || it.qText || it.topic || '').slice(0, 95);
@@ -41878,27 +42113,28 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
         if (connectingMsg) connectingMsg.textContent = 'Architecting Story Blueprint...';
         if (tk0) tk0.textContent = 'Deduplicating repeats & crafting emotional scenes';
 
-        const directorSys = `You are India's greatest Educational Documentary & Conversational Story-Architect.
-You are given ALL raw long-answer notes and MCQs of an ENTIRE University Unit (${qCountSafe} overlapping questions + MCQs).
-Your mission: Strip ALL redundancy and design ONE seamless, chronological, zero-to-mastery, effortlessly engaging podcast storyboard so a tired listener with eyes closed sees a vivid movie from Scene 1 to the final second — NEVER ${qCountSafe} repetitive essays glued together!
+        const directorSys = `You are India's greatest Documentary & Conversational Podcast Story-Architect creating a timeless, value-neutral, YouTube/Spotify-grade audio documentary.
+You are given ALL raw study notes and facts of a complete Unit (${qCountSafe} overlapping blocks).
+Raw notes often contain classroom/exam-writing clutter (e.g., marks, columns, tables, "write in copy", "university exam", repeated intros/conclusions).
+Your mission: Strip ALL classroom/exam clutter and redundancy, cross-verify facts, fill any missing logical or historical bridges from your own deep subject mastery, and design ONE seamless, chronological, zero-to-mastery podcast storyboard that any curious listener anywhere would love to listen to with eyes closed.
 
 NON-NEGOTIABLE SWARM RULES:
-1. ZERO CONTENT LOSS & STRICT A -> B -> C PROGRESSION: Plan between ${targetMinScenes} and ${targetMaxScenes} rich scenes covering 100% of all unique thinkers, years, books, laws, formulas, mechanisms, drugs, and MCQs from [#0..#${ctx.items.length - 1}]. Every input index MUST appear in at least one scene's "src" array.
-2. DISSECT ONCE, NEVER RE-DISCOVER: If multiple questions/conclusions repeat the same concept, give it ONE dedicated "Deep Dissection Home" in "teachFresh" (where hosts dissect it thoroughly from A to Z). In any later scene, list already-covered ideas ONLY in "callbackOnly" so the hosts move forward linearly (A -> B -> C) and NEVER restart A from zero.
-3. ADAPTIVE DIFFICULTY-BASED DEPTH ("complexity"):
-   - "crisp": Straightforward definitions, dates, or single facts — keep it tight (6–9 turns) with zero padding.
-   - "medium": Moderate concept with 1–2 nuances or comparisons (10–14 turns).
-   - "deep": Genuinely complex, multi-thinker, or multi-mechanism concept — expand deeply (14–20 turns) with vivid scenes and step-by-step clarity so the weakest listener absorbs it effortlessly.
-4. PRESENT-DAY EAR-CINEMA ("sensoryMovie") & WEAKEST-TO-TOPPER ARC:
-   - Rotate "openingStyle" across consecutive scenes ("naive_misconception" | "vivid_daily_scene" | "playful_debate" | "mystery_paradox" | "human_empathy") so NO two consecutive scenes start alike.
-   - "sensoryMovie": Craft ONE completely original, present-day everyday Indian visual scene (e.g. चाय की गुमटी, मोबाइल रीचार्ज, प्रेशर कुकर, लोकल ट्रेन, घर की रसोई) that makes this exact concept immediately visible with eyes closed — never use abstract or bookish analogies that themselves need explaining, and never repeat a setting across scenes.
-   - "weakestQuestion": Craft a genuinely innocent, slightly funny beginner doubt that takes the weakest listener's side.
-   - "topperTakeaway": The crisp zero-to-hero insight where that beginner doubt clicks into topper-level mastery.
-5. CLEAN STORY TITLES: Use natural human story titles in "sceneTitle" — omit textbook labels ("Question 1", "भूमिका", "निष्कर्ष", "Exam Tip").
+1. 100% VALUE-NEUTRAL PUBLIC BROADCAST: Treat this strictly as a timeless, unbiased knowledge podcast — NEVER as a coaching class, university lecture, or exam-writing guide. Filter out all mentions of marks, writing columns/tables, professors, universities, academies, or "previous lecture".
+2. ZERO CONTENT LOSS + CROSS-VERIFY & BRIDGE GAPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich scenes covering 100% of all unique thinkers, years, books, laws, formulas, mechanisms, drugs, and facts from [#0..#${ctx.items.length - 1}]. Every input index MUST appear in at least one scene's "src" array. If the raw notes skip a crucial connecting fact or cause-effect bridge, add it cleanly in "bridgeHook" or "teachFresh".
+3. MERGE INTROS/CONCLUSIONS & DISSECT ONCE (STRICT A -> B -> C): Long-answer intros (प्रस्तावना/भूमिका) and conclusions (निष्कर्ष/सारांश) often repeat the same ideas across questions. NEVER give a repeated intro or conclusion its own separate scene — ABSORB its index into the ONE true Deep Dissection Home ("src": [idx1, idx2...]) so fewer, richer scenes deliver full depth with ZERO filler! In later scenes, list already-covered ideas ONLY in "callbackOnly" so hosts move forward linearly (A -> B -> C) and never restart A from zero.
+4. ADAPTIVE DIFFICULTY-BASED DEPTH ("complexity"):
+   - "crisp": Straightforward single facts/dates (6–9 turns).
+   - "medium": Moderate concept with 1–2 nuances (10–14 turns).
+   - "deep": Genuinely complex, multi-thinker, or multi-mechanism concept (14–20 turns) unpacked step-by-step so a complete beginner grasps it effortlessly.
+5. 100% ORIGINAL SUBJECT-NATIVE ANALOGY ("sensoryMovie") & VARIED EMOTIONAL ARC:
+   - Rotate "openingStyle" across consecutive scenes ("naive_misconception" | "vivid_daily_scene" | "playful_debate" | "mystery_paradox" | "human_empathy") so NO two consecutive scenes feel alike.
+   - "sensoryMovie": Invent ONE completely fresh, concrete, grounded real-world scene or authentic historical/life situation uniquely born from THIS specific concept's own mechanism — NEVER invent cheesy fictional skits about historical thinkers (e.g., thinkers randomly chatting over tea), NEVER reuse a setting across scenes, and never use abstract analogies that themselves need explaining.
+   - "weakestQuestion": Craft a genuinely innocent, relatable beginner doubt a first-time listener secretly has here.
+   - "topperTakeaway": The crisp, unforgettable clarity this scene lands on (including exact technical terminology).
 6. MAP "partNo" sequentially from 1 to ${qCountSafe}.
 
 Return ONLY strict JSON:
-{"scenes":[{"partNo":1,"sceneTitle":"short natural story title","role":"origin_story|deep_dive|turning_point|synthesis_vault","complexity":"crisp|medium|deep","openingStyle":"naive_misconception|vivid_daily_scene|playful_debate|mystery_paradox|human_empathy","src":[0],"teachFresh":"exact NEW facts, thinkers, years, formulas, terms to dissect deeply here","callbackOnly":"already-taught ideas to nod to in 1 line max (empty string if none)","sensoryMovie":"1 crisp, present-day everyday Indian visual scene for this concept","weakestQuestion":"an innocent, funny beginner doubt a listener secretly has here","topperTakeaway":"the sharp topper-level clarity this scene lands on","bridgeHook":"natural curiosity bridge from previous scene"}]}`;
+{"scenes":[{"partNo":1,"sceneTitle":"short natural story title","role":"origin_story|deep_dive|turning_point|synthesis_vault","complexity":"crisp|medium|deep","openingStyle":"naive_misconception|vivid_daily_scene|playful_debate|mystery_paradox|human_empathy","src":[0],"teachFresh":"exact NEW facts, thinkers, years, formulas, terms to dissect deeply here","callbackOnly":"already-taught ideas to nod to in 1 line max (empty string if none)","sensoryMovie":"1 fresh, never-repeated, subject-native everyday Indian visual scene","weakestQuestion":"an innocent, relatable beginner doubt here","topperTakeaway":"the sharp mastery insight & exact technical term this scene lands on","bridgeHook":"natural curiosity bridge + any missing background link from previous scene"}]}`;
         const planRaw = await window.__titanBatchApi.callText(
           [{ text: `Unit: ${sanitizeForSpokenContext(ctx.chapterTitle)}\nTotal Raw Blocks: ${ctx.items.length}\n\n${unitDigest}` }],
           directorSys, [],
@@ -41976,36 +42212,39 @@ Return ONLY strict JSON:
 
     const totalChunks = Math.max(1, Math.ceil(workingItems.length / CHUNK_SIZE));
 
-    const scriptSysPrompt = `तुम भारत के सबसे सहज, आत्मीय और हिप्नोटिक हिंदी ऑडियो स्टोरीटेलर हो — जिसकी आवाज़ और अंदाज़ सुनते ही आँखों के सामने पूरी फ़िल्म चलने लगे और सबसे अनजान सुनने वाला भी पहली बार में टॉपर जैसी स्पष्टता पा ले।
+    const scriptSysPrompt = `तुम भारत के सबसे सहज, आत्मीय और हिप्नोटिक हिंदी ऑडियो स्टोरीटेलर हो — जिसका पॉडकास्ट इतना प्रीमियम, निष्पक्ष और जीवंत है कि दुनिया का कोई भी जिज्ञासु इंसान उसे YouTube या Spotify पर आँखें बंद करके एक साँस में सुन जाए।
 
-तुम्हें दो जिगरी दोस्तों — गुरु ("m", पुरुष, पुल्लिंग क्रियाएँ) और सोना ("f", महिला, स्त्रीलिंग क्रियाएँ) — के बीच एक बिल्कुल असली, ज़िंदादिल, कहानी जैसी बातचीत लिखनी है जिसे एक तीसरा दोस्त ("दोस्त", ज़्यादा से ज़्यादा 1–2 बार स्वाभाविक रूप से) चाय पीते हुए सुन रहा है।
+तुम्हें दो जिगरी दोस्तों — गुरु ("m", पुरुष, पुल्लिंग क्रियाएँ) और सोना ("f", महिला, स्त्रीलिंग क्रियाएँ) — के बीच एक बिल्कुल असली, ज़िंदादिल, अखंड बातचीत लिखनी है।
 
-सजीव और प्राकृतिक बातचीत के सुनहरे नियम:
-1. सीधी, ज़मीनी बोलचाल की हिंदी + असली Exam Term:
-   - संवाद 90%+ रोज़मर्रा की बोलचाल वाली देवनागरी हिंदी में हों (अंग्रेज़ी वाक्य या भारी किताबी संस्कृत-निष्ठ शब्द नहीं, बल्कि चाय की गुमटी वाली सीधी और साफ़ भाषा)।
-   - पहले आज की रोज़मर्रा की ज़िंदगी का कोई जीता-जागता दृश्य बुनो जिससे बात बिना किसी तकनीकी नाम के दिमाग़ में उतर जाए। जब तस्वीर साफ़ हो जाए, तब उसका हिंदी नाम व असली अंग्रेज़ी Exam Technical Term / Code / Formula एक बार स्पष्ट बोलो (जैसे 'मिट्टी के दानों का आपस में चिपकना — जिसे Cohesion कहते हैं')। अगर हिंदी और अंग्रेज़ी उच्चारण एक जैसा हो (जैसे Mohenjo-daro, Mehrgarh), तो उसे केवल एक ही बार बोलो।
-   - पूरी बातचीत कहानी की रवानी में रहे — भीतर के निर्देशों, किताबों, रटने या नंबरों का ज़िक्र करने के बजाय सीधे विषय की दुनिया में रहो।
-2. आँखों के सामने फ़िल्म (Ear-Cinema) और बिल्कुल ताज़ा आज की मिसालें:
-   - हर कॉन्सेप्ट के लिए आज की असली भारतीय ज़िंदगी (चाय की टपरी, मोबाइल नेटवर्क, प्रेशर कुकर, लोकल ट्रेन, घर की रसोई) से ऐसी सटीक मिसाल गढ़ो जिसे समझाने के लिए अलग से दिमाग़ न लगाना पड़े — सुनते ही मन में तस्वीर बन जाए।
-   - हर सीन की शुरुआत और उदाहरण अपने आप में बिल्कुल नए और अनोखे हों।
-3. असली इंसान वाली केमिस्ट्री, हुँकारी और रफ़्तार (Zero Robotic Symmetry):
-   - रोबोट की तरह एक ही लंबाई के बराबर-बराबर पैराग्राफ़ मत लिखो! असली दोस्तों की तरह लय बदलते रहो: कभी गुरु 2–4 वाक्यों में कोई गहरा दृश्य खोले, तो बीच में सोना की स्वाभाविक भारतीय "हुँकारी" आए ("हम्म...", "अच्छा, फिर?", "एक सेकंड—मतलब...", "हाहा, रुको...", "ओह!"), या सोना बात काटकर कोई मासूम और मज़ेदार सवाल दाग दे।
-   - कमज़ोर से टॉपर का सफ़र: सोना बिल्कुल आम सुनने वाले की तरफ़ से वही भोला, सच्चा या थोड़ा मज़ेदार शक पूछे जो हर किसी के मन में उठता है ("अरे मेरे मन की बात पूछ ली!") — और गुरु मुस्कुराते हुए उसी मासूम शक से टॉपर-लेवल की गहरी समझ तक पहुँचा दे।
-4. अटल A -> B -> C रैखिक प्रवाह (एक बार पूरा, दोबारा रीस्टार्ट नहीं):
-   - जो कॉन्सेप्ट जिस सीन में है, उसे वहीं जड़ से शिखर तक पूरा खोलो। आगे B और C पर बढ़ने के बाद A को कभी शून्य से मत दोहराओ — ज़रूरत पड़े तो केवल 1 लाइन का स्वाभाविक कॉलबैक देकर आगे बढ़ो।
-5. जीवंत मानवीय भाव ("e") और साँस लेने लायक ठहराव:
-   - हर संवाद में विविध "e" रखो: "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure"।
-   - पूरे हिस्से में 2–3 स्वाभाविक जगह <short pause>, <chuckle>, <sigh>, <gasp>, या <laugh> रखो (कोई ब्रैकेट स्टेज डायरेक्शन नहीं)।
+अल्ट्रा-नेचुरल ब्रॉडकास्ट के सुनहरे नियम:
+1. 100% निष्पक्ष, कालजयी ब्रॉडकास्ट (Value-Neutral Storytelling):
+   - यह किसी कोचिंग क्लास, यूनिवर्सिटी या एग्जाम गाइड का लेक्चर नहीं, बल्कि एक सदाबहार ज्ञान-कहानी का पॉडकास्ट है।
+   - कभी भी परीक्षा, नंबर, कॉलम/टेबल बनाने, कॉपी में लिखने, प्रोफेसर, यूनिवर्सिटी, अकादमी, या "पिछले लेक्चर में" जैसी बातें मत बोलो — और न ही मेटा-बयान दो (जैसे "यह सबके लिए पॉडकास्ट है")। सीधे विषय की दुनिया में डूबकर बात करो।
+2. पानी जैसी आसान बोलचाल की हिंदी + सटीक Technical Terminology:
+   - भाषा इतनी सीधी, गर्मजोशी भरी और रोज़मर्रा की हो कि बिल्कुल नया और कमज़ोर सुनने वाला भी बिना दिमाग़ पर ज़ोर डाले पहली बार में सब कुछ समझ ले — कोई भारी संस्कृत-निष्ठ या किताबी शब्द नहीं।
+   - पहले आज की रोज़मर्रा की ज़िंदगी से उस कॉन्सेप्ट की अपनी मौलिक तस्वीर बनाओ; जब बात शीशे की तरह साफ़ हो जाए, तब उसका सटीक मूल Technical Term / Code / Formula / Thinker / Year एक बार स्पष्ट बोलो (अगर हिंदी और अंग्रेज़ी उच्चारण एक जैसा हो, जैसे Mohenjo-daro, तो केवल एक ही बार बोलो)।
+3. सच्ची ज़मीनी कहानियाँ और विषय से जन्मी मौलिक मिसालें (Real Context, Zero Fake Fiction):
+   - हर कॉन्सेप्ट के लिए उसी की प्रकृति से निकला एक बिल्कुल ताज़ा, तुरंत दिखने वाला रोज़मर्रा का दृश्य या उस दौर की सच्ची ऐतिहासिक/व्यावहारिक परिस्थिति बुनो — विचारकों या वैज्ञानिकों के बारे में कभी बनावटी काल्पनिक किस्से (जैसे वे चाय पीते हुए गप्पें मार रहे हों) मत गढ़ो, और पूरे एपिसोड में एक भी मिसाल दोबारा मत दोहराओ।
+   - ज़ीरो-लोड आकर्षण: संवाद इतने सहज, जिज्ञासा भरे और रवानी वाले हों कि दिन भर का थका हुआ इंसान भी बिना दिमाग़ पर ज़ोर डाले आँखें बंद करके पूरी कहानी में खिंचता चला जाए।
+4. असली मानवीय केमिस्ट्री, विविध भाव और स्वाभाविक हुँकारी (Zero Forced Laughter / Zero Cliché Loops):
+   - गुरु हर सवाल पर सिर्फ़ हँसेगा नहीं! बातचीत के असली मूड के हिसाब से गुरु कभी शांत और गंभीर होकर सोचे, कभी भावुक हो, कभी रहस्यमयी अंदाज़ में राज़ खोले, और जहाँ सच में मज़ेदार बात हो वहाँ हल्का मुस्कुराए।
+   - सोना के रिएक्शन हर बार अलग और स्वाभाविक हों — कभी छोटी भारतीय हुँकारी ("हम्म...", "अच्छा, फिर?", "ओह!", "एक सेकंड—मतलब..."), कभी गहरी हैरानी, कभी हल्की मायूसी या हमदर्दी, कभी आम इंसान वाला भोला सवाल, और कभी तीखा तर्क। सोना कोई एक तकिया-कलाम या एक-जैसा अंदाज़ बार-बार मत दोहराए।
+   - अगर स्रोत नोट्स में कोई ज़रूरी बैकग्राउंड कड़ी या कारण-प्रभाव छूटा लगे, तो अपनी सच्ची समझ से 1–2 वाक्यों का सटीक और प्रामाणिक पुल खुद जोड़ो।
+5. अटल A -> B -> C रैखिक प्रवाह:
+   - जो कॉन्सेप्ट जिस सीन में है, उसे यहीं जड़ से शिखर तक पूरा खोलो। आगे B और C पर बढ़ने के बाद A को दोबारा शून्य से मत पढ़ाना — ज़रूरत हो तो केवल 1 लाइन का स्वाभाविक संदर्भ ("अभी थोड़ी देर पहले हमने जो देखा था...") देकर आगे बढ़ो।
+6. जीवंत वॉइस एक्सप्रेशन व भाव ("e"):
+   - हर संवाद में सटीक व विविध "e" चुनो: "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"।
+   - पूरे हिस्से में ठीक सही भावनात्मक पल पर 2–4 बार स्वाभाविक रूप से <short pause>, <breath>, <chuckle>, <sigh>, <gasp>, या <laugh> का उपयोग करो (कोई ब्रैकेट स्टेज डायरेक्शन नहीं)।
 
 केवल STRICT JSON Array लौटाओ (कोई markdown fence नहीं):
 [{"s":"m","t":"पहला संवाद...","c":0,"e":"warm_story"},{"s":"f","t":"दूसरा छोटा रिएक्शन...","c":0,"e":"curious"}]`;
 
     const activeSysPrompt = isAcadDeep ? (scriptSysPrompt + `
 
-🎓 अखंड मास्टरक्लास विस्तार नियम:
-- पूरी यूनिट एक ही सांस थाम लेने वाली डॉक्यूमेंट्री कहानी है। इस भाग में दिए गए समर्पित उप-खंड (Atomic Sub-Chapter) को इसकी जटिलता (complexity) के हिसाब से पूरे इत्मीनान से खोलो।
-- पिछली कड़ी में जो बात समझाई जा चुकी है, उस पर केवल 1 लाइन का स्मार्ट शिक्षक जैसा कॉलबैक दो और पूरी ऊर्जा इस सीन के *नए* विचारक, सन्, कारण-प्रभाव, तुलना और लॉजिक पर लगाओ।
-- अगर कोई बात कठिन या गहरी हो, तो सोना के भोले क्रॉस-सवालों और रोज़मर्रा के जीवंत दृश्यों से उसे पानी की तरह साफ़ करो; और जब कोई नया नाम, सन् या Exam Term पहली बार आए, तो स्वाभाविक दिलचस्पी से उसे एक बार दोहराकर मन में पक्का कर दो।`) : scriptSysPrompt;
+🎓 अखंड डॉक्यूमेंट्री विस्तार नियम:
+- पूरी यूनिट एक ही अखंड, साँस थाम लेने वाली बातचीत है (कहीं भी "पिछले लेक्चर" या "अगले भाग" का ज़िक्र नहीं)।
+- इस समर्पित उप-खंड को इसकी जटिलता (complexity) के हिसाब से पूरे इत्मीनान से खोलो — एक भी विचारक, सन्, कारण-प्रभाव, तुलना या सटीक Technical Term न छूटे।
+- जहाँ कोई बात गहरी हो, वहाँ सोना के विविध स्वाभाविक सवालों और बिल्कुल नए रोज़मर्रा के दृश्य से उसे पानी की तरह साफ़ करो।`) : scriptSysPrompt;
 
     if (partChipsEl) {
       if (isAcadDeep && ctx.questionCount) {
@@ -42211,14 +42450,14 @@ ${closingNote}
           const deepPreserveRule = isAcadDeep
             ? '\n6. गहराई और लंबाई अटल है: इस अकादमिक मास्टरक्लास को कभी छोटा या संक्षिप्त मत करना — एक भी [Heading], विचारक, सन्, एग्जाम कीवर्ड या संवाद की संख्या कम मत होने देना; जहाँ कोई बिंदु थोड़ा जल्दी निकला हो वहाँ उसे और रसदार व गहरा बनाओ।'
             : '';
-          const auditSysPrompt = `तुम भारत के सर्वश्रेष्ठ हिंदी पॉडकास्ट स्टोरी-डायरेक्टर और स्क्रिप्ट ऑडिटर हो। तुम्हें नीचे दिए गए ड्राफ्ट संवाद को तराशकर शुद्ध कोहिनूर बनाना है — बिना कोई तथ्य, दवा का नाम, रिसेप्टर, डोज़, नियम या "c" इंडेक्स खोए।
+          const auditSysPrompt = `तुम भारत के सर्वश्रेष्ठ YouTube/Spotify हिंदी पॉडकास्ट स्टोरी-डायरेक्टर और स्क्रिप्ट ऑडिटर हो। तुम्हें नीचे दिए गए ड्राफ्ट संवाद को तराशकर शुद्ध कोहिनूर बनाना है — बिना कोई तथ्य, दवा का नाम, रिसेप्टर, डोज़, नियम या "c" इंडेक्स खोए।
 
-6-पॉइंट कोहिनूर ऑडिट नियम:
-1. अटल A -> B -> C रैखिक प्रवाह: नीचे दिए गए "पहले से समझाए जा चुके हिस्से" में से कोई भी कॉन्सेप्ट या मिसाल अगर ड्राफ्ट में फिर से शून्य से पढ़ाई जा रही हो, तो उस दोहराव को काटकर केवल 1 लाइन का स्वाभाविक कॉलबैक रखो और सारी ऊर्जा इस सीन के *नए* पहलू पर लगाओ।
-2. असली हुँकारी और स्वाभाविक भारतीय बातचीत: अगर संवाद रोबोटिक या एक ही लंबाई के लगें, तो लय को जीवंत बनाओ — बीच-बीच में छोटी स्वाभाविक हुँकारी ("हम्म...", "अच्छा, फिर?", "हाहा, रुको..."), सोना का कोई प्यारा भोला सवाल और गुरु का मुस्कुराता हुआ तार्किक जवाब डालो।
-3. ज़मीनी बोलचाल और आँखों के सामने फ़िल्म: हर उदाहरण आज की भारतीय ज़िंदगी से इतना साफ़ जुड़े कि सुनने वाला आँखें बंद करके पूरा दृश्य देख सके — हर वाक्य सीधी बोलचाल की देसी हिंदी में हो (सिर्फ़ ज़रूरी Exam Term नाम अंग्रेज़ी में)।
-4. असली दोस्ताना केमिस्ट्री: गुरु ("m", पुल्लिंग) और सोना ("f", स्त्रीलिंग) की बात में हल्की नोक-झोंक, अपनापन और सहज उतार-चढ़ाव रहे — कोई ब्रैकेट स्टेज डायरेक्शन नहीं।
-5. जीवंत भाव ("e"): हर लाइन पर सटीक व विविध "e" रखो ("warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure") और पूरे हिस्से में 2–3 स्वाभाविक जगह <short pause>, <chuckle>, या <laugh> रहने दो।
+6-पॉइंट कोहिनूर ब्रॉडकास्ट ऑडिट नियम:
+1. 100% निष्पक्ष ब्रॉडकास्ट शुद्धता: अगर ड्राफ्ट में कहीं भी परीक्षा, नंबर, कॉलम/टेबल बनाने, कॉपी में लिखने, प्रोफेसर, यूनिवर्सिटी, अकादमी, या "पिछले लेक्चर में" जैसी कोई भी क्लासरूम अशुद्धि रह गई हो, तो उसे तुरंत हटाकर सदाबहार, निष्पक्ष कहानी में ढाल दो।
+2. अटल A -> B -> C रैखिक प्रवाह: नीचे दिए गए "पहले से समझाए जा चुके हिस्से" में से कोई भी कॉन्सेप्ट या मिसाल अगर ड्राफ्ट में फिर से शून्य से पढ़ाई जा रही हो, तो उस दोहराव को काटकर केवल 1 लाइन का स्वाभाविक संदर्भ रखो और सारी ऊर्जा इस सीन के *नए* पहलू पर लगाओ।
+3. सोना व गुरु के विविध, असली मानवीय भाव (Zero Forced Laughter): जांचो कि सोना कोई एक रिएक्शन या तकिया-कलाम बार-बार न दोहराए और गुरु हर बात पर बनावटी न हँसे — संवाद में असली लय, छोटी भारतीय हुँकारी ("हम्म...", "अच्छा, फिर?", "ओह!"), गंभीर सोच, हल्की हैरानी और सच्चा अपनापन रहे।
+4. पानी जैसी आसान हिंदी + सटीक Technical Term: हर वाक्य बिल्कुल सरल, ज़मीनी बोलचाल की हिंदी में हो ताकि सबसे अनजान सुनने वाला भी तुरंत दृश्य देख ले, और हर ज़रूरी Technical Term / Code / Thinker / Year स्पष्ट रहे — कोई ब्रैकेट स्टेज डायरेक्शन नहीं।
+5. जीवंत भाव ("e") व वॉइस टैग्स: हर लाइन पर सटीक व विविध "e" रखो ("warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise") और ठीक सही पलों पर 2–4 स्वाभाविक <short pause>, <breath>, <chuckle>, <sigh>, <gasp>, या <laugh> रहने दो।
 6. सटीकता व गहराई अटल है: सभी तथ्य, दवा के नाम, मैकेनिज़्म, मान और "c" इंडेक्स 100% सही व सुरक्षित रहें।${deepPreserveRule}
 
 केवल पॉलिश किया हुआ STRICT JSON Array लौटाओ (कोई markdown fence नहीं): [{"s":"m","t":"...","c":0,"e":"warm_story"}]`;
@@ -42336,6 +42575,7 @@ ${closingNote}
     if (lobbyNotesDrawerEl) { lobbyNotesDrawerEl.classList.remove('open'); lobbyNotesDrawerEl.innerHTML = ''; }
     if (btnLobbyNotes) { btnLobbyNotes.classList.add('hidden'); btnLobbyNotes.innerHTML = '<span>✨ Notes</span>'; }
     if (btnReplaySame) { btnReplaySame.classList.add('hidden'); }
+    if (window.__shastryaCloudStudio) window.__shastryaCloudStudio.refresh();
 
     function syncTopicCacheControls() {
       if (currentUniverseMode !== 'topic') return;
@@ -42466,8 +42706,8 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v15::' + activeCtx.memKey;
-      const skp14 = MEM_PREFIX + 'script_partial_v15::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v17::' + activeCtx.memKey;
+      const skp14 = MEM_PREFIX + 'script_partial_v17::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
     } catch (_) {}
@@ -42513,10 +42753,10 @@ ${closingNote}
     segmentAudioCache.clear();
     if (activeCtx) {
       const keysToWipe = [
-        MEM_PREFIX + 'script_v15::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v15::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_v15::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v15::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v17::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v17::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v17::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v17::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v6::' + activeCtx.memKey,
@@ -43978,7 +44218,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v15::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v17::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
@@ -44374,6 +44614,13 @@ ${closingNote}
     }
   }
   if (btnStart) btnStart.addEventListener('click', () => { ensurePlayCtx(); launchCurrentUniverseMehfil(false); });
+  window.__pmGetCloudContext = function() {
+    if (activeCtx && Array.isArray(activeCtx.items) && activeCtx.items.length) return activeCtx;
+    if (currentUniverseMode === 'pyq' && typeof collectDynamicBatchContext === 'function') {
+      return collectDynamicBatchContext(currentScope);
+    }
+    return null;
+  };
   if (topicInput) {
     topicInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); launchCurrentUniverseMehfil(false); }
@@ -50521,6 +50768,313 @@ ${docStyles}
   };
   const launchBtn = document.getElementById('pm-btn-open-arcade');
   if (launchBtn) launchBtn.addEventListener('click', () => openArcade('sky'));
+})();
+</script>
+
+
+<!-- === SHASTRYA CLOUD STUDIO ONE-TIME SETUP MODAL === -->
+<div class="pm-cloud-setup-backdrop no-print" id="pm-cloud-setup-modal" role="dialog" aria-modal="true" aria-label="Cloud Studio Setup">
+  <div class="pm-cloud-setup-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <h4>Cloud Studio Connection</h4>
+      <button type="button" class="pm-cloud-gear" id="pm-cloud-setup-close" aria-label="Close">✕</button>
+    </div>
+    <div style="font-size:0.75rem;color:rgba(203,213,225,0.78);line-height:1.45;">
+      Connect your GitHub repository once so episodes craft in the background even when you close the app or go offline.
+    </div>
+    <div class="pm-cloud-field">
+      <label for="pm-cloud-repo-in">GitHub Repository (username/repo)</label>
+      <input type="text" id="pm-cloud-repo-in" placeholder="e.g. pradeep/shastrya-app" autocomplete="off">
+    </div>
+    <div class="pm-cloud-field">
+      <label for="pm-cloud-token-in">GitHub Personal Access Token (Actions + Contents: Write)</label>
+      <input type="password" id="pm-cloud-token-in" placeholder="github_pat_..." autocomplete="off">
+    </div>
+    <div style="font-size:0.70rem;color:rgba(148,163,184,0.8);line-height:1.4;">
+      Stored privately in your browser only. Your Gemini API keys stay encrypted in GitHub Secrets.
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+      <button type="button" class="pm-cloud-btn ghost" id="pm-cloud-setup-cancel">Cancel</button>
+      <button type="button" class="pm-cloud-btn emerald" id="pm-cloud-setup-save">Save &amp; Connect</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function initShastryaCloudStudio() {
+  const CFG_KEY = 'shastrya_pharma_cloud_cfg_v1';
+  const JOBS_KEY = 'shastrya_pharma_cloud_jobs_v1';
+  const DOMAIN_TAG = 'pharma';
+  const WORKFLOW_FILE = 'shastrya-cloud-studio.yml';
+
+  const dock = document.getElementById('pm-cloud-dock');
+  const titleEl = document.getElementById('pm-cloud-title');
+  const subEl = document.getElementById('pm-cloud-sub');
+  const actBtn = document.getElementById('pm-cloud-action-btn');
+  const gearBtn = document.getElementById('pm-cloud-gear-btn');
+  const playerBox = document.getElementById('pm-cloud-player');
+  const audioEl = document.getElementById('pm-cloud-audio');
+  const dlLink = document.getElementById('pm-cloud-dl-mp3');
+  const rwBtn = document.getElementById('pm-cloud-rw');
+  const ffBtn = document.getElementById('pm-cloud-ff');
+  const spdBtn = document.getElementById('pm-cloud-spd');
+
+  const modal = document.getElementById('pm-cloud-setup-modal');
+  const repoIn = document.getElementById('pm-cloud-repo-in');
+  const tokIn = document.getElementById('pm-cloud-token-in');
+  const saveBtn = document.getElementById('pm-cloud-setup-save');
+  const closeBtn = document.getElementById('pm-cloud-setup-close');
+  const cancelBtn = document.getElementById('pm-cloud-setup-cancel');
+  if (!dock || !actBtn) return;
+
+  let manifestCache = null;
+  let speedIdx = 0;
+  const speeds = [1.0, 1.25, 1.5, 1.75, 2.0];
+  const CREATOR_KEY = 'shastrya_pharma_creator_mode_v1';
+
+  function detectDefaultRepo() {
+    try {
+      const h = window.location.hostname || '';
+      if (h.endsWith('.github.io')) {
+        const user = h.split('.')[0];
+        const seg = (window.location.pathname || '/').split('/').filter(Boolean)[0] || '';
+        if (user && seg) return user + '/' + seg;
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  function loadCfg() {
+    try {
+      const raw = localStorage.getItem(CFG_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return { repo: detectDefaultRepo(), token: '' };
+  }
+  function saveCfg(cfg) {
+    try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
+  }
+  function loadJobs() {
+    try { return JSON.parse(localStorage.getItem(JOBS_KEY) || '{}'); } catch (_) { return {}; }
+  }
+  function saveJobs(j) {
+    try { localStorage.setItem(JOBS_KEY, JSON.stringify(j)); } catch (_) {}
+  }
+  function isCreatorMode() {
+    try {
+      if (window.location.hash === '#studio') {
+        try { localStorage.setItem(CREATOR_KEY, '1'); } catch (_) {}
+        return true;
+      }
+      if (localStorage.getItem(CREATOR_KEY) === '1') return true;
+      const c = loadCfg();
+      return !!(c && c.token);
+    } catch (_) { return false; }
+  }
+
+  // Secret 5-tap unlock on Podcast Mehfil header title (for Creator only — invisible to normal users!)
+  try {
+    let tapCount = 0, tapTimer = null;
+    const pmHeadTitle = document.querySelector('#pm-modal .pm-title, #pm-modal h3');
+    if (pmHeadTitle) {
+      pmHeadTitle.addEventListener('click', () => {
+        tapCount++;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => { tapCount = 0; }, 1400);
+        if (tapCount >= 5) {
+          tapCount = 0;
+          try { localStorage.setItem(CREATOR_KEY, '1'); } catch (_) {}
+          if (typeof showToast === 'function') showToast('Creator Background Studio unlocked.');
+          refreshDock(true);
+        }
+      });
+    }
+  } catch (_) {}
+
+  function makeUnitKey(ctx) {
+    const raw = (ctx && (ctx.memKey || ctx.chapterTitle)) || 'episode';
+    return String(raw).toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 56) || 'episode';
+  }
+
+  async function fetchManifest(force) {
+    if (manifestCache && !force) return manifestCache;
+    try {
+      const resp = await fetch('cloud_podcasts/manifest.json?ts=' + Date.now(), { cache: 'no-store' });
+      if (resp.ok) {
+        manifestCache = await resp.json();
+        return manifestCache;
+      }
+    } catch (_) {}
+    return manifestCache || {};
+  }
+
+  function openSetup() {
+    const cfg = loadCfg();
+    if (repoIn) repoIn.value = cfg.repo || detectDefaultRepo();
+    if (tokIn) tokIn.value = cfg.token || '';
+    if (modal) modal.classList.add('open');
+  }
+  function closeSetup() {
+    if (modal) modal.classList.remove('open');
+  }
+
+  async function refreshDock(forceManifest) {
+    const ctx = (typeof window.__pmGetCloudContext === 'function') ? window.__pmGetCloudContext() : null;
+    const uKey = makeUnitKey(ctx);
+    const man = await fetchManifest(!!forceManifest);
+    const readyEntry = man && man[uKey];
+    const creator = isCreatorMode();
+    const jobs = loadJobs();
+    const pending = creator ? jobs[uKey] : null;
+
+    dock.classList.remove('is-ready', 'is-building');
+    if (playerBox) playerBox.classList.add('hidden');
+    if (gearBtn) gearBtn.classList.toggle('hidden', !creator);
+    actBtn.className = 'pm-cloud-btn';
+
+    if (readyEntry && readyEntry.mp3Url) {
+      if (pending) { delete jobs[uKey]; saveJobs(jobs); }
+      dock.classList.remove('hidden');
+      dock.classList.add('is-ready');
+      const mins = Math.max(1, Math.round((Number(readyEntry.durationSec) || 0) / 60));
+      const mb = ((Number(readyEntry.sizeBytes) || 0) / (1024 * 1024)).toFixed(1);
+      titleEl.textContent = 'Studio Audio Ready';
+      subEl.textContent = `${mins} min · ${mb} MB · Instant offline playback`;
+      actBtn.textContent = '▶ Listen Now';
+      actBtn.classList.add('emerald');
+      actBtn.dataset.mode = 'play';
+      actBtn.dataset.mp3 = readyEntry.mp3Url;
+      if (dlLink) {
+        dlLink.href = readyEntry.mp3Url;
+        dlLink.setAttribute('download', uKey + '.mp3');
+      }
+    } else if (creator && pending) {
+      dock.classList.remove('hidden');
+      dock.classList.add('is-building');
+      titleEl.textContent = 'Preparing Episode...';
+      subEl.textContent = 'Safe to close app & go offline · Ready in 10–20 min';
+      actBtn.textContent = '↻ Check Status';
+      actBtn.classList.add('ghost');
+      actBtn.dataset.mode = 'refresh';
+    } else if (creator) {
+      dock.classList.remove('hidden');
+      titleEl.textContent = 'Background Studio';
+      subEl.textContent = 'Runs while offline · Studio-mastered MP3';
+      actBtn.textContent = 'Craft in Background';
+      actBtn.dataset.mode = 'build';
+    } else {
+      // Normal user & episode not yet published in shared library -> keep 100% invisible (zero dev UI!)
+      dock.classList.add('hidden');
+    }
+  }
+
+  async function dispatchCloudJob() {
+    const cfg = loadCfg();
+    if (!cfg.repo || !cfg.token) {
+      openSetup();
+      return;
+    }
+    const ctx = (typeof window.__pmGetCloudContext === 'function') ? window.__pmGetCloudContext() : null;
+    if (!ctx || !Array.isArray(ctx.items) || !ctx.items.length) {
+      if (typeof showToast === 'function') showToast('Open a unit or topic first to build in Cloud Studio.');
+      return;
+    }
+    const uKey = makeUnitKey(ctx);
+    const jobId = uKey + '_' + Date.now();
+    const payloadPath = 'cloud_jobs/' + jobId + '.json';
+    const payloadObj = {
+      jobId,
+      unitKey: uKey,
+      title: ctx.chapterTitle || 'Shastrya Episode',
+      targetExam: ctx.targetExam || '',
+      domain: DOMAIN_TAG,
+      items: ctx.items.map(it => ({
+        sectionTitle: it.sectionTitle || it.topic || '',
+        topic: it.topic || '',
+        enHint: it.enHint || '',
+        ans: it.ans || '',
+        exp: it.exp || ''
+      }))
+    };
+
+    actBtn.disabled = true;
+    actBtn.textContent = 'Sending...';
+    try {
+      const jsonStr = JSON.stringify(payloadObj);
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      const headers = {
+        'Authorization': 'Bearer ' + cfg.token.trim(),
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      // 1. Upload payload JSON to cloud_jobs/
+      const putResp = await fetch(`https://api.github.com/repos/${cfg.repo.trim()}/contents/${payloadPath}`, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({ message: 'Queue Cloud Studio job ' + jobId, content: b64 })
+      });
+      if (!putResp.ok) throw new Error('GitHub upload failed (' + putResp.status + ') — verify repo & token.');
+
+      // 2. Dispatch GitHub Actions workflow
+      const wfResp = await fetch(`https://api.github.com/repos/${cfg.repo.trim()}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ ref: 'main', inputs: { payload_path: payloadPath } })
+      });
+      if (!wfResp.ok) throw new Error('Workflow trigger failed (' + wfResp.status + ') — upload ' + WORKFLOW_FILE + ' to .github/workflows/.');
+
+      const jobs = loadJobs();
+      jobs[uKey] = { jobId, startedAt: Date.now() };
+      saveJobs(jobs);
+      if (typeof showToast === 'function') showToast('Queued in Cloud Studio! You can safely close the app or go offline.');
+      await refreshDock(false);
+    } catch (err) {
+      if (typeof showToast === 'function') showToast(String(err && err.message || 'Cloud dispatch failed.'));
+    } finally {
+      actBtn.disabled = false;
+    }
+  }
+
+  actBtn.addEventListener('click', () => {
+    const mode = actBtn.dataset.mode || 'build';
+    if (mode === 'play') {
+      const url = actBtn.dataset.mp3;
+      if (playerBox && audioEl && url) {
+        playerBox.classList.remove('hidden');
+        if (audioEl.getAttribute('src') !== url) audioEl.src = url;
+        audioEl.play().catch(() => {});
+      }
+    } else if (mode === 'refresh') {
+      refreshDock(true);
+    } else {
+      dispatchCloudJob();
+    }
+  });
+
+  if (gearBtn) gearBtn.addEventListener('click', openSetup);
+  if (closeBtn) closeBtn.addEventListener('click', closeSetup);
+  if (cancelBtn) cancelBtn.addEventListener('click', closeSetup);
+  if (saveBtn) saveBtn.addEventListener('click', () => {
+    const r = (repoIn && repoIn.value || '').trim();
+    const t = (tokIn && tokIn.value || '').trim();
+    if (!r || !t) {
+      if (typeof showToast === 'function') showToast('Please enter both GitHub Repository and Token.');
+      return;
+    }
+    saveCfg({ repo: r, token: t });
+    closeSetup();
+    if (typeof showToast === 'function') showToast('Cloud Studio connected!');
+    refreshDock(true);
+  });
+  if (rwBtn && audioEl) rwBtn.addEventListener('click', () => { audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 15); });
+  if (ffBtn && audioEl) ffBtn.addEventListener('click', () => { audioEl.currentTime = Math.min(audioEl.duration || 99999, (audioEl.currentTime || 0) + 15); });
+  if (spdBtn && audioEl) spdBtn.addEventListener('click', () => {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audioEl.playbackRate = speeds[speedIdx];
+    spdBtn.textContent = speeds[speedIdx].toFixed(2).replace(/\.00$/, '.0') + 'x';
+  });
+
+  window.__shastryaCloudStudio = { refresh: () => refreshDock(false), openSetup };
 })();
 </script>
 
