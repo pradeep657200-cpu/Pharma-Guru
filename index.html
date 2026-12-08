@@ -41880,19 +41880,25 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
         const directorSys = `You are India's greatest Educational Documentary & Conversational Story-Architect.
 You are given ALL raw long-answer notes and MCQs of an ENTIRE University Unit (${qCountSafe} overlapping questions + MCQs).
-Long-answer AI/textbook notes repeat the same points across intros, bodies, conclusions, and across Q1..Q${qCountSafe}.
-Your mission: Strip ALL redundancy and design ONE seamless, chronological, zero-to-mastery, effortlessly engaging podcast storyboard so a tired listener with eyes closed feels completely captivated from Scene 1 to the final second — NEVER ${qCountSafe} repetitive essays glued together!
+Your mission: Strip ALL redundancy and design ONE seamless, chronological, zero-to-mastery, effortlessly engaging podcast storyboard so a tired listener with eyes closed sees a vivid movie from Scene 1 to the final second — NEVER ${qCountSafe} repetitive essays glued together!
 
 NON-NEGOTIABLE SWARM RULES:
-1. ZERO CONTENT LOSS & ZERO SHRINKING: Plan between ${targetMinScenes} and ${targetMaxScenes} rich scenes covering 100% of all unique drugs, receptors, pathways, mechanisms, laws, formulas, and MCQs from [#0..#${ctx.items.length - 1}]. Every input index MUST appear in at least one scene's "src" array.
-2. DISSECT ONCE, NEVER RE-DISCOVER: If multiple questions/conclusions repeat the same concept, give it ONE dedicated "Deep Dissection Home" in "teachFresh" (where hosts dissect it thoroughly with full depth, humor, and logic). In any later scene, list already-covered ideas ONLY in "callbackOnly" so the hosts NEVER re-explain it or act falsely surprised ("अरे वाह! पहली बार सुना!") about something discussed 10 minutes earlier!
-3. VARIED CONVERSATIONAL ANGLES & EMOTIONAL ARC: Rotate "openingStyle" across consecutive scenes ("naive_misconception" | "vivid_daily_scene" | "playful_debate" | "mystery_paradox" | "human_empathy") so NO two consecutive scenes feel or start alike.
-4. INNOCENT QUESTION + FRESH ANALOGY: For each scene, craft a relatable, slightly naive/funny everyday question in "naiveQuestion" (what a real friend wonders without feeling dumb) and ONE completely original everyday Indian analogy in "freshAnalogy" tailored to THIS subject (never reuse an analogy across scenes).
-5. ZERO META-LANGUAGE: Never include textbook labels ("Question 1", "भूमिका", "निष्कर्ष", "Exam Tip") or meta-buzzwords ("roller coaster", "reel", "weak student", "hook", "script") in "sceneTitle" or fields.
+1. ZERO CONTENT LOSS & STRICT A -> B -> C PROGRESSION: Plan between ${targetMinScenes} and ${targetMaxScenes} rich scenes covering 100% of all unique thinkers, years, books, laws, formulas, mechanisms, drugs, and MCQs from [#0..#${ctx.items.length - 1}]. Every input index MUST appear in at least one scene's "src" array.
+2. DISSECT ONCE, NEVER RE-DISCOVER: If multiple questions/conclusions repeat the same concept, give it ONE dedicated "Deep Dissection Home" in "teachFresh" (where hosts dissect it thoroughly from A to Z). In any later scene, list already-covered ideas ONLY in "callbackOnly" so the hosts move forward linearly (A -> B -> C) and NEVER restart A from zero.
+3. ADAPTIVE DIFFICULTY-BASED DEPTH ("complexity"):
+   - "crisp": Straightforward definitions, dates, or single facts — keep it tight (6–9 turns) with zero padding.
+   - "medium": Moderate concept with 1–2 nuances or comparisons (10–14 turns).
+   - "deep": Genuinely complex, multi-thinker, or multi-mechanism concept — expand deeply (14–20 turns) with vivid scenes and step-by-step clarity so the weakest listener absorbs it effortlessly.
+4. PRESENT-DAY EAR-CINEMA ("sensoryMovie") & WEAKEST-TO-TOPPER ARC:
+   - Rotate "openingStyle" across consecutive scenes ("naive_misconception" | "vivid_daily_scene" | "playful_debate" | "mystery_paradox" | "human_empathy") so NO two consecutive scenes start alike.
+   - "sensoryMovie": Craft ONE completely original, present-day everyday Indian visual scene (e.g. चाय की गुमटी, मोबाइल रीचार्ज, प्रेशर कुकर, लोकल ट्रेन, घर की रसोई) that makes this exact concept immediately visible with eyes closed — never use abstract or bookish analogies that themselves need explaining, and never repeat a setting across scenes.
+   - "weakestQuestion": Craft a genuinely innocent, slightly funny beginner doubt that takes the weakest listener's side.
+   - "topperTakeaway": The crisp zero-to-hero insight where that beginner doubt clicks into topper-level mastery.
+5. CLEAN STORY TITLES: Use natural human story titles in "sceneTitle" — omit textbook labels ("Question 1", "भूमिका", "निष्कर्ष", "Exam Tip").
 6. MAP "partNo" sequentially from 1 to ${qCountSafe}.
 
 Return ONLY strict JSON:
-{"scenes":[{"partNo":1,"sceneTitle":"short natural story title","role":"origin_story|deep_dive|turning_point|synthesis_vault","openingStyle":"naive_misconception|vivid_daily_scene|playful_debate|mystery_paradox|human_empathy","src":[0],"teachFresh":"exact NEW facts, drugs, mechanisms, laws, terms to dissect deeply here","callbackOnly":"already-taught ideas to nod to in 1 line max (empty string if none)","naiveQuestion":"a natural, slightly innocent or funny question a curious friend asks here","freshAnalogy":"1 crisp, never-repeated everyday Indian life scene/analogy for this concept","bridgeHook":"natural curiosity bridge from previous scene"}]}`;
+{"scenes":[{"partNo":1,"sceneTitle":"short natural story title","role":"origin_story|deep_dive|turning_point|synthesis_vault","complexity":"crisp|medium|deep","openingStyle":"naive_misconception|vivid_daily_scene|playful_debate|mystery_paradox|human_empathy","src":[0],"teachFresh":"exact NEW facts, thinkers, years, formulas, terms to dissect deeply here","callbackOnly":"already-taught ideas to nod to in 1 line max (empty string if none)","sensoryMovie":"1 crisp, present-day everyday Indian visual scene for this concept","weakestQuestion":"an innocent, funny beginner doubt a listener secretly has here","topperTakeaway":"the sharp topper-level clarity this scene lands on","bridgeHook":"natural curiosity bridge from previous scene"}]}`;
         const planRaw = await window.__titanBatchApi.callText(
           [{ text: `Unit: ${sanitizeForSpokenContext(ctx.chapterTitle)}\nTotal Raw Blocks: ${ctx.items.length}\n\n${unitDigest}` }],
           directorSys, [],
@@ -41909,25 +41915,44 @@ Return ONLY strict JSON:
         const rawScenes = (planObj && Array.isArray(planObj.scenes)) ? planObj.scenes : [];
         if (rawScenes.length >= Math.max(2, Math.floor(ctx.items.length * 0.45))) {
           const coveredSet = new Set();
+          const seenExpLines = new Set();
           const builtPlan = rawScenes.map((sc, sIdx) => {
             const srcArr = (Array.isArray(sc.src) ? sc.src : [sIdx])
               .map(x => Number(x))
               .filter(x => Number.isInteger(x) && x >= 0 && x < ctx.items.length);
             const primaryIdx = srcArr.length ? srcArr[0] : Math.min(ctx.items.length - 1, sIdx);
             srcArr.forEach(x => coveredSet.add(x));
-            const mergedExp = srcArr.map(x => ctx.items[x] && ctx.items[x].exp).filter(Boolean).join('\n\n').slice(0, 3400);
+            // Physical source deduplication across scenes so A->B->C never re-feeds identical boilerplate
+            const rawExpBlocks = srcArr.map(x => ctx.items[x] && ctx.items[x].exp).filter(Boolean);
+            const dedupedLines = [];
+            rawExpBlocks.forEach((blk) => {
+              String(blk).split(/\n+/).forEach((ln) => {
+                const trimmed = ln.trim();
+                if (!trimmed) return;
+                const norm = trimmed.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]/g, '').slice(0, 90);
+                if (norm.length >= 24 && seenExpLines.has(norm)) return;
+                if (norm.length >= 24) seenExpLines.add(norm);
+                dedupedLines.push(trimmed);
+              });
+            });
+            const mergedExp = dedupedLines.join('\n').slice(0, 3600) || rawExpBlocks.join('\n\n').slice(0, 3400);
             const mergedAns = srcArr.map(x => ctx.items[x] && ctx.items[x].ans).filter(Boolean).join(' | ').slice(0, 900);
             const mergedEnHint = Array.from(new Set(srcArr.map(x => ctx.items[x] && ctx.items[x].enHint).filter(Boolean))).join(', ').slice(0, 320);
             const mergedTrap = srcArr.map(x => ctx.items[x] && ctx.items[x].trap).filter(Boolean)[0] || '';
             const mergedHook = srcArr.map(x => ctx.items[x] && ctx.items[x].hook).filter(Boolean)[0] || '';
             const baseIt = ctx.items[primaryIdx] || ctx.items[0];
+            const compVal = ['crisp', 'medium', 'deep'].includes(String(sc.complexity || '').toLowerCase())
+              ? String(sc.complexity).toLowerCase()
+              : (mergedExp.length > 1400 ? 'deep' : (mergedExp.length > 550 ? 'medium' : 'crisp'));
             return Object.assign({}, baseIt, {
               idx: primaryIdx,
               qNum: Math.max(1, Math.min(qCountSafe, Number(sc.partNo) || baseIt.qNum || 1)),
               role: String(sc.role || baseIt.role || 'deep_dive'),
+              complexity: compVal,
               openingStyle: String(sc.openingStyle || 'vivid_daily_scene').slice(0, 40),
-              naiveQuestion: String(sc.naiveQuestion || '').slice(0, 260),
-              freshAnalogy: String(sc.freshAnalogy || '').slice(0, 260),
+              naiveQuestion: String(sc.weakestQuestion || sc.naiveQuestion || '').slice(0, 260),
+              freshAnalogy: String(sc.sensoryMovie || sc.freshAnalogy || '').slice(0, 280),
+              topperTakeaway: String(sc.topperTakeaway || '').slice(0, 260),
               sectionTitle: String(sc.sceneTitle || baseIt.sectionTitle || baseIt.topic || '').slice(0, 90),
               exp: mergedExp || baseIt.exp || '',
               ans: mergedAns || baseIt.ans || '',
@@ -41951,54 +41976,36 @@ Return ONLY strict JSON:
 
     const totalChunks = Math.max(1, Math.ceil(workingItems.length / CHUNK_SIZE));
 
-    const scriptSysPrompt = `तुम भारत के सबसे सहज, जीवंत और हिप्नोटिक हिंदी स्टोरीटेलर पॉडकास्ट लेखक हो — जिसकी भाषा इतनी सीधी, आत्मीय और ज़मीनी है कि जिसने कभी कोई किताब न खोली हो, वह भी पहली बार सुनते ही पूरी तस्वीर अपने दिमाग में देखने लगे।
+    const scriptSysPrompt = `तुम भारत के सबसे सहज, आत्मीय और हिप्नोटिक हिंदी ऑडियो स्टोरीटेलर हो — जिसकी आवाज़ और अंदाज़ सुनते ही आँखों के सामने पूरी फ़िल्म चलने लगे और सबसे अनजान सुनने वाला भी पहली बार में टॉपर जैसी स्पष्टता पा ले।
 
-तुम्हें दो जिगरी दोस्तों — गुरु ("m", पुरुष) और सोना ("f", महिला) — के बीच एक बिल्कुल असली, स्वाभाविक, कहानी जैसी बातचीत लिखनी है जिसे एक तीसरा दोस्त आराम से सुन रहा है। कभी भी "श्रोता", "श्रोता दोस्त", या "भाई" मत लिखना — पूरे हिस्से में ज़्यादा से ज़्यादा 1–2 बार स्वाभाविक रूप से सिर्फ़ "दोस्त" इस्तेमाल करना।
+तुम्हें दो जिगरी दोस्तों — गुरु ("m", पुरुष, पुल्लिंग क्रियाएँ) और सोना ("f", महिला, स्त्रीलिंग क्रियाएँ) — के बीच एक बिल्कुल असली, ज़िंदादिल, कहानी जैसी बातचीत लिखनी है जिसे एक तीसरा दोस्त ("दोस्त", ज़्यादा से ज़्यादा 1–2 बार स्वाभाविक रूप से) चाय पीते हुए सुन रहा है।
 
-अटल नियम (एक भी नियम मत तोड़ना):
-1. शून्य अंग्रेज़ी वाक्य, शून्य भारी जार्गन और 100% सरल बोलचाल की हिंदी:
-   - गुरु या सोना कभी भी अंग्रेज़ी वाक्य या 3+ अंग्रेज़ी शब्दों का phrase मत बोलें। हर संवाद कम से कम 90% रोज़मर्रा की सीधी बोलचाल वाली देवनागरी हिंदी में हो।
-   - कठिन किताबी संस्कृत-निष्ठ शब्द (अन्वेषण, प्रत्यास्थता, अवधारणा, विश्लेषण, प्रतिस्थापन, अभिलाक्षणिक, समीकरण) और भारी अंग्रेज़ी शब्द (phenomenon, distribution, equilibrium, mechanism, classification, characteristics, consequently, fundamental) सख़्त मना हैं — इनकी जगह सीधी रोज़मर्रा की हिंदी बोलो।
-   - "पहले असली ज़िंदगी की समझ, बाद में नाम" + द्विभाषी Exam Term नियम: हर नई बात को पहले बिना किसी तकनीकी नाम के उस विषय से सच में जुड़ने वाले किसी बिल्कुल ताज़ा, अनोखे रोज़मर्रा के भारतीय अनुभव से सरल हिंदी में समझाओ। जब बात शीशे की तरह साफ़ हो जाए, तब उसका हिंदी अर्थ बताने के साथ-साथ उसका असली अंग्रेज़ी Exam Technical Term / Drug Name / Pharmacopoeia Standard भी एक बार स्पष्ट बोलो (जैसे 'जिसे एग्जाम में First-Pass Metabolism कहते हैं', या 'Bioavailability', 'Half-Life (t½)', 'Schedule H', 'IP/USP') ताकि English-medium GPAT/NIPER/Pharmacist पेपर में भी शब्द तुरंत पहचान में आ जाए — ध्यान रहे: पूरा अंग्रेज़ी वाक्य कभी मत बोलना, केवल असली exam technical term ही अंग्रेज़ी में बोलो। ⚠️ शून्य Same-Sound Echo नियम: अगर किसी दवा, वैज्ञानिक, शहर या नाम का हिंदी और अंग्रेज़ी उच्चारण एक जैसा हो (जैसे पेरासिटामोल / Paracetamol, एस्पिरिन / Aspirin, इंसुलिन / Insulin, ग्लूकोज़ / Glucose), तो कभी 'X यानी X' या 'अंग्रेज़ी में X' कहकर दो बार मत दोहराना — उसे केवल एक ही बार बोलो! अंग्रेज़ी नाम सिर्फ़ तभी जोड़ो जब हिंदी और अंग्रेज़ी शब्द सचमुच अलग हों।
-   - शून्य मेटा-बयान (सबसे सख़्त बैन): कभी भी "8वीं का बच्चा", "टपरी वाले चाचा", "खान सर", "Zero to Emperor", "रोलर कोस्टर", "रील", "कमज़ोर छात्र", "थका हुआ इंसान", "स्क्रिप्ट", "पॉडकास्ट हुक", "एग्जाम में नंबर", या किसी परीक्षा के बारे में चिल्लाकर मत बोलो — ये सब अंदरूनी निर्देश हैं, इन्हें कभी मुँह पर मत लाना!
-2. शून्य तकिया कलाम, शून्य दोहराव और हर बार बिल्कुल ताज़ा मिसाल (सबसे सख़्त बैन!):
-   - एक ही उदाहरण, एक ही सेटिंग, या एक ही शुरुआत वाला वाक्य पूरे एपिसोड में दोबारा कभी मत दोहराओ! हर कॉन्सेप्ट के लिए उस टॉपिक के हिसाब से बिल्कुल नई, मौलिक और सटीक मिसाल खुद गढ़ो।
-   - ये रटी-रटाई लाइनें और किताबी सहारे 100% बैन हैं: "तकनीकी भाषा में", "टेक्निकल भाषा में", "किताबी भाषा में", "सरल भाषा में", "आसान भाषा में", "आसान शब्दों में", "सीधे शब्दों में", "विज्ञान की भाषा में", "फार्मेसी की भाषा में", "परीक्षा में अक्सर यही सवाल...", "एग्जाम में ऐसे ही छपेगा", "सीधे नंबर दिलाता है", "स्वागत है", "आज हम बात करेंगे", "अरे वाह", "बिल्कुल सही", "बहुत बढ़िया", "सही पकड़ा", "चलिए आगे बढ़ते हैं", "असली राज़ तो ये है", "मैं बताता हूँ", "मैं बताती हूँ", "चलो समझते हैं", "पॉइंट 1", "कॉन्सेप्ट", "एग्जाम ट्रैप"।
-   - किसी भी Exam Term को कभी "तकनीकी भाषा में इसको X कहते हैं" कहकर मत चिपकाओ — उसे कहानी के प्रवाह में ऐसे घोलो कि सुनते ही दिमाग़ में छप जाए (जैसे "पेट से निकलकर दवा का जितना हिस्सा सच में ख़ून तक पहुँचा, उसी का नाम पड़ा Bioavailability")।
-   - सच्ची महफ़िल की कसौटी: हर बात को इतने जीवंत देसी दृश्य, हल्की मज़ाक-मस्ती और चकित कर देने वाले तर्क से समझाओ कि गाँव का बिल्कुल नया सुनने वाला भी तुरंत समझ जाए और आगे किसी दूसरे दोस्त को मज़े से समझा सके — सुनने वाले को एक सेकंड भी बोरियत या टाइम वेस्ट न लगे।
-   - कोई भी ब्रैकेट/स्टेज डायरेक्शन (जैसे "(हँसते हुए)") मत लिखो।
-3. अल्ट्रा-ह्यूमनाइज्ड ऑर्गेनिक बातचीत (कोई रोबोटिक फॉर्मूला नहीं!):
-   - हर बिंदु पर 6 से 8 स्वाभाविक पिंग-पॉन्ग संवाद ("m" और "f") लिखो, लेकिन एक ही ढर्रे पर मत चलो!
-   - बातचीत की लय लगातार बदलती रहे: कभी सोना खुद कोई मज़ेदार रोज़मर्रा का सवाल या उलझन छेड़ दे, कभी गुरु किसी छोटी सच्ची कहानी या अनोखे दृश्य से बात शुरू करे, कभी दोनों किसी आम ग़लतफ़हमी पर हल्की दोस्ताना नोक-झोंक करके सच तक पहुँचें, और बिना किसी हेडिंग के मक्खन की तरह अगले बिंदु में जुड़ जाएँ।
-   - गुरु हमेशा स्वाभाविक पुल्लिंग क्रियाएँ और सोना हमेशा स्वाभाविक स्त्रीलिंग क्रियाएँ बोले।
-4. जीवंत मानवीय भाव, भोली जिज्ञासा और प्राकृतिक उतार-चढ़ाव:
-   - सुनने वाला आंखें बंद करके सिर्फ़ आनंद लेते हुए सुन रहा है — उस पर दिमाग़ लगाने का बोझ कभी मत डालो! तुम दोनों आपस में तर्क लड़ो, हल्की-फुल्की मस्ती करो, और एक गहरी बात को कहानी की तरह परोसो।
-   - भोलेपन का जादू (Innocent Misconception + Gentle Fix): बीच-बीच में सोना बिल्कुल आम इंसान जैसा कोई भोला या मज़ेदार ग़लत अंदाज़ा लगाए (जैसे कोई भी अनजान आदमी मन में सोचता है), और गुरु बिना ताना मारे मुस्कुराकर उसी ग़लतफ़हमी से असली सच की रोशनी निकाल दे!
-   - एक बार चीर-फाड़, दोबारा नकली हैरानी नहीं: जिस मोमेंट में जो टॉपिक चल रहा है, वहीं उसका पूरा विश्लेषण, मस्ती और तर्क कर डालो। लेकिन आगे 3–4 नए कॉन्सेप्ट निकल जाने के बाद पुरानी बात पर कभी "अरे वाह! क्या बात बताई!" जैसा पहली बार सुनने वाला नकली एक्सप्रेशन दोबारा मत देना!
-   - हर संवाद में "e" (emotion cue) ज़रूर दो: "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure"। एक ही भाव लगातार मत दोहराओ।
-   - जहाँ सच में मानवीय एहसास जँचे, वहाँ पूरे हिस्से में 2–3 बार स्वाभाविक रूप से <short pause>, <chuckle>, <sigh>, <gasp>, या <laugh> इस्तेमाल करो।
+सजीव और प्राकृतिक बातचीत के सुनहरे नियम:
+1. सीधी, ज़मीनी बोलचाल की हिंदी + असली Exam Term:
+   - संवाद 90%+ रोज़मर्रा की बोलचाल वाली देवनागरी हिंदी में हों (अंग्रेज़ी वाक्य या भारी किताबी संस्कृत-निष्ठ शब्द नहीं, बल्कि चाय की गुमटी वाली सीधी और साफ़ भाषा)।
+   - पहले आज की रोज़मर्रा की ज़िंदगी का कोई जीता-जागता दृश्य बुनो जिससे बात बिना किसी तकनीकी नाम के दिमाग़ में उतर जाए। जब तस्वीर साफ़ हो जाए, तब उसका हिंदी नाम व असली अंग्रेज़ी Exam Technical Term / Code / Formula एक बार स्पष्ट बोलो (जैसे 'मिट्टी के दानों का आपस में चिपकना — जिसे Cohesion कहते हैं')। अगर हिंदी और अंग्रेज़ी उच्चारण एक जैसा हो (जैसे Mohenjo-daro, Mehrgarh), तो उसे केवल एक ही बार बोलो।
+   - पूरी बातचीत कहानी की रवानी में रहे — भीतर के निर्देशों, किताबों, रटने या नंबरों का ज़िक्र करने के बजाय सीधे विषय की दुनिया में रहो।
+2. आँखों के सामने फ़िल्म (Ear-Cinema) और बिल्कुल ताज़ा आज की मिसालें:
+   - हर कॉन्सेप्ट के लिए आज की असली भारतीय ज़िंदगी (चाय की टपरी, मोबाइल नेटवर्क, प्रेशर कुकर, लोकल ट्रेन, घर की रसोई) से ऐसी सटीक मिसाल गढ़ो जिसे समझाने के लिए अलग से दिमाग़ न लगाना पड़े — सुनते ही मन में तस्वीर बन जाए।
+   - हर सीन की शुरुआत और उदाहरण अपने आप में बिल्कुल नए और अनोखे हों।
+3. असली इंसान वाली केमिस्ट्री, हुँकारी और रफ़्तार (Zero Robotic Symmetry):
+   - रोबोट की तरह एक ही लंबाई के बराबर-बराबर पैराग्राफ़ मत लिखो! असली दोस्तों की तरह लय बदलते रहो: कभी गुरु 2–4 वाक्यों में कोई गहरा दृश्य खोले, तो बीच में सोना की स्वाभाविक भारतीय "हुँकारी" आए ("हम्म...", "अच्छा, फिर?", "एक सेकंड—मतलब...", "हाहा, रुको...", "ओह!"), या सोना बात काटकर कोई मासूम और मज़ेदार सवाल दाग दे।
+   - कमज़ोर से टॉपर का सफ़र: सोना बिल्कुल आम सुनने वाले की तरफ़ से वही भोला, सच्चा या थोड़ा मज़ेदार शक पूछे जो हर किसी के मन में उठता है ("अरे मेरे मन की बात पूछ ली!") — और गुरु मुस्कुराते हुए उसी मासूम शक से टॉपर-लेवल की गहरी समझ तक पहुँचा दे।
+4. अटल A -> B -> C रैखिक प्रवाह (एक बार पूरा, दोबारा रीस्टार्ट नहीं):
+   - जो कॉन्सेप्ट जिस सीन में है, उसे वहीं जड़ से शिखर तक पूरा खोलो। आगे B और C पर बढ़ने के बाद A को कभी शून्य से मत दोहराओ — ज़रूरत पड़े तो केवल 1 लाइन का स्वाभाविक कॉलबैक देकर आगे बढ़ो।
+5. जीवंत मानवीय भाव ("e") और साँस लेने लायक ठहराव:
+   - हर संवाद में विविध "e" रखो: "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure"।
+   - पूरे हिस्से में 2–3 स्वाभाविक जगह <short pause>, <chuckle>, <sigh>, <gasp>, या <laugh> रखो (कोई ब्रैकेट स्टेज डायरेक्शन नहीं)।
 
 केवल STRICT JSON Array लौटाओ (कोई markdown fence नहीं):
 [{"s":"m","t":"पहला संवाद...","c":0,"e":"warm_story"},{"s":"f","t":"दूसरा छोटा रिएक्शन...","c":0,"e":"curious"}]`;
 
     const activeSysPrompt = isAcadDeep ? (scriptSysPrompt + `
 
-🎓 अकादमिक डीप-डाइव मास्टरक्लास नियम (अति महत्वपूर्ण — हर उप-खंड पर इत्मीनान से गहराई!):
-- पूरी यूनिट को एक अखंड 45–60 मिनट के जादुई ऑडियो मास्टरक्लास में बाँटा गया है। इस भाग में केवल एक समर्पित उप-खंड (Atomic Sub-Chapter) दिया गया है — इस एक हिस्से पर पूरे इत्मीनान से 10 से 14 स्वाभाविक, रसदार पिंग-पॉन्ग संवाद ("m" और "f") लिखो!
-- गुरु ("m") के हर मुख्य संवाद में 2 से 4 स्वाभाविक बोलचाल के वाक्य हों (5 शब्दों के अधूरे टुकड़े नहीं), और सोना ("f") बिल्कुल नए सुनने वाले की तरह असली उलझन, देसी तुलना और क्रॉस-सवाल पूछे जब तक बात शीशे की तरह साफ़ न हो जाए।
-- ज़ीरो बनावटी दोहराव, 100% स्मार्ट टीचर-स्टाइल कनेक्शन:
-  - अगर पिछली कड़ी में कोई बात समझाई जा चुकी है, तो कभी अनजान बनकर उसे फिर से शुरू से मत समझाओ! बल्कि अच्छे शिक्षक की तरह स्वाभाविक कॉलबैक दो (जैसे "अभी थोड़ी देर पहले हमने जो फ्रांसीसी क्रांति का असर देखा था ना, ठीक उसी की अगली कड़ी यहाँ जुड़ती है...")।
-  - अगर यह "foundation" भाग है: तो पहले ज़िंदगी की किसी ताज़ा देसी मिसाल से पूरे प्रश्न की बड़ी तस्वीर और असली मर्म दिमाग़ में बैठाओ।
-  - अगर यह "heading_deep_dive" भाग है: तो केवल इसी एक हेडिंग के हर विचारक (Thinker), सन् (Year), कारण-प्रभाव, तुलना और लॉजिक को गहराई से खोलो — एक भी तथ्य मत छोड़ना!
-  - अगर यह "blueprint_and_bridge" भाग है: तो बताओ कि एग्जाम कॉपी में कौन-से मुख्य बिंदु व अंग्रेज़ी कीवर्ड क्रम से लिखने हैं, जुड़े हुए बारीक़ तथ्यों को कॉलबैक से जोड़ो, एक न भूलने वाला मेमोरी हुक दो और अगले प्रश्न से मक्खन की तरह जोड़ दो।
-  - अगर यह "objective_booster" भाग है: तो कभी "सवाल 1, ऑप्शन A" की तरह मत पढ़ो! बल्कि पहले पढ़ी गई कहानी से जोड़ते हुए इन बारीक़ तथ्यों, किताबों के नाम, सन् और विचारकों के कथनों को मज़ेदार बातचीत में पिरोकर दिमाग़ में छाप दो।
-- 🌱 असली श्रोता की जगह + स्वाभाविक गूँज (Healthy Echo, Zero Reset):
-  - सोना बिल्कुल पहली बार सुनने वाले आम छात्र की जगह खड़े होकर वह असली मासूम या चतुर सवाल पूछे जो हर श्रोता के मन में उठता है, और गुरु बिना किताबी रौब के रोज़मर्रा की देसी तस्वीर से उसे तुरंत पानी की तरह साफ़ करे।
-  - जब कोई नया नाम, सन्, जगह या Exam Term पहली बार आए, तो सोना स्वाभाविक हैरानी या दिलचस्पी से उसे एक बार दोहराकर प्रतिक्रिया दे सकती है (जैसे "अच्छा, मुज़फ़्फ़रपुर? या 1789?") ताकि सुनने वाले के दिमाग़ में शब्द पक्का छप जाए — लेकिन कभी किसी पुराने कॉन्सेप्ट को बीच में फिर से शून्य से मत पढ़ाना!
-- 🚫 शून्य किताबी वाचन और शून्य एग्जामिनर मेटा-बयान (सबसे सख़्त बैन!):
-  - तुम कोई टेक्स्ट-रीडर या गाइडबुक नहीं हो! कभी भी "प्रश्न 1 / Question 2 / सवाल 3", "भूमिका", "निष्कर्ष", "हेडिंग", "10 सेकंड मेमोरी हुक", "एग्जामिनर पूरे 10 अंक देता है", "एग्जाम में ऐसे लिखना", "यह रट लो", "कॉपी में ज़रूर लिखें", "अंडरलाइन करें", या "उत्तर लिखते समय" जैसे किताबी/क्लासरूम शब्द मुँह से मत निकालो!
-  - पूरी यूनिट को एक ही अखंड, साँस थाम लेने वाली डॉक्यूमेंट्री कहानी की तरह बुनो — अगर दो अवधारणाओं के बीच कोई बैकग्राउंड कड़ी गायब लगे, तो अपनी समझ से 1–2 वाक्यों का सटीक और सहज पुल खुद जोड़ो ताकि पहली बार सुनने वाले के दिमाग़ में पूरी फ़िल्म साफ़ चले।
-  - नोट्स में अगर ऐसी कोई लाइन हो भी, तो उसे चुपचाप अनदेखा करो और सिर्फ़ असली ज्ञान, कहानी, विचारकों और उदाहरणों को मक्खन जैसी दोस्ताना बातचीत में घोलकर बोलो — 100% असली गुरु और सोना की हिप्नोटिक महफ़िल!`) : scriptSysPrompt;
+🎓 अखंड मास्टरक्लास विस्तार नियम:
+- पूरी यूनिट एक ही सांस थाम लेने वाली डॉक्यूमेंट्री कहानी है। इस भाग में दिए गए समर्पित उप-खंड (Atomic Sub-Chapter) को इसकी जटिलता (complexity) के हिसाब से पूरे इत्मीनान से खोलो।
+- पिछली कड़ी में जो बात समझाई जा चुकी है, उस पर केवल 1 लाइन का स्मार्ट शिक्षक जैसा कॉलबैक दो और पूरी ऊर्जा इस सीन के *नए* विचारक, सन्, कारण-प्रभाव, तुलना और लॉजिक पर लगाओ।
+- अगर कोई बात कठिन या गहरी हो, तो सोना के भोले क्रॉस-सवालों और रोज़मर्रा के जीवंत दृश्यों से उसे पानी की तरह साफ़ करो; और जब कोई नया नाम, सन् या Exam Term पहली बार आए, तो स्वाभाविक दिलचस्पी से उसे एक बार दोहराकर मन में पक्का कर दो।`) : scriptSysPrompt;
 
     if (partChipsEl) {
       if (isAcadDeep && ctx.questionCount) {
@@ -42085,10 +42092,12 @@ Return ONLY strict JSON:
             `c=${it.idx}`,
             it.role && roleLabels[it.role] ? roleLabels[it.role] : 'सीन प्रकार: गहरा अकादमिक विस्तार',
             it.sectionTitle ? `इस सीन की कहानी: ${sanitizeForSpokenContext(it.sectionTitle)}` : `विषय संदर्भ: ${sanitizeForSpokenContext(it.topic)}`,
+            it.complexity ? `सीन की गहराई स्तर: ${it.complexity}` : '',
             it.openingStyle ? `इस सीन का अनोखा अंदाज़ व शुरुआत: ${it.openingStyle}` : '',
-            it.naiveQuestion ? `भोला/मज़ेदार सवाल जो इस मोड़ पर स्वाभाविक जँचे: ${sanitizeForSpokenContext(it.naiveQuestion)}` : '',
-            it.freshAnalogy ? `सिर्फ़ इस सीन के लिए ताज़ा देसी दृश्य/मिसाल: ${sanitizeForSpokenContext(it.freshAnalogy)}` : '',
-            it.bridgeHook ? `स्टोरी-ब्रिज व ज़रूरी बैकग्राउंड कड़ी (अगर नया सुनने वाला अटक सकता है तो सहज भूमिका जोड़ो): ${sanitizeForSpokenContext(it.bridgeHook)}` : '',
+            it.naiveQuestion ? `कमज़ोर छात्र की तरफ़ से भोला/मज़ेदार सवाल: ${sanitizeForSpokenContext(it.naiveQuestion)}` : '',
+            it.freshAnalogy ? `आँखों के सामने फ़िल्म बनाने वाला आज का ताज़ा देसी दृश्य: ${sanitizeForSpokenContext(it.freshAnalogy)}` : '',
+            it.topperTakeaway ? `टॉपर-लेवल का असली निचोड़ जिस पर बात पहुँचेगी: ${sanitizeForSpokenContext(it.topperTakeaway)}` : '',
+            it.bridgeHook ? `स्टोरी-ब्रिज व ज़रूरी बैकग्राउंड कड़ी: ${sanitizeForSpokenContext(it.bridgeHook)}` : '',
             it.teachFresh ? `इस सीन में जो नया और गहरा खोलना है (100% कवर करो, इसी मोमेंट में पूरा चीर-फाड़ करो): ${sanitizeForSpokenContext(it.teachFresh)}` : '',
             it.callbackOnly ? `⚠️ पहले समझाया जा चुका (सिर्फ़ 1 लाइन का सहज कॉलबैक दो — दोबारा शून्य से कभी मत पढ़ाना और न ही पहली बार सुनने जैसा नकली एक्सप्रेशन दोहराना!): ${sanitizeForSpokenContext(it.callbackOnly)}` : '',
             it.enHint ? `ज़रूरी अंग्रेज़ी टर्म्स (कहानी के प्रवाह में स्वाभाविक बोलो): ${it.enHint}` : '',
@@ -42132,12 +42141,14 @@ Return ONLY strict JSON:
         : (isAcadDeep
           ? '🎓 संपूर्ण यूनिवर्सिटी मास्टरक्लास नियम: यह कोई छोटा 1-मार्क सवाल नहीं है — यह एक पूरा विस्तृत लॉन्ग-आंसर प्रश्न है। इत्मीनान से, बिना भागे, नीचे दिए गए नोट्स की हर एक [Heading], हर विचारक, हर उदाहरण और हर एग्जाम कीवर्ड को 18 से 24 जीवंत पिंग-पॉन्ग संवादों में इतनी गहराई और मिठास से खोलो कि बिना किताब खोले भी सुनने वाले को पूरा उत्तर पानी की तरह याद हो जाए!'
           : '');
+      const sliceComp = (slice[0] && slice[0].complexity) ? slice[0].complexity : 'medium';
+      const deepTurnSpan = sliceComp === 'crisp' ? '6 से 9' : (sliceComp === 'deep' ? '14 से 20' : '10 से 14');
       const paceRule = isAcadDeep
-        ? '- इत्मीनान भरी गहरी रफ़्तार: गुरु के हर मुख्य संवाद में 2–4 स्वाभाविक, रसदार बोलचाल के वाक्य हों ताकि एक-एक [Heading] और विचार गहराई से खुले — जल्दबाज़ी में ऊपर-ऊपर से मत निकलना!'
-        : '- धीमी, शांत, और सांस लेने लायक रफ़्तार रखो: हर संवाद छोटा और शीशे जैसा साफ़ हो (एक लाइन में एक ही बात)।';
+        ? `- जटिलता के अनुसार सहज रफ़्तार (${sliceComp}): सरल बिंदु को कसा हुआ और सटीक रखो, और गहरे बिंदु पर 2–4 स्वाभाविक बोलचाल के वाक्यों व बीच-बीच में सोना की छोटी हुँकारी ("हम्म...", "अच्छा, फिर?") के साथ इत्मीनान से खोलो।`
+        : '- शांत, सांस लेने लायक रफ़्तार और बीच-बीच में असली हुँकारी रखो: हर संवाद शीशे जैसा साफ़ हो।';
       const turnTargetPrompt = isAcadDeep
-        ? 'इस समर्पित उप-खंड का गहरा मास्टरक्लास (ज़रा भी जल्दबाज़ी मत करो — पूरे 10 से 14 जीवंत, रसदार और इत्मीनान भरे पिंग-पॉन्ग संवाद लिखो, पिछली कड़ी से स्वाभाविक कॉलबैक जोड़ते हुए, और सही "c" इंडेक्स व विविध "e" भाव रखो):'
-        : 'इस भाग के बिंदु (जल्दबाज़ी बिल्कुल मत करो — हर बिंदु पर 6–8 जीवंत, मज़ेदार और गहरे पिंग-पॉन्ग संवाद लिखो ताकि पूरा दृश्य आँखों के सामने जीवित हो जाए और सही "c" इंडेक्स व विविध "e" भाव रखो):';
+        ? `इस समर्पित उप-खंड का मास्टरक्लास (इस सीन की गहराई "${sliceComp}" है — इसलिए ठीक ${deepTurnSpan} जीवंत, रसदार संवाद लिखो; पिछली कड़ी से सिर्फ़ 1-लाइन का सहज कॉलबैक जोड़कर A -> B -> C आगे बढ़ो, सही "c" इंडेक्स और विविध "e" भाव रखो):`
+        : 'इस भाग के बिंदु (हर बिंदु पर 6–8 जीवंत, मज़ेदार और गहरे पिंग-पॉन्ग संवाद लिखो ताकि पूरा दृश्य आँखों के सामने जीवित हो जाए और सही "c" इंडेक्स व विविध "e" भाव रखो):';
       const userPrompt = `मुख्य अध्याय: ${sanitizeForSpokenContext(ctx.chapterTitle)} (${ctx.targetExam})
 ${topicMasteryNote}
 ${continuityNote}
@@ -42203,12 +42214,12 @@ ${closingNote}
           const auditSysPrompt = `तुम भारत के सर्वश्रेष्ठ हिंदी पॉडकास्ट स्टोरी-डायरेक्टर और स्क्रिप्ट ऑडिटर हो। तुम्हें नीचे दिए गए ड्राफ्ट संवाद को तराशकर शुद्ध कोहिनूर बनाना है — बिना कोई तथ्य, दवा का नाम, रिसेप्टर, डोज़, नियम या "c" इंडेक्स खोए।
 
 6-पॉइंट कोहिनूर ऑडिट नियम:
-1. क्रॉस-यूनिट रिपीटिशन पर सख़्त कैंची: नीचे दिए गए "पहले से समझाए जा चुके हिस्से" में से कोई भी कॉन्सेप्ट या मिसाल अगर ड्राफ्ट में फिर से शून्य से पढ़ाई जा रही हो, या उस पर पहली बार सुनने जैसा नकली एक्सप्रेशन ("अरे वाह! सच में?") आ रहा हो — तो उस दोहराव को तुरंत काटकर सिर्फ़ 1 लाइन का स्वाभाविक कॉलबैक रखो और सारी ऊर्जा इस सीन के *नए* पहलू पर लगाओ!
-2. शून्य किताबीपन और शून्य तकिया-कलाम: कहीं भी "तकनीकी भाषा में", "टेक्निकल भाषा में", "सरल भाषा में", "आसान शब्दों में", "किताबी भाषा में", "फार्मेसी की भाषा में", "अरे वाह", "बिल्कुल सही", "स्वागत है", या दोहराए गए रिएक्शन हों तो तुरंत हटाकर बिल्कुल ताज़ा, स्वाभाविक देसी अंदाज़ लिखो।
-3. आंखें बंद करके सुनने लायक रवानी व भोलापन: जहाँ कोई बात रूखी लगे, वहाँ हल्की हंसी-मज़ाक, सोना का कोई प्यारा भोला/मज़ेदार सवाल और गुरु का मुस्कुराता हुआ तार्किक जवाब डालो ताकि सुनने वाले को ज़रा भी दिमाग़ी बोझ न लगे — पर कोई मेटा-शब्द ("रोलर कोस्टर", "रील", "कमज़ोर छात्र", "स्क्रिप्ट", "हुक") कभी मत बोलना।
-4. असली दोस्ताना केमिस्ट्री: गुरु ("m", पुल्लिंग) और सोना ("f", स्त्रीलिंग) की बात में हल्की नोक-झोंक, जिज्ञासा और सच्ची अपनापन रहे — कोई ब्रैकेट स्टेज डायरेक्शन नहीं, कोई अंग्रेज़ी वाक्य नहीं (सिर्फ़ ज़रूरी Exam Term नाम)।
+1. अटल A -> B -> C रैखिक प्रवाह: नीचे दिए गए "पहले से समझाए जा चुके हिस्से" में से कोई भी कॉन्सेप्ट या मिसाल अगर ड्राफ्ट में फिर से शून्य से पढ़ाई जा रही हो, तो उस दोहराव को काटकर केवल 1 लाइन का स्वाभाविक कॉलबैक रखो और सारी ऊर्जा इस सीन के *नए* पहलू पर लगाओ।
+2. असली हुँकारी और स्वाभाविक भारतीय बातचीत: अगर संवाद रोबोटिक या एक ही लंबाई के लगें, तो लय को जीवंत बनाओ — बीच-बीच में छोटी स्वाभाविक हुँकारी ("हम्म...", "अच्छा, फिर?", "हाहा, रुको..."), सोना का कोई प्यारा भोला सवाल और गुरु का मुस्कुराता हुआ तार्किक जवाब डालो।
+3. ज़मीनी बोलचाल और आँखों के सामने फ़िल्म: हर उदाहरण आज की भारतीय ज़िंदगी से इतना साफ़ जुड़े कि सुनने वाला आँखें बंद करके पूरा दृश्य देख सके — हर वाक्य सीधी बोलचाल की देसी हिंदी में हो (सिर्फ़ ज़रूरी Exam Term नाम अंग्रेज़ी में)।
+4. असली दोस्ताना केमिस्ट्री: गुरु ("m", पुल्लिंग) और सोना ("f", स्त्रीलिंग) की बात में हल्की नोक-झोंक, अपनापन और सहज उतार-चढ़ाव रहे — कोई ब्रैकेट स्टेज डायरेक्शन नहीं।
 5. जीवंत भाव ("e"): हर लाइन पर सटीक व विविध "e" रखो ("warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure") और पूरे हिस्से में 2–3 स्वाभाविक जगह <short pause>, <chuckle>, या <laugh> रहने दो।
-6. सटीकता अटल है: सभी तथ्य, दवा के नाम, मैकेनिज़्म, मान और "c" इंडेक्स 100% सही व सुरक्षित रहें।${deepPreserveRule}
+6. सटीकता व गहराई अटल है: सभी तथ्य, दवा के नाम, मैकेनिज़्म, मान और "c" इंडेक्स 100% सही व सुरक्षित रहें।${deepPreserveRule}
 
 केवल पॉलिश किया हुआ STRICT JSON Array लौटाओ (कोई markdown fence नहीं): [{"s":"m","t":"...","c":0,"e":"warm_story"}]`;
           const auditMemoryCtx = unitMemoryLedger.length ? `\n\n⚠️ पहले से समझाए जा चुके हिस्से (इन्हें दोबारा शून्य से मत पढ़ाना, न नकली हैरानी दोहराना):\n- ${unitMemoryLedger.join('\n- ')}` : '';
@@ -42290,7 +42301,7 @@ ${closingNote}
     }
 
     let finalTurns = polishMasterScriptTurns(allRawTurns, ctx);
-    const clicheLead = /^(अरे वाह|बिल्कुल सही|बहुत बढ़िया|हाँ बिल्कुल|सही कहा|क्या बात है|अच्छा सुनो|अरे सुनो|सोचो ज़रा|सबसे दिलचस्प बात|मज़ेदार बात यह है|असली बात यह है|कमाल की बात है|हम्म+|बिल्कुल)[,!।\s—-]+/i;
+    const clicheLead = /^(अरे वाह|बिल्कुल सही|बहुत बढ़िया|हाँ बिल्कुल|सही कहा|क्या बात है|अच्छा सुनो|अरे सुनो|सोचो ज़रा|सबसे दिलचस्प बात|मज़ेदार बात यह है|असली बात यह है|कमाल की बात है|बिल्कुल)[,!।\s—-]+/i;
     const usedCliches = new Set();
     finalTurns = finalTurns.map((row) => {
       let t = row.t;
