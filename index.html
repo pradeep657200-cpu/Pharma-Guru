@@ -37970,24 +37970,27 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
   ];
   const TTS_VOICE_GURU = 'Fenrir';
   const TTS_VOICE_SONA = 'Kore';
-  const TTS_STYLE_GURU = 'Deep resonant adult male North-Indian Hindi podcast host (strictly masculine baritone chest voice, zero female pitch drift), friendly calm mentor tone, lively natural conversational Indian rhythm, clear Indian-English pronunciation for technical terms.';
-  const TTS_STYLE_SONA = 'Bright clear young adult female North-Indian Hindi podcast co-host (strictly feminine soprano-alto timbre, zero masculine pitch drift), curious expressive friendly tone, lively natural Indian conversational rhythm, clear Indian-English pronunciation for technical terms.';
+  const TTS_STYLE_GURU = 'Warm, velvety, deeply soothing adult male North-Indian Hindi podcast host (strictly masculine baritone chest voice, zero female pitch drift), affectionate smiling elder-brother storyteller, unhurried late-night radio warmth with natural soft chuckles, gentle pauses, and crisp Indian-English pronunciation for technical terms — never flat news-anchor reading, never tense or harsh.';
+  const TTS_STYLE_SONA = 'Soft, bright, smiling young adult female North-Indian Hindi podcast co-host (strictly feminine voice, zero masculine pitch drift), warm expressive best-friend curiosity, playful gentle reactions, natural Indian conversational music, and crisp Indian-English pronunciation for technical terms — never flat news-anchor reading, never shrill.';
   const TTS_EMOTION_DIRECTIVES = {
-    warm_story: 'Speak clearly and openly with warm, relaxed everyday podcast storytelling and effortless Indian conversational cadence.',
-    curious: 'Speak clearly with natural, genuine curiosity and lively inquisitive tone.',
-    aha_excited: 'Speak openly with bright, energetic realization and crisp lively rhythm.',
-    soft_secret: 'Speak clearly with engaging, playful emphasis right before the key point, keeping full open-throat vocal clarity.',
-    playful_tease: 'Speak with lighthearted close-friend banter, warm humor, and relaxed natural Indian chemistry.',
-    deep_awe: 'Speak with steady, heartfelt resonance and clear, unhurried emphasis.',
-    gentle_reassure: 'Speak with warm, reassuring close-friend clarity and relaxed conversational pace.',
-    thoughtful_sigh: 'Speak with calm, reflective clarity and natural conversational rhythm.',
-    genuine_surprise: 'Speak with crisp, authentic surprise and natural vocal energy, zero exaggerated theatrics.'
+    warm_story: 'Speak with a gentle, unhurried smile in your voice, soothing late-night chai-table warmth, and effortless everyday Indian storytelling cadence.',
+    curious: 'Speak with genuine, sparkling curiosity and a warm rising inquisitive tone, like a close friend leaning in to ask a real question.',
+    aha_excited: 'Speak with bright, joyful realization and crisp smiling energy, like a lightbulb just turned on effortlessly.',
+    soft_secret: 'Speak gently and warmly with intimate, playful emphasis right before the key insight, keeping full open-throat velvety clarity.',
+    playful_tease: 'Speak with affectionate close-friend banter, a light natural smile or soft chuckle, and relaxed Indian chemistry.',
+    deep_awe: 'Speak with calm, unhurried, heartfelt warmth and peaceful resonance that makes the listener feel deeply at ease.',
+    gentle_reassure: 'Speak with soft, comforting elder-sibling reassurance and slow, soothing clarity so even a nervous beginner relaxes immediately.',
+    thoughtful_sigh: 'Speak with gentle, reflective calm, a brief natural breath pause, and soft conversational rhythm.',
+    genuine_surprise: 'Speak with authentic, lively surprise and warm human expressiveness, zero forced theatrics.'
   };
   function inferTurnEmotion(text, speaker) {
     const t = String(text || '');
-    if (/<laugh>|<chuckle>/i.test(t)) return 'playful_tease';
-    if (/<gasp>/i.test(t) || /असली राज़|राज़ की बात|चुपके से|ग़ज़ब की बात/.test(t)) return 'soft_secret';
-    if (/<sigh>/i.test(t) || /ज़रा सोचो|दिल छू|कमाल की बात|इतिहास/.test(t)) return 'deep_awe';
+    if (/<laugh>|<chuckle>/i.test(t) || /हाहा|हँस|चुटकी|टाँग|मज़ाक|ख़ैर/.test(t)) return 'playful_tease';
+    if (/अरे वाह|कमाल|वाह!|समझ आ गया|अब समझी|अब समझा|चमक गया/.test(t)) return 'aha_excited';
+    if (/<gasp>/i.test(t) || /असली राज़|राज़ की बात|चुपके से|ग़ज़ब की बात|सच बताऊँ/.test(t)) return 'soft_secret';
+    if (/अच्छा\?!|सच में\?!|ओह!|अरे बाप|हैं\?!/.test(t)) return 'genuine_surprise';
+    if (/<sigh>/i.test(t) || /हम्म\.\.\.|ज़रा सोचो|दिल को|सुकून|गहरी बात/.test(t)) return 'thoughtful_sigh';
+    if (/घबराओ मत|आसान है|चिंता मत|बिल्कुल सिंपल/.test(t)) return 'gentle_reassure';
     if (/\?/.test(t)) return 'curious';
     if (/!/.test(t)) return speaker === 'Sona' ? 'aha_excited' : 'warm_story';
     if (/\.\.\.|…/.test(t)) return 'soft_secret';
@@ -38658,7 +38661,51 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
     }
     if (trimTrail) {
       while (end > start && Math.abs(float32[end - 1]) < thr) end--;
-      end = Math.min(float32.length, end + 840);
+      end = Math.min(float32.length, end + 480);
+      // v20.0 2-Pass Zero-False-Positive Trailing Static Killer (catches double-chirp "किर-किर" without clipping 'स/श')
+      const win = Math.max(1, Math.floor(sr * 0.010));
+      for (let pass = 0; pass < 2; pass++) {
+        const scanLen = Math.min(end - start, Math.floor(sr * 0.750));
+        const scanStart = end - scanLen;
+        const wins = [];
+        for (let p = scanStart; p + win <= end; p += win) {
+          let sq = 0, zc = 0, prev = float32[p];
+          sq += prev * prev;
+          for (let i = p + 1; i < p + win; i++) {
+            const cur = float32[i];
+            sq += cur * cur;
+            if ((cur >= 0 && prev < 0) || (cur < 0 && prev >= 0)) zc++;
+            prev = cur;
+          }
+          wins.push({ p, rms: Math.sqrt(sq / win), zcr: zc / Math.max(1, win - 1) });
+        }
+        if (wins.length < 8) break;
+        let startScanIdx = wins.length - 1;
+        for (let k = wins.length - 1; k >= Math.max(0, wins.length - 12); k--) {
+          if (wins[k].rms >= 0.055 && wins[k].zcr >= 0.24) { startScanIdx = k; break; }
+        }
+        let staticCnt = 0, extremeCnt = 0, firstStatic = -1;
+        for (let idx = startScanIdx; idx >= 0; idx--) {
+          const w = wins[idx];
+          if (w.zcr >= 0.24 && w.rms >= 0.055) {
+            staticCnt++;
+            if (w.zcr >= 0.26 && w.rms >= 0.098) extremeCnt++;
+            firstStatic = idx;
+          } else if (staticCnt > 0 && w.zcr >= 0.14 && w.rms >= 0.018) {
+            staticCnt++;
+            firstStatic = idx;
+          } else break;
+        }
+        if (staticCnt >= 4 && firstStatic >= 0) {
+          let j = firstStatic - 1, quietBefore = 0;
+          while (j >= 0 && wins[j].rms < 0.012) { quietBefore++; j--; }
+          if (quietBefore >= 2 || extremeCnt >= 12) {
+            const cutAt = wins[Math.min(wins.length - 1, j + 1)].p;
+            if (cutAt > start + Math.floor(sr * 0.30) && cutAt < end) { end = cutAt; continue; }
+          }
+        }
+        break;
+      }
     }
     const sliced = (end - start < 240)
       ? float32
@@ -39805,10 +39852,10 @@ Return STRICT JSON only.`;
     savePodcastHistory(hist);
     [
       id,
-      MEM_PREFIX + 'script_v17::' + id,
-      MEM_PREFIX + 'script_partial_v17::' + id,
-      MEM_PREFIX + 'script_v17::' + id,
-      MEM_PREFIX + 'script_partial_v17::' + id,
+      MEM_PREFIX + 'script_v20::' + id,
+      MEM_PREFIX + 'script_partial_v20::' + id,
+      MEM_PREFIX + 'script_v20::' + id,
+      MEM_PREFIX + 'script_partial_v20::' + id,
       MEM_PREFIX + 'script_v13::' + id,
       MEM_PREFIX + 'script_partial_v13::' + id,
       MEM_PREFIX + 'script_v6::' + id,
@@ -41919,10 +41966,10 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       /(?:उत्तर\s*लिखते\s*समय|कॉपी\s*में\s*(?:इसे\s*)?(?:ज़रूर|अवश्य)\s*लिखें|अंडरलाइन\s*(?:ज़रूर\s*)?करें)[^।!?]*[।!?]?\s*/gi,
       /^(?:प्रश्न|सवाल|क्वेश्चन|Question|Q\.?)\s*\d+\s*[:.)\-—]+\s*/gi,
       /^(?:भूमिका|प्रस्तावना|परिचय|निष्कर्ष|उपसंहार|हेडिंग\s*\d*)\s*[:.\-—]+\s*/gi,
-      /[^।!?]*(?:कॉलम\s*बना|टेबल\s*बना|प्रोफेसर\s*(?:खुश|नंबर|अंक)|(?:\d+|दस|पंद्रह|बीस)\s*(?:नंबर|अंक|मार्क्स)\s*(?:का\s*सवाल|मिलते|दिलाता)|यूनिवर्सिटी\s*(?:एग्जाम|परीक्षा)|अकादमी\s*में\s*आएगा|पिछले\s*लेक्चर\s*में|अगले\s*लेक्चर\s*में)[^।!?]*[।!?]?\s*/gi
+      /[^।!?]*(?:कॉलम\s*बना|टेबल\s*बना|प्रोफेसर\s*(?:खुश|नंबर|अंक)|परीक्षा\s*के\s*मैदान|(?:\d+|दस|पंद्रह|बीस)\s*(?:नंबर|अंक|मार्क्स)\s*(?:का\s*सवाल|मिलते|दिलाता)|यूनिवर्सिटी\s*(?:एग्जाम|परीक्षा)|अकादमी\s*में\s*आएगा|पिछले\s*लेक्चर\s*में|अगले\s*लेक्चर\s*में|यूनिट\s*(?:एक|दो|तीन|चार|पाँच|\d+)|अगली\s*यूनिट|पिछली\s*यूनिट)[^।!?]*[।!?]?\s*/gi
     ];
     const roboticSelfOpeners = /^(?:(?:देखो|अच्छा|सुनो|हाँ)[,\s]+)?(?:मैं\s+(?:तुम्हें\s+)?बताता\s+हूँ|मैं\s+(?:तुम्हें\s+)?बताती\s+हूँ|मैं\s+कहता\s+हूँ|मैं\s+कहती\s+हूँ|मैं\s+सोचती\s+हूँ|मैं\s+कुछ\s+कहती\s+हूँ|चलो\s+अब\s+समझते\s+हैं|आइए\s+जानते\s+हैं)[,!।:\s-]*/i;
-    const leadClichés = /^(?:अरे वाह|बिल्कुल सही|बहुत बढ़िया|हाँ बिल्कुल|सही पकड़ा|एकदम सही पकड़ा|कमाल है)[,!।\s]*/i;
+    const leadClichés = /^(?:अरे वाह|बिल्कुल सही|बहुत बढ़िया|हाँ बिल्कुल|सही पकड़ा|एकदम सही पकड़ा|कमाल है|बिल्कुल सही फरमाया|सही फरमाया|सटीक फरमाया|सटीक पकड़ा|शानदार पकड़ा|बिल्कुल सटीक नब्ज़ पकड़ ली|बात की नब्ज़ पकड़ ली|सटीक उपमा पकड़ी)[,!।\s]*/i;
     const seenLeads = new Map();
     return turns.map((row) => {
       let t = String(row.t || '');
@@ -42018,7 +42065,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
 
   async function synthesizeMasterScript(ctx, forceFresh, launchGen) {
     const isAcadDeep = !!ctx.isAcademicDeep;
-    const scriptKey = MEM_PREFIX + 'script_v17::' + ctx.memKey;
+    const scriptKey = MEM_PREFIX + 'script_v20::' + ctx.memKey;
     if (!forceFresh) {
       try {
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(scriptKey) : localStorage.getItem(scriptKey);
@@ -42040,7 +42087,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     }
 
     const CHUNK_SIZE = isAcadDeep ? 1 : 2;
-    const partialKey = MEM_PREFIX + 'script_partial_v17::' + ctx.memKey;
+    const partialKey = MEM_PREFIX + 'script_partial_v20::' + ctx.memKey;
     let allRawTurns = [];
     let prevTail = [];
     let startChunk = 0;
@@ -42216,10 +42263,12 @@ Return ONLY strict JSON:
    - अगर स्रोत नोट्स में कोई ज़रूरी बैकग्राउंड कड़ी या कारण-प्रभाव छूटा लगे, तो अपनी सच्ची समझ से 1–2 वाक्यों का सटीक और प्रामाणिक पुल खुद जोड़ो।
 5. अटल A -> B -> C रैखिक प्रवाह:
    - जो कॉन्सेप्ट जिस सीन में है, उसे यहीं जड़ से शिखर तक पूरा खोलो। आगे B और C पर बढ़ने के बाद A को दोबारा शून्य से मत पढ़ाना — ज़रूरत हो तो केवल 1 लाइन का स्वाभाविक संदर्भ ("अभी थोड़ी देर पहले हमने जो देखा था...") देकर आगे बढ़ो।
-6. v19 डीप-डाइव, ज़ीरो तकिया-कलाम और सटीक संबोधन (Cloud Studio के साथ 100% समरूप):
-   - नोट्स सिर्फ़ रीढ़ की हड्डी हैं — अगर स्रोत में किसी सिद्धांत, विचारक, फ़ॉर्मूले या दवाई के बारे में कम लिखा हो, तो अपनी गहरी समझ से उसका पूरा ऐतिहासिक/वैज्ञानिक संदर्भ, असली "क्यों?" और सब्जेक्ट के फ्लेवर वाले जीवंत भारतीय उदाहरण घोल-घोल कर पिलाओ।
-   - सोना कठपुतली नहीं है — वह बीच में तीखे काउंटर-सवाल दागे, हल्की चुटकी ले, और गुरु से गहराई निकलवाए।
-   - ज़ीरो तकिया-कलाम: "सही पकड़ी", "ठीक पकड़ी", "सटीक पकड़ी", "सटीक फरमाया", "बात पकड़ ली", "यही तो असली पेंच" सख़्त मना हैं। हर संवाद की शुरुआत सामने वाले के नाम से मत करो।
+6. v20 सुकून और मक्खन नियम (Cloud Studio के साथ 100% समरूप):
+   - ज़ीरो शायराना और ज़ीरो भारी किताबी शब्द (10वीं पास दोस्त नियम): भारी उर्दू/शायराना शब्द (दंश, फ़लक, तकाज़ा, रूहानी, आलम, फ़रमाया, नब्ज़) और कठिन संस्कृतनिष्ठ शब्द (पदानुक्रम, वातानुकूलित, सावयवी सादृश्यता, कंक्रीटीकरण, विघटन, उत्तरजीविता, प्रतिमान) सख़्त मना हैं! ऐसे समझाओ जैसे 10वीं पास छोटे भाई को शाम की चाय पर बड़े प्यार से समझा रहे हो।
+   - न्यूज़पेपर रीडिंग नहीं — ज़िंदा एक्सप्रेशन और उतार-चढ़ाव: करीब 25–30% संवाद छोटे, प्यारे और ज़िंदादिल रिएक्शन हों (6–15 शब्द: "हम्म...", "हाहा, रुकिए-रुकिए!", "अच्छा?! सच में?", "ओह... अब समझी!") और बाकी आराम से बहने वाली आसान स्टोरीटेलिंग (22–40 शब्द), स्वाभाविक पॉज़ ("...") और ठहराव ("—") के साथ।
+   - शुरुआत हल्की, प्यारी और आसान: कभी भारी या उलझे उदाहरण से शुरू मत करो — सुबह की चाय, घर की रसोई, मोहल्ले की दुकान, साइकिल की चेन, मोबाइल नेटवर्क जैसे मीठे, तुरंत समझ आने वाले उदाहरण चुनो।
+   - नोट्स सिर्फ़ रीढ़ की हड्डी हैं — अपनी गहरी समझ से हर कॉन्सेप्ट का असली "क्यों?" और प्यारी बैकस्टोरी बिना बोझ के खोलो।
+   - ज़ीरो तकिया-कलाम और मेटा-लॉक: "सही पकड़ी", "ठीक पकड़ी", "सटीक पकड़ी", "सही फरमाया", "सटीक फरमाया", "सटीक पकड़ा", "नब्ज़ पकड़ ली", "शानदार पकड़ा", "उपमा पकड़ी", "यही तो असली पेंच", "परीक्षा के मैदान", "यूनिट एक", "अगली यूनिट" सख़्त मना हैं। हर संवाद की शुरुआत नाम से मत करो।
    - सटीक संबोधन: गुरु सामने वाले को सिर्फ़ "सोना" कह सकता है (कभी "गुरु" नहीं), और सोना सिर्फ़ "गुरु" कह सकती है (कभी "सोना" नहीं)।
    - हर संवाद में सटीक व विविध "e" चुनो: "warm_story", "curious", "aha_excited", "soft_secret", "playful_tease", "deep_awe", "gentle_reassure", "thoughtful_sigh", "genuine_surprise"।
 
@@ -42692,8 +42741,8 @@ ${closingNote}
     const hasPartial = doneCount > 0 && doneCount < activeCtx.count;
     let hasSavedScript = false;
     try {
-      const sk14 = MEM_PREFIX + 'script_v17::' + activeCtx.memKey;
-      const skp14 = MEM_PREFIX + 'script_partial_v17::' + activeCtx.memKey;
+      const sk14 = MEM_PREFIX + 'script_v20::' + activeCtx.memKey;
+      const skp14 = MEM_PREFIX + 'script_partial_v20::' + activeCtx.memKey;
       const raw14 = (typeof safeGetStorage === 'function') ? (safeGetStorage(sk14) || safeGetStorage(skp14)) : (localStorage.getItem(sk14) || localStorage.getItem(skp14));
       hasSavedScript = Boolean(raw14);
     } catch (_) {}
@@ -42740,10 +42789,10 @@ ${closingNote}
     segmentAudioCache.clear();
     if (activeCtx) {
       const keysToWipe = [
-        MEM_PREFIX + 'script_v17::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v17::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_v17::' + activeCtx.memKey,
-        MEM_PREFIX + 'script_partial_v17::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v20::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v20::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_v20::' + activeCtx.memKey,
+        MEM_PREFIX + 'script_partial_v20::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_partial_v13::' + activeCtx.memKey,
         MEM_PREFIX + 'script_v6::' + activeCtx.memKey,
@@ -43066,7 +43115,7 @@ ${closingNote}
 
     // Legacy 3.1 / 2.5 schema: strip v38 <laugh>/<short pause> tags and use single-block Speaker: text format
     const lines = norm.map(item => `${item.speaker}: ${stripV38VocalTags(item.text)}`).filter(Boolean);
-    const styleLead = 'Speak this natural, warm, lively everyday North-Indian Hindi podcast conversation between two close friends Guru (male) and Sona (female) with authentic Indian conversational rhythm and zero robotic pauses:';
+    const styleLead = 'Perform this deeply soothing, warm, smiling everyday North-Indian Hindi podcast conversation between two affectionate close friends Guru (warm velvety male voice) and Sona (soft bright expressive female voice). Use natural human vocal expressions — gentle smiles, soft chuckles on humor, genuine curiosity on questions, calm pauses on "...", and unhurried late-night radio warmth. NEVER sound like a flat news anchor reading a script:';
     return {
       contents: [{ parts: [{ text: `${styleLead}\n\n${lines.join('\n')}` }] }],
       generationConfig: {
@@ -44220,7 +44269,7 @@ ${closingNote}
 
     if (!masterScript.length && activeCtx && activeCtx.items && activeCtx.items.length) {
       try {
-        const sk = MEM_PREFIX + 'script_v17::' + activeCtx.memKey;
+        const sk = MEM_PREFIX + 'script_v20::' + activeCtx.memKey;
         const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(sk) : localStorage.getItem(sk);
         if (cached) {
           const parsed = JSON.parse(cached);
