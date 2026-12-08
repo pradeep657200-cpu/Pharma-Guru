@@ -28,13 +28,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 TEXT_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
     "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
 ]
 TTS_MODELS = [
+    "gemini-3.1-flash-tts-preview",
     "gemini-2.5-flash-preview-tts",
     "gemini-2.5-pro-preview-tts",
 ]
+DEAD_MODELS = set()
 
 TTS_EMOTION_DIRECTIVES = {
     "warm_story": "Deliver with intimate unhurried fireside storytelling, a warm smile audible in the voice, natural breathing pauses, and effortless human cadence.",
@@ -91,36 +95,42 @@ def http_post_json(url, payload, timeout=120):
 
 def call_gemini_text(pool, user_text, sys_prompt, json_mode=False, temperature=0.65, max_tokens=16384):
     last_err = None
-    for attempt in range(max(4, len(pool.keys) * 2)):
-        key = pool.next_key()
-        model = TEXT_MODELS[0 if attempt < len(pool.keys) + 2 else 1]
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-        gen_cfg = {
-            "temperature": temperature,
-            "maxOutputTokens": max_tokens,
-        }
-        if json_mode:
-            gen_cfg["responseMimeType"] = "application/json"
-        payload = {
-            "systemInstruction": {"parts": [{"text": sys_prompt}]},
-            "contents": [{"role": "user", "parts": [{"text": user_text}]}],
-            "generationConfig": gen_cfg,
-        }
-        try:
-            res = http_post_json(url, payload, timeout=140)
-            cands = res.get("candidates") or []
-            if cands:
-                parts = (cands[0].get("content") or {}).get("parts") or []
-                txt = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
-                if txt:
-                    return txt
-        except Exception as err:
-            last_err = err
-            msg = str(err)
-            if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "503" in msg:
-                time.sleep(min(20, 3 + attempt * 2))
-                continue
-            time.sleep(2)
+    for model in TEXT_MODELS:
+        if model in DEAD_MODELS:
+            continue
+        for attempt in range(max(2, len(pool.keys))):
+            key = pool.next_key()
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+            gen_cfg = {
+                "temperature": temperature,
+                "maxOutputTokens": max_tokens,
+            }
+            if json_mode:
+                gen_cfg["responseMimeType"] = "application/json"
+            payload = {
+                "systemInstruction": {"parts": [{"text": sys_prompt}]},
+                "contents": [{"role": "user", "parts": [{"text": user_text}]}],
+                "generationConfig": gen_cfg,
+            }
+            try:
+                res = http_post_json(url, payload, timeout=140)
+                cands = res.get("candidates") or []
+                if cands:
+                    parts = (cands[0].get("content") or {}).get("parts") or []
+                    txt = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
+                    if txt:
+                        return txt
+            except Exception as err:
+                last_err = err
+                msg = str(err)
+                if "404" in msg or "NOT_FOUND" in msg:
+                    DEAD_MODELS.add(model)
+                    print(f"[Cloud Studio] Skipping unavailable model {model}")
+                    break
+                if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "503" in msg:
+                    time.sleep(min(15, 2 + attempt * 2))
+                    continue
+                time.sleep(2)
     raise RuntimeError(f"Text generation failed after retries: {last_err}")
 
 
@@ -194,6 +204,8 @@ def synthesize_tts_pcm(pool, turns):
 
     last_err = None
     for model in TTS_MODELS:
+        if model in DEAD_MODELS:
+            continue
         for _ in range(len(pool.keys)):
             key = pool.next_key()
             tag = f"{key}::{model}"
@@ -226,6 +238,10 @@ def synthesize_tts_pcm(pool, turns):
             except Exception as err:
                 last_err = err
                 msg = str(err)
+                if "404" in msg or "NOT_FOUND" in msg:
+                    DEAD_MODELS.add(model)
+                    print(f"[Cloud Studio] Skipping unavailable TTS model {model}")
+                    break
                 if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                     pool.exhausted_tts.add(tag)
                     time.sleep(2)
@@ -236,7 +252,7 @@ def synthesize_tts_pcm(pool, turns):
 
 def build_podcast(job_path):
     job = json.loads(Path(job_path).read_text(encoding="utf-8"))
-    unit_key = re.sub(r"[^a-zA-Z0-9_-]+", "_", str(job.get("unitKey") or "episode")).strip("_")[:64]
+    unit_key = re.sub(r"[^a-zA-Z0-9_-]+", "_", str(job.get("unitKey") or "episode")).strip("_")[:64] or "episode"
     title = sanitize_spoken_context(job.get("title") or "Shastrya Podcast")
     domain = str(job.get("domain") or "civil")
     raw_items = job.get("items") or []
