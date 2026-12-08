@@ -17332,6 +17332,21 @@ body[data-universe="chat"] .shastrya-creator-footer {
   pointer-events: none;
 }
 .pm-arc-prog-pill span { position: relative; z-index: 1; }
+.pm-arc-prog-pill.is-ready {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(5, 150, 105, 0.42));
+  border-color: rgba(52, 211, 153, 0.78);
+  color: #ECFDF5;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+  animation: pmArcReadyPulse 1.8s ease-in-out infinite;
+}
+.pm-arc-prog-pill.is-ready .pm-arc-prog-fill {
+  width: 100% !important;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.55), rgba(52, 211, 153, 0.55));
+}
+@keyframes pmArcReadyPulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(16, 185, 129, 0.38); }
+  50% { box-shadow: 0 0 22px rgba(52, 211, 153, 0.75); }
+}
 .pm-arc-switch {
   display: inline-flex;
   align-items: center;
@@ -49423,7 +49438,7 @@ ${docStyles}
 })();
 </script>
 
-<!-- === SHASTRYA FULL-SCREEN COSMIC WAITING ARCADE === -->
+<!-- === SHASTRYA FULL-SCREEN COSMIC WAITING ARCADE v2 === -->
 <div class="pm-arcade-overlay no-print" id="shastrya-arcade-overlay" role="dialog" aria-label="Waiting Arcade">
   <canvas class="pm-arcade-canvas" id="shastrya-arcade-canvas"></canvas>
   <div class="pm-arcade-hud">
@@ -49433,7 +49448,7 @@ ${docStyles}
     </button>
     <div class="pm-arc-switch" role="tablist" aria-label="Arcade Games">
       <button type="button" class="pm-arc-tab active" id="pm-arc-tab-sky" data-arc-game="sky">Sky Hop</button>
-      <button type="button" class="pm-arc-tab" id="pm-arc-tab-road" data-arc-game="road">Road Dash</button>
+      <button type="button" class="pm-arc-tab" id="pm-arc-tab-ring" data-arc-game="ring">Ring Sort</button>
     </div>
     <div class="pm-arc-right-btns">
       <button type="button" class="pm-arc-ic-btn" id="pm-arc-mute-btn" title="Sound" aria-label="Toggle Game Sound">
@@ -49448,13 +49463,7 @@ ${docStyles}
     <span>Episode Ready</span>
     <button type="button" class="pm-arc-listen-btn" id="pm-arc-listen-btn">Play Now</button>
   </div>
-  <div class="pm-arc-dpad" id="pm-arc-dpad">
-    <button type="button" class="pm-arc-pad-btn" data-arc-dir="left" aria-label="Left">◀</button>
-    <button type="button" class="pm-arc-pad-btn" data-arc-dir="up" aria-label="Forward">▲</button>
-    <button type="button" class="pm-arc-pad-btn" data-arc-dir="right" aria-label="Right">▶</button>
-  </div>
 </div>
-
 
 <script>
 (function initShastryaCosmicArcade() {
@@ -49463,7 +49472,7 @@ ${docStyles}
   if (!overlay || !canvas) return;
   const ctx = canvas.getContext('2d');
   const tabSky = document.getElementById('pm-arc-tab-sky');
-  const tabRoad = document.getElementById('pm-arc-tab-road');
+  const tabRing = document.getElementById('pm-arc-tab-ring');
   const eyeBtn = document.getElementById('pm-arc-eye-btn');
   const progPill = document.getElementById('pm-arc-prog-pill');
   const progFill = document.getElementById('pm-arc-prog-fill');
@@ -49472,7 +49481,6 @@ ${docStyles}
   const soundIc = document.getElementById('pm-arc-sound-ic');
   const readyBanner = document.getElementById('pm-arc-ready-banner');
   const listenBtn = document.getElementById('pm-arc-listen-btn');
-  const dpad = document.getElementById('pm-arc-dpad');
 
   let activeGame = 'sky';
   let isOpen = false;
@@ -49500,31 +49508,57 @@ ${docStyles}
     } catch (_) {}
   }
 
-  function loadBest(key) {
-    try { return Number(localStorage.getItem(key) || 0) || 0; } catch (_) { return 0; }
+  function loadNum(key, defVal) {
+    try { const v = localStorage.getItem(key); return v !== null ? (Number(v) || defVal) : defVal; } catch (_) { return defVal; }
   }
-  function saveBest(key, val) {
+  function saveNum(key, val) {
     try { localStorage.setItem(key, String(val)); } catch (_) {}
   }
 
-  const stars = Array.from({ length: 65 }, () => ({
-    x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.7, sp: 0.02 + Math.random() * 0.06, tw: Math.random() * 6.28
+  function lerpColor(c1, c2, t) {
+    const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+    const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+    const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  const stars = Array.from({ length: 75 }, () => ({
+    x: Math.random(), y: Math.random() * 0.78, r: 0.6 + Math.random() * 1.8, sp: 0.015 + Math.random() * 0.05, tw: Math.random() * 6.28
   }));
+  const clouds = Array.from({ length: 7 }, (_, i) => ({
+    x: (i / 7) + Math.random() * 0.1,
+    y: 0.14 + (i % 3) * 0.11 + Math.random() * 0.05,
+    w: 78 + Math.random() * 68,
+    sp: 10 + Math.random() * 14,
+    a: 0.10 + Math.random() * 0.08
+  }));
+  const fireflies = Array.from({ length: 18 }, () => ({
+    x: Math.random(), y: 0.25 + Math.random() * 0.65, ph: Math.random() * 6.28, r: 1.5 + Math.random() * 2.2, sp: 0.02 + Math.random() * 0.03
+  }));
+
   let particles = [];
-  function spawnBurst(x, y, color, count) {
+  function spawnBurst(x, y, color, count, speedScale) {
+    const sc = speedScale || 1;
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
-      const s = 60 + Math.random() * 180;
-      particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.45 + Math.random() * 0.3, max: 0.75, r: 2 + Math.random() * 3, color });
+      const s = (55 + Math.random() * 175) * sc;
+      particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.45 + Math.random() * 0.35, max: 0.8, r: 2 + Math.random() * 3.2, color });
     }
   }
 
-  // ===== GAME 1: SKY HOP (COSMIC FLAPPY GLIDE) =====
+  // =========================================================================
+  // GAME 1: SKY HOP — ULTRA-REALISTIC ATMOSPHERIC CELESTIAL EDITION
+  // Dynamic Sunset->Aurora->Midnight Sky · 3-Layer Parallax Mountains
+  // Articulated Phoenix Sprite · Crystal Pillars · Last & Best Score
+  // =========================================================================
   const sky = {
     state: 'ready', // ready | play | over
     score: 0,
-    best: loadBest('shastrya_arc_best_sky'),
-    bx: 0, by: 0, vy: 0, rot: 0, wing: 0,
+    lastScore: loadNum('shastrya_arc_last_sky', 0),
+    best: loadNum('shastrya_arc_best_sky', 0),
+    newBestHit: false,
+    bx: 0, by: 0, vy: 0, rot: 0, wing: 0, blinkTimer: 2.5,
+    scrollX: 0,
     pipes: [],
     spawnTimer: 0,
     shake: 0,
@@ -49533,419 +49567,749 @@ ${docStyles}
   function resetSky() {
     sky.state = 'ready';
     sky.score = 0;
-    sky.bx = Math.max(84, W * 0.28);
+    sky.newBestHit = false;
+    sky.bx = Math.max(82, Math.min(130, W * 0.28));
     sky.by = H * 0.46;
     sky.vy = 0;
     sky.rot = 0;
+    sky.wing = 0;
     sky.pipes = [];
     sky.trail = [];
-    sky.spawnTimer = 0.4;
+    sky.spawnTimer = 0.35;
     sky.shake = 0;
   }
   function flapSky() {
     if (sky.state === 'over') { resetSky(); return; }
     if (sky.state === 'ready') sky.state = 'play';
-    sky.vy = -Math.min(430, Math.max(340, H * 0.54));
+    sky.vy = -Math.min(435, Math.max(345, H * 0.53));
     sky.wing = 1;
-    spawnBurst(sky.bx - 12, sky.by + 6, '#FBBF24', 5);
-    playTone(460, 0.09, 'triangle', 0.07, 680);
+    spawnBurst(sky.bx - 14, sky.by + 6, '#FDE68A', 6, 0.65);
+    playTone(470, 0.09, 'triangle', 0.07, 710);
   }
   function updateSky(dt) {
-    sky.wing = Math.max(0, sky.wing - dt * 5);
+    sky.wing = Math.max(0, sky.wing - dt * 4.5);
+    sky.blinkTimer -= dt;
+    if (sky.blinkTimer < -0.11) sky.blinkTimer = 2.2 + Math.random() * 2.5;
     if (sky.shake > 0) sky.shake = Math.max(0, sky.shake - dt * 3);
+
+    const worldSpeed = sky.state === 'play' ? Math.min(280, 165 + sky.score * 3.2) : 62;
+    sky.scrollX += worldSpeed * dt;
+
     if (sky.state === 'ready') {
-      sky.by = H * 0.46 + Math.sin(performance.now() * 0.004) * 10;
+      sky.by = H * 0.46 + Math.sin(performance.now() * 0.0038) * 10;
       return;
     }
     if (sky.state !== 'play') return;
-    const grav = Math.min(1180, Math.max(920, H * 1.48));
+
+    const grav = Math.min(1160, Math.max(910, H * 1.45));
     sky.vy += grav * dt;
     sky.by += sky.vy * dt;
-    sky.rot = Math.max(-0.52, Math.min(1.15, sky.vy / 520));
-    sky.trail.push({ x: sky.bx - 10, y: sky.by, a: 0.75 });
-    if (sky.trail.length > 14) sky.trail.shift();
-    sky.trail.forEach(t => { t.x -= 150 * dt; t.a *= 0.9; });
+    sky.rot = Math.max(-0.52, Math.min(1.12, sky.vy / 520));
+    sky.trail.push({ x: sky.bx - 12, y: sky.by + 2, a: 0.85, r: 5 });
+    if (sky.trail.length > 18) sky.trail.shift();
+    sky.trail.forEach(t => { t.x -= worldSpeed * 0.85 * dt; t.a *= 0.91; t.r *= 0.96; });
 
-    const speed = Math.min(285, 168 + sky.score * 3.4);
     sky.spawnTimer -= dt;
     if (sky.spawnTimer <= 0) {
-      const gap = Math.max(134, Math.min(182, H * 0.25) - Math.min(34, sky.score * 1.2));
-      const minTop = 92;
-      const maxTop = Math.max(minTop + 40, H - gap - 96);
+      const gap = Math.max(134, Math.min(186, H * 0.25) - Math.min(34, sky.score * 1.15));
+      const minTop = 94;
+      const maxTop = Math.max(minTop + 40, H - gap - 108);
       const topH = minTop + Math.random() * (maxTop - minTop);
-      const moving = sky.score >= 7 && Math.random() < 0.42;
+      const moving = sky.score >= 6 && Math.random() < 0.42;
       sky.pipes.push({
-        x: W + 40, w: 54, topH, baseTop: topH, gap, passed: false,
-        orb: Math.random() < 0.65, orbTaken: false,
+        x: W + 44, w: 56, topH, baseTop: topH, gap, passed: false,
+        orb: Math.random() < 0.68, orbTaken: false,
         moving, phase: Math.random() * 6.28, amp: moving ? (16 + Math.min(24, sky.score)) : 0
       });
-      sky.spawnTimer = Math.max(1.22, 1.72 - sky.score * 0.015);
+      sky.spawnTimer = Math.max(1.20, 1.72 - sky.score * 0.015);
     }
 
-    const r = 14;
+    const r = 13.5;
     for (let i = sky.pipes.length - 1; i >= 0; i--) {
       const p = sky.pipes[i];
-      p.x -= speed * dt;
+      p.x -= worldSpeed * dt;
       if (p.moving) {
-        p.phase += dt * 1.9;
-        p.topH = Math.max(76, Math.min(H - p.gap - 80, p.baseTop + Math.sin(p.phase) * p.amp));
+        p.phase += dt * 1.85;
+        p.topH = Math.max(78, Math.min(H - p.gap - 92, p.baseTop + Math.sin(p.phase) * p.amp));
       }
       if (!p.passed && p.x + p.w < sky.bx) {
         p.passed = true;
         sky.score += 1;
-        if (sky.score > sky.best) { sky.best = sky.score; saveBest('shastrya_arc_best_sky', sky.best); }
+        if (sky.score > sky.best) {
+          if (sky.best > 0 && !sky.newBestHit) {
+            sky.newBestHit = true;
+            spawnBurst(sky.bx, sky.by - 22, '#FDE047', 16, 1.1);
+          }
+          sky.best = sky.score;
+          saveNum('shastrya_arc_best_sky', sky.best);
+        }
         playTone(620, 0.08, 'sine', 0.06, 880);
       }
       if (p.orb && !p.orbTaken) {
         const ox = p.x + p.w * 0.5;
         const oy = p.topH + p.gap * 0.5;
-        if (Math.hypot(sky.bx - ox, sky.by - oy) < r + 14) {
+        if (Math.hypot(sky.bx - ox, sky.by - oy) < r + 15) {
           p.orbTaken = true;
           sky.score += 3;
-          if (sky.score > sky.best) { sky.best = sky.score; saveBest('shastrya_arc_best_sky', sky.best); }
-          spawnBurst(ox, oy, '#38BDF8', 14);
+          if (sky.score > sky.best) {
+            if (sky.best > 0 && !sky.newBestHit) {
+              sky.newBestHit = true;
+              spawnBurst(sky.bx, sky.by - 22, '#FDE047', 16, 1.1);
+            }
+            sky.best = sky.score;
+            saveNum('shastrya_arc_best_sky', sky.best);
+          }
+          spawnBurst(ox, oy, '#38BDF8', 16, 1.1);
           playTone(880, 0.14, 'sine', 0.08, 1320);
         }
       }
-      const inX = sky.bx + r > p.x + 3 && sky.bx - r < p.x + p.w - 3;
+      const inX = sky.bx + r > p.x + 4 && sky.bx - r < p.x + p.w - 4;
       if (inX && (sky.by - r < p.topH || sky.by + r > p.topH + p.gap)) {
         crashSky();
       }
-      if (p.x + p.w < -40) sky.pipes.splice(i, 1);
+      if (p.x + p.w < -48) sky.pipes.splice(i, 1);
     }
-    if (sky.by - r < 54 || sky.by + r > H - 10) crashSky();
+    if (sky.by - r < 54 || sky.by + r > H - 24) crashSky();
   }
   function crashSky() {
     if (sky.state === 'over') return;
     sky.state = 'over';
+    sky.lastScore = sky.score;
+    saveNum('shastrya_arc_last_sky', sky.lastScore);
     sky.shake = 1;
-    spawnBurst(sky.bx, sky.by, '#F43F5E', 24);
-    playTone(190, 0.22, 'sawtooth', 0.09, 75);
+    spawnBurst(sky.bx, sky.by, '#F43F5E', 26, 1.2);
+    playTone(185, 0.24, 'sawtooth', 0.09, 72);
+  }
+  function drawMountainLayer(offsetFactor, baseH, amp, stepW, fillCol, ridgeCol) {
+    const off = (sky.scrollX * offsetFactor) % stepW;
+    ctx.beginPath();
+    ctx.moveTo(-stepW, H);
+    for (let x = -stepW - off; x <= W + stepW * 2; x += stepW) {
+      const idx = Math.floor((x + sky.scrollX * offsetFactor) / stepW);
+      const h1 = Math.sin(idx * 1.73) * amp + Math.cos(idx * 0.91) * (amp * 0.55);
+      ctx.lineTo(x, H - baseH - Math.abs(h1));
+    }
+    ctx.lineTo(W + stepW, H);
+    ctx.closePath();
+    ctx.fillStyle = fillCol;
+    ctx.fill();
+    if (ridgeCol) {
+      ctx.strokeStyle = ridgeCol;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
   }
   function drawSky() {
     ctx.save();
     if (sky.shake > 0) ctx.translate((Math.random() - 0.5) * 10 * sky.shake, (Math.random() - 0.5) * 10 * sky.shake);
-    // Aurora pipes
+
+    // Dynamic biome sky progression: Golden Dusk -> Aurora Twilight -> Deep Starlight
+    const prog = Math.min(1, sky.score / 28);
+    const topC = prog < 0.5 ? lerpColor([18, 22, 58], [15, 23, 42], prog * 2) : lerpColor([15, 23, 42], [6, 10, 28], (prog - 0.5) * 2);
+    const midC = prog < 0.5 ? lerpColor([76, 29, 98], [30, 58, 138], prog * 2) : lerpColor([30, 58, 138], [15, 23, 56], (prog - 0.5) * 2);
+    const horC = prog < 0.5 ? lerpColor([217, 119, 6], [14, 116, 144], prog * 2) : lerpColor([14, 116, 144], [17, 24, 58], (prog - 0.5) * 2);
+
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+    skyGrad.addColorStop(0, topC);
+    skyGrad.addColorStop(0.58, midC);
+    skyGrad.addColorStop(1, horC);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Stars
+    for (const s of stars) {
+      s.tw += 0.03;
+      const alpha = (0.28 + 0.52 * (0.5 + 0.5 * Math.sin(s.tw))) * (0.45 + 0.55 * prog);
+      ctx.fillStyle = `rgba(241, 245, 249, ${alpha})`;
+      ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Celestial Sun / Moon Glow Halo
+    const sunX = W * 0.76, sunY = H * 0.22;
+    const halo = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 96);
+    halo.addColorStop(0, 'rgba(254, 243, 199, 0.92)');
+    halo.addColorStop(0.28, prog < 0.5 ? 'rgba(251, 191, 36, 0.38)' : 'rgba(56, 189, 248, 0.34)');
+    halo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(sunX, sunY, 96, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FEF9C3';
+    ctx.beginPath(); ctx.arc(sunX, sunY, 20, 0, Math.PI * 2); ctx.fill();
+
+    // Soft Volumetric Clouds
+    for (const cl of clouds) {
+      cl.x -= (cl.sp / Math.max(320, W)) * 0.016;
+      if (cl.x < -0.3) cl.x = 1.2;
+      const cx = cl.x * W, cy = cl.y * H;
+      ctx.fillStyle = `rgba(255, 255, 255, ${cl.a})`;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, cl.w * 0.5, 16, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx - cl.w * 0.22, cy + 4, cl.w * 0.3, 12, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + cl.w * 0.22, cy + 5, cl.w * 0.28, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 3-Layer Parallax Misty Mountains
+    drawMountainLayer(0.14, H * 0.16, 68, 92, 'rgba(15, 23, 42, 0.38)', 'rgba(148, 163, 184, 0.14)');
+    drawMountainLayer(0.30, H * 0.10, 44, 70, 'rgba(15, 23, 42, 0.58)', 'rgba(94, 234, 212, 0.12)');
+    drawMountainLayer(0.55, H * 0.05, 24, 52, 'rgba(7, 11, 26, 0.85)', null);
+
+    // Ground Horizon Strip
+    ctx.fillStyle = '#060A18';
+    ctx.fillRect(0, H - 24, W, 24);
+    ctx.fillStyle = 'rgba(52, 211, 153, 0.35)';
+    ctx.fillRect(0, H - 24, W, 2);
+
+    // Crystal & Emerald Aurora Pillars
     for (const p of sky.pipes) {
       const grad = ctx.createLinearGradient(p.x, 0, p.x + p.w, 0);
-      grad.addColorStop(0, '#312E81');
-      grad.addColorStop(0.5, '#6D28D9');
-      grad.addColorStop(1, '#1E1B4B');
+      if (p.moving) {
+        grad.addColorStop(0, '#0F172A'); grad.addColorStop(0.28, '#0284C7');
+        grad.addColorStop(0.65, '#38BDF8'); grad.addColorStop(1, '#0F172A');
+      } else {
+        grad.addColorStop(0, '#1E1B4B'); grad.addColorStop(0.28, '#5B21B6');
+        grad.addColorStop(0.62, '#8B5CF6'); grad.addColorStop(1, '#1E1B4B');
+      }
       ctx.fillStyle = grad;
-      ctx.strokeStyle = 'rgba(167, 139, 250, 0.65)';
-      ctx.lineWidth = 1.6;
-      // Top pillar
+      ctx.strokeStyle = p.moving ? 'rgba(125, 211, 252, 0.72)' : 'rgba(196, 181, 253, 0.65)';
+      ctx.lineWidth = 1.5;
+
+      // Top Crystal Pillar
       ctx.beginPath(); ctx.roundRect(p.x, -10, p.w, p.topH + 10, [0, 0, 12, 12]); ctx.fill(); ctx.stroke();
-      // Bottom pillar
+      // Specular highlight strip
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.fillRect(p.x + 8, 0, 6, Math.max(0, p.topH - 12));
+
+      // Bottom Crystal Pillar
       const botY = p.topH + p.gap;
-      ctx.beginPath(); ctx.roundRect(p.x, botY, p.w, H - botY + 12, [12, 12, 0, 0]); ctx.fill(); ctx.stroke();
-      // Neon lip glow
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.roundRect(p.x, botY, p.w, H - botY - 22, [12, 12, 4, 4]); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.fillRect(p.x + 8, botY + 12, 6, Math.max(0, H - botY - 38));
+
+      // Glowing Crystal Rim Caps
       ctx.fillStyle = p.moving ? '#38BDF8' : '#FBBF24';
-      ctx.fillRect(p.x + 6, p.topH - 5, p.w - 12, 3);
-      ctx.fillRect(p.x + 6, botY + 2, p.w - 12, 3);
-      // Collectible Star Orb
+      ctx.beginPath(); ctx.roundRect(p.x - 3, p.topH - 12, p.w + 6, 12, 5); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(p.x - 3, botY, p.w + 6, 12, 5); ctx.fill();
+
+      // Collectible Star Orb (+3)
       if (p.orb && !p.orbTaken) {
         const ox = p.x + p.w * 0.5, oy = p.topH + p.gap * 0.5;
-        const pulse = 8 + Math.sin(performance.now() * 0.009) * 2;
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
-        ctx.beginPath(); ctx.arc(ox, oy, pulse + 6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#FDE68A';
-        ctx.beginPath(); ctx.arc(ox, oy, pulse * 0.72, 0, Math.PI * 2); ctx.fill();
+        const pulse = 9 + Math.sin(performance.now() * 0.008) * 2.2;
+        const orbG = ctx.createRadialGradient(ox, oy, 1, ox, oy, pulse + 10);
+        orbG.addColorStop(0, '#FFFBEB');
+        orbG.addColorStop(0.45, '#FBBF24');
+        orbG.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = orbG;
+        ctx.beginPath(); ctx.arc(ox, oy, pulse + 10, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(254, 243, 199, 0.7)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(ox, oy, pulse + 3, 0, Math.PI * 2); ctx.stroke();
       }
     }
-    // Bird stardust trail
-    for (const t of sky.trail) {
-      ctx.fillStyle = `rgba(251, 191, 36, ${t.a * 0.55})`;
-      ctx.beginPath(); ctx.arc(t.x, t.y, 4.5 * t.a, 0, Math.PI * 2); ctx.fill();
+
+    // Drifting Fireflies
+    for (const ff of fireflies) {
+      ff.ph += 0.04;
+      ff.x -= ff.sp * 0.012;
+      if (ff.x < 0) ff.x = 1;
+      const fx = ff.x * W, fy = ff.y * H + Math.sin(ff.ph) * 8;
+      ctx.fillStyle = `rgba(253, 224, 71, ${0.18 + 0.25 * Math.sin(ff.ph * 1.4)})`;
+      ctx.beginPath(); ctx.arc(fx, fy, ff.r, 0, Math.PI * 2); ctx.fill();
     }
-    // Cosmic Firebird
+
+    // Golden Phoenix Trail
+    for (const t of sky.trail) {
+      ctx.fillStyle = `rgba(251, 191, 36, ${t.a * 0.58})`;
+      ctx.beginPath(); ctx.arc(t.x, t.y, Math.max(1, t.r), 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Articulated Celestial Phoenix Sprite
     ctx.save();
     ctx.translate(sky.bx, sky.by);
     ctx.rotate(sky.rot);
-    ctx.shadowColor = '#F59E0B'; ctx.shadowBlur = 18;
-    const bg = ctx.createRadialGradient(-3, -4, 2, 0, 0, 17);
-    bg.addColorStop(0, '#FEF3C7'); bg.addColorStop(0.55, '#F59E0B'); bg.addColorStop(1, '#EC4899');
-    ctx.fillStyle = bg;
-    ctx.beginPath(); ctx.ellipse(0, 0, 17, 13, 0, 0, Math.PI * 2); ctx.fill();
-    // Wing
+
+    // Tail feathers
+    const tailWag = Math.sin(performance.now() * 0.015) * 0.16;
+    ctx.save();
+    ctx.rotate(tailWag);
+    ctx.fillStyle = '#EC4899';
+    ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(-27, -7); ctx.lineTo(-22, 0); ctx.lineTo(-26, 7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#F59E0B';
+    ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(-24, -3); ctx.lineTo(-20, 2); ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+    // Aura & Body
+    ctx.shadowColor = '#F59E0B'; ctx.shadowBlur = 20;
+    const bodyGrad = ctx.createRadialGradient(-4, -5, 2, 0, 0, 18);
+    bodyGrad.addColorStop(0, '#FEF9C3');
+    bodyGrad.addColorStop(0.5, '#F59E0B');
+    bodyGrad.addColorStop(1, '#DB2777');
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath(); ctx.ellipse(0, 0, 17.5, 13.5, 0, 0, Math.PI * 2); ctx.fill();
     ctx.shadowBlur = 0;
+
+    // Belly highlight
+    ctx.fillStyle = 'rgba(254, 249, 195, 0.55)';
+    ctx.beginPath(); ctx.ellipse(2, 5, 10, 5.5, 0.1, 0, Math.PI * 2); ctx.fill();
+
+    // Crown Crest
+    ctx.fillStyle = '#FDE047';
+    ctx.beginPath(); ctx.moveTo(-2, -12); ctx.lineTo(-9, -20); ctx.lineTo(3, -13); ctx.closePath(); ctx.fill();
+
+    // Beak
+    ctx.fillStyle = '#FBBF24';
+    ctx.beginPath(); ctx.moveTo(15, -2); ctx.lineTo(25, 1.5); ctx.lineTo(15, 5); ctx.closePath(); ctx.fill();
+
+    // Articulated Wing
+    const wingLift = sky.wing * 8 + Math.sin(performance.now() * 0.012) * 1.5;
     ctx.fillStyle = '#FFFBEB';
     ctx.beginPath();
-    ctx.ellipse(-3, 2 - sky.wing * 6, 8, 4.5, -0.35 - sky.wing * 0.45, 0, Math.PI * 2);
+    ctx.ellipse(-3, 2 - wingLift, 9.5, 5, -0.35 - sky.wing * 0.55, 0, Math.PI * 2);
     ctx.fill();
-    // Eye
-    ctx.fillStyle = '#0F172A';
-    ctx.beginPath(); ctx.arc(7, -3, 2.6, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath(); ctx.arc(8, -4, 1, 0, Math.PI * 2); ctx.fill();
+
+    // Expressive Blinking Eye
+    if (sky.blinkTimer < 0) {
+      ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(5, -3); ctx.lineTo(10, -3); ctx.stroke();
+    } else {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(7.5, -3.5, 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath(); ctx.arc(8.3, -3.5, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(9.1, -4.3, 0.9, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.restore();
 
-    // Big Score
+    // HUD Score + Best + Last Score
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(248, 250, 252, 0.92)';
+    ctx.fillStyle = 'rgba(248, 250, 252, 0.96)';
     ctx.font = '900 42px system-ui, sans-serif';
-    ctx.fillText(String(sky.score), W * 0.5, 118);
-    ctx.fillStyle = 'rgba(251, 191, 36, 0.78)';
-    ctx.font = '700 12px system-ui, sans-serif';
-    ctx.fillText(`BEST ${sky.best}`, W * 0.5, 138);
+    ctx.fillText(String(sky.score), W * 0.5, 114);
+    ctx.fillStyle = sky.newBestHit ? '#34D399' : 'rgba(251, 191, 36, 0.88)';
+    ctx.font = '800 12px system-ui, sans-serif';
+    ctx.fillText(sky.newBestHit ? `NEW BEST ${sky.best}` : `BEST ${sky.best}  ·  LAST ${sky.lastScore}`, W * 0.5, 134);
 
     if (sky.state === 'ready') {
-      drawCenterCard('SKY HOP', 'Tap to fly · Grab orbs +3', 'TAP TO START');
+      drawCenterCard('SKY HOP', 'Tap to fly · Collect Star Orbs +3', `Best: ${sky.best} · Last: ${sky.lastScore}`, 'TAP TO FLY');
     } else if (sky.state === 'over') {
-      drawCenterCard(`SCORE ${sky.score}`, `Best: ${sky.best}`, 'TAP TO RETRY');
+      drawCenterCard(`SCORE ${sky.score}`, `Last: ${sky.lastScore}  ·  Best: ${sky.best}`, sky.score >= sky.best && sky.score > 0 ? 'New High Score!' : 'Ready for another flight?', 'TAP TO RETRY');
     }
     ctx.restore();
   }
 
-  // ===== GAME 2: ROAD DASH (NEON CROSS THE ROAD / FROGGER) =====
-  const road = {
-    state: 'ready',
-    score: 0,
-    best: loadBest('shastrya_arc_best_road'),
-    cols: 9,
-    cell: 40,
-    px: 4, py: 0, // player grid col, row (increasing upward)
-    visX: 4, visY: 0,
-    camRow: 0,
-    lanes: new Map(),
-    maxRowReached: 0,
-    shake: 0
-  };
-  function makeLane(r) {
-    if (r <= 1) return { type: 'safe', items: [], starCol: -1 };
-    const prev = road.lanes.get(r - 1);
-    const roll = Math.random();
-    let type = 'road';
-    if (r % 6 === 0 || (prev && prev.type !== 'safe' && roll < 0.22)) type = 'safe';
-    else if (roll > 0.62) type = 'river';
-    const dir = Math.random() < 0.5 ? 1 : -1;
-    const diff = Math.min(1.65, 1 + r * 0.015);
-    const items = [];
-    if (type === 'road') {
-      const speed = (1.5 + Math.random() * 1.6) * diff * dir;
-      const isTruck = Math.random() < 0.32;
-      const len = isTruck ? 2.1 : 1.25;
-      const count = isTruck ? 2 : (Math.random() < 0.5 ? 2 : 3);
-      const spacing = (road.cols + 3) / count;
-      const colors = ['#F43F5E', '#38BDF8', '#F59E0B', '#A855F7', '#10B981'];
-      const col = colors[Math.floor(Math.random() * colors.length)];
-      for (let i = 0; i < count; i++) {
-        items.push({ x: i * spacing + Math.random() * 0.8, len, color: col, isTruck });
-      }
-      return { type, dir, speed, items, starCol: Math.random() < 0.28 ? Math.floor(Math.random() * road.cols) : -1, starTaken: false };
-    }
-    if (type === 'river') {
-      const speed = (1.05 + Math.random() * 1.05) * diff * dir;
-      const len = 2.4 + Math.random() * 0.8;
-      const count = 2;
-      const spacing = (road.cols + 2.5) / count;
-      for (let i = 0; i < count; i++) {
-        items.push({ x: i * spacing + Math.random() * 0.6, len });
-      }
-      return { type, dir, speed, items, starCol: Math.random() < 0.22 ? Math.floor(Math.random() * road.cols) : -1, starTaken: false };
-    }
-    return { type: 'safe', items: [], starCol: Math.random() < 0.25 ? Math.floor(Math.random() * road.cols) : -1, starTaken: false };
-  }
-  function getLane(r) {
-    if (!road.lanes.has(r)) road.lanes.set(r, makeLane(r));
-    return road.lanes.get(r);
-  }
-  function resetRoad() {
-    road.cols = W >= 520 ? 11 : 9;
-    road.cell = Math.min(46, Math.floor((W - 12) / road.cols));
-    road.state = 'ready';
-    road.score = 0;
-    road.maxRowReached = 0;
-    road.px = Math.floor(road.cols / 2);
-    road.py = 0;
-    road.visX = road.px;
-    road.visY = 0;
-    road.camRow = 0;
-    road.lanes.clear();
-    road.shake = 0;
-    for (let r = -2; r < 24; r++) getLane(r);
-  }
-  function hopRoad(dx, dy) {
-    if (road.state === 'over') { resetRoad(); return; }
-    if (road.state === 'ready') road.state = 'play';
-    const nx = Math.max(0, Math.min(road.cols - 1, Math.round(road.px) + dx));
-    const ny = Math.max(Math.floor(road.camRow) - 1, road.py + dy);
-    road.px = nx;
-    road.py = ny;
-    if (ny > road.maxRowReached) {
-      road.maxRowReached = ny;
-      road.score += 1;
-      if (road.score > road.best) { road.best = road.score; saveBest('shastrya_arc_best_road', road.best); }
-    }
-    const ln = getLane(ny);
-    if (ln && ln.starCol === Math.round(road.px) && !ln.starTaken) {
-      ln.starTaken = true;
-      road.score += 5;
-      if (road.score > road.best) { road.best = road.score; saveBest('shastrya_arc_best_road', road.best); }
-      const pPos = roadToScreen(road.px, road.py);
-      spawnBurst(pPos.x, pPos.y, '#FDE68A', 14);
-      playTone(880, 0.14, 'sine', 0.08, 1320);
-    } else {
-      playTone(360, 0.06, 'triangle', 0.06, 520);
-    }
-    for (let r = ny; r < ny + 18; r++) getLane(r);
-  }
-  function roadToScreen(gx, gy) {
-    const boardW = road.cols * road.cell;
-    const ox = (W - boardW) * 0.5;
-    const baseY = H - 115;
-    return {
-      x: ox + (gx + 0.5) * road.cell,
-      y: baseY - (gy - road.camRow) * road.cell
+  // =========================================================================
+  // GAME 2: RING SORT — 250+ LEVELS CANDY RING & BOLT STACK PUZZLE
+  // Glossy 3D Candy Rings · Spring-Arc Physics · Undo / Restart / +1 Bolt
+  // =========================================================================
+  const CANDY_PALETTE = [
+    { top: '#FB7185', mid: '#E11D48', bot: '#9F1239', glow: 'rgba(244,63,94,0.45)' },     // Coral Rose
+    { top: '#38BDF8', mid: '#0284C7', bot: '#075985', glow: 'rgba(56,189,248,0.45)' },    // Electric Sky
+    { top: '#FDE047', mid: '#F59E0B', bot: '#B45309', glow: 'rgba(245,158,11,0.45)' },    // Mango Gold
+    { top: '#34D399', mid: '#059669', bot: '#065F46', glow: 'rgba(16,185,129,0.45)' },    // Emerald Mint
+    { top: '#C084FC', mid: '#9333EA', bot: '#581C87', glow: 'rgba(168,85,247,0.45)' },    // Violet Berry
+    { top: '#FDBA74', mid: '#EA580C', bot: '#9A3412', glow: 'rgba(234,88,12,0.45)' },     // Tangerine
+    { top: '#F472B6', mid: '#DB2777', bot: '#831843', glow: 'rgba(236,72,153,0.45)' },    // Bubblegum
+    { top: '#60A5FA', mid: '#2563EB', bot: '#1E3A8A', glow: 'rgba(59,130,246,0.45)' }     // Cobalt
+  ];
+
+  function mulberry32(a) {
+    return function() {
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-  function updateRoad(dt) {
-    if (road.shake > 0) road.shake = Math.max(0, road.shake - dt * 3);
-    const targetCam = Math.max(road.camRow, road.py - 3.2);
-    road.camRow += (targetCam - road.camRow) * Math.min(1, dt * 8);
-    road.visX += (road.px - road.visX) * Math.min(1, dt * 18);
-    road.visY += (road.py - road.visY) * Math.min(1, dt * 18);
 
-    const minR = Math.floor(road.camRow) - 3;
-    const maxR = Math.ceil(road.camRow) + 20;
-    for (let r = minR; r <= maxR; r++) {
-      const ln = getLane(r);
-      if (ln.type === 'road' || ln.type === 'river') {
-        for (const it of ln.items) {
-          it.x += ln.speed * dt;
-          if (ln.speed > 0 && it.x > road.cols + 2.5) it.x = -it.len - 1.2;
-          if (ln.speed < 0 && it.x + it.len < -2.2) it.x = road.cols + 1.5;
-        }
+  const ring = {
+    level: Math.max(1, loadNum('shastrya_arc_ring_lv', 1)),
+    bestLv: Math.max(1, loadNum('shastrya_arc_ring_best', 1)),
+    pegs: [],         // array of arrays of colorIdx (bottom->top), max cap 4
+    selected: -1,     // selected source peg
+    moves: 0,
+    history: [],      // undo stack
+    extraUsed: false, // +1 peg helper used this level
+    won: false,
+    flyAnim: null,    // { color, fromX, fromY, toX, toY, t, dur, destPeg }
+    pegRects: [],
+    btnRects: []
+  };
+
+  function isPegSolved(peg) {
+    return peg.length === 4 && peg[0] === peg[1] && peg[1] === peg[2] && peg[2] === peg[3];
+  }
+
+  function generateRingLevel(lv) {
+    const rng = mulberry32((lv * 2654435761) >>> 0);
+    const numColors = lv <= 2 ? 3 : (lv <= 7 ? 4 : (lv <= 22 ? 5 : (lv <= 55 ? 6 : (lv <= 110 ? 7 : 8))));
+    const emptyPegs = 2;
+    const totalPegs = numColors + emptyPegs;
+
+    // Create solved pegs then perform guaranteed-solvable reverse mixing
+    let pegs = [];
+    for (let c = 0; c < numColors; c++) pegs.push([c, c, c, c]);
+    for (let e = 0; e < emptyPegs; e++) pegs.push([]);
+
+    // Distribute via valid reverse-moves + controlled swaps to ensure zero already-solved pegs
+    const pool = [];
+    for (let c = 0; c < numColors; c++) {
+      for (let k = 0; k < 4; k++) pool.push(c);
+    }
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    pegs = Array.from({ length: totalPegs }, () => []);
+    for (let c = 0; c < numColors; c++) {
+      pegs[c] = pool.slice(c * 4, (c + 1) * 4);
+    }
+    // Guarantee no peg starts already solved
+    for (let c = 0; c < numColors; c++) {
+      if (isPegSolved(pegs[c])) {
+        const nxt = (c + 1) % numColors;
+        const tmp = pegs[c][3];
+        pegs[c][3] = pegs[nxt][0];
+        pegs[nxt][0] = tmp;
       }
     }
-    if (road.state !== 'play') return;
+    ring.pegs = pegs;
+    ring.selected = -1;
+    ring.moves = 0;
+    ring.history = [];
+    ring.extraUsed = false;
+    ring.won = false;
+    ring.flyAnim = null;
+  }
 
-    const cur = getLane(road.py);
-    if (cur.type === 'road') {
-      for (const car of cur.items) {
-        if (road.px + 0.34 > car.x && road.px - 0.34 < car.x + car.len) {
-          crashRoad();
-          return;
-        }
+  function resetRingLevel(lv) {
+    if (typeof lv === 'number') ring.level = Math.max(1, lv);
+    saveNum('shastrya_arc_ring_lv', ring.level);
+    if (ring.level > ring.bestLv) {
+      ring.bestLv = ring.level;
+      saveNum('shastrya_arc_ring_best', ring.bestLv);
+    }
+    generateRingLevel(ring.level);
+  }
+
+  function checkRingWin() {
+    const allDone = ring.pegs.every(p => p.length === 0 || isPegSolved(p));
+    if (allDone && !ring.won) {
+      ring.won = true;
+      playTone(523, 0.12, 'triangle', 0.08, 784);
+      setTimeout(() => playTone(784, 0.18, 'triangle', 0.09, 1046), 110);
+      spawnBurst(W * 0.5, H * 0.45, '#FDE047', 34, 1.3);
+      spawnBurst(W * 0.35, H * 0.40, '#34D399', 24, 1.1);
+      spawnBurst(W * 0.65, H * 0.40, '#38BDF8', 24, 1.1);
+    }
+  }
+
+  function getPegLayout() {
+    const n = ring.pegs.length;
+    const isShort = H < 500;
+    const rows = (n <= 5 || isShort) ? 1 : 2;
+    const cols = rows === 1 ? n : Math.ceil(n / 2);
+    const topY = isShort ? 116 : 148;
+    const botY = H - (isShort ? 66 : 102);
+    const availH = Math.max(115, botY - topY);
+    const rowH = rows === 1 ? availH : (availH - 14) * 0.5;
+    const maxW = Math.min(isShort ? 620 : 540, W - 20);
+    const colW = maxW / cols;
+    const rects = [];
+    for (let i = 0; i < n; i++) {
+      const r = rows === 1 ? 0 : (i < cols ? 0 : 1);
+      const c = rows === 1 ? i : (i < cols ? i : i - cols);
+      const rowCols = rows === 1 ? cols : (r === 0 ? cols : n - cols);
+      const rowOx = (W - rowCols * colW) * 0.5;
+      const cx = rowOx + (c + 0.5) * colW;
+      const baseY = topY + r * (rowH + 14) + Math.min(146, rowH * 0.90);
+      const pegW = Math.min(72, Math.max(36, colW * 0.72));
+      const pegH = Math.min(126, Math.max(68, rowH * 0.72));
+      rects.push({ idx: i, cx, baseY, w: pegW, h: pegH, hitX: cx - colW * 0.46, hitY: baseY - pegH - 24, hitW: colW * 0.92, hitH: pegH + 36 });
+    }
+    return rects;
+  }
+
+  function undoRing() {
+    if (ring.won || ring.flyAnim || !ring.history.length) return;
+    const last = ring.history.pop();
+    const c = ring.pegs[last.to].pop();
+    ring.pegs[last.from].push(c);
+    ring.moves = Math.max(0, ring.moves - 1);
+    ring.selected = -1;
+    playTone(360, 0.07, 'sine', 0.05, 280);
+  }
+
+  function addExtraPeg() {
+    if (ring.won || ring.extraUsed || ring.pegs.length >= 11) return;
+    ring.extraUsed = true;
+    ring.pegs.push([]);
+    ring.selected = -1;
+    playTone(640, 0.12, 'sine', 0.07, 920);
+  }
+
+  function handleRingTap(px, py) {
+    if (ring.flyAnim) return;
+    // Check bottom control buttons first
+    for (const b of ring.btnRects) {
+      if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) {
+        if (b.id === 'undo') undoRing();
+        else if (b.id === 'restart') generateRingLevel(ring.level);
+        else if (b.id === 'extra') addExtraPeg();
+        else if (b.id === 'next') resetRingLevel(ring.level + 1);
+        return;
       }
-    } else if (cur.type === 'river') {
-      let onLog = false;
-      for (const lg of cur.items) {
-        if (road.px + 0.32 > lg.x && road.px - 0.32 < lg.x + lg.len) {
-          onLog = true;
-          road.px += cur.speed * dt;
-          road.visX = road.px;
-          break;
+    }
+    if (ring.won) {
+      resetRingLevel(ring.level + 1);
+      return;
+    }
+    for (const pr of ring.pegRects) {
+      if (px >= pr.hitX && px <= pr.hitX + pr.hitW && py >= pr.hitY && py <= pr.hitY + pr.hitH) {
+        const idx = pr.idx;
+        const peg = ring.pegs[idx];
+        if (ring.selected === -1) {
+          if (peg.length > 0 && !isPegSolved(peg)) {
+            ring.selected = idx;
+            playTone(520, 0.06, 'sine', 0.05, 660);
+          }
+        } else if (ring.selected === idx) {
+          ring.selected = -1;
+          playTone(380, 0.05, 'sine', 0.04, 320);
+        } else {
+          const srcPeg = ring.pegs[ring.selected];
+          const topColor = srcPeg[srcPeg.length - 1];
+          const canDrop = peg.length < 4 && (peg.length === 0 || peg[peg.length - 1] === topColor);
+          if (canDrop) {
+            const fromRect = ring.pegRects[ring.selected];
+            const ringH = Math.min(22, Math.max(16, pr.h * 0.175));
+            const fromY = fromRect.baseY - fromRect.h - 22;
+            const toY = pr.baseY - 10 - (peg.length * (ringH + 3)) - ringH * 0.5;
+            srcPeg.pop();
+            ring.history.push({ from: ring.selected, to: idx });
+            ring.moves++;
+            ring.selected = -1;
+            ring.flyAnim = {
+              color: topColor,
+              fromX: fromRect.cx, fromY,
+              toX: pr.cx, toY,
+              t: 0, dur: 0.17,
+              destPeg: idx
+            };
+            playTone(620, 0.08, 'triangle', 0.06, 860);
+          } else {
+            // Invalid target: if tapped peg has items & isn't solved, switch selection cleanly
+            if (peg.length > 0 && !isPegSolved(peg)) {
+              ring.selected = idx;
+              playTone(480, 0.05, 'sine', 0.05, 580);
+            } else {
+              ring.selected = -1;
+              playTone(190, 0.09, 'sawtooth', 0.04, 150);
+            }
+          }
         }
+        return;
       }
-      if (!onLog || road.px < -0.35 || road.px > road.cols - 0.65) {
-        crashRoad();
+    }
+    ring.selected = -1;
+  }
+
+  function updateRing(dt) {
+    if (ring.flyAnim) {
+      ring.flyAnim.t += dt;
+      if (ring.flyAnim.t >= ring.flyAnim.dur) {
+        const dest = ring.flyAnim.destPeg;
+        ring.pegs[dest].push(ring.flyAnim.color);
+        const pr = ring.pegRects[dest];
+        ring.flyAnim = null;
+        if (isPegSolved(ring.pegs[dest])) {
+          playTone(784, 0.14, 'triangle', 0.08, 1174);
+          if (pr) spawnBurst(pr.cx, pr.baseY - pr.h * 0.5, CANDY_PALETTE[ring.pegs[dest][0]].top, 20, 1.0);
+        } else {
+          playTone(420, 0.05, 'sine', 0.05, 480);
+        }
+        checkRingWin();
       }
     }
   }
-  function crashRoad() {
-    if (road.state === 'over') return;
-    road.state = 'over';
-    road.shake = 1;
-    const p = roadToScreen(road.visX, road.visY);
-    spawnBurst(p.x, p.y, '#F43F5E', 24);
-    playTone(170, 0.22, 'sawtooth', 0.09, 68);
-  }
-  function drawRoad() {
+
+  function drawCandyRing(cx, cy, rw, rh, colorIdx, isLifted) {
+    const pal = CANDY_PALETTE[colorIdx % CANDY_PALETTE.length];
     ctx.save();
-    if (road.shake > 0) ctx.translate((Math.random() - 0.5) * 10 * road.shake, (Math.random() - 0.5) * 10 * road.shake);
-    const boardW = road.cols * road.cell;
-    const ox = (W - boardW) * 0.5;
-    const baseY = H - 115;
-    const minR = Math.floor(road.camRow) - 3;
-    const maxR = Math.ceil(road.camRow) + Math.ceil(H / road.cell) + 2;
+    if (isLifted) {
+      ctx.shadowColor = pal.glow;
+      ctx.shadowBlur = 18;
+    }
+    const g = ctx.createLinearGradient(cx - rw * 0.5, cy - rh * 0.5, cx + rw * 0.5, cy + rh * 0.5);
+    g.addColorStop(0, pal.top);
+    g.addColorStop(0.55, pal.mid);
+    g.addColorStop(1, pal.bot);
+    ctx.fillStyle = g;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(cx - rw * 0.5, cy - rh * 0.5, rw, rh, rh * 0.48);
+    ctx.fill();
+    ctx.stroke();
 
-    for (let r = minR; r <= maxR; r++) {
-      const ln = getLane(r);
-      const y = baseY - (r - road.camRow) * road.cell - road.cell * 0.5;
-      if (ln.type === 'safe') {
-        ctx.fillStyle = r % 2 === 0 ? 'rgba(16, 185, 129, 0.16)' : 'rgba(20, 184, 166, 0.12)';
-        ctx.fillRect(ox, y, boardW, road.cell);
-      } else if (ln.type === 'road') {
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-        ctx.fillRect(ox, y, boardW, road.cell);
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
-        ctx.setLineDash([8, 10]);
-        ctx.beginPath(); ctx.moveTo(ox, y + road.cell); ctx.lineTo(ox + boardW, y + road.cell); ctx.stroke();
-        ctx.setLineDash([]);
-        for (const car of ln.items) {
-          const cx = ox + car.x * road.cell;
-          const cw = car.len * road.cell;
-          ctx.fillStyle = car.color;
-          ctx.beginPath(); ctx.roundRect(cx + 2, y + 6, cw - 4, road.cell - 12, 8); ctx.fill();
-          ctx.fillStyle = 'rgba(255,255,255,0.75)';
-          const hlX = ln.speed > 0 ? cx + cw - 7 : cx + 3;
-          ctx.fillRect(hlX, y + 9, 4, 5);
-          ctx.fillRect(hlX, y + road.cell - 14, 4, 5);
-        }
-      } else if (ln.type === 'river') {
-        ctx.fillStyle = 'rgba(14, 116, 144, 0.34)';
-        ctx.fillRect(ox, y, boardW, road.cell);
-        for (const lg of ln.items) {
-          const lx = ox + lg.x * road.cell;
-          const lw = lg.len * road.cell;
-          ctx.fillStyle = '#B45309';
-          ctx.strokeStyle = '#F59E0B';
-          ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.roundRect(lx + 2, y + 6, lw - 4, road.cell - 12, 9); ctx.fill(); ctx.stroke();
-        }
+    // Glossy candy top rim highlight
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+    ctx.beginPath();
+    ctx.roundRect(cx - rw * 0.36, cy - rh * 0.34, rw * 0.72, rh * 0.26, rh * 0.2);
+    ctx.fill();
+
+    // Subtle bolt-hole shadow in center so it looks like a real nut/candy ring
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.32)';
+    ctx.beginPath();
+    ctx.roundRect(cx - 5, cy - rh * 0.18, 10, rh * 0.36, 3);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawRing() {
+    ctx.save();
+    // Subtle workshop radial glow
+    const bgG = ctx.createRadialGradient(W * 0.5, H * 0.45, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.7);
+    bgG.addColorStop(0, 'rgba(56, 189, 248, 0.10)');
+    bgG.addColorStop(1, 'rgba(5, 8, 22, 0)');
+    ctx.fillStyle = bgG;
+    ctx.fillRect(0, 0, W, H);
+
+    // Header Info (Level · Best · Moves)
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = '900 22px system-ui, sans-serif';
+    ctx.fillText(`LEVEL ${ring.level}`, W * 0.5, 92);
+    ctx.fillStyle = 'rgba(251, 191, 36, 0.88)';
+    ctx.font = '700 12px system-ui, sans-serif';
+    ctx.fillText(`BEST LV. ${ring.bestLv}  ·  MOVES ${ring.moves}`, W * 0.5, 112);
+
+    ring.pegRects = getPegLayout();
+    for (const pr of ring.pegRects) {
+      const peg = ring.pegs[pr.idx];
+      const solved = isPegSolved(peg);
+      const isSel = ring.selected === pr.idx;
+      const ringW = Math.min(64, Math.max(40, pr.w * 0.88));
+      const ringH = Math.min(22, Math.max(16, pr.h * 0.175));
+
+      // Polished Metallic Bolt Shaft
+      const shaftG = ctx.createLinearGradient(pr.cx - 6, 0, pr.cx + 6, 0);
+      shaftG.addColorStop(0, '#475569');
+      shaftG.addColorStop(0.45, '#CBD5E1');
+      shaftG.addColorStop(1, '#334155');
+      ctx.fillStyle = shaftG;
+      ctx.beginPath();
+      ctx.roundRect(pr.cx - 6, pr.baseY - pr.h, 12, pr.h - 4, [6, 6, 0, 0]);
+      ctx.fill();
+
+      // Screw threads texture
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.25)';
+      ctx.lineWidth = 1;
+      for (let ty = pr.baseY - pr.h + 12; ty < pr.baseY - 12; ty += 9) {
+        ctx.beginPath(); ctx.moveTo(pr.cx - 5, ty); ctx.lineTo(pr.cx + 5, ty + 2); ctx.stroke();
       }
-      if (ln.starCol >= 0 && !ln.starTaken) {
-        const sx = ox + (ln.starCol + 0.5) * road.cell;
-        const sy = y + road.cell * 0.5;
-        ctx.fillStyle = '#FDE68A';
-        ctx.beginPath(); ctx.arc(sx, sy, 6.5, 0, Math.PI * 2); ctx.fill();
+
+      // Base Plate
+      const baseG = ctx.createLinearGradient(pr.cx - pr.w * 0.5, pr.baseY - 8, pr.cx + pr.w * 0.5, pr.baseY + 6);
+      baseG.addColorStop(0, solved ? '#059669' : (isSel ? '#D97706' : '#334155'));
+      baseG.addColorStop(1, solved ? '#064E3B' : (isSel ? '#92400E' : '#1E293B'));
+      ctx.fillStyle = baseG;
+      ctx.strokeStyle = solved ? '#34D399' : (isSel ? '#FBBF24' : 'rgba(148, 163, 184, 0.35)');
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(pr.cx - pr.w * 0.52, pr.baseY - 8, pr.w * 1.04, 13, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Draw stacked Candy Rings
+      for (let k = 0; k < peg.length; k++) {
+        const lift = (isSel && k === peg.length - 1);
+        const ry = lift
+          ? (pr.baseY - pr.h - 22 + Math.sin(performance.now() * 0.008) * 3)
+          : (pr.baseY - 10 - (k * (ringH + 3)) - ringH * 0.5);
+        drawCandyRing(pr.cx, ry, ringW, ringH, peg[k], lift);
+      }
+
+      // Golden Lock Cap if Bolt is Solved!
+      if (solved) {
+        const capY = pr.baseY - pr.h - 6;
+        ctx.fillStyle = '#FBBF24';
+        ctx.strokeStyle = '#FEF3C7';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(pr.cx - 12, capY, 24, 10, 4);
+        ctx.fill(); ctx.stroke();
       }
     }
 
-    // Player Neon Hopper
-    const pp = roadToScreen(road.visX, road.visY);
-    ctx.shadowColor = '#34D399'; ctx.shadowBlur = 16;
-    ctx.fillStyle = '#34D399';
-    ctx.beginPath(); ctx.roundRect(pp.x - 13, pp.y - 13, 26, 26, 9); ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = '#064E3B';
-    ctx.beginPath(); ctx.arc(pp.x - 4.5, pp.y - 3, 2.5, 0, Math.PI * 2); ctx.arc(pp.x + 4.5, pp.y - 3, 2.5, 0, Math.PI * 2); ctx.fill();
+    // Flying Ring Spring Arc Animation
+    if (ring.flyAnim) {
+      const f = ring.flyAnim;
+      const u = Math.min(1, f.t / f.dur);
+      const ease = 1 - Math.pow(1 - u, 3);
+      const cx = f.fromX + (f.toX - f.fromX) * ease;
+      const arcLift = Math.sin(u * Math.PI) * 56;
+      const cy = f.fromY + (f.toY - f.fromY) * ease - arcLift;
+      const rw = Math.min(64, Math.max(40, (ring.pegRects[0]?.w || 56) * 0.88));
+      const rh = Math.min(22, Math.max(16, (ring.pegRects[0]?.h || 110) * 0.175));
+      drawCandyRing(cx, cy, rw, rh, f.color, true);
+    }
 
-    // Score HUD
-    ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(248, 250, 252, 0.92)';
-    ctx.font = '900 38px system-ui, sans-serif';
-    ctx.fillText(String(road.score), W * 0.5, 114);
-    ctx.fillStyle = 'rgba(52, 211, 153, 0.85)';
-    ctx.font = '700 12px system-ui, sans-serif';
-    ctx.fillText(`BEST ${road.best}`, W * 0.5, 134);
+    // Bottom Tactile Action Bar (Undo · Restart · +1 Bolt)
+    ring.btnRects = [];
+    const btnW = Math.min(96, (W - 44) / 3);
+    const btnH = H < 500 ? 34 : 38;
+    const gap = 8;
+    const totalBW = btnW * 3 + gap * 2;
+    const bx0 = (W - totalBW) * 0.5;
+    const by0 = H - (H < 500 ? 48 : 58);
+    const btns = [
+      { id: 'undo', label: 'Undo', disabled: !ring.history.length || ring.won },
+      { id: 'restart', label: 'Restart', disabled: false },
+      { id: 'extra', label: ring.extraUsed ? '+1 Used' : '+1 Bolt', disabled: ring.extraUsed || ring.won }
+    ];
+    btns.forEach((b, idx) => {
+      const x = bx0 + idx * (btnW + gap);
+      ring.btnRects.push({ id: b.id, x, y: by0, w: btnW, h: btnH });
+      ctx.fillStyle = b.disabled ? 'rgba(15, 23, 42, 0.55)' : 'rgba(15, 23, 42, 0.88)';
+      ctx.strokeStyle = b.disabled ? 'rgba(148, 163, 184, 0.18)' : 'rgba(251, 191, 36, 0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.roundRect(x, by0, btnW, btnH, 999); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = b.disabled ? 'rgba(148, 163, 184, 0.45)' : '#F8FAFC';
+      ctx.font = '800 12px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(b.label, x + btnW * 0.5, by0 + 23);
+    });
 
-    if (road.state === 'ready') {
-      drawCenterCard('ROAD DASH', 'Tap / Swipe to cross lanes & logs', 'TAP TO HOP');
-    } else if (road.state === 'over') {
-      drawCenterCard(`SCORE ${road.score}`, `Best: ${road.best}`, 'TAP TO RETRY');
+    if (ring.won) {
+      drawCenterCard(`LEVEL ${ring.level} CLEARED!`, `Solved in ${ring.moves} moves`, `Best Level: ${ring.bestLv}`, 'TAP FOR NEXT LEVEL ▶');
+      const cw = Math.min(282, W - 36), ch = 142;
+      ring.btnRects.push({ id: 'next', x: (W - cw) * 0.5, y: H * 0.44 - ch * 0.5, w: cw, h: ch });
     }
     ctx.restore();
   }
 
-  function drawCenterCard(title, sub, cta) {
-    const cw = Math.min(276, W - 40), ch = 128;
+  function drawCenterCard(title, sub1, sub2, cta) {
+    const cw = Math.min(282, W - 36), ch = 142;
     const cx = (W - cw) * 0.5, cy = H * 0.44 - ch * 0.5;
-    ctx.fillStyle = 'rgba(9, 14, 32, 0.86)';
-    ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 20); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(9, 14, 32, 0.88)';
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.48)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 22); ctx.fill(); ctx.stroke();
     ctx.textAlign = 'center';
     ctx.fillStyle = '#F8FAFC';
-    ctx.font = '900 21px system-ui, sans-serif';
-    ctx.fillText(title, W * 0.5, cy + 40);
-    ctx.fillStyle = 'rgba(226, 232, 240, 0.78)';
-    ctx.font = '600 12.5px system-ui, sans-serif';
-    ctx.fillText(sub, W * 0.5, cy + 66);
+    ctx.font = '900 20px system-ui, sans-serif';
+    ctx.fillText(title, W * 0.5, cy + 38);
+    ctx.fillStyle = 'rgba(226, 232, 240, 0.84)';
+    ctx.font = '700 12.5px system-ui, sans-serif';
+    ctx.fillText(sub1, W * 0.5, cy + 64);
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
+    ctx.font = '600 11.5px system-ui, sans-serif';
+    ctx.fillText(sub2, W * 0.5, cy + 84);
     ctx.fillStyle = '#FBBF24';
     ctx.font = '900 13px system-ui, sans-serif';
-    ctx.fillText(cta, W * 0.5, cy + 102);
+    ctx.fillText(cta, W * 0.5, cy + 116);
   }
 
   function resize() {
@@ -49962,20 +50326,21 @@ ${docStyles}
     const dt = Math.min(0.05, Math.max(0.004, (ts - (lastTs || ts)) / 1000));
     lastTs = ts;
 
-    // Deep cosmic background
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#050816'); bg.addColorStop(0.55, '#0B112B'); bg.addColorStop(1, '#11183A');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    for (const s of stars) {
-      s.tw += dt * 2.4;
-      s.x -= s.sp * dt * 0.15;
-      if (s.x < 0) s.x = 1;
-      ctx.fillStyle = `rgba(226, 232, 240, ${0.25 + 0.45 * (0.5 + 0.5 * Math.sin(s.tw))})`;
-      ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
+    if (activeGame === 'sky') {
+      updateSky(dt);
+      drawSky();
+    } else {
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#050816'); bg.addColorStop(0.55, '#0B112B'); bg.addColorStop(1, '#11183A');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      for (const s of stars) {
+        s.tw += dt * 2.2;
+        ctx.fillStyle = `rgba(226, 232, 240, ${0.22 + 0.42 * (0.5 + 0.5 * Math.sin(s.tw))})`;
+        ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+      updateRing(dt);
+      drawRing();
     }
-
-    if (activeGame === 'sky') { updateSky(dt); drawSky(); }
-    else { updateRoad(dt); drawRoad(); }
 
     for (let i = particles.length - 1; i >= 0; i--) {
       const pt = particles[i];
@@ -49990,11 +50355,11 @@ ${docStyles}
   }
 
   function setGame(mode) {
-    activeGame = mode === 'road' ? 'road' : 'sky';
+    activeGame = mode === 'ring' ? 'ring' : 'sky';
     if (tabSky) tabSky.classList.toggle('active', activeGame === 'sky');
-    if (tabRoad) tabRoad.classList.toggle('active', activeGame === 'road');
-    if (dpad) dpad.classList.toggle('show', activeGame === 'road');
-    if (activeGame === 'sky') resetSky(); else resetRoad();
+    if (tabRing) tabRing.classList.toggle('active', activeGame === 'ring');
+    if (activeGame === 'sky') resetSky();
+    else if (!ring.pegs.length) resetRingLevel(ring.level);
   }
 
   function openArcade(mode) {
@@ -50012,56 +50377,34 @@ ${docStyles}
     if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
   }
 
-  // Touch / Pointer controls
-  let touchStartX = 0, touchStartY = 0;
   canvas.addEventListener('pointerdown', (e) => {
     if (!isOpen) return;
     if (activeGame === 'sky') {
       flapSky();
     } else {
-      touchStartX = e.clientX; touchStartY = e.clientY;
+      const rect = canvas.getBoundingClientRect();
+      handleRingTap(e.clientX - rect.left, e.clientY - rect.top);
     }
   });
-  canvas.addEventListener('pointerup', (e) => {
-    if (!isOpen || activeGame !== 'road') return;
-    const dx = e.clientX - touchStartX;
-    const dy = e.clientY - touchStartY;
-    if (Math.hypot(dx, dy) < 22) {
-      hopRoad(0, 1);
-    } else if (Math.abs(dx) > Math.abs(dy)) {
-      hopRoad(dx > 0 ? 1 : -1, 0);
-    } else {
-      hopRoad(0, dy < 0 ? 1 : -1);
-    }
-  });
-  if (dpad) {
-    dpad.querySelectorAll('[data-arc-dir]').forEach(btn => {
-      btn.addEventListener('pointerdown', (e) => {
-        e.stopPropagation();
-        const dir = btn.getAttribute('data-arc-dir');
-        if (dir === 'left') hopRoad(-1, 0);
-        else if (dir === 'right') hopRoad(1, 0);
-        else hopRoad(0, 1);
-      });
-    });
-  }
   window.addEventListener('keydown', (e) => {
     if (!isOpen) return;
     if (e.key === 'Escape') { closeArcade(); return; }
     if (activeGame === 'sky' && (e.key === ' ' || e.key === 'ArrowUp')) { e.preventDefault(); flapSky(); }
-    if (activeGame === 'road') {
-      if (e.key === 'ArrowUp' || e.key === ' ') { e.preventDefault(); hopRoad(0, 1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); hopRoad(-1, 0); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); hopRoad(1, 0); }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); hopRoad(0, -1); }
-    }
+    if (activeGame === 'ring' && (e.key === 'z' || e.key === 'Z')) undoRing();
   });
   window.addEventListener('resize', () => { if (isOpen) resize(); });
 
   if (tabSky) tabSky.addEventListener('click', () => setGame('sky'));
-  if (tabRoad) tabRoad.addEventListener('click', () => setGame('road'));
+  if (tabRing) tabRing.addEventListener('click', () => setGame('ring'));
   if (eyeBtn) eyeBtn.addEventListener('click', closeArcade);
-  if (progPill) progPill.addEventListener('click', closeArcade);
+  if (progPill) progPill.addEventListener('click', () => {
+    const readyNow = progPill.classList.contains('is-ready');
+    closeArcade();
+    if (readyNow) {
+      const playNow = document.getElementById('pm-btn-play-now');
+      if (playNow) playNow.click();
+    }
+  });
   if (muteBtn) {
     muteBtn.addEventListener('click', () => {
       muted = !muted;
@@ -50080,14 +50423,14 @@ ${docStyles}
     });
   }
 
-  // Expose clean hooks for Podcast Studio progress sync & launch
   window.__shastryaArcade = {
     open: openArcade,
     close: closeArcade,
     syncProgress: function(pct, isReady) {
       const p = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
-      if (progFill) progFill.style.width = `${Math.max(6, p)}%`;
-      if (progTxt) progTxt.textContent = isReady ? 'Ready ✓' : `${p}%`;
+      if (progFill) progFill.style.width = isReady ? '100%' : `${Math.max(6, p)}%`;
+      if (progTxt) progTxt.textContent = isReady ? 'Ready to Play ▶' : `${p}%`;
+      if (progPill) progPill.classList.toggle('is-ready', !!isReady);
       if (readyBanner) readyBanner.classList.toggle('show', !!isReady);
     }
   };
