@@ -32928,8 +32928,24 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('btn-cs-wipe-confirm')?.addEventListener('click', handleGuestDeviceWipe);
 
+  const __IS_IOS_OR_STANDALONE_PWA = (() => {
+    try {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isStandalone = (window.navigator && window.navigator.standalone === true) ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      return !!(isIOS || isStandalone);
+    } catch (_) { return false; }
+  })();
+
   let __lastAutoPullAt = 0;
   function triggerThrottledCloudPull() {
+    // iPadOS/iOS Standalone PWA Jetsam OOM Shield:
+    // Never auto-pull multi-MB JSON packs into RAM on boot or tab resume on iOS/Standalone PWA
+    // (causes Apple WebKit Jetsam watchdog crash back to Home Screen).
+    // Lightweight ~50 KB Progress/Journey/Streak sync (runCloudSyncNow) remains 100% automatic;
+    // users can still tap "Sync Packs" manually anytime to pull new JSON packs.
+    if (__IS_IOS_OR_STANDALONE_PWA) return;
     const now = Date.now();
     if (now - __lastAutoPullAt < 8000) return;
     const cfg = (typeof getCloudSyncConfig === 'function') ? getCloudSyncConfig() : {};
@@ -32939,13 +32955,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Silent background pack delta sync on startup when connected & online
-  setTimeout(triggerThrottledCloudPull, 2200);
-
-  // Auto-pull new Vaults & JSON Packs when switching back to Tablet / 2nd device tab
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) triggerThrottledCloudPull();
-  });
+  // Silent background pack delta sync on startup (Desktop/Android browser only; iOS/PWA protected by Jetsam Shield)
+  if (!__IS_IOS_OR_STANDALONE_PWA) {
+    setTimeout(triggerThrottledCloudPull, 2200);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) triggerThrottledCloudPull();
+    });
+  }
 
   // Note: Opening Study Vault Manager intentionally does NOT trigger a background pull so Create/Switch/Upload never races.
 });
@@ -62367,27 +62383,42 @@ ${docStyles}
     background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(15, 23, 42, 0.92));
     color: #fef08a;
   }
-  /* iPadOS / iOS Touch GPU Metal VRAM Saver: cap full-screen backdrop-filter blur radius without losing glassy aesthetic */
-  @media (hover: none) and (pointer: coarse) {
-    #smj-learn-overlay.open,
-    #smj-cyclone-modal.open,
-    #smj-popover-backdrop.open,
-    #smj-streak-backdrop.open,
-    #smj-safari-launch-curtain.open,
-    .titan-drawer-backdrop.open {
-      backdrop-filter: blur(8px) !important;
-      -webkit-backdrop-filter: blur(8px) !important;
-    }
-    .smj-node-halo {
-      filter: none !important;
-      -webkit-filter: none !important;
-    }
+  /* iPadOS / iOS Standalone PWA Jetsam V2 GPU Metal VRAM Shield:
+     Eliminate all 69 offscreen backdrop-filter Gaussian blur backing stores on iOS/Standalone PWA
+     while preserving crisp translucent dark glass styling. */
+  body.titan-ios-jetsam-shield *,
+  body.titan-ios-jetsam-shield *::before,
+  body.titan-ios-jetsam-shield *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  body.titan-ios-jetsam-shield #smj-learn-overlay.open,
+  body.titan-ios-jetsam-shield #smj-cyclone-modal.open,
+  body.titan-ios-jetsam-shield #smj-popover-backdrop.open,
+  body.titan-ios-jetsam-shield #smj-streak-backdrop.open,
+  body.titan-ios-jetsam-shield #smj-safari-launch-curtain.open,
+  body.titan-ios-jetsam-shield .titan-drawer-backdrop.open {
+    background-color: rgba(8, 12, 24, 0.90) !important;
+  }
+  body.titan-ios-jetsam-shield .smj-node-halo {
+    filter: none !important;
+    -webkit-filter: none !important;
   }
 </style>
 <script id="titan-ipados-jetsam-shield-js">
 (function initTitanIpadJetsamShield() {
   if (window.__titanJetsamShieldInstalled) return;
   window.__titanJetsamShieldInstalled = true;
+
+  try {
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isStandalone = (window.navigator && window.navigator.standalone === true) ||
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    if (isIOS || isStandalone) {
+      document.body.classList.add('titan-ios-jetsam-shield');
+    }
+  } catch (_) {}
 
   function releaseInactiveCanvases() {
     const checks = [
@@ -62428,6 +62459,8 @@ ${docStyles}
     }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
+  // Release splash/hidden Retina canvas buffers shortly after boot to keep iOS/iPadOS VRAM flat
+  setTimeout(releaseInactiveCanvases, 3800);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) releaseInactiveCanvases();
   });
