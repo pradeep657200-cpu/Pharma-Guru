@@ -28557,9 +28557,28 @@ function renderBatchNavAndBanner() {
 
   strip.classList.add('has-prev');
   let html = '';
-  for (let i = 0; i < appState.currentBatchIndex; i++) {
-    const isSel = viewingPrevBatchIdx === i;
-    html += `<button type="button" class="bnav-pill is-done ${isSel ? 'is-viewing' : ''}" data-bnav="${i}">✅ L${i + 1}</button>`;
+  const totalPrev = appState.currentBatchIndex;
+  const prevIndices = [];
+  if (totalPrev <= 18) {
+    for (let i = 0; i < totalPrev; i++) prevIndices.push(i);
+  } else {
+    prevIndices.push(0);
+    const tailStart = Math.max(1, totalPrev - 14);
+    if (typeof viewingPrevBatchIdx === 'number' && viewingPrevBatchIdx > 0 && viewingPrevBatchIdx < tailStart) {
+      prevIndices.push('ELLIPSIS');
+      prevIndices.push(viewingPrevBatchIdx);
+    }
+    prevIndices.push('ELLIPSIS');
+    for (let i = tailStart; i < totalPrev; i++) prevIndices.push(i);
+  }
+  for (let k = 0; k < prevIndices.length; k++) {
+    const idx = prevIndices[k];
+    if (idx === 'ELLIPSIS') {
+      html += `<span class="bnav-pill is-ellipsis" aria-hidden="true" style="opacity:0.55;pointer-events:none;padding:4px 6px;">···</span>`;
+      continue;
+    }
+    const isSel = viewingPrevBatchIdx === idx;
+    html += `<button type="button" class="bnav-pill is-done ${isSel ? 'is-viewing' : ''}" data-bnav="${idx}">✅ L${idx + 1}</button>`;
   }
   const activeIdx = appState.currentBatchIndex;
   html += `<button type="button" class="bnav-pill is-active-frontier ${viewingPrevBatchIdx === null ? 'is-viewing' : ''}" data-bnav="active">🎯 L${activeIdx + 1} (Active)</button>`;
@@ -49096,49 +49115,49 @@ ${closingNote}
     if (msg === 'NO_API_KEY' || /api[_\s-]*key|unauthenticated|401|403/i.test(low)) {
       return {
         code: 'NO_API_KEY',
-        badge: '🔑 API Key Required',
-        title: 'Gemini API Key नहीं मिली या अमान्य है',
-        hint: '⚙️ Settings में अपनी valid Gemini API Key सेव करें और फिर तुरंत Retry दबाएँ।',
-        short: 'API Key Missing',
+        badge: 'Setup Required',
+        title: 'Access key needed',
+        hint: 'Add your key in Settings to continue.',
+        short: 'Setup Needed',
         showSettings: true
       };
     }
     if (/429|rate|quota|resource_exhausted|too many|overloaded|503|limit/i.test(low)) {
       return {
         code: 'RATE_LIMIT',
-        badge: '⏳ API Rate Limit (429)',
-        title: 'Gemini API पर अभी ज़्यादा लोड / Rate Limit है',
-        hint: '15–30 सेकंड रुककर Retry दबाएँ — आपके बाकी सभी तैयार यूनिट्स 100% सुरक्षित हैं।',
-        short: 'Rate Limit · Retry',
+        badge: 'Server Busy',
+        title: 'High demand right now',
+        hint: 'Please wait a few seconds and try again.',
+        short: 'Busy · Retry',
         showSettings: false
       };
     }
     if (/failed to fetch|network|timeout|abort|offline|load failed/i.test(low)) {
       return {
         code: 'NETWORK',
-        badge: '🌐 Network Interrupted',
-        title: 'इंटरनेट या API कनेक्शन बीच में टूट गया',
-        hint: 'कनेक्शन चेक करें और नीचे 1-टैप Retry दबाकर इस यूनिट को पूरा करें।',
-        short: 'Network Error',
+        badge: 'Offline',
+        title: 'Connection interrupted',
+        hint: 'Check your internet and try again.',
+        short: 'Offline',
         showSettings: false
       };
     }
     if (/empty_notes|json|unexpected|parse/i.test(low)) {
       return {
         code: 'PARSE',
-        badge: '⚡ Response Interrupted',
-        title: 'पिछले प्रयास में AI का जवाब अधूरा रह गया था',
-        hint: 'Retry दबाते ही यह यूनिट फिर से साफ-सुथरे फॉर्मेट में बन जाएगी।',
-        short: 'Incomplete Output',
+        badge: 'Paused',
+        title: 'Could not finish this unit',
+        hint: 'Tap Retry to continue.',
+        short: 'Retry',
         showSettings: false
       };
     }
     return {
       code: 'API_ERR',
-      badge: '⚠️ Generation Interrupted',
-      title: msg.slice(0, 96),
-      hint: 'नीचे Retry बटन दबाएँ — यूनिट तुरंत दोबारा जनरेट होगी।',
-      short: 'Failed · Retry',
+      badge: 'Paused',
+      title: 'Could not prepare this unit',
+      hint: 'Please try again in a moment.',
+      short: 'Retry',
       showSettings: false
     };
   }
@@ -49755,19 +49774,16 @@ ${closingNote}
       if (isLiveThisUnit) {
         const batchCount = _acadLiveGen.targetUnitNos.length;
         const unitLabel = Number(_acadLiveGen.activeUnitNo) === Number(curUnitNo)
-          ? `⚡ Generating Unit ${curUnitNo}${batchCount > 1 ? ` (${batchCount} Units Queue)` : ''}…`
-          : `⏳ Unit ${curUnitNo} Queued · Currently Building Unit ${_acadLiveGen.activeUnitNo}…`;
+          ? `Preparing Unit ${curUnitNo}${batchCount > 1 ? ` (${batchCount} queued)` : ''}…`
+          : `Queued · Preparing Unit ${_acadLiveGen.activeUnitNo}…`;
         return `<div class="acad-retry-unit-card is-generating" id="acad-retry-unit-card">
           <div class="acad-retry-head">
             <span class="acad-retry-status-pill is-live"><span class="acad-retry-spinner" aria-hidden="true"></span> ${esc(unitLabel)}</span>
             <span id="acad-retry-live-timer" style="font-size:0.75rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;">${timerTxt}</span>
           </div>
-          <div class="acad-retry-title">Unit ${curUnitNo}: ${esc(sanitizeAcademicIndic(curUnit.title || ''))}</div>
-          <div class="acad-retry-sub">3-Stage Academic Engine चालू है — तैयार होते ही नोट्स और सभी MCQs अपने-आप यहाँ खुल जाएँगे।</div>
-          ${stagesHtml}
-          <div class="acad-retry-live-wrap">
+          <div class="acad-retry-live-wrap" style="margin-top:10px;">
             <div class="acad-retry-live-meta">
-              <span id="acad-retry-live-label">${esc(_acadLiveGen.label || `Unit ${curUnitNo} · 🔍 Stage 1/3: Curating High-Yield Exam Questions...`)}</span>
+              <span id="acad-retry-live-label">${esc(_acadLiveGen.label || `Preparing Unit ${curUnitNo}…`)}</span>
               <span id="acad-retry-live-pct">${livePct}%</span>
             </div>
             <div class="acad-retry-live-track"><div class="acad-retry-live-fill" id="acad-retry-live-fill" style="width:${livePct}%;"></div></div>
@@ -49777,28 +49793,26 @@ ${closingNote}
 
       const statusPill = diag
         ? `<span class="acad-retry-status-pill is-error">${esc(diag.badge)}</span>`
-        : `<span class="acad-retry-status-pill">⚡ Ready to Generate</span>`;
-      const diagHtml = diag
-        ? `<div class="acad-retry-diag-box"><div class="acad-retry-diag-title">${esc(diag.title)}</div><div>${esc(diag.hint)}</div></div>`
-        : '';
+        : `<span class="acad-retry-status-pill">Not Prepared</span>`;
+      const calmMsg = diag
+        ? `${esc(diag.title)} — ${esc(diag.hint)}`
+        : `Tap below to prepare notes and practice questions for Unit ${curUnitNo}.`;
+      const primaryCta = diag ? `Retry Unit ${curUnitNo}` : `Prepare Unit ${curUnitNo}`;
       const retryAllBtnHtml = pendingUnitIndices.length > 1
-        ? `<button type="button" class="acad-retry-all-btn" id="acad-retry-all-units-btn" ${acadBusy ? 'disabled' : ''}>🚀 Retry All Pending (${pendingUnitIndices.length} Units)</button>`
+        ? `<button type="button" class="acad-retry-all-btn" id="acad-retry-all-units-btn" ${acadBusy ? 'disabled' : ''}>Prepare All (${pendingUnitIndices.length})</button>`
         : '';
       const settingsBtnHtml = (diag && diag.showSettings)
-        ? `<button type="button" class="acad-retry-settings-btn" id="acad-retry-open-settings-btn">⚙️ Open API Settings</button>`
+        ? `<button type="button" class="acad-retry-settings-btn" id="acad-retry-open-settings-btn">Open Settings</button>`
         : '';
 
       return `<div class="acad-retry-unit-card" id="acad-retry-unit-card">
         <div class="acad-retry-head">
           ${statusPill}
-          <span style="font-size:0.73rem;font-weight:700;color:var(--muted);">${pendingUnitIndices.length} Pending Unit${pendingUnitIndices.length === 1 ? '' : 's'}</span>
+          <span style="font-size:0.73rem;font-weight:700;color:var(--muted);">${pendingUnitIndices.length} left</span>
         </div>
-        <div class="acad-retry-title">Unit ${curUnitNo}: ${esc(sanitizeAcademicIndic(curUnit.title || ''))}</div>
-        <div class="acad-retry-sub">यह यूनिट अभी तैयार नहीं हुई है — नीचे टैप करते ही Exam Questions, Topper Answers और Exhaustive MCQs लाइव जनरेट होंगे।</div>
-        ${diagHtml}
-        ${stagesHtml}
+        <div class="acad-retry-sub" style="margin:10px 0 14px;">${calmMsg}</div>
         <div class="acad-retry-actions">
-          <button type="button" class="acad-retry-unit-btn" id="acad-retry-single-unit-btn" ${acadBusy ? 'disabled' : ''}>⚡ Generate Unit ${curUnitNo} Now</button>
+          <button type="button" class="acad-retry-unit-btn" id="acad-retry-single-unit-btn" ${acadBusy ? 'disabled' : ''}>${primaryCta}</button>
           ${retryAllBtnHtml}
           ${settingsBtnHtml}
         </div>
@@ -50909,8 +50923,8 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
       } catch (_) {}
       renderActiveBook();
       if (typeof showToast === 'function') {
-        if (msg === 'NO_API_KEY') showToast('🔑 पहले Settings (⚙️) में Gemini API Key डालें और फिर Retry दबाएँ!');
-        else if (/429|quota|rate|503|overloaded/i.test(msg)) showToast('⏳ API Rate Limit — 15–30 सेकंड रुककर फिर से Retry दबाएँ!');
+        if (msg === 'NO_API_KEY') showToast('Please add your access key in Settings first.');
+        else if (/429|quota|rate|503|overloaded/i.test(msg)) showToast('Server busy — please retry in a few seconds.');
         else showToast(`⚠️ Generation interrupted (${msg.slice(0, 48) || 'Network/JSON'}) — नीचे कारण देखें और Retry दबाएँ!`);
       }
     } finally {
@@ -51001,7 +51015,7 @@ STRICT RULES:
       setProg(false);
       if (typeof showToast === 'function') {
         const msg = String(err && err.message || '');
-        showToast(msg === 'NO_API_KEY' ? '🔑 पहले Settings में Gemini API Key डालो!' : `⚠️ MCQ Extraction retry needed (${msg.slice(0, 40)})`);
+        showToast(msg === 'NO_API_KEY' ? 'Please add your access key in Settings first.' : 'Could not finish practice questions — please retry.');
       }
     } finally {
       acadBusy = false;
@@ -52833,6 +52847,10 @@ ${docStyles}
     clearTimeout(goneTimer);
     goneTimer = setTimeout(() => {
       overlay.classList.add('is-gone');
+      try {
+        const ic = document.getElementById('shastrya-intro-canvas');
+        if (ic) { ic.width = 0; ic.height = 0; }
+      } catch (_) {}
     }, 640);
   }
 
@@ -58818,8 +58836,43 @@ ${docStyles}
 
   const LANDMARK_SVGS = [];
 
+  /* ---- iPadOS Zero-Crash Windowed Journey Map State ---- */
+  const SMJ_WINDOW_THRESHOLD = 36;
+  const SMJ_WINDOW_SIZE = 30;
+  let smjWindowPackKey = '';
+  let smjWindowStart = 1;
+  let smjWindowEnd = SMJ_WINDOW_SIZE;
+  let _lastSmjViewportW = 0;
+
+  function computeSmjWindowBounds(totalLevels, focusLevel, preserveCurrent) {
+    if (totalLevels <= SMJ_WINDOW_THRESHOLD) {
+      return { start: 1, end: totalLevels, windowed: false };
+    }
+    const focus = Math.max(1, Math.min(totalLevels, focusLevel || 1));
+    if (preserveCurrent && smjWindowStart >= 1 && smjWindowEnd >= smjWindowStart && smjWindowEnd <= totalLevels) {
+      return { start: smjWindowStart, end: smjWindowEnd, windowed: true };
+    }
+    let start = Math.max(1, focus - 10);
+    let end = Math.min(totalLevels, start + SMJ_WINDOW_SIZE - 1);
+    if (end === totalLevels) {
+      start = Math.max(1, totalLevels - SMJ_WINDOW_SIZE + 1);
+    }
+    return { start, end, windowed: true };
+  }
+
+  function shiftSmjWindowToLevel(targetLv, totalLevels) {
+    if (totalLevels <= SMJ_WINDOW_THRESHOLD) {
+      smjWindowStart = 1;
+      smjWindowEnd = totalLevels;
+      return;
+    }
+    const b = computeSmjWindowBounds(totalLevels, targetLv, false);
+    smjWindowStart = b.start;
+    smjWindowEnd = b.end;
+  }
+
   /* ---- Render Winding Journey Map ---- */
-  function renderJourneyMap() {
+  function renderJourneyMap(forceFocusLevel) {
     const plan = buildJourneyPlan();
     const prog = getPackProgress();
     const titleEl = document.getElementById('smj-pack-title');
@@ -58856,9 +58909,45 @@ ${docStyles}
 
     const isNarrow = window.innerWidth < 460;
     const shiftScale = window.innerWidth >= 768 ? 1.42 : (isNarrow ? 0.58 : 1);
+    _lastSmjViewportW = window.innerWidth;
+
+    /* iPadOS Jetsam Shield: Window giant packs (179–386+ levels) to ~30 nodes so #smj-path-svg stays <4,500px tall */
+    const packKey = `${packName}::${totalLevels}`;
+    const explicitFocus = Number(forceFocusLevel || pendingUnlockAnimLevel || 0);
+    if (smjWindowPackKey !== packKey) {
+      smjWindowPackKey = packKey;
+      const wb = computeSmjWindowBounds(totalLevels, explicitFocus || unlockedMax, false);
+      smjWindowStart = wb.start;
+      smjWindowEnd = wb.end;
+    } else if (explicitFocus > 0 && (explicitFocus < smjWindowStart || explicitFocus > smjWindowEnd)) {
+      shiftSmjWindowToLevel(explicitFocus, totalLevels);
+    } else {
+      const wb = computeSmjWindowBounds(totalLevels, unlockedMax, true);
+      smjWindowStart = wb.start;
+      smjWindowEnd = wb.end;
+    }
+    const isWindowed = totalLevels > SMJ_WINDOW_THRESHOLD;
+    const winStart = isWindowed ? smjWindowStart : 1;
+    const winEnd = isWindowed ? smjWindowEnd : totalLevels;
 
     let htmlOut = '';
+    if (isWindowed && winStart > 1) {
+      const prevStart = Math.max(1, winStart - 25);
+      const prevEnd = winStart - 1;
+      const activeOutside = unlockedMax < winStart || unlockedMax > winEnd;
+      htmlOut += `
+        <div class="smj-win-nav-bar" data-smj-win-bar="top">
+          <button type="button" class="smj-win-nav-btn" data-smj-win-action="prev">⬆ Load Earlier Levels (L${prevStart}–L${prevEnd})</button>
+          ${activeOutside ? `<button type="button" class="smj-win-nav-btn is-active-jump" data-smj-win-action="active">🎯 Jump to Active L${unlockedMax}</button>` : ''}
+        </div>`;
+    }
+
     plan.chapters.forEach((ch, cIdx) => {
+      const visibleLevels = isWindowed
+        ? ch.levels.filter(lv => lv.level >= winStart && lv.level <= winEnd)
+        : ch.levels;
+      if (!visibleLevels.length) return;
+
       const firstL = ch.levels[0].level;
       const lastL = ch.levels[ch.levels.length - 1].level;
       const rangeLbl = firstL === lastL ? `L${firstL}` : `L${firstL}–L${lastL}`;
@@ -58880,7 +58969,7 @@ ${docStyles}
           </div>
         </div>`;
 
-      ch.levels.forEach(lv => {
+      visibleLevels.forEach(lv => {
         const proDone = isLevelProDone(lv, prog);
         const learnDone = !!prog.learnDone[lv.level];
         const isLocked = lv.level > unlockedMax && !proDone;
@@ -58937,7 +59026,40 @@ ${docStyles}
       });
     });
 
+    if (isWindowed && winEnd < totalLevels) {
+      const nextStart = winEnd + 1;
+      const nextEnd = Math.min(totalLevels, winEnd + 25);
+      const activeOutside = unlockedMax < winStart || unlockedMax > winEnd;
+      htmlOut += `
+        <div class="smj-win-nav-bar" data-smj-win-bar="bottom">
+          <button type="button" class="smj-win-nav-btn" data-smj-win-action="next">⬇ Load Next Levels (L${nextStart}–L${nextEnd} of ${totalLevels})</button>
+          ${activeOutside ? `<button type="button" class="smj-win-nav-btn is-active-jump" data-smj-win-action="active">🎯 Jump to Active L${unlockedMax}</button>` : ''}
+        </div>`;
+    }
+
     nodesHost.innerHTML = htmlOut;
+
+    nodesHost.querySelectorAll('.smj-win-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.smjWinAction;
+        if (act === 'prev') {
+          smjWindowStart = Math.max(1, winStart - 25);
+          smjWindowEnd = Math.min(totalLevels, smjWindowStart + SMJ_WINDOW_SIZE - 1);
+          renderJourneyMap();
+        } else if (act === 'next') {
+          smjWindowEnd = Math.min(totalLevels, winEnd + 25);
+          smjWindowStart = Math.max(1, smjWindowEnd - SMJ_WINDOW_SIZE + 1);
+          renderJourneyMap();
+        } else if (act === 'active') {
+          shiftSmjWindowToLevel(unlockedMax, totalLevels);
+          renderJourneyMap(unlockedMax);
+          setTimeout(() => {
+            const el = nodesHost.querySelector(`.smj-node-slot[data-level="${unlockedMax}"]`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 90);
+        }
+      });
+    });
 
     nodesHost.querySelectorAll('.smj-node-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -60065,7 +60187,8 @@ ${docStyles}
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const _isTouchGpu = (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+    const dpr = _isTouchGpu ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2);
     const resize = () => {
       canvas.width = Math.round(window.innerWidth * dpr);
       canvas.height = Math.round(window.innerHeight * dpr);
@@ -60124,6 +60247,10 @@ ${docStyles}
       cancelAnimationFrame(vortexRafId);
       vortexRafId = null;
     }
+    try {
+      const c = document.getElementById('smj-vortex-canvas');
+      if (c) { c.width = 0; c.height = 0; }
+    } catch (_) {}
   }
 
   let lastGeniePraiseIdx = -1;
@@ -60333,7 +60460,11 @@ ${docStyles}
         const dock = document.getElementById('smj-resume-dock');
         const lvNum = Number(dock && dock.dataset.targetLevel);
         if (!lvNum) return;
-        const slot = document.querySelector(`.smj-node-slot[data-level="${lvNum}"]`);
+        let slot = document.querySelector(`.smj-node-slot[data-level="${lvNum}"]`);
+        if (!slot) {
+          renderJourneyMap(lvNum);
+          slot = document.querySelector(`.smj-node-slot[data-level="${lvNum}"]`);
+        }
         if (slot) slot.scrollIntoView({ behavior: 'smooth', block: 'center' });
         setTimeout(() => openNodePopover(lvNum), 260);
       });
@@ -60365,8 +60496,10 @@ ${docStyles}
     window.addEventListener('resize', () => {
       clearTimeout(resizeT);
       resizeT = setTimeout(() => {
-        if (document.body.classList.contains('smj-journey-active')) renderJourneyMap();
-      }, 120);
+        if (document.body.classList.contains('smj-journey-active') && Math.abs(window.innerWidth - _lastSmjViewportW) > 20) {
+          renderJourneyMap();
+        }
+      }, 180);
     });
 
     /* Observe pack/chapter switches so Journey refreshes automatically */
@@ -62203,5 +62336,103 @@ ${docStyles}
 })();
 </script>
 
+<!-- TITAN_IPADOS_JETSAM_SHIELD_V1 -->
+<style id="titan-ipados-jetsam-shield-css">
+  .smj-win-nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 10px 16px;
+    position: relative;
+    z-index: 6;
+  }
+  .smj-win-nav-btn {
+    appearance: none;
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    background: rgba(15, 23, 42, 0.88);
+    color: #e0f2fe;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .smj-win-nav-btn:active { transform: scale(0.97); }
+  .smj-win-nav-btn.is-active-jump {
+    border-color: rgba(251, 191, 36, 0.65);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(15, 23, 42, 0.92));
+    color: #fef08a;
+  }
+  /* iPadOS / iOS Touch GPU Metal VRAM Saver: cap full-screen backdrop-filter blur radius without losing glassy aesthetic */
+  @media (hover: none) and (pointer: coarse) {
+    #smj-learn-overlay.open,
+    #smj-cyclone-modal.open,
+    #smj-popover-backdrop.open,
+    #smj-streak-backdrop.open,
+    #smj-safari-launch-curtain.open,
+    .titan-drawer-backdrop.open {
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+    }
+    .smj-node-halo {
+      filter: none !important;
+      -webkit-filter: none !important;
+    }
+  }
+</style>
+<script id="titan-ipados-jetsam-shield-js">
+(function initTitanIpadJetsamShield() {
+  if (window.__titanJetsamShieldInstalled) return;
+  window.__titanJetsamShieldInstalled = true;
+
+  function releaseInactiveCanvases() {
+    const checks = [
+      { canvasId: 'shastrya-intro-canvas', activeCheck: () => { const el = document.getElementById('shastrya-intro-overlay'); return el && !el.classList.contains('is-gone'); } },
+      { canvasId: 'smj-vortex-canvas', activeCheck: () => { const el = document.getElementById('smj-cyclone-modal'); return el && el.classList.contains('open'); } },
+      { canvasId: 'shastrya-arcade-canvas', activeCheck: () => { const el = document.getElementById('shastrya-arcade-overlay'); return el && el.classList.contains('open'); } },
+      { canvasId: 'pm-rain-canvas', activeCheck: () => { const el = document.getElementById('pm-state-connected'); return el && !el.classList.contains('hidden'); } }
+    ];
+    for (let i = 0; i < checks.length; i++) {
+      try {
+        const item = checks[i];
+        if (!item.activeCheck()) {
+          const c = document.getElementById(item.canvasId);
+          if (c && (c.width > 0 || c.height > 0)) {
+            c.width = 0;
+            c.height = 0;
+          }
+        }
+      } catch (_) {}
+    }
+  }
+
+  /* Release Journey Map SVG & DOM nodes whenever user leaves Journey Map (e.g., enters Pro Mode / CBT / PDF) */
+  let wasJourneyActive = document.body.classList.contains('smj-journey-active');
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(() => {
+      const nowActive = document.body.classList.contains('smj-journey-active');
+      if (wasJourneyActive && !nowActive) {
+        try {
+          const svg = document.getElementById('smj-path-svg');
+          if (svg) svg.innerHTML = '';
+          const nodes = document.getElementById('smj-map-nodes');
+          if (nodes) nodes.innerHTML = '';
+        } catch (_) {}
+        releaseInactiveCanvases();
+      }
+      wasJourneyActive = nowActive;
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) releaseInactiveCanvases();
+  });
+  window.addEventListener('pagehide', releaseInactiveCanvases);
+})();
+</script>
 </body>
 </html>
