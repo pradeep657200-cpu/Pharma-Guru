@@ -31,7 +31,7 @@ jobs:
           command -v ffmpeg >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           ffmpeg -version | head -n 1
 
-      - name: Run Broadcast v21.0 Cloud Podcast Worker
+      - name: Run Broadcast v31.0 Peak-Strength Cloud Podcast Worker
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
         run: |
@@ -43,7 +43,7 @@ jobs:
           if [ -d "cloud_jobs/cache" ]; then
             git config user.name "Shastrya Cloud Studio"
             git config user.email "studio@shastrya.local"
-            git add cloud_jobs/cache/ || true
+            git add -A cloud_jobs/cache/ || true
             git commit -m "Cloud Studio: Save Partial Checkpoint [skip ci]" || exit 0
             for i in 1 2 3; do
               git pull --rebase origin main && git push && break
