@@ -1901,12 +1901,14 @@ body.genie-speaker-open .guru-live-dock #guru-live-caption {
   max-height: 56px !important;
   border-radius: 10px !important;
 }
-body.genie-speaker-open .guru-live-dock > div:nth-child(2) {
+body.genie-speaker-open .guru-live-dock .guru-dock-controls-row {
   flex-wrap: wrap !important;
-  gap: 6px !important;
+  gap: 7px !important;
 }
 body.genie-speaker-open .guru-live-dock #guru-orb-trigger {
   flex: 1 1 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
   gap: 8px !important;
 }
 body.genie-speaker-open .guru-live-dock #guru-orb-trigger > div:last-child {
@@ -1915,10 +1917,15 @@ body.genie-speaker-open .guru-live-dock #guru-orb-trigger > div:last-child {
   gap: 6px !important;
   flex: 1 !important;
   min-width: 0 !important;
+  overflow: hidden !important;
 }
 body.genie-speaker-open .guru-live-dock #guru-dock-title {
   font-size: 0.78rem !important;
-  flex-shrink: 0 !important;
+  flex-shrink: 1 !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 body.genie-speaker-open .guru-live-dock #guru-dock-status {
   font-size: 0.68rem !important;
@@ -1927,17 +1934,17 @@ body.genie-speaker-open .guru-live-dock #guru-dock-status {
   text-overflow: ellipsis !important;
   min-width: 0 !important;
 }
-body.genie-speaker-open .guru-live-dock > div:nth-child(2) > div:last-child {
+body.genie-speaker-open .guru-live-dock .guru-dock-btn-group {
   width: 100% !important;
   justify-content: space-between !important;
-  gap: 5px !important;
+  gap: 6px !important;
 }
 body.genie-speaker-open .guru-live-dock .guru-dock-btn {
-  padding: 4px 8px !important;
+  padding: 5px 9px !important;
   font-size: 0.74rem !important;
 }
 body.genie-speaker-open .guru-live-dock #guru-text-input {
-  padding: 5px 10px !important;
+  padding: 6px 10px !important;
   font-size: 0.74rem !important;
 }
 @media (min-width: 600px) {
@@ -1948,7 +1955,7 @@ body.genie-speaker-open .guru-live-dock #guru-text-input {
     transform: translateX(-50%) !important;
     bottom: 16px !important;
   }
-  body.genie-speaker-open .guru-live-dock > div:nth-child(2) {
+  body.genie-speaker-open .guru-live-dock .guru-dock-controls-row {
     flex-wrap: nowrap !important;
   }
   body.genie-speaker-open .guru-live-dock #guru-orb-trigger {
@@ -1958,7 +1965,7 @@ body.genie-speaker-open .guru-live-dock #guru-text-input {
     flex-direction: column !important;
     gap: 1px !important;
   }
-  body.genie-speaker-open .guru-live-dock > div:nth-child(2) > div:last-child {
+  body.genie-speaker-open .guru-live-dock .guru-dock-btn-group {
     width: auto !important;
     justify-content: flex-end !important;
   }
@@ -20120,7 +20127,7 @@ body.genie-speaker-open .guru-live-dock .guru-live-ctx-pill {
 <div class="guru-live-dock no-print" id="guru-live-dock" style="flex-direction:column; border-radius:22px; padding:12px 15px; gap:9px; width:min(490px, 94vw);">
   <div id="guru-live-ctx-pill" class="guru-live-ctx-pill" style="display:none;"><span class="guru-ctx-dot"></span><span id="guru-live-ctx-text">Live Context Locked</span></div>
   <div id="guru-live-caption" style="display:none; width:100%; font-size:0.81rem; line-height:1.48; color:#f1f5f9; background:rgba(255,255,255,0.08); padding:9px 11px; border-radius:12px; max-height:94px; overflow-y:auto;"></div>
-  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%;">
+  <div class="guru-dock-controls-row" style="display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%;">
     <div style="display:flex; align-items:center; gap:11px; min-width:0; cursor:pointer;" id="guru-orb-trigger" title="Tap to Interrupt &amp; Speak Immediately">
       <div class="guru-waves" id="guru-waves"><span></span><span></span><span></span><span></span><span></span></div>
       <div style="display:flex; flex-direction:column; gap:1px; min-width:0;">
@@ -20128,7 +20135,7 @@ body.genie-speaker-open .guru-live-dock .guru-live-ctx-pill {
         <div style="font-size:0.7rem; color:#94a3b8; font-weight:600;" id="guru-dock-status">Connecting</div>
       </div>
     </div>
-    <div style="display:flex; gap:5px; flex-shrink:0; align-items:center;">
+    <div class="guru-dock-btn-group" style="display:flex; gap:5px; flex-shrink:0; align-items:center;">
       <button type="button" class="guru-dock-btn" id="btn-guru-hook" title="Instant Desi Phonetic / Visual Memory Hook" style="padding:5px 8px; font-size:0.86rem;">💡</button>
       <button type="button" class="guru-dock-btn" id="btn-guru-basic" title="Zero-Level Ultra-Basic Explanation" style="padding:5px 8px; font-size:0.86rem;">😵‍💫</button>
       <button type="button" class="guru-dock-btn" id="btn-guru-mute" title="Tap to Interrupt or Mute Hands-Free Mic">🎙️ Live</button>
@@ -55380,6 +55387,13 @@ ${docStyles}
     display: flex;
     align-items: center;
     gap: 14px;
+    box-sizing: border-box;
+  }
+  @media (max-width: 440px) {
+    .smj-learn-top { padding: 12px 10px 10px; gap: 8px; }
+    .smj-learn-close { padding: 7px 11px; font-size: 0.74rem; }
+    .smj-learn-top .smj-lang-btn { padding: 5px 8px; font-size: 0.72rem; white-space: nowrap; }
+    .smj-learn-step-txt { font-size: 0.76rem; white-space: nowrap; }
   }
   .smj-learn-close {
     display: inline-flex;
