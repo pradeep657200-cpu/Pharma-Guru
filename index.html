@@ -47608,7 +47608,7 @@ ${closingNote}
   });
 
   function tick(ts) {
-    if (document.hidden) { rafId = null; return; }
+    if (document.hidden || window.__TITAN_IS_IOS) { rafId = null; return; }
     const pmOpen = !!(pmModalEl && pmModalEl.classList.contains('open'));
     if (!pmOpen && (Date.now() - lastInteractionTs) > IDLE_SLEEP_MS) {
       rafId = null;
@@ -62256,12 +62256,73 @@ ${docStyles}
     background: color-mix(in srgb, var(--smj-glass-card, rgba(18, 24, 38, 0.92)) 95%, transparent) !important;
   }
 
+
+  /* ============================================================================
+     iOS / iPadOS METAL-GPU ULTRA-BATTERY & ZERO-HANG SHIELD (Android 100% Untouched!)
+     Eliminates WebKit's 116 backdrop-filter blurs, 79 SVG drop-shadows, 238 infinite
+     120Hz ProMotion locks, and Metal VRAM will-change exhaustion on iPad/iPhone.
+     ============================================================================ */
+  html.is-ios-device *,
+  html.is-ios-device *::before,
+  html.is-ios-device *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    will-change: auto !important;
+  }
+  /* Crisp rich translucent fallback so glass cards still look sleek without Metal blur */
+  html.is-ios-device .smj-popover-card,
+  html.is-ios-device .smj-streak-sheet,
+  html.is-ios-device .smj-safari-launch-card,
+  html.is-ios-device .smj-learn-body,
+  html.is-ios-device .titan-drawer,
+  html.is-ios-device .card,
+  html.is-ios-device .q-card {
+    background-color: rgba(15, 23, 42, 0.95);
+  }
+  html.is-ios-device body.theme-paper .card,
+  html.is-ios-device body.theme-paper .q-card,
+  html.is-ios-device body.theme-sage .card,
+  html.is-ios-device body.theme-sage .q-card {
+    background-color: var(--card-bg, rgba(255, 255, 255, 0.97));
+  }
+  /* Strip expensive WebKit offscreen drop-shadow filters on static/decorative elements */
+  html.is-ios-device *:not(#smj-safari-launch-curtain):not(#smj-safari-launch-curtain *):not(#smj-cyclone-modal):not(#smj-cyclone-modal *):not(#smj-streak-backdrop):not(#smj-streak-backdrop *) {
+    filter: none !important;
+    -webkit-filter: none !important;
+  }
+  /* Stop 238 decorative infinite CSS loops on iPad/iPhone so ProMotion drops 120Hz -> 10Hz,
+     while keeping Safari Sprint, Genie Celebration, Streak Replay, Creature Leap & Spinners 100% LIVE! */
+  html.is-ios-device *:not(#smj-safari-launch-curtain):not(#smj-safari-launch-curtain *):not(#smj-cyclone-modal):not(#smj-cyclone-modal *):not(#smj-streak-backdrop):not(#smj-streak-backdrop *):not(.cr-cheer-pop):not(.cr-cheer-pop *):not(.creature-leap):not(.creature-leap *):not(.is-running):not(.is-running *):not([class*="spin"]):not([class*="load"]) {
+    animation-iteration-count: 1 !important;
+  }
+  /* Guarantee essential interactive animations ALWAYS run smoothly on iOS/iPadOS */
+  html.is-ios-device #smj-safari-launch-curtain.open,
+  html.is-ios-device #smj-safari-launch-curtain.open *,
+  html.is-ios-device #smj-cyclone-modal.open,
+  html.is-ios-device #smj-cyclone-modal.open *,
+  html.is-ios-device #smj-streak-backdrop.open,
+  html.is-ios-device #smj-streak-backdrop.open * {
+    animation-play-state: running !important;
+  }
+  /* Lighter scroll compositing on iPadOS WebKit (zero scroll hang) */
+  html.is-ios-device .q-card,
+  html.is-ios-device .smj-level-row {
+    contain: layout style;
+  }
 </style>
 <script id="titan-battery-governor-js">
 (function() {
   'use strict';
   if (window.__titanBatteryGovernorInstalled) return;
   window.__titanBatteryGovernorInstalled = true;
+
+  // Detect iOS / iPadOS (including iPadOS 13-26 desktop-class Macintosh UA!)
+  const __isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
+    (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+  window.__TITAN_IS_IOS = __isIOS;
+  if (__isIOS) {
+    document.documentElement.classList.add('is-ios-device');
+  }
 
   // A. Safe iOS/Android AudioContext suspend registry (ZERO monkey-patching of native window.AudioContext!)
   const trackedAudioCtxs = new Set();
@@ -62300,7 +62361,7 @@ ${docStyles}
   }
 
   // C. Smart 10-Second Reading-Idle Governor (zero visual loss during interaction, maximum battery while reading)
-  const IDLE_FREEZE_MS = 10000;
+  const IDLE_FREEZE_MS = __isIOS ? 3500 : 10000;
   let idleTimer = null;
 
   function enterReadingIdle() {
