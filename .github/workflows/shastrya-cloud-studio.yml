@@ -25,28 +25,72 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Verify Python & ffmpeg
+      - name: Verify Python, ffmpeg & Pre-Flight Health
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PAYLOAD_PATH: ${{ inputs.payload_path }}
         run: |
+          mkdir -p cloud_jobs
           python3 --version
           command -v ffmpeg >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           ffmpeg -version | head -n 1
 
-      - name: Run Broadcast v31.0 Peak-Strength Cloud Podcast Worker
+          # Pre-flight 1: Ensure cloud_podcast_worker.py exists in repo root
+          if [ ! -f "cloud_podcast_worker.py" ]; then
+            echo "::error::cloud_podcast_worker.py missing from repository root!"
+            python3 -c 'import json,datetime; open("cloud_jobs/last_error.json","w",encoding="utf-8").write(json.dumps({"errorCode":"MISSING_WORKER","message":"Repo root में cloud_podcast_worker.py फाइल नहीं मिली — कृपया cloud_podcast_worker.py को main branch के root में अपलोड करें।","failedAt":datetime.datetime.now(datetime.timezone.utc).isoformat()},ensure_ascii=False,indent=2))'
+            exit 1
+          fi
+
+          # Pre-flight 2: Ensure GEMINI_API_KEYS or GEMINI_API_KEY secret is configured
+          if [ -z "${GEMINI_API_KEYS}${GEMINI_API_KEY}" ]; then
+            echo "::error::GEMINI_API_KEYS secret is empty or not configured in this repository!"
+            python3 -c 'import json,datetime; open("cloud_jobs/last_error.json","w",encoding="utf-8").write(json.dumps({"errorCode":"MISSING_GEMINI_API_KEYS","message":"इस Repo के Settings -> Secrets and variables -> Actions में GEMINI_API_KEYS Secret नहीं जुड़ा है! पहले वहां अपनी Gemini API Keys सेव करें।","failedAt":datetime.datetime.now(datetime.timezone.utc).isoformat()},ensure_ascii=False,indent=2))'
+            exit 1
+          fi
+
+          # Pre-flight 3: Commit-propagation race guard for payload_path
+          RESOLVED_PATH="$PAYLOAD_PATH"
+          if [ ! -f "$RESOLVED_PATH" ]; then
+            for i in 1 2 3; do
+              echo "Payload $RESOLVED_PATH not visible yet — pulling latest main (attempt $i/3)..."
+              git pull --ff-only origin main || true
+              [ -f "$RESOLVED_PATH" ] && break
+              sleep 3
+            done
+          fi
+          if [ ! -f "$RESOLVED_PATH" ]; then
+            LATEST_JOB=$(ls -t cloud_jobs/*.json 2>/dev/null | grep -v 'last_error.json' | head -n 1 || true)
+            if [ -n "$LATEST_JOB" ] && [ -f "$LATEST_JOB" ]; then
+              echo "Fallback to latest queued job: $LATEST_JOB"
+              RESOLVED_PATH="$LATEST_JOB"
+            else
+              echo "::error::Queued job payload not found: $PAYLOAD_PATH"
+              python3 -c 'import json,datetime,os; open("cloud_jobs/last_error.json","w",encoding="utf-8").write(json.dumps({"errorCode":"MISSING_PAYLOAD","message":"Job payload फाइल ("+os.environ.get("PAYLOAD_PATH","")+") repo में नहीं मिली — कृपया ऐप से दोबारा Craft Audio दबाएँ।","failedAt":datetime.datetime.now(datetime.timezone.utc).isoformat()},ensure_ascii=False,indent=2))'
+              exit 1
+            fi
+          fi
+          echo "RESOLVED_PAYLOAD_PATH=$RESOLVED_PATH" >> "$GITHUB_ENV"
+
+      - name: Run Broadcast v36.2 Peak-Strength Cloud Podcast Worker
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python3 cloud_podcast_worker.py --job-path "${{ inputs.payload_path }}"
+          python3 cloud_podcast_worker.py --job-path "${{ env.RESOLVED_PAYLOAD_PATH }}"
 
-      - name: Save Checkpoint on Partial Failure (Zero Wasted API Calls)
+      - name: Save Checkpoint & Diagnostic on Failure (Zero Wasted API Calls)
         if: failure()
         run: |
-          if [ -d "cloud_jobs/cache" ]; then
+          if [ -d "cloud_jobs/cache" ] || [ -f "cloud_jobs/last_error.json" ]; then
             git config user.name "Shastrya Cloud Studio"
             git config user.email "studio@shastrya.local"
-            git add -A cloud_jobs/cache/ || true
-            git commit -m "Cloud Studio: Save Partial Checkpoint [skip ci]" || exit 0
+            [ -d "cloud_jobs/cache" ] && git add -A cloud_jobs/cache/ || true
+            [ -f "cloud_jobs/last_error.json" ] && git add -f cloud_jobs/last_error.json || true
+            git commit -m "Cloud Studio: Save Partial Checkpoint & Diagnostic [skip ci]" || exit 0
             for i in 1 2 3; do
-              git pull --rebase origin main && git push && break
+              git pull --rebase --autostash origin main && git push && break
               sleep 4
             done
           fi
@@ -54,13 +98,13 @@ jobs:
       - name: Clean Up Queued Job & Publish Mastered MP3
         if: success()
         run: |
-          rm -f "${{ inputs.payload_path }}"
+          rm -f "${{ env.RESOLVED_PAYLOAD_PATH }}" "cloud_jobs/last_error.json"
           git config user.name "Shastrya Cloud Studio"
           git config user.email "studio@shastrya.local"
           git add cloud_podcasts/
           git add -A cloud_jobs/ || true
           git commit -m "Cloud Studio: Mastered Podcast Ready [skip ci]" || exit 0
           for i in 1 2 3; do
-            git pull --rebase origin main && git push && break
+            git pull --rebase --autostash origin main && git push && break
             sleep 4
           done
