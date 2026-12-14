@@ -705,7 +705,7 @@ body.theme-night .due-banner {
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--accent);
-  user-select: none;
+  -webkit-user-select: none; user-select: none;
   list-style: none;
   display: flex;
   align-items: center;
@@ -1032,7 +1032,7 @@ body.theme-night .due-banner {
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.74);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   z-index: 2200;
   align-items: center;
   justify-content: center;
@@ -1369,7 +1369,7 @@ sub { bottom: -0.24em; }
   right: 12px;
   z-index: 999;
   background: var(--glass);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border: 1.5px solid var(--border);
   box-shadow: 0 8px 24px rgba(0,0,0,0.16);
   border-radius: 999px;
@@ -1390,7 +1390,7 @@ sub { bottom: -0.24em; }
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.58);
-  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
   z-index: 2000;
   align-items: center;
   justify-content: center;
@@ -1431,7 +1431,7 @@ sub { bottom: -0.24em; }
   width: max-content;
   max-width: min(92vw, 440px);
   background: rgba(15, 23, 42, 0.94);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   color: #F8FAFC;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
@@ -1872,7 +1872,7 @@ body.theme-night .hm-cell.lv4 { background: #4ade80; }
   color: #f8fafc;
   border: 1.5px solid rgba(139, 92, 246, 0.65);
   box-shadow: 0 10px 32px rgba(15, 23, 42, 0.45), 0 0 24px rgba(139, 92, 246, 0.42);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   max-width: 94vw;
   transition: bottom 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -2219,7 +2219,7 @@ body[data-universe="chat"] .mcq-only-el { display: none !important; }
   display: none;
   align-items: center;
   justify-content: center;
-  user-select: none;
+  -webkit-user-select: none; user-select: none;
 }
 #pdf-pointer-ball::before, #pdf-pointer-ball::after {
   content: "";
@@ -2256,7 +2256,7 @@ body[data-universe="chat"] .mcq-only-el { display: none !important; }
   background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(2, 132, 199, 0.08));
   border: 1px solid rgba(37, 99, 235, 0.25);
   border-radius: 14px;
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.08);
 }
 .pdf-explain-btn {
@@ -2633,7 +2633,7 @@ body.theme-night .pg-typing-dots span { background: #60A5FA; }
   inset: 0;
   z-index: 10050;
   background: rgba(4, 8, 18, 0.94);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   display: none;
   flex-direction: column;
   justify-content: space-between;
@@ -3119,7 +3119,7 @@ body.theme-night .cs-v43-sub { color: #CBD5E1 !important; }
   font-weight: 800;
   letter-spacing: 0.01em;
   cursor: pointer;
-  user-select: none;
+  -webkit-user-select: none; user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.12s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
   display: inline-flex;
@@ -3266,7 +3266,7 @@ body.theme-night .rl-pill.active { color: #FFFFFF !important; }
   inset: 0;
   z-index: 10060;
   background: rgba(4, 8, 18, 0.92);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -12844,7 +12844,7 @@ body.theme-night .pack-ol-chip.has-ai { color: #6ee7b7; }
 .ol-studio-modal.blur-ans .ol-qa-ans:not(.revealed) {
   filter: blur(6px);
   cursor: pointer;
-  user-select: none;
+  -webkit-user-select: none; user-select: none;
 }
 .ol-qa-trap {
   margin-left: 26px;
@@ -13296,7 +13296,7 @@ body.titan-univ-academic #titan-academic-home {
 }
 #titan-academic-home.blur-mode .acad-mcq-ans:not(.revealed) {
   filter: blur(6px);
-  user-select: none;
+  -webkit-user-select: none; user-select: none;
 }
 
 /* === BLUR-LOCK ANTI-CHEAT MASTERY TEST & TOPIC CARDS (ALL 4 THEMES) === */
@@ -13322,7 +13322,7 @@ body.titan-univ-academic #titan-academic-home {
 .acad-note-body-wrap.is-blur-locked {
   filter: blur(8.5px);
   opacity: 0.35;
-  user-select: none;
+  -webkit-user-select: none; user-select: none;
   pointer-events: none;
 }
 .acad-blur-lock-banner {
@@ -14245,7 +14245,7 @@ body.theme-night .acad-unlock-victory-txt { color: #6EE7B7; }
   display: inline-block; font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 8px;
   background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok-ink); cursor: pointer;
 }
-.acad-modal.blur-mode .acad-mcq-ans:not(.revealed) { filter: blur(6px); user-select: none; }
+.acad-modal.blur-mode .acad-mcq-ans:not(.revealed) { filter: blur(6px); -webkit-user-select: none; user-select: none; }
 .acad-del-confirm {
   display: none; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 9px;
   background: var(--bad-bg); border: 1px solid var(--bad-bd); font-size: 0.74rem; color: var(--bad-ink);
@@ -16444,7 +16444,7 @@ body:not(.theme-night) .acad-mcq-card {
   padding: 3px 10px;
   cursor: default !important;
   pointer-events: none;
-  user-select: none;
+  -webkit-user-select: none; user-select: none;
 }
 .creator-sig-static .cs-name {
   font-weight: 700;
@@ -16475,7 +16475,7 @@ body:not(.theme-night) .acad-mcq-card {
   justify-content: center;
   background: radial-gradient(ellipse at 50% 38%, #151C42 0%, #090D24 52%, #030510 100%);
   overflow: hidden;
-  user-select: none;
+  -webkit-user-select: none; user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.66s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -17512,7 +17512,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
   border-radius: 999px;
   background: rgba(10, 15, 34, 0.78);
   border: 1px solid rgba(167, 139, 250, 0.35);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   color: #F8FAFC;
   font-size: 0.72rem;
   font-weight: 800;
@@ -17551,7 +17551,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   padding: 3px;
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   gap: 2px;
 }
 .pm-arc-tab {
@@ -17582,7 +17582,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(10, 15, 34, 0.78);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   color: #F8FAFC;
   display: inline-flex;
   align-items: center;
@@ -17636,7 +17636,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(15, 23, 42, 0.62);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   color: #F8FAFC;
   font-size: 1.1rem;
   font-weight: 900;
@@ -18084,7 +18084,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
   inset: 0;
   z-index: 2147483610;
   background: rgba(3, 6, 18, 0.76);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -21684,9 +21684,33 @@ function computeStorageKey() {
   const firstQ = QUIZ_DATA[0] ? QUIZ_DATA[0].en : 'empty';
   STORAGE_KEY = 'brahmastra_titan_v10_' + QUIZ_DATA.length + '_' + hashCode(currentPayload.chapterTitle + '|' + firstQ);
 }
+function flushPendingStateNow() {
+  if (!saveState._dirty) return;
+  clearTimeout(saveState._writeT);
+  saveState._dirty = false;
+  try {
+    safeSetStorage(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {}
+}
+if (typeof window !== 'undefined' && !window._titanFlushBound) {
+  window._titanFlushBound = true;
+  window.addEventListener('pagehide', flushPendingStateNow);
+  window.addEventListener('beforeunload', flushPendingStateNow);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) flushPendingStateNow();
+  });
+}
 function saveState() {
   appState._updatedAt = Date.now();
-  safeSetStorage(STORAGE_KEY, JSON.stringify(appState));
+  const isGiantPack = (typeof QUIZ_DATA !== 'undefined' && Array.isArray(QUIZ_DATA) && QUIZ_DATA.length > 150);
+  if (isGiantPack) {
+    saveState._dirty = true;
+    clearTimeout(saveState._writeT);
+    saveState._writeT = setTimeout(flushPendingStateNow, 75);
+  } else {
+    saveState._dirty = false;
+    safeSetStorage(STORAGE_KEY, JSON.stringify(appState));
+  }
   const b = document.getElementById('save-badge');
   if (b) b.textContent = '💾 Saved';
   clearTimeout(saveState._t);
@@ -54830,7 +54854,7 @@ ${docStyles}
     transform: translateY(-50%);
     color: var(--smj-landmark-ink);
     pointer-events: none;
-    user-select: none;
+    -webkit-user-select: none; user-select: none;
     opacity: 0.85;
     animation: smjLandmarkFloat 7s ease-in-out infinite alternate;
   }
@@ -55062,7 +55086,7 @@ ${docStyles}
     border-radius: 999px;
     background: color-mix(in srgb, var(--smj-glass-card) 82%, transparent);
     border: 1px solid var(--smj-glass-border);
-    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   }
   .smj-node-slot.is-locked .smj-node-caption {
     color: var(--muted);
@@ -55965,7 +55989,7 @@ ${docStyles}
     background: var(--smj-chip-bg);
     box-shadow: 0 4px 0 var(--smj-chip-lip);
     cursor: grab;
-    user-select: none;
+    -webkit-user-select: none; user-select: none;
     touch-action: none;
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease, background 0.2s ease;
   }
@@ -57188,7 +57212,7 @@ ${docStyles}
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     pointer-events: none;
-    user-select: none;
+    -webkit-user-select: none; user-select: none;
     z-index: 1;
     opacity: 0.78;
     transition: opacity 0.3s ease;
@@ -58629,11 +58653,13 @@ ${docStyles}
       }
     }
 
-    /* Restart sprint animation cleanly (iPadOS/iOS WebKit-proof: open -> measure -> double-rAF explicit keyframe) */
+    /* Restart sprint animation cleanly (100% iOS/iPadOS WebKit + Android Chrome proof via WAAPI!) */
     if (typeof window.__titanWakeFromIdle === 'function') window.__titanWakeFromIdle();
     curtain.classList.remove('fade-out');
+    if (runner._waapiAnim) { try { runner._waapiAnim.cancel(); } catch (_) {} runner._waapiAnim = null; }
     runner.style.animation = 'none';
     runner.style.webkitAnimation = 'none';
+    runner.style.transform = 'translate3d(0px, 0, 0)';
     curtain.classList.add('open');
     const trackEl = curtain.querySelector('.smj-sl-track');
     const distPx = (trackEl && trackEl.clientWidth > 120) ? Math.max(220, trackEl.clientWidth - 32) : 275;
@@ -58643,12 +58669,22 @@ ${docStyles}
     } catch (_) {}
     void runner.offsetWidth;
     requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (!curtain.classList.contains('open')) return;
-        const animVal = 'smjSafariSprintAcross 1.38s cubic-bezier(0.22, 0.75, 0.35, 1) forwards';
-        runner.style.webkitAnimation = animVal;
-        runner.style.animation = animVal;
-      });
+      if (!curtain.classList.contains('open')) return;
+      if (typeof runner.animate === 'function') {
+        try {
+          runner._waapiAnim = runner.animate(
+            [
+              { transform: 'translate3d(0px, 0, 0)' },
+              { transform: `translate3d(${distPx}px, 0, 0)` }
+            ],
+            { duration: 1380, easing: 'cubic-bezier(0.22, 0.75, 0.35, 1)', fill: 'forwards' }
+          );
+          return;
+        } catch (_) {}
+      }
+      const animVal = 'smjSafariSprintAcross 1.38s cubic-bezier(0.22, 0.75, 0.35, 1) forwards';
+      runner.style.webkitAnimation = animVal;
+      runner.style.animation = animVal;
     });
 
     let finished = false;
@@ -58754,7 +58790,7 @@ ${docStyles}
       }
     } catch (_) {}
 
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
     playSafariProLaunchCurtain(levelNum);
     setTimeout(() => { try { if (typeof window.syncGuruToOmniContext === 'function' && typeof window.findActiveViewportQuestion === 'function') { const pq = window.findActiveViewportQuestion(); if (pq) window.syncGuruToOmniContext(pq, 'Student entered Pro Mode Level ' + levelNum); } } catch (_) {} }, 220);
   }
@@ -59633,9 +59669,12 @@ ${docStyles}
     if (host._clapTimer) clearTimeout(host._clapTimer);
     function playGenieMagicApplause() {
       try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        const ctx = new AC();
+        const ctx = (typeof getAudioCtx === 'function' ? getAudioCtx() : null) || (() => {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          return AC ? new AC() : null;
+        })();
+        if (!ctx) return;
+        const _isTempCtx = (typeof getAudioCtx !== 'function' || ctx !== getAudioCtx());
         if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
           ctx.resume().catch(() => {});
         }
@@ -59676,7 +59715,7 @@ ${docStyles}
           osc.start(t);
           osc.stop(t + 0.25);
         });
-        setTimeout(() => { try { ctx.close(); } catch (_) {} }, 2200);
+        if (_isTempCtx) setTimeout(() => { try { ctx.close(); } catch (_) {} }, 2200);
       } catch (_) {}
     }
 
@@ -59792,8 +59831,13 @@ ${docStyles}
     /* Observe pack/chapter switches so Journey refreshes automatically */
     const titleObsTarget = document.getElementById('app-chapter-title');
     if (titleObsTarget && typeof MutationObserver !== 'undefined') {
+      let _smjTitleDebTimer = null;
       new MutationObserver(() => {
-        if (document.body.classList.contains('smj-journey-active')) renderJourneyMap();
+        if (!document.body.classList.contains('smj-journey-active')) return;
+        clearTimeout(_smjTitleDebTimer);
+        _smjTitleDebTimer = setTimeout(() => {
+          if (document.body.classList.contains('smj-journey-active')) renderJourneyMap();
+        }, 90);
       }).observe(titleObsTarget, { childList: true, characterData: true, subtree: true });
     }
 
@@ -60315,7 +60359,7 @@ ${docStyles}
   width: 138px;
   height: 138px;
   object-fit: contain;
-  user-select: none;
+  -webkit-user-select: none; user-select: none;
   -webkit-user-drag: none;
   will-change: transform, filter;
 }
@@ -61463,6 +61507,35 @@ ${docStyles}
       height: 6px !important;
     }
   }
+
+  /* === TITAN 60FPS TURBO ENGINE (Zero-Compromise GPU & Scroll Optimizer) === */
+  /* 1. Isolate layout/paint per repeating card; full content-visibility on .q-card */
+  .q-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 340px;
+    contain: layout style;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  /* 2. Keep exact geometry for smj-path-svg while isolating layout & eliminating 380+ GPU blur passes */
+  .smj-node-row,
+  .smj-chapter-banner {
+    contain: layout style;
+  }
+  .smj-node-caption,
+  .smj-chapter-banner,
+  .bnav-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  /* Preserve rich frosted aesthetic on repeating pills/banners without GPU blur thrashing */
+  .smj-node-caption {
+    background: color-mix(in srgb, var(--smj-glass-card, rgba(18, 24, 38, 0.92)) 94%, transparent) !important;
+  }
+  .smj-chapter-banner {
+    background: color-mix(in srgb, var(--smj-glass-card, rgba(18, 24, 38, 0.92)) 95%, transparent) !important;
+  }
+
 </style>
 <script id="titan-battery-governor-js">
 (function() {
