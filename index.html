@@ -15705,30 +15705,263 @@ body.theme-night .acad-obj-reset-btn {
 body.theme-night .acad-vm-badge.is-pending {
   color: #FCD34D !important;
 }
-.acad-retry-unit-card {
-  border-radius: 16px;
-  border: 1px dashed rgba(245, 158, 11, 0.55);
-  background: rgba(245, 158, 11, 0.08);
-  padding: 22px 16px;
-  text-align: center;
-  margin-top: 8px;
+.acad-vm-badge.is-pending {
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
 }
-.acad-retry-unit-btn {
+.acad-vm-badge.is-pending:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+}
+.acad-vm-badge.is-building {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(139, 92, 246, 0.24)) !important;
+  color: #6366F1 !important;
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  animation: acadRetryPulse 1.5s ease-in-out infinite;
+}
+body.theme-night .acad-vm-badge.is-building {
+  color: #C4B5FD !important;
+}
+.acad-vm-badge.is-queued {
+  background: rgba(14, 165, 233, 0.14) !important;
+  color: #0284C7 !important;
+  border: 1px solid rgba(14, 165, 233, 0.35);
+}
+body.theme-night .acad-vm-badge.is-queued {
+  color: #7DD3FC !important;
+}
+@keyframes acadRetryPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.72; transform: scale(0.97); }
+}
+@keyframes acadRetrySpin {
+  to { transform: rotate(360deg); }
+}
+.acad-retry-unit-card {
+  border-radius: 18px;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  background: linear-gradient(160deg, rgba(245, 158, 11, 0.08), rgba(99, 102, 241, 0.05));
+  padding: 20px 18px;
+  text-align: left;
+  margin-top: 10px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.acad-retry-unit-card.is-generating {
+  border-color: rgba(99, 102, 241, 0.58);
+  background: linear-gradient(160deg, rgba(99, 102, 241, 0.12), rgba(16, 185, 129, 0.06));
+}
+.acad-retry-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.acad-retry-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: rgba(245, 158, 11, 0.16);
+  color: #D97706;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+body.theme-night .acad-retry-status-pill { color: #FCD34D; }
+.acad-retry-status-pill.is-error {
+  background: rgba(239, 68, 68, 0.14);
+  color: #DC2626;
+  border-color: rgba(239, 68, 68, 0.38);
+}
+body.theme-night .acad-retry-status-pill.is-error { color: #FCA5A5; }
+.acad-retry-status-pill.is-live {
+  background: rgba(99, 102, 241, 0.18);
+  color: #4F46E5;
+  border-color: rgba(99, 102, 241, 0.48);
+}
+body.theme-night .acad-retry-status-pill.is-live { color: #C4B5FD; }
+.acad-retry-spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  display: inline-block;
+  animation: acadRetrySpin 0.75s linear infinite;
+}
+.acad-retry-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-top: 10px;
+  line-height: 1.35;
+}
+.acad-retry-sub {
+  font-size: 0.79rem;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.48;
+}
+.acad-retry-diag-box {
   margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.09);
+  border: 1px solid rgba(239, 68, 68, 0.26);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.acad-retry-diag-title {
+  font-weight: 800;
+  color: #DC2626;
+  margin-bottom: 2px;
+}
+body.theme-night .acad-retry-diag-title { color: #FCA5A5; }
+.acad-retry-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+@media (max-width: 520px) {
+  .acad-retry-stages { grid-template-columns: 1fr; gap: 6px; }
+}
+.acad-retry-stage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--muted);
+  transition: all 0.22s ease;
+}
+.acad-retry-stage.is-active {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.5);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.18);
+}
+.acad-retry-stage.is-done {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #059669;
+}
+body.theme-night .acad-retry-stage.is-done { color: #6EE7B7; }
+.acad-retry-stage-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  background: rgba(148, 163, 184, 0.2);
+}
+.acad-retry-stage.is-active .acad-retry-stage-dot {
+  background: #6366F1;
+  color: #FFFFFF;
+}
+.acad-retry-stage.is-done .acad-retry-stage-dot {
+  background: #10B981;
+  color: #FFFFFF;
+}
+.acad-retry-live-wrap {
+  margin-top: 14px;
+}
+.acad-retry-live-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 7px;
+}
+.acad-retry-live-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+.acad-retry-live-fill {
+  height: 100%;
+  width: 10%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366F1, #8B5CF6, #10B981);
+  transition: width 0.35s ease;
+}
+.acad-retry-actions {
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.acad-retry-unit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   padding: 11px 18px;
   border-radius: 12px;
   border: none;
   background: linear-gradient(135deg, #6366F1, #8B5CF6);
   color: #FFFFFF;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(99, 102, 241, 0.32);
+  transition: transform 0.14s ease, filter 0.14s ease, opacity 0.14s ease;
 }
+.acad-retry-unit-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.acad-retry-unit-btn:active { transform: scale(0.98); }
+.acad-retry-unit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.acad-retry-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(99, 102, 241, 0.42);
+  background: rgba(99, 102, 241, 0.12);
+  color: #4F46E5;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+body.theme-night .acad-retry-all-btn { color: #C4B5FD; }
+.acad-retry-all-btn:hover { background: rgba(99, 102, 241, 0.2); transform: translateY(-1px); }
+.acad-retry-settings-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.14);
+  color: #D97706;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+body.theme-night .acad-retry-settings-btn { color: #FCD34D; }
 </style>
 <style id="sv-unified-sniper-pod-styles">
 /* === SILICON VALLEY UNIFIED ACADEMIC SNIPER + PODCAST UNIT PICKER v1 === */
@@ -48844,6 +49077,108 @@ ${closingNote}
     }
   }
 
+  // --- Smart Live Academic Generation State & Error Diagnostics ---
+  const _acadLiveGen = {
+    active: false,
+    bookId: '',
+    targetUnitNos: [],
+    activeUnitNo: 0,
+    stage: 1,
+    pct: 0,
+    label: '',
+    startedAt: 0
+  };
+
+  function formatAcademicErrorDiagnostic(rawErr) {
+    const msg = String(rawErr || '').trim();
+    const low = msg.toLowerCase();
+    if (!msg) return null;
+    if (msg === 'NO_API_KEY' || /api[_\s-]*key|unauthenticated|401|403/i.test(low)) {
+      return {
+        code: 'NO_API_KEY',
+        badge: '🔑 API Key Required',
+        title: 'Gemini API Key नहीं मिली या अमान्य है',
+        hint: '⚙️ Settings में अपनी valid Gemini API Key सेव करें और फिर तुरंत Retry दबाएँ।',
+        short: 'API Key Missing',
+        showSettings: true
+      };
+    }
+    if (/429|rate|quota|resource_exhausted|too many|overloaded|503|limit/i.test(low)) {
+      return {
+        code: 'RATE_LIMIT',
+        badge: '⏳ API Rate Limit (429)',
+        title: 'Gemini API पर अभी ज़्यादा लोड / Rate Limit है',
+        hint: '15–30 सेकंड रुककर Retry दबाएँ — आपके बाकी सभी तैयार यूनिट्स 100% सुरक्षित हैं।',
+        short: 'Rate Limit · Retry',
+        showSettings: false
+      };
+    }
+    if (/failed to fetch|network|timeout|abort|offline|load failed/i.test(low)) {
+      return {
+        code: 'NETWORK',
+        badge: '🌐 Network Interrupted',
+        title: 'इंटरनेट या API कनेक्शन बीच में टूट गया',
+        hint: 'कनेक्शन चेक करें और नीचे 1-टैप Retry दबाकर इस यूनिट को पूरा करें।',
+        short: 'Network Error',
+        showSettings: false
+      };
+    }
+    if (/empty_notes|json|unexpected|parse/i.test(low)) {
+      return {
+        code: 'PARSE',
+        badge: '⚡ Response Interrupted',
+        title: 'पिछले प्रयास में AI का जवाब अधूरा रह गया था',
+        hint: 'Retry दबाते ही यह यूनिट फिर से साफ-सुथरे फॉर्मेट में बन जाएगी।',
+        short: 'Incomplete Output',
+        showSettings: false
+      };
+    }
+    return {
+      code: 'API_ERR',
+      badge: '⚠️ Generation Interrupted',
+      title: msg.slice(0, 96),
+      hint: 'नीचे Retry बटन दबाएँ — यूनिट तुरंत दोबारा जनरेट होगी।',
+      short: 'Failed · Retry',
+      showSettings: false
+    };
+  }
+
+  function _syncInlineRetryUi(txt, pctVal) {
+    if (!_acadLiveGen.active) return;
+    if (typeof txt === 'string' && txt) {
+      _acadLiveGen.label = txt;
+      if (/Stage 3|Extracting Exhaustive MCQs|Polishing Objective/i.test(txt)) _acadLiveGen.stage = 3;
+      else if (/Stage 2|Textbook-Grade Answers/i.test(txt)) _acadLiveGen.stage = 2;
+      else if (/Stage 1|Curating High-Yield/i.test(txt)) _acadLiveGen.stage = 1;
+      const uMatch = txt.match(/Unit\s+(\d+)/i);
+      if (uMatch) _acadLiveGen.activeUnitNo = Number(uMatch[1]) || _acadLiveGen.activeUnitNo;
+    }
+    if (typeof pctVal === 'number' && Number.isFinite(pctVal)) {
+      _acadLiveGen.pct = Math.max(6, Math.min(100, Math.round(pctVal)));
+    }
+    const card = document.getElementById('acad-retry-unit-card');
+    if (card && card.classList.contains('is-generating')) {
+      const lblEl = card.querySelector('#acad-retry-live-label');
+      const pctEl = card.querySelector('#acad-retry-live-pct');
+      const fillEl = card.querySelector('#acad-retry-live-fill');
+      const timerEl = card.querySelector('#acad-retry-live-timer');
+      if (lblEl && _acadLiveGen.label) lblEl.textContent = _acadLiveGen.label;
+      if (pctEl) pctEl.textContent = `${_acadLiveGen.pct}%`;
+      if (fillEl) fillEl.style.width = `${_acadLiveGen.pct}%`;
+      if (timerEl && _acadLiveGen.startedAt) {
+        const sec = Math.max(0, Math.floor((Date.now() - _acadLiveGen.startedAt) / 1000));
+        timerEl.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      }
+      card.querySelectorAll('[data-rstage]').forEach(stEl => {
+        const sNum = Number(stEl.getAttribute('data-rstage'));
+        stEl.classList.toggle('is-done', sNum < _acadLiveGen.stage);
+        stEl.classList.toggle('is-active', sNum === _acadLiveGen.stage);
+        const dot = stEl.querySelector('.acad-retry-stage-dot');
+        if (dot) dot.textContent = sNum < _acadLiveGen.stage ? '✓' : String(sNum);
+      });
+    }
+  }
+
   function setProg(on, txt, pct) {
     if (_progCreepTimer) { clearInterval(_progCreepTimer); _progCreepTimer = null; }
     if (progBar) progBar.classList.toggle('active', !!on);
@@ -48871,11 +49206,14 @@ ${closingNote}
         const mm = String(Math.floor(sec / 60)).padStart(2, '0');
         const ss = String(sec % 60).padStart(2, '0');
         if (_dockTimer) _dockTimer.textContent = `${mm}:${ss}`;
+        const inlineTimer = document.getElementById('acad-retry-live-timer');
+        if (inlineTimer) inlineTimer.textContent = `${mm}:${ss}`;
       }, 1000);
     }
     const target = Math.max(6, Math.min(100, Math.round(pct || 0)));
     _progCurrentPct = target;
     _syncDockVisual(_progCurrentPct, txt);
+    _syncInlineRetryUi(txt, _progCurrentPct);
     const ceiling = Math.min(95, target + 18);
     if (_progCurrentPct < ceiling) {
       _progCreepTimer = setInterval(() => {
@@ -49296,16 +49634,29 @@ ${closingNote}
               const uPct = uNotes.length ? Math.round((uMast / uNotes.length) * 100) : 0;
               const uMcqs = Array.isArray(u.mcqs) && u.mcqs.length ? u.mcqs.length : uNotes.reduce((s, n) => s + ((n.masteryQs || []).length), 0);
               const isAct = idx === activeUnitIdx;
+              const isBuildingNow = _acadLiveGen.active && _acadLiveGen.bookId === book.id && Number(_acadLiveGen.activeUnitNo) === Number(uNo);
+              const isQueuedNow = _acadLiveGen.active && _acadLiveGen.bookId === book.id && !isBuildingNow && _acadLiveGen.targetUnitNos.includes(Number(uNo));
+              const diag = isPending ? formatAcademicErrorDiagnostic(u.lastError) : null;
+              const pendingSubText = isBuildingNow
+                ? 'Generating live…'
+                : (isQueuedNow ? 'Queued next…' : (diag ? diag.short : 'Tap to Generate'));
+              const rightPill = isBuildingNow
+                ? '<span class="acad-vm-badge is-building">⚡ Building…</span>'
+                : (isQueuedNow
+                    ? '<span class="acad-vm-badge is-queued">⏳ Queued</span>'
+                    : (isPending
+                        ? `<span class="acad-vm-badge is-pending" data-retry-unit="${idx}" role="button" tabindex="0" title="Tap to generate Unit ${uNo} now">↻ Retry</span>`
+                        : (isAct ? '<span class="acad-vm-badge">Reading</span>' : '<span style="color:var(--muted);font-weight:800;font-size:0.9rem;">›</span>')));
               return `<button type="button" class="acad-vm-row ${isAct ? 'is-active' : ''}" data-utab="${idx}">
-                <span class="acad-vm-row-num ${isPending ? 'is-pending' : (uDone ? 'is-done' : '')}">${isPending ? '!' : (uDone ? '✓' : String(uNo).padStart(2, '0'))}</span>
+                <span class="acad-vm-row-num ${isPending ? 'is-pending' : (uDone ? 'is-done' : '')}">${isBuildingNow ? '⚡' : (isPending ? '!' : (uDone ? '✓' : String(uNo).padStart(2, '0')))}</span>
                 <span class="acad-vm-row-body">
                   <div class="acad-vm-row-title">Unit ${uNo}: ${esc(sanitizeAcademicIndic(u.title || ''))}</div>
                   <div class="acad-vm-row-sub">
-                    <span class="acad-vm-mini-track"><span class="acad-vm-mini-fill" style="width:${uPct}%;"></span></span>
-                    <span class="acad-vm-row-stat">${isPending ? 'Tap to Generate' : `${uMast}/${uNotes.length} Qs · ${uMcqs} MCQs`}</span>
+                    <span class="acad-vm-mini-track"><span class="acad-vm-mini-fill" style="width:${isBuildingNow ? Math.max(12, _acadLiveGen.pct) : uPct}%;"></span></span>
+                    <span class="acad-vm-row-stat">${isPending ? esc(pendingSubText) : `${uMast}/${uNotes.length} Qs · ${uMcqs} MCQs`}</span>
                   </div>
                 </span>
-                ${isPending ? '<span class="acad-vm-badge is-pending">↻ Retry</span>' : (isAct ? '<span class="acad-vm-badge">Reading</span>' : '<span style="color:var(--muted);font-weight:800;font-size:0.9rem;">›</span>')}
+                ${rightPill}
               </button>`;
             }).join('')}
           </div>
@@ -49319,6 +49670,16 @@ ${closingNote}
           vmToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
       }
+      unitTabsEl.querySelectorAll('[data-retry-unit]').forEach(pill => {
+        pill.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const idx = Number(pill.getAttribute('data-retry-unit'));
+          activeUnitIdx = idx;
+          activeNoteIdx = 0;
+          retryAcademicUnits(book, [idx]);
+        });
+      });
       unitTabsEl.querySelectorAll('[data-utab]').forEach(btn => {
         btn.addEventListener('click', () => {
           activeUnitIdx = Number(btn.getAttribute('data-utab'));
@@ -49365,17 +49726,90 @@ ${closingNote}
       <span style="font-size:0.73rem;color:var(--muted);font-weight:600;">${esc(book.university)} · ${masteredCount}/${allNotes.length} Mastered · ${allUnitMcqs.length} MCQs</span>
     </div>`;
 
-    if (activeAcadMode === 'descriptive') {
+    const curUnitNo = curUnit.unitNo || (activeUnitIdx + 1);
+    const isCurUnitPending = (curUnit.status === 'pending_retry' || (!allNotes.length && !allUnitMcqs.length));
+    const pendingUnitIndices = units
+      .map((u, idx) => ({ u, idx }))
+      .filter(({ u }) => u && (u.status === 'pending_retry' || (!(Array.isArray(u.notes) && u.notes.length) && !(Array.isArray(u.mcqs) && u.mcqs.length))))
+      .map(x => x.idx);
+
+    const buildSmartRetryCardHtml = () => {
+      const isLiveThisBook = _acadLiveGen.active && _acadLiveGen.bookId === book.id;
+      const isLiveThisUnit = isLiveThisBook && (Number(_acadLiveGen.activeUnitNo) === Number(curUnitNo) || _acadLiveGen.targetUnitNos.includes(Number(curUnitNo)));
+      const diag = formatAcademicErrorDiagnostic(curUnit.lastError);
+      const stg = isLiveThisUnit ? (_acadLiveGen.stage || 1) : 0;
+      const livePct = isLiveThisUnit ? Math.max(8, _acadLiveGen.pct || 12) : 0;
+      const elapsedSec = isLiveThisUnit && _acadLiveGen.startedAt ? Math.max(0, Math.floor((Date.now() - _acadLiveGen.startedAt) / 1000)) : 0;
+      const timerTxt = `${String(Math.floor(elapsedSec / 60)).padStart(2, '0')}:${String(elapsedSec % 60).padStart(2, '0')}`;
+      const stageItems = [
+        { n: 1, txt: 'Exam Questions' },
+        { n: 2, txt: 'Topper Answers' },
+        { n: 3, txt: 'Exhaustive MCQs' }
+      ];
+      const stagesHtml = `<div class="acad-retry-stages">${stageItems.map(s => {
+        const cls = isLiveThisUnit ? (s.n < stg ? 'is-done' : (s.n === stg ? 'is-active' : '')) : '';
+        const dot = (isLiveThisUnit && s.n < stg) ? '✓' : String(s.n);
+        return `<div class="acad-retry-stage ${cls}" data-rstage="${s.n}"><span class="acad-retry-stage-dot">${dot}</span><span>${s.txt}</span></div>`;
+      }).join('')}</div>`;
+
+      if (isLiveThisUnit) {
+        const batchCount = _acadLiveGen.targetUnitNos.length;
+        const unitLabel = Number(_acadLiveGen.activeUnitNo) === Number(curUnitNo)
+          ? `⚡ Generating Unit ${curUnitNo}${batchCount > 1 ? ` (${batchCount} Units Queue)` : ''}…`
+          : `⏳ Unit ${curUnitNo} Queued · Currently Building Unit ${_acadLiveGen.activeUnitNo}…`;
+        return `<div class="acad-retry-unit-card is-generating" id="acad-retry-unit-card">
+          <div class="acad-retry-head">
+            <span class="acad-retry-status-pill is-live"><span class="acad-retry-spinner" aria-hidden="true"></span> ${esc(unitLabel)}</span>
+            <span id="acad-retry-live-timer" style="font-size:0.75rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;">${timerTxt}</span>
+          </div>
+          <div class="acad-retry-title">Unit ${curUnitNo}: ${esc(sanitizeAcademicIndic(curUnit.title || ''))}</div>
+          <div class="acad-retry-sub">3-Stage Academic Engine चालू है — तैयार होते ही नोट्स और सभी MCQs अपने-आप यहाँ खुल जाएँगे।</div>
+          ${stagesHtml}
+          <div class="acad-retry-live-wrap">
+            <div class="acad-retry-live-meta">
+              <span id="acad-retry-live-label">${esc(_acadLiveGen.label || `Unit ${curUnitNo} · 🔍 Stage 1/3: Curating High-Yield Exam Questions...`)}</span>
+              <span id="acad-retry-live-pct">${livePct}%</span>
+            </div>
+            <div class="acad-retry-live-track"><div class="acad-retry-live-fill" id="acad-retry-live-fill" style="width:${livePct}%;"></div></div>
+          </div>
+        </div>`;
+      }
+
+      const statusPill = diag
+        ? `<span class="acad-retry-status-pill is-error">${esc(diag.badge)}</span>`
+        : `<span class="acad-retry-status-pill">⚡ Ready to Generate</span>`;
+      const diagHtml = diag
+        ? `<div class="acad-retry-diag-box"><div class="acad-retry-diag-title">${esc(diag.title)}</div><div>${esc(diag.hint)}</div></div>`
+        : '';
+      const retryAllBtnHtml = pendingUnitIndices.length > 1
+        ? `<button type="button" class="acad-retry-all-btn" id="acad-retry-all-units-btn" ${acadBusy ? 'disabled' : ''}>🚀 Retry All Pending (${pendingUnitIndices.length} Units)</button>`
+        : '';
+      const settingsBtnHtml = (diag && diag.showSettings)
+        ? `<button type="button" class="acad-retry-settings-btn" id="acad-retry-open-settings-btn">⚙️ Open API Settings</button>`
+        : '';
+
+      return `<div class="acad-retry-unit-card" id="acad-retry-unit-card">
+        <div class="acad-retry-head">
+          ${statusPill}
+          <span style="font-size:0.73rem;font-weight:700;color:var(--muted);">${pendingUnitIndices.length} Pending Unit${pendingUnitIndices.length === 1 ? '' : 's'}</span>
+        </div>
+        <div class="acad-retry-title">Unit ${curUnitNo}: ${esc(sanitizeAcademicIndic(curUnit.title || ''))}</div>
+        <div class="acad-retry-sub">यह यूनिट अभी तैयार नहीं हुई है — नीचे टैप करते ही Exam Questions, Topper Answers और Exhaustive MCQs लाइव जनरेट होंगे।</div>
+        ${diagHtml}
+        ${stagesHtml}
+        <div class="acad-retry-actions">
+          <button type="button" class="acad-retry-unit-btn" id="acad-retry-single-unit-btn" ${acadBusy ? 'disabled' : ''}>⚡ Generate Unit ${curUnitNo} Now</button>
+          ${retryAllBtnHtml}
+          ${settingsBtnHtml}
+        </div>
+      </div>`;
+    };
+
+    if (!q && isCurUnitPending) {
+      outHtml += buildSmartRetryCardHtml();
+    } else if (activeAcadMode === 'descriptive') {
       if (!notes.length) {
-        if (!q && (curUnit.status === 'pending_retry' || !allNotes.length)) {
-          outHtml += `<div class="acad-retry-unit-card">
-            <div style="font-size:0.92rem;font-weight:800;color:var(--ink);">Unit ${curUnit.unitNo || (activeUnitIdx + 1)}: ${esc(sanitizeAcademicIndic(curUnit.title || ''))}</div>
-            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">यह यूनिट अभी तैयार नहीं हुई है — नीचे टैप करके इसे तुरंत जनरेट करें।</div>
-            <button type="button" class="acad-retry-unit-btn" id="acad-retry-single-unit-btn">⚡ Generate Unit ${curUnit.unitNo || (activeUnitIdx + 1)} Now</button>
-          </div>`;
-        } else {
-          outHtml += '<div style="text-align:center;padding:24px;color:var(--muted);font-size:0.84rem;">No matching notes in this unit.</div>';
-        }
+        outHtml += '<div style="text-align:center;padding:24px;color:var(--muted);font-size:0.84rem;">No matching notes in this unit.</div>';
       } else {
         const highestUnlocked = getHighestUnlockedIdx(allNotes);
         if (activeNoteIdx >= allNotes.length) activeNoteIdx = 0;
@@ -49527,21 +49961,21 @@ ${closingNote}
     const retrySingleBtn = bodyEl.querySelector('#acad-retry-single-unit-btn');
     if (retrySingleBtn) {
       retrySingleBtn.addEventListener('click', () => {
-        pendingScanDraft = {
-          subject: book.subject,
-          university: book.university,
-          paperCode: book.paperCode || '',
-          degree: book.degree || 'M.A.',
-          semester: book.semester || 'Semester 1',
-          lang: book.lang || 'Hinglish',
-          scanMode: 'pasted',
-          units: [{
-            unitNo: curUnit.unitNo || (activeUnitIdx + 1),
-            title: curUnit.title || `Unit ${activeUnitIdx + 1}`,
-            topics: Array.isArray(curUnit.topics) && curUnit.topics.length ? curUnit.topics : [curUnit.title || `Unit ${activeUnitIdx + 1}`]
-          }]
-        };
-        generateSelectedAcademicUnits(pendingScanDraft, [0]);
+        retryAcademicUnits(book, [activeUnitIdx]);
+      });
+    }
+    const retryAllBtn = bodyEl.querySelector('#acad-retry-all-units-btn');
+    if (retryAllBtn) {
+      retryAllBtn.addEventListener('click', () => {
+        if (pendingUnitIndices.length) retryAcademicUnits(book, pendingUnitIndices);
+      });
+    }
+    const retrySettingsBtn = bodyEl.querySelector('#acad-retry-open-settings-btn');
+    if (retrySettingsBtn) {
+      retrySettingsBtn.addEventListener('click', () => {
+        const gear = document.getElementById('titan-settings-btn') || document.querySelector('[data-open-settings], .titan-gear-btn');
+        if (gear && typeof gear.click === 'function') gear.click();
+        else if (typeof showToast === 'function') showToast('⚙️ ऊपर दाईं ओर Settings (⚙️) आइकन दबाकर API Key सेव करें।');
       });
     }
 
@@ -50046,16 +50480,83 @@ Unit 1: <Exact Unit Title>
     }
   };
 
+  // --- 4.5 Smart 1-Tap Single / Batch Pending-Unit Retry Launcher ---
+  function retryAcademicUnits(book, unitIndices) {
+    if (!book || !Array.isArray(book.units) || !Array.isArray(unitIndices) || !unitIndices.length) return;
+    if (acadBusy) {
+      if (typeof showToast === 'function') showToast('⏳ एक यूनिट अभी जनरेट हो रही है — कृपया इसके पूरा होने का इंतज़ार करें...');
+      return;
+    }
+    const cleanIdxs = unitIndices.filter(i => Number.isInteger(i) && book.units[i]);
+    if (!cleanIdxs.length) return;
+    const pickedUnits = cleanIdxs.map(i => {
+      const u = book.units[i];
+      return {
+        unitNo: u.unitNo || (i + 1),
+        title: u.title || `Unit ${i + 1}`,
+        topics: Array.isArray(u.topics) && u.topics.length ? u.topics : [u.title || `Unit ${i + 1}`]
+      };
+    });
+    pendingScanDraft = {
+      _targetBookId: book.id,
+      subject: book.subject,
+      university: book.university,
+      paperCode: book.paperCode || '',
+      degree: book.degree || 'M.A.',
+      semester: book.semester || 'Semester 1',
+      lang: book.lang || 'Hinglish',
+      scanMode: 'pasted',
+      units: pickedUnits
+    };
+    _acadLiveGen.active = true;
+    _acadLiveGen.bookId = book.id;
+    _acadLiveGen.targetUnitNos = pickedUnits.map(u => Number(u.unitNo));
+    _acadLiveGen.activeUnitNo = Number(pickedUnits[0].unitNo);
+    _acadLiveGen.stage = 1;
+    _acadLiveGen.pct = 10;
+    _acadLiveGen.startedAt = Date.now();
+    _acadLiveGen.label = `Unit ${pickedUnits[0].unitNo} · 🔍 Stage 1/3: Curating High-Yield Exam Questions...`;
+    renderActiveBook();
+    runChunkedAcademicGeneration(pickedUnits.map((_, idx) => idx));
+  }
+
+  // Safe alias so legacy or external callers never hit ReferenceError
+  function generateSelectedAcademicUnits(draftObj, selectedIndices) {
+    if (draftObj && typeof draftObj === 'object') pendingScanDraft = draftObj;
+    return runChunkedAcademicGeneration(Array.isArray(selectedIndices) && selectedIndices.length ? selectedIndices : [0]);
+  }
+
   // --- 5. Phase 2: Autonomous 3-Stage Textbook Pipeline (Q -> Rich Answer -> All Possible MCQs) ---
   async function runChunkedAcademicGeneration(selectedIndices) {
-    if (acadBusy || !pendingScanDraft) return;
+    if (acadBusy) {
+      if (typeof showToast === 'function') showToast('⏳ एक यूनिट अभी जनरेट हो रही है — कृपया पूरा होने दें...');
+      return;
+    }
+    if (!pendingScanDraft) {
+      if (typeof showToast === 'function') showToast('⚠️ पहले विषय या यूनिट चुनें, फिर Generate दबाएँ।');
+      return;
+    }
     const api = window.__titanBatchApi;
-    if (!api || typeof api.callText !== 'function') return;
+    if (!api || typeof api.callText !== 'function') {
+      _acadLiveGen.active = false;
+      renderActiveBook();
+      if (typeof showToast === 'function') showToast('🔑 AI Engine तैयार नहीं है — Settings (⚙️) में Gemini API Key चेक करें और पेज रीलोड करें।');
+      return;
+    }
 
     const draft = pendingScanDraft;
     acadBusy = true;
     const builtUnits = [];
     const total = selectedIndices.length;
+    if (!_acadLiveGen.active) {
+      _acadLiveGen.active = true;
+      _acadLiveGen.bookId = draft._targetBookId || activeBookId || '';
+      _acadLiveGen.targetUnitNos = selectedIndices.map(si => Number((draft.units[si] && draft.units[si].unitNo) || (si + 1)));
+      _acadLiveGen.activeUnitNo = _acadLiveGen.targetUnitNos[0] || 1;
+      _acadLiveGen.stage = 1;
+      _acadLiveGen.pct = 10;
+      _acadLiveGen.startedAt = Date.now();
+    }
 
     const isPureEnglish = String(draft.lang || '').trim().toLowerCase() === 'english';
     const langRule = isPureEnglish
@@ -50289,12 +50790,35 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
             const uMcqs = await extractExhaustiveUnitMcqs(nArr, `⚡ Unit ${u.unitNo}`, null, null);
             builtUnits[slot.bi] = { unitNo: u.unitNo, title: u.title, topics: u.topics || [], notes: nArr, mcqs: uMcqs, status: 'ready' };
             failedUnitCount = Math.max(0, failedUnitCount - 1);
-          } catch (_) {}
+          } catch (e2) {
+            if (builtUnits[slot.bi]) builtUnits[slot.bi].lastError = String((e2 && e2.message) || builtUnits[slot.bi].lastError || 'API error');
+          }
         }
       }
 
       const readyCount = builtUnits.filter(bu => bu.status !== 'pending_retry').length;
       if (!readyCount) {
+        // Persist diagnostic error onto existing book's pending units so the user sees exact reason immediately!
+        try {
+          const errVault = loadAcadVault();
+          const normK = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '');
+          const bIdx = errVault.findIndex(b =>
+            (draft._targetBookId && b.id === draft._targetBookId) ||
+            (draft.paperCode && b.paperCode && normK(b.paperCode) === normK(draft.paperCode)) ||
+            (normK(b.subject) === normK(draft.subject) && normK(b.semester) === normK(draft.semester))
+          );
+          if (bIdx >= 0 && Array.isArray(errVault[bIdx].units)) {
+            builtUnits.forEach(bu => {
+              const uIdx = errVault[bIdx].units.findIndex(eu => Number(eu.unitNo) === Number(bu.unitNo) || normK(eu.title) === normK(bu.title));
+              if (uIdx >= 0) {
+                errVault[bIdx].units[uIdx].status = 'pending_retry';
+                errVault[bIdx].units[uIdx].lastError = bu.lastError || lastGenErrMsg || 'API error';
+                errVault[bIdx].units[uIdx].lastFailedAt = Date.now();
+              }
+            });
+            saveAcadVault(errVault);
+          }
+        } catch (_) {}
         throw new Error(lastGenErrMsg || 'No units could be generated');
       }
 
@@ -50315,6 +50839,7 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
       const vault = loadAcadVault().filter(b => !b.isDemo);
       const normKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '');
       const matchIdx = vault.findIndex(b => {
+        if (draft._targetBookId && b.id === draft._targetBookId) return true;
         if (bookObj.paperCode && b.paperCode && normKey(b.paperCode) === normKey(bookObj.paperCode)) return true;
         return normKey(b.subject) === normKey(bookObj.subject) && normKey(b.semester) === normKey(bookObj.semester);
       });
@@ -50348,6 +50873,7 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
         activeUnitIdx = 0;
       }
       pendingScanDraft = null;
+      _acadLiveGen.active = false;
       setProg(false);
       renderActiveBook();
       if (typeof showToast === 'function') {
@@ -50360,14 +50886,35 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
               : `🎓 Built ${bookObj.subject} (${builtUnits.length}/${builtUnits.length} Units · Q&A + All MCQs Ready)!`));
       }
     } catch (err) {
+      _acadLiveGen.active = false;
       setProg(false);
       const msg = String(err && err.message || '');
+      // Save NO_API_KEY or unexpected error to target pending units so inline card shows exact reason!
+      try {
+        if (draft && draft._targetBookId && Array.isArray(draft.units)) {
+          const ev = loadAcadVault();
+          const bi = ev.findIndex(b => b.id === draft._targetBookId);
+          if (bi >= 0 && Array.isArray(ev[bi].units)) {
+            draft.units.forEach(du => {
+              const ui = ev[bi].units.findIndex(eu => Number(eu.unitNo) === Number(du.unitNo));
+              if (ui >= 0 && (ev[bi].units[ui].status === 'pending_retry' || !(ev[bi].units[ui].notes || []).length)) {
+                ev[bi].units[ui].status = 'pending_retry';
+                ev[bi].units[ui].lastError = msg || 'API error';
+                ev[bi].units[ui].lastFailedAt = Date.now();
+              }
+            });
+            saveAcadVault(ev);
+          }
+        }
+      } catch (_) {}
+      renderActiveBook();
       if (typeof showToast === 'function') {
-        if (msg === 'NO_API_KEY') showToast('🔑 पहले Settings में Gemini API Key डालो!');
-        else if (/429|quota|rate/i.test(msg)) showToast('⏳ API Rate Limit — 15 second रुक कर फिर से Generate दबाओ!');
-        else showToast(`⚠️ Generation interrupted (${msg.slice(0, 46) || 'Network/JSON'}) — tap Generate again!`);
+        if (msg === 'NO_API_KEY') showToast('🔑 पहले Settings (⚙️) में Gemini API Key डालें और फिर Retry दबाएँ!');
+        else if (/429|quota|rate|503|overloaded/i.test(msg)) showToast('⏳ API Rate Limit — 15–30 सेकंड रुककर फिर से Retry दबाएँ!');
+        else showToast(`⚠️ Generation interrupted (${msg.slice(0, 48) || 'Network/JSON'}) — नीचे कारण देखें और Retry दबाएँ!`);
       }
     } finally {
+      _acadLiveGen.active = false;
       acadBusy = false;
     }
   }
@@ -55118,7 +55665,7 @@ ${docStyles}
     stroke: var(--smj-rope-glow);
     stroke-width: 18;
     stroke-linecap: round;
-    filter: url(#smjGoldGlow);
+    filter: none;
     opacity: 0.78;
   }
   .smj-cord-done {
@@ -58435,13 +58982,7 @@ ${docStyles}
           <stop offset="50%" stop-color="var(--smj-rope-done-2)"/>
           <stop offset="100%" stop-color="var(--smj-rope-done-3)"/>
         </linearGradient>
-        <filter id="smjGoldGlow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="5.5" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
+        <!-- iPadOS WebKit 60fps Lock: Zero SVG GaussianBlur on tall SVG -->
       </defs>`;
 
     for (let i = 0; i < pts.length - 1; i++) {
@@ -58457,7 +58998,7 @@ ${docStyles}
         pathsHtml += `<path class="smj-cord-done-glow" d="${d}"/>`;
         pathsHtml += `<path id="${segId}" class="smj-cord-done ${isWeaving ? 'smj-cord-unlocking' : ''}" d="${d}" style="--cord-len:${approxLen};${isWeaving ? `stroke-dasharray:${approxLen};` : ''}"/>`;
         pathsHtml += `<path class="smj-cord-pulse" d="${d}"/>`;
-        pathsHtml += `<circle r="3.4" fill="#FEF9C3" opacity="0.92"><animateMotion dur="${(2.3 + (i % 3) * 0.45).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`;
+        /* iPadOS 60fps Lock: Removed per-segment CPU SMIL animateMotion */
       } else {
         pathsHtml += `<path class="smj-cord-locked-base" d="${d}"/>`;
         pathsHtml += `<path class="smj-cord-locked-core" d="${d}"/>`;
@@ -61434,14 +61975,44 @@ ${docStyles}
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  /* 2. Reading-Idle & Background-Tab Deep Freeze: lets iPad ProMotion / Android LTPO drop to 10Hz/1Hz while reading quietly */
-  body.titan-reading-idle *,
-  body.titan-reading-idle *::before,
-  body.titan-reading-idle *::after,
-  body.titan-bg-sleep *,
-  body.titan-bg-sleep *::before,
-  body.titan-bg-sleep *::after {
+  /* 2. iPadOS 60fps + Battery Saver: Targeted animation pause (ZERO universal `*` style-recalc storms!) */
+  body.titan-reading-idle .ambient-layer,
+  body.titan-reading-idle .nature-scenery,
+  body.titan-reading-idle #living-creature,
+  body.titan-reading-idle #living-creature > div,
+  body.titan-reading-idle .smj-node-btn,
+  body.titan-reading-idle .smj-start-tag,
+  body.titan-reading-idle .smj-cord-pulse,
+  body.titan-reading-idle .genie-lamp-btn,
+  body.titan-bg-sleep .ambient-layer,
+  body.titan-bg-sleep .nature-scenery,
+  body.titan-bg-sleep #living-creature,
+  body.titan-bg-sleep #living-creature > div,
+  body.titan-bg-sleep .smj-node-btn,
+  body.titan-bg-sleep .smj-start-tag,
+  body.titan-bg-sleep .smj-cord-pulse,
+  body.titan-bg-sleep .genie-lamp-btn {
     animation-play-state: paused !important;
+  }
+  /* 3. iPadOS WebKit Metal Compositor Unblock: eliminate 180-386 per-row backdrop-filter & filter:drop-shadow GPU layers */
+  .smj-node-caption,
+  .smj-chapter-banner,
+  .smj-mile-marker {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .smj-landmark,
+  .smj-cord-done-glow {
+    filter: none !important;
+    -webkit-filter: none !important;
+  }
+  .smj-cord-done-glow {
+    stroke-width: 11px !important;
+    opacity: 0.26 !important;
+  }
+  .smj-node-slot,
+  .smj-chapter-section {
+    contain: layout style;
   }
   /* Never freeze the active Pro Launch Safari Sprint Curtain or Cyclone Celebration */
   #smj-safari-launch-curtain.open,
@@ -61549,16 +62120,15 @@ ${docStyles}
     if (ctx && typeof ctx.suspend === 'function') trackedAudioCtxs.add(ctx);
   };
 
-  // B. Pause/Resume inline SMIL <svg> animations cleanly
+  // B. iPadOS-Safe Targeted SVG Pause (only pauses background ambient/nature SVGs, NEVER walks all 386+ DOM SVGs on touch!)
   let svgsPaused = false;
   function setSvgAnimationsPaused(shouldPause) {
     if (svgsPaused === shouldPause) return;
     svgsPaused = shouldPause;
     try {
-      const svgs = document.querySelectorAll('svg');
+      const svgs = document.querySelectorAll('#nature-stage svg, #living-creature svg');
       for (let i = 0; i < svgs.length; i++) {
         const s = svgs[i];
-        if (shouldPause && s.closest && s.closest('#smj-safari-launch-curtain, #smj-cyclone-modal')) continue;
         if (shouldPause && typeof s.pauseAnimations === 'function') s.pauseAnimations();
         else if (!shouldPause && typeof s.unpauseAnimations === 'function') s.unpauseAnimations();
       }
@@ -61590,11 +62160,17 @@ ${docStyles}
     setSvgAnimationsPaused(true);
   }
 
+  let lastWakeTs = 0;
   function wakeFromIdle() {
-    if (document.body.classList.contains('titan-reading-idle')) {
+    const now = Date.now();
+    const wasIdle = document.body.classList.contains('titan-reading-idle');
+    if (wasIdle) {
       document.body.classList.remove('titan-reading-idle');
       setSvgAnimationsPaused(false);
+    } else if (now - lastWakeTs < 1200) {
+      return; /* Zero-overhead fast path during active scrolling/tapping on iPad */
     }
+    lastWakeTs = now;
     if (idleTimer) clearTimeout(idleTimer);
     idleTimer = setTimeout(enterReadingIdle, IDLE_FREEZE_MS);
   }
