@@ -18129,6 +18129,94 @@ body[data-universe="chat"] .shastrya-creator-footer {
 }
 
 </style>
+<style id="titan-omni-genie-css">
+/* ============================================================================
+   OMNI-AWARE LIVE GENIE 2.0 — UNIVERSAL LAYERING + LIVE CONTEXT LOCK PILL
+   ============================================================================ */
+.genie-lamp-dock {
+  z-index: 9610 !important;
+}
+body[data-universe="chat"] #genie-lamp-dock,
+body.titan-univ-academic[data-universe="chat"] #genie-lamp-dock {
+  z-index: 9610 !important;
+}
+body.genie-speaker-open #genie-lamp-dock {
+  z-index: 9620 !important;
+}
+.genie-voice-stage {
+  z-index: 9630 !important;
+}
+.guru-live-dock {
+  z-index: 9640 !important;
+}
+#voice-modal-backdrop {
+  z-index: 10080 !important;
+}
+/* Give Learn Mode bottom CTA breathing room above floating 3D Magic Lamp */
+#smj-learn-overlay.open #smj-learn-body {
+  padding-bottom: 118px !important;
+}
+/* Never pause active Genie voice animations during Reading-Idle Governor */
+body.genie-speaker-open .genie-voice-stage,
+body.genie-speaker-open .genie-voice-stage *,
+body.genie-speaker-open .guru-live-dock,
+body.genie-speaker-open .guru-live-dock * {
+  animation-play-state: running !important;
+}
+/* Sleek Glassmorphic Live Context Lock Pill inside Genie Dock */
+.guru-live-ctx-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(245, 158, 11, 0.14));
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #d1fae5;
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.guru-live-ctx-pill #guru-live-ctx-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.guru-live-ctx-pill .guru-ctx-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399, 0 0 14px rgba(52, 211, 153, 0.75);
+  animation: guruCtxPulseDot 1.8s ease-in-out infinite;
+}
+@keyframes guruCtxPulseDot {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  50% { transform: scale(1.25); opacity: 1; }
+}
+.guru-live-ctx-pill.is-ctx-sync-pulse {
+  border-color: rgba(251, 191, 36, 0.92);
+  color: #fef3c7;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: scale(1.035);
+}
+.guru-live-ctx-pill.is-ctx-sync-pulse .guru-ctx-dot {
+  background: #fbbf24;
+  box-shadow: 0 0 10px #fbbf24;
+}
+body.genie-speaker-open .guru-live-dock .guru-live-ctx-pill {
+  font-size: 0.66rem;
+  padding: 3px 9px;
+}
+</style>
 </head>
 <body data-universe="mcq">
 <!-- SHASTRYA ARCHITECTURAL CINEMA INTRO (MASTERPIECE EDITION) -->
@@ -20030,6 +20118,7 @@ body[data-universe="chat"] .shastrya-creator-footer {
 
 <!-- FLOATING TITAN GURU CONVERSATION DOCK (ULTRA-PREMIUM HANDS-FREE UI) -->
 <div class="guru-live-dock no-print" id="guru-live-dock" style="flex-direction:column; border-radius:22px; padding:12px 15px; gap:9px; width:min(490px, 94vw);">
+  <div id="guru-live-ctx-pill" class="guru-live-ctx-pill" style="display:none;"><span class="guru-ctx-dot"></span><span id="guru-live-ctx-text">Live Context Locked</span></div>
   <div id="guru-live-caption" style="display:none; width:100%; font-size:0.81rem; line-height:1.48; color:#f1f5f9; background:rgba(255,255,255,0.08); padding:9px 11px; border-radius:12px; max-height:94px; overflow-y:auto;"></div>
   <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%;">
     <div style="display:flex; align-items:center; gap:11px; min-width:0; cursor:pointer;" id="guru-orb-trigger" title="Tap to Interrupt &amp; Speak Immediately">
@@ -24194,8 +24283,77 @@ function stopActiveVoicePlayback() {
   if (typeof window.resumeFocusMusicAfterGenie === 'function') window.resumeFocusMusicAfterGenie();
 }
 
+function updateGuruLiveContextPill(label, pulse) {
+  const pill = document.getElementById('guru-live-ctx-pill');
+  const txt = document.getElementById('guru-live-ctx-text');
+  if (!pill || !txt) return;
+  if (!label) {
+    pill.style.display = 'none';
+    return;
+  }
+  txt.textContent = label;
+  pill.style.display = 'inline-flex';
+  if (pulse) {
+    pill.classList.remove('is-ctx-sync-pulse');
+    void pill.offsetWidth;
+    pill.classList.add('is-ctx-sync-pulse');
+    clearTimeout(pill._pulseTimer);
+    pill._pulseTimer = setTimeout(() => pill.classList.remove('is-ctx-sync-pulse'), 900);
+  }
+}
+window.updateGuruLiveContextPill = updateGuruLiveContextPill;
+
 function formatQuestionContextSnippet(q) {
   if (!q) return '';
+  if (q && q.__isLearnCard) {
+    const kindLabel = q.cardKind === 'teach' ? 'Concept Teaching Card'
+      : q.cardKind === 'blank' ? 'Fill-in-the-Blank Active Drill'
+      : q.cardKind === 'tf' ? 'True / False Exam Trap Drill'
+      : q.cardKind === 'match' ? 'Match-the-Pairs Drill'
+      : q.cardKind === 'order' ? 'Sequence Order Drill'
+      : q.cardKind === 'learn_complete' ? 'Level Learn Complete Screen'
+      : 'Interactive Learn Card';
+    const parts = [
+      `ACTIVE INTERACTIVE LEARN MODE CARD (100% LOCKED TO LIVE SCREEN):`,
+      `Level: Level ${q.learnLevel || 1}${q.learnChapter ? ' — ' + cleanTextForSpeech(q.learnChapter) : ''}`,
+      `Progress: Card ${q.stepNo || 1} of ${q.stepTotal || 1} (${kindLabel})`,
+      `Title: ${cleanTextForSpeech(q.title || '')}`
+    ];
+    if (q.formula) parts.push(`Formula / Rule: ${cleanTextForSpeech(q.formula)}`);
+    if (q.body) parts.push(`On-Screen Content / Prompt: ${cleanTextForSpeech(q.body)}`);
+    if (q.analogy) parts.push(`Built-in Analogy: ${cleanTextForSpeech(q.analogy)}`);
+    if (q.compare) parts.push(`Comparison Strip: ${cleanTextForSpeech(q.compare)}`);
+    if (q.optionsText) parts.push(`Options / Pairs / Steps on Screen: ${cleanTextForSpeech(q.optionsText)}`);
+    if (q.cardKind === 'teach' || q.cardKind === 'learn_complete') {
+      if (q.insight) parts.push(`Key Exam Insight: ${cleanTextForSpeech(q.insight)}`);
+      parts.push(`RULE: Explain THIS exact Learn Card naturally in warm conversational Hindi with everyday Indian examples. NEVER ask for MCQ A/B/C/D option lock ("ताला लगा दें क्या?").`);
+    } else if (q.isAnswered) {
+      parts.push(`STATUS: Student ALREADY answered/checked this drill on screen.`);
+      if (q.correctAnswer) parts.push(`Correct Answer: ${cleanTextForSpeech(q.correctAnswer)}`);
+      if (q.insight) parts.push(`Key Exam Insight: ${cleanTextForSpeech(q.insight)}`);
+      parts.push(`RULE: Explain clearly why this answer works and lock the concept into memory. NEVER ask for MCQ A/B/C/D option lock.`);
+    } else {
+      parts.push(`STATUS: Student has NOT answered this Learn drill yet.`);
+      if (q.correctAnswer) parts.push(`Hidden Correct Answer (DO NOT SPOIL unless student explicitly asks!): ${cleanTextForSpeech(q.correctAnswer)}`);
+      if (q.insight) parts.push(`Key Insight (for gentle hinting): ${cleanTextForSpeech(q.insight)}`);
+      parts.push(`RULE: Guide the student with smart hints and everyday analogies WITHOUT spoiling the final answer unless they explicitly ask for the answer. NEVER ask for MCQ A/B/C/D option lock.`);
+    }
+    return parts.join('\n');
+  }
+  if (q && q.__isJourneyMap) {
+    return [
+      `ACTIVE SCREEN: MASTERY JOURNEY MAP (HOME ROADMAP)`,
+      `Current Pack / Subject: ${cleanTextForSpeech(q.packTitle || 'Active Study Pack')}`,
+      `Progress: ${q.masteredCount || 0} of ${q.totalLevels || 0} Levels Mastered`,
+      `Current Active Frontier Level: Level ${q.activeLevel || 1}${q.activeLevelTitle ? ' — ' + cleanTextForSpeech(q.activeLevelTitle) : ''}`,
+      `Active Level Learn Mode Status: ${q.activeLevelLearnDone ? 'Learn Mode Done (Ready for Pro Mode!)' : 'Learn Mode Pending (Recommended first step)'}`,
+      q.streakDays ? `Current Study Streak: ${q.streakDays} day(s)` : '',
+      `RULE: You are mentoring the student right on their Mastery Journey Map. Help them plan their next step, give a crisp preview of their active Level ${q.activeLevel || 1} topic, motivate them, or answer any study doubt warmly in natural Hindi. NEVER ask for MCQ A/B/C/D option lock ("ताला लगा दें क्या?").`
+    ].filter(Boolean).join('\n');
+  }
+  if (q && q.__isAcademicNote) {
+    return `ACTIVE ACADEMIC QUESTION (LOCKED TO SINGLE QUESTION ON SCREEN):\nSubject: ${q.acadSubject || ''}\nUnit: ${q.acadUnit || ''}\nQuestion / Topic: ${cleanTextForSpeech(q.en || '')}\nMarks: ${q.acadMarks || '10-15 Marks'}\nKeywords: ${q.acadKeywords || ''}\nTextbook Answer on Screen:\n${cleanTextForSpeech(q.flowHtml || '')}\nExam Tip: ${cleanTextForSpeech(q.hook || '')}\nRULE: Stay 100% locked to THIS single Academic question & answer shown on screen. Explain it clearly in warm conversational Hindi with everyday Indian examples and exam-writing tips. Never ask for MCQ A/B/C/D option lock unless the student asks.`;
+  }
   const hist = typeof getActiveHist === 'function' ? getActiveHist() : {};
   const rec = hist[q.id];
   const isAnswered = !!rec;
@@ -24209,9 +24367,6 @@ function formatQuestionContextSnippet(q) {
     const corrLetter = corrDisp >= 0 ? ['A','B','C','D'][corrDisp] : '?';
     const resTag = rec.status === 'correct' ? 'CORRECT' : 'WRONG';
     statusBlock = `STATUS: ALREADY LOCKED ON SCREEN — Student selected Option ${selLetter} (${resTag}). NEVER ask "ताला लगा दें क्या?" or offer to lock an option for this question!\nCorrect Answer: Option ${corrLetter} (${cleanTextForSpeech(q.opts[q.ans])})\nConcept: ${cleanTextForSpeech(q.flowHtml || q.ankiFact || '')}\nHook: ${cleanTextForSpeech(q.hook || '')}`;
-  }
-  if (q && q.__isAcademicNote) {
-    return `ACTIVE ACADEMIC QUESTION (LOCKED TO SINGLE QUESTION ON SCREEN):\nSubject: ${q.acadSubject || ''}\nUnit: ${q.acadUnit || ''}\nQuestion / Topic: ${cleanTextForSpeech(q.en || '')}\nMarks: ${q.acadMarks || '10-15 Marks'}\nKeywords: ${q.acadKeywords || ''}\nTextbook Answer on Screen:\n${cleanTextForSpeech(q.flowHtml || '')}\nExam Tip: ${cleanTextForSpeech(q.hook || '')}\nRULE: Stay 100% locked to THIS single Academic question & answer shown on screen. Explain it clearly in warm conversational Hindi with everyday Indian examples and exam-writing tips. Never ask for MCQ A/B/C/D option lock unless the student asks.`;
   }
   return `ACTIVE QUESTION (Q#${q.id}):\nEnglish: ${cleanTextForSpeech(q.en || q.hi)}\nHindi: ${cleanTextForSpeech(q.hi || '')}\nOptions: ${optsTxt}\n${statusBlock}`;
 }
@@ -24295,6 +24450,7 @@ ULTRA-HUMANIZED GENIE VOICE & EMOTIONAL INTELLIGENCE RULES:
 
 // KBC VOICE OPTION LOCK + AUTO-NEXT QUESTION EXECUTOR (SHUFFLED-SAFE!)
 function executeGuruLockOption(letterRaw) {
+  if (guruActiveQ && (guruActiveQ.__isLearnCard || guruActiveQ.__isJourneyMap || guruActiveQ.__isAcademicNote)) return { ok: false, error: 'MCQ option lock is only available in Pro MCQ Mode.' };
   const letter = String(letterRaw || '').trim().toUpperCase().replace(/[^ABCD]/g, '').slice(0, 1);
   const dispIdx = ['A', 'B', 'C', 'D'].indexOf(letter);
   if (dispIdx < 0 || !activeSpeakingQid || activeSpeakingQid === 'test') {
@@ -24322,6 +24478,7 @@ function executeGuruLockOption(letterRaw) {
 }
 
 function executeGuruGoNextQuestion() {
+  if (guruActiveQ && (guruActiveQ.__isLearnCard || guruActiveQ.__isJourneyMap || guruActiveQ.__isAcademicNote)) return { ok: false, error: 'Next MCQ navigation is only available in Pro MCQ Mode.' };
   const { slice } = getActiveBatchSlice();
   const hist = typeof getActiveHist === 'function' ? getActiveHist() : {};
   const curIdx = slice.indexOf(activeSpeakingQid);
@@ -24359,12 +24516,64 @@ function triggerGuruQuickAction(kind) {
   sendGuruTurn(prompt);
 }
 
+// OMNI LIVE CONTEXT AUTO-SWITCH (Learn Cards, Journey Map, Pro Mode, Academic — zero drop!)
+window.syncGuruToOmniContext = function(ctxObj, reason) {
+  if (!ctxObj) return;
+  if (guruSessionMode !== 'tutor') return;
+  if (!activeSpeakingQid || activeSpeakingQid === 'test') return;
+  const newId = ctxObj.id || 'omni';
+  const prevQ = guruActiveQ;
+  const sameCardState = prevQ && prevQ.id === newId
+    && !!prevQ.isAnswered === !!ctxObj.isAnswered
+    && (prevQ.langMode || '') === (ctxObj.langMode || '');
+  if (sameCardState) return;
+
+  activeSpeakingQid = newId;
+  guruActiveQ = ctxObj;
+  const titleEl = document.getElementById('guru-dock-title');
+  if (titleEl) {
+    if (ctxObj.__isLearnCard) {
+      titleEl.textContent = `🧠 Learn L${ctxObj.learnLevel || 1} · ${ctxObj.stepNo || 1}/${ctxObj.stepTotal || 1}`;
+    } else if (ctxObj.__isJourneyMap) {
+      titleEl.textContent = `🗺️ Journey · L${ctxObj.activeLevel || 1}`;
+    } else if (ctxObj.__isAcademicNote) {
+      titleEl.textContent = `🎓 Genie · U${ctxObj.acadUnitNo} Q${ctxObj.acadQNo}`;
+    } else {
+      titleEl.textContent = `Titan Guru · Q#${ctxObj.id}`;
+    }
+  }
+  if (ctxObj.liveBadge) {
+    updateGuruLiveContextPill(ctxObj.liveBadge, true);
+  } else if (ctxObj.__isLearnCard) {
+    updateGuruLiveContextPill(`🧠 Learn L${ctxObj.learnLevel || 1} · ${ctxObj.stepNo || 1}/${ctxObj.stepTotal || 1}`, true);
+  } else if (ctxObj.__isJourneyMap) {
+    updateGuruLiveContextPill(`🗺️ Journey Map · L${ctxObj.activeLevel || 1} Active`, true);
+  } else if (ctxObj.id != null) {
+    updateGuruLiveContextPill(`🎯 Pro Mode · Q#${ctxObj.id}`, true);
+  }
+
+  if (guruLiveConnected && guruLiveWs && guruLiveWs.readyState === WebSocket.OPEN) {
+    try {
+      guruLiveWs.send(JSON.stringify({
+        clientContent: {
+          turns: [{ role: 'user', parts: [{ text: `[LIVE CONTEXT SWITCH: ${reason || 'Student moved to a new screen/card'}]\n${formatQuestionContextSnippet(ctxObj)}` }] }],
+          turnComplete: false
+        }
+      }));
+    } catch (_) {}
+  } else {
+    guruChatHistory = [];
+  }
+};
+
 // SMART AUTO-QUESTION CONTEXT SWITCH (Q121 -> Q122 seamlessly when scrolling!)
 function syncGuruToFocusedQuestion(newQid) {
   if (guruSessionMode === 'quiz') return;
+  if (document.querySelector('#smj-learn-overlay.open') || document.body.classList.contains('smj-journey-active')) return;
   if (!activeSpeakingQid || activeSpeakingQid === 'test' || !newQid || newQid === activeSpeakingQid) return;
   if (guruSwitchDebounce) clearTimeout(guruSwitchDebounce);
   guruSwitchDebounce = setTimeout(() => {
+    if (document.querySelector('#smj-learn-overlay.open') || document.body.classList.contains('smj-journey-active')) return;
     if (!activeSpeakingQid || activeSpeakingQid === 'test' || newQid === activeSpeakingQid) return;
     const newQ = QUIZ_DATA.find(x => x.id === newQid);
     if (!newQ) return;
@@ -24376,6 +24585,7 @@ function syncGuruToFocusedQuestion(newQid) {
     guruActiveQ = newQ;
     const titleEl = document.getElementById('guru-dock-title');
     if (titleEl) titleEl.textContent = `Titan Guru · Q#${newQ.id}`;
+    updateGuruLiveContextPill(`🎯 Pro Mode · Q#${newQ.id}`, true);
 
     // Silently inject new question context into Live WebSocket OR HTTPS history without glitching!
     if (guruLiveConnected && guruLiveWs && guruLiveWs.readyState === WebSocket.OPEN) {
@@ -24471,7 +24681,7 @@ function tryStartInstantLiveWebSocket(q, qidTag, btnEl, cfg) {
               speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cfg.voiceName } } }
             },
             systemInstruction: { parts: [{ text: buildTitanGuruSystemPrompt(q, cfg) }] },
-            ...(guruSessionMode === 'chat_live' ? {} : {
+            ...((guruSessionMode === 'chat_live' || (q && (q.__isLearnCard || q.__isJourneyMap || q.__isAcademicNote))) ? {} : {
               tools: [{
                 functionDeclarations: guruSessionMode === 'doc_live'
                   ? [
@@ -24519,9 +24729,15 @@ function tryStartInstantLiveWebSocket(q, qidTag, btnEl, cfg) {
 
             const kickoff = !q
               ? '2 लाइन का एकदम natural, warm human स्वागत बोलो।'
-              : (guruSessionMode === 'quiz'
-                ? 'Hands-free quiz शुरू करो! पहले यह सवाल साफ-साफ पढ़ो, फिर चारों options (A, B, C, D) आराम से पढ़ो और विनम्रता से पूछो कि किस option पर ताला लगाया जाए।'
-                : 'हुकुम आका! इस सवाल को आराम से, तसल्ली से, एक बढ़िया रोज़मर्रा के देसी उदाहरण के साथ समझाओ कि असल में क्या पूछा गया है, इसका सही कॉन्सेप्ट और एग्जाम ट्रैप क्या है, और फिर प्यार से पूछो कि कोई डाउट है क्या।');
+              : (q.__isLearnCard
+                ? (q.cardKind === 'teach'
+                  ? 'हुकुम आका! इस Learn Card के कॉन्सेप्ट को एकदम ज़ीरो लेवल से, एक मज़ेदार रोज़मर्रा के देसी उदाहरण के साथ आराम से समझाओ, और फिर प्यार से पूछो कि कोई डाउट है क्या।'
+                  : 'हुकुम आका! इस Learn Drill को बिना सीधा जवाब लीक किए, एक smart देसी hint के साथ समझाओ ताकि मैं खुद सही जवाब पकड़ सकूँ!')
+                : (q.__isJourneyMap
+                  ? 'हुकुम आका! मेरे Journey Map की करंट प्रोग्रेस देखकर जोश भर दो और अगले एक्टिव लेवल के बारे में 2-3 लाइन का प्यारा सा प्लान बताओ!'
+                  : (guruSessionMode === 'quiz'
+                    ? 'Hands-free quiz शुरू करो! पहले यह सवाल साफ-साफ पढ़ो, फिर चारों options (A, B, C, D) आराम से पढ़ो और विनम्रता से पूछो कि किस option पर ताला लगाया जाए।'
+                    : 'हुकुम आका! इस सवाल को आराम से, तसल्ली से, एक बढ़िया रोज़मर्रा के देसी उदाहरण के साथ समझाओ कि असल में क्या पूछा गया है, इसका सही कॉन्सेप्ट और एग्जाम ट्रैप क्या है, और फिर प्यार से पूछो कि कोई डाउट है क्या।')));
             if (guruSessionMode === 'doc_live') {
               // Stay completely SILENT on launch! Wait until student taps the cute ▶ inside Spotlight or speaks!
               window.__guruPendingDocSnaps = null;
@@ -25212,6 +25428,16 @@ window.toggleLampVoiceAssistant = function() {
     stopActiveVoicePlayback();
     return;
   }
+  // PRIORITY 1: Interactive Learn Mode Overlay (always auto-lock to the exact active Learn Card!)
+  if (document.querySelector('#smj-learn-overlay.open') && typeof window.__getSmjLiveGenieContext === 'function') {
+    const learnCtx = window.__getSmjLiveGenieContext();
+    if (learnCtx) {
+      unlockGuruAudioSync();
+      guruSessionMode = 'tutor';
+      startTitanGuruLive(learnCtx, learnCtx.id, null);
+      return;
+    }
+  }
   const activeUni = document.body.getAttribute('data-universe') || 'mcq';
   if (activeUni === 'pdf') {
     if (typeof window.__startDocLiveFromLamp === 'function') window.__startDocLiveFromLamp();
@@ -25224,6 +25450,16 @@ window.toggleLampVoiceAssistant = function() {
   if (activeUni === 'mcq' && document.body.classList.contains('titan-univ-academic')) {
     if (typeof window.__startAcademicLiveFromLamp === 'function') {
       window.__startAcademicLiveFromLamp();
+      return;
+    }
+  }
+  // PRIORITY 5: Mastery Journey Map (auto-lock to roadmap, active frontier level & streak!)
+  if (document.body.classList.contains('smj-journey-active') && typeof window.__getSmjLiveGenieContext === 'function') {
+    const mapCtx = window.__getSmjLiveGenieContext();
+    if (mapCtx) {
+      unlockGuruAudioSync();
+      guruSessionMode = 'tutor';
+      startTitanGuruLive(mapCtx, mapCtx.id, null);
       return;
     }
   }
@@ -25255,7 +25491,9 @@ async function startTitanGuruLive(q, qidTag, btnEl) {
   if (btnEl) { btnEl.classList.add('is-loading'); btnEl.textContent = '⏳'; }
   const dock = document.getElementById('guru-live-dock');
   const titleEl = document.getElementById('guru-dock-title');
-  if (titleEl) titleEl.textContent = guruSessionMode === 'chat_live' ? '🧞 Ask Guru Live' : guruSessionMode === 'doc_live' ? '🧞 Doc Live Genie' : (q && q.__isAcademicNote ? `🎓 Genie · U${q.acadUnitNo} Q${q.acadQNo}` : (q ? `${guruSessionMode === 'quiz' ? '🎯 Voice Quiz' : 'Titan Guru'} · Q#${q.id}` : 'Titan Guru · Live'));
+  if (titleEl) titleEl.textContent = guruSessionMode === 'chat_live' ? '🧞 Ask Guru Live' : guruSessionMode === 'doc_live' ? '🧞 Doc Live Genie' : (q && q.__isLearnCard ? `🧠 Learn L${q.learnLevel || 1} · ${q.stepNo || 1}/${q.stepTotal || 1}` : (q && q.__isJourneyMap ? `🗺️ Journey · L${q.activeLevel || 1}` : (q && q.__isAcademicNote ? `🎓 Genie · U${q.acadUnitNo} Q${q.acadQNo}` : (q ? `${guruSessionMode === 'quiz' ? '🎯 Voice Quiz' : 'Titan Guru'} · Q#${q.id}` : 'Titan Guru · Live'))));
+  const ctxPillLabel = guruSessionMode === 'chat_live' ? '💬 Ask Guru Lounge' : guruSessionMode === 'doc_live' ? '📄 Doc Spotlight' : (q && q.liveBadge ? q.liveBadge : (q && q.__isAcademicNote ? `🎓 Academic · U${q.acadUnitNo} Q${q.acadQNo}` : (q ? `${guruSessionMode === 'quiz' ? '🎯 Voice Quiz' : '🎯 Pro Mode'} · Q#${q.id}` : '✨ Live Genie Ready')));
+  updateGuruLiveContextPill(ctxPillLabel, true);
   if (dock) dock.style.display = 'flex';
   setGuruCaption('');
   if (typeof window.showLiveLampGenie === 'function') window.showLiveLampGenie('thinking');
@@ -25274,9 +25512,15 @@ async function startTitanGuruLive(q, qidTag, btnEl) {
   if (btnEl) { btnEl.classList.remove('is-loading'); btnEl.classList.add('is-speaking'); btnEl.textContent = '✨'; }
   const kickoff = !q
     ? 'हुकुम आका! 2 लाइन का एकदम natural, warm human स्वागत बोलो।'
-    : (guruSessionMode === 'quiz'
-      ? 'Hands-free quiz शुरू करो! पहले यह सवाल साफ-साफ पढ़ो, फिर चारों options (A, B, C, D) आराम से पढ़ो और विनम्रता से पूछो कि किस option पर ताला लगाया जाए।'
-      : 'इस सवाल को एकदम तसल्ली से, आराम-आराम से, बिल्कुल आसान देसी हिंदी और असली ज़िंदगी के उदाहरण से पूरा समझाओ कि सवाल क्या पूछ रहा है, इसके पीछे का असली concept क्या है, और फिर प्यार से पूछो कि कोई और doubt या cross-question हो तो खुलकर पूछो।');
+    : (q.__isLearnCard
+      ? (q.cardKind === 'teach'
+        ? 'हुकुम आका! इस Learn Card के कॉन्सेप्ट को एकदम ज़ीरो लेवल से, एक मज़ेदार रोज़मर्रा के देसी उदाहरण के साथ आराम से समझाओ, और फिर प्यार से पूछो कि कोई डाउट है क्या।'
+        : 'हुकुम आका! इस Learn Drill को बिना सीधा जवाब लीक किए, एक smart देसी hint के साथ समझाओ ताकि मैं खुद सही जवाब पकड़ सकूँ!')
+      : (q.__isJourneyMap
+        ? 'हुकुम आका! मेरे Journey Map की करंट प्रोग्रेस देखकर जोश भर दो और अगले एक्टिव लेवल के बारे में 2-3 लाइन का प्यारा सा प्लान बताओ!'
+        : (guruSessionMode === 'quiz'
+          ? 'Hands-free quiz शुरू करो! पहले यह सवाल साफ-साफ पढ़ो, फिर चारों options (A, B, C, D) आराम से पढ़ो और विनम्रता से पूछो कि किस option पर ताला लगाया जाए।'
+          : 'इस सवाल को एकदम तसल्ली से, आराम-आराम से, बिल्कुल आसान देसी हिंदी और असली ज़िंदगी के उदाहरण से पूरा समझाओ कि सवाल क्या पूछ रहा है, इसके पीछे का असली concept क्या है, और फिर प्यार से पूछो कि कोई और doubt या cross-question हो तो खुलकर पूछो।')));
   if (guruSessionMode === 'doc_live') {
     window.__guruPendingDocSnaps = null;
     guruLiveAwaitingStart = true;
@@ -26522,11 +26766,8 @@ function handleAnswerClick(qid, origIdx) {
   if (gateStatus.mastered) {
     playFeedbackSound('fanfare');
     triggerConfetti();
-    if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.onProLevelMastered === 'function') {
-      setTimeout(() => window.__shastryaMasteryJourney.onProLevelMastered(), 280);
-    } else if (typeof window.summonGenieSpirit === 'function') {
-      setTimeout(() => window.summonGenieSpirit('👑 Level Mastered!', true), 220);
-    }
+    /* User-paced mastery: stay on Q5 so user can read explanation, tap 1D/3D/7D/15D/Mastered,
+       scroll up to review Q1-Q5, and tap the bottom Level Complete CTA to summon Cyclone Genie! */
   } else {
     playFeedbackSound(isCorrect ? 'correct' : 'wrong');
   }
@@ -26545,9 +26786,6 @@ function handleAnswerClick(qid, origIdx) {
     if (allDone && wrongLeft === 0) {
       playFeedbackSound('fanfare');
       if (typeof triggerConfetti === 'function') triggerConfetti();
-      if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.onProLevelMastered === 'function') {
-        setTimeout(() => window.__shastryaMasteryJourney.onProLevelMastered(), 280);
-      }
     }
   }
   updateSafariAndStats(true, isCorrect);
@@ -38587,12 +38825,12 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
           <div class="pm-vts-top">
             <span class="pm-vts-vault-pill" id="pm-dms-doc-pill">📄 Study Document</span>
             <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-              <span class="pm-vts-done-stat" id="pm-dms-stat">0/0 Cloud</span>
-              <button type="button" class="pm-dms-rescan-btn" id="pm-dms-rescan" title="Re-scan document macro topics">↻ Rescan</button>
+              <span class="pm-vts-done-stat" id="pm-dms-stat">0/0 Ready</span>
+              <button type="button" class="pm-dms-rescan-btn" id="pm-dms-rescan" title="Run AI Smart Scan to map chapters and sub-topics">✦ Smart Scan</button>
             </div>
           </div>
           <div class="pm-dms-scan-bar hidden" id="pm-dms-scan-bar">
-            <span id="pm-dms-scan-msg">Smart Scanning Document...</span>
+            <span id="pm-dms-scan-msg">Smart Scanning Book Blueprint...</span>
             <div class="pm-dms-prog-track"><div class="pm-dms-prog-fill" id="pm-dms-prog-fill"></div></div>
           </div>
           <input type="text" class="pm-topic-search hidden" id="pm-dms-search" placeholder="Filter macro topics in this document..." autocomplete="off" />
@@ -38626,11 +38864,11 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
           <div class="pm-cloud-row">
             <button type="button" class="pm-cloud-btn" id="pm-cloud-action-btn">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-              <span id="pm-cloud-btn-lbl">Prepare Offline Audio</span>
+              <span id="pm-cloud-btn-lbl">Craft Audio Episode</span>
             </button>
             <a class="pm-cloud-btn ghost hidden" id="pm-cloud-dl-mp3" download style="text-decoration:none;">↓ MP3</a>
             <button type="button" class="pm-cloud-btn ghost pm-cloud-arcade-mini" id="pm-cloud-arcade-mini" title="Play Offline Cosmic Arcade" aria-label="Play Offline Arcade"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg><span>Arcade</span></button>
-            <button type="button" class="pm-cloud-gear hidden" id="pm-cloud-gear-btn" title="Background Studio Settings" aria-label="Background Studio Settings">
+            <button type="button" class="pm-cloud-gear" id="pm-cloud-gear-btn" title="Studio Connection Settings" aria-label="Studio Connection Settings">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </button>
           </div>
@@ -42110,6 +42348,142 @@ Return STRICT JSON only.`;
     }));
   }
 
+
+  async function _refineMacroBlueprintWithAI(rawEntries, pageLines, safeTotal, docName, onProgress) {
+    try {
+      const keyPool = (typeof getApiKeyPoolSafe === 'function') ? getApiKeyPoolSafe() : [];
+      if (!Array.isArray(keyPool) || !keyPool.length) return null;
+
+      // Build compact page-heading skeleton (tiny token footprint, never full PDF body text)
+      const skeletonLines = [];
+      const seenSk = new Set();
+      const pushSk = (pg, txt) => {
+        const clean = _cleanHeadingLine(txt);
+        if (!clean || clean.length < 3 || clean.length > 96) return;
+        const k = pg + '|' + clean.toLowerCase();
+        if (seenSk.has(k)) return;
+        seenSk.add(k);
+        skeletonLines.push(`p.${pg}: ${clean}`);
+      };
+
+      for (const e of (rawEntries || [])) {
+        if (e && e.title && e.startPage) pushSk(e.startPage, e.title);
+      }
+      if (skeletonLines.length < 10 && Array.isArray(pageLines) && pageLines.length) {
+        const step = pageLines.length > 90 ? Math.ceil(pageLines.length / 90) : 1;
+        for (let i = 0; i < pageLines.length; i += step) {
+          const pl = pageLines[i];
+          if (!pl || !Array.isArray(pl.lines)) continue;
+          const topCandidates = pl.lines.slice(0, 4).filter(l => l && l.text && l.text.length >= 4 && l.text.length <= 92 && !_isBoilerplateHeading(l.text));
+          if (topCandidates.length) pushSk(pl.page, topCandidates[0].text);
+        }
+      }
+      if (skeletonLines.length < 2) return null;
+
+      if (typeof onProgress === 'function') {
+        try { onProgress(safeTotal, safeTotal, 'AI Smart Scan · Mapping Chapters...'); } catch (_) {}
+      }
+
+      const compactSkeleton = skeletonLines.slice(0, 120).join('\n');
+      const prompt = [
+        `You are an expert academic book architect. Analyze the following compact page-heading skeleton from "${String(docName || 'Study Book').slice(0, 80)}" (Total pages: ${safeTotal}).`,
+        `Group the content into clean, study-ready MACRO CHAPTERS or UNITS.`,
+        `Rules:`,
+        `1. Identify true Macro Chapters/Units with contiguous startPage and endPage covering pages 1 to ${safeTotal} with ZERO gaps and ZERO overlaps.`,
+        `2. Merge tiny or short micro-topics (<2 pages) into their parent Macro Chapter, and list those absorbed sub-topics inside that chapter's "subTopics" array (up to 6 concise names).`,
+        `3. Skip boilerplate pages (Index, Table of Contents, Preface, Copyright, Bibliography, Acknowledgements) when naming chapters.`,
+        `4. Keep chapter titles clean, concise, and professional (no trailing page numbers or dots).`,
+        `5. Return ONLY valid JSON matching this exact schema: {"chapters":[{"title":"Chapter Title","startPage":1,"endPage":12,"subTopics":["Sub-topic A","Sub-topic B"]}]}`,
+        ``,
+        `Skeleton:`,
+        compactSkeleton
+      ].join('\n');
+
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+      const apiKey = keyPool[0];
+      let parsedJson = null;
+
+      for (const model of models) {
+        try {
+          const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 16000) : null;
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: ctrl ? ctrl.signal : undefined,
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: prompt }] }],
+              generationConfig: {
+                temperature: 0.15,
+                responseMimeType: 'application/json',
+                maxOutputTokens: 2048
+              }
+            })
+          });
+          if (timer) clearTimeout(timer);
+          if (!resp.ok) continue;
+          const data = await resp.json();
+          const rawTxt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+          if (!rawTxt) continue;
+          const cleaned = String(rawTxt).replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+          const obj = JSON.parse(cleaned);
+          if (obj && Array.isArray(obj.chapters) && obj.chapters.length >= 1) {
+            parsedJson = obj.chapters;
+            break;
+          }
+        } catch (_) {}
+      }
+
+      if (!parsedJson || !parsedJson.length) return null;
+
+      // Strict validator: clamp to 1..safeTotal, sort, guarantee contiguous zero-gap coverage
+      const valid = [];
+      for (const ch of parsedJson) {
+        if (!ch || !ch.title) continue;
+        const title = _cleanHeadingLine(String(ch.title)).slice(0, 88);
+        if (!title || title.length < 2) continue;
+        const sp = Math.max(1, Math.min(safeTotal, Math.round(Number(ch.startPage) || 1)));
+        const ep = Math.max(sp, Math.min(safeTotal, Math.round(Number(ch.endPage) || sp)));
+        const subs = Array.isArray(ch.subTopics)
+          ? ch.subTopics.map(s => _cleanHeadingLine(String(s || ''))).filter(s => s.length >= 2 && s.toLowerCase() !== title.toLowerCase()).slice(0, 6)
+          : [];
+        valid.push({ title, startPage: sp, endPage: ep, subTopics: subs });
+      }
+      if (!valid.length) return null;
+
+      valid.sort((a, b) => a.startPage - b.startPage);
+      const dedup = [];
+      for (const item of valid) {
+        if (dedup.length && dedup[dedup.length - 1].startPage === item.startPage) {
+          if (item.endPage > dedup[dedup.length - 1].endPage) dedup[dedup.length - 1] = item;
+        } else {
+          dedup.push(item);
+        }
+      }
+
+      dedup[0].startPage = 1;
+      for (let i = 0; i < dedup.length; i++) {
+        if (i < dedup.length - 1) {
+          const nextStart = Math.max(dedup[i].startPage + 1, Math.min(safeTotal, dedup[i + 1].startPage));
+          dedup[i].endPage = Math.max(dedup[i].startPage, nextStart - 1);
+          dedup[i + 1].startPage = Math.min(safeTotal, dedup[i].endPage + 1);
+        } else {
+          dedup[i].endPage = safeTotal;
+        }
+      }
+
+      return dedup.map((m, idx) => ({
+        id: 'macro_' + (idx + 1),
+        title: m.title,
+        startPage: m.startPage,
+        endPage: Math.max(m.startPage, m.endPage),
+        subTopics: m.subTopics
+      }));
+    } catch (_) {
+      return null;
+    }
+  }
+
   async function scanDocMacroTopicsSmart(pdfDocInst, docId, docName, totalPages, forceRescan, onProgress) {
     const cacheKey = makeDocCacheKey(docId, docName, totalPages);
     if (!forceRescan) {
@@ -42129,6 +42503,7 @@ Return STRICT JSON only.`;
 
     const safeTotal = Math.max(1, Number(totalPages || pdfDocInst.numPages) || 1);
     let rawEntries = [];
+    let collectedPageLines = [];
 
     // Tier 1: Native PDF Outline / Bookmarks (0ms + ultra accurate)
     try {
@@ -42166,7 +42541,7 @@ Return STRICT JSON only.`;
     // Tier 2: Deterministic Multi-Page Typography & Heading Scanner (Zero API cost)
     if (rawEntries.length < 2) {
       rawEntries = [];
-      const pageLines = [];
+      const pageLines = collectedPageLines;
       const fontHeights = [];
       const repeatLineFreq = new Map();
       const maxScanPages = Math.min(safeTotal, 220);
@@ -42236,7 +42611,18 @@ Return STRICT JSON only.`;
       }
     }
 
-    const macroTopics = _clusterMicroIntoMacroTopics(rawEntries, safeTotal, docName);
+    // Tier 3: AI Architectural Blueprint Pass (Smart Scan — compact skeleton only, graceful offline fallback)
+    let macroTopics = null;
+    try {
+      const hasMicroOrMany = rawEntries.length > 16 || rawEntries.some((e, idx) => idx < rawEntries.length - 1 && (rawEntries[idx + 1].startPage - e.startPage) < 2);
+      const shouldRunAiBlueprint = (rawEntries.length >= 2 || collectedPageLines.length >= 2) && (!!forceRescan || hasMicroOrMany || collectedPageLines.length >= 2);
+      if (shouldRunAiBlueprint) {
+        macroTopics = await _refineMacroBlueprintWithAI(rawEntries, collectedPageLines, safeTotal, docName, onProgress);
+      }
+    } catch (_) { macroTopics = null; }
+    if (!Array.isArray(macroTopics) || !macroTopics.length) {
+      macroTopics = _clusterMicroIntoMacroTopics(rawEntries, safeTotal, docName);
+    }
     try {
       const saveStr = JSON.stringify({ docId, docName, totalPages: safeTotal, scannedAt: Date.now(), macroTopics });
       if (typeof safeSetStorage === 'function') safeSetStorage(cacheKey, saveStr);
@@ -42407,7 +42793,7 @@ Return STRICT JSON only.`;
     });
 
     if (dmsStatEl) {
-      dmsStatEl.textContent = `${cloudCnt}/${docMacroTopics.length} Cloud`;
+      dmsStatEl.textContent = `${cloudCnt}/${docMacroTopics.length} Ready`;
     }
     return selectedCtx;
   }
@@ -42422,16 +42808,16 @@ Return STRICT JSON only.`;
     const totalPages = (pdfDocInst && pdfDocInst.numPages) || customDocData.totalPages || (activePdf && activePdf.pdfTotalPages) || 1;
 
     if (dmsScanBarEl) dmsScanBarEl.classList.remove('hidden');
-    if (dmsScanMsgEl) dmsScanMsgEl.textContent = forceRescan ? 'Re-scanning Document Macro Topics...' : 'Smart Scanning Document Structure...';
+    if (dmsScanMsgEl) dmsScanMsgEl.textContent = forceRescan ? 'Smart Scanning Book Blueprint...' : 'Smart Scanning Document Structure...';
     if (dmsProgFillEl) dmsProgFillEl.style.width = '18%';
     if (dmsListEl && (!docMacroTopics.length || forceRescan)) {
       dmsListEl.innerHTML = '<div style="font-size:0.75rem;color:rgba(226,232,240,0.68);padding:12px;text-align:center;">Organizing document into Macro-Topic families...</div>';
     }
 
-    const scanned = await scanDocMacroTopicsSmart(pdfDocInst, docId, docName, totalPages, !!forceRescan, (done, tot) => {
+    const scanned = await scanDocMacroTopicsSmart(pdfDocInst, docId, docName, totalPages, !!forceRescan, (done, tot, customMsg) => {
       if (myToken !== docMacroScanToken) return;
       const pct = Math.min(96, Math.max(18, Math.round((done / Math.max(1, tot)) * 100)));
-      if (dmsScanMsgEl) dmsScanMsgEl.textContent = `Smart Scanning... ${done}/${tot} pages`;
+      if (dmsScanMsgEl) dmsScanMsgEl.textContent = customMsg || `Smart Scanning... ${done}/${tot} pages`;
       if (dmsProgFillEl) dmsProgFillEl.style.width = pct + '%';
     });
     if (myToken !== docMacroScanToken) return;
@@ -47620,7 +48006,7 @@ ${closingNote}
   <span class="pm-cmp-dot" aria-hidden="true"></span>
   <div class="pm-cmp-body" id="pm-cmp-expand" title="Return to Rainy-Window Studio">
     <span class="pm-cmp-title" id="pm-cmp-title">Shastrya Episode</span>
-    <span class="pm-cmp-sub" id="pm-cmp-sub">0:00 · Tap for Rainy Studio</span>
+    <span class="pm-cmp-sub" id="pm-cmp-sub">0:00 · Open Mehfil Studio</span>
   </div>
   <button type="button" class="pm-cmp-btn play" id="pm-cmp-toggle" aria-label="Play or Pause">❚❚</button>
   <button type="button" class="pm-cmp-btn" id="pm-cmp-close" aria-label="Close Player">✕</button>
@@ -52967,14 +53353,14 @@ ${docStyles}
 
 
 <!-- === SHASTRYA CLOUD STUDIO ONE-TIME SETUP MODAL === -->
-<div class="pm-cloud-setup-backdrop no-print" id="pm-cloud-setup-modal" role="dialog" aria-modal="true" aria-label="Cloud Studio Setup">
+<div class="pm-cloud-setup-backdrop no-print" id="pm-cloud-setup-modal" role="dialog" aria-modal="true" aria-label="Podcast Mehfil Studio Settings">
   <div class="pm-cloud-setup-card">
     <div style="display:flex;align-items:center;justify-content:space-between;">
-      <h4>Cloud Studio Connection</h4>
+      <h4>Podcast Mehfil · Studio Connection</h4>
       <button type="button" class="pm-cloud-gear" id="pm-cloud-setup-close" aria-label="Close">✕</button>
     </div>
     <div style="font-size:0.75rem;color:rgba(203,213,225,0.78);line-height:1.45;">
-      Connect your GitHub repository once so episodes craft in the background even when you close the app or go offline.
+      Link your studio repository once so episodes are crafted quietly in the background—even when you close the app.
     </div>
     <div class="pm-cloud-field">
       <label for="pm-cloud-repo-in">GitHub Repository (username/repo)</label>
@@ -53059,35 +53445,8 @@ ${docStyles}
     try { localStorage.setItem(JOBS_KEY, JSON.stringify(j)); } catch (_) {}
   }
   function isCreatorMode() {
-    try {
-      if (window.location.hash === '#studio') {
-        try { localStorage.setItem(CREATOR_KEY, '1'); } catch (_) {}
-        return true;
-      }
-      if (localStorage.getItem(CREATOR_KEY) === '1') return true;
-      const c = loadCfg();
-      return !!(c && c.token);
-    } catch (_) { return false; }
+    return true;
   }
-
-  // Secret 5-tap unlock on Podcast Mehfil header title (for Creator only — invisible to normal users!)
-  try {
-    let tapCount = 0, tapTimer = null;
-    const pmHeadTitle = (document.getElementById('pm-studio-title') || document.getElementById('pm-lobby-title'));
-    if (pmHeadTitle) {
-      pmHeadTitle.addEventListener('click', () => {
-        tapCount++;
-        clearTimeout(tapTimer);
-        tapTimer = setTimeout(() => { tapCount = 0; }, 1400);
-        if (tapCount >= 5) {
-          tapCount = 0;
-          try { localStorage.setItem(CREATOR_KEY, '1'); } catch (_) {}
-          if (typeof showToast === 'function') showToast('Creator Background Studio unlocked.');
-          refreshDock(true);
-        }
-      });
-    }
-  } catch (_) {}
 
   function resolveCleanEpisodeTitle(ctx, entry) {
     let base = String((ctx && ctx.chapterTitle) || (entry && entry.title) || (document.getElementById('pm-lobby-title')?.textContent) || 'Shastrya Episode').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -53288,16 +53647,16 @@ ${docStyles}
       rebuildBtn.id = 'pm-cloud-rebuild';
       rebuildBtn.type = 'button';
       rebuildBtn.className = 'pm-cloud-btn ghost hidden';
-      rebuildBtn.title = 'Recreate fresh Cloud MP3 with latest v36.1 engine';
-      rebuildBtn.setAttribute('aria-label', 'Recreate fresh Cloud MP3');
-      rebuildBtn.textContent = '↻ Recreate';
+      rebuildBtn.title = 'Re-craft a fresh studio episode';
+      rebuildBtn.setAttribute('aria-label', 'Re-craft fresh studio episode');
+      rebuildBtn.textContent = '↻ Re-craft';
       gearBtn.parentElement.insertBefore(rebuildBtn, gearBtn);
 
       rebuildConfirm = document.createElement('div');
       rebuildConfirm.id = 'pm-cloud-rebuild-confirm';
       rebuildConfirm.className = 'hidden';
       rebuildConfirm.style.cssText = 'display:none;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding:7px 10px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);font-size:0.74rem;color:#FDE68A;flex-wrap:wrap;';
-      rebuildConfirm.innerHTML = '<span>Recreate fresh Cloud MP3 with v36.1?</span><button type="button" id="pm-cloud-rebuild-yes" style="padding:4px 10px;border-radius:999px;border:none;background:#F59E0B;color:#0F172A;font-weight:800;font-size:0.72rem;cursor:pointer;">Yes, Recreate</button><button type="button" id="pm-cloud-rebuild-no" style="padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#CBD5E1;font-weight:700;font-size:0.72rem;cursor:pointer;">Cancel</button>';
+      rebuildConfirm.innerHTML = '<span>Re-craft a fresh studio episode?</span><button type="button" id="pm-cloud-rebuild-yes" style="padding:4px 10px;border-radius:999px;border:none;background:#F59E0B;color:#0F172A;font-weight:800;font-size:0.72rem;cursor:pointer;">Yes, Re-craft</button><button type="button" id="pm-cloud-rebuild-no" style="padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#CBD5E1;font-weight:700;font-size:0.72rem;cursor:pointer;">Cancel</button>';
       dock.appendChild(rebuildConfirm);
 
       rebuildBtn.addEventListener('click', () => {
@@ -53336,8 +53695,8 @@ ${docStyles}
       const mins = Math.max(1, Math.round((Number(instantReady.durationSec) || 0) / 60));
       const mb = ((Number(instantReady.sizeBytes) || 0) / (1024 * 1024)).toFixed(1);
       const bustUrl = instantReady.mp3Url + (instantReady.completedAt ? ('?v=' + encodeURIComponent(instantReady.completedAt)) : '');
-      if (btnLbl) btnLbl.textContent = '▶ Enter Rainy Studio';
-      if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready to listen offline`; subEl.classList.remove('hidden'); }
+      if (btnLbl) btnLbl.textContent = '▶ Listen in Mehfil Studio';
+      if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready for offline listening`; subEl.classList.remove('hidden'); }
       actBtn.className = 'pm-cloud-btn emerald';
       actBtn.dataset.mode = 'play';
       actBtn.dataset.mp3 = bustUrl;
@@ -53348,9 +53707,9 @@ ${docStyles}
       dock.classList.remove('hidden', 'is-ready');
       dock.classList.add('is-building');
       const elapsed0 = Math.max(0, Math.floor((Date.now() - (Number(pending.startedAt) || Date.now())) / 60000));
-      if (btnLbl) btnLbl.textContent = elapsed0 > 0 ? `Preparing Audio · ${elapsed0}m` : 'Preparing Audio...';
+      if (btnLbl) btnLbl.textContent = elapsed0 > 0 ? `Crafting Episode · ${elapsed0}m` : 'Crafting Episode...';
       const _pf0 = document.getElementById('pm-cloud-prog-fill'); if (_pf0) _pf0.style.width = Math.min(94, Math.max(18, 18 + elapsed0 * 5)) + '%';
-      if (subEl) { subEl.textContent = 'Safe to switch apps or export · Updates automatically'; subEl.classList.remove('hidden'); }
+      if (subEl) { subEl.textContent = 'You can switch or close apps · Ready automatically'; subEl.classList.remove('hidden'); }
       actBtn.className = 'pm-cloud-btn building';
       actBtn.dataset.mode = 'refresh';
       if (dlLink) dlLink.classList.add('hidden');
@@ -53359,16 +53718,16 @@ ${docStyles}
       dock.classList.remove('hidden', 'is-ready');
       dock.classList.add('is-building');
       const elapsed0 = Math.max(0, Math.floor((Date.now() - (Number(jobs[otherPendingInstant].startedAt) || Date.now())) / 60000));
-      if (btnLbl) btnLbl.textContent = elapsed0 > 0 ? `Studio Busy · ${elapsed0}m` : 'Studio Busy...';
-      if (subEl) { subEl.textContent = 'Another episode is preparing · Queue opens once done'; subEl.classList.remove('hidden'); }
+      if (btnLbl) btnLbl.textContent = elapsed0 > 0 ? `Studio in Session · ${elapsed0}m` : 'Studio in Session...';
+      if (subEl) { subEl.textContent = 'Another episode is being crafted · Next slot opens shortly'; subEl.classList.remove('hidden'); }
       actBtn.className = 'pm-cloud-btn building';
       actBtn.dataset.mode = 'refresh';
       if (dlLink) dlLink.classList.add('hidden');
       syncLobbyApiGuard('idle', uKey);
     } else if (creator) {
       dock.classList.remove('hidden', 'is-ready', 'is-building');
-      if (btnLbl) btnLbl.textContent = 'Prepare Offline Audio';
-      if (subEl) { subEl.textContent = 'Cloud Studio v36.1 · Generates offline MP3 in background'; subEl.classList.remove('hidden'); }
+      if (btnLbl) btnLbl.textContent = 'Craft Audio Episode';
+      if (subEl) { subEl.textContent = 'Studio-mastered audio · Crafts quietly in the background'; subEl.classList.remove('hidden'); }
       actBtn.className = 'pm-cloud-btn';
       actBtn.dataset.mode = 'build';
       if (dlLink) dlLink.classList.add('hidden');
@@ -53404,7 +53763,7 @@ ${docStyles}
       if (pending) {
         delete jobs[uKey];
         saveJobs(jobs);
-        if (typeof showToast === 'function') showToast('Your offline audio is ready!');
+        if (typeof showToast === 'function') showToast('Your Podcast Mehfil episode is ready.');
         if (window.__shastryaArcade && typeof window.__shastryaArcade.syncProgress === 'function') window.__shastryaArcade.syncProgress(100, true);
       }
       dock.classList.remove('hidden');
@@ -53412,8 +53771,8 @@ ${docStyles}
       const mins = Math.max(1, Math.round((Number(readyEntry.durationSec) || 0) / 60));
       const mb = ((Number(readyEntry.sizeBytes) || 0) / (1024 * 1024)).toFixed(1);
       const bustUrl = readyEntry.mp3Url + (readyEntry.completedAt ? ('?v=' + encodeURIComponent(readyEntry.completedAt)) : '');
-      if (btnLbl) btnLbl.textContent = '▶ Enter Rainy Studio';
-      if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready to listen offline`; subEl.classList.remove('hidden'); }
+      if (btnLbl) btnLbl.textContent = '▶ Listen in Mehfil Studio';
+      if (subEl) { subEl.textContent = `${mins} min · ${mb} MB · Ready for offline listening`; subEl.classList.remove('hidden'); }
       actBtn.classList.add('emerald');
       actBtn.dataset.mode = 'play';
       actBtn.dataset.mp3 = bustUrl;
@@ -53452,7 +53811,7 @@ ${docStyles}
         dock.classList.remove('is-building');
         if (btnLbl) btnLbl.textContent = 'Try Again';
         if (subEl) {
-          subEl.textContent = 'Background build stopped · Tap to retry (saved progress resumes)';
+          subEl.textContent = 'Episode crafting paused · Tap to resume from checkpoint';
           subEl.classList.remove('hidden');
         }
         actBtn.dataset.mode = 'build';
@@ -53463,14 +53822,14 @@ ${docStyles}
         if (btnLbl) btnLbl.textContent = 'Finishing Up...';
         if (subEl) { subEl.textContent = 'Almost ready · Updates automatically'; subEl.classList.remove('hidden'); }
       } else if (liveActive || (isCurrentRun && liveRun.status === 'in_progress')) {
-        if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Preparing Audio · ${elapsedMin}m` : 'Preparing Audio...';
+        if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Crafting Episode · ${elapsedMin}m` : 'Crafting Episode...';
         const estPct = Math.min(94, Math.max(18, 18 + elapsedMin * 5));
         const _pf = document.getElementById('pm-cloud-prog-fill'); if (_pf) _pf.style.width = estPct + '%';
         if (window.__shastryaArcade && typeof window.__shastryaArcade.syncProgress === 'function') window.__shastryaArcade.syncProgress(estPct, false);
-        if (subEl) { subEl.textContent = 'Safe to switch apps or export · Updates automatically'; subEl.classList.remove('hidden'); }
+        if (subEl) { subEl.textContent = 'You can switch or close apps · Ready automatically'; subEl.classList.remove('hidden'); }
       } else {
         if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Starting · ${elapsedMin}m` : 'Starting...';
-        if (subEl) { subEl.textContent = 'Safe to switch apps or export · Updates automatically'; subEl.classList.remove('hidden'); }
+        if (subEl) { subEl.textContent = 'You can switch or close apps · Ready automatically'; subEl.classList.remove('hidden'); }
       }
       actBtn.classList.add('building');
       actBtn.dataset.mode = 'refresh';
@@ -53481,8 +53840,8 @@ ${docStyles}
       dock.classList.add('is-building');
       const runTs = liveRun && liveRun.created_at ? Date.parse(liveRun.created_at) : Date.now();
       const elapsedMin = Math.max(0, Math.floor((Date.now() - runTs) / 60000));
-      if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Studio Busy · ${elapsedMin}m` : 'Studio Busy...';
-      if (subEl) { subEl.textContent = 'Another episode is preparing · Queue opens once done'; subEl.classList.remove('hidden'); }
+      if (btnLbl) btnLbl.textContent = elapsedMin > 0 ? `Studio in Session · ${elapsedMin}m` : 'Studio in Session...';
+      if (subEl) { subEl.textContent = 'Another episode is being crafted · Next slot opens shortly'; subEl.classList.remove('hidden'); }
       actBtn.classList.add('building');
       actBtn.dataset.mode = 'refresh';
       syncLobbyApiGuard('idle', uKey);
@@ -53490,8 +53849,8 @@ ${docStyles}
     } else if (creator) {
       stopPoll();
       dock.classList.remove('hidden');
-      if (btnLbl) btnLbl.textContent = 'Prepare Offline Audio';
-      if (subEl) { subEl.textContent = 'Cloud Studio v36.1 · Generates offline MP3 in background'; subEl.classList.remove('hidden'); }
+      if (btnLbl) btnLbl.textContent = 'Craft Audio Episode';
+      if (subEl) { subEl.textContent = 'Studio-mastered audio · Crafts quietly in the background'; subEl.classList.remove('hidden'); }
       actBtn.dataset.mode = 'build';
       syncLobbyApiGuard('idle', uKey);
     } else {
@@ -53578,10 +53937,10 @@ ${docStyles}
       const prevCompletedAt = (prevMan && prevMan[uKey] && prevMan[uKey].completedAt) || '';
       jobs[uKey] = { jobId, startedAt: Date.now(), prevCompletedAt: isRebuild ? prevCompletedAt : '' };
       saveJobs(jobs);
-      if (typeof showToast === 'function') showToast('Preparing in background — you can safely close the app.');
+      if (typeof showToast === 'function') showToast('Crafting your episode in the background — you can safely close the app.');
       await refreshDock(false);
     } catch (err) {
-      if (typeof showToast === 'function') showToast(String(err && err.message || 'Cloud dispatch failed.'));
+      if (typeof showToast === 'function') showToast(String(err && err.message || 'Could not start episode crafting. Please check Studio Connection.'));
     } finally {
       actBtn.disabled = false;
     }
@@ -53657,7 +54016,7 @@ ${docStyles}
     if (pauseBtnEl) pauseBtnEl.classList.toggle('is-paused', !playing);
     if (pauseIconEl) pauseIconEl.textContent = playing ? '⏸' : '▶';
     if (pauseLabelEl) pauseLabelEl.textContent = playing ? 'Pause' : 'Play';
-    if (visorStatusEl) visorStatusEl.textContent = playing ? 'Offline Rainy Studio · Mastered' : 'Paused · Tap Play';
+    if (visorStatusEl) visorStatusEl.textContent = playing ? 'Podcast Mehfil · Studio Mastered' : 'Paused · Tap Play';
     if (liveTextEl) liveTextEl.textContent = playing ? 'OFFLINE' : 'Paused';
     if (miniToggle) miniToggle.textContent = playing ? '❚❚' : '▶';
     if (playing) startCloudEqLoop();
@@ -53821,7 +54180,7 @@ ${docStyles}
       const dur = audioEl.duration ? fmtSec(audioEl.duration) : '--:--';
       if (liveTimerEl) liveTimerEl.textContent = cur;
       if (liveTotalEl) liveTotalEl.textContent = dur;
-      if (miniSub) miniSub.textContent = `${cur} / ${dur} · Tap for Rainy Studio`;
+      if (miniSub) miniSub.textContent = `${cur} / ${dur} · Open Mehfil Studio`;
       if (journeyFillEl && audioEl.duration) {
         journeyFillEl.style.width = Math.min(100, Math.max(0, (audioEl.currentTime / audioEl.duration) * 100)).toFixed(2) + '%';
       }
@@ -53862,7 +54221,7 @@ ${docStyles}
     }
     saveCfg({ repo: r, token: t });
     closeSetup();
-    if (typeof showToast === 'function') showToast('Cloud Studio connected!');
+    if (typeof showToast === 'function') showToast('Studio Connection saved.');
     refreshDock(true);
   });
   if (rwBtn && audioEl) rwBtn.addEventListener('click', () => { audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 15); });
@@ -58307,6 +58666,7 @@ ${docStyles}
 
     window.scrollTo({ top: 0, behavior: 'instant' });
     playSafariProLaunchCurtain(levelNum);
+    setTimeout(() => { try { if (typeof window.syncGuruToOmniContext === 'function' && typeof window.findActiveViewportQuestion === 'function') { const pq = window.findActiveViewportQuestion(); if (pq) window.syncGuruToOmniContext(pq, 'Student entered Pro Mode Level ' + levelNum); } } catch (_) {} }, 220);
   }
 
   function showJourneyHome(unlockAnimLevel) {
@@ -58319,6 +58679,7 @@ ${docStyles}
     } catch (_) {}
     document.body.classList.add('smj-journey-active');
     renderJourneyMap();
+    setTimeout(() => notifyGenieLiveSmjSync('Student returned to Mastery Journey Map'), 60);
     if (!unlockAnimLevel) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -58485,6 +58846,7 @@ ${docStyles}
   function renderLearnStep() {
     const sess = activeLearnSession;
     if (!sess) return;
+    setTimeout(() => notifyGenieLiveSmjSync('Student moved to a Learn Mode card'), 45);
     const body = document.getElementById('smj-learn-body');
     const stepTxt = document.getElementById('smj-learn-step-txt');
 
@@ -58712,7 +59074,7 @@ ${docStyles}
             const fb = document.getElementById('smj-fb');
             fb.className = 'smj-feedback-bar show ok';
             fb.innerHTML = renderSmjMath(cardInsight || 'All sibling concepts separated & locked cleanly!');
-            document.getElementById('smj-next-btn').style.display = 'block';
+            document.getElementById('smj-next-btn').style.display = 'block'; notifyGenieLiveSmjSync('Student just checked their answer on this Learn drill');
           }
         } else {
           sess.streak = 0;
@@ -58854,7 +59216,7 @@ ${docStyles}
             fb.className = 'smj-feedback-bar show ok';
             fb.innerHTML = renderSmjMath(cardInsight || 'Exact sequence nailed!');
             document.getElementById('smj-check-order').style.display = 'none';
-            document.getElementById('smj-next-btn').style.display = 'block';
+            document.getElementById('smj-next-btn').style.display = 'block'; notifyGenieLiveSmjSync('Student just checked their answer on this Learn drill');
           } else {
             sess.streak = 0;
             playLearnChime(false);
@@ -58927,7 +59289,7 @@ ${docStyles}
             fb.className = 'smj-feedback-bar show bad';
             fb.innerHTML = `Answer: <strong>${correctAns}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''}`;
           }
-          document.getElementById('smj-next-btn').style.display = 'block';
+          document.getElementById('smj-next-btn').style.display = 'block'; notifyGenieLiveSmjSync('Student just checked their answer on this Learn drill');
         });
       });
       document.getElementById('smj-next-btn').addEventListener('click', () => { playUiTap(); sess.index++; renderLearnStep(); });
@@ -59002,7 +59364,7 @@ ${docStyles}
           fb.className = 'smj-feedback-bar show bad';
           fb.innerHTML = `Correct: <strong>${renderSmjMath(correctAns)}</strong>${cardInsight ? ' — ' + renderSmjMath(cardInsight) : ''}`;
         }
-        document.getElementById('smj-next-btn').style.display = 'block';
+        document.getElementById('smj-next-btn').style.display = 'block'; notifyGenieLiveSmjSync('Student just checked their answer on this Learn drill');
       });
     });
 
@@ -59348,6 +59710,167 @@ ${docStyles}
     smjState = loadJourneyState();
     syncStrictFrontierBatchIndex(false);
     renderJourneyMap();
+  }
+
+  /* ---- OMNI LIVE GENIE CONTEXT EXTRACTOR (Learn Mode + Journey Map) ---- */
+  function buildSmjLiveGenieContext() {
+    try {
+      const learnEl = document.getElementById('smj-learn-overlay');
+      if (learnEl && learnEl.classList.contains('open') && activeLearnSession) {
+        const sess = activeLearnSession;
+        const isHi = getLearnLang() === 'hi';
+        const total = Array.isArray(sess.queue) ? sess.queue.length : 0;
+        if (sess.index >= total) {
+          return {
+            __isLearnCard: true,
+            id: `learn_L${sess.level}_done`,
+            learnLevel: sess.level,
+            learnChapter: sess.title || '',
+            stepNo: total,
+            stepTotal: total,
+            langMode: isHi ? 'hi' : 'en',
+            cardKind: 'learn_complete',
+            title: `Level ${sess.level} Learn Complete!`,
+            body: `All ${total} concept & recall cards of Level ${sess.level} (${sess.title || ''}) are completed. Student is ready to enter Pro Mode Level ${sess.level}.`,
+            isAnswered: true,
+            liveBadge: `🧠 Learn L${sess.level} · Complete!`
+          };
+        }
+        const card = sess.queue[sess.index] || {};
+        const cardTitle = getCardField(card, 'title') || 'Core Concept';
+        const cardInsight = getCardField(card, 'insight') || '';
+        const nextBtn = document.getElementById('smj-next-btn');
+        const fbEl = document.getElementById('smj-fb');
+        const isAnswered = !!(
+          (nextBtn && nextBtn.style.display && nextBtn.style.display !== 'none') ||
+          (fbEl && fbEl.classList.contains('show'))
+        );
+
+        let cardKind = card._phase === 'teach' ? 'teach' : (card.type || 'blank');
+        let activeTitle = cardTitle;
+        let activeFormula = '';
+        let bodyTxt = '';
+        let analogyTxt = '';
+        let compareTxt = '';
+        let optionsTxt = '';
+        let correctAnsTxt = '';
+
+        if (card._phase === 'teach') {
+          const bIdx = Number(card._biteIdx || 0);
+          const bTot = Number(card._biteTotal || 1);
+          const isLastBite = (bIdx >= bTot - 1);
+          const bObj = card._biteObj || null;
+          const pickBite = (k) => (!bObj ? '' : ((isHi && bObj[k + '_hi']) ? bObj[k + '_hi'] : (bObj[k] || '')));
+          activeTitle = pickBite('title') || cardTitle;
+          activeFormula = (bObj && bObj.formula) ? bObj.formula : ((!bObj || bIdx === 0) ? (card.formula || '') : '');
+          if (bObj) {
+            bodyTxt = pickBite('text') || pickBite('body') || '';
+          } else if (Array.isArray(card.bites) && card.bites.length > 0) {
+            const ab = (isHi && Array.isArray(card.bites_hi) && card.bites_hi.length === card.bites.length) ? card.bites_hi : card.bites;
+            const rb = ab[bIdx] || card.bites[bIdx];
+            bodyTxt = (typeof rb === 'string') ? rb : (getCardField(card, 'body') || getCardField(card, 'concept') || '');
+          } else {
+            bodyTxt = getCardField(card, 'body') || getCardField(card, 'concept') || '';
+          }
+          analogyTxt = pickBite('analogy') || (isLastBite ? (getCardField(card, 'analogy') || '') : '');
+          const cmp = (bObj && ((isHi && bObj.compare_hi) || bObj.compare)) || (isLastBite ? ((isHi && card.compare_hi) || card.compare) : null);
+          if (cmp) {
+            compareTxt = Array.isArray(cmp)
+              ? cmp.map(r => typeof r === 'string' ? r : Object.values(r || {}).join(' : ')).join(' | ')
+              : (typeof cmp === 'object' ? JSON.stringify(cmp) : String(cmp));
+          }
+        } else if (card.type === 'match' && Array.isArray(card.pairs)) {
+          bodyTxt = getCardField(card, 'body') || 'Match the related pairs correctly.';
+          const activePairs = (isHi && Array.isArray(card.pairs_hi) && card.pairs_hi.length === card.pairs.length) ? card.pairs_hi : card.pairs;
+          optionsTxt = activePairs.map((p, i) => `${i + 1}) ${p.left || p[0] || ''} <-> ${p.right || p[1] || ''}`).join(' | ');
+          correctAnsTxt = optionsTxt;
+        } else if (card.type === 'order' && Array.isArray(card.steps)) {
+          bodyTxt = getCardField(card, 'body') || 'Arrange the steps in the exact sequence from first to last.';
+          const activeSteps = (isHi && Array.isArray(card.steps_hi) && card.steps_hi.length === card.steps.length) ? card.steps_hi : card.steps;
+          optionsTxt = activeSteps.map((s, i) => `${i + 1}. ${s}`).join(' -> ');
+          correctAnsTxt = optionsTxt;
+        } else if (card.type === 'tf') {
+          bodyTxt = getCardField(card, 'statement') || getCardField(card, 'prompt') || getCardField(card, 'body') || '';
+          optionsTxt = 'TRUE | FALSE';
+          correctAnsTxt = (card.answer === true || String(card.answer).toLowerCase() === 'true') ? 'True' : 'False';
+        } else {
+          bodyTxt = getCardField(card, 'prompt') || getCardField(card, 'body') || '';
+          const useHiAns = isHi && Array.isArray(card.options_hi) && card.options_hi.length >= 2 && card.answer_hi;
+          const optsArr = useHiAns ? card.options_hi : (Array.isArray(card.options) ? card.options : []);
+          optionsTxt = optsArr.join(' | ');
+          correctAnsTxt = String((useHiAns ? card.answer_hi : card.answer) || '');
+        }
+
+        const shortTitle = String(activeTitle || '').replace(/\s+/g, ' ').trim().slice(0, 26);
+        return {
+          __isLearnCard: true,
+          id: `learn_L${sess.level}_S${sess.index + 1}`,
+          learnLevel: sess.level,
+          learnChapter: sess.title || '',
+          stepNo: sess.index + 1,
+          stepTotal: total,
+          langMode: isHi ? 'hi' : 'en',
+          cardKind,
+          title: activeTitle,
+          formula: activeFormula,
+          body: bodyTxt,
+          analogy: analogyTxt,
+          compare: compareTxt,
+          optionsText: optionsTxt,
+          correctAnswer: correctAnsTxt,
+          insight: cardInsight,
+          isAnswered,
+          liveBadge: `🧠 Learn L${sess.level} · ${sess.index + 1}/${total}${shortTitle ? ' · ' + shortTitle : ''}`
+        };
+      }
+
+      if (document.body.classList.contains('smj-journey-active')) {
+        const plan = cachedPlan || buildJourneyPlan();
+        const prog = getPackProgress();
+        const totalLevels = plan && Array.isArray(plan.levels) ? plan.levels.length : 0;
+        const masteredCount = (plan && Array.isArray(plan.levels))
+          ? plan.levels.filter(lv => !!(prog.proDone && prog.proDone[lv.level])).length
+          : 0;
+        const frontierIdx = syncStrictFrontierBatchIndex(false);
+        const activeLvNum = frontierIdx + 1;
+        const activeLvObj = (plan && Array.isArray(plan.levels))
+          ? (plan.levels.find(x => x.level === activeLvNum) || plan.levels[0])
+          : null;
+        const titleEl = document.getElementById('app-chapter-title');
+        const packTitle = (titleEl && titleEl.textContent && titleEl.textContent.trim())
+          || (typeof DEFAULT_CHAPTER_PAYLOAD !== 'undefined' && DEFAULT_CHAPTER_PAYLOAD.chapterTitle)
+          || 'Active Study Pack';
+        let streakDays = 0;
+        try {
+          if (window.ShastryaStreak && typeof window.ShastryaStreak.getState === 'function') {
+            const st = window.ShastryaStreak.getState();
+            streakDays = Number((st && st.currentStreak) || 0);
+          }
+        } catch (_) {}
+        return {
+          __isJourneyMap: true,
+          id: `journey_map_L${activeLvNum}`,
+          packTitle,
+          totalLevels,
+          masteredCount,
+          activeLevel: activeLvNum,
+          activeLevelTitle: (activeLvObj && activeLvObj.title) || '',
+          activeLevelLearnDone: !!(prog.learnDone && prog.learnDone[activeLvNum]),
+          streakDays,
+          liveBadge: `🗺️ Journey Map · L${activeLvNum} Active`
+        };
+      }
+    } catch (_) {}
+    return null;
+  }
+  window.__getSmjLiveGenieContext = buildSmjLiveGenieContext;
+
+  function notifyGenieLiveSmjSync(reason) {
+    try {
+      if (typeof window.syncGuruToOmniContext !== 'function') return;
+      const ctx = buildSmjLiveGenieContext();
+      if (ctx) window.syncGuruToOmniContext(ctx, reason);
+    } catch (_) {}
   }
 
   window.__shastryaMasteryJourney = {
@@ -60820,6 +61343,8 @@ ${docStyles}
       document.querySelector('#shastrya-arcade-overlay.open') ||
       (document.getElementById('voice-modal-backdrop') && document.getElementById('voice-modal-backdrop').style.display === 'flex') ||
       document.querySelector('#acad-live-dock.active') ||
+      document.body.classList.contains('genie-speaker-open') ||
+      document.querySelector('#genie-voice-stage.is-active') ||
       document.querySelector('#pm-state-connecting:not(.hidden)')
     );
   }
