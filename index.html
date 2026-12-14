@@ -57004,14 +57004,42 @@ ${docStyles}
   /* ==========================================================================
      VIEWPORT-LOCKED LIVING MAP + JOURNEY-MODE GENIE/GURU ISOLATION + 3D TILT
      ========================================================================== */
-  /* Hide ALL Pro-Quiz floating docks (Genie Lamp, Genie Toast, Royal Scroll Rod, Titan Guru, Floating Pill) on Journey Map & Learn Mode */
-  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #genie-lamp-dock,
+  /* Hide Genie Lamp & Live Guru Dock ONLY on Journey Map (stay beautifully visible inside Learn Mode via body.smj-learn-open!) */
+  body.smj-journey-active:not(.smj-learn-open):not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #genie-lamp-dock,
+  body.smj-journey-active:not(.smj-learn-open):not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) .guru-live-dock,
+  /* Always hide Pro-Quiz-only docks (Genie Toast, Royal Scroll Rod, Floating Pill) on both Journey Map & Learn Mode */
   body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #genie-spirit-toast,
   body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) #btn-royal-scroll,
   body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) .royal-scroll-rod-btn,
-  body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) .guru-live-dock,
   body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not([data-universe="pdf"]):not([data-universe="chat"]) .floating-pill {
     display: none !important;
+  }
+
+  /* Beautiful Learn-Mode 3D Golden Magic Lamp Presentation (zero overlap with CTA, silky entrance glow) */
+  @keyframes smjGenieLampIn {
+    0% { opacity: 0; transform: translateY(14px) scale(0.84); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  body.smj-learn-open #genie-lamp-dock {
+    display: flex !important;
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 9610 !important;
+    animation: smjGenieLampIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  body.smj-learn-open #genie-lamp-dock .genie-lamp-btn {
+    opacity: 0.96;
+    filter: drop-shadow(0 6px 16px rgba(245, 158, 11, 0.34));
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease, opacity 0.22s ease;
+  }
+  body.smj-learn-open #genie-lamp-dock .genie-lamp-btn:hover,
+  body.smj-learn-open #genie-lamp-dock .genie-lamp-btn:active {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.06);
+    filter: drop-shadow(0 8px 22px rgba(250, 204, 21, 0.52));
+  }
+  body.smj-learn-open #smj-learn-overlay.open #smj-learn-body {
+    padding-bottom: 124px !important;
   }
 
   /* Remove redundant Warmup button in Pro Mode (Learn Mode already covers concept mastery) */
@@ -57947,8 +57975,7 @@ ${docStyles}
     try {
       const pop = document.getElementById('smj-popover-backdrop');
       if (pop) pop.classList.remove('open');
-      const ov = document.getElementById('smj-learn-overlay');
-      if (ov) ov.classList.remove('open');
+      closeLearnOverlay(true);
     } catch (_) {}
     renderJourneyMap();
   }
@@ -58669,8 +58696,20 @@ ${docStyles}
     setTimeout(() => { try { if (typeof window.syncGuruToOmniContext === 'function' && typeof window.findActiveViewportQuestion === 'function') { const pq = window.findActiveViewportQuestion(); if (pq) window.syncGuruToOmniContext(pq, 'Student entered Pro Mode Level ' + levelNum); } } catch (_) {} }, 220);
   }
 
+  function closeLearnOverlay(stopLearnVoice) {
+    try {
+      const ov = document.getElementById('smj-learn-overlay');
+      if (ov) ov.classList.remove('open');
+      document.body.classList.remove('smj-learn-open');
+      if (stopLearnVoice && typeof activeSpeakingQid === 'string' && activeSpeakingQid.startsWith('learn_')) {
+        if (typeof stopActiveVoicePlayback === 'function') stopActiveVoicePlayback();
+      }
+    } catch (_) {}
+  }
+
   function showJourneyHome(unlockAnimLevel) {
     if (unlockAnimLevel) pendingUnlockAnimLevel = unlockAnimLevel;
+    closeLearnOverlay(true);
     if (typeof window.cancelGenieSpirit === 'function') window.cancelGenieSpirit();
     try {
       if (typeof viewingPrevBatchIdx !== 'undefined' && viewingPrevBatchIdx !== null && typeof exitPrevBatchView === 'function') {
@@ -58815,6 +58854,7 @@ ${docStyles}
       streak: 0
     };
     document.getElementById('smj-learn-overlay').classList.add('open');
+    document.body.classList.add('smj-learn-open');
     renderLearnStep();
   }
 
@@ -58877,12 +58917,12 @@ ${docStyles}
         </div>`;
       document.getElementById('smj-learn-go-pro').addEventListener('click', () => {
         playUiTap();
-        document.getElementById('smj-learn-overlay').classList.remove('open');
+        closeLearnOverlay(true);
         enterProLevel(sess.level);
       });
       document.getElementById('smj-learn-go-map').addEventListener('click', () => {
         playUiTap();
-        document.getElementById('smj-learn-overlay').classList.remove('open');
+        closeLearnOverlay(true);
         showJourneyHome();
       });
       return;
@@ -59638,7 +59678,7 @@ ${docStyles}
     if (learnBack) {
       learnBack.addEventListener('click', () => {
         playUiTap();
-        document.getElementById('smj-learn-overlay').classList.remove('open');
+        closeLearnOverlay(true);
         showJourneyHome();
       });
     }
