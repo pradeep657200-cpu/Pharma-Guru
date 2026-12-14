@@ -552,11 +552,29 @@ def infer_turn_emotion(text, speaker="Guru"):
 
 
 def load_api_keys():
-    raw = os.environ.get("GEMINI_API_KEYS", "") or os.environ.get("GEMINI_API_KEY", "")
-    keys = [k.strip() for k in re.split(r"[\n,;]+", raw) if k.strip() and len(k.strip()) >= 18]
+    raw_multi = os.environ.get("GEMINI_API_KEYS", "") or ""
+    raw_single = os.environ.get("GEMINI_API_KEY", "") or ""
+    raw = "\n".join(x for x in (raw_multi, raw_single) if x.strip())
+    cleaned_raw = re.sub(r"[\u200b-\u200d\ufeff]", "", raw)
+    keys = []
+    seen = set()
+    for part in re.split(r"[\s,;]+", cleaned_raw):
+        k = part.strip().strip('"').strip("'")
+        if k and len(k) >= 18 and k not in seen:
+            seen.add(k)
+            keys.append(k)
     if not keys:
-        raise RuntimeError("No Gemini API keys found in GEMINI_API_KEYS secret.")
+        raise RuntimeError("MISSING_GEMINI_API_KEYS: No Gemini API keys found in GEMINI_API_KEYS secret.")
     return keys
+
+
+def is_invalid_key_error(msg):
+    low = str(msg or "").lower()
+    if any(tok in low for tok in ("api_key_invalid", "api key not valid", "api key expired", "invalid api key", "api key was reported as leaked", "permission_denied", "consumer_suspended")):
+        return True
+    if ("http 400" in low or "http 403" in low) and ("key" in low or "permission" in low or "unauthenticated" in low):
+        return True
+    return False
 
 
 class KeyPool:
@@ -565,7 +583,11 @@ class KeyPool:
         self.idx = 0
         self.cooldown_until = {}
         self.daily_exhausted = set()
+        self.dead_keys = set()
         self.rpm_strikes = {}
+
+    def mark_dead_key(self, key):
+        self.dead_keys.add(key)
 
     def next_key(self):
         k = self.keys[self.idx % len(self.keys)]
@@ -604,6 +626,8 @@ class KeyPool:
                 continue
             for _ in range(len(self.keys)):
                 key = self.next_key()
+                if key in self.dead_keys:
+                    continue
                 tag = f"{key}::{mid}"
                 if tag in self.daily_exhausted:
                     continue
@@ -715,6 +739,10 @@ def call_gemini_text(
                 print(f"[Cloud Studio v36.1] Skipping unavailable text model {model}", flush=True)
                 continue
             attempts += 1
+            if is_invalid_key_error(msg):
+                pool.mark_dead_key(key)
+                print(f"[Cloud Studio v36.2] Skipping invalid/expired/leaked API key on {model} — rotating...", flush=True)
+                continue
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                 kind = pool.mark_429(tag, msg)
                 print(f"[Cloud Studio v36.1] Text {model} hit {kind.upper()} limit — rotating key...", flush=True)
@@ -1626,6 +1654,10 @@ def _synthesize_tts_single(pool, turns, glossary_lock=None):
                 print(f"[Cloud Studio v36.1] Skipping unavailable TTS model {model}", flush=True)
                 continue
             attempts += 1
+            if is_invalid_key_error(msg):
+                pool.mark_dead_key(key)
+                print(f"[Cloud Studio v36.2] Skipping invalid/expired/leaked API key on TTS {model} — rotating...", flush=True)
+                continue
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                 kind = pool.mark_429(tag, msg)
                 print(f"[Cloud Studio v36.1] TTS {model} hit {kind.upper()} limit — rotating key...", flush=True)
@@ -1781,6 +1813,9 @@ def _synthesize_tts_single_speaker_turn(pool, row, glossary_lock=None):
             msg = str(err)
             if "404" in msg or "NOT_FOUND" in msg:
                 DEAD_MODELS.add(model)
+                continue
+            if is_invalid_key_error(msg):
+                pool.mark_dead_key(key)
                 continue
             if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
                 pool.mark_429(tag, msg)
@@ -3156,8 +3191,69 @@ Return ONLY strict JSON:
     print(f"[Cloud Studio v36.1] SUCCESS! Mastered {mp3_path} ({mp3_path.stat().st_size // 1024} KB, {duration_sec}s).", flush=True)
 
 
+def _classify_and_write_error(err, job_path=""):
+    raw = str(err or "Unknown error")
+    # Never leak API keys into last_error.json
+    safe_raw = re.sub(r"AIza[0-9A-Za-z_\-]{20,}", "[REDACTED_KEY]", raw)
+    safe_raw = re.sub(r"key=[^&\s]+", "key=[REDACTED]", safe_raw)
+    low = safe_raw.lower()
+    if "missing_gemini_api_keys" in low or "no gemini api keys" in low:
+        code = "MISSING_GEMINI_API_KEYS"
+        msg = "इस Repo के Settings -> Secrets -> Actions में GEMINI_API_KEYS Secret नहीं मिला! वहाँ अपनी Gemini API Keys सेव करें।"
+    elif is_invalid_key_error(safe_raw):
+        code = "INVALID_API_KEY"
+        msg = "GEMINI_API_KEYS में डाली गई API Key Invalid, Expired या Leaked है — Google AI Studio से नई Key बनाकर Repo Secrets में अपडेट करें।"
+    elif "429" in low or "resource_exhausted" in low or "quota" in low:
+        code = "QUOTA_EXHAUSTED"
+        msg = "सभी Gemini API Keys का Daily Quota अभी खत्म हो गया है (Checkpoint सेव है) — नई Key जोड़ें या Quota Reset के बाद Try Again दबाएँ।"
+    elif isinstance(err, FileNotFoundError) or "no such file" in low:
+        code = "MISSING_PAYLOAD"
+        msg = "Job payload फाइल repo में नहीं मिली — कृपया ऐप से दोबारा Craft Audio दबाएँ।"
+    elif "no items" in low:
+        code = "EMPTY_ITEMS"
+        msg = "चुने हुए टॉपिक/डॉक्यूमेंट में कोई कंटेंट नहीं मिला — पहले टॉपिक या चैप्टर चुनें।"
+    else:
+        code = "WORKER_ERROR"
+        msg = f"Cloud Worker Error: {safe_raw[:220]}"
+    unit_key = ""
+    try:
+        if job_path and Path(job_path).exists():
+            unit_key = str(json.loads(Path(job_path).read_text(encoding="utf-8")).get("unitKey") or "")
+    except Exception:
+        pass
+    try:
+        err_file = Path("cloud_jobs") / "last_error.json"
+        err_file.parent.mkdir(parents=True, exist_ok=True)
+        err_file.write_text(
+            json.dumps(
+                {
+                    "errorCode": code,
+                    "unitKey": unit_key,
+                    "message": msg,
+                    "detail": safe_raw[:300],
+                    "failedAt": datetime.now(timezone.utc).isoformat(),
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+    except Exception:
+        pass
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--job-path", required=True)
     args = ap.parse_args()
-    build_podcast(args.job_path)
+    try:
+        build_podcast(args.job_path)
+        try:
+            err_f = Path("cloud_jobs") / "last_error.json"
+            if err_f.exists():
+                err_f.unlink()
+        except Exception:
+            pass
+    except Exception as _exc:
+        _classify_and_write_error(_exc, args.job_path)
+        raise

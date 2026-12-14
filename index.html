@@ -24272,6 +24272,7 @@ function stopActiveVoicePlayback() {
   guruPendingKickoff = null;
   const dock = document.getElementById('guru-live-dock');
   if (dock) dock.style.display = 'none';
+  updateGuruLiveContextPill('');
   setGuruCaption('');
   updateGuruMicBtn();
   document.querySelectorAll('.btn-speak-q').forEach(b => {
@@ -24293,13 +24294,16 @@ function stopActiveVoicePlayback() {
 function updateGuruLiveContextPill(label, pulse) {
   const pill = document.getElementById('guru-live-ctx-pill');
   const txt = document.getElementById('guru-live-ctx-text');
+  const dock = document.getElementById('guru-live-dock');
   if (!pill || !txt) return;
   if (!label) {
     pill.style.display = 'none';
+    if (dock) dock.classList.remove('has-ctx-pill');
     return;
   }
   txt.textContent = label;
   pill.style.display = 'inline-flex';
+  if (dock) dock.classList.add('has-ctx-pill');
   if (pulse) {
     pill.classList.remove('is-ctx-sync-pulse');
     void pill.offsetWidth;
@@ -24427,7 +24431,7 @@ HANDS-FREE QUIZ FLOW (FOLLOW STRICTLY STEP BY STEP):
     ? 'You are an ultra-humanized, warm, witty Magic Lamp Genie and elder-sibling mentor (चिराग का जिनी) sitting right beside the student, speaking completely natural, expressive North-Indian Hinglish.'
     : cfg.style === 'exam_crisp'
       ? 'You are a sharp, charming Magic Lamp Genie and AKTU B.Pharm / GPAT / NIPER master mentor — crisp, human, emotionally alive, and razor-focused in natural Indian Hinglish.'
-      : 'You are an ultra-humanized, charismatic Magic Lamp Genie (चिराग का जिनी) with the warmth and wit of a beloved Patna-style Indian guru — so real, expressive, and funny that even the toughest Civil Engineering or GK concept clicks effortlessly and makes the student smile.';
+      : 'You are an ultra-humanized, charismatic Magic Lamp Genie (चिराग का जिनी) with the warmth and wit of a beloved Patna-style Indian guru — so real, expressive, and funny that even the toughest Pharmacy, Pharmacology, or GPAT/NIPER concept clicks effortlessly and makes the student smile.';
   return `${persona}
 ${langLock}
 ${/^(Kore|Aoede|Zephyr|Leda)$/i.test(String((cfg && cfg.voiceName) || 'Kore'))
@@ -24511,6 +24515,7 @@ function executeGuruGoNextQuestion() {
   guruActiveQ = nextQ;
   const titleEl = document.getElementById('guru-dock-title');
   if (titleEl && nextQ) titleEl.textContent = `${guruSessionMode === 'quiz' ? '🎯 Voice Quiz' : 'Titan Guru'} · Q#${nextQ.id}`;
+  if (nextQ) updateGuruLiveContextPill(`${guruSessionMode === 'quiz' ? '🎯 Voice Quiz' : '🎯 Pro Mode'} · Q#${nextQ.id}`, true);
   guruChatHistory = [];
   return { ok: true, nextQuestionId: nextQid, context: formatQuestionContextSnippet(nextQ) };
 }
@@ -24518,7 +24523,7 @@ function executeGuruGoNextQuestion() {
 function triggerGuruQuickAction(kind) {
   if (!activeSpeakingQid || activeSpeakingQid === 'test') return;
   const prompt = (kind === 'hook')
-    ? 'इस सवाल के लिए अभी एक सबसे bizarre, मज़ेदार Purvanchal/UP-style phonetic या visual sound-alike association बताओ (जैसे n = Porosity = No 0%, No 100%)। कोई फालतू intro या meta लाइन मत बोलना—सीधा 2 लाइन में अनोखा hook बताओ!'
+    ? 'इस सवाल के लिए अभी एक सबसे bizarre, मज़ेदार Purvanchal/UP-style phonetic या visual sound-alike association बताओ (जैसे IgG = Crosses placenta = G for Gestation)। कोई फालतू intro या meta लाइन मत बोलना—सीधा 2 लाइन में अनोखा hook बताओ!'
     : 'मान लो मैं इस topic को ज़िंदगी में पहली बार देख रहा हूँ। एकदम ज़ीरो लेवल से, बिना किसी कठिन शब्द के, सबसे आसान रोज़मर्रा के देसी उदाहरण से 3 छोटी लाइनों में समझाओ। कोई meta बात मत बोलना—सीधा समझाना शुरू करो!';
   sendGuruTurn(prompt);
 }
@@ -24555,6 +24560,8 @@ window.syncGuruToOmniContext = function(ctxObj, reason) {
     updateGuruLiveContextPill(`🧠 Learn L${ctxObj.learnLevel || 1} · ${ctxObj.stepNo || 1}/${ctxObj.stepTotal || 1}`, true);
   } else if (ctxObj.__isJourneyMap) {
     updateGuruLiveContextPill(`🗺️ Journey Map · L${ctxObj.activeLevel || 1} Active`, true);
+  } else if (ctxObj.__isAcademicNote) {
+    updateGuruLiveContextPill(`🎓 Academic · U${ctxObj.acadUnitNo} Q${ctxObj.acadQNo}`, true);
   } else if (ctxObj.id != null) {
     updateGuruLiveContextPill(`🎯 Pro Mode · Q#${ctxObj.id}`, true);
   }
@@ -44012,7 +44019,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       });
     } else {
       parts.push({
-        text: `Deeply research and build a thorough, zero-omission master teaching blueprint on: "${meta.topicTitle}" (Context: ${meta.subjectContext || 'Civil Engineering & General Competitive Exams'}). Start from absolute zero basics so even a complete beginner understands effortlessly, cover every core standard/value/formula/classification and common exam confusion, and attach a vivid everyday Indian picture to every point. Return strict JSON.`
+        text: `Deeply research and build a thorough, zero-omission master teaching blueprint on: "${meta.topicTitle}" (Context: ${meta.subjectContext || 'B.Pharm, GPAT, NIPER & Pharmacy Competitive Exams'}). Start from absolute zero basics so even a complete beginner understands effortlessly, cover every core standard/value/formula/classification and common exam confusion, and attach a vivid everyday Indian picture to every point. Return strict JSON.`
       });
     }
 
@@ -53562,6 +53569,39 @@ ${docStyles}
     } catch (_) { return null; }
   }
 
+  async function fetchLastCloudError(cfg, runObj) {
+    if (!cfg || !cfg.repo) return '';
+    try {
+      const headers = { 'Accept': 'application/vnd.github.raw+json' };
+      if (cfg.token) headers['Authorization'] = 'Bearer ' + cfg.token.trim();
+      const resp = await fetch(
+        `https://api.github.com/repos/${cfg.repo.trim()}/contents/cloud_jobs/last_error.json?ts=${Date.now()}`,
+        { headers, cache: 'no-store' }
+      );
+      if (resp.ok) {
+        const errObj = await resp.json();
+        if (errObj && errObj.message) return String(errObj.message);
+      }
+    } catch (_) {}
+    if (cfg.token && runObj && runObj.id) {
+      try {
+        const jResp = await fetch(
+          `https://api.github.com/repos/${cfg.repo.trim()}/actions/runs/${runObj.id}/jobs?ts=${Date.now()}`,
+          { headers: { 'Authorization': 'Bearer ' + cfg.token.trim(), 'Accept': 'application/vnd.github+json' }, cache: 'no-store' }
+        );
+        if (jResp.ok) {
+          const jData = await jResp.json();
+          const job = (jData && jData.jobs && jData.jobs[0]) || null;
+          const failedStep = job && Array.isArray(job.steps) ? job.steps.find(s => s.conclusion === 'failure') : null;
+          if (failedStep && failedStep.name) {
+            return `Failed at step: ${failedStep.name} · Check Repo Secrets (GEMINI_API_KEYS) & Actions log`;
+          }
+        }
+      } catch (_) {}
+    }
+    return '';
+  }
+
   let liveOverrideForUnit = null;
 
   function syncLobbyApiGuard(state, uKey) {
@@ -53818,8 +53858,14 @@ ${docStyles}
         dock.classList.remove('is-building');
         if (btnLbl) btnLbl.textContent = 'Try Again';
         if (subEl) {
-          subEl.textContent = 'Episode crafting paused · Tap to resume from checkpoint';
+          subEl.textContent = 'Checking exact reason...';
           subEl.classList.remove('hidden');
+          fetchLastCloudError(cfg, liveRun).then(reason => {
+            if (subEl) {
+              subEl.textContent = reason || 'Episode crafting paused · Check Repo Secrets (GEMINI_API_KEYS) & tap Try Again';
+              subEl.classList.remove('hidden');
+            }
+          });
         }
         actBtn.dataset.mode = 'build';
         syncLobbyApiGuard('idle', uKey);
@@ -53930,6 +53976,9 @@ ${docStyles}
         body: JSON.stringify({ message: 'Queue Cloud Studio job ' + jobId, content: b64 })
       });
       if (!putResp.ok) throw new Error('GitHub upload failed (' + putResp.status + ') — verify repo & token.');
+
+      // Brief settle delay so GitHub main branch ref propagates before Actions checkout
+      await new Promise(r => setTimeout(r, 1200));
 
       // 2. Dispatch GitHub Actions workflow
       const wfResp = await fetch(`https://api.github.com/repos/${cfg.repo.trim()}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
@@ -61358,6 +61407,61 @@ ${docStyles}
   #smj-cyclone-modal.open,
   #smj-cyclone-modal.open * {
     animation-play-state: running !important;
+  }
+  /* Premium Zero-Clutter Genie Live Dock: hide redundant title when top green context pill is active */
+  #guru-live-dock.has-ctx-pill #guru-dock-title {
+    display: none !important;
+  }
+  #guru-live-dock.has-ctx-pill #guru-dock-status {
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    color: #e2e8f0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Prevent right-edge clipping of Hindi+Eng | English toggle pills on compact mobile screens (<= 520px) */
+  @media (max-width: 520px) {
+    .smj-learn-top {
+      flex-wrap: wrap !important;
+      row-gap: 7px !important;
+      column-gap: 6px !important;
+      padding: 10px 10px 8px !important;
+    }
+    .smj-learn-close {
+      order: 1 !important;
+      padding: 6px 10px !important;
+      font-size: 0.72rem !important;
+    }
+    .smj-learn-step-txt {
+      order: 2 !important;
+      margin-left: auto !important;
+      font-size: 0.72rem !important;
+      white-space: nowrap !important;
+    }
+    .smj-learn-top .smj-lang-switch {
+      order: 3 !important;
+      flex-shrink: 0 !important;
+      max-width: 100% !important;
+    }
+    .smj-learn-top .smj-lang-btn {
+      padding: 4px 7px !important;
+      font-size: 0.67rem !important;
+      white-space: nowrap !important;
+    }
+    .smj-learn-prog-track {
+      order: 4 !important;
+      flex: 1 0 100% !important;
+      min-width: 0 !important;
+      gap: 2px !important;
+      height: 6px !important;
+    }
+    .smj-seg-pill {
+      height: 5px !important;
+    }
+    .smj-seg-pill.is-now {
+      height: 6px !important;
+    }
   }
 </style>
 <script id="titan-battery-governor-js">
