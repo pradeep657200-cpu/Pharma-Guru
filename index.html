@@ -20200,14 +20200,15 @@ body.genie-speaker-open .guru-live-dock .guru-live-ctx-pill {
       <button type="button" class="ctrl-btn" id="btn-close-loader">✕</button>
     </div>
     <p style="font-size:0.84rem; color:var(--muted); margin:0 0 8px;">
-      Paste your Pack JSON below or select one or multiple <b>.json / .html</b> files — all Packs are organized automatically in your Vault:
+      Paste your Pack JSON below or select one or multiple <b>.json / .json.gz / .gz / .html</b> files — all Packs are organized automatically in your Vault (GZip auto-decompressed for iOS):
     </p>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-      <input type="file" id="json-file-upload" accept=".json,.txt,.html" multiple class="ctrl-btn" style="flex:1;">
+      <input type="file" id="json-file-upload" accept=".json,.gz,.json.gz,.txt,.html,application/gzip,application/x-gzip" multiple class="ctrl-btn" style="flex:1;">
     </div>
     <textarea class="json-input" id="json-paste-area" placeholder='{ "chapterTitle": "Pharmacology — Diuretics", "targetExam": "AKTU B.Pharm / GPAT", "questions": [ ... ] }'></textarea>
     <div id="loader-error" style="color:var(--bad-ink); font-size:0.82rem; font-weight:700; margin-bottom:8px;"></div>
     <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+      <button type="button" class="ctrl-btn" id="btn-export-gzip-pack" title="Compress & download active pack as ultra-light .json.gz (~85% smaller for iOS)">🗜️ Export .json.gz</button>
       <button type="button" class="ctrl-btn" id="btn-cancel-loader">Cancel</button>
       <button type="button" class="ctrl-btn btn-success" id="btn-merge-json" title="Append these questions into the currently open chapter">➕ Merge into Current</button>
       <button type="button" class="ctrl-btn btn-primary" id="btn-apply-json">🚀 Load as New Chapter</button>
@@ -22314,9 +22315,13 @@ function buildOfflineWavDataUri(notes) {
 function getWavChime(type) {
   if (!wavAudioCache[type]) {
     const specs = {
-      correct: [[523.25, 0, 0.09, 0.28], [659.25, 0.06, 0.10, 0.28], [783.99, 0.12, 0.15, 0.30]],
-      wrong: [[190, 0, 0.12, 0.30], [135, 0.10, 0.16, 0.28]],
-      fanfare: [[523.25, 0, 0.10, 0.26], [659.25, 0.09, 0.11, 0.26], [783.99, 0.18, 0.13, 0.28], [1046.5, 0.28, 0.26, 0.30]]
+      tap: [[587.33, 0, 0.055, 0.22]],
+      locked: [[165, 0, 0.09, 0.28], [123.47, 0.06, 0.12, 0.26]],
+      learn_ok: [[587.33, 0, 0.11, 0.30], [880.0, 0.07, 0.19, 0.32]],
+      learn_wrong: [[235, 0, 0.12, 0.30], [185, 0.08, 0.16, 0.28]],
+      correct: [[523.25, 0, 0.09, 0.32], [659.25, 0.06, 0.10, 0.32], [783.99, 0.12, 0.15, 0.34]],
+      wrong: [[190, 0, 0.12, 0.32], [135, 0.10, 0.16, 0.30]],
+      fanfare: [[523.25, 0, 0.10, 0.28], [659.25, 0.09, 0.11, 0.28], [783.99, 0.18, 0.13, 0.30], [1046.5, 0.28, 0.26, 0.34]]
     };
     const uri = buildOfflineWavDataUri(specs[type] || specs.correct);
     const a = new Audio(uri);
@@ -22339,6 +22344,8 @@ function playHtml5WavFallback(type) {
     if (p && typeof p.catch === 'function') p.catch(() => {});
   } catch (e) {}
 }
+window.IS_IOS_WEBKIT = IS_IOS_WEBKIT;
+window.playHtml5WavFallback = playHtml5WavFallback;
 
 function unlockIosAudioOnce() {
   if (iosAudioUnlocked) return;
@@ -27827,8 +27834,16 @@ function putChapterInIDB(entry) {
     tx.objectStore(IDB_STORE).put(entry);
     tx.oncomplete = () => { try { db.close(); } catch (e) {} resolve(true); };
     tx.onerror = () => { try { db.close(); } catch (e) {} reject(tx.error); };
-  })).catch(() => {
-    safeSetStorage(targetLibKey, JSON.stringify(chapterLibraryCache.slice(0, 15)));
+  })).catch((err) => {
+    // iOS Safari OOM Guard: NEVER stringify 15 multi-MB packs into 5MB localStorage!
+    try {
+      if (chapterLibraryCache.length <= 2) {
+        const probe = JSON.stringify(chapterLibraryCache);
+        if (probe.length < 1800000) safeSetStorage(targetLibKey, probe);
+      } else {
+        console.warn('[Shastrya IDB] Skipping localStorage fallback to prevent iOS Safari OOM:', err);
+      }
+    } catch (e) {}
     return false;
   });
   __lastIdbWritePromise = p.catch(() => false);
@@ -28714,64 +28729,122 @@ function bindEvents() {
   document.getElementById('btn-cancel-loader').addEventListener('click', () => lModal.classList.remove('open'));
   document.getElementById('btn-apply-json').addEventListener('click', () => parseAndLoadJSON(document.getElementById('json-paste-area').value));
   document.getElementById('btn-merge-json').addEventListener('click', () => mergeIntoCurrentChapter(document.getElementById('json-paste-area').value));
-  document.getElementById('json-file-upload').addEventListener('change', e => {
+  async function readUploadedPackFileText(file) {
+    // Native streaming GZip (.json.gz / .gz) & plain JSON reader (iOS Safari low-RAM safe)
+    let isGzip = /\.gz$/i.test(file.name || '') || /gzip/i.test(file.type || '');
+    if (!isGzip && file.size >= 2) {
+      try {
+        const hdr = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+        if (hdr[0] === 0x1f && hdr[1] === 0x8b) isGzip = true;
+      } catch (e) {}
+    }
+    if (isGzip) {
+      if (typeof DecompressionStream !== 'function') {
+        throw new Error('इस ब्राउज़र में GZip DecompressionStream उपलब्ध नहीं है (iOS 16.4+ Safari आवश्यक)।');
+      }
+      const stream = (typeof file.stream === 'function' ? file.stream() : new Blob([await file.arrayBuffer()]).stream())
+        .pipeThrough(new DecompressionStream('gzip'));
+      return await new Response(stream).text();
+    }
+    if (typeof file.text === 'function') return await file.text();
+    return await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = ev => resolve(ev.target.result);
+      r.onerror = () => reject(new Error('File read error'));
+      r.readAsText(file);
+    });
+  }
+
+  const __btnExportGz = document.getElementById('btn-export-gzip-pack');
+  if (__btnExportGz) {
+    __btnExportGz.addEventListener('click', async () => {
+      try {
+        if (!currentPayload || !Array.isArray(currentPayload.questions) || !currentPayload.questions.length) {
+          showToast('❌ कोई Active Pack लोड नहीं है।', true);
+          return;
+        }
+        if (typeof CompressionStream !== 'function') {
+          showToast('❌ इस ब्राउज़र में GZip CompressionStream समर्थित नहीं है।', true);
+          return;
+        }
+        const rawStr = JSON.stringify(currentPayload);
+        const rawBlob = new Blob([rawStr]);
+        const rawBytesLen = rawBlob.size;
+        const gzBuf = await new Response(rawBlob.stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+        const safeName = String(currentPayload.chapterTitle || 'Shastrya_Pack').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'Shastrya_Pack';
+        const blob = new Blob([gzBuf], { type: 'application/gzip' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = safeName + '.json.gz';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+        const origKB = (rawBytesLen / 1024).toFixed(0);
+        const gzKB = (gzBuf.byteLength / 1024).toFixed(0);
+        const pct = Math.max(1, Math.round((1 - gzBuf.byteLength / Math.max(1, rawBytesLen)) * 100));
+        showToast(`🗜️ Compressed! ${origKB} KB → ${gzKB} KB (${pct}% छोटा .json.gz डाउनलोड हुआ)`);
+      } catch (err) {
+        showToast('❌ GZip Export Error: ' + (err && err.message ? err.message : 'Failed'), true);
+      }
+    });
+  }
+
+  document.getElementById('json-file-upload').addEventListener('change', async e => {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
     const errEl = document.getElementById('loader-error');
     if (errEl) errEl.textContent = '';
     if (files.length === 1) {
       const f = files[0];
-      const fallbackName = f.name.replace(/\.(json|txt|html)$/i, '');
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const text = ev.target.result;
+      const fallbackName = f.name.replace(/(\.json\.gz|\.gz|\.json|\.txt|\.html)$/i, '');
+      try {
+        const text = await readUploadedPackFileText(f);
         e.target.value = '';
         parseAndLoadJSON(text, fallbackName);
-      };
-      reader.onerror = () => {
+      } catch (err) {
         e.target.value = '';
-        if (errEl) errEl.textContent = '❌ फाइल पढ़ने में त्रुटि हुई।';
-        showToast('❌ File read error', true);
-      };
-      reader.readAsText(f);
+        const msg = err && err.message ? err.message : 'फाइल पढ़ने में त्रुटि हुई।';
+        if (errEl) errEl.textContent = '❌ ' + msg;
+        showToast('❌ ' + msg, true);
+      }
       return;
     }
+    // Sequential iOS-safe multi-file ingestion with 35ms GC breath between packs (prevents Safari Jetsam OOM)
     let loadedCount = 0;
     let lastPayload = null;
     let firstErr = '';
-    Promise.all(files.map(f => new Promise(resolve => {
-      const r = new FileReader();
-      r.onload = ev => {
-        try {
-          const p = extractPayloadObject(ev.target.result, f.name.replace(/\.(json|txt|html)$/i, ''));
-          saveChapterToLibrary(p, false);
-          lastPayload = p;
-          loadedCount++;
-        } catch (err) {
-          if (!firstErr) firstErr = f.name + ': ' + (err && err.message ? err.message : 'Invalid JSON');
-        }
-        resolve();
-      };
-      r.onerror = () => resolve();
-      r.readAsText(f);
-    }))).then(() => {
-      if (loadedCount > 0 && lastPayload) {
-        currentPayload = lastPayload;
-        QUIZ_DATA = lastPayload.questions;
-        saveChapterToLibrary(lastPayload, true);
-        loadState();
-        forceShowDock = false; activeFilter = 'all'; activeTopicFilter = 'all'; searchQuery = '';
-        document.getElementById('loader-modal').classList.remove('open');
-        renderAll(true);
-        if (typeof renderVaultManagerModal === 'function') renderVaultManagerModal();
-        if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast(`📚 एक साथ ${loadedCount} Chapters Library में Organize होकर लोड हो गए!`);
-      } else {
-        errEl.textContent = '❌ ' + (firstErr || 'चुनी गई फ़ाइलों में सही Chapter JSON नहीं मिला।');
+    for (let idx = 0; idx < files.length; idx++) {
+      const f = files[idx];
+      try {
+        const text = await readUploadedPackFileText(f);
+        const p = extractPayloadObject(text, f.name.replace(/(\.json\.gz|\.gz|\.json|\.txt|\.html)$/i, ''));
+        saveChapterToLibrary(p, false);
+        lastPayload = p;
+        loadedCount++;
+      } catch (err) {
+        if (!firstErr) firstErr = f.name + ': ' + (err && err.message ? err.message : 'Invalid JSON/GZip');
       }
-      e.target.value = '';
-    });
+      if (idx + 1 < files.length) {
+        await new Promise(r => setTimeout(r, 35));
+      }
+    }
+    if (loadedCount > 0 && lastPayload) {
+      currentPayload = lastPayload;
+      QUIZ_DATA = lastPayload.questions;
+      saveChapterToLibrary(lastPayload, true);
+      loadState();
+      forceShowDock = false; activeFilter = 'all'; activeTopicFilter = 'all'; searchQuery = '';
+      document.getElementById('loader-modal').classList.remove('open');
+      renderAll(true);
+      if (typeof renderVaultManagerModal === 'function') renderVaultManagerModal();
+      if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`📚 एक साथ ${loadedCount} Chapters (JSON / GZip) Library में Organize होकर लोड हो गए!`);
+    } else {
+      if (errEl) errEl.textContent = '❌ ' + (firstErr || 'चुनी गई फ़ाइलों में सही Chapter JSON / .json.gz नहीं मिला।');
+    }
+    e.target.value = '';
   });
   document.getElementById('btn-export-html').addEventListener('click', exportShareableHTML);
   document.getElementById('btn-close-share').addEventListener('click', () => document.getElementById('share-modal').classList.remove('open'));
@@ -32493,30 +32566,22 @@ function base64ToBytesSafe(b64) {
 
 async function compressJsonToGzipB64(obj) {
   const rawStr = JSON.stringify(obj);
-  const rawBytes = new TextEncoder().encode(rawStr);
   if (typeof CompressionStream === 'function') {
     try {
-      const cs = new CompressionStream('gzip');
-      const w = cs.writable.getWriter();
-      w.write(rawBytes);
-      w.close();
-      const resp = new Response(cs.readable);
-      const ab = await resp.arrayBuffer();
+      // WebKit/iOS Safari safe streaming pipe (eliminates writable backpressure deadlock & peak RAM spike)
+      const ab = await new Response(new Blob([rawStr]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
       return 'GZ1:' + bytesToBase64Safe(new Uint8Array(ab));
     } catch (e) {}
   }
-  return 'RAW1:' + bytesToBase64Safe(rawBytes);
+  return 'RAW1:' + bytesToBase64Safe(new TextEncoder().encode(rawStr));
 }
 
 async function decompressGzipB64ToJson(encoded) {
   const s = String(encoded || '').trim();
   if (s.startsWith('GZ1:') && typeof DecompressionStream === 'function') {
     const bytes = base64ToBytesSafe(s.slice(4));
-    const ds = new DecompressionStream('gzip');
-    const w = ds.writable.getWriter();
-    w.write(bytes);
-    w.close();
-    const text = await new Response(ds.readable).text();
+    // WebKit/iOS Safari safe streaming pipe (eliminates writable backpressure deadlock & peak RAM spike)
+    const text = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
     return JSON.parse(text);
   }
   if (s.startsWith('RAW1:')) {
@@ -59345,51 +59410,87 @@ body.srs-review-active #smj-home-stage,
     }
   }
 
-  function playTone(freq, startOffset, dur, type, peakGain) {
+  function playTone(freq, startOffset, dur, type, peakGain, wavFallbackType) {
+    if (!isSoundAllowed()) return;
     const ctx = getAudioCtx();
-    if (!ctx) return;
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type || 'sine';
-      const t = ctx.currentTime + (startOffset || 0);
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(0.0008, t);
-      gain.gain.exponentialRampToValueAtTime(peakGain || 0.09, t + 0.016);
-      gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + dur + 0.02);
-    } catch (_) {}
+    if (!ctx) {
+      if (wavFallbackType && typeof window.playHtml5WavFallback === 'function') window.playHtml5WavFallback(wavFallbackType);
+      return;
+    }
+    const schedule = () => {
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'sine';
+        const t = ctx.currentTime + (startOffset || 0);
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0008, t);
+        gain.gain.exponentialRampToValueAtTime(peakGain || 0.13, t + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.025);
+      } catch (_) {
+        if (wavFallbackType && typeof window.playHtml5WavFallback === 'function') window.playHtml5WavFallback(wavFallbackType);
+      }
+    };
+    if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+      ctx.resume().then(schedule).catch(() => {
+        if (wavFallbackType && typeof window.playHtml5WavFallback === 'function') window.playHtml5WavFallback(wavFallbackType);
+      });
+    } else {
+      schedule();
+    }
   }
 
   function playUiTap() {
-    playTone(520, 0, 0.06, 'sine', 0.045);
+    if (!isSoundAllowed()) return;
+    if (window.IS_IOS_WEBKIT && typeof window.playHtml5WavFallback === 'function') {
+      window.playHtml5WavFallback('tap');
+      return;
+    }
+    playTone(587.33, 0, 0.06, 'sine', 0.09, 'tap');
   }
 
   function playLockedThud() {
-    playTone(150, 0, 0.09, 'triangle', 0.07);
-    playTone(118, 0.05, 0.11, 'triangle', 0.055);
+    if (!isSoundAllowed()) return;
+    try { if (navigator.vibrate) navigator.vibrate([30, 30, 40]); } catch (_) {}
+    if (window.IS_IOS_WEBKIT && typeof window.playHtml5WavFallback === 'function') {
+      window.playHtml5WavFallback('locked');
+      return;
+    }
+    playTone(165, 0, 0.09, 'triangle', 0.13, 'locked');
+    playTone(123.47, 0.05, 0.12, 'triangle', 0.11);
   }
 
   function playLearnChime(isOk, streakBoost) {
-    const ctx = getAudioCtx();
-    if (!ctx) return;
+    if (!isSoundAllowed()) return;
+    try { if (navigator.vibrate) navigator.vibrate(isOk ? 24 : [45, 35, 55]); } catch (_) {}
+    if (window.IS_IOS_WEBKIT && typeof window.playHtml5WavFallback === 'function') {
+      window.playHtml5WavFallback(isOk ? 'learn_ok' : 'learn_wrong');
+      return;
+    }
     const lift = Math.min(streakBoost || 0, 5) * 18;
     if (isOk) {
-      playTone(587.33 + lift, 0, 0.16, 'sine', 0.09);
-      playTone(880.0 + lift * 1.4, 0.07, 0.24, 'triangle', 0.08);
+      playTone(587.33 + lift, 0, 0.16, 'sine', 0.15, 'learn_ok');
+      playTone(880.0 + lift * 1.4, 0.07, 0.24, 'triangle', 0.14);
     } else {
-      playTone(235, 0, 0.14, 'triangle', 0.08);
-      playTone(185, 0.08, 0.18, 'triangle', 0.07);
+      playTone(235, 0, 0.14, 'triangle', 0.14, 'learn_wrong');
+      playTone(185, 0.08, 0.18, 'triangle', 0.13);
     }
   }
 
   function playCycloneFanfare() {
+    if (!isSoundAllowed()) return;
+    try { if (navigator.vibrate) navigator.vibrate([35, 25, 55]); } catch (_) {}
+    if (window.IS_IOS_WEBKIT && typeof window.playHtml5WavFallback === 'function') {
+      window.playHtml5WavFallback('fanfare');
+      return;
+    }
     const notes = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5];
     notes.forEach((freq, idx) => {
-      playTone(freq, idx * 0.075, 0.42, idx % 2 === 0 ? 'triangle' : 'sine', 0.10);
+      playTone(freq, idx * 0.075, 0.42, idx % 2 === 0 ? 'triangle' : 'sine', 0.15, idx === 0 ? 'fanfare' : null);
     });
   }
 
@@ -63208,7 +63309,11 @@ body.srs-review-active #smj-home-stage,
   .smj-chapter-section {
     contain: layout style;
   }
-  /* Never freeze active Safari Sprint, Cyclone Genie, Streak Clapping Genie, Lamp Glow, or Agni Phoenix */
+  /* Never freeze active Learn Mode SVGs, Safari Sprint, Cyclone Genie, Streak Clapping Genie, Lamp Glow, or Agni Phoenix */
+  #smj-learn-overlay.open,
+  #smj-learn-overlay.open *,
+  #smj-learn-overlay.open *::before,
+  #smj-learn-overlay.open *::after,
   #smj-safari-launch-curtain.open,
   #smj-safari-launch-curtain.open *,
   #smj-safari-launch-curtain.open *::before,
@@ -63340,17 +63445,21 @@ body.srs-review-active #smj-home-stage,
   html.is-ios-device body.theme-sage .q-card {
     background-color: var(--card-bg, rgba(255, 255, 255, 0.97));
   }
-  /* Strip expensive WebKit offscreen drop-shadow filters on static/decorative elements (keep Genie & Celebrations glowing!) */
-  html.is-ios-device *:not(#smj-safari-launch-curtain):not(#smj-safari-launch-curtain *):not(#smj-cyclone-modal):not(#smj-cyclone-modal *):not(#smj-streak-backdrop):not(#smj-streak-backdrop *):not(#genie-spirit-toast):not(#genie-spirit-toast *):not(#btn-genie-lamp.is-glowing):not(#btn-genie-lamp.is-glowing *):not(#genie-voice-stage.is-active):not(#genie-voice-stage.is-active *) {
+  /* Strip expensive WebKit offscreen drop-shadow filters on static/decorative elements (keep Learn SVGs, Genie & Celebrations glowing!) */
+  html.is-ios-device *:not(#smj-learn-overlay):not(#smj-learn-overlay *):not(.q-explanation svg):not(.q-explanation svg *):not(#smj-safari-launch-curtain):not(#smj-safari-launch-curtain *):not(#smj-cyclone-modal):not(#smj-cyclone-modal *):not(#smj-streak-backdrop):not(#smj-streak-backdrop *):not(#genie-spirit-toast):not(#genie-spirit-toast *):not(#btn-genie-lamp.is-glowing):not(#btn-genie-lamp.is-glowing *):not(#genie-voice-stage.is-active):not(#genie-voice-stage.is-active *) {
     filter: none !important;
     -webkit-filter: none !important;
   }
   /* Stop 238 decorative infinite CSS loops on iPad/iPhone so ProMotion drops 120Hz -> 10Hz,
      while keeping Safari Sprint, Streak Clapping Genie, Cyclone Genie, Live Voice Genie, Agni Phoenix, Creature Leap & Spinners 100% LIVE! */
-  html.is-ios-device *:not(#smj-safari-launch-curtain):not(#smj-safari-launch-curtain *):not(#smj-cyclone-modal):not(#smj-cyclone-modal *):not(#smj-streak-backdrop):not(#smj-streak-backdrop *):not(#genie-spirit-toast):not(#genie-spirit-toast *):not(#btn-genie-lamp.is-glowing):not(#btn-genie-lamp.is-glowing *):not(#genie-voice-stage.is-active):not(#genie-voice-stage.is-active *):not(.cr-cheer-pop):not(.cr-cheer-pop *):not(.creature-leap):not(.creature-leap *):not(.is-running):not(.is-running *):not([class*="spin"]):not([class*="load"]) {
+  html.is-ios-device *:not(#smj-learn-overlay):not(#smj-learn-overlay *):not(.q-explanation svg):not(.q-explanation svg *):not(#smj-safari-launch-curtain):not(#smj-safari-launch-curtain *):not(#smj-cyclone-modal):not(#smj-cyclone-modal *):not(#smj-streak-backdrop):not(#smj-streak-backdrop *):not(#genie-spirit-toast):not(#genie-spirit-toast *):not(#btn-genie-lamp.is-glowing):not(#btn-genie-lamp.is-glowing *):not(#genie-voice-stage.is-active):not(#genie-voice-stage.is-active *):not(.cr-cheer-pop):not(.cr-cheer-pop *):not(.creature-leap):not(.creature-leap *):not(.is-running):not(.is-running *):not([class*="spin"]):not([class*="load"]) {
     animation-iteration-count: 1 !important;
   }
-  /* Guarantee essential interactive & Genie clapping animations ALWAYS run smoothly on iOS/iPadOS */
+  /* Guarantee essential interactive, Learn SVG & Genie clapping animations ALWAYS run smoothly on iOS/iPadOS */
+  html.is-ios-device #smj-learn-overlay.open,
+  html.is-ios-device #smj-learn-overlay.open *,
+  html.is-ios-device #smj-learn-overlay.open *::before,
+  html.is-ios-device #smj-learn-overlay.open *::after,
   html.is-ios-device #smj-safari-launch-curtain.open,
   html.is-ios-device #smj-safari-launch-curtain.open *,
   html.is-ios-device #smj-cyclone-modal.open,
@@ -63410,6 +63519,7 @@ body.srs-review-active #smj-home-stage,
 
   function hasActiveCinemaOrAudioModal() {
     return !!(
+      document.querySelector('#smj-learn-overlay.open') ||
       document.querySelector('#smj-safari-launch-curtain.open') ||
       document.querySelector('#smj-streak-backdrop.open') ||
       document.querySelector('#smj-cyclone-modal.open') ||
@@ -63933,7 +64043,7 @@ body.srs-review-active #smj-home-stage,
         createdAt: new Date().toISOString()
       };
     } else {
-      const exam = (document.getElementById('ts-exam')?.value || '').trim() || (DOMAIN_TAG === 'pharmacy' ? 'GPAT / Pharmacist / D.Pharm' : 'SSC JE / UPPSC AE / RRB JE');
+      const exam = (document.getElementById('ts-exam')?.value || '').trim() || 'GPAT / NIPER / Pharmacist / D.Pharm';
       const learnLang = readActiveLearnLang();
       const selVaultEl = document.getElementById('ts-target-vault');
       const rawSelVault = selVaultEl ? selVaultEl.value : '';
