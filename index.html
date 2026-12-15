@@ -13967,6 +13967,282 @@ body.theme-night .acad-tq-opt.is-wrong, body.theme-night .acad-mcq-opt-btn.is-wr
   75% { transform: translateX(5px); }
 }
 
+/* ===== ACADEMIC STUDIO 5-STAR FLAGSHIP PYQ-VAULT MCQ OVERHAUL ===== */
+.acad-tq-box, .acad-mcq-card {
+  position: relative;
+  border-radius: 16px !important;
+  border: 1.5px solid var(--t-border, var(--border)) !important;
+  background: var(--card) !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  padding: 14px 14px 13px !important;
+  margin-bottom: 12px !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+body.theme-night .acad-tq-box, body.theme-night .acad-mcq-card {
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.94)) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+.acad-mcq-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.acad-mcq-q-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--t-acad-soft, rgba(79, 70, 229, 0.12));
+  color: var(--t-acad-ink, #4338CA);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+}
+body.theme-night .acad-mcq-q-pill {
+  background: rgba(99, 102, 241, 0.18);
+  color: #C7D2FE;
+  border-color: rgba(129, 140, 248, 0.34);
+}
+.acad-mcq-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.acad-5050-btn, .acad-ask-mcq-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(148, 163, 184, 0.10);
+  color: var(--ink);
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+.acad-5050-btn:hover:not(:disabled) {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #B45309;
+}
+body.theme-night .acad-5050-btn:hover:not(:disabled) { color: #FCD34D; }
+.acad-5050-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.acad-ask-mcq-btn {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.36);
+  color: #0369A1;
+}
+body.theme-night .acad-ask-mcq-btn {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.38);
+  color: #7DD3FC;
+}
+.acad-ask-mcq-btn:hover { transform: translateY(-1px); }
+.acad-tq-q-hi {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted, #64748B);
+  line-height: 1.45;
+}
+.acad-tq-opt.is-eliminated, .acad-mcq-opt-btn.is-eliminated {
+  opacity: 0.30 !important;
+  text-decoration: line-through;
+  pointer-events: none;
+  filter: grayscale(0.7);
+}
+.acad-fb-drawer {
+  margin-top: 11px;
+  padding: 12px 13px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(16, 185, 129, 0.28);
+  border-left-width: 4px;
+  background: rgba(16, 185, 129, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  animation: acadDrawerIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.acad-fb-drawer.is-wrong-fb {
+  border-color: rgba(239, 68, 68, 0.30);
+  border-left-color: #EF4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+.acad-fb-drawer.is-right-fb {
+  border-left-color: #10B981;
+}
+body.theme-night .acad-fb-drawer.is-right-fb {
+  background: rgba(16, 185, 129, 0.10);
+  border-color: rgba(52, 211, 153, 0.32);
+  border-left-color: #10B981;
+}
+body.theme-night .acad-fb-drawer.is-wrong-fb {
+  background: rgba(239, 68, 68, 0.10);
+  border-color: rgba(248, 113, 113, 0.32);
+  border-left-color: #EF4444;
+}
+.acad-fb-status {
+  font-size: 0.81rem;
+  font-weight: 800;
+  line-height: 1.42;
+  color: var(--ok-ink, #065F46);
+}
+.acad-fb-drawer.is-wrong-fb .acad-fb-status {
+  color: var(--bad-ink, #991B1B);
+}
+body.theme-night .acad-fb-drawer.is-right-fb .acad-fb-status { color: #6EE7B7; }
+body.theme-night .acad-fb-drawer.is-wrong-fb .acad-fb-status { color: #FCA5A5; }
+.acad-fb-ans-chip {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #065F46;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+body.theme-night .acad-fb-ans-chip {
+  background: rgba(16, 185, 129, 0.22);
+  color: #A7F3D0;
+}
+.acad-fb-exp {
+  font-size: 0.82rem;
+  line-height: 1.56;
+  color: var(--ink);
+  font-weight: 500;
+}
+.acad-fb-exp strong { font-weight: 800; }
+.acad-fb-hook {
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(251, 191, 36, 0.06));
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+.acad-fb-hook-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 900;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #B45309;
+  margin-bottom: 3px;
+}
+body.theme-night .acad-fb-hook {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(217, 119, 6, 0.09));
+  border-color: rgba(251, 191, 36, 0.38);
+}
+body.theme-night .acad-fb-hook-lbl { color: #FCD34D; }
+.acad-fb-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+.acad-gate-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.10), rgba(16, 185, 129, 0.08));
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  margin-bottom: 12px;
+}
+body.theme-night .acad-gate-hdr {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(16, 185, 129, 0.10));
+  border-color: rgba(129, 140, 248, 0.30);
+}
+.acad-gate-lang-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.07);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+}
+body.theme-night .acad-gate-lang-bar {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+.acad-gate-lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #64748B);
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.acad-gate-lang-btn.active {
+  background: var(--t-acad-accent, #4F46E5);
+  color: #FFFFFF;
+}
+.acad-retry-wrong-box {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.09));
+  border: 1.5px solid rgba(245, 158, 11, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.acad-retry-wrong-txt {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.acad-retry-wrong-btn {
+  padding: 9px 16px;
+  border-radius: 11px;
+  border: none;
+  background: linear-gradient(135deg, #F59E0B, #EA580C);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.28);
+  transition: transform 0.12s ease;
+}
+.acad-retry-wrong-btn:active { transform: scale(0.97); }
+.ts-acad-mcq-hint {
+  font-size: 0.69rem;
+  color: var(--muted, #64748B);
+  margin-top: 5px;
+  line-height: 1.38;
+}
+@keyframes acadDrawerIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
 /* Victory Unlock Banner inside Mastery Test */
 .acad-unlock-victory {
   margin-top: 12px;
@@ -14693,6 +14969,27 @@ body.theme-night .acad-truth-banner {
 .acad-unit-edit-btn:hover {
   color: var(--t-acad-accent, #4F46E5);
   border-color: var(--t-acad-accent, #4F46E5);
+}
+/* Silent Frosted Blur Lock while Academic Units are preparing/running */
+.acad-preview-locked .acad-unit-edit-btn,
+.acad-preview-locked .acad-unit-editor,
+.acad-preview-locked .acad-unit-chk,
+.acad-preview-locked #acad-add-unit-btn,
+.acad-preview-locked #acad-reupload-syllabus-btn,
+.acad-preview-locked #acad-cancel-preview,
+.acad-preview-locked #acad-confirm-gen {
+  filter: blur(2.2px) !important;
+  opacity: 0.32 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  transition: filter 0.24s ease, opacity 0.24s ease;
+}
+.acad-preview-locked .acad-preview-card {
+  filter: blur(1.1px);
+  opacity: 0.62;
+  pointer-events: none !important;
+  user-select: none !important;
+  transition: filter 0.24s ease, opacity 0.24s ease;
 }
 .acad-unit-editor {
   display: flex;
@@ -34840,6 +35137,15 @@ ${chosenLens}
               <button type="button" class="ts-seg-btn active" data-val="Hindi">Hindi + English Terms</button>
               <button type="button" class="ts-seg-btn" data-val="English">Only English</button>
             </div>
+          </div>
+          <div class="ts-field">
+            <label><span>MCQ Question &amp; Options Language</span></label>
+            <div class="ts-seg-row" data-acad-seg="acadMcqLang" id="ts-acad-mcq-lang">
+              <button type="button" class="ts-seg-btn active" data-val="English">English Only (Exam)</button>
+              <button type="button" class="ts-seg-btn" data-val="Bilingual">Bilingual (EN+HI)</button>
+              <button type="button" class="ts-seg-btn" data-val="Hindi">Hindi + Eng</button>
+            </div>
+            <div class="ts-acad-mcq-hint">💡 Explanations &amp; Memory Bulb stay in effortless Devanagari Hindi + English Terms (unless Notes are Only English).</div>
             <div class="ts-acad-auto-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Includes Exam Q&amp;A + All Objective MCQs</div>
           </div>
           <div class="ts-ub-wrap" id="ts-acad-unit-builder">
@@ -48905,11 +49211,31 @@ ${closingNote}
       if (univInp) univInp.value = btn.getAttribute('data-acad-univ') || '';
     });
   });
+  const acadMcqLangWrap = document.getElementById('ts-acad-mcq-lang');
   if (acadLangWrap) {
     acadLangWrap.querySelectorAll('.ts-seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         acadLangWrap.querySelectorAll('.ts-seg-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+      });
+    });
+  }
+  if (acadMcqLangWrap) {
+    try {
+      const savedPref = localStorage.getItem('shastrya_pharma_acad_mcq_lang_v1');
+      if (savedPref) {
+        const matchBtn = acadMcqLangWrap.querySelector(`.ts-seg-btn[data-val="${savedPref}"]`);
+        if (matchBtn) {
+          acadMcqLangWrap.querySelectorAll('.ts-seg-btn').forEach(b => b.classList.remove('active'));
+          matchBtn.classList.add('active');
+        }
+      }
+    } catch (_) {}
+    acadMcqLangWrap.querySelectorAll('.ts-seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        acadMcqLangWrap.querySelectorAll('.ts-seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        try { localStorage.setItem('shastrya_pharma_acad_mcq_lang_v1', btn.getAttribute('data-val') || 'English'); } catch (_) {}
       });
     });
   }
@@ -48920,6 +49246,34 @@ ${closingNote}
   function getAcadLang() {
     const act = acadLangWrap ? acadLangWrap.querySelector('.ts-seg-btn.active') : null;
     return act ? (act.getAttribute('data-val') || 'Hindi') : 'Hindi';
+  }
+  function getAcadMcqLang(bookOverride) {
+    if (bookOverride && bookOverride.mcqLang) return String(bookOverride.mcqLang);
+    const act = acadMcqLangWrap ? acadMcqLangWrap.querySelector('.ts-seg-btn.active') : null;
+    return act ? (act.getAttribute('data-val') || 'English') : 'English';
+  }
+  function buildAcadMcqLangRule(mcqLangRaw, notesLangRaw) {
+    const mLang = String(mcqLangRaw || 'English').trim().toLowerCase();
+    const nPureEn = String(notesLangRaw || '').trim().toLowerCase() === 'english';
+    const expLangRule = nPureEn
+      ? 'Write "note" (2-sentence concept explanation) and "hook" (1-line Memory Bulb mnemonic/trigger) in crisp, exam-scoring Academic English.'
+      : 'Write "note" (crisp 2-line concept explanation) and "hook" (1-line unforgettable 💡 Memory Bulb mnemonic/exam-hall trigger) in effortless, conversational **देवनागरी हिंदी (Devanagari Unicode U+0900–U+097F)** while keeping all technical/scientific/domain terms in plain Latin English script (ZERO Roman Hinglish words like "ka, ke, ki, mein, hai, aur"!).';
+    if (mLang === 'english') {
+      return `STRICT SPLIT-LANGUAGE MCQ LAW (NON-NEGOTIABLE):
+- "q" (Question stem) and ALL 4 "opts" (Options A, B, C, D) MUST be written in **100% PURE, EXAM-STANDARD ENGLISH ONLY** — ZERO Devanagari characters, ZERO Hindi words (NEVER use "और", "कौन", "में", "के" inside "q" or "opts"!).
+- Omit "qHi" (or leave empty string).
+- ${expLangRule}`;
+    }
+    if (mLang === 'bilingual') {
+      return `STRICT BILINGUAL MCQ LAW (NON-NEGOTIABLE):
+- "q" MUST be written in **100% pure, exam-standard English**.
+- "qHi" MUST be a crisp, natural **देवनागरी हिंदी + English technical terms** translation of "q".
+- ALL 4 "opts" (Options A, B, C, D) MUST be written in crisp, exam-standard English (concise and parallel).
+- ${expLangRule}`;
+    }
+    return `STRICT DEVANAGARI HINDI + ENGLISH TERMS MCQ LAW:
+- Write "q" and ALL 4 "opts" in pure **देवनागरी हिंदी (Devanagari Unicode U+0900–U+097F)** with all technical terms, drug/material names, laws, codes, and formulas intact in plain Latin English script (ZERO Roman Hinglish!).
+- ${expLangRule}`;
   }
 
   // --- 2. Permanent Academic Vault Storage ---
@@ -49290,10 +49644,27 @@ ${closingNote}
     }
   }
 
+  let _acadWakeLock = null;
+  async function _acqAcadWakeLock() {
+    try {
+      if ('wakeLock' in navigator && !document.hidden && !_acadWakeLock) {
+        _acadWakeLock = await navigator.wakeLock.request('screen');
+        _acadWakeLock.addEventListener('release', () => { _acadWakeLock = null; });
+      }
+    } catch (_) {}
+  }
+  function _relAcadWakeLock() {
+    try { if (_acadWakeLock) { _acadWakeLock.release().catch(() => {}); _acadWakeLock = null; } } catch (_) {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && _dockEl && _dockEl.classList.contains('active')) _acqAcadWakeLock();
+  });
+
   function setProg(on, txt, pct) {
     if (_progCreepTimer) { clearInterval(_progCreepTimer); _progCreepTimer = null; }
     if (progBar) progBar.classList.toggle('active', !!on);
     if (!on) {
+      _relAcadWakeLock();
       if (_progElapsedTimer) { clearInterval(_progElapsedTimer); _progElapsedTimer = null; }
       _progStartTs = 0;
       _progCurrentPct = 0;
@@ -49301,6 +49672,7 @@ ${closingNote}
       document.body.classList.remove('acad-dock-open');
       return;
     }
+    _acqAcadWakeLock();
     if (_dockEl) {
       if (!_dockEl.classList.contains('minimized')) _resetDockPos();
       else _armDockAutoFade();
@@ -49421,9 +49793,12 @@ ${closingNote}
         </div>
       </div>`;
 
-    // Bind inline unit editor
+    // Bind inline unit editor (auto-locked when generation is running)
+    if (acadBusy) bodyEl.classList.add('acad-preview-locked');
+    else bodyEl.classList.remove('acad-preview-locked');
     bodyEl.querySelectorAll('[data-edit-u]').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (acadBusy || bodyEl.classList.contains('acad-preview-locked')) return;
         const idx = Number(btn.getAttribute('data-edit-u'));
         const u = d.units[idx];
         const card = bodyEl.querySelector(`[data-edit-card="${idx}"]`);
@@ -49461,6 +49836,7 @@ ${closingNote}
     });
 
     document.getElementById('acad-add-unit-btn')?.addEventListener('click', () => {
+      if (acadBusy || bodyEl.classList.contains('acad-preview-locked')) return;
       const nextNo = (d.units || []).length + 1;
       d.units.push({ unitNo: nextNo, title: `Unit ${nextNo} — New Unit`, topics: ['Topic 1', 'Topic 2'] });
       renderActiveBook();
@@ -49482,11 +49858,17 @@ ${closingNote}
       renderActiveBook();
     });
     document.getElementById('acad-confirm-gen')?.addEventListener('click', () => {
+      if (acadBusy || bodyEl.classList.contains('acad-preview-locked')) return;
       const checked = Array.from(bodyEl.querySelectorAll('.acad-unit-chk:checked')).map(el => Number(el.getAttribute('data-u-idx')));
       if (!checked.length) {
         if (typeof showToast === 'function') showToast('Select at least 1 Unit.');
         return;
       }
+      bodyEl.querySelectorAll('.acad-unit-editor').forEach(el => el.remove());
+      bodyEl.classList.add('acad-preview-locked');
+      bodyEl.querySelectorAll('.acad-unit-edit-btn, .acad-unit-chk, #acad-add-unit-btn, #acad-reupload-syllabus-btn, #acad-cancel-preview, #acad-confirm-gen').forEach(el => {
+        el.disabled = true;
+      });
       runChunkedAcademicGeneration(checked);
     });
   }
@@ -50013,39 +50395,55 @@ ${closingNote}
         });
       }
     } else if (mcqs.length) {
-      outHtml += `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-        <div style="font-size:0.88rem;font-weight:800;color:var(--ok-ink);">🎯 Objective Practice MCQs (Unit ${curUnit.unitNo || (activeUnitIdx + 1)} · ${mcqs.length} Qs)</div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span id="acad-obj-score-pill" class="acad-marks-pill" style="font-size:0.74rem;">Score: 0/${mcqs.length}</span>
-          ${mcqs.length < Math.max(20, (curUnit.notes || []).length * 5) ? '<button type="button" id="acad-boost-mcqs-btn" class="acad-mcq-boost-btn" title="Extract Exhaustive UGC-NET / JRF Grade MCQs from Descriptive Notes">⚡ Boost MCQs</button>' : ''}
-          <button type="button" id="acad-obj-reset-btn" class="acad-obj-reset-btn" title="Shuffle & Retry Quiz">↻ Retry</button>
+      const curMcqLang = getAcadMcqLang(book);
+      const curMcqNorm = String(curMcqLang || '').toLowerCase();
+      outHtml += `<div class="acad-gate-hdr">
+        <div style="font-size:0.86rem;font-weight:900;color:var(--ok-ink);">🎯 Objective Practice MCQs · Unit ${curUnit.unitNo || (activeUnitIdx + 1)} (${mcqs.length} Qs)</div>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+          <div class="acad-gate-lang-bar" title="Switch &amp; Regenerate Unit MCQs Language">
+            <button type="button" class="acad-gate-lang-btn ${curMcqNorm === 'english' ? 'active' : ''}" data-obj-switch-lang="English">EN</button>
+            <button type="button" class="acad-gate-lang-btn ${curMcqNorm === 'bilingual' ? 'active' : ''}" data-obj-switch-lang="Bilingual">EN+HI</button>
+            <button type="button" class="acad-gate-lang-btn ${curMcqNorm === 'hindi' ? 'active' : ''}" data-obj-switch-lang="Hindi">HI</button>
+          </div>
+          <span id="acad-obj-score-pill" class="acad-marks-pill" style="font-size:0.74rem;">✓ 0 · ✕ 0 / ${mcqs.length}</span>
+          ${mcqs.length < Math.max(20, (curUnit.notes || []).length * 5) ? '<button type="button" id="acad-boost-mcqs-btn" class="acad-mcq-boost-btn" title="Extract Exhaustive Exam-Grade MCQs from Descriptive Notes">⚡ Boost MCQs</button>' : ''}
+          <button type="button" id="acad-obj-reset-btn" class="acad-obj-reset-btn" title="Shuffle &amp; Retry Quiz">↻ Shuffle</button>
         </div>
-      </div><div class="acad-mcq-grid">`;
+      </div><div class="acad-mcq-grid" id="acad-obj-mcq-grid">`;
+      const shuffledObjMeta = [];
       mcqs.forEach((m, idx) => {
         const origAnsIdx = typeof m.ansIdx === 'number'
           ? m.ansIdx
           : Math.max(0, (m.opts || []).findIndex(o => String(o).trim().toLowerCase() === String(m.ans || '').trim().toLowerCase()));
         const rawList = Array.isArray(m.opts) ? m.opts.map(o => sanitizeAcademicIndic(o)) : [];
-        // Live Fisher-Yates shuffle on render so even older saved books randomize A/B/C/D!
         const tagged = rawList.map((txt, oi) => ({ txt, ok: oi === origAnsIdx }));
         for (let si = tagged.length - 1; si > 0; si--) {
           const sj = Math.floor(Math.random() * (si + 1));
           const tmp = tagged[si]; tagged[si] = tagged[sj]; tagged[sj] = tmp;
         }
         const ansIdx = Math.max(0, tagged.findIndex(x => x.ok));
+        const ansText = (tagged[ansIdx] && tagged[ansIdx].txt) ? tagged[ansIdx].txt : sanitizeAcademicIndic(m.ans || '');
+        shuffledObjMeta.push({ m, tagged, ansIdx, ansText });
         const opts = tagged.map((item, oi) =>
           `<button type="button" class="acad-mcq-opt-btn" data-omcq="${idx}" data-oi="${oi}" data-ans="${ansIdx}"><span class="acad-opt-badge">${String.fromCharCode(65 + oi)}</span><span>${renderAcadInline(item.txt)}</span></button>`
         ).join('');
-        const ansText = (tagged[ansIdx] && tagged[ansIdx].txt) ? tagged[ansIdx].txt : sanitizeAcademicIndic(m.ans || '');
         outHtml += `
           <div class="acad-mcq-card" data-omcq-card="${idx}">
-            ${m.sourceQ ? `<span class="acad-mcq-src-tag">From ${esc(m.sourceQ)}</span>` : ''}
+            <div class="acad-mcq-top-bar">
+              <span class="acad-mcq-q-pill">Q${idx + 1} / ${mcqs.length}${m.sourceQ ? ' · ' + esc(m.sourceQ) : ''}</span>
+              <div class="acad-mcq-tools">
+                <button type="button" class="acad-5050-btn" data-omcq-5050="${idx}" title="Eliminate 2 wrong options">🎯 50-50</button>
+                <button type="button" class="acad-ask-mcq-btn" data-omcq-ask="${idx}" title="Ask Guru about this MCQ">💬 Ask Guru</button>
+              </div>
+            </div>
             <div class="acad-mcq-q">${idx + 1}. ${renderAcadInline(m.q)} ${m.isNewUpgrade ? '<span class="titan-new-badge">NEW</span>' : ''}</div>
-            ${opts ? `<div class="acad-mcq-opts">${opts}</div>` : ''}
-            <span class="acad-mcq-ans">✓ ${renderAcadInline(ansText)}${m.note ? ' — ' + renderAcadInline(m.note) : ''}</span>
+            ${m.qHi ? `<div class="acad-tq-q-hi">${renderAcadInline(m.qHi)}</div>` : ''}
+            ${opts ? `<div class="acad-mcq-opts" style="margin-top:9px;">${opts}</div>` : ''}
+            <div class="acad-fb-slot" id="acad-omcq-fb-${idx}"></div>
           </div>`;
       });
-      outHtml += `</div>`;
+      outHtml += `</div><div id="acad-obj-footer"></div>`;
+      window.__acadLastObjMeta = shuffledObjMeta;
     } else {
       outHtml += `<div style="text-align:center;padding:34px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;">
         <div style="font-size:0.88rem;font-weight:700;color:var(--ink);">No Objective MCQs extracted for Unit ${curUnit.unitNo || (activeUnitIdx + 1)} yet</div>
@@ -50102,11 +50500,49 @@ ${closingNote}
       btn.addEventListener('click', () => askGenieAboutAcademicNote(Number(btn.getAttribute('data-ask-genie-note'))));
     });
 
-    // Interactive Competitive-Grade Objective MCQs tab with Sound + Haptics + Live Score!
+    // Flagship PYQ-Vault Grade Interactive Objective MCQs (50-50 + Instant Green Reveal + Explanation + Memory Bulb + Ask Guru + Retry Wrong!)
     const resetObjBtn = bodyEl.querySelector('#acad-obj-reset-btn');
     if (resetObjBtn) resetObjBtn.addEventListener('click', () => renderActiveBook());
+    bodyEl.querySelectorAll('[data-obj-switch-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-obj-switch-lang') || 'English';
+        regenerateUnitMcqsInLanguage(targetLang);
+      });
+    });
+    const objMetaList = Array.isArray(window.__acadLastObjMeta) ? window.__acadLastObjMeta : [];
     let objRightCount = 0;
+    let objWrongCount = 0;
     const objDoneSet = new Set();
+    const objWrongSet = new Set();
+    const objPickedMap = {};
+
+    bodyEl.querySelectorAll('[data-omcq-5050]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = Number(btn.getAttribute('data-omcq-5050'));
+        if (objDoneSet.has(qi)) return;
+        const card = bodyEl.querySelector(`.acad-mcq-card[data-omcq-card="${qi}"]`);
+        const meta = objMetaList[qi];
+        if (!card || !meta) return;
+        const wrongBtns = Array.from(card.querySelectorAll('.acad-mcq-opt-btn')).filter(b => Number(b.getAttribute('data-oi')) !== meta.ansIdx);
+        for (let i = wrongBtns.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = wrongBtns[i]; wrongBtns[i] = wrongBtns[j]; wrongBtns[j] = t;
+        }
+        wrongBtns.slice(0, 2).forEach(b => { b.classList.add('is-eliminated'); b.disabled = true; });
+        btn.disabled = true;
+        btn.textContent = '✓ 50-50 Used';
+      });
+    });
+
+    bodyEl.querySelectorAll('[data-omcq-ask]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = Number(btn.getAttribute('data-omcq-ask'));
+        const meta = objMetaList[qi];
+        if (!meta) return;
+        askGenieAboutAcademicMcq(meta.m, meta.tagged.map(x => x.txt), meta.ansIdx, objPickedMap[qi], curUnit.unitNo || (activeUnitIdx + 1), book);
+      });
+    });
+
     bodyEl.querySelectorAll('.acad-mcq-opt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const card = btn.closest('.acad-mcq-card');
@@ -50116,23 +50552,105 @@ ${closingNote}
         objDoneSet.add(qi);
         const picked = Number(btn.getAttribute('data-oi'));
         const correct = Number(btn.getAttribute('data-ans'));
+        objPickedMap[qi] = picked;
         const isCorrect = picked === correct;
         if (isCorrect) objRightCount++;
+        else { objWrongCount++; objWrongSet.add(qi); }
         if (typeof playFeedbackSound === 'function') {
           playFeedbackSound(isCorrect ? 'correct' : 'wrong');
         }
         card.querySelectorAll('.acad-mcq-opt-btn').forEach(b => {
           b.disabled = true;
           const bi = Number(b.getAttribute('data-oi'));
-          if (bi === correct) b.classList.add('is-right');
-          else if (bi === picked) b.classList.add('is-wrong');
+          const badge = b.querySelector('.acad-opt-badge');
+          if (bi === correct) {
+            b.classList.add('is-right');
+            if (badge) badge.textContent = '✓';
+          } else if (bi === picked) {
+            b.classList.add('is-wrong');
+            if (badge) badge.textContent = '✕';
+          }
         });
-        const ansSpan = card.querySelector('.acad-mcq-ans');
-        if (ansSpan) ansSpan.classList.add('revealed');
+        const lifeBtn = card.querySelector('[data-omcq-5050]');
+        if (lifeBtn) lifeBtn.disabled = true;
+
+        const meta = objMetaList[qi];
+        const fbSlot = document.getElementById(`acad-omcq-fb-${qi}`);
+        if (fbSlot && meta) {
+          const correctLetter = String.fromCharCode(65 + correct);
+          const expTxt = (meta.m.note || meta.m.exp || '').trim();
+          const hookTxt = (meta.m.hook || meta.m.mnemonic || '').trim();
+          fbSlot.innerHTML = `
+            <div class="acad-fb-drawer ${isCorrect ? 'is-right-fb' : 'is-wrong-fb'}">
+              <div class="acad-fb-status">
+                ${isCorrect ? '✅ सटीक जवाब! (Correct)' : '❌ गलत चयन! सही उत्तर नीचे देखें:'}
+                ${!isCorrect ? `<br><span class="acad-fb-ans-chip">✓ (${correctLetter}) ${renderAcadInline(meta.ansText)}</span>` : ''}
+              </div>
+              ${expTxt ? `<div class="acad-fb-exp"><strong>📖 Explanation:</strong> ${renderAcadInline(expTxt)}</div>` : ''}
+              ${hookTxt ? `<div class="acad-fb-hook"><div class="acad-fb-hook-lbl">💡 Memory Bulb</div><div>${renderAcadInline(hookTxt)}</div></div>` : ''}
+              <div class="acad-fb-actions">
+                <button type="button" class="acad-ask-mcq-btn" data-omcq-fb-ask="${qi}">💬 Ask Guru for Deep Clarity</button>
+              </div>
+            </div>`;
+          fbSlot.querySelector(`[data-omcq-fb-ask="${qi}"]`)?.addEventListener('click', () => {
+            askGenieAboutAcademicMcq(meta.m, meta.tagged.map(x => x.txt), meta.ansIdx, picked, curUnit.unitNo || (activeUnitIdx + 1), book);
+          });
+        }
+
         const scoreEl = document.getElementById('acad-obj-score-pill');
-        if (scoreEl) scoreEl.textContent = `Score: ${objRightCount}/${mcqs.length}`;
-        if (objDoneSet.size === mcqs.length && objRightCount === mcqs.length && typeof playFeedbackSound === 'function') {
-          setTimeout(() => playFeedbackSound('fanfare'), 220);
+        if (scoreEl) scoreEl.textContent = `✓ ${objRightCount} · ✕ ${objWrongCount} / ${mcqs.length}`;
+
+        if (objDoneSet.size === mcqs.length) {
+          try {
+            if (window.ShastryaStreak && typeof window.ShastryaStreak.recordActivity === 'function') {
+              window.ShastryaStreak.recordActivity('pro', mcqs.length);
+            }
+          } catch (_) {}
+          const footEl = document.getElementById('acad-obj-footer');
+          if (objWrongSet.size === 0) {
+            if (typeof playFeedbackSound === 'function') setTimeout(() => playFeedbackSound('fanfare'), 220);
+            if (footEl) {
+              footEl.innerHTML = `<div class="acad-unlock-victory">
+                <div class="acad-unlock-victory-txt">🏆 100% Perfect Score (${mcqs.length}/${mcqs.length})! Outstanding Unit Mastery!</div>
+                <button type="button" class="acad-next-btn" id="acad-obj-replay-all">↻ Shuffle &amp; Practice Again</button>
+              </div>`;
+              document.getElementById('acad-obj-replay-all')?.addEventListener('click', () => renderActiveBook());
+            }
+          } else if (footEl) {
+            footEl.innerHTML = `<div class="acad-retry-wrong-box">
+              <div class="acad-retry-wrong-txt">📊 Result: ✓ ${objRightCount} Right · ✕ ${objWrongSet.size} Wrong — गलत हुए ${objWrongSet.size} सवालों को तुरंत दोहराकर 100% पक्का करें!</div>
+              <button type="button" class="acad-retry-wrong-btn" id="acad-obj-retry-wrong-btn">🔁 Retry ${objWrongSet.size} Wrong Only</button>
+            </div>`;
+            document.getElementById('acad-obj-retry-wrong-btn')?.addEventListener('click', () => {
+              const wrongCards = new Set(Array.from(objWrongSet));
+              objWrongSet.clear();
+              objRightCount = mcqs.length - wrongCards.size;
+              objWrongCount = 0;
+              bodyEl.querySelectorAll('.acad-mcq-card').forEach(c => {
+                const ci = Number(c.getAttribute('data-omcq-card'));
+                if (!wrongCards.has(ci)) {
+                  c.style.display = 'none';
+                } else {
+                  c.style.display = '';
+                  objDoneSet.delete(ci);
+                  delete objPickedMap[ci];
+                  c.querySelectorAll('.acad-mcq-opt-btn').forEach((ob, idxB) => {
+                    ob.disabled = false;
+                    ob.classList.remove('is-right', 'is-wrong', 'is-eliminated');
+                    const bd = ob.querySelector('.acad-opt-badge');
+                    if (bd) bd.textContent = String.fromCharCode(65 + idxB);
+                  });
+                  const lb = c.querySelector('[data-omcq-5050]');
+                  if (lb) { lb.disabled = false; lb.textContent = '🎯 50-50'; }
+                  const fbs = document.getElementById(`acad-omcq-fb-${ci}`);
+                  if (fbs) fbs.innerHTML = '';
+                }
+              });
+              footEl.innerHTML = '';
+              if (scoreEl) scoreEl.textContent = `Retry ${wrongCards.size} Wrong`;
+              bodyEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          }
         }
       });
     });
@@ -50147,7 +50665,55 @@ ${closingNote}
     if (panel) { panel.classList.remove('active'); panel.innerHTML = ''; }
   }
 
-  async function startBlurLockMasteryTest(noteIdx) {
+  function askGenieAboutAcademicMcq(mcqObj, optsList, correctIdx, pickedIdx, unitNo, bookObj) {
+    if (!mcqObj || !bookObj) return;
+    const ctxBar = document.getElementById('guru-q-ctx-bar');
+    const ctxBadge = document.getElementById('guru-q-ctx-badge');
+    const ctxText = document.getElementById('guru-q-ctx-text');
+    if (ctxBar && ctxBadge && ctxText) {
+      ctxBadge.textContent = `🎓 Unit ${unitNo} MCQ · ${bookObj.subject}`;
+      ctxText.textContent = String(mcqObj.q || '').slice(0, 95);
+      ctxBar.style.display = 'flex';
+    }
+    if (typeof setActiveUniverse === 'function') setActiveUniverse('chat');
+    const inp = document.getElementById('chat-text-input');
+    if (inp) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const optStr = (optsList || []).map((o, i) => `(${letters[i] || i}) ${o}`).join(' | ');
+      const corrStr = `(${letters[correctIdx] || 'A'}) ${(optsList && optsList[correctIdx]) || ''}`;
+      const pickNote = (typeof pickedIdx === 'number' && pickedIdx !== correctIdx && optsList && optsList[pickedIdx])
+        ? ` मैंने गलत ऑप्शन (${letters[pickedIdx]}) "${optsList[pickedIdx]}" चुन लिया था — बताओ यह क्यों गलत है और सही ऑप्शन क्यों सही है?`
+        : '';
+      inp.value = `मुझे ${bookObj.subject} (Unit ${unitNo}) के इस MCQ को आसान देवनागरी हिंदी + English technical terms में समझाओ और एक 5-सेकंड का 💡 Memory Bulb (ट्रिक) भी दो:\nQ: ${mcqObj.q}\nOptions: ${optStr}\nCorrect Answer: ${corrStr}.${pickNote}`;
+      inp.focus();
+    }
+  }
+
+  async function regenerateUnitMcqsInLanguage(targetLang) {
+    if (acadBusy) {
+      if (typeof showToast === 'function') showToast('⏳ कृपया वर्तमान प्रोसेस पूरा होने दें...');
+      return;
+    }
+    const vault = loadAcadVault();
+    const book = vault.find(b => b.id === activeBookId);
+    const unit = book && book.units ? book.units[activeUnitIdx] : null;
+    const api = window.__titanBatchApi;
+    if (!book || !unit || !Array.isArray(unit.notes) || !unit.notes.length) {
+      if (typeof showToast === 'function') showToast('📖 पहले इस यूनिट के Descriptive नोट्स जनरेट करें!');
+      return;
+    }
+    if (!api || typeof api.callText !== 'function') {
+      if (typeof showToast === 'function') showToast('🔑 पहले Settings में Gemini API Key जोड़ें।');
+      return;
+    }
+    book.mcqLang = targetLang;
+    saveAcadVault(vault);
+    if (typeof showToast === 'function') showToast(`🌐 Converting Unit ${unit.unitNo} MCQs to ${targetLang} (with Explanations & 💡 Memory Bulbs)...`);
+    await extractExhaustiveMcqsForActiveUnit({ replaceExisting: true, overrideMcqLang: targetLang });
+  }
+
+  async function startBlurLockMasteryTest(noteIdx, optsCfg) {
+    const cfg = optsCfg || {};
     const vault = loadAcadVault();
     const book = vault.find(b => b.id === activeBookId);
     const unit = book && book.units ? book.units[activeUnitIdx] : null;
@@ -50164,20 +50730,50 @@ ${closingNote}
     if (banner) banner.classList.add('active');
     panel.classList.add('active');
 
-    let testQs = Array.isArray(note.masteryQs) && note.masteryQs.length ? note.masteryQs : null;
+    const activeMcqLang = cfg.forceRegenLang || getAcadMcqLang(book);
+    if (cfg.forceRegenLang) {
+      book.mcqLang = cfg.forceRegenLang;
+      saveAcadVault(vault);
+    }
+
+    let testQs = (!cfg.forceRegenLang && Array.isArray(note.masteryQs) && note.masteryQs.length) ? note.masteryQs : null;
     if (!testQs) {
       const api = window.__titanBatchApi;
       if (!api || typeof api.callText !== 'function') {
         panel.innerHTML = '<div style="font-size:0.78rem;color:var(--bad-ink);">Add your Gemini API Key to generate Mastery Test MCQs.</div>';
         return;
       }
-      panel.innerHTML = '<div style="font-size:0.8rem;color:var(--t-acad-ink);font-weight:700;padding:10px 2px;">🧪 Crafting Anti-Cheat Recall MCQs strictly from this answer...</div>';
+      panel.innerHTML = `<div style="font-size:0.8rem;color:var(--t-acad-ink);font-weight:700;padding:12px 4px;">🧪 Crafting Flagship ${esc(activeMcqLang)} Recall MCQs with Explanations &amp; 💡 Memory Bulbs...</div>`;
       try {
-        const noteContext = `${note.topic}\n${note.intro || ''}\n${note.bodyMarkdown || (note.headings || []).map(h => h.h + ': ' + h.p).join('\n')}\n${note.example || ''}\n${note.shortNote || ''}`;
-        const tSys = `Create 4 sharp, unambiguous recall MCQs strictly based on the provided descriptive note. Keep all 4 options equal in length (±15%) with ZERO parenthetical giveaways on the correct answer, use pure Devanagari Unicode for Hindi, and vary ansIdx across 0, 1, 2, 3. Return ONLY strict JSON: {"qs":[{"q":"crisp question","opts":["Option A","Option B","Option C","Option D"],"ansIdx":2}]}`;
-        const raw = await api.callText([{ text: noteContext.slice(0, 4500) }], tSys, [], { temperature: 0.25, maxOutputTokens: 3072, thinkingLevel: 'low', jsonMode: true });
+        const noteContext = `${note.topic}\n${note.intro || ''}\n${note.bodyMarkdown || (note.headings || []).map(h => h.h + ': ' + h.p).join('\n')}\n${note.example || ''}\n${note.examTip || ''}\n${note.shortNote || ''}`;
+        const mcqRule = buildAcadMcqLangRule(activeMcqLang, book.lang);
+        const tSys = `Create 5 sharp, unambiguous, exam-grade recall MCQs strictly based on the provided descriptive note.
+RULES:
+1. Keep all 4 options equal in length (±15%) with ZERO parenthetical giveaways on the correct answer, plausible domain distractors, and vary ansIdx across 0, 1, 2, 3.
+2. ${mcqRule}
+3. Every MCQ MUST include "note" (crisp 1-2 line concept explanation) and "hook" (1-line unforgettable 💡 Memory Bulb mnemonic/trigger).
+4. Return ONLY strict JSON: {"qs":[{"q":"crisp question","qHi":"optional Hindi translation if Bilingual else empty","opts":["Option A","Option B","Option C","Option D"],"ansIdx":2,"note":"crisp explanation","hook":"1-line Memory Bulb"}]}`;
+        const raw = await api.callText([{ text: noteContext.slice(0, 4800) }], tSys, [], { temperature: 0.25, maxOutputTokens: 4096, thinkingLevel: 'low', jsonMode: true });
         const parsed = parseJsonSafe(raw);
-        testQs = (parsed && Array.isArray(parsed.qs)) ? parsed.qs.filter(x => x && x.q && Array.isArray(x.opts) && x.opts.length >= 2) : [];
+        testQs = (parsed && Array.isArray(parsed.qs))
+          ? parsed.qs.filter(x => x && x.q && Array.isArray(x.opts) && x.opts.length >= 2).map(x => {
+              const rawOpts = x.opts.slice(0, 4).map(o => sanitizeAcademicIndic(String(o || '').trim()));
+              const origAns = Math.max(0, Math.min(rawOpts.length - 1, Number(x.ansIdx || 0)));
+              const tagged = rawOpts.map((txt, idx) => ({ txt, ok: idx === origAns }));
+              for (let si = tagged.length - 1; si > 0; si--) {
+                const sj = Math.floor(Math.random() * (si + 1));
+                const tmp = tagged[si]; tagged[si] = tagged[sj]; tagged[sj] = tmp;
+              }
+              return {
+                q: sanitizeAcademicIndic(x.q),
+                qHi: x.qHi ? sanitizeAcademicIndic(x.qHi) : '',
+                opts: tagged.map(it => it.txt),
+                ansIdx: Math.max(0, tagged.findIndex(it => it.ok)),
+                note: x.note ? sanitizeAcademicIndic(String(x.note).trim()) : '',
+                hook: x.hook ? sanitizeAcademicIndic(String(x.hook).trim()) : ''
+              };
+            })
+          : [];
         if (testQs.length) {
           note.masteryQs = testQs;
           saveAcadVault(vault);
@@ -50194,77 +50790,214 @@ ${closingNote}
     }
 
     const hasNext = noteIdx + 1 < (unit.notes || []).length;
-    const solvedSet = new Set();
-    panel.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:800;color:var(--ok-ink);margin-bottom:4px;">
-      <span>🧪 Mastery Recall Gate · 100% Required to Unlock ${hasNext ? 'Q' + (noteIdx + 2) : 'Unit Trophy'}</span>
-      <span id="acad-tprog-${noteIdx}" class="acad-marks-pill">0/${testQs.length}</span>
-    </div>` + testQs.map((qObj, qi) => `
-      <div class="acad-tq-box" data-tqi="${qi}">
-        <div class="acad-tq-q">${qi + 1}. ${renderAcadInline(qObj.q)}</div>
-        <div class="acad-tq-opts">
-          ${qObj.opts.map((opt, oi) => `<button type="button" class="acad-tq-opt" data-tqi="${qi}" data-oi="${oi}"><span class="acad-opt-badge">${String.fromCharCode(65 + oi)}</span><span>${renderAcadInline(opt)}</span></button>`).join('')}
-        </div>
-      </div>`).join('') + `<div id="acad-victory-${noteIdx}"></div>`;
+    const normLang = String(activeMcqLang || '').toLowerCase();
 
-    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    function renderGateRound(roundIndices, roundNo) {
+      const totalInRound = roundIndices.length;
+      const doneSet = new Set();
+      const wrongRoundIndices = [];
+      let rightCnt = 0;
+      let wrongCnt = 0;
+      const pickedMap = {};
 
-    panel.querySelectorAll('.acad-tq-opt').forEach(optBtn => {
-      optBtn.addEventListener('click', () => {
-        const qi = Number(optBtn.getAttribute('data-tqi'));
-        const oi = Number(optBtn.getAttribute('data-oi'));
-        if (solvedSet.has(qi)) return;
-        const correctIdx = Number(testQs[qi].ansIdx || 0);
-        if (oi === correctIdx) {
-          solvedSet.add(qi);
-          if (typeof playFeedbackSound === 'function') playFeedbackSound('correct');
-          optBtn.classList.add('is-right');
-          const badge = optBtn.querySelector('.acad-opt-badge');
-          if (badge) badge.textContent = '✓';
-          panel.querySelectorAll(`.acad-tq-opt[data-tqi="${qi}"]`).forEach(b => { b.disabled = true; });
-          const progEl = document.getElementById(`acad-tprog-${noteIdx}`);
-          if (progEl) progEl.textContent = `${solvedSet.size}/${testQs.length}`;
+      // Shuffle options per render for true active recall
+      const roundItems = roundIndices.map((origQi) => {
+        const qObj = testQs[origQi];
+        const rawOpts = (qObj.opts || []).map(o => sanitizeAcademicIndic(o));
+        const origAns = Math.max(0, Math.min(rawOpts.length - 1, Number(qObj.ansIdx || 0)));
+        const tagged = rawOpts.map((txt, oi) => ({ txt, ok: oi === origAns }));
+        for (let si = tagged.length - 1; si > 0; si--) {
+          const sj = Math.floor(Math.random() * (si + 1));
+          const tmp = tagged[si]; tagged[si] = tagged[sj]; tagged[sj] = tmp;
+        }
+        const ansIdx = Math.max(0, tagged.findIndex(x => x.ok));
+        return { origQi, qObj, tagged, ansIdx, ansText: (tagged[ansIdx] && tagged[ansIdx].txt) || '' };
+      });
 
-          // 100% Mastery Achieved -> Fanfare Chime + Unlock Next Question!
-          if (solvedSet.size >= testQs.length) {
-            note.mastered = true;
-            saveAcadVault(vault);
-            if (wrap) wrap.classList.remove('is-blur-locked');
-            if (banner) banner.classList.remove('active');
-            if (typeof playFeedbackSound === 'function') {
-              setTimeout(() => playFeedbackSound('fanfare'), 180);
-            }
-            if (typeof showToast === 'function') {
-              showToast(hasNext ? `🏆 Q${noteIdx + 1} Mastered! Q${noteIdx + 2} is now UNLOCKED!` : `🏆 Unit Mastered! Outstanding work!`);
-            }
-            const vicEl = document.getElementById(`acad-victory-${noteIdx}`);
-            if (vicEl) {
-              vicEl.innerHTML = `<div class="acad-unlock-victory">
-                <div class="acad-unlock-victory-txt">🎉 100% Mastery! ${hasNext ? `Q${noteIdx + 2} is now Unlocked!` : 'All Questions in this Unit Mastered!'}</div>
-                ${hasNext
-                  ? `<button type="button" class="acad-next-btn" id="acad-go-next-${noteIdx}">Next Question: Q${noteIdx + 2} →</button>`
-                  : `<button type="button" class="acad-next-btn" id="acad-go-done-${noteIdx}">✓ Done</button>`}
+      panel.innerHTML = `
+        <div class="acad-gate-hdr">
+          <div style="font-size:0.8rem;font-weight:900;color:var(--ok-ink);">
+            🧪 Mastery Recall Gate${roundNo > 1 ? ` · Retry Pass #${roundNo}` : ''} · 100% to Unlock ${hasNext ? 'Q' + (noteIdx + 2) : 'Unit Trophy'}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div class="acad-gate-lang-bar" title="Switch MCQ Language (Regenerates MCQs in chosen language)">
+              <button type="button" class="acad-gate-lang-btn ${normLang === 'english' ? 'active' : ''}" data-gate-lang="English">EN</button>
+              <button type="button" class="acad-gate-lang-btn ${normLang === 'bilingual' ? 'active' : ''}" data-gate-lang="Bilingual">EN+HI</button>
+              <button type="button" class="acad-gate-lang-btn ${normLang === 'hindi' ? 'active' : ''}" data-gate-lang="Hindi">HI</button>
+            </div>
+            <span id="acad-tprog-${noteIdx}" class="acad-marks-pill">✓ 0 · ✕ 0 / ${totalInRound}</span>
+          </div>
+        </div>` + roundItems.map((it, li) => `
+        <div class="acad-tq-box" data-tqi="${li}">
+          <div class="acad-mcq-top-bar">
+            <span class="acad-mcq-q-pill">Q${li + 1} / ${totalInRound}</span>
+            <div class="acad-mcq-tools">
+              <button type="button" class="acad-5050-btn" data-tq-5050="${li}" title="Eliminate 2 wrong options">🎯 50-50</button>
+              <button type="button" class="acad-ask-mcq-btn" data-tq-ask="${li}" title="Ask Guru about this MCQ">💬 Ask Guru</button>
+            </div>
+          </div>
+          <div class="acad-tq-q">${li + 1}. ${renderAcadInline(it.qObj.q)}</div>
+          ${it.qObj.qHi ? `<div class="acad-tq-q-hi">${renderAcadInline(it.qObj.qHi)}</div>` : ''}
+          <div class="acad-tq-opts" style="margin-top:9px;">
+            ${it.tagged.map((optItem, oi) => `<button type="button" class="acad-tq-opt" data-tqi="${li}" data-oi="${oi}"><span class="acad-opt-badge">${String.fromCharCode(65 + oi)}</span><span>${renderAcadInline(optItem.txt)}</span></button>`).join('')}
+          </div>
+          <div class="acad-fb-slot" id="acad-tq-fb-${noteIdx}-${li}"></div>
+        </div>`).join('') + `<div id="acad-victory-${noteIdx}"></div>`;
+
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      panel.querySelectorAll('[data-gate-lang]').forEach(lBtn => {
+        lBtn.addEventListener('click', () => {
+          const nextL = lBtn.getAttribute('data-gate-lang') || 'English';
+          startBlurLockMasteryTest(noteIdx, { forceRegenLang: nextL });
+        });
+      });
+
+      panel.querySelectorAll('[data-tq-5050]').forEach(lBtn => {
+        lBtn.addEventListener('click', () => {
+          const li = Number(lBtn.getAttribute('data-tq-5050'));
+          if (doneSet.has(li)) return;
+          const item = roundItems[li];
+          const box = panel.querySelector(`.acad-tq-box[data-tqi="${li}"]`);
+          if (!box || !item) return;
+          const wrongBtns = Array.from(box.querySelectorAll('.acad-tq-opt')).filter(b => Number(b.getAttribute('data-oi')) !== item.ansIdx);
+          for (let i = wrongBtns.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = wrongBtns[i]; wrongBtns[i] = wrongBtns[j]; wrongBtns[j] = t;
+          }
+          wrongBtns.slice(0, 2).forEach(b => { b.classList.add('is-eliminated'); b.disabled = true; });
+          lBtn.disabled = true;
+          lBtn.textContent = '✓ 50-50 Used';
+        });
+      });
+
+      panel.querySelectorAll('[data-tq-ask]').forEach(aBtn => {
+        aBtn.addEventListener('click', () => {
+          const li = Number(aBtn.getAttribute('data-tq-ask'));
+          const item = roundItems[li];
+          if (!item) return;
+          askGenieAboutAcademicMcq(item.qObj, item.tagged.map(x => x.txt), item.ansIdx, pickedMap[li], unit.unitNo || (activeUnitIdx + 1), book);
+        });
+      });
+
+      panel.querySelectorAll('.acad-tq-opt').forEach(optBtn => {
+        optBtn.addEventListener('click', () => {
+          const li = Number(optBtn.getAttribute('data-tqi'));
+          const oi = Number(optBtn.getAttribute('data-oi'));
+          if (doneSet.has(li)) return;
+          doneSet.add(li);
+          pickedMap[li] = oi;
+          const item = roundItems[li];
+          const correctIdx = item.ansIdx;
+          const isCorrect = (oi === correctIdx);
+
+          if (isCorrect) rightCnt++;
+          else { wrongCnt++; wrongRoundIndices.push(item.origQi); }
+
+          if (typeof playFeedbackSound === 'function') {
+            playFeedbackSound(isCorrect ? 'correct' : 'wrong');
+          }
+
+          const box = panel.querySelector(`.acad-tq-box[data-tqi="${li}"]`);
+          if (box) {
+            box.querySelectorAll('.acad-tq-opt').forEach(b => {
+              b.disabled = true;
+              const bi = Number(b.getAttribute('data-oi'));
+              const badge = b.querySelector('.acad-opt-badge');
+              if (bi === correctIdx) {
+                b.classList.add('is-right');
+                if (badge) badge.textContent = '✓';
+              } else if (bi === oi) {
+                b.classList.add('is-wrong');
+                if (badge) badge.textContent = '✕';
+              }
+            });
+            const lb = box.querySelector('[data-tq-5050]');
+            if (lb) lb.disabled = true;
+          }
+
+          // Instant Flagship Feedback Drawer (Green Correct Reveal + Explanation + 💡 Memory Bulb + Ask Guru!)
+          const fbSlot = document.getElementById(`acad-tq-fb-${noteIdx}-${li}`);
+          if (fbSlot) {
+            const corrLetter = String.fromCharCode(65 + correctIdx);
+            const expTxt = (item.qObj.note || item.qObj.exp || '').trim()
+              || (note.examTip ? sanitizeAcademicIndic(note.examTip) : '')
+              || (note.intro ? sanitizeAcademicIndic(note.intro).slice(0, 220) : '');
+            const hookTxt = (item.qObj.hook || item.qObj.mnemonic || '').trim();
+            fbSlot.innerHTML = `
+              <div class="acad-fb-drawer ${isCorrect ? 'is-right-fb' : 'is-wrong-fb'}">
+                <div class="acad-fb-status">
+                  ${isCorrect ? '✅ सटीक जवाब! (Correct)' : '❌ गलत चयन! सही उत्तर नीचे देखें:'}
+                  ${!isCorrect ? `<br><span class="acad-fb-ans-chip">✓ (${corrLetter}) ${renderAcadInline(item.ansText)}</span>` : ''}
+                </div>
+                ${expTxt ? `<div class="acad-fb-exp"><strong>📖 Explanation:</strong> ${renderAcadInline(expTxt)}</div>` : ''}
+                ${hookTxt ? `<div class="acad-fb-hook"><div class="acad-fb-hook-lbl">💡 Memory Bulb</div><div>${renderAcadInline(hookTxt)}</div></div>` : ''}
+                <div class="acad-fb-actions">
+                  <button type="button" class="acad-ask-mcq-btn" data-tq-fb-ask="${li}">💬 Ask Guru for Deep Clarity</button>
+                </div>
               </div>`;
-              document.getElementById(`acad-go-next-${noteIdx}`)?.addEventListener('click', () => {
-                activeNoteIdx = noteIdx + 1;
-                renderActiveBook();
-                bodyEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              });
-              document.getElementById(`acad-go-done-${noteIdx}`)?.addEventListener('click', () => {
-                exitBlurLockMasteryTest(noteIdx);
-                renderActiveBook();
+            fbSlot.querySelector(`[data-tq-fb-ask="${li}"]`)?.addEventListener('click', () => {
+              askGenieAboutAcademicMcq(item.qObj, item.tagged.map(x => x.txt), item.ansIdx, oi, unit.unitNo || (activeUnitIdx + 1), book);
+            });
+          }
+
+          const progEl = document.getElementById(`acad-tprog-${noteIdx}`);
+          if (progEl) progEl.textContent = `✓ ${rightCnt} · ✕ ${wrongCnt} / ${totalInRound}`;
+
+          // Round Completed Check
+          if (doneSet.size >= totalInRound) {
+            const vicEl = document.getElementById(`acad-victory-${noteIdx}`);
+            if (wrongRoundIndices.length === 0) {
+              // 100% Mastery Achieved -> Fanfare Chime + Streak Credit + Unlock Next Question!
+              note.mastered = true;
+              saveAcadVault(vault);
+              try {
+                if (window.ShastryaStreak && typeof window.ShastryaStreak.recordActivity === 'function') {
+                  window.ShastryaStreak.recordActivity('pro', testQs.length);
+                }
+              } catch (_) {}
+              if (wrap) wrap.classList.remove('is-blur-locked');
+              if (banner) banner.classList.remove('active');
+              if (typeof playFeedbackSound === 'function') {
+                setTimeout(() => playFeedbackSound('fanfare'), 180);
+              }
+              if (typeof showToast === 'function') {
+                showToast(hasNext ? `🏆 Q${noteIdx + 1} Mastered! Q${noteIdx + 2} is now UNLOCKED!` : `🏆 Unit Mastered! Outstanding work!`);
+              }
+              if (vicEl) {
+                vicEl.innerHTML = `<div class="acad-unlock-victory">
+                  <div class="acad-unlock-victory-txt">🎉 100% Mastery Achieved! ${hasNext ? `Q${noteIdx + 2} is now Unlocked!` : 'All Questions in this Unit Mastered!'}</div>
+                  ${hasNext
+                    ? `<button type="button" class="acad-next-btn" id="acad-go-next-${noteIdx}">Next Question: Q${noteIdx + 2} →</button>`
+                    : `<button type="button" class="acad-next-btn" id="acad-go-done-${noteIdx}">✓ Done</button>`}
+                </div>`;
+                document.getElementById(`acad-go-next-${noteIdx}`)?.addEventListener('click', () => {
+                  activeNoteIdx = noteIdx + 1;
+                  renderActiveBook();
+                  bodyEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                document.getElementById(`acad-go-done-${noteIdx}`)?.addEventListener('click', () => {
+                  exitBlurLockMasteryTest(noteIdx);
+                  renderActiveBook();
+                });
+              }
+            } else if (vicEl) {
+              // Smart Mastery Retry Gate: Re-test ONLY the wrong questions until 100% mastered!
+              vicEl.innerHTML = `<div class="acad-retry-wrong-box">
+                <div class="acad-retry-wrong-txt">🔁 ${wrongRoundIndices.length} सवाल गलत हुए — ऊपर Explanation व 💡 Memory Bulb पढ़ लें, फिर इन्हें 100% सही करके ${hasNext ? 'Q' + (noteIdx + 2) : 'Unit Trophy'} अनलॉक करें!</div>
+                <button type="button" class="acad-retry-wrong-btn" id="acad-gate-retry-${noteIdx}">🔁 Retry ${wrongRoundIndices.length} Wrong Question${wrongRoundIndices.length > 1 ? 's' : ''}</button>
+              </div>`;
+              document.getElementById(`acad-gate-retry-${noteIdx}`)?.addEventListener('click', () => {
+                renderGateRound(wrongRoundIndices.slice(), roundNo + 1);
               });
             }
           }
-        } else {
-          if (typeof playFeedbackSound === 'function') playFeedbackSound('wrong');
-          optBtn.classList.remove('is-wrong');
-          void optBtn.offsetWidth;
-          optBtn.classList.add('is-wrong');
-        }
+        });
       });
-    });
-  }
+    }
 
+    renderGateRound(testQs.map((_, idx) => idx), 1);
+  }
   function askGenieAboutAcademicNote(noteIdx) {
     const vault = loadAcadVault();
     const book = vault.find(b => b.id === activeBookId);
@@ -50354,6 +51087,7 @@ ${closingNote}
     const semester = document.getElementById('ts-acad-sem')?.value || 'Semester 1';
     const pattern = getAcadPattern();
     const lang = getAcadLang();
+    const mcqLang = getAcadMcqLang();
     const customUnitsList = typeof window.__titanGetCustomUnitInputs === 'function' ? window.__titanGetCustomUnitInputs() : [];
     const customUnitsBlock = customUnitsList.length
       ? customUnitsList.map(u => `Unit ${u.unitNo}: ${u.text}`).join('\n')
@@ -50570,7 +51304,7 @@ Unit 1: <Exact Unit Title>
 
       const units = extracted.units;
       if (!units.length) throw new Error('Empty syllabus response');
-      pendingScanDraft = { subject, university, paperCode, degree, semester, pattern, lang, units, scanMode: finalScanMode, verifiedSource: snipedPdfMeta ? `Pages ${snipedPdfMeta.matchedPages} of ${snipedPdfMeta.totalPages}` : (extracted.verifiedSource || '') };
+      pendingScanDraft = { subject, university, paperCode, degree, semester, pattern, lang, mcqLang, units, scanMode: finalScanMode, verifiedSource: snipedPdfMeta ? `Pages ${snipedPdfMeta.matchedPages} of ${snipedPdfMeta.totalPages}` : (extracted.verifiedSource || '') };
       setProg(false);
       renderPreviewDraft();
     } catch (err) {
@@ -50611,6 +51345,7 @@ Unit 1: <Exact Unit Title>
       degree: book.degree || 'M.A.',
       semester: book.semester || 'Semester 1',
       lang: book.lang || 'Hinglish',
+      mcqLang: getAcadMcqLang(book),
       scanMode: 'pasted',
       units: pickedUnits
     };
@@ -50723,9 +51458,10 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
 5. BALANCED ANSWER KEY: Distribute "ansIdx" evenly across 0, 1, 2, and 3.
 6. STRICT UNICODE: Write Hindi words ONLY in pure Devanagari Unicode (U+0900-U+097F — NEVER mix Bengali like ঐ or Gujarati letters).
 7. TEXTBOOK LATEX & ZERO BACKTICKS: Wrap any math/chemistry formulas in clean double-escaped LaTeX ($...$, e.g. "$\\frac{wL^2}{8}$", "$\\ce{H2SO4}$"). NEVER wrap ordinary English words in backticks or single quotes!
-8. ${langRule}
-9. Return ONLY strict JSON:
-{"mcqs":[{"sourceQIdx":0,"q":"crisp MCQ stem","opts":["Option A","Option B","Option C","Option D"],"ansIdx":2,"note":"crisp 1-line explanation"}]}`;
+8. ${buildAcadMcqLangRule(draft.mcqLang, draft.lang)}
+9. Also include "hook": a crisp 1-line 💡 Memory Bulb (exam-hall mnemonic or quick retention trigger) for EVERY MCQ!
+10. Return ONLY strict JSON:
+{"mcqs":[{"sourceQIdx":0,"q":"crisp MCQ stem","qHi":"optional Devanagari Hindi stem ONLY if Bilingual else empty","opts":["Option A","Option B","Option C","Option D"],"ansIdx":2,"note":"crisp 1-2 line concept explanation","hook":"1-line Memory Bulb mnemonic"}]}`;
 
     const callJsonResilient = async (promptTxt, sysTxt, optsObj) => {
       let lastE = null;
@@ -50782,7 +51518,7 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
           return `[Q${globalIdx}] ${n.topic}\nKeywords: ${(n.keywords || []).join(', ')}\nIntro: ${n.intro || ''}\nFull Body: ${String(n.bodyMarkdown || '').slice(0, 3800)}\nExample: ${n.example || ''}\nExam Tip: ${n.examTip || ''}`;
         }).join('\n\n---\n\n');
         try {
-          const parsedChunk = await callJsonResilient(chunkCtx, s3Sys, { temperature: 0.26, maxOutputTokens: 16384, thinkingLevel: 'low' });
+          const parsedChunk = await callJsonResilient(chunkCtx, s3Sys, { temperature: 0.26, maxOutputTokens: 16384, thinkingLevel: 'low', _skipDevaGuard: (String(draft.mcqLang || '').toLowerCase() === 'english') });
           const rawArr = Array.isArray(parsedChunk && parsedChunk.mcqs) ? parsedChunk.mcqs : [];
           rawArr.forEach(m => {
             if (!m || !m.q || !Array.isArray(m.opts) || m.opts.length < 2) return;
@@ -50803,10 +51539,12 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
             }
             const ansIdx = Math.max(0, tagged.findIndex(x => x.ok));
             const cleanNote = m.note ? sanitizeAcademicIndic(String(m.note).trim()) : '';
-            const cleanMq = { q: sanitizeAcademicIndic(m.q), opts: tagged.map(x => x.txt), ansIdx, note: cleanNote };
+            const cleanHook = m.hook ? sanitizeAcademicIndic(String(m.hook).trim()) : '';
+            const cleanQHi = m.qHi ? sanitizeAcademicIndic(String(m.qHi).trim()) : '';
+            const cleanMq = { q: sanitizeAcademicIndic(m.q), qHi: cleanQHi, opts: tagged.map(x => x.txt), ansIdx, note: cleanNote, hook: cleanHook };
             if (!Array.isArray(notesList[qIdx].masteryQs)) notesList[qIdx].masteryQs = [];
             notesList[qIdx].masteryQs.push(cleanMq);
-            collected.push({ sourceQ: `Q${qIdx + 1}`, q: cleanMq.q, opts: cleanMq.opts, ansIdx: cleanMq.ansIdx, ans: cleanMq.opts[cleanMq.ansIdx] || '', note: cleanNote });
+            collected.push({ sourceQ: `Q${qIdx + 1}`, q: cleanMq.q, qHi: cleanQHi, opts: cleanMq.opts, ansIdx: cleanMq.ansIdx, ans: cleanMq.opts[cleanMq.ansIdx] || '', note: cleanNote, hook: cleanHook });
           });
         } catch (chunkErr) {
           if (String(chunkErr && chunkErr.message || '') === 'NO_API_KEY') throw chunkErr;
@@ -50937,6 +51675,7 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
         semester: draft.semester,
         pattern: 'Descriptive + Objective',
         lang: draft.lang,
+        mcqLang: draft.mcqLang || getAcadMcqLang(),
         createdAt: Date.now(),
         lastUpgradedAt: Date.now(),
         newShownOnce: false,
@@ -51027,7 +51766,8 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
 
 
   // --- 1-Tap Exhaustive MCQ Extractor for Existing Units (Fixes 0 MCQ / Low MCQ Units Instantly!) ---
-  async function extractExhaustiveMcqsForActiveUnit() {
+  async function extractExhaustiveMcqsForActiveUnit(optsArg) {
+    const bOpts = (optsArg && typeof optsArg === 'object' && !optsArg.target) ? optsArg : {};
     if (acadBusy) return;
     const vault = loadAcadVault();
     const book = vault.find(b => b.id === activeBookId);
@@ -51039,20 +51779,22 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
     }
     if (!api || typeof api.callText !== 'function') return;
     acadBusy = true;
-    const langRule = (String(book.lang || '').trim().toLowerCase() === 'english')
-      ? 'Write strictly in crisp, formal Academic English. Use clean double-escaped LaTeX ($...$) for any math/chemistry formulas. NEVER wrap ordinary English words in backticks.'
-      : 'STRICT DEVANAGARI SCRIPT LAW (HARD BAN ON ROMAN HINGLISH): Write ALL Hindi sentences, question stems, options, and explanations strictly in pure **देवनागरी हिंदी (Devanagari Unicode U+0900–U+097F)**, keeping standard English technical terms/thinkers/laws/codes in plain English Latin script WITHOUT backticks (`) or single quotes. Use clean double-escaped LaTeX ($...$) for any math/chemistry formulas. NEVER write WhatsApp/Chat Roman Hinglish (zero "ka, ke, ki, mein, hai, aur, hota" in English letters) and NEVER transliterate English technical terms into Devanagari.';
+    const activeMcqLang = bOpts.overrideMcqLang || getAcadMcqLang(book);
+    const langRule = buildAcadMcqLangRule(activeMcqLang, book.lang);
     const boostSys = `You are an Exhaustive UGC-NET / JRF / University Honours & Competitive MCQ Examiner (Zero-Knowledge Blind-Test Standard).
 Task: For EVERY SINGLE Descriptive Question & Answer provided below, extract EVERY POSSIBLE high-yield, unambiguous MCQ from its FULL text (thinkers, years, books, definitions, classifications, laws, formulas, IS codes, drug mechanisms, assertion-reason, and exam traps).
 VOLUME TARGET: Generate **6 to 10+ exhaustive MCQs PER Descriptive Question** (NO low cap!).
 STRICT RULES:
-1. Exactly 4 options, 0-based "ansIdx", "sourceQIdx" (exact [Q#] index), and crisp 1-line "note".
+1. Exactly 4 options, 0-based "ansIdx", "sourceQIdx" (exact [Q#] index), crisp 1-2 line "note" (explanation), and 1-line "hook" (💡 Memory Bulb mnemonic).
 2. EQUAL LENGTH PARITY (±15%) across all 4 options; ZERO parenthetical giveaways on the correct option; plausible domain distractors; balanced ansIdx across 0-3.
-3. Pure Devanagari Unicode (U+0900-U+097F) for Hindi words.
+3. Use clean double-escaped LaTeX ($...$) for any math/chemistry formulas. NEVER wrap ordinary English words in backticks.
 4. ${langRule}
-5. Return ONLY strict JSON: {"mcqs":[{"sourceQIdx":0,"q":"stem","opts":["A","B","C","D"],"ansIdx":1,"note":"1-line fact"}]}`;
+5. Return ONLY strict JSON: {"mcqs":[{"sourceQIdx":0,"q":"stem","qHi":"optional Hindi stem ONLY if Bilingual else empty","opts":["A","B","C","D"],"ansIdx":1,"note":"crisp explanation","hook":"1-line Memory Bulb"}]}`;
     try {
-      const existing = Array.isArray(unit.mcqs) ? unit.mcqs.slice() : [];
+      const existing = bOpts.replaceExisting ? [] : (Array.isArray(unit.mcqs) ? unit.mcqs.slice() : []);
+      if (bOpts.replaceExisting) {
+        unit.notes.forEach(n => { if (n) n.masteryQs = []; });
+      }
       const seen = new Set(existing.map(m => String(m.q || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, '').slice(0, 70)));
       const CHUNK = 2;
       const totalC = Math.ceil(unit.notes.length / CHUNK);
@@ -51088,10 +51830,12 @@ STRICT RULES:
           for (let si = tagged.length - 1; si > 0; si--) { const sj = Math.floor(Math.random() * (si + 1)); const tmp = tagged[si]; tagged[si] = tagged[sj]; tagged[sj] = tmp; }
           const ansIdx = Math.max(0, tagged.findIndex(x => x.ok));
           const cleanNote = m.note ? sanitizeAcademicIndic(String(m.note).trim()) : '';
-          const cleanMq = { q: sanitizeAcademicIndic(m.q), opts: tagged.map(x => x.txt), ansIdx, note: cleanNote };
+          const cleanHook = m.hook ? sanitizeAcademicIndic(String(m.hook).trim()) : '';
+          const cleanQHi = m.qHi ? sanitizeAcademicIndic(String(m.qHi).trim()) : '';
+          const cleanMq = { q: sanitizeAcademicIndic(m.q), qHi: cleanQHi, opts: tagged.map(x => x.txt), ansIdx, note: cleanNote, hook: cleanHook };
           if (!Array.isArray(unit.notes[qIdx].masteryQs)) unit.notes[qIdx].masteryQs = [];
           if (unit.notes[qIdx].masteryQs.length < 10) unit.notes[qIdx].masteryQs.push(cleanMq);
-          existing.push({ sourceQ: `Q${qIdx + 1}`, q: cleanMq.q, opts: cleanMq.opts, ansIdx: cleanMq.ansIdx, ans: cleanMq.opts[cleanMq.ansIdx] || '', note: cleanNote, isNewUpgrade: true });
+          existing.push({ sourceQ: `Q${qIdx + 1}`, q: cleanMq.q, qHi: cleanQHi, opts: cleanMq.opts, ansIdx: cleanMq.ansIdx, ans: cleanMq.opts[cleanMq.ansIdx] || '', note: cleanNote, hook: cleanHook, isNewUpgrade: true });
           added++;
         });
         if (c + 1 < totalC) await new Promise(r => setTimeout(r, 900));
@@ -51298,9 +52042,9 @@ STRICT RULES:
                 : '';
               const ansTxt = m.ans || (opts[m.ansIdx] || '');
               return `<div class="mq">
-                <div class="mq-stem"><strong>${mi + 1}.</strong> ${renderAcadInline(m.q)}</div>
+                <div class="mq-stem"><strong>${mi + 1}.</strong> ${renderAcadInline(m.q)}${m.qHi ? `<div style="font-size:0.9em;color:#475569;margin-top:2px;">${renderAcadInline(m.qHi)}</div>` : ''}</div>
                 ${optsHtml}
-                <div class="mq-ans">✓ Answer: ${renderAcadInline(ansTxt)}${m.note ? ' — ' + renderAcadInline(m.note) : ''}</div>
+                <div class="mq-ans">✓ Answer: ${renderAcadInline(ansTxt)}${m.note ? ' — ' + renderAcadInline(m.note) : ''}${m.hook ? `<div style="margin-top:3px;color:#92400E;"><strong>💡 Memory Bulb:</strong> ${renderAcadInline(m.hook)}</div>` : ''}</div>
               </div>`;
             }).join('')}
           </div>
@@ -57798,7 +58542,7 @@ body.srs-review-active #smj-home-stage,
     position: fixed !important;
     inset: 0 !important;
     width: 100vw !important;
-    height: 100vh !important;
+    height: 100dvh !important;
     height: 100dvh !important;
     z-index: 0 !important;
     pointer-events: none !important;
@@ -62195,6 +62939,154 @@ body.srs-review-active #smj-home-stage,
 })();
 </script>
 
+<style id="titan-flagship-polish-css">
+  /* ============================================================================
+     SHASTRYA FLAGSHIP EXECUTIVE UI POLISH (Apple / Brilliant.org / Linear Grade)
+     100% Static GPU-Friendly CSS · Zero Continuous Animations · Zero Battery Drain
+     ============================================================================ */
+  html, body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Tabular numerals across all counters, scores, timers & badges (zero digit jitter) */
+  .stat-val, .pill-num, .smj-learn-step-txt, .smj-streak-stat-val,
+  .smj-cal-day, .bnav-pill, .q-num, .badge-score, #smj-pill-streak-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle native-app scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+  }
+  .batch-nav-strip, .chat-subj-row, .chapter-lib-pills {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .batch-nav-strip::-webkit-scrollbar,
+  .chat-subj-row::-webkit-scrollbar,
+  .chapter-lib-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Safe-area support for iPad / iPhone / Android gesture bars */
+  .smj-learn-top {
+    padding-top: max(14px, env(safe-area-inset-top));
+    background: linear-gradient(180deg, rgba(10, 15, 30, 0.88) 0%, rgba(10, 15, 30, 0.62) 78%, transparent 100%);
+  }
+  body:not(.theme-night):not(.theme-stage) .smj-learn-top {
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0.94) 0%, rgba(248, 250, 252, 0.72) 78%, transparent 100%);
+  }
+  .smj-learn-body {
+    padding-bottom: max(40px, calc(28px + env(safe-area-inset-bottom)));
+  }
+
+  /* Precision specular surface hierarchy on primary cards */
+  .q-card, .smj-drill-card, .smj-popover-card, .smj-streak-sheet, .safari-card {
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+  body:not(.theme-night):not(.theme-stage) .q-card,
+  body:not(.theme-night):not(.theme-stage) .smj-drill-card,
+  body:not(.theme-night):not(.theme-stage) .smj-popover-card,
+  body:not(.theme-night):not(.theme-stage) .smj-streak-sheet,
+  body:not(.theme-night):not(.theme-stage) .safari-card {
+    box-shadow:
+      0 8px 28px rgba(15, 23, 42, 0.06),
+      0 1px 3px rgba(15, 23, 42, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  }
+
+  /* Elevated Question & Learn Typography */
+  .q-text, .q-en {
+    letter-spacing: -0.012em;
+    line-height: 1.56;
+  }
+  .q-hi, .smj-teach-body, .smj-bite-txt {
+    line-height: 1.68;
+  }
+  .smj-drill-title, .smj-teach-title {
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+  }
+
+  /* Executive Formula Pill — optical balance & crisp border */
+  .smj-formula-pill {
+    padding: 13px 18px !important;
+    border-radius: 16px !important;
+    letter-spacing: 0.01em;
+    line-height: 1.5;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.14);
+  }
+  body:not(.theme-night):not(.theme-stage) .smj-formula-pill {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 12px rgba(15, 23, 42, 0.05);
+  }
+
+  /* Learn Mode Tables — crisp executive spacing & clean headers */
+  .smj-drill-card table, .smj-teach-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .smj-drill-card th {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.78;
+    padding: 10px 12px;
+  }
+  .smj-drill-card td {
+    padding: 10px 12px;
+    line-height: 1.48;
+  }
+
+  /* Tactile Micro-Press Physics on Interactive Controls */
+  .opt-btn, .smj-chip-btn, .smj-tf-btn, .smj-match-tile,
+  .smj-primary-cta, .big-cta, .bnav-pill, .smj-pop-btn, .smj-learn-close {
+    transition:
+      transform 0.13s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.16s ease,
+      background-color 0.16s ease,
+      box-shadow 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opt-btn:active, .smj-chip-btn:active, .smj-tf-btn:active,
+  .smj-match-tile:active, .smj-primary-cta:active, .big-cta:active,
+  .bnav-pill:active, .smj-pop-btn:active, .smj-learn-close:active {
+    transform: scale(0.982);
+  }
+
+  /* Refined Option Cards — subtle hover elevation & crisp focus */
+  @media (hover: hover) {
+    .opt-btn:not(:disabled):not(.correct):not(.wrong):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+    }
+    .smj-primary-cta:hover, .big-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+  }
+
+  /* Primary CTA refined top sheen (pro app finish, zero neon clutter) */
+  .smj-primary-cta, .big-cta {
+    box-shadow:
+      0 8px 22px rgba(15, 23, 42, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    letter-spacing: -0.01em;
+  }
+
+  /* Clean SVG Diagram Stage Framing inside Learn Cards */
+  .smj-svg-stage, .smj-visual-box {
+    border-radius: 18px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 20px rgba(0, 0, 0, 0.14);
+  }
+</style>
 <style id="titan-battery-governor-css">
   /* 1. Release full-screen GPU Gaussian blur buffers when overlays are closed (massive iPad Metal + Android Vulkan battery saver) */
   #smj-learn-overlay:not(.open),
@@ -62436,6 +63328,7 @@ body.srs-review-active #smj-home-stage,
       document.querySelector('#shastrya-arcade-overlay.open') ||
       (document.getElementById('voice-modal-backdrop') && document.getElementById('voice-modal-backdrop').style.display === 'flex') ||
       document.querySelector('#acad-live-dock.active') ||
+      document.querySelector('.ts-running, #ts-live-dock.active, #ts-live-progress.active, #ts-overlay.open') ||
       document.body.classList.contains('genie-speaker-open') ||
       document.querySelector('#genie-voice-stage.is-active') ||
       document.querySelector('#pm-state-connecting:not(.hidden)')
@@ -62487,7 +63380,17 @@ body.srs-review-active #smj-home-stage,
       });
     } else {
       document.body.classList.remove('titan-bg-sleep');
-      wakeFromIdle();
+      window.__titanResumeAllAudioCtxs = function() {
+    trackedAudioCtxs.forEach(ctx => {
+      try {
+        if (ctx && ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+          ctx.resume().catch(() => {});
+        }
+      } catch (_) {}
+    });
+  };
+
+  wakeFromIdle();
     }
   });
 
@@ -62765,6 +63668,10 @@ body.srs-review-active #smj-home-stage,
     const active = document.querySelector('#ts-acad-lang .active, [data-acad-lang].active');
     return (active && (active.dataset.acadLang || active.dataset.val || active.textContent)) ? String(active.dataset.acadLang || active.dataset.val || active.textContent).trim() : 'Hinglish';
   }
+  function readActiveAcadMcqLang() {
+    const active = document.querySelector('#ts-acad-mcq-lang .active');
+    return (active && (active.dataset.val || active.textContent)) ? String(active.dataset.val || active.textContent).trim() : 'English';
+  }
 
   function readActiveAcadPattern() {
     const active = document.querySelector('[data-acad-pattern].active');
@@ -62905,6 +63812,7 @@ body.srs-review-active #smj-home-stage,
       const semester = document.getElementById('ts-acad-sem')?.value || 'Semester 1';
       const pattern = readActiveAcadPattern();
       const lang = readActiveAcadLang();
+      const mcqLang = readActiveAcadMcqLang();
       let units = [];
       if (typeof window.__titanGetCustomUnitInputs === 'function') {
         const custom = window.__titanGetCustomUnitInputs() || [];
@@ -62930,6 +63838,7 @@ body.srs-review-active #smj-home-stage,
         semester,
         pattern,
         lang,
+        mcqLang,
         units,
         createdAt: new Date().toISOString()
       };
@@ -63112,6 +64021,122 @@ body.srs-review-active #smj-home-stage,
   mo.observe(modal, { attributes: true, attributeFilter: ['class'] });
 
   renderCloudPanel();
+})();
+</script>
+
+<style id="titan-ios-titanium-shield-css">
+/* ═══ TITAN iOS / iPadOS SAFARI TITANIUM SHIELD v1.0 ═══ */
+/* 1. Zero 300ms Tap Delay & Ghost Highlight Removal */
+button, .btn, .opt, .j-node, .j-pill, .smj-node, .bnav-btn, .pill-btn, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 2. Prevent iOS Safari <16px Input Auto-Zoom */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+}
+/* 3. Modal Rubber-Band Overscroll Containment */
+.modal-body, .smj-modal-body, .drawer-body, .panel-scroll, [class*="modal"] {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+/* 4. GPU-Accelerated Safari Runner & Companion (Zero WebKit Freeze) */
+.smj-sl-runner, #smj-sl-runner, #living-creature {
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+}
+/* 5. Metal GPU Thermal & Battery Shield on iOS/iPadOS (Eliminate Scrolling backdrop-filter Stutter) */
+body.titan-ios-device .card,
+body.titan-ios-device .q-card,
+body.titan-ios-device .opt,
+body.titan-ios-device .top-bar,
+body.titan-ios-device .bnav-strip,
+body.titan-ios-device .smj-card,
+body.titan-ios-device .smj-pill,
+body.titan-ios-device .lc-card,
+body.titan-ios-device .stat-pill,
+body.titan-ios-device .floating-pill,
+body.titan-ios-device .mini-player-pill {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+</style>
+<script id="titan-ios-titanium-shield-js">
+(function initTitanIosTitaniumShield() {
+  if (window.__titanIosShieldReady) return;
+  window.__titanIosShieldReady = true;
+
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  window.__titanIsIOS = isIOS;
+
+  if (isIOS && document.body) {
+    document.body.classList.add('titan-ios-device');
+  }
+
+  // 1. iOS AudioContext Auto-Unlock & Resume on First Gesture + Visibility + bfcache
+  const unlockAudio = () => {
+    try {
+      if (typeof window.__titanResumeAllAudioCtxs === 'function') {
+        window.__titanResumeAllAudioCtxs();
+      }
+    } catch (_) {}
+  };
+  ['touchstart', 'touchend', 'pointerdown', 'click'].forEach(evt => {
+    window.addEventListener(evt, unlockAudio, { passive: true, capture: true });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) unlockAudio();
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e && e.persisted) {
+      if (typeof window.__titanWakeFromIdle === 'function') window.__titanWakeFromIdle();
+      unlockAudio();
+    }
+  });
+
+  // 2. iOS 7-Day ITP Storage Eviction Protection
+  try {
+    if (navigator.storage && typeof navigator.storage.persist === 'function') {
+      navigator.storage.persist().catch(() => {});
+    }
+  } catch (_) {}
+
+  // 3. iOS WebKit speechSynthesis 11-Second Anti-Freeze Watchdog (0% Idle CPU)
+  if (isIOS && typeof window.speechSynthesis !== 'undefined') {
+    let ttsWatchdog = null;
+    const stopWatchdog = () => {
+      if (ttsWatchdog) { clearInterval(ttsWatchdog); ttsWatchdog = null; }
+    };
+    const origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+    window.speechSynthesis.speak = function(utterance) {
+      stopWatchdog();
+      if (utterance) {
+        const prevEnd = utterance.onend;
+        const prevErr = utterance.onerror;
+        utterance.onend = function(e) { stopWatchdog(); if (typeof prevEnd === 'function') prevEnd.call(this, e); };
+        utterance.onerror = function(e) { stopWatchdog(); if (typeof prevErr === 'function') prevErr.call(this, e); };
+      }
+      ttsWatchdog = setInterval(() => {
+        try {
+          if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+            window.speechSynthesis.pause();
+            window.speechSynthesis.resume();
+          } else {
+            stopWatchdog();
+          }
+        } catch (_) { stopWatchdog(); }
+      }, 11000);
+      return origSpeak(utterance);
+    };
+  }
 })();
 </script>
 </body>
