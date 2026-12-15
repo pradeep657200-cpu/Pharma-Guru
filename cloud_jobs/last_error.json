@@ -1,0 +1,7 @@
+{
+  "errorCode": "QUOTA_EXHAUSTED",
+  "unitKey": "acad_acad_mxo5unv9_1_e3262c8a",
+  "message": "सभी Gemini API Keys का Daily Quota अभी खत्म हो गया है (Checkpoint सेव है) — नई Key जोड़ें या Quota Reset के बाद Try Again दबाएँ।",
+  "detail": "Text generation failed after retries: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Resource has been exhausted (e.g. check quota).\",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n",
+  "failedAt": "2026-12-15T04:57:13.340684+00:00"
+}
