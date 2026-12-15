@@ -33460,12 +33460,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (__genieHideTimer) clearTimeout(__genieHideTimer);
     if (__genieGlowTimer) clearTimeout(__genieGlowTimer);
 
+    if (typeof window.__titanWakeFromIdle === 'function') window.__titanWakeFromIdle();
     txtEl.textContent = msg;
     toast.classList.remove('is-visible', 'is-absorbing', 'is-reset', 'is-clapping');
-    // Phase 1: Schedule cleanly on next animation frame (zero synchronous forced reflow on mobile!)
+    try {
+      toast.querySelectorAll('svg').forEach(s => {
+        if (typeof s.unpauseAnimations === 'function') s.unpauseAnimations();
+      });
+    } catch (_) {}
+    // Phase 1: Double-rAF guarantees iPadOS WebKit & Android Chrome cleanly restart arm-clapping keyframes
     requestAnimationFrame(() => {
-      toast.classList.add('is-clapping', 'is-visible');
-      if (lampBtn) lampBtn.classList.add('is-glowing');
+      requestAnimationFrame(() => {
+        toast.classList.add('is-clapping', 'is-visible');
+        if (lampBtn) lampBtn.classList.add('is-glowing');
+      });
     });
     if (withClapSound && typeof window.playMagicSfx === 'function') window.playMagicSfx('genie-clap');
 
@@ -60216,13 +60224,16 @@ body.srs-review-active #smj-home-stage,
       const rh = (appState.roundHistory && appState.roundHistory[curRound]) || appState.history || {};
       const starred = appState.starredInCurrentRound || {};
       const curSaved = typeof appState.currentBatchIndex === 'number' ? appState.currentBatchIndex : (appState.currentBatchIdx || 0);
+      const prog = (typeof getPackProgress === 'function') ? getPackProgress() : null;
+      const proDoneMap = (prog && prog.proDone) ? prog.proDone : {};
       for (let b = 0; b < totalB; b++) {
         const slice = pool.slice(b * bSize, (b + 1) * bSize);
         if (!slice.length) return b;
-        /* A batch is genuinely completed only if EVERY question in it has been attempted in roundHistory;
-           for the current/future frontier, also require zero wrong & zero starred pending! */
+        /* A batch is genuinely completed only if EVERY question in it has been attempted in roundHistory */
         const allAttempted = slice.every(id => !!rh[id]);
         if (!allAttempted) return b;
+        /* If already mastered via Pro/Retry (proDone[b+1]) or strictly before curSaved, it is cleared! */
+        if (proDoneMap[b + 1]) continue;
         if (b >= curSaved) {
           const allClean = slice.every(id => rh[id] && (rh[id].status === 'correct' || rh[id].status === 'right') && !starred[id]);
           if (!allClean) return b;
@@ -60274,11 +60285,39 @@ body.srs-review-active #smj-home-stage,
           exitPrevBatchView();
         }
         const frontierIdx = syncStrictFrontierBatchIndex();
+        /* Always exit SRS/CBT/filter modes so getActiveBatchSlice() targets the exact Pro level & companion! */
+        if (typeof srsReviewActive !== 'undefined' && srsReviewActive && typeof exitSrsReviewMode === 'function') {
+          try { exitSrsReviewMode(); } catch (_) {}
+        }
+        if (appState.viewMode !== 'batch') appState.viewMode = 'batch';
+        if (appState.cbtMode) appState.cbtMode = false;
+        if (typeof activeFilter !== 'undefined' && activeFilter !== 'all') activeFilter = 'all';
+        if (typeof activeTopicFilter !== 'undefined' && activeTopicFilter !== 'all') activeTopicFilter = 'all';
+        if (typeof searchQuery !== 'undefined' && searchQuery) searchQuery = '';
+
+        const prevBatch = typeof appState.currentBatchIndex === 'number' ? appState.currentBatchIndex : (appState.currentBatchIdx || 0);
         if (targetBatchIdx < frontierIdx && typeof enterPrevBatchView === 'function') {
           /* Genuinely 100% mastered earlier level -> clean retest */
           enterPrevBatchView(targetBatchIdx, 'retest');
         } else {
-          /* Active frontier (or unmastered) level -> NEVER show Previous Level Retest or Continue to L+1! */
+          /* Active frontier (or unmastered) level -> clear any stale Retry Loop from a different level! */
+          if (targetBatchIdx !== prevBatch) {
+            appState.batchRetryPool = null;
+            appState.batchRetryAttempt = 0;
+            appState.batchRetryHistory = {};
+          } else if (Array.isArray(appState.batchRetryPool) && appState.batchRetryPool.length > 0) {
+            /* Verify retry pool actually belongs to this batch; if stale/completed, clear it! */
+            const poolArr = Array.isArray(appState.activeRoundPool) ? appState.activeRoundPool : [];
+            const bSz = (typeof BATCH_SIZE !== 'undefined' && BATCH_SIZE > 0) ? BATCH_SIZE : 5;
+            const validIds = new Set(poolArr.slice(targetBatchIdx * bSz, (targetBatchIdx + 1) * bSz));
+            const belongsHere = appState.batchRetryPool.every(id => validIds.has(id));
+            const allRetryDone = appState.batchRetryPool.every(id => appState.batchRetryHistory && appState.batchRetryHistory[id] && appState.batchRetryHistory[id].status === 'correct');
+            if (!belongsHere || allRetryDone) {
+              appState.batchRetryPool = null;
+              appState.batchRetryAttempt = 0;
+              appState.batchRetryHistory = {};
+            }
+          }
           appState.currentBatchIndex = targetBatchIdx;
           appState.currentBatchIdx = targetBatchIdx;
           if (typeof saveState === 'function') saveState();
@@ -61170,9 +61209,15 @@ body.srs-review-active #smj-home-stage,
        Act 1 (0–0.65s): Golden Lamp Shakes & Spout Smokes
        Act 2 (0.42–1.47s): 3D Helical Spiral Emergence out of Spout
        Act 3 (1.48s+): Royal Levitation + Real SVG Clapping Arms & Golden Sparks */
+    if (typeof window.__titanWakeFromIdle === 'function') window.__titanWakeFromIdle();
     host.classList.remove('is-emerging', 'is-emerged', 'is-clapping');
     if (stage) stage.classList.remove('is-lamp-shaking');
     modal.classList.add('open');
+    try {
+      modal.querySelectorAll('svg').forEach(s => {
+        if (typeof s.unpauseAnimations === 'function') s.unpauseAnimations();
+      });
+    } catch (_) {}
     void modal.offsetWidth;
     if (stage) stage.classList.add('is-lamp-shaking');
     host.classList.add('is-emerging');
@@ -61230,8 +61275,14 @@ body.srs-review-active #smj-home-stage,
     }
 
     host._clapTimer = setTimeout(() => {
+      if (typeof window.__titanWakeFromIdle === 'function') window.__titanWakeFromIdle();
       host.classList.remove('is-emerging');
       host.classList.add('is-emerged', 'is-clapping');
+      try {
+        host.querySelectorAll('svg').forEach(s => {
+          if (typeof s.unpauseAnimations === 'function') s.unpauseAnimations();
+        });
+      } catch (_) {}
       playGenieMagicApplause();
     }, 1280);
 
@@ -61257,11 +61308,31 @@ body.srs-review-active #smj-home-stage,
     const curBatch = typeof appState !== 'undefined'
       ? (typeof appState.currentBatchIndex === 'number' ? appState.currentBatchIndex : (appState.currentBatchIdx || 0))
       : 0;
-    const lvNum = currentProLevelNum || (curBatch + 1);
+    const activeSliceInfo = (typeof getActiveBatchSlice === 'function') ? getActiveBatchSlice() : null;
+    const activeBIdx = (activeSliceInfo && typeof activeSliceInfo.batchIdx === 'number') ? activeSliceInfo.batchIdx : curBatch;
+    const lvNum = activeBIdx + 1;
+    currentProLevelNum = lvNum;
     prog.proDone[lvNum] = true;
-    saveJourneyState();
 
     const nextLv = plan.levels.find(x => x.level === lvNum + 1);
+
+    /* Commit clean advancement for active frontier (never touch if this was just a previous-level retest) */
+    try {
+      const inPrevRetest = (typeof isViewingPrevBatch === 'function' && isViewingPrevBatch());
+      if (!inPrevRetest && typeof appState !== 'undefined' && appState) {
+        appState.batchRetryPool = null;
+        appState.batchRetryAttempt = 0;
+        appState.batchRetryHistory = {};
+        if (nextLv && activeBIdx >= Number(appState.currentBatchIndex || 0)) {
+          const nextBIdx = typeof nextLv.batchIdx === 'number' ? nextLv.batchIdx : lvNum;
+          appState.currentBatchIndex = nextBIdx;
+          appState.currentBatchIdx = nextBIdx;
+        }
+        if (typeof saveState === 'function') saveState();
+      }
+    } catch (_) {}
+
+    saveJourneyState();
     triggerCycloneGenie(lvNum, nextLv ? nextLv.level : null);
   }
 
@@ -63137,13 +63208,23 @@ body.srs-review-active #smj-home-stage,
   .smj-chapter-section {
     contain: layout style;
   }
-  /* Never freeze the active Pro Launch Safari Sprint Curtain or Cyclone Celebration */
+  /* Never freeze active Safari Sprint, Cyclone Genie, Streak Clapping Genie, Lamp Glow, or Agni Phoenix */
   #smj-safari-launch-curtain.open,
   #smj-safari-launch-curtain.open *,
   #smj-safari-launch-curtain.open *::before,
   #smj-safari-launch-curtain.open *::after,
   #smj-cyclone-modal.open,
-  #smj-cyclone-modal.open * {
+  #smj-cyclone-modal.open *,
+  #smj-cyclone-modal.open *::before,
+  #smj-cyclone-modal.open *::after,
+  #genie-spirit-toast.is-visible,
+  #genie-spirit-toast.is-visible *,
+  #genie-spirit-toast.is-clapping,
+  #genie-spirit-toast.is-clapping *,
+  #btn-genie-lamp.is-glowing,
+  #btn-genie-lamp.is-glowing *,
+  #smj-streak-backdrop.open,
+  #smj-streak-backdrop.open * {
     animation-play-state: running !important;
   }
   /* Premium Zero-Clutter Genie Live Dock: hide redundant title when top green context pill is active */
@@ -63259,23 +63340,31 @@ body.srs-review-active #smj-home-stage,
   html.is-ios-device body.theme-sage .q-card {
     background-color: var(--card-bg, rgba(255, 255, 255, 0.97));
   }
-  /* Strip expensive WebKit offscreen drop-shadow filters on static/decorative elements */
-  html.is-ios-device *:not(#smj-safari-launch-curtain):not(#smj-safari-launch-curtain *):not(#smj-cyclone-modal):not(#smj-cyclone-modal *):not(#smj-streak-backdrop):not(#smj-streak-backdrop *) {
+  /* Strip expensive WebKit offscreen drop-shadow filters on static/decorative elements (keep Genie & Celebrations glowing!) */
+  html.is-ios-device *:not(#smj-safari-launch-curtain):not(#smj-safari-launch-curtain *):not(#smj-cyclone-modal):not(#smj-cyclone-modal *):not(#smj-streak-backdrop):not(#smj-streak-backdrop *):not(#genie-spirit-toast):not(#genie-spirit-toast *):not(#btn-genie-lamp.is-glowing):not(#btn-genie-lamp.is-glowing *):not(#genie-voice-stage.is-active):not(#genie-voice-stage.is-active *) {
     filter: none !important;
     -webkit-filter: none !important;
   }
   /* Stop 238 decorative infinite CSS loops on iPad/iPhone so ProMotion drops 120Hz -> 10Hz,
-     while keeping Safari Sprint, Genie Celebration, Streak Replay, Creature Leap & Spinners 100% LIVE! */
-  html.is-ios-device *:not(#smj-safari-launch-curtain):not(#smj-safari-launch-curtain *):not(#smj-cyclone-modal):not(#smj-cyclone-modal *):not(#smj-streak-backdrop):not(#smj-streak-backdrop *):not(.cr-cheer-pop):not(.cr-cheer-pop *):not(.creature-leap):not(.creature-leap *):not(.is-running):not(.is-running *):not([class*="spin"]):not([class*="load"]) {
+     while keeping Safari Sprint, Streak Clapping Genie, Cyclone Genie, Live Voice Genie, Agni Phoenix, Creature Leap & Spinners 100% LIVE! */
+  html.is-ios-device *:not(#smj-safari-launch-curtain):not(#smj-safari-launch-curtain *):not(#smj-cyclone-modal):not(#smj-cyclone-modal *):not(#smj-streak-backdrop):not(#smj-streak-backdrop *):not(#genie-spirit-toast):not(#genie-spirit-toast *):not(#btn-genie-lamp.is-glowing):not(#btn-genie-lamp.is-glowing *):not(#genie-voice-stage.is-active):not(#genie-voice-stage.is-active *):not(.cr-cheer-pop):not(.cr-cheer-pop *):not(.creature-leap):not(.creature-leap *):not(.is-running):not(.is-running *):not([class*="spin"]):not([class*="load"]) {
     animation-iteration-count: 1 !important;
   }
-  /* Guarantee essential interactive animations ALWAYS run smoothly on iOS/iPadOS */
+  /* Guarantee essential interactive & Genie clapping animations ALWAYS run smoothly on iOS/iPadOS */
   html.is-ios-device #smj-safari-launch-curtain.open,
   html.is-ios-device #smj-safari-launch-curtain.open *,
   html.is-ios-device #smj-cyclone-modal.open,
   html.is-ios-device #smj-cyclone-modal.open *,
   html.is-ios-device #smj-streak-backdrop.open,
-  html.is-ios-device #smj-streak-backdrop.open * {
+  html.is-ios-device #smj-streak-backdrop.open *,
+  html.is-ios-device #genie-spirit-toast.is-visible,
+  html.is-ios-device #genie-spirit-toast.is-visible *,
+  html.is-ios-device #genie-spirit-toast.is-clapping,
+  html.is-ios-device #genie-spirit-toast.is-clapping *,
+  html.is-ios-device #btn-genie-lamp.is-glowing,
+  html.is-ios-device #btn-genie-lamp.is-glowing *,
+  html.is-ios-device #genie-voice-stage.is-active,
+  html.is-ios-device #genie-voice-stage.is-active * {
     animation-play-state: running !important;
   }
   /* Lighter scroll compositing on iPadOS WebKit (zero scroll hang) */
@@ -63324,6 +63413,7 @@ body.srs-review-active #smj-home-stage,
       document.querySelector('#smj-safari-launch-curtain.open') ||
       document.querySelector('#smj-streak-backdrop.open') ||
       document.querySelector('#smj-cyclone-modal.open') ||
+      document.querySelector('#genie-spirit-toast.is-visible') ||
       document.querySelector('#podcast-mehfil-modal.open') ||
       document.querySelector('#shastrya-arcade-overlay.open') ||
       (document.getElementById('voice-modal-backdrop') && document.getElementById('voice-modal-backdrop').style.display === 'flex') ||
