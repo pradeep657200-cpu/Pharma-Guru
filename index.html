@@ -2057,7 +2057,7 @@ body.genie-speaker-open .guru-live-dock #guru-text-input {
 
 
 /* =====================================================================
-   BRAHMASTRA TITAN OS v3.0 — 3-UNIVERSE UI + PDF POINTER + ASK TITAN GURU
+   PHARMA GURU v3.0 — 3-UNIVERSE UI + PDF POINTER + ASK TITAN GURU
    ===================================================================== */
 .pg-ver-pill {
   display: inline-block;
@@ -2451,7 +2451,7 @@ body.theme-night .pg-typing-dots span { background: #60A5FA; }
 
 
 /* =====================================================================
-   BRAHMASTRA TITAN OS v3.6 — CLEAN ASK GURU REDIRECT + VISUAL IMAGE STRIP + LIGHTBOX
+   PHARMA GURU v3.6 — CLEAN ASK GURU REDIRECT + VISUAL IMAGE STRIP + LIGHTBOX
    ===================================================================== */
 .btn-ask-guru-q {
   background: linear-gradient(135deg, rgba(37, 99, 235, 0.11), rgba(124, 58, 237, 0.11)) !important;
@@ -2774,7 +2774,7 @@ body.theme-night .spd-sink { background: rgba(248, 113, 113, 0.2) !important; co
 
 
 /* =====================================================================
-   BRAHMASTRA TITAN OS v4.1 — GLOBAL ALL-SUBJECT CROSS-VAULT SRS RADAR
+   PHARMA GURU v4.1 — GLOBAL ALL-SUBJECT CROSS-VAULT SRS RADAR
    ===================================================================== */
 .gsrs-tab-bar {
   display: grid;
@@ -2956,7 +2956,7 @@ body.theme-night .gsrs-tmrw-pill { background: rgba(56, 189, 248, 0.2) !importan
 
 
 /* =====================================================================
-   BRAHMASTRA TITAN OS v4.2 — 1-DAY VERIFY + 2-PHASE COMMIT ANKI EXPORT
+   PHARMA GURU v4.2 — 1-DAY VERIFY + 2-PHASE COMMIT ANKI EXPORT
    ===================================================================== */
 .gsrs-top-controls {
   display: flex;
@@ -3051,7 +3051,7 @@ body.theme-night .gsrs-2pc-title { color: #FDE68A !important; }
 
 
 /* =====================================================================
-   BRAHMASTRA TITAN OS v4.3 — AUTO-PACK GIST SYNC & AES-256 PASSWORD LOCKER
+   PHARMA GURU v4.3 — AUTO-PACK GIST SYNC & AES-256 PASSWORD LOCKER
    ===================================================================== */
 .cs-v43-box {
   padding: 10px 12px;
@@ -3092,7 +3092,7 @@ body.theme-night .cs-v43-sub { color: #CBD5E1 !important; }
 
 
 /* =====================================================================
-   BRAHMASTRA TITAN OS v4.4 — ULTRA-CLEAN PER-CARD RECALL LADDER PILLS
+   PHARMA GURU v4.4 — ULTRA-CLEAN PER-CARD RECALL LADDER PILLS
    ===================================================================== */
 .recall-ladder-bar {
   display: grid;
@@ -3156,7 +3156,7 @@ body.theme-night .rl-pill.active { color: #FFFFFF !important; }
 
 
 /* =====================================================================
-   BRAHMASTRA TITAN OS v4.5 — ANIMATED VISUAL DIAGRAMS + PIN TO MCQ
+   PHARMA GURU v4.5 — ANIMATED VISUAL DIAGRAMS + PIN TO MCQ
    ===================================================================== */
 .chat-vis-toggle-pill {
   flex-shrink: 0;
@@ -19408,6 +19408,15 @@ body.genie-speaker-open .guru-live-dock .guru-live-ctx-pill {
       <button type="button" class="ctrl-btn btn-primary" id="btn-exit-srs-mode">← Back to Journey</button>
     </div>
   </section>
+  <section class="mcq-only-el prev-batch-banner no-print" id="detached-pro-banner" style="display:none;">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; width:100%;">
+      <div>
+        <div style="font-weight:800; font-size:0.92rem;" id="detached-pro-title">Preview Pro · Level 1</div>
+        <div style="font-size:0.78rem; color:var(--muted);" id="detached-pro-sub">Active Frontier: Level 1 (protected)</div>
+      </div>
+      <button type="button" class="ctrl-btn btn-primary" id="btn-detached-back-journey">← Back to Journey</button>
+    </div>
+  </section>
 
   <!-- Active Question Cards Container -->
   <main id="questions-container" class="mcq-only-el"></main>
@@ -21806,7 +21815,7 @@ const LIVING_CREATURES = [
 ];
 
 /* =====================================================================
-   BRAHMASTRA TITAN OS — CORE ENGINE (ZERO-BLINK IN-PLACE PATCHING!)
+   PHARMA GURU — CORE ENGINE (ZERO-BLINK IN-PLACE PATCHING!)
    ===================================================================== */
 const VAULT_PROFILES_LIST_KEY = 'brahmastra_titan_vault_profiles_v1';
 const VAULT_ACTIVE_PROFILE_KEY = 'brahmastra_titan_active_vault_profile_' + (DEFAULT_VAULT_PROFILE.id || 'default');
@@ -21923,6 +21932,17 @@ let cbtDraftAnswers = {};
 let audioCtx = null;
 let transitionTimer = null;
 let viewingPrevBatchIdx = null;
+let activeDetachedBatchIdx = null;
+function isInDetachedProLevel() {
+  return typeof activeDetachedBatchIdx === 'number' && activeDetachedBatchIdx >= 0;
+}
+function exitDetachedProLevel() {
+  activeDetachedBatchIdx = null;
+  const chip = document.getElementById('detached-pro-banner');
+  if (chip) chip.style.display = 'none';
+}
+window.isInDetachedProLevel = isInDetachedProLevel;
+window.exitDetachedProLevel = exitDetachedProLevel;
 let retestSubPool = null;
 let retestRetryPass = 0;
 let srsInRetryPass = false;
@@ -26322,6 +26342,18 @@ function getActiveBatchSlice() {
   if (appState.currentBatchIndex >= totalBatches) appState.currentBatchIndex = totalBatches - 1;
   if (appState.currentBatchIndex < 0) appState.currentBatchIndex = 0;
 
+  if (typeof activeDetachedBatchIdx === 'number' && activeDetachedBatchIdx >= 0 && activeDetachedBatchIdx < totalBatches) {
+    const dStart = activeDetachedBatchIdx * BATCH_SIZE;
+    const dBaseSlice = pool.slice(dStart, dStart + BATCH_SIZE);
+    if (Array.isArray(appState.batchRetryPool) && appState.batchRetryPool.length > 0) {
+      const validSet = new Set(dBaseSlice);
+      if (appState.batchRetryPool.every(id => validSet.has(id))) {
+        return { slice: appState.batchRetryPool, totalBatches, batchIdx: activeDetachedBatchIdx, startNum: dStart + 1, endNum: dStart + dBaseSlice.length, inRetryLoop: true, isDetachedPreview: true };
+      }
+    }
+    return { slice: dBaseSlice, totalBatches, batchIdx: activeDetachedBatchIdx, startNum: dStart + 1, endNum: dStart + dBaseSlice.length, inRetryLoop: false, isDetachedPreview: true };
+  }
+
   if (isViewingPrevBatch() && prevBatchMode === 'retest' && Array.isArray(retestSubPool) && retestSubPool.length > 0) {
     return { slice: retestSubPool, totalBatches, batchIdx: typeof viewingPrevBatchIdx === 'number' ? viewingPrevBatchIdx : 0, startNum: 1, endNum: retestSubPool.length, inRetryLoop: true, isPrevView: true };
   }
@@ -28959,6 +28991,22 @@ document.addEventListener('DOMContentLoaded', () => {
 function renderBatchNavAndBanner() {
   const strip = document.getElementById('batch-nav-strip');
   const banner = document.getElementById('prev-batch-banner');
+  const detachedBanner = document.getElementById('detached-pro-banner');
+  if (detachedBanner) {
+    const showDetached = isInDetachedProLevel() && !srsReviewActive && appState.viewMode === 'batch' && !appState.cbtMode && activeFilter === 'all' && activeTopicFilter === 'all' && !searchQuery;
+    if (showDetached) {
+      const frontierLv = (typeof appState.currentBatchIndex === 'number' ? appState.currentBatchIndex : 0) + 1;
+      const dtTitle = document.getElementById('detached-pro-title');
+      const dtSub = document.getElementById('detached-pro-sub');
+      if (dtTitle) dtTitle.textContent = `Preview Pro · Level ${activeDetachedBatchIdx + 1}`;
+      if (dtSub) dtSub.textContent = `Active Frontier: Level ${frontierLv} (protected)`;
+      detachedBanner.style.display = 'flex';
+      detachedBanner.classList.add('open');
+    } else {
+      detachedBanner.style.display = 'none';
+      detachedBanner.classList.remove('open');
+    }
+  }
   if (!strip || !banner) return;
 
   const canShowNav = appState.viewMode === 'batch' && !appState.cbtMode && activeFilter === 'all' && activeTopicFilter === 'all' && !searchQuery && appState.currentBatchIndex > 0 && appState.activeRoundPool.length > 0;
@@ -30025,7 +30073,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 
 /* =====================================================================
-   BRAHMASTRA TITAN OS v3.0 — 3-UNIVERSE ENGINE + VERIFY KEY + PDF + CHAT
+   PHARMA GURU v3.0 — 3-UNIVERSE ENGINE + VERIFY KEY + PDF + CHAT
    ===================================================================== */
 (function initTitanUniverses() {
   const PG_UNIVERSE_KEY = 'brahmastra_titan_active_universe_v3';
@@ -32537,7 +32585,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script>
 /* =====================================================================
-   BRAHMASTRA TITAN OS v4.3 — ZERO-COST AUTO-PACK GIST SYNC + AES-256 LOCKER
+   PHARMA GURU v4.3 — ZERO-COST AUTO-PACK GIST SYNC + AES-256 LOCKER
    ===================================================================== */
 const CS_PACK_MANIFEST_FILE = 'brahmastra_vault_manifest.json';
 const CS_PACKS_AUTO_KEY = 'brahmastra_packs_auto_sync_v1';
@@ -33377,7 +33425,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script>
 /* =====================================================================
-   BRAHMASTRA TITAN OS v4.4 — PER-CARD RECALL LADDER (10m · 1d · 3d · 7d · 🏆)
+   PHARMA GURU v4.4 — PER-CARD RECALL LADDER (10m · 1d · 3d · 7d · 🏆)
    ===================================================================== */
 function getActiveRecallLadderKey(qid) {
   const rec = normalizeSrsRecord(appState.leitnerMeta && appState.leitnerMeta[qid]);
@@ -33730,7 +33778,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script>
 /* =====================================================================
-   BRAHMASTRA TITAN OS v4.5 — ANIMATED VISUAL DIAGRAMS + PIN TO MCQ ENGINE
+   PHARMA GURU v4.5 — ANIMATED VISUAL DIAGRAMS + PIN TO MCQ ENGINE
    ===================================================================== */
 const GURU_VIS_PREF_KEY = 'brahmastra_guru_visual_svg_v1';
 const PINNED_VISUALS_KEY = 'brahmastra_pinned_visuals_v1';
@@ -56885,17 +56933,25 @@ body.srs-review-active #smj-home-stage,
   #smj-learn-overlay {
     position: fixed;
     inset: 0;
+    height: 100dvh;
+    min-height: 100dvh;
+    width: 100%;
     z-index: 9500;
     display: flex;
     flex-direction: column;
-    background: var(--smj-glass-bg);
-    backdrop-filter: blur(26px) saturate(160%);
-    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    background: var(--smj-arena-bg, var(--bg));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     opacity: 0;
     pointer-events: none;
     transform: scale(1.02);
     transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    box-sizing: border-box;
   }
   #smj-learn-overlay.open {
     opacity: 1;
@@ -57003,7 +57059,8 @@ body.srs-review-active #smj-home-stage,
     padding: 8px 18px 36px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
   }
 
   .smj-drill-card {
@@ -58129,18 +58186,16 @@ body.srs-review-active #smj-home-stage,
   }
   @media (max-width: 640px) {
     .smj-learn-body {
-      padding: 6px 14px 32px !important;
+      width: 100% !important;
+      padding: 10px 10px max(112px, calc(96px + env(safe-area-inset-bottom))) !important;
     }
     .smj-drill-card {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      border-radius: 0 !important;
-      padding: 6px 2px 12px !important;
+      background: var(--card) !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: var(--shadow) !important;
+      border-radius: 20px !important;
+      padding: 18px 15px 18px !important;
       overflow: visible !important;
-    }
-    .smj-drill-card::before {
-      display: none !important;
     }
     .smj-drill-prompt {
       background: var(--smj-glass-card);
@@ -60239,7 +60294,7 @@ body.srs-review-active #smj-home-stage,
       sceneryHost.appendChild(prefixSvgIds(liveScenery.cloneNode(true), 'smjScn_'));
     }
 
-    if (badge) badge.textContent = comp && comp.label ? `${comp.label} · PRO LEVEL ${levelNum}` : `PRO LEVEL ${levelNum}`;
+    if (badge) badge.textContent = comp && comp.label ? `${comp.label} · PRO LEVEL ${levelNum} · 5 QUESTIONS` : `PRO LEVEL ${levelNum} · 5 QUESTIONS`;
     if (title) title.textContent = `Level ${levelNum} · Pro Sprint`;
     if (sub) sub.textContent = 'Tap anywhere to skip · Entering arena...';
 
@@ -60398,16 +60453,20 @@ body.srs-review-active #smj-home-stage,
 
         const prevBatch = typeof appState.currentBatchIndex === 'number' ? appState.currentBatchIndex : (appState.currentBatchIdx || 0);
         if (targetBatchIdx < frontierIdx && typeof enterPrevBatchView === 'function') {
-          /* Genuinely 100% mastered earlier level -> clean retest */
+          /* Case A: Genuinely 100% mastered earlier level -> clean retest */
+          if (typeof exitDetachedProLevel === 'function') exitDetachedProLevel();
           enterPrevBatchView(targetBatchIdx, 'retest');
-        } else {
-          /* Active frontier (or unmastered) level -> clear any stale Retry Loop from a different level! */
-          if (targetBatchIdx !== prevBatch) {
+        } else if (targetBatchIdx > frontierIdx) {
+          /* Case C: Locked / Preview Level -> Detached Pro Session (keeps sequential frontier intact!) */
+          appState.currentBatchIndex = frontierIdx;
+          appState.currentBatchIdx = frontierIdx;
+          const prevDetached = (typeof activeDetachedBatchIdx === 'number') ? activeDetachedBatchIdx : null;
+          activeDetachedBatchIdx = targetBatchIdx;
+          if (prevDetached !== targetBatchIdx) {
             appState.batchRetryPool = null;
             appState.batchRetryAttempt = 0;
             appState.batchRetryHistory = {};
           } else if (Array.isArray(appState.batchRetryPool) && appState.batchRetryPool.length > 0) {
-            /* Verify retry pool actually belongs to this batch; if stale/completed, clear it! */
             const poolArr = Array.isArray(appState.activeRoundPool) ? appState.activeRoundPool : [];
             const bSz = (typeof BATCH_SIZE !== 'undefined' && BATCH_SIZE > 0) ? BATCH_SIZE : 5;
             const validIds = new Set(poolArr.slice(targetBatchIdx * bSz, (targetBatchIdx + 1) * bSz));
@@ -60419,8 +60478,32 @@ body.srs-review-active #smj-home-stage,
               appState.batchRetryHistory = {};
             }
           }
-          appState.currentBatchIndex = targetBatchIdx;
-          appState.currentBatchIdx = targetBatchIdx;
+          if (typeof saveState === 'function') saveState();
+          if (typeof renderAll === 'function') renderAll(true);
+          else if (typeof renderQuestions === 'function') renderQuestions();
+          if (typeof updateSafariAndStats === 'function') updateSafariAndStats(false);
+          else if (typeof updateSafariDashboard === 'function') updateSafariDashboard(false);
+        } else {
+          /* Case B: Active sequential frontier level */
+          if (typeof exitDetachedProLevel === 'function') exitDetachedProLevel();
+          if (targetBatchIdx !== prevBatch) {
+            appState.batchRetryPool = null;
+            appState.batchRetryAttempt = 0;
+            appState.batchRetryHistory = {};
+          } else if (Array.isArray(appState.batchRetryPool) && appState.batchRetryPool.length > 0) {
+            const poolArr = Array.isArray(appState.activeRoundPool) ? appState.activeRoundPool : [];
+            const bSz = (typeof BATCH_SIZE !== 'undefined' && BATCH_SIZE > 0) ? BATCH_SIZE : 5;
+            const validIds = new Set(poolArr.slice(targetBatchIdx * bSz, (targetBatchIdx + 1) * bSz));
+            const belongsHere = appState.batchRetryPool.every(id => validIds.has(id));
+            const allRetryDone = appState.batchRetryPool.every(id => appState.batchRetryHistory && appState.batchRetryHistory[id] && appState.batchRetryHistory[id].status === 'correct');
+            if (!belongsHere || allRetryDone) {
+              appState.batchRetryPool = null;
+              appState.batchRetryAttempt = 0;
+              appState.batchRetryHistory = {};
+            }
+          }
+          appState.currentBatchIndex = frontierIdx;
+          appState.currentBatchIdx = frontierIdx;
           if (typeof saveState === 'function') saveState();
           if (typeof renderAll === 'function') renderAll(true);
           else if (typeof renderQuestions === 'function') renderQuestions();
@@ -60435,22 +60518,65 @@ body.srs-review-active #smj-home-stage,
     setTimeout(() => { try { if (typeof window.syncGuruToOmniContext === 'function' && typeof window.findActiveViewportQuestion === 'function') { const pq = window.findActiveViewportQuestion(); if (pq) window.syncGuruToOmniContext(pq, 'Student entered Pro Mode Level ' + levelNum); } } catch (_) {} }, 220);
   }
 
+  let _smjSavedScrollY = 0;
+  let _smjBodyScrollLocked = false;
+  function lockAppBodyScroll() {
+    if (_smjBodyScrollLocked) return;
+    _smjSavedScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+    _smjBodyScrollLocked = true;
+    document.documentElement.classList.add('smj-scroll-locked');
+    document.body.classList.add('smj-scroll-locked');
+    const ua = navigator.userAgent || '';
+    const isIOS = !!(window.__titanIsIOS || /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+    if (isIOS) {
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${_smjSavedScrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+    }
+  }
+  function unlockAppBodyScroll() {
+    if (!_smjBodyScrollLocked) return;
+    const restoreY = _smjSavedScrollY;
+    _smjBodyScrollLocked = false;
+    document.documentElement.classList.remove('smj-scroll-locked');
+    document.body.classList.remove('smj-scroll-locked');
+    if (document.body.style.position === 'fixed') {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+    }
+    window.scrollTo(0, restoreY);
+  }
+  window.lockAppBodyScroll = lockAppBodyScroll;
+  window.unlockAppBodyScroll = unlockAppBodyScroll;
+
   function closeLearnOverlay(stopLearnVoice) {
     try {
       const ov = document.getElementById('smj-learn-overlay');
       if (ov) ov.classList.remove('open');
       document.body.classList.remove('smj-learn-open');
+      unlockAppBodyScroll();
       if (stopLearnVoice && typeof activeSpeakingQid === 'string' && activeSpeakingQid.startsWith('learn_')) {
         if (typeof stopActiveVoicePlayback === 'function') stopActiveVoicePlayback();
       }
     } catch (_) {}
   }
 
-  function showJourneyHome(unlockAnimLevel) {
+  function showJourneyHome(unlockAnimLevel, opts) {
+    const preserveScroll = !!(opts && opts.preserveScroll);
+    const prevScrollY = preserveScroll ? (window.scrollY || window.pageYOffset || _smjSavedScrollY || 0) : 0;
+    const exitedDetachedLv = (typeof isInDetachedProLevel === 'function' && isInDetachedProLevel())
+      ? (activeDetachedBatchIdx + 1)
+      : null;
     if (unlockAnimLevel) pendingUnlockAnimLevel = unlockAnimLevel;
     closeLearnOverlay(true);
     if (typeof window.cancelGenieSpirit === 'function') window.cancelGenieSpirit();
     try {
+      if (typeof exitDetachedProLevel === 'function') exitDetachedProLevel();
       if (typeof srsReviewActive !== 'undefined' && srsReviewActive && typeof exitSrsReviewMode === 'function') {
         exitSrsReviewMode(true);
       }
@@ -60461,9 +60587,22 @@ body.srs-review-active #smj-home-stage,
       }
     } catch (_) {}
     document.body.classList.add('smj-journey-active');
-    renderJourneyMap();
+    renderJourneyMap(exitedDetachedLv || null);
     setTimeout(() => notifyGenieLiveSmjSync('Student returned to Mastery Journey Map'), 60);
-    if (!unlockAnimLevel) window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (preserveScroll) {
+      requestAnimationFrame(() => window.scrollTo(0, prevScrollY));
+    } else if (exitedDetachedLv) {
+      const frontierLv = (typeof appState !== 'undefined' && appState ? Number(appState.currentBatchIndex || 0) : 0) + 1;
+      if (typeof showToast === 'function') {
+        showToast(`Level ${exitedDetachedLv} saved · Active Frontier: Level ${frontierLv}`, 2800);
+      }
+      setTimeout(() => {
+        const slot = document.querySelector(`.smj-node-slot[data-level="${exitedDetachedLv}"]`);
+        if (slot) slot.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+    } else if (!unlockAnimLevel) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   /* ============================================================================
@@ -60597,7 +60736,9 @@ body.srs-review-active #smj-home-stage,
       mistakes: 0,
       streak: 0
     };
-    document.getElementById('smj-learn-overlay').classList.add('open');
+    lockAppBodyScroll();
+    const _learnOv = document.getElementById('smj-learn-overlay');
+    if (_learnOv) { _learnOv.classList.add('open'); _learnOv.scrollTop = 0; }
     document.body.classList.add('smj-learn-open');
     renderLearnStep();
   }
@@ -60630,6 +60771,8 @@ body.srs-review-active #smj-home-stage,
   function renderLearnStep() {
     const sess = activeLearnSession;
     if (!sess) return;
+    const _ovTop = document.getElementById('smj-learn-overlay');
+    if (_ovTop) _ovTop.scrollTop = 0;
     setTimeout(() => notifyGenieLiveSmjSync('Student moved to a Learn Mode card'), 45);
     const body = document.getElementById('smj-learn-body');
     const stepTxt = document.getElementById('smj-learn-step-txt');
@@ -60667,7 +60810,7 @@ body.srs-review-active #smj-home-stage,
       document.getElementById('smj-learn-go-map').addEventListener('click', () => {
         playUiTap();
         closeLearnOverlay(true);
-        showJourneyHome();
+        showJourneyHome(null, { preserveScroll: true });
       });
       return;
     }
@@ -61264,7 +61407,7 @@ body.srs-review-active #smj-home-stage,
     return GENIE_PRAISE_POOL[idx];
   }
 
-  function triggerCycloneGenie(completedLevelNum, nextLevelNum) {
+  function triggerCycloneGenie(completedLevelNum, nextLevelNum, isDetachedPreview) {
     const modal = document.getElementById('smj-cyclone-modal');
     const stage = modal && modal.querySelector('.smj-vortex-stage');
     const host = document.getElementById('smj-cyclone-genie-host');
@@ -61297,14 +61440,22 @@ body.srs-review-active #smj-home-stage,
 
     const isHi = getLearnLang() === 'hi';
     const hasNext = !!nextLevelNum;
-    kicker.textContent = hasNext ? `LEVEL ${completedLevelNum} MASTERED` : 'ALL LEVELS MASTERED';
-    title.textContent = hasNext ? pickFreshGeniePraise() : 'Journey Conquered, Master!';
-    sub.textContent = hasNext
-      ? `Golden path to Level ${nextLevelNum} is now unlocked!`
-      : 'Every single level in this pack is 100% mastered!';
-    cta.textContent = hasNext
-      ? `Unlock Level ${nextLevelNum} on Journey ➔`
-      : 'View Completed Journey ➔';
+    const frontierLvNow = (typeof appState !== 'undefined' && appState ? Number(appState.currentBatchIndex || 0) : 0) + 1;
+    if (isDetachedPreview) {
+      kicker.textContent = `PREVIEW LEVEL ${completedLevelNum} MASTERED`;
+      title.textContent = pickFreshGeniePraise();
+      sub.textContent = `Level ${completedLevelNum} mastered! Active Frontier stays protected at Level ${frontierLvNow}.`;
+      cta.textContent = 'Continue Journey ➔';
+    } else {
+      kicker.textContent = hasNext ? `LEVEL ${completedLevelNum} MASTERED` : 'ALL LEVELS MASTERED';
+      title.textContent = hasNext ? pickFreshGeniePraise() : 'Journey Conquered, Master!';
+      sub.textContent = hasNext
+        ? `Golden path to Level ${nextLevelNum} is now unlocked!`
+        : 'Every single level in this pack is 100% mastered!';
+      cta.textContent = hasNext
+        ? `Unlock Level ${nextLevelNum} on Journey ➔`
+        : 'View Completed Journey ➔';
+    }
 
     /* Reset & fire 4-Act Cinematic Choreography:
        Act 1 (0–0.65s): Golden Lamp Shakes & Spout Smokes
@@ -61417,14 +61568,15 @@ body.srs-review-active #smj-home-stage,
 
     const nextLv = plan.levels.find(x => x.level === lvNum + 1);
 
-    /* Commit clean advancement for active frontier (never touch if this was just a previous-level retest) */
+    /* Commit clean advancement for active frontier (never touch if previous-level retest OR Detached Preview Level!) */
+    const inDetached = (typeof isInDetachedProLevel === 'function' && isInDetachedProLevel()) || !!(activeSliceInfo && activeSliceInfo.isDetachedPreview);
     try {
       const inPrevRetest = (typeof isViewingPrevBatch === 'function' && isViewingPrevBatch());
       if (!inPrevRetest && typeof appState !== 'undefined' && appState) {
         appState.batchRetryPool = null;
         appState.batchRetryAttempt = 0;
         appState.batchRetryHistory = {};
-        if (nextLv && activeBIdx >= Number(appState.currentBatchIndex || 0)) {
+        if (!inDetached && nextLv && activeBIdx >= Number(appState.currentBatchIndex || 0)) {
           const nextBIdx = typeof nextLv.batchIdx === 'number' ? nextLv.batchIdx : lvNum;
           appState.currentBatchIndex = nextBIdx;
           appState.currentBatchIdx = nextBIdx;
@@ -61434,7 +61586,7 @@ body.srs-review-active #smj-home-stage,
     } catch (_) {}
 
     saveJourneyState();
-    triggerCycloneGenie(lvNum, nextLv ? nextLv.level : null);
+    triggerCycloneGenie(lvNum, inDetached ? null : (nextLv ? nextLv.level : null), inDetached);
   }
 
   /* ---- Wire All Events & Boot Journey-First ---- */
@@ -61463,6 +61615,13 @@ body.srs-review-active #smj-home-stage,
       learnBack.addEventListener('click', () => {
         playUiTap();
         closeLearnOverlay(true);
+        showJourneyHome(null, { preserveScroll: true });
+      });
+    }
+    const detachedBackBtn = document.getElementById('btn-detached-back-journey');
+    if (detachedBackBtn) {
+      detachedBackBtn.addEventListener('click', () => {
+        playUiTap();
         showJourneyHome();
       });
     }
@@ -61500,7 +61659,7 @@ body.srs-review-active #smj-home-stage,
       const pop = document.getElementById('smj-popover-backdrop');
       if (pop && pop.classList.contains('open')) { pop.classList.remove('open'); return; }
       const learn = document.getElementById('smj-learn-overlay');
-      if (learn && learn.classList.contains('open')) { learn.classList.remove('open'); showJourneyHome(); return; }
+      if (learn && learn.classList.contains('open')) { closeLearnOverlay(true); showJourneyHome(null, { preserveScroll: true }); return; }
       const cyc = document.getElementById('smj-cyclone-modal');
       if (cyc && cyc.classList.contains('open')) { cyc.classList.remove('open'); stopVortexCanvas(); }
     });
@@ -63149,8 +63308,8 @@ body.srs-review-active #smj-home-stage,
     padding-top: max(14px, env(safe-area-inset-top));
     background: linear-gradient(180deg, rgba(10, 15, 30, 0.88) 0%, rgba(10, 15, 30, 0.62) 78%, transparent 100%);
   }
-  body:not(.theme-night):not(.theme-stage) .smj-learn-top {
-    background: linear-gradient(180deg, rgba(248, 250, 252, 0.94) 0%, rgba(248, 250, 252, 0.72) 78%, transparent 100%);
+  body:not(.theme-night) .smj-learn-top {
+    background: var(--smj-arena-bg, var(--bg));
   }
   .smj-learn-body {
     padding-bottom: max(40px, calc(28px + env(safe-area-inset-bottom)));
@@ -63162,11 +63321,11 @@ body.srs-review-active #smj-home-stage,
       0 12px 32px rgba(0, 0, 0, 0.16),
       inset 0 1px 0 rgba(255, 255, 255, 0.10);
   }
-  body:not(.theme-night):not(.theme-stage) .q-card,
-  body:not(.theme-night):not(.theme-stage) .smj-drill-card,
-  body:not(.theme-night):not(.theme-stage) .smj-popover-card,
-  body:not(.theme-night):not(.theme-stage) .smj-streak-sheet,
-  body:not(.theme-night):not(.theme-stage) .safari-card {
+  body:not(.theme-night) .q-card,
+  body:not(.theme-night) .smj-drill-card,
+  body:not(.theme-night) .smj-popover-card,
+  body:not(.theme-night) .smj-streak-sheet,
+  body:not(.theme-night) .safari-card {
     box-shadow:
       0 8px 28px rgba(15, 23, 42, 0.06),
       0 1px 3px rgba(15, 23, 42, 0.04),
@@ -63194,7 +63353,7 @@ body.srs-review-active #smj-home-stage,
     line-height: 1.5;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.14);
   }
-  body:not(.theme-night):not(.theme-stage) .smj-formula-pill {
+  body:not(.theme-night) .smj-formula-pill {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 12px rgba(15, 23, 42, 0.05);
   }
 
@@ -63638,7 +63797,6 @@ body.srs-review-active #smj-home-stage,
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  body.titan-ios-jetsam-shield #smj-learn-overlay.open,
   body.titan-ios-jetsam-shield #smj-cyclone-modal.open,
   body.titan-ios-jetsam-shield #smj-popover-backdrop.open,
   body.titan-ios-jetsam-shield #smj-streak-backdrop.open,
@@ -64240,7 +64398,7 @@ button, .btn, .opt, .j-node, .j-pill, .smj-node, .bnav-btn, .pill-btn, [role="bu
   }
 }
 /* 3. Modal Rubber-Band Overscroll Containment */
-.modal-body, .smj-modal-body, .drawer-body, .panel-scroll, [class*="modal"] {
+.modal-body, .smj-modal-body, .drawer-body, .panel-scroll, [class*="modal"], #smj-learn-overlay, #smj-learn-body {
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
 }
@@ -64339,5 +64497,174 @@ body.titan-ios-device .mini-player-pill {
   }
 })();
 </script>
+<style id="titan-v2-master-audit-fixes">
+/* ═══ PHARMA GURU — MASTER AUDIT v2.0 SURGICAL FIXES ═══ */
+
+/* 1. 100% Opaque Theme-Native Learn Arena Surfaces (All 4 Themes + iOS Jetsam Shield) */
+:root { --smj-arena-bg: #F4F1EA; }
+body.theme-sage { --smj-arena-bg: #ECF2EE; }
+body.theme-stage { --smj-arena-bg: #F2F4E4; }
+body.theme-night { --smj-arena-bg: #0B1220; }
+
+#smj-learn-overlay,
+#smj-learn-overlay.open,
+body.titan-ios-jetsam-shield #smj-learn-overlay,
+body.titan-ios-jetsam-shield #smj-learn-overlay.open {
+  background: var(--smj-arena-bg, var(--bg)) !important;
+  background-color: var(--smj-arena-bg, var(--bg)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  height: 100dvh;
+  min-height: 100dvh;
+  width: 100%;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  box-sizing: border-box;
+}
+
+/* 2. Bulletproof Body Scroll Lock & Background Isolation (Android + iOS Safari/PWA) */
+html.smj-scroll-locked,
+body.smj-scroll-locked,
+body.smj-learn-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+body.smj-learn-open #smj-home-stage {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+body.smj-learn-open #sticky-creature-bar,
+body.smj-learn-open #btn-royal-scroll,
+body.smj-learn-open #floating-pill {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 3. Solid Opaque Learn Header + Zero Vertical Clipping on Tall Cards */
+.smj-learn-top,
+body.theme-night .smj-learn-top,
+body:not(.theme-night) .smj-learn-top {
+  background: var(--smj-arena-bg, var(--bg)) !important;
+  border-bottom: 1px solid var(--border);
+  box-sizing: border-box;
+}
+.smj-learn-body {
+  justify-content: flex-start !important;
+  box-sizing: border-box;
+}
+.smj-drill-card {
+  width: 100%;
+  margin: auto 0 !important;
+  box-sizing: border-box;
+}
+
+/* 4. Horizontal Overflow & Safe Wrapping Inside Learn Cards */
+.smj-compare-scroll {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100% !important;
+}
+.smj-match-grid,
+.smj-chip-row,
+.smj-tf-row,
+.smj-formula-pill,
+.smj-drill-prompt {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+
+/* 5. Mobile (< 640px) Full-Space Utilization & Crisp Elevated Card */
+@media (max-width: 640px) {
+  body {
+    padding: 0 max(8px, env(safe-area-inset-left)) 136px max(8px, env(safe-area-inset-right));
+  }
+  .smj-learn-top {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: max(10px, env(safe-area-inset-top)) 12px 10px !important;
+  }
+  .smj-learn-body {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 10px 10px max(112px, calc(96px + env(safe-area-inset-bottom))) !important;
+  }
+  .smj-drill-card {
+    width: 100% !important;
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 20px !important;
+    padding: 18px 15px 18px !important;
+    box-shadow: var(--shadow) !important;
+  }
+}
+
+/* 6. iPad / Tablet (768px–1199px) Full-Space Utilization */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .app-wrap {
+    max-width: min(98vw, 1140px) !important;
+    padding: 14px max(14px, env(safe-area-inset-right)) 36px max(14px, env(safe-area-inset-left)) !important;
+  }
+  .smj-learn-top,
+  .smj-learn-body {
+    width: min(96vw, 1020px) !important;
+    max-width: 1020px !important;
+  }
+  .smj-learn-body {
+    padding: 16px 18px max(112px, calc(96px + env(safe-area-inset-bottom))) !important;
+  }
+  .smj-drill-card {
+    width: 100% !important;
+    padding: 26px 28px 26px !important;
+    border-radius: 24px !important;
+  }
+  .smj-svg-stage svg {
+    width: 100% !important;
+    max-width: 680px !important;
+    height: auto !important;
+    max-height: 280px !important;
+    display: block !important;
+    margin: 0 auto !important;
+  }
+  .smj-chapter-banner,
+  .smj-node-row {
+    width: min(96vw, 980px) !important;
+  }
+}
+
+/* 7. Desktop (>= 1200px) Balanced Wide Layout */
+@media (min-width: 1200px) {
+  .app-wrap {
+    max-width: min(94vw, 1200px) !important;
+  }
+  .smj-learn-top,
+  .smj-learn-body {
+    width: min(92vw, 1060px) !important;
+    max-width: 1060px !important;
+  }
+  .smj-svg-stage svg {
+    width: 100% !important;
+    max-width: 680px !important;
+    height: auto !important;
+    max-height: 280px !important;
+    display: block !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* 8. iOS <16px Forced Input Zoom Protection on .pdf-page-input */
+.pdf-page-input {
+  min-width: 48px !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+  box-sizing: border-box !important;
+}
+</style>
 </body>
 </html>
