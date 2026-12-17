@@ -36898,7 +36898,7 @@ ${chosenLens}
     if (captureMode === 'page') {
       scopeDirective = `SCOPE: EXHAUSTIVE ENTIRE-PAGE TOP-TO-BOTTOM EXTRACTION (Page ${pageNum}).
 Read this page STRICTLY from the VERY FIRST line at the TOP down to the VERY LAST line, table row, diagram label, and footnote at the BOTTOM (left column first if two-column).
-Extract EVERY SINGLE distinct, genuinely exam-worthy fact, numerical limit, IS code clause, formula, exception, definition, classification, and comparison on the entire page.
+Extract EVERY SINGLE distinct, genuinely exam-worthy fact, numerical limit, IP/BP/USP monograph clause, formula, exception, definition, classification, and comparison on the entire page.
 DO NOT stop early at an arbitrary count like 10 or 15 — if a dense page or multi-row table genuinely contains 20, 28, or 35+ distinct testable facts, extract ALL of them completely without skipping the bottom half of the page. Conversely, if a sparse page only has 4 genuine facts, return only those 4 with ZERO padding.`;
     } else if (captureMode === 'page_deep') {
       scopeDirective = `SCOPE: MISSED-TRAP DEEP AUDIT (Page ${pageNum}). This page was already scanned once. Scan top-to-bottom and hunt ONLY for genuinely missed high-yield exam facts, footnotes, derived formula mutations, or statement traps NOT in the covered list below. If nothing genuine was missed, return [].`;
@@ -36920,12 +36920,12 @@ INTERNAL 5-AGENT RED-TEAM SELF-VERIFICATION GATE (MANDATORY BEFORE OUTPUT):
 2. Real Exam-Hall Options & Adversarial Distractors: Write numbers, decimals, percentages, ranges, units & formulas in crisp exam-hall digits/symbols/LaTeX (e.g., "0.1% – 4%", "$0.7\\sqrt{f_{ck}}$", "$30\\text{ min}$", "M20") — HARD BAN on spelling numbers in words ("Zero-point-one to four percent") or padding with filler tail words ("limit", "range", "concentration", "proportion")! For text/concept options keep parallel phrasing and balanced length, zero lexical echo, zero extreme-word tells, and tempting sister-concept traps. Distribute "ans" (0,1,2,3) evenly.
 3. 100% Fact-Key Alignment: Verify "ans" matches "flowHtml", "ankiFact", and "hook" with ZERO contradictions.
 4. Textbook LaTeX Lock: Wrap ALL math formulas, fractions, roots, exponents & chemical notations in plain $...$ LaTeX with double-escaped command backslashes (e.g., "$\\frac{wL^2}{8}$", "$0.7\\sqrt{f_{ck}}$", "$H_2O$", "$C_3A$"). NEVER put a backslash before $ (write "$SiO_2$", NEVER "\\$SiO_2\\$"!).
-5. Clean Bilingual + Latin Technical Term Lock: Write "hi" in natural Devanagari Hindi, keeping English technical terms, IS codes & test names strictly in English Latin script (ZERO ugly Devanagari transliteration of English words, ZERO flag emojis, ZERO meta-labels like "Explanation:" or "Memory Hook:").
+5. Clean Bilingual + Latin Technical Term Lock: Write "hi" in natural Devanagari Hindi, keeping English technical terms, IP/BP/USP monographs, Drug Schedules & test names strictly in English Latin script (ZERO ugly Devanagari transliteration of English words, ZERO flag emojis, ZERO meta-labels like "Explanation:" or "Memory Hook:").
 
 VISUAL MICRO-FLOWCHART ("flowHtml") & KHAN SIR + GORAKHPURI DESI MEMORY HOOK ("hook"):
 - "flowHtml": Ultra-scannable 0.5-sec pill-chain using exact classes:
   <span class=\"fc-node\">[Clause/Topic]</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 [Exact Answer]</span> <span class=\"fc-sub\">⚡ Trap Diff: [Close Distractor 1 ➔ Real Fact] | [Close Distractor 2 ➔ Real Fact]</span>
-- "hook": 2–3 punchy, unforgettable sentences in PURE DEVANAGARI HINDI (देवनागरी हिंदी — HARD BAN on Roman Hinglish like "yeh hota hai" or "yaad rakho"!) with Khan Sir Patna + Gorakhpuri desi warmth, keeping ALL English technical terms, IS codes & test names strictly in English Latin script — rotating phonetic, number-code, visual-scene, confusion-killer & street-smart desi logic with ZERO robotic cliché openers!
+- "hook": 2–3 punchy, unforgettable sentences in PURE DEVANAGARI HINDI (देवनागरी हिंदी — HARD BAN on Roman Hinglish like "yeh hota hai" or "yaad rakho"!) with Khan Sir Patna + Gorakhpuri desi warmth, keeping ALL English technical terms, IP/BP/USP monographs, Drug Schedules & test names strictly in English Latin script — rotating phonetic, number-code, visual-scene, confusion-killer & street-smart desi logic with ZERO robotic cliché openers!
 
 Return STRICT JSON array ONLY (no markdown fences, no prose):
 [
@@ -38611,7 +38611,7 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
     {
       "title": "Chapter Name",
       "topics": [
-        { "title": "Crisp 2-6 word Micro-Topic", "focus": "Exact IS codes, articles, tests, formulas, exceptions & ${curYear} cross-exam traps", "weight": "high" }
+        { "title": "Crisp 2-6 word Micro-Topic", "focus": "Exact IP/BP/USP monographs, Drug Schedules, assays, MOA, formulas, exceptions & ${curYear} cross-exam traps", "weight": "high" }
       ]
     }
   ]
@@ -39119,7 +39119,7 @@ TARGET MICRO-TOPIC CONTEXT:
 - Subject: ${session.subject}
 - Chapter: ${chapter.title}
 - EXACT MICRO-TOPIC TO MINE: "${tp.title}"
-- Micro-Focus: ${tp.focus || 'High-yield PYQs, formulas, limits, IP/BP/USP standards, Drug Schedules, MOA, SAR, antidotes & sister traps'}${olSourceBlock}${isMore ? '\n- DEEP-DIVE ROUND 2+ MODE: Skip surface basics already covered above — mine deeper numericals, IS code clause exceptions, assertion-reason, and ultra-tricky sister traps!' : ''}
+- Micro-Focus: ${tp.focus || 'High-yield PYQs, formulas, limits, IP/BP/USP standards, Drug Schedules, MOA, SAR, antidotes & sister traps'}${olSourceBlock}${isMore ? '\n- DEEP-DIVE ROUND 2+ MODE: Skip surface basics already covered above — mine deeper numericals, IP/BP/USP monograph clause exceptions, assertion-reason, and ultra-tricky sister traps!' : ''}
 - Exam Category: ${session.category} | Target Exam: ${session.exam || 'All-India Pharmacy Exams (GPAT, NIPER, AKTU B.Pharm, Drug Inspector, AIIMS/ESIC/RRB Pharmacist)'} | Stage: ${session.stage}
 - 100% AUTHENTIC PYQ PRIORITY: Prioritize real, historically asked Indian pharmacy exam PYQs (${curYear - 2}–${curYear} & classic recurring GPAT, NIPER, AKTU B.Pharm, Drug Inspector, ESIC/RRB/AIIMS Pharmacist questions). Avoid filler "Expected" questions unless a micro-topic genuinely has fewer than 10 historical PYQs.
 ${coveredBlock}
@@ -44030,7 +44030,7 @@ Return STRICT JSON only.`;
   // =========================================================================
   const PM_AUDIO_DB_NAME = MEM_PREFIX.includes('pharma')
     ? 'titan_pharma_pm_audio_vault_v1'
-    : 'titan_civil_pm_audio_vault_v1';
+    : 'titan_pharma_pm_audio_vault_v1';
   const PM_AUDIO_STORE = 'segments';
   let pmAudioDbPromise = null;
 
@@ -45026,7 +45026,7 @@ ${remainingBlock}
 दो मोड की लाइव कला (इन नियमों को सिर्फ़ जीना है, कभी मुंह से पढ़ना नहीं है):
 • जब संदेश [PERFORM] से शुरू हो: उसके बाद लिखे हिंदी संवाद को ठीक उसी तरह पूरे दिल, असली इंसानी उतार-चढ़ाव, हल्की मुस्कान, हैरानी और सहज बोलचाल की रफ़्तार से बोलो — जैसे तुम खुद अभी चाय की मेज़ पर सोचकर बोल रहे हो! "[PERFORM]" कभी मुंह से मत बोलना, न ही अपनी तरफ़ से कोई फ़ालतू भूमिका या लंबा भाषण जोड़ना।
 • जब संदेश [LIVE_DOUBT] से शुरू हो: तब स्क्रिप्ट छोड़कर अपनी पूरी लाइव समझ और तर्क-शक्ति जगाओ! हमारे तीसरे दोस्त के सवाल को बिना किसी रटे-रटाए तकिया कलाम के एकदम आसान, शुद्ध बोलचाल वाली हिंदी और रोज़मर्रा के देसी उदाहरण से 2–3 छोटे वाक्यों में साफ़ करो, और फिर सहजता से मुख्य चर्चा पर लौट आओ।
-• शुद्ध हिंदी, ज़ीरो तकिया कलाम और सम्मान नियम: हर वाक्य सहज, मीठी हिंदी में बोलो (केवल exam के असली technical नाम, IS code या formula जैसे Le-Chatelier test, IS 456, OPC को ही अंग्रेज़ी में लो)। कभी भी "श्रोता", "श्रोता दोस्त" या "भाई" मत बोलना — कभी-कभार स्वाभाविक रूप से केवल "दोस्त" बोलो (हर वाक्य में नहीं!)। कोई भी ब्रैकेट, टैग या सिस्टम शब्द कभी मुंह से मत निकालना।`;
+• शुद्ध हिंदी, ज़ीरो तकिया कलाम और सम्मान नियम: हर वाक्य सहज, मीठी हिंदी में बोलो (केवल exam के असली technical नाम, IP monograph, Schedule या drug नाम जैसे IP 2022, Schedule M, Pharmacokinetics, Paracetamol को ही अंग्रेज़ी में लो)। कभी भी "श्रोता", "श्रोता दोस्त" या "भाई" मत बोलना — कभी-कभार स्वाभाविक रूप से केवल "दोस्त" बोलो (हर वाक्य में नहीं!)। कोई भी ब्रैकेट, टैग या सिस्टम शब्द कभी मुंह से मत निकालना।`;
   }
 
   let currentUiState = 'ready';
@@ -45161,7 +45161,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     {
       "topic": "Specific atomic sub-topic title (never a giant vague chapter heading)",
       "qText": "सरल देवनागरी हिंदी में एक रोचक सवाल या मुख्य बात (केवल technical term English में)",
-      "ans": "Exact authoritative fact / formula / IS code / value / classification",
+      "ans": "Exact authoritative fact / formula / IP monograph / Drug Schedule / value / classification",
       "trap": "सरल देवनागरी हिंदी में वह आम गलती या confusion जो परीक्षा में छात्र कर देते हैं (केवल technical term English में)",
       "hook": "Simple spoken Devanagari Hindi mein ek mazedaar desi kahani ya udaharan (rasoi, gaon ki sadak, barish ki mitti, cycle ka brake, kumhar ka chaak) jisse 5 second mein baat dimaag mein chhap jaye",
       "exp": "सरल देवनागरी हिंदी में इसका असली practical कारण और परीक्षा से जुड़ा सीधा फ़ायदा (केवल technical term English में)"
@@ -45587,7 +45587,7 @@ Your #1 mandate is TRUE ZERO-REPEAT A -> B -> C STORYTELLING.
 NON-NEGOTIABLE v31.0 PEAK-STRENGTH ZERO-BLOAT & BATON-PASS RULES:
 1. 100% VALUE-NEUTRAL PUBLIC BROADCAST: Strip ALL classroom/exam clutter (marks, columns, tables, professors, universities, "previous lecture", "unit 1").
 2. SEMANTIC MERGE & STRICT DISJOINT PARTITION (ZERO TOPIC LOOPING): Many Long Questions and MCQs overlap on the SAME core thinker, event, law, formula, code, or drug. Merge ALL overlapping items about the same concept into ONE single Deep-Dive Scene via "src": [idx1, idx2, ...]. Every index from 0 to ${ctx.items.length - 1} MUST appear in EXACTLY ONE scene's "src" array — NEVER split one thinker, revolution, code, or drug class across two scenes!
-3. FEW DEEP CHAPTERS > MANY SHALLOW LOOPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich, unhurried scenes covering 100% of unique facts, thinkers, years, books, laws, formulas, IS codes, drugs, and MCQ traps. The final scene MUST own its own fresh concept/thinker/application (NEVER make the final scene a generic recap/summary!).
+3. FEW DEEP CHAPTERS > MANY SHALLOW LOOPS: Plan between ${targetMinScenes} and ${targetMaxScenes} rich, unhurried scenes covering 100% of unique facts, thinkers, years, books, laws, formulas, IP monographs, Drug Schedules, drugs, and MCQ traps. The final scene MUST own its own fresh concept/thinker/application (NEVER make the final scene a generic recap/summary!).
 4. TWO-WAY FRIEND CHEMISTRY ("interactionMode"): Rotate across scenes:
    - "guru_leads" (~45%): Guru opens the visual story; Sona adds sharp logic, relatable examples, or playful challenges.
    - "sona_leads" (~25% — REVERSE GEAR): Sona herself brings the opening real-life story, case study, or surprising fact, and Guru reacts and layers depth onto it.
@@ -48622,7 +48622,7 @@ ${closingNote}
     </div>
   </div>
   <div class="ol-tool-strip">
-    <input type="search" class="ol-search-inp" id="ol-search-inp" placeholder="🔍 Search topic, keyword, year, or IS code..." autocomplete="off" />
+    <input type="search" class="ol-search-inp" id="ol-search-inp" placeholder="🔍 Search topic, keyword, year, Drug Schedule, or IP monograph..." autocomplete="off" />
     <div class="ol-top-acts">
       <button type="button" class="ol-act-btn" id="ol-btn-blur" title="Active Recall: Blur answers and tap to reveal">👁️ Hide Ans</button>
       <button type="button" class="ol-act-btn" id="ol-btn-expand" title="Expand or Collapse all topics">↕ Expand</button>
@@ -51954,7 +51954,7 @@ Rules:
 {"notes":[{"topic":"Exact Question (NO backticks)","weight":"15 Marks · Long","frequency":"🔥 Most Expected PYQ","keywords":["Keyword 1","Keyword 2","Keyword 3","Keyword 4"],"intro":"crisp 2-3 line core idea opening (NO backticks)","bodyMarkdown":"effortless, captivating exam-topper answer with ### headings, crisp bullets, optional comparison table & LaTeX","example":"vivid everyday Indian analogy / real-life case study (NO backticks)","examTip":"10-second memory hook + examiner scoring secret (NO backticks)","conclusion":"crisp 2-sentence exam conclusion (NO backticks)"}]}`;
 
     const s3Sys = `You are an Exhaustive UGC-NET / JRF / University Honours & Competitive MCQ Examiner (Zero-Knowledge Blind-Test Standard).
-Task: For EVERY SINGLE Descriptive Question & Answer provided below, extract EVERY POSSIBLE high-yield, unambiguous MCQ that can be framed from its FULL text—every thinker, philosopher, scientist, year, book/treatise, definition, classification, stage/sequence, IS code, formula, drug/mechanism, law, assertion-reason, and conceptual exam trap!
+Task: For EVERY SINGLE Descriptive Question & Answer provided below, extract EVERY POSSIBLE high-yield, unambiguous MCQ that can be framed from its FULL text—every thinker, philosopher, scientist, year, book/treatise, definition, classification, stage/sequence, IP monograph / Drug Schedule, formula, drug/mechanism, law, assertion-reason, and conceptual exam trap!
 VOLUME TARGET (NON-NEGOTIABLE — ZERO CHEAP SHORTCUTS):
 - Generate **6 to 10+ exhaustive MCQs PER Descriptive Question** (NO artificial low cap! Cover every distinct testable fact and conceptual nuance so the student can thoroughly self-test their mastery for Semester Exams AND future UGC-NET / JRF / GATE / GPAT / Competitive Exams).
 STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
@@ -52289,7 +52289,7 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
     const activeMcqLang = bOpts.overrideMcqLang || getAcadMcqLang(book);
     const langRule = buildAcadMcqLangRule(activeMcqLang, book.lang);
     const boostSys = `You are an Exhaustive UGC-NET / JRF / University Honours & Competitive MCQ Examiner (Zero-Knowledge Blind-Test Standard).
-Task: For EVERY SINGLE Descriptive Question & Answer provided below, extract EVERY POSSIBLE high-yield, unambiguous MCQ from its FULL text (thinkers, years, books, definitions, classifications, laws, formulas, IS codes, drug mechanisms, assertion-reason, and exam traps).
+Task: For EVERY SINGLE Descriptive Question & Answer provided below, extract EVERY POSSIBLE high-yield, unambiguous MCQ from its FULL text (thinkers, years, books, definitions, classifications, laws, formulas, IP monographs, Drug Schedules, drug mechanisms, assertion-reason, and exam traps).
 VOLUME TARGET: Generate **6 to 10+ exhaustive MCQs PER Descriptive Question** (NO low cap!).
 STRICT RULES:
 1. Exactly 4 options, 0-based "ansIdx", "sourceQIdx" (exact [Q#] index), crisp 1-2 line "note" (explanation), and 1-line "hook" (💡 Memory Bulb mnemonic).
@@ -65131,5 +65131,471 @@ body:not(.theme-night) .smj-learn-top {
   box-sizing: border-box !important;
 }
 </style>
+
+<style id="titan-v5-flagship-eye-comfort-css">
+/* ============================================================================
+   BRAHMASTRA TITAN OS v5.0 FINAL — APPLE BOOKS × BRILLIANT.ORG × LINEAR
+   100% Static GPU-Light CSS · Zero backdrop-filter · Zero wildcard · 60fps
+   State-Safe Hardened Edition (Preserves All Pro & Learn Answer Feedback)
+   ============================================================================ */
+
+/* 1. SCIENTIFIC 6-HOUR EYE-COMFORT OPTICAL TOKENS (ALL 4 THEMES) */
+:root {
+  --v5-canvas: #F5F1E8;          /* Warm Kindle / Apple Books Parchment */
+  --v5-surface: #FCFBF7;         /* Soft Ivory Elevated Card */
+  --v5-surface-2: #EEE9DC;       /* Subtle Recessed Control Surface */
+  --v5-hairline: rgba(28, 36, 48, 0.10);
+  --v5-hairline-strong: rgba(28, 36, 48, 0.18);
+  --v5-ink: #1C2430;             /* Deep Soft Charcoal (never harsh #000) */
+  --v5-ink-body: #2D3748;        /* Optimal Reading Contrast (~11.5:1) */
+  --v5-muted: #5F6C80;
+  --v5-cta-bg: linear-gradient(180deg, #1E56D9 0%, #1945B5 100%);
+  --v5-cta-green: linear-gradient(180deg, #158063 0%, #0F6B52 100%);
+  --v5-cta-lip: #0B4F3D;
+  --v5-mark-bg: rgba(15, 118, 110, 0.10);
+  --v5-mark-bd: rgba(15, 118, 110, 0.25);
+  --v5-mark-ink: #0F5E56;
+  --v5-hl-underline: rgba(37, 99, 235, 0.22);
+  --v5-shadow-svg: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+body.theme-sage {
+  --v5-canvas: #EAF2EC;          /* Low-Strain Botanical Sage */
+  --v5-surface: #F6FAF7;
+  --v5-surface-2: #DFECE3;
+  --v5-hairline: rgba(24, 40, 32, 0.11);
+  --v5-hairline-strong: rgba(24, 40, 32, 0.18);
+  --v5-ink: #16261F;
+  --v5-ink-body: #253D32;
+  --v5-muted: #4C695A;
+  --v5-cta-bg: linear-gradient(180deg, #157A42 0%, #116436 100%);
+  --v5-cta-green: linear-gradient(180deg, #157A42 0%, #116436 100%);
+  --v5-cta-lip: #0C4B28;
+  --v5-mark-bg: rgba(21, 128, 61, 0.11);
+  --v5-mark-bd: rgba(21, 128, 61, 0.25);
+  --v5-mark-ink: #14532D;
+  --v5-hl-underline: rgba(21, 128, 61, 0.22);
+  --v5-shadow-svg: 0 8px 24px rgba(15, 42, 28, 0.08);
+}
+
+body.theme-stage {
+  --v5-canvas: #F2F4E4;          /* Warm Heirloom Wheat */
+  --v5-surface: #FAFBF0;
+  --v5-surface-2: #E6EAD0;
+  --v5-hairline: rgba(30, 38, 18, 0.11);
+  --v5-hairline-strong: rgba(30, 38, 18, 0.18);
+  --v5-ink: #1E2612;
+  --v5-ink-body: #323E1E;
+  --v5-muted: #58663A;
+  --v5-cta-bg: linear-gradient(180deg, #5F7720 0%, #4E6319 100%);
+  --v5-cta-green: linear-gradient(180deg, #4D7C0F 0%, #3F6212 100%);
+  --v5-cta-lip: #2E480D;
+  --v5-mark-bg: rgba(77, 124, 15, 0.11);
+  --v5-mark-bd: rgba(77, 124, 15, 0.26);
+  --v5-mark-ink: #365314;
+  --v5-hl-underline: rgba(101, 163, 13, 0.24);
+  --v5-shadow-svg: 0 8px 24px rgba(30, 38, 18, 0.08);
+}
+
+body.theme-night {
+  --v5-canvas: #0D131F;          /* Deep Calm Midnight Slate (Zero OLED Smear) */
+  --v5-surface: #141D2E;         /* Subtle Elevated Surface */
+  --v5-surface-2: #1B263B;
+  --v5-hairline: rgba(148, 163, 184, 0.14);
+  --v5-hairline-strong: rgba(148, 163, 184, 0.24);
+  --v5-ink: #E6EDF7;             /* Soft Alabaster (Eliminates Halation!) */
+  --v5-ink-body: #CBD7E8;        /* Ultra-Comfortable Long-Read Prose */
+  --v5-muted: #8FA3BF;
+  --v5-cta-bg: linear-gradient(180deg, #2B6CEB 0%, #2054C4 100%);
+  --v5-cta-green: linear-gradient(180deg, #169873 0%, #10785B 100%);
+  --v5-cta-lip: #0A533F;
+  --v5-mark-bg: rgba(45, 212, 191, 0.12);
+  --v5-mark-bd: rgba(45, 212, 191, 0.28);
+  --v5-mark-ink: #7CEAD9;
+  --v5-hl-underline: rgba(96, 165, 250, 0.26);
+  --v5-shadow-svg: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+/* Global Native-App Tap Polish */
+button, .opt-btn, .smj-chip-btn, .smj-tf-btn, .smj-match-tile, .smj-order-item {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Unify Base App Canvas to Eliminate Brightness Jumps Across Modes */
+body {
+  background-color: var(--v5-canvas) !important;
+  color: var(--v5-ink) !important;
+}
+
+/* 2. SEAMLESS FULL-CANVAS LEARN ARENA (ZERO "BOX-IN-BOX" CLUTTER) */
+#smj-learn-overlay {
+  background: var(--v5-canvas) !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+#smj-learn-overlay .smj-learn-ambient {
+  opacity: 0.30 !important;
+}
+
+/* Edge-to-Edge Breathing Header with Generous iPadOS Status Bar Safe-Area */
+#smj-learn-overlay .smj-learn-top {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  background: var(--v5-canvas) !important;
+  border-bottom: 1px solid var(--v5-hairline) !important;
+  padding: max(20px, calc(env(safe-area-inset-top, 0px) + 12px)) max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)) !important;
+  gap: 12px !important;
+  box-shadow: none !important;
+}
+
+#smj-learn-overlay .smj-learn-close {
+  min-height: 38px !important;
+  background: var(--v5-surface-2) !important;
+  border: 1px solid var(--v5-hairline) !important;
+  color: var(--v5-ink) !important;
+  box-shadow: none !important;
+}
+
+#smj-learn-overlay .smj-learn-prog-track {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  gap: 4px !important;
+}
+#smj-learn-overlay .smj-seg-pill {
+  height: 6px !important;
+  background: rgba(148, 163, 184, 0.22) !important;
+}
+#smj-learn-overlay .smj-seg-pill.is-done {
+  background: #10B981 !important;
+  box-shadow: none !important;
+}
+#smj-learn-overlay .smj-seg-pill.is-now {
+  height: 7px !important;
+  background: #F59E0B !important;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.40) !important;
+}
+
+/* Full-Canvas Editorial Body — Zero Top Clipping, Balanced Breathing Room */
+#smj-learn-overlay #smj-learn-body.smj-learn-body {
+  width: 100% !important;
+  max-width: 920px !important;
+  margin: 0 auto !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  padding: 18px max(16px, env(safe-area-inset-right, 0px)) max(128px, calc(104px + env(safe-area-inset-bottom, 0px))) max(16px, env(safe-area-inset-left, 0px)) !important;
+  background: transparent !important;
+}
+
+/* BORDERLESS SEAMLESS STAGE (Brilliant.org Signature Look!) */
+#smj-learn-overlay .smj-drill-card {
+  width: 100% !important;
+  margin: auto 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 2px 8px !important;
+  overflow: visible !important;
+  color: var(--v5-ink) !important;
+}
+#smj-learn-overlay .smj-drill-card::before {
+  display: none !important;
+}
+
+/* 3. EXECUTIVE TYPOGRAPHY, BILINGUAL DEVANAGARI TUNING & ZERO-NOISE HIGHLIGHTS */
+#smj-learn-overlay .smj-card-top-row {
+  margin-bottom: 10px !important;
+}
+#smj-learn-overlay .smj-drill-badge {
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.07em !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+}
+#smj-learn-overlay .smj-drill-title {
+  color: var(--v5-ink) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.28 !important;
+  margin: 0 0 16px !important;
+}
+
+/* Single Clean Frame for SVG Simulations — Above-the-Fold Adaptive Height */
+#smj-learn-overlay .smj-svg-stage {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 18px !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+#smj-learn-overlay .smj-svg-stage svg {
+  width: 100% !important;
+  max-width: 720px !important;
+  height: auto !important;
+  max-height: clamp(190px, 34dvh, 290px) !important;
+  border-radius: 18px !important;
+  border: 1px solid var(--v5-hairline) !important;
+  box-shadow: var(--v5-shadow-svg) !important;
+  display: block !important;
+}
+
+/* Editorial Prose — Soft Contrast, Optimal Measure & Bilingual Hindi/Eng Rhythm */
+#smj-learn-overlay .smj-teach-body {
+  color: var(--v5-ink-body) !important;
+  font-weight: 500 !important;
+  line-height: 1.80 !important;
+  letter-spacing: 0.004em !important;
+  max-width: 68ch !important;
+  margin: 0 0 18px !important;
+}
+
+/* Calm, Refined Inline Highlights */
+#smj-learn-overlay .smj-hl,
+#smj-learn-overlay .smj-teach-body strong,
+#smj-learn-overlay .smj-link-pill strong,
+#smj-learn-overlay .smj-insight-box strong {
+  color: var(--v5-ink) !important;
+  font-weight: 750 !important;
+  background: linear-gradient(180deg, transparent 74%, var(--v5-hl-underline) 74%) !important;
+  padding: 0 2px !important;
+  border-radius: 2px !important;
+}
+
+#smj-learn-overlay .smj-mark {
+  display: inline-block;
+  padding: 1px 8px !important;
+  margin: 0 1px;
+  border-radius: 7px !important;
+  font-weight: 750 !important;
+  background: var(--v5-mark-bg) !important;
+  border: 1px solid var(--v5-mark-bd) !important;
+  color: var(--v5-mark-ink) !important;
+  line-height: 1.48 !important;
+}
+
+/* Elevated Executive Sub-Blocks */
+#smj-learn-overlay .smj-formula-pill,
+#smj-learn-overlay .smj-analogy-pill,
+#smj-learn-overlay .smj-compare-card,
+#smj-learn-overlay .smj-link-pill,
+#smj-learn-overlay .smj-insight-box,
+#smj-learn-overlay .smj-drill-prompt {
+  border-radius: 16px !important;
+  border: 1px solid var(--v5-hairline) !important;
+  box-shadow: none !important;
+}
+#smj-learn-overlay .smj-drill-prompt {
+  background: var(--v5-surface) !important;
+  color: var(--v5-ink) !important;
+  padding: 18px 20px !important;
+  line-height: 1.68 !important;
+}
+#smj-learn-overlay .smj-compare-card {
+  background: var(--v5-surface) !important;
+  overflow: hidden !important;
+}
+#smj-learn-overlay .smj-compare-scroll {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100% !important;
+}
+
+/* 4. CALM EXECUTIVE SATIN CTA BUTTON + ZERO GENIE LAMP OVERLAP */
+#smj-learn-overlay .smj-primary-cta,
+#smj-learn-overlay .smj-teach-next,
+#smj-learn-overlay .smj-next-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 460px !important;
+  min-height: 50px !important;
+  margin: 20px auto 0 !important;
+  padding: 14px 26px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: var(--v5-cta-bg) !important;
+  color: #F8FAFC !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.005em !important;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.28), 0 10px 24px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+  transition: transform 0.12s ease !important;
+}
+#smj-learn-overlay .smj-primary-cta.green {
+  background: var(--v5-cta-green) !important;
+  box-shadow: 0 4px 0 var(--v5-cta-lip), 0 10px 24px rgba(15, 118, 110, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+#smj-learn-overlay .smj-primary-cta:active,
+#smj-learn-overlay .smj-teach-next:active,
+#smj-learn-overlay .smj-next-btn:active {
+  transform: translateY(2px) scale(0.99) !important;
+}
+
+/* Tactile Option Chips, True/False, Match & Order Cards (State-Safe Guards!) */
+#smj-learn-overlay .smj-chip-btn,
+#smj-learn-overlay .smj-tf-btn,
+#smj-learn-overlay .smj-match-tile,
+#smj-learn-overlay .smj-order-item {
+  min-height: 46px !important;
+  border-radius: 14px !important;
+  transition: transform 0.10s ease, border-color 0.12s ease !important;
+}
+#smj-learn-overlay .smj-chip-btn:not(.is-correct):not(.is-wrong),
+#smj-learn-overlay .smj-tf-btn:not(.is-correct):not(.is-wrong),
+#smj-learn-overlay .smj-match-tile:not(.matched):not(.selected):not(.wrong-flash),
+#smj-learn-overlay .smj-order-item:not(.is-lifted):not(.is-slot-ok):not(.is-slot-bad) {
+  background: var(--v5-surface) !important;
+  border: 1.5px solid var(--v5-hairline) !important;
+  color: var(--v5-ink) !important;
+}
+#smj-learn-overlay .smj-chip-btn:active,
+#smj-learn-overlay .smj-tf-btn:active,
+#smj-learn-overlay .smj-match-tile:active {
+  transform: scale(0.985) !important;
+}
+#smj-learn-overlay .smj-chip-btn.is-correct,
+#smj-learn-overlay .smj-tf-btn.is-correct {
+  background: var(--v5-cta-green) !important;
+  border-color: #10B981 !important;
+  color: #FFFFFF !important;
+}
+
+/* Keep Genie Lamp Calmly Tucked in Bottom-Right Corner inside Learn Mode */
+body.smj-learn-open #genie-lamp-dock {
+  right: max(12px, env(safe-area-inset-right, 0px)) !important;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+}
+body.smj-learn-open #genie-lamp-dock .genie-lamp-btn {
+  opacity: 0.68 !important;
+  transform: scale(0.90);
+}
+body.smj-learn-open #genie-lamp-dock .genie-lamp-btn:active,
+body.smj-learn-open #genie-lamp-dock .genie-lamp-btn:hover {
+  opacity: 1 !important;
+  transform: scale(1.00);
+}
+
+/* 5. UNIFIED PRO MODE & JOURNEY MAP EYE-COMFORT HARMONY (STATE-SAFE) */
+.q-card {
+  background: var(--v5-surface) !important;
+  border: 1px solid var(--v5-hairline) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+}
+.q-en {
+  color: var(--v5-ink) !important;
+  line-height: 1.60 !important;
+}
+.q-hi {
+  color: var(--v5-ink-body) !important;
+  line-height: 1.76 !important;
+}
+.opt-btn {
+  min-height: 48px !important;
+  border-radius: 14px !important;
+}
+.opt-btn:not(.correct):not(.wrong):not(.opt-correct):not(.opt-wrong):not(.opt-cbt-selected):not(.opt-eliminated) {
+  background: var(--v5-surface-2) !important;
+  border: 1.5px solid var(--v5-hairline) !important;
+  color: var(--v5-ink) !important;
+}
+.exp-box {
+  background: var(--v5-surface-2) !important;
+  border: 1px solid var(--v5-hairline) !important;
+  color: var(--v5-ink-body) !important;
+  line-height: 1.76 !important;
+  border-radius: 16px !important;
+}
+
+/* 6. iPAD & DESKTOP FULL-CANVAS PROPORTIONS (>= 768px — Portrait, Landscape & Split-Screen) */
+@media (min-width: 768px) {
+  .app-wrap {
+    max-width: min(96vw, 1120px) !important;
+    padding: 14px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)) !important;
+  }
+  #smj-learn-overlay .smj-learn-top {
+    padding: max(22px, calc(env(safe-area-inset-top, 0px) + 14px)) max(28px, env(safe-area-inset-right, 0px)) 14px max(28px, env(safe-area-inset-left, 0px)) !important;
+  }
+  #smj-learn-overlay #smj-learn-body.smj-learn-body {
+    max-width: min(92vw, 940px) !important;
+    padding: 22px 28px max(96px, calc(76px + env(safe-area-inset-bottom, 0px))) !important;
+  }
+  #smj-learn-overlay .smj-drill-title {
+    font-size: 1.72rem !important;
+    margin-bottom: 18px !important;
+  }
+  #smj-learn-overlay .smj-teach-body {
+    font-size: 1.20rem !important;
+    line-height: 1.80 !important;
+  }
+  #smj-learn-overlay .smj-svg-stage svg {
+    max-width: 760px !important;
+    max-height: clamp(200px, 35dvh, 300px) !important;
+  }
+  #smj-learn-overlay .smj-primary-cta,
+  #smj-learn-overlay .smj-teach-next,
+  #smj-learn-overlay .smj-next-btn {
+    font-size: 1.06rem !important;
+    padding: 15px 32px !important;
+  }
+  .q-card {
+    padding: 24px 28px !important;
+  }
+  .q-en {
+    font-size: 1.18rem !important;
+  }
+  .q-hi {
+    font-size: 1.08rem !important;
+  }
+}
+
+/* 7. MOBILE PHONE PRECISION (< 640px — Clean Edge-to-Edge Study Comfort) */
+@media (max-width: 639px) {
+  #smj-learn-overlay .smj-learn-prog-track {
+    gap: 2px !important;
+  }
+  #smj-learn-overlay #smj-learn-body.smj-learn-body {
+    padding: 14px 14px max(132px, calc(112px + env(safe-area-inset-bottom, 0px))) !important;
+  }
+  #smj-learn-overlay .smj-drill-title {
+    font-size: 1.24rem !important;
+    margin-bottom: 14px !important;
+  }
+  #smj-learn-overlay .smj-teach-body {
+    font-size: 1.02rem !important;
+    line-height: 1.74 !important;
+  }
+  #smj-learn-overlay .smj-primary-cta,
+  #smj-learn-overlay .smj-teach-next,
+  #smj-learn-overlay .smj-next-btn {
+    max-width: 100% !important;
+    padding: 14px 20px !important;
+    font-size: 0.98rem !important;
+  }
+}
+
+/* 8. ZERO HORIZONTAL OVERFLOW GUARANTEE */
+#smj-learn-overlay .smj-drill-title,
+#smj-learn-overlay .smj-teach-body,
+#smj-learn-overlay .smj-drill-prompt,
+#smj-learn-overlay .smj-formula-pill,
+#smj-learn-overlay .smj-analogy-pill,
+#smj-learn-overlay .smj-link-pill,
+#smj-learn-overlay .smj-insight-box {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+</style>
+
 </body>
 </html>
