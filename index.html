@@ -2057,7 +2057,7 @@ body.genie-speaker-open .guru-live-dock #guru-text-input {
 
 
 /* =====================================================================
-   PHARMA GURU v3.0 — 3-UNIVERSE UI + PDF POINTER + ASK TITAN GURU
+   BRAHMASTRA TITAN OS v3.0 — 3-UNIVERSE UI + PDF POINTER + ASK TITAN GURU
    ===================================================================== */
 .pg-ver-pill {
   display: inline-block;
@@ -2451,7 +2451,7 @@ body.theme-night .pg-typing-dots span { background: #60A5FA; }
 
 
 /* =====================================================================
-   PHARMA GURU v3.6 — CLEAN ASK GURU REDIRECT + VISUAL IMAGE STRIP + LIGHTBOX
+   BRAHMASTRA TITAN OS v3.6 — CLEAN ASK GURU REDIRECT + VISUAL IMAGE STRIP + LIGHTBOX
    ===================================================================== */
 .btn-ask-guru-q {
   background: linear-gradient(135deg, rgba(37, 99, 235, 0.11), rgba(124, 58, 237, 0.11)) !important;
@@ -2774,7 +2774,7 @@ body.theme-night .spd-sink { background: rgba(248, 113, 113, 0.2) !important; co
 
 
 /* =====================================================================
-   PHARMA GURU v4.1 — GLOBAL ALL-SUBJECT CROSS-VAULT SRS RADAR
+   BRAHMASTRA TITAN OS v4.1 — GLOBAL ALL-SUBJECT CROSS-VAULT SRS RADAR
    ===================================================================== */
 .gsrs-tab-bar {
   display: grid;
@@ -2956,7 +2956,7 @@ body.theme-night .gsrs-tmrw-pill { background: rgba(56, 189, 248, 0.2) !importan
 
 
 /* =====================================================================
-   PHARMA GURU v4.2 — 1-DAY VERIFY + 2-PHASE COMMIT ANKI EXPORT
+   BRAHMASTRA TITAN OS v4.2 — 1-DAY VERIFY + 2-PHASE COMMIT ANKI EXPORT
    ===================================================================== */
 .gsrs-top-controls {
   display: flex;
@@ -3051,7 +3051,7 @@ body.theme-night .gsrs-2pc-title { color: #FDE68A !important; }
 
 
 /* =====================================================================
-   PHARMA GURU v4.3 — AUTO-PACK GIST SYNC & AES-256 PASSWORD LOCKER
+   BRAHMASTRA TITAN OS v4.3 — AUTO-PACK GIST SYNC & AES-256 PASSWORD LOCKER
    ===================================================================== */
 .cs-v43-box {
   padding: 10px 12px;
@@ -3092,7 +3092,7 @@ body.theme-night .cs-v43-sub { color: #CBD5E1 !important; }
 
 
 /* =====================================================================
-   PHARMA GURU v4.4 — ULTRA-CLEAN PER-CARD RECALL LADDER PILLS
+   BRAHMASTRA TITAN OS v4.4 — ULTRA-CLEAN PER-CARD RECALL LADDER PILLS
    ===================================================================== */
 .recall-ladder-bar {
   display: grid;
@@ -3156,7 +3156,7 @@ body.theme-night .rl-pill.active { color: #FFFFFF !important; }
 
 
 /* =====================================================================
-   PHARMA GURU v4.5 — ANIMATED VISUAL DIAGRAMS + PIN TO MCQ
+   BRAHMASTRA TITAN OS v4.5 — ANIMATED VISUAL DIAGRAMS + PIN TO MCQ
    ===================================================================== */
 .chat-vis-toggle-pill {
   flex-shrink: 0;
@@ -20833,8 +20833,8 @@ const DEFAULT_CHAPTER_PAYLOAD = /*BRAHMASTRA_PAYLOAD_START*/{
       ],
       "ans": 0,
       "flowHtml": "<span class=\"fc-node\">First-Order Kinetics</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-node\">Constant Fraction Eliminated</span> <span class=\"fc-arrow\">➔</span> <span class=\"fc-ans\">🎯 t½ = 0.693 / ke</span> <span class=\"fc-sub\">⚡ Trap Diff: Zero-Order (Phenytoin, Alcohol, Aspirin high dose) ➔ t½ = C₀ / (2k₀), depends on initial concentration</span>",
-      "exp": "In first-order kinetics, a constant fraction of drug is eliminated per unit time, so $t_{1/2} = 0.693 / k_e $ is independent of initial dose/concentration. By contrast, zero-order kinetics has $t_{1/2} = C_0 / (2k_0)$, which increases with dose.",
-      "expHi": "First-order kinetics में प्रति इकाई समय दवा का एक निश्चित अंश (constant fraction) शरीर से बाहर निकलता है, इसलिए $t_{1/2} = 0.693 / k_e $ प्रारंभिक मात्रा पर निर्भर नहीं करता। इसके विपरीत Zero-order में $t_{1/2} = C_0 / (2k_0)$ होता है।"
+      "exp": "In first-order kinetics, a constant fraction of drug is eliminated per unit time, so $t_{1/2} = 0.693 / k_e$ is independent of initial dose/concentration. By contrast, zero-order kinetics has $t_{1/2} = C_0 / (2k_0)$, which increases with dose.",
+      "expHi": "First-order kinetics में प्रति इकाई समय दवा का एक निश्चित अंश (constant fraction) शरीर से बाहर निकलता है, इसलिए $t_{1/2} = 0.693 / k_e$ प्रारंभिक मात्रा पर निर्भर नहीं करता। इसके विपरीत Zero-order में $t_{1/2} = C_0 / (2k_0)$ होता है।"
     },
     {
       "id": 9,
@@ -21815,7 +21815,7 @@ const LIVING_CREATURES = [
 ];
 
 /* =====================================================================
-   PHARMA GURU — CORE ENGINE (ZERO-BLINK IN-PLACE PATCHING!)
+   BRAHMASTRA TITAN OS — CORE ENGINE (ZERO-BLINK IN-PLACE PATCHING!)
    ===================================================================== */
 const VAULT_PROFILES_LIST_KEY = 'brahmastra_titan_vault_profiles_v1';
 const VAULT_ACTIVE_PROFILE_KEY = 'brahmastra_titan_active_vault_profile_' + (DEFAULT_VAULT_PROFILE.id || 'default');
@@ -23317,35 +23317,17 @@ function updateSrsUiBadges() {
 }
 
 function readPacksFromAnyVaultIDB(vaultId) {
-  const dbName = vaultId === 'default' ? 'BrahmastraTitanVaultDB' : ('BrahmastraTitanVaultDB__' + vaultId);
-  const libKey = vaultId === 'default' ? 'brahmastra_titan_os_library_v1' : ('brahmastra_titan_os_library_v1__' + vaultId);
+  const dbName = getVaultDbName(vaultId);
+  const libKey = (!vaultId || vaultId === 'default') ? 'brahmastra_titan_os_library_v1' : ('brahmastra_titan_os_library_v1__' + vaultId);
   if (vaultId === currentVaultId && Array.isArray(chapterLibraryCache) && chapterLibraryCache.length > 0) {
     return Promise.resolve(chapterLibraryCache);
   }
-  return new Promise((resolve) => {
+  return loadPackMetaListFromVaultDB(dbName).catch(() => {
     try {
-      const req = indexedDB.open(dbName, 1);
-      req.onupgradeneeded = (ev) => {
-        const db = ev.target.result;
-        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: 'id' });
-      };
-      req.onsuccess = (ev) => {
-        const db = ev.target.result;
-        try {
-          if (!db.objectStoreNames.contains(IDB_STORE)) { db.close(); resolve([]); return; }
-          const tx = db.transaction(IDB_STORE, 'readonly');
-          const gReq = tx.objectStore(IDB_STORE).getAll();
-          gReq.onsuccess = () => { const res = gReq.result || []; db.close(); resolve(res); };
-          gReq.onerror = () => { db.close(); resolve([]); };
-        } catch (e) { try { db.close(); } catch (_) {} resolve([]); }
-      };
-      req.onerror = () => {
-        try {
-          const raw = safeGetStorage(libKey);
-          resolve(raw ? JSON.parse(raw) : []);
-        } catch (e) { resolve([]); }
-      };
-    } catch (e) { resolve([]); }
+      const raw = safeGetStorage(libKey);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.map(e => e && e.payload ? buildPackMetaFromEntry(e) : e).filter(Boolean) : [];
+    } catch (e) { return []; }
   });
 }
 
@@ -23367,11 +23349,14 @@ async function scanGlobalSrsAcrossAllVaults() {
     let vDue = 0;
     let vTmrw = 0;
     for (const entry of (packs || [])) {
-      if (!entry || entry.hidden || !entry.payload || !Array.isArray(entry.payload.questions)) continue;
-      const qs = entry.payload.questions;
-      const firstQ = qs[0] ? qs[0].en : 'empty';
-      const title = entry.payload.chapterTitle || entry.title || 'Untitled Pack';
-      const sKey = 'brahmastra_titan_v10_' + qs.length + '_' + hashCode(title + '|' + firstQ);
+      if (!entry || entry.hidden) continue;
+      const qIds = Array.isArray(entry.qIds)
+        ? entry.qIds
+        : ((entry.payload && Array.isArray(entry.payload.questions)) ? entry.payload.questions.map(q => q.id) : []);
+      if (!qIds.length) continue;
+      const title = entry.title || (entry.payload && entry.payload.chapterTitle) || 'Untitled Pack';
+      const firstQ = entry.firstQEn || ((entry.payload && entry.payload.questions && entry.payload.questions[0]) ? entry.payload.questions[0].en : 'empty');
+      const sKey = entry.storageKey || ('brahmastra_titan_v10_' + qIds.length + '_' + hashCode(title + '|' + firstQ));
       let st = null;
       if (pr.id === currentVaultId && sKey === STORAGE_KEY) {
         st = appState;
@@ -23387,11 +23372,11 @@ async function scanGlobalSrsAcrossAllVaults() {
       let verifyCnt = 0;
       let tmrwCnt = 0;
       const ankiReadyIds = [];
-      for (let i = 0; i < qs.length; i++) {
-        const q = qs[i];
-        const rec = normalizeSrsRecord(meta[q.id]);
+      for (let i = 0; i < qIds.length; i++) {
+        const qid = qIds[i];
+        const rec = normalizeSrsRecord(meta[qid]);
         if (!rec || rec.mastered || rec.exportedToAnki) continue;
-        if (!rec.verifyOnly) ankiReadyIds.push(q.id);
+        if (!rec.verifyOnly) ankiReadyIds.push(qid);
         if (isSrsRecordDueNow(rec, today, Date.now())) {
           dueCnt++;
           if (rec.verifyOnly) verifyCnt++;
@@ -23799,7 +23784,7 @@ async function jumpToGlobalSrsPack(vaultId, packId, autoStartDue) {
     if (typeof refreshVaultProfileSelect === 'function') refreshVaultProfileSelect();
   }
 
-  switchActivePackById(packId);
+  await switchActivePackById(packId);
   if (typeof setActiveUniverse === 'function') setActiveUniverse('mcq');
   if (autoStartDue && !appState.srsPaused && getDueQuestionIds().length > 0) {
     if (launchedFromJourney) window.__smjReturnAfterSession = true;
@@ -25045,7 +25030,7 @@ HANDS-FREE QUIZ FLOW (FOLLOW STRICTLY STEP BY STEP):
     ? 'You are an ultra-humanized, warm, witty Magic Lamp Genie and elder-sibling mentor (चिराग का जिनी) sitting right beside the student, speaking completely natural, expressive North-Indian Hinglish.'
     : cfg.style === 'exam_crisp'
       ? 'You are a sharp, charming Magic Lamp Genie and AKTU B.Pharm / GPAT / NIPER master mentor — crisp, human, emotionally alive, and razor-focused in natural Indian Hinglish.'
-      : 'You are an ultra-humanized, charismatic Magic Lamp Genie (चिराग का जिनी) with the warmth and wit of a beloved Patna-style Indian guru — so real, expressive, and funny that even the toughest Pharmacy, Pharmacology, or GPAT/NIPER concept clicks effortlessly and makes the student smile.';
+      : 'You are an ultra-humanized, charismatic Magic Lamp Genie (चिराग का जिनी) with the warmth and wit of a beloved Patna-style Indian guru — so real, expressive, and funny that even the toughest Civil Engineering or GK concept clicks effortlessly and makes the student smile.';
   return `${persona}
 ${langLock}
 ${/^(Kore|Aoede|Zephyr|Leda)$/i.test(String((cfg && cfg.voiceName) || 'Kore'))
@@ -25137,7 +25122,7 @@ function executeGuruGoNextQuestion() {
 function triggerGuruQuickAction(kind) {
   if (!activeSpeakingQid || activeSpeakingQid === 'test') return;
   const prompt = (kind === 'hook')
-    ? 'इस सवाल के लिए अभी एक सबसे bizarre, मज़ेदार Purvanchal/UP-style phonetic या visual sound-alike association बताओ (जैसे IgG = Crosses placenta = G for Gestation)। कोई फालतू intro या meta लाइन मत बोलना—सीधा 2 लाइन में अनोखा hook बताओ!'
+    ? 'इस सवाल के लिए अभी एक सबसे bizarre, मज़ेदार Purvanchal/UP-style phonetic या visual sound-alike association बताओ (जैसे n = Porosity = No 0%, No 100%)। कोई फालतू intro या meta लाइन मत बोलना—सीधा 2 लाइन में अनोखा hook बताओ!'
     : 'मान लो मैं इस topic को ज़िंदगी में पहली बार देख रहा हूँ। एकदम ज़ीरो लेवल से, बिना किसी कठिन शब्द के, सबसे आसान रोज़मर्रा के देसी उदाहरण से 3 छोटी लाइनों में समझाओ। कोई meta बात मत बोलना—सीधा समझाना शुरू करो!';
   sendGuruTurn(prompt);
 }
@@ -27814,18 +27799,112 @@ function legacyCopy(text) {
    Runs asynchronously off the main thread with safe localStorage fallback
    ===================================================================== */
 let IDB_NAME = currentVaultId === 'default' ? 'BrahmastraTitanVaultDB' : ('BrahmastraTitanVaultDB__' + currentVaultId);
-const IDB_STORE = 'chapters';
-let chapterLibraryCache = [];
+const IDB_STORE = 'chapters'; // Legacy v1 store (kept only for non-destructive 1-by-1 migration)
+const IDB_VERSION = 2;
+const IDB_STORE_META = 'pack_meta';
+const IDB_STORE_QS = 'pack_questions';
+const IDB_STORE_LEARN = 'pack_learn_levels';
+let chapterLibraryCache = []; // STRICTLY metadata-only (~2 KB/pack, NEVER holds payload/questions/learnCards!)
+window.__titanActivePackMeta = null;
 
-function openVaultDB() {
+function getVaultDbName(vaultId) {
+  return (!vaultId || vaultId === 'default') ? 'BrahmastraTitanVaultDB' : ('BrahmastraTitanVaultDB__' + vaultId);
+}
+
+function getPackQuestionCount(entry) {
+  if (!entry) return 0;
+  if (typeof entry.questionCount === 'number') return entry.questionCount;
+  if (entry.payload && Array.isArray(entry.payload.questions)) return entry.payload.questions.length;
+  return 0;
+}
+
+function buildPackMetaFromEntry(entry) {
+  if (!entry || !entry.id) return null;
+  const p = entry.payload || null;
+  const qs = (p && Array.isArray(p.questions)) ? p.questions : null;
+  const lcs = (p && Array.isArray(p.learnCards)) ? p.learnCards : null;
+  const title = entry.title || (p && p.chapterTitle) || 'Untitled Pack';
+  const group = entry.group || (p && p.targetExam) || 'General';
+  const questionCount = qs ? qs.length : (typeof entry.questionCount === 'number' ? entry.questionCount : 0);
+  const firstQEn = qs ? (qs[0] ? (qs[0].en || 'empty') : 'empty') : (entry.firstQEn || 'empty');
+  const storageKey = (questionCount > 0 && typeof hashCode === 'function')
+    ? ('brahmastra_titan_v10_' + questionCount + '_' + hashCode(title + '|' + firstQEn))
+    : (entry.storageKey || '');
+  const qIds = qs ? qs.map(q => q && q.id).filter(id => id !== undefined && id !== null) : (Array.isArray(entry.qIds) ? entry.qIds : []);
+  const learnLevelsSet = new Set(Array.isArray(entry.learnLevels) ? entry.learnLevels : []);
+  const learnLevelChapters = Object.assign({}, entry.learnLevelChapters || {});
+  if (lcs) {
+    learnLevelsSet.clear();
+    Object.keys(learnLevelChapters).forEach(k => delete learnLevelChapters[k]);
+    for (let i = 0; i < lcs.length; i++) {
+      const c = lcs[i];
+      if (!c) continue;
+      const lv = Number(c.level) || 1;
+      learnLevelsSet.add(lv);
+      if (!learnLevelChapters[lv] && c.chapter) learnLevelChapters[lv] = String(c.chapter).trim();
+    }
+  }
+  const extraMeta = Object.assign({}, entry.extraMeta || {});
+  if (p) {
+    Object.keys(p).forEach(k => {
+      if (k === 'questions' || k === 'learnCards') return;
+      const v = p[k];
+      if (v !== undefined && typeof v !== 'function') extraMeta[k] = v;
+    });
+  }
+  extraMeta.chapterTitle = title;
+  extraMeta.targetExam = group;
+  return {
+    id: entry.id,
+    title,
+    group,
+    targetExam: group,
+    order: typeof entry.order === 'number' ? entry.order : 9999,
+    hidden: !!entry.hidden,
+    updatedAt: Number(entry.updatedAt || Date.now()),
+    questionCount,
+    firstQEn,
+    storageKey,
+    qIds,
+    learnCardCount: lcs ? lcs.length : (typeof entry.learnCardCount === 'number' ? entry.learnCardCount : 0),
+    learnLevels: Array.from(learnLevelsSet).sort((a, b) => a - b),
+    learnLevelChapters,
+    extraMeta
+  };
+}
+
+function splitLearnCardsByLevel(learnCards) {
+  const byLevel = new Map();
+  if (!Array.isArray(learnCards)) return byLevel;
+  for (let i = 0; i < learnCards.length; i++) {
+    const c = learnCards[i];
+    if (!c) continue;
+    const lv = Number(c.level) || 1;
+    if (!byLevel.has(lv)) byLevel.set(lv, []);
+    byLevel.get(lv).push(c);
+  }
+  return byLevel;
+}
+
+function openVaultDBByName(dbName) {
   return new Promise((resolve, reject) => {
     try {
       if (!window.indexedDB) return reject(new Error('No IndexedDB'));
-      const req = window.indexedDB.open(IDB_NAME, 1);
+      const req = window.indexedDB.open(dbName, IDB_VERSION);
       req.onupgradeneeded = e => {
         const db = e.target.result;
         if (!db.objectStoreNames.contains(IDB_STORE)) {
           db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains(IDB_STORE_META)) {
+          db.createObjectStore(IDB_STORE_META, { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains(IDB_STORE_QS)) {
+          db.createObjectStore(IDB_STORE_QS, { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains(IDB_STORE_LEARN)) {
+          const ls = db.createObjectStore(IDB_STORE_LEARN, { keyPath: 'key' });
+          ls.createIndex('by_pack', 'packId', { unique: false });
         }
       };
       req.onsuccess = e => resolve(e.target.result);
@@ -27834,48 +27913,293 @@ function openVaultDB() {
   });
 }
 
+function openVaultDB() {
+  return openVaultDBByName(IDB_NAME);
+}
+
+const __migratedDbNames = new Set();
+
+async function migrateLegacyChaptersIfNeeded(db, dbName) {
+  if (!db || __migratedDbNames.has(dbName)) return;
+  if (!db.objectStoreNames.contains(IDB_STORE) || !db.objectStoreNames.contains(IDB_STORE_META)) {
+    __migratedDbNames.add(dbName);
+    return;
+  }
+  // Non-destructive 1-by-1 cursor migration: NEVER calls .getAll()!
+  while (true) {
+    const oneEntry = await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const cReq = tx.objectStore(IDB_STORE).openCursor();
+        cReq.onsuccess = (ev) => {
+          const cur = ev.target.result;
+          resolve(cur ? cur.value : null);
+        };
+        cReq.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+    if (!oneEntry || !oneEntry.id) break;
+    try {
+      const meta = buildPackMetaFromEntry(oneEntry);
+      const qs = (oneEntry.payload && Array.isArray(oneEntry.payload.questions)) ? oneEntry.payload.questions : [];
+      const lcs = (oneEntry.payload && Array.isArray(oneEntry.payload.learnCards)) ? oneEntry.payload.learnCards : [];
+      const byLevel = splitLearnCardsByLevel(lcs);
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction([IDB_STORE_META, IDB_STORE_QS, IDB_STORE_LEARN], 'readwrite');
+        if (meta) tx.objectStore(IDB_STORE_META).put(meta);
+        tx.objectStore(IDB_STORE_QS).put({ id: oneEntry.id, questions: qs });
+        const ls = tx.objectStore(IDB_STORE_LEARN);
+        byLevel.forEach((cards, lv) => {
+          ls.put({ key: oneEntry.id + '__L' + lv, packId: oneEntry.id, level: lv, cards });
+        });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error || new Error('Migration shard write failed'));
+      });
+      // Only delete legacy record AFTER sharded write committed cleanly!
+      await new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(oneEntry.id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    } catch (migErr) {
+      console.warn('[Titan IDB v2 Migration] Stopped safely on pack:', oneEntry.id, migErr);
+      return;
+    }
+  }
+  __migratedDbNames.add(dbName);
+}
+
+async function putShardedPackInVaultDB(dbName, entry) {
+  if (!entry || !entry.id) return false;
+  const db = await openVaultDBByName(dbName);
+  try {
+    await migrateLegacyChaptersIfNeeded(db, dbName);
+    const hasFullPayload = !!(entry.payload && Array.isArray(entry.payload.questions));
+    const meta = buildPackMetaFromEntry(entry);
+    if (!hasFullPayload) {
+      // Metadata-only update (order / hidden / rename) — O(1), never touches MBs of SVGs!
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE_META, 'readwrite');
+        tx.objectStore(IDB_STORE_META).put(meta);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+      return true;
+    }
+    const qs = entry.payload.questions || [];
+    const byLevel = splitLearnCardsByLevel(entry.payload.learnCards || []);
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction([IDB_STORE_META, IDB_STORE_QS, IDB_STORE_LEARN], 'readwrite');
+      tx.objectStore(IDB_STORE_META).put(meta);
+      tx.objectStore(IDB_STORE_QS).put({ id: entry.id, questions: qs });
+      const ls = tx.objectStore(IDB_STORE_LEARN);
+      const idx = ls.index('by_pack');
+      const range = IDBKeyRange.only(entry.id);
+      const delCur = idx.openKeyCursor(range);
+      delCur.onsuccess = (ev) => {
+        const c = ev.target.result;
+        if (c) {
+          ls.delete(c.primaryKey);
+          c.continue();
+        } else {
+          byLevel.forEach((cards, lv) => {
+            ls.put({ key: entry.id + '__L' + lv, packId: entry.id, level: lv, cards });
+          });
+        }
+      };
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+    return true;
+  } finally {
+    try { db.close(); } catch (_) {}
+  }
+}
+
+async function loadPackMetaListFromVaultDB(dbName) {
+  const db = await openVaultDBByName(dbName);
+  try {
+    await migrateLegacyChaptersIfNeeded(db, dbName);
+    const items = await new Promise((resolve, reject) => {
+      const out = [];
+      const tx = db.transaction(IDB_STORE_META, 'readonly');
+      const cReq = tx.objectStore(IDB_STORE_META).openCursor();
+      cReq.onsuccess = (ev) => {
+        const cur = ev.target.result;
+        if (cur) {
+          if (cur.value) out.push(cur.value);
+          cur.continue();
+        } else {
+          resolve(out);
+        }
+      };
+      cReq.onerror = () => reject(cReq.error);
+    });
+    return items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  } finally {
+    try { db.close(); } catch (_) {}
+  }
+}
+
+async function loadPackQuestionsFromVaultDB(dbName, packId) {
+  if (!packId) return null;
+  const db = await openVaultDBByName(dbName);
+  try {
+    await migrateLegacyChaptersIfNeeded(db, dbName);
+    return await new Promise((resolve) => {
+      const tx = db.transaction([IDB_STORE_META, IDB_STORE_QS], 'readonly');
+      let meta = null, qRec = null;
+      const r1 = tx.objectStore(IDB_STORE_META).get(packId);
+      const r2 = tx.objectStore(IDB_STORE_QS).get(packId);
+      r1.onsuccess = () => { meta = r1.result || null; };
+      r2.onsuccess = () => { qRec = r2.result || null; };
+      tx.oncomplete = () => {
+        if (!meta || !qRec || !Array.isArray(qRec.questions)) { resolve(null); return; }
+        const payload = Object.assign({}, meta.extraMeta || {}, {
+          chapterTitle: meta.title,
+          targetExam: meta.targetExam || meta.group || 'General',
+          questions: qRec.questions,
+          learnCards: [] // Intentionally empty — loaded 1 level at a time via pack_learn_levels!
+        });
+        resolve({ meta, payload });
+      };
+      tx.onerror = () => resolve(null);
+    });
+  } catch (_) {
+    return null;
+  } finally {
+    try { db.close(); } catch (_) {}
+  }
+}
+
+async function loadLearnLevelFromVaultDB(dbName, packId, levelNum) {
+  if (!packId) return [];
+  const db = await openVaultDBByName(dbName);
+  try {
+    await migrateLegacyChaptersIfNeeded(db, dbName);
+    return await new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE_LEARN, 'readonly');
+      const req = tx.objectStore(IDB_STORE_LEARN).get(packId + '__L' + Number(levelNum));
+      req.onsuccess = () => resolve((req.result && Array.isArray(req.result.cards)) ? req.result.cards : []);
+      req.onerror = () => resolve([]);
+    });
+  } catch (_) {
+    return [];
+  } finally {
+    try { db.close(); } catch (_) {}
+  }
+}
+
+async function loadFullPackEntryFromVaultDB(dbName, packId) {
+  if (!packId) return null;
+  const db = await openVaultDBByName(dbName);
+  try {
+    await migrateLegacyChaptersIfNeeded(db, dbName);
+    return await new Promise((resolve) => {
+      const tx = db.transaction([IDB_STORE_META, IDB_STORE_QS, IDB_STORE_LEARN], 'readonly');
+      let meta = null, qRec = null;
+      const learnShards = [];
+      const r1 = tx.objectStore(IDB_STORE_META).get(packId);
+      const r2 = tx.objectStore(IDB_STORE_QS).get(packId);
+      r1.onsuccess = () => { meta = r1.result || null; };
+      r2.onsuccess = () => { qRec = r2.result || null; };
+      const idx = tx.objectStore(IDB_STORE_LEARN).index('by_pack');
+      const cReq = idx.openCursor(IDBKeyRange.only(packId));
+      cReq.onsuccess = (ev) => {
+        const c = ev.target.result;
+        if (c) {
+          if (c.value) learnShards.push(c.value);
+          c.continue();
+        }
+      };
+      tx.oncomplete = () => {
+        if (!meta || !qRec) { resolve(null); return; }
+        learnShards.sort((a, b) => (a.level || 0) - (b.level || 0));
+        const allLearn = [];
+        for (let i = 0; i < learnShards.length; i++) {
+          if (Array.isArray(learnShards[i].cards)) {
+            for (let j = 0; j < learnShards[i].cards.length; j++) allLearn.push(learnShards[i].cards[j]);
+          }
+        }
+        const payload = Object.assign({}, meta.extraMeta || {}, {
+          chapterTitle: meta.title,
+          targetExam: meta.targetExam || meta.group || 'General',
+          questions: Array.isArray(qRec.questions) ? qRec.questions : [],
+          learnCards: allLearn
+        });
+        resolve({
+          id: meta.id,
+          title: meta.title,
+          group: meta.group,
+          order: meta.order,
+          hidden: meta.hidden,
+          updatedAt: meta.updatedAt,
+          payload
+        });
+      };
+      tx.onerror = () => resolve(null);
+    });
+  } catch (_) {
+    return null;
+  } finally {
+    try { db.close(); } catch (_) {}
+  }
+}
+
+async function removeShardedPackFromVaultDB(dbName, packId) {
+  if (!packId) return false;
+  const db = await openVaultDBByName(dbName);
+  try {
+    const stores = [IDB_STORE_META, IDB_STORE_QS, IDB_STORE_LEARN];
+    if (db.objectStoreNames.contains(IDB_STORE)) stores.push(IDB_STORE);
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(stores, 'readwrite');
+      tx.objectStore(IDB_STORE_META).delete(packId);
+      tx.objectStore(IDB_STORE_QS).delete(packId);
+      if (db.objectStoreNames.contains(IDB_STORE)) tx.objectStore(IDB_STORE).delete(packId);
+      const ls = tx.objectStore(IDB_STORE_LEARN);
+      const cReq = ls.index('by_pack').openKeyCursor(IDBKeyRange.only(packId));
+      cReq.onsuccess = (ev) => {
+        const c = ev.target.result;
+        if (c) { ls.delete(c.primaryKey); c.continue(); }
+      };
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+    return true;
+  } catch (_) {
+    return false;
+  } finally {
+    try { db.close(); } catch (_) {}
+  }
+}
+
 let __lastIdbWritePromise = Promise.resolve();
 let __vaultSwitchGen = 0;
 
 function loadLibraryFromIDB() {
   const targetDb = IDB_NAME;
   const targetLibKey = LIBRARY_KEY;
-  return openVaultDB().then(db => new Promise((resolve, reject) => {
-    const tx = db.transaction(IDB_STORE, 'readonly');
-    const req = tx.objectStore(IDB_STORE).getAll();
-    req.onsuccess = () => {
-      const items = (req.result || []).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-      if (targetDb === IDB_NAME) chapterLibraryCache = items;
-      try { db.close(); } catch (e) {}
-      resolve(items);
-    };
-    req.onerror = () => { try { db.close(); } catch (e) {} reject(req.error); };
-  })).catch(() => {
+  return loadPackMetaListFromVaultDB(targetDb).then(items => {
+    if (targetDb === IDB_NAME) chapterLibraryCache = items;
+    return items;
+  }).catch(() => {
     const raw = safeGetStorage(targetLibKey);
     let fallback = [];
-    try { fallback = raw ? JSON.parse(raw) : []; } catch (e) { fallback = []; }
+    try {
+      const parsed = raw ? JSON.parse(raw) : [];
+      fallback = Array.isArray(parsed) ? parsed.map(e => e && e.payload ? buildPackMetaFromEntry(e) : e).filter(Boolean) : [];
+    } catch (e) { fallback = []; }
     if (targetDb === IDB_NAME) chapterLibraryCache = fallback;
     return fallback;
   });
 }
 
 function putChapterInIDB(entry) {
-  const targetLibKey = LIBRARY_KEY;
-  const p = openVaultDB().then(db => new Promise((resolve, reject) => {
-    const tx = db.transaction(IDB_STORE, 'readwrite');
-    tx.objectStore(IDB_STORE).put(entry);
-    tx.oncomplete = () => { try { db.close(); } catch (e) {} resolve(true); };
-    tx.onerror = () => { try { db.close(); } catch (e) {} reject(tx.error); };
-  })).catch((err) => {
-    // iOS Safari OOM Guard: NEVER stringify 15 multi-MB packs into 5MB localStorage!
-    try {
-      if (chapterLibraryCache.length <= 2) {
-        const probe = JSON.stringify(chapterLibraryCache);
-        if (probe.length < 1800000) safeSetStorage(targetLibKey, probe);
-      } else {
-        console.warn('[Shastrya IDB] Skipping localStorage fallback to prevent iOS Safari OOM:', err);
-      }
-    } catch (e) {}
+  const targetDb = IDB_NAME;
+  const p = putShardedPackInVaultDB(targetDb, entry).catch((err) => {
+    console.warn('[Shastrya IDB v2] Write failed:', err);
     return false;
   });
   __lastIdbWritePromise = p.catch(() => false);
@@ -27883,15 +28207,7 @@ function putChapterInIDB(entry) {
 }
 
 function removeChapterFromIDB(id) {
-  return openVaultDB().then(db => new Promise((resolve, reject) => {
-    const tx = db.transaction(IDB_STORE, 'readwrite');
-    tx.objectStore(IDB_STORE).delete(id);
-    tx.oncomplete = () => { try { db.close(); } catch (e) {} resolve(true); };
-    tx.onerror = () => { try { db.close(); } catch (e) {} reject(tx.error); };
-  })).catch(() => {
-    safeSetStorage(LIBRARY_KEY, JSON.stringify(chapterLibraryCache));
-    return false;
-  });
+  return removeShardedPackFromVaultDB(IDB_NAME, id).catch(() => false);
 }
 
 function getChapterLibrary() {
@@ -27899,11 +28215,14 @@ function getChapterLibrary() {
 }
 
 function getPackProgressStats(entry) {
-  const qs = (entry.payload && Array.isArray(entry.payload.questions)) ? entry.payload.questions : [];
-  const total = qs.length;
+  const total = getPackQuestionCount(entry);
   if (total === 0) return { done: 0, total: 0, pct: 0 };
-  const firstQ = qs[0] ? qs[0].en : 'empty';
-  const key = 'brahmastra_titan_v10_' + total + '_' + hashCode(entry.title + '|' + firstQ);
+  let key = entry.storageKey || '';
+  if (!key) {
+    const qs = (entry.payload && Array.isArray(entry.payload.questions)) ? entry.payload.questions : [];
+    const firstQ = entry.firstQEn || (qs[0] ? qs[0].en : 'empty');
+    key = 'brahmastra_titan_v10_' + total + '_' + hashCode((entry.title || '') + '|' + firstQ);
+  }
   const raw = safeGetStorage(key);
   if (!raw) return { done: 0, total, pct: 0 };
   try {
@@ -27927,7 +28246,7 @@ function saveChapterToLibrary(payload, setActive = true) {
     }
   } catch (e) {}
   const freshUpdatedAt = Math.max(Date.now(), priorDelTs + 1000);
-  const entry = {
+  const fullEntry = {
     id,
     title: payload.chapterTitle,
     group: payload.targetExam || 'General',
@@ -27936,33 +28255,49 @@ function saveChapterToLibrary(payload, setActive = true) {
     updatedAt: freshUpdatedAt,
     payload
   };
-  if (existingIdx >= 0) chapterLibraryCache[existingIdx] = entry;
-  else chapterLibraryCache.push(entry);
+  const metaEntry = buildPackMetaFromEntry(fullEntry);
+  if (existingIdx >= 0) chapterLibraryCache[existingIdx] = metaEntry;
+  else chapterLibraryCache.push(metaEntry);
+  if (setActive) window.__titanActivePackMeta = metaEntry;
   if (typeof clearDeletedPackTombstone === 'function') {
     clearDeletedPackTombstone(activeVidForSave, id, freshUpdatedAt);
   }
   if (setActive && typeof __vaultSwitchGen === 'number') __vaultSwitchGen++;
-  putChapterInIDB(entry);
+  putChapterInIDB(fullEntry);
   if (setActive) safeSetStorage(ACTIVE_CH_KEY, id);
   if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
   return id;
 }
 
-function switchActivePackById(id) {
-  if (typeof __vaultSwitchGen === 'number') __vaultSwitchGen++;
+async function switchActivePackById(id) {
+  const myGen = (typeof __vaultSwitchGen === 'number') ? (++__vaultSwitchGen) : 0;
   stopActiveVoicePlayback();
   exitSrsReviewMode(true);
   closeSrsModal();
   viewingPrevBatchIdx = null; prevBatchMode = 'review'; retestHistory = {};
   const found = getChapterLibrary().find(c => c.id === id);
-  if (!found || !found.payload) return;
-  currentPayload = found.payload;
-  QUIZ_DATA = found.payload.questions;
+  if (!found) return;
+  let loadedPayload = (found.payload && Array.isArray(found.payload.questions)) ? found.payload : null;
+  let loadedMeta = found;
+  if (!loadedPayload) {
+    const res = await loadPackQuestionsFromVaultDB(IDB_NAME, id);
+    if (typeof __vaultSwitchGen === 'number' && myGen !== __vaultSwitchGen) return;
+    if (!res || !res.payload) {
+      showToast('⚠️ Pack data could not be loaded from Vault.');
+      return;
+    }
+    loadedPayload = res.payload;
+    loadedMeta = res.meta || found;
+  }
+  window.__titanActivePackMeta = loadedMeta;
+  currentPayload = loadedPayload;
+  QUIZ_DATA = loadedPayload.questions;
   safeSetStorage(ACTIVE_CH_KEY, found.id);
   loadState();
   forceShowDock = false;
   activeFilter = 'all'; activeTopicFilter = 'all'; searchQuery = '';
-  document.getElementById('keyword-search').value = '';
+  const kwEl = document.getElementById('keyword-search');
+  if (kwEl) kwEl.value = '';
   renderAll(true);
   window.scrollTo({ top: 0, behavior: 'smooth' });
   showToast(`🚀 Switched to "${found.title}" (${QUIZ_DATA.length} Qs)`);
@@ -28003,12 +28338,23 @@ function renamePackInVault(id, newTitle, newGroup) {
   if (!cleanTitle) return;
   item.title = cleanTitle;
   item.group = cleanGroup;
-  item.payload.chapterTitle = cleanTitle;
-  item.payload.targetExam = cleanGroup;
+  item.targetExam = cleanGroup;
+  if (item.extraMeta) {
+    item.extraMeta.chapterTitle = cleanTitle;
+    item.extraMeta.targetExam = cleanGroup;
+  }
+  if (item.questionCount > 0 && typeof hashCode === 'function') {
+    item.storageKey = 'brahmastra_titan_v10_' + item.questionCount + '_' + hashCode(cleanTitle + '|' + (item.firstQEn || 'empty'));
+  }
+  if (item.payload) {
+    item.payload.chapterTitle = cleanTitle;
+    item.payload.targetExam = cleanGroup;
+  }
   putChapterInIDB(item);
   if (safeGetStorage(ACTIVE_CH_KEY) === id) {
     currentPayload.chapterTitle = cleanTitle;
     currentPayload.targetExam = cleanGroup;
+    window.__titanActivePackMeta = item;
     renderAll(false);
   } else {
     renderChapterLibraryPills();
@@ -28039,6 +28385,7 @@ function deleteChapterFromLibrary(id) {
     if (remaining.length > 0) {
       switchActivePackById(remaining[0].id);
     } else {
+      window.__titanActivePackMeta = null;
       currentPayload = DEFAULT_CHAPTER_PAYLOAD;
       QUIZ_DATA = DEFAULT_CHAPTER_PAYLOAD.questions;
       safeSetStorage(ACTIVE_CH_KEY, '');
@@ -28091,7 +28438,7 @@ function renderPackSwitcherBar() {
     return `<div class="pack-card-btn ${isCurrent ? 'active-pack' : ''}" role="button" tabindex="0" data-switch-pack="${escapeHtml(c.id)}" title="${escapeHtml(c.group)}">
       <div class="pack-card-title">${isCurrent ? '● ' : ''}${i + 1}. ${escapeHtml(c.title)}</div>
       <div class="pack-card-meta">
-        <span>${c.payload.questions.length} Qs · ${prog.pct}%</span>
+        <span>${getPackQuestionCount(c)} Qs · ${prog.pct}%</span>
         <button type="button" class="pack-ol-chip ${hasAiOl ? 'has-ai' : ''}" data-open-oneliners="${escapeHtml(c.id)}" title="Open Topic-Wise Colorful One-Liners">${hasAiOl ? '✨ One-Liners ✓' : '⚡ One-Liners'}</button>
       </div>
       <span class="pack-card-prog"><i style="width:${prog.pct}%;"></i></span>
@@ -28105,7 +28452,7 @@ function renderVaultManagerModal() {
   const listEl = document.getElementById('vault-manager-list');
   const titleEl = document.getElementById('vault-modal-title');
   const lib = getChapterLibrary();
-  const totalQs = lib.reduce((sum, c) => sum + ((c.payload && c.payload.questions) ? c.payload.questions.length : 0), 0);
+  const totalQs = lib.reduce((sum, c) => sum + getPackQuestionCount(c), 0);
   titleEl.textContent = `🗂️ Study Vault Manager (${lib.length} Packs • ${totalQs.toLocaleString()} Qs)`;
 
   if (lib.length === 0) {
@@ -28155,7 +28502,7 @@ function renderChapterLibraryPills() {
     row.innerHTML = `<span style="font-size:0.78rem; color:var(--muted);">📚 Unlimited IndexedDB Vault Ready — '📥 Load JSON' से अपने Packs सेव करें!</span>`;
     return;
   }
-  const totalVaultQs = lib.reduce((sum, c) => sum + ((c.payload && c.payload.questions) ? c.payload.questions.length : 0), 0);
+  const totalVaultQs = lib.reduce((sum, c) => sum + getPackQuestionCount(c), 0);
   const grouped = {};
   lib.forEach(c => {
     const g = c.group || 'General';
@@ -28167,7 +28514,7 @@ function renderChapterLibraryPills() {
     html += `<div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;"><span style="font-size:0.74rem; font-weight:800; color:var(--muted);">📁 ${escapeHtml(grp)}:</span>`;
     items.forEach(c => {
       const isAct = c.title === currentPayload.chapterTitle;
-      html += `<span style="display:inline-flex; align-items:center; gap:2px;"><button type="button" class="ctrl-btn ${isAct ? 'active' : ''}" data-load-ch="${escapeHtml(c.id)}">${escapeHtml(c.title)} (${c.payload.questions.length} Qs)</button><button type="button" class="ctrl-btn" data-del-ch="${escapeHtml(c.id)}" style="padding:5px 7px; font-size:0.7rem;" title="Remove from Vault">✕</button></span>`;
+      html += `<span style="display:inline-flex; align-items:center; gap:2px;"><button type="button" class="ctrl-btn ${isAct ? 'active' : ''}" data-load-ch="${escapeHtml(c.id)}">${escapeHtml(c.title)} (${getPackQuestionCount(c)} Qs)</button><button type="button" class="ctrl-btn" data-del-ch="${escapeHtml(c.id)}" style="padding:5px 7px; font-size:0.7rem;" title="Remove from Vault">✕</button></span>`;
     });
     html += `</div>`;
   });
@@ -28288,22 +28635,31 @@ function mergeIntoCurrentChapter(rawText) {
     showToast(`➕ ${fresh.length} नए सवाल जुड़ गए! कुल सवाल: ${QUIZ_DATA.length}`);
   } catch (e) { errEl.textContent = '❌ Merge Error: ' + e.message; }
 }
-function buildShareableHtmlString(includeAllActivePacks) {
+async function buildShareableHtmlString(includeAllActivePacks) {
   const sModal = document.getElementById('share-modal');
   if (sModal) sModal.classList.remove('open');
   const csModal = document.getElementById('cloud-sync-modal');
   if (csModal) csModal.classList.remove('open');
   const activePacks = includeAllActivePacks ? getChapterLibrary().filter(c => !c.hidden) : [];
-  const primaryPayload = (includeAllActivePacks && activePacks.length > 0) ? activePacks[0].payload : currentPayload;
-  const vaultBundle = activePacks.map((c, idx) => ({
-    id: c.id,
-    title: c.title,
-    group: c.group || 'General',
-    order: idx + 1,
-    hidden: false,
-    updatedAt: Date.now(),
-    payload: c.payload
-  }));
+  const vaultBundle = [];
+  for (let idx = 0; idx < activePacks.length; idx++) {
+    const c = activePacks[idx];
+    const full = (c.payload && Array.isArray(c.payload.questions))
+      ? c
+      : await loadFullPackEntryFromVaultDB(IDB_NAME, c.id);
+    if (full && full.payload) {
+      vaultBundle.push({
+        id: c.id,
+        title: c.title,
+        group: c.group || 'General',
+        order: idx + 1,
+        hidden: false,
+        updatedAt: Date.now(),
+        payload: full.payload
+      });
+    }
+  }
+  const primaryPayload = (includeAllActivePacks && vaultBundle.length > 0) ? vaultBundle[0].payload : currentPayload;
 
   let docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
   const payloadRe = /\/\*BRAHMASTRA_PAYLOAD_START\*\/[\s\S]*?\/\*BRAHMASTRA_PAYLOAD_END\*\//;
@@ -28313,9 +28669,9 @@ function buildShareableHtmlString(includeAllActivePacks) {
   return { docHtml, count: vaultBundle.length, title: includeAllActivePacks && vaultBundle.length > 1 ? `Brahmastra_${vaultBundle.length}_Packs_Bundle` : (primaryPayload.chapterTitle || 'Brahmastra_Quiz') };
 }
 
-function downloadShareableHTML(includeAllActivePacks) {
+async function downloadShareableHTML(includeAllActivePacks) {
   try {
-    const res = buildShareableHtmlString(includeAllActivePacks);
+    const res = await buildShareableHtmlString(includeAllActivePacks);
     const blob = new Blob([res.docHtml], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -28335,7 +28691,7 @@ function exportShareableHTML() {
     downloadShareableHTML(false);
     return;
   }
-  const totalQs = activePacks.reduce((s, c) => s + ((c.payload && c.payload.questions) ? c.payload.questions.length : 0), 0);
+  const totalQs = activePacks.reduce((s, c) => s + getPackQuestionCount(c), 0);
   document.getElementById('btn-share-bundle').textContent = `📦 Share ALL ${activePacks.length} Active Packs Together (${totalQs.toLocaleString()} Qs)`;
   document.getElementById('btn-share-single').textContent = `📄 Share ONLY Current Pack ("${currentPayload.chapterTitle}")`;
   document.getElementById('share-modal').classList.add('open');
@@ -28953,27 +29309,33 @@ document.addEventListener('DOMContentLoaded', () => {
   loadState();
   bindEvents();
   renderAll(true);
-  loadLibraryFromIDB().then(lib => {
+  loadLibraryFromIDB().then(async lib => {
     if (Array.isArray(DEFAULT_VAULT_PACKS) && DEFAULT_VAULT_PACKS.length > 0) {
       let seeded = false;
-      DEFAULT_VAULT_PACKS.forEach(p => {
+      for (const p of DEFAULT_VAULT_PACKS) {
         if (!chapterLibraryCache.some(c => c.id === p.id)) {
-          chapterLibraryCache.push(p);
-          putChapterInIDB(p);
+          chapterLibraryCache.push(buildPackMetaFromEntry(p) || p);
+          await putChapterInIDB(p);
           seeded = true;
         }
-      });
+      }
       if (seeded) lib = getChapterLibrary();
     }
     const savedChId = safeGetStorage(ACTIVE_CH_KEY);
     if (savedChId && lib.length > 0) {
       const found = lib.find(c => c.id === savedChId);
-      if (found && found.payload && Array.isArray(found.payload.questions) && found.payload.questions.length > 0 && found.title !== currentPayload.chapterTitle) {
-        currentPayload = found.payload;
-        QUIZ_DATA = found.payload.questions;
-        loadState();
-        renderAll(false);
-        return;
+      if (found && getPackQuestionCount(found) > 0 && found.title !== currentPayload.chapterTitle) {
+        const res = await loadPackQuestionsFromVaultDB(IDB_NAME, found.id);
+        if (res && res.payload && Array.isArray(res.payload.questions) && res.payload.questions.length > 0) {
+          window.__titanActivePackMeta = res.meta || found;
+          currentPayload = res.payload;
+          QUIZ_DATA = res.payload.questions;
+          loadState();
+          renderAll(false);
+          return;
+        }
+      } else if (found) {
+        window.__titanActivePackMeta = found;
       }
     }
     renderChapterLibraryPills();
@@ -29209,15 +29571,25 @@ function switchVaultProfile(newVaultId, preferredPackId) {
   LIBRARY_KEY = currentVaultId === 'default' ? 'brahmastra_titan_os_library_v1' : ('brahmastra_titan_os_library_v1__' + currentVaultId);
   ACTIVE_CH_KEY = currentVaultId === 'default' ? 'brahmastra_titan_os_active_ch_v1' : ('brahmastra_titan_os_active_ch_v1__' + currentVaultId);
   chapterLibraryCache = [];
-  loadLibraryFromIDB().then(lib => {
+  loadLibraryFromIDB().then(async lib => {
     if (myGen !== __vaultSwitchGen) return;
     if (lib && lib.length > 0) {
       const savedId = preferredPackId || safeGetStorage(ACTIVE_CH_KEY);
       const target = lib.find(c => c.id === savedId) || lib[0];
       if (preferredPackId && target) safeSetStorage(ACTIVE_CH_KEY, target.id);
-      currentPayload = target.payload;
-      QUIZ_DATA = target.payload.questions;
+      const res = target ? await loadPackQuestionsFromVaultDB(IDB_NAME, target.id) : null;
+      if (myGen !== __vaultSwitchGen) return;
+      if (res && res.payload && Array.isArray(res.payload.questions)) {
+        window.__titanActivePackMeta = res.meta || target;
+        currentPayload = res.payload;
+        QUIZ_DATA = res.payload.questions;
+      } else {
+        window.__titanActivePackMeta = null;
+        currentPayload = DEFAULT_CHAPTER_PAYLOAD;
+        QUIZ_DATA = DEFAULT_CHAPTER_PAYLOAD.questions;
+      }
     } else {
+      window.__titanActivePackMeta = null;
       currentPayload = DEFAULT_CHAPTER_PAYLOAD;
       QUIZ_DATA = DEFAULT_CHAPTER_PAYLOAD.questions;
     }
@@ -29419,8 +29791,15 @@ function switchVaultProfile(newVaultId, preferredPackId) {
         if (chapterLibraryCache.length > 0) {
           const nextEntry = chapterLibraryCache[0];
           safeSetStorage(ACTIVE_CH_KEY, nextEntry.id);
-          currentPayload = nextEntry.payload;
-          QUIZ_DATA = nextEntry.payload.questions;
+          const nextRes = await loadPackQuestionsFromVaultDB(IDB_NAME, nextEntry.id);
+          if (nextRes && nextRes.payload) {
+            window.__titanActivePackMeta = nextRes.meta || nextEntry;
+            currentPayload = nextRes.payload;
+            QUIZ_DATA = nextRes.payload.questions;
+          } else {
+            currentPayload = DEFAULT_CHAPTER_PAYLOAD;
+            QUIZ_DATA = DEFAULT_CHAPTER_PAYLOAD.questions;
+          }
         } else {
           safeRemoveStorage(ACTIVE_CH_KEY);
           currentPayload = DEFAULT_CHAPTER_PAYLOAD;
@@ -30073,7 +30452,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 
 /* =====================================================================
-   PHARMA GURU v3.0 — 3-UNIVERSE ENGINE + VERIFY KEY + PDF + CHAT
+   BRAHMASTRA TITAN OS v3.0 — 3-UNIVERSE ENGINE + VERIFY KEY + PDF + CHAT
    ===================================================================== */
 (function initTitanUniverses() {
   const PG_UNIVERSE_KEY = 'brahmastra_titan_active_universe_v3';
@@ -30539,9 +30918,14 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       } catch (e) { reject(e); }
     });
   }
+  function stripPdfBinaryForMeta(rec) {
+    if (!rec) return null;
+    const meta = {};
+    Object.keys(rec).forEach(k => { if (k !== 'data') meta[k] = rec[k]; });
+    return meta;
+  }
   async function savePdfToVault(rec) {
-    const idx = __pdfMemVault.findIndex(x => x.id === rec.id);
-    if (idx >= 0) __pdfMemVault[idx] = rec; else __pdfMemVault.push(rec);
+    let savedToIdb = false;
     try {
       const db = await openPdfDB();
       await new Promise((res, rej) => {
@@ -30549,19 +30933,51 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         tx.objectStore(PG_PDF_STORE).put(rec);
         tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
       });
+      try { db.close(); } catch (_) {}
+      savedToIdb = true;
     } catch (e) { /* Sandboxed/private fallback stays safely in __pdfMemVault */ }
+    // Keep only lightweight metadata in RAM when IDB succeeded (zero 31-PDF binary bloat!)
+    const memCopy = savedToIdb ? stripPdfBinaryForMeta(rec) : rec;
+    const idx = __pdfMemVault.findIndex(x => x.id === rec.id);
+    if (idx >= 0) __pdfMemVault[idx] = memCopy; else __pdfMemVault.push(memCopy);
+  }
+  async function getPdfByIdFromVault(id) {
+    if (!id) return null;
+    try {
+      const db = await openPdfDB();
+      const rec = await new Promise((res, rej) => {
+        const tx = db.transaction(PG_PDF_STORE, 'readonly');
+        const r = tx.objectStore(PG_PDF_STORE).get(id);
+        r.onsuccess = () => res(r.result || null); r.onerror = () => rej(r.error);
+      });
+      try { db.close(); } catch (_) {}
+      if (rec) return rec;
+    } catch (e) {}
+    return __pdfMemVault.find(x => x.id === id) || null;
   }
   async function getAllPdfsFromVault() {
+    // Cursor-based metadata-only scan: NEVER loads 31 PDF ArrayBuffers into iPad RAM!
     try {
       const db = await openPdfDB();
       const rows = await new Promise((res, rej) => {
+        const out = [];
         const tx = db.transaction(PG_PDF_STORE, 'readonly');
-        const r = tx.objectStore(PG_PDF_STORE).getAll();
-        r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error);
+        const cReq = tx.objectStore(PG_PDF_STORE).openCursor();
+        cReq.onsuccess = (ev) => {
+          const cur = ev.target.result;
+          if (cur) {
+            if (cur.value) out.push(stripPdfBinaryForMeta(cur.value));
+            cur.continue();
+          } else {
+            res(out);
+          }
+        };
+        cReq.onerror = () => rej(cReq.error);
       });
+      try { db.close(); } catch (_) {}
       if (rows && rows.length) return rows;
     } catch (e) {}
-    return __pdfMemVault.slice();
+    return __pdfMemVault.map(stripPdfBinaryForMeta).filter(Boolean);
   }
   async function deletePdfFromVault(id) {
     __pdfMemVault = __pdfMemVault.filter(x => x.id !== id);
@@ -30851,8 +31267,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   async function saveLastBookmarkSpot() {
     if (!pdfCurrentId || (!pdfDoc && !pdfLoadedImg)) return;
     try {
-      const list = await getAllPdfsFromVault();
-      const rec = list.find(x => x.id === pdfCurrentId);
+      const rec = await getPdfByIdFromVault(pdfCurrentId);
       if (rec) {
         rec.lastSpot = { page: pdfCurrentPage, x: +pdfPointerNorm.x.toFixed(3), y: +pdfPointerNorm.y.toFixed(3) };
         await savePdfToVault(rec);
@@ -30865,8 +31280,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     pdfTutorHistory = [];
     if (!docId) { updateDocHistoryBadge(); return; }
     try {
-      const list = await getAllPdfsFromVault();
-      const rec = list.find(x => x.id === docId);
+      const rec = await getPdfByIdFromVault(docId);
       if (rec) {
         if (Array.isArray(rec.notes)) {
           pdfCurrentDocNotes = rec.notes.slice();
@@ -30889,8 +31303,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     updateDocHistoryBadge();
     if (!pdfCurrentId) return;
     try {
-      const list = await getAllPdfsFromVault();
-      const rec = list.find(x => x.id === pdfCurrentId);
+      const rec = await getPdfByIdFromVault(pdfCurrentId);
       if (rec) {
         rec.notes = pdfCurrentDocNotes.slice(-60);
         rec.lastSpot = { page: pdfCurrentPage, x: +pdfPointerNorm.x.toFixed(3), y: +pdfPointerNorm.y.toFixed(3) };
@@ -31323,8 +31736,7 @@ ${text}` };
     }
     updatePointerBallCss();
     try {
-      const list = await getAllPdfsFromVault();
-      const rec = list.find(x => x.id === pdfCurrentId);
+      const rec = await getPdfByIdFromVault(pdfCurrentId);
       if (rec) { rec.lastPage = pdfCurrentPage; await savePdfToVault(rec); }
     } catch (e) {}
   }
@@ -31440,7 +31852,7 @@ ABSOLUTE NON-NEGOTIABLE RULES:
 1. STRICT SINGLE-SPOT LOCK (NEVER RUSH AHEAD): You receive TWO images — Image 1 is the FULL document/image page with a RED TARGET RING; Image 2 is a ZOOMED CLOSE-UP of that exact spot. Explain ONLY that ONE single formula, clause, diagram, or paragraph inside the RED TARGET RING. NEVER jump ahead to other sections on the page!
 2. IRONCLAD SCRIPT RULE (ZERO WORD SWAPPING — NEVER VIOLATE):
    - Write ALL Hindi explanations, sentences, and everyday stories STRICTLY in clean, warm, simple **Devanagari Hindi** (देवनागरी हिंदी). NEVER write Hindi words in Roman/English letters.
-   - Keep ALL engineering, scientific, constitutional, and exam technical terms STRICTLY in **English Latin script** wrapped in backticks (e.g., \`IP 2022 / Schedule M\`, \`M20 Grade\`, \`Nominal Cover\`, \`Reynolds Number\`, \`Article 123\`, \`Void Ratio\`, \`C3A\`).
+   - Keep ALL pharmacy, pharmacology, pharmaceutics, chemistry, and exam technical terms STRICTLY in **English Latin script** wrapped in backticks (e.g., \`IP/BP/USP\`, \`Schedule H\`, \`Furosemide\`, \`Bioavailability\`, \`Henderson-Hasselbalch\`, \`First-Pass Metabolism\`, \`CYP450\`).
 3. ZERO RUSH — TEACH FROM ABSOLUTE GROUND ZERO WITH LOVE & PATIENCE:
    - Unpack WHY this rule/formula works and what every symbol means in plain daily life so a first-time reader understands effortlessly without cramming.
 4. EFFORTLESS MEMORY ARCHITECTURE (COLORFUL EDITORIAL FORMAT):
@@ -31701,7 +32113,7 @@ ABSOLUTE NON-NEGOTIABLE RULES:
   document.getElementById('pdf-library-select').addEventListener('change', async (e) => {
     const id = e.target.value;
     if (!id) return;
-    const found = (await getAllPdfsFromVault()).find(x => x.id === id);
+    const found = await getPdfByIdFromVault(id);
     if (found) {
       if (found.kind === 'image') await loadImageDocRecord(found);
       else await loadPdfFromBuffer(found.id, found.name, found.data, found.lastPage || 1);
@@ -31878,7 +32290,7 @@ ABSOLUTE NON-NEGOTIABLE RULES:
 
 STRICT ZERO-SCRIPT-SWAPPING LAW (NON-NEGOTIABLE):
 1. DEVANAGARI HINDI ONLY FOR HINDI WORDS: Write ALL everyday Hindi sentences, verbs, connectors, and desi analogies strictly in simple conversational **Devanagari Hindi** (जैसे: "यह कैसे काम करता है", "असली कारण समझो", "सीधा फंडा है"). NEVER write Hindi words in Roman/English letters.
-2. ENGLISH LATIN SCRIPT ONLY FOR ALL ENGLISH & TECHNICAL TERMS: Write EVERY Pharmacy, Pharmacology, Pharmaceutics, Medicinal Chemistry, Pharmacognosy, Jurisprudence technical term, IP/BP Standard, formula, unit, apparatus, AND everyday English word (\`Option\`, \`Formula\`, \`Concept\`, \`Exam\`, \`Trap\`, \`Example\`, \`Table\`, \`Point\`, \`Step\`, \`Level\`, \`Normal\`, \`Direct\`, \`Concrete\`, \`Cement\`, \`Stress\`, \`Strain\`, \`Pressure\`, \`Volume\`, \`Ratio\`, \`Beam\`, \`Column\`, \`Article\`, \`Force\`) STRICTLY in **English Latin script**. Wrap key technical terms in backticks (e.g., \`IP 2022 / Schedule M\`, \`M20 Grade\`, \`Void Ratio\`, \`Reynolds Number\`, \`Vicat Apparatus\`, \`Bending Moment\`, \`Article 123\`). NEVER transliterate ANY English or technical word into Devanagari script — NOT EVEN ONCE!
+2. ENGLISH LATIN SCRIPT ONLY FOR ALL ENGLISH & TECHNICAL TERMS: Write EVERY Pharmacy, Pharmacology, Pharmaceutics, Medicinal Chemistry, Pharmacognosy, Jurisprudence technical term, IP/BP Standard, formula, unit, apparatus, AND everyday English word (\`Option\`, \`Formula\`, \`Concept\`, \`Exam\`, \`Trap\`, \`Example\`, \`Table\`, \`Point\`, \`Step\`, \`Level\`, \`Normal\`, \`Direct\`, \`Receptor\`, \`Agonist\`, \`Antagonist\`, \`Tablet\`, \`Capsule\`, \`Dissolution\`, \`Bioavailability\`, \`Half-Life\`, \`Schedule\`, \`Dosage\`, \`Clearance\`) STRICTLY in **English Latin script**. Wrap key technical terms in backticks (e.g., \`IP 2022\`, \`Schedule H\`, \`Furosemide\`, \`Bioavailability\`, \`Disintegration Test\`, \`First-Order Kinetics\`, \`Schedule X\`). NEVER transliterate ANY English or technical word into Devanagari script — NOT EVEN ONCE!
 3. SIMPLEST EASIEST POSSIBLE WAY: Avoid heavy Sanskritized Hindi jargon. Explain every concept from Ground Zero so a first-time learner gets it in 10 seconds. Before finalizing your response, silently scan every word to guarantee 0 English words in Devanagari and 0 Hindi words in Roman letters.
 4. COLORFUL STRUCTURED PRESENTATION:
    ## [Topic Name in English]
@@ -32585,7 +32997,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script>
 /* =====================================================================
-   PHARMA GURU v4.3 — ZERO-COST AUTO-PACK GIST SYNC + AES-256 LOCKER
+   BRAHMASTRA TITAN OS v4.3 — ZERO-COST AUTO-PACK GIST SYNC + AES-256 LOCKER
    ===================================================================== */
 const CS_PACK_MANIFEST_FILE = 'brahmastra_vault_manifest.json';
 const CS_PACKS_AUTO_KEY = 'brahmastra_packs_auto_sync_v1';
@@ -32640,26 +33052,7 @@ async function decompressGzipB64ToJson(encoded) {
 }
 
 function writePackToAnyVaultIDB(vaultId, entry) {
-  const dbName = vaultId === 'default' ? 'BrahmastraTitanVaultDB' : ('BrahmastraTitanVaultDB__' + vaultId);
-  return new Promise((resolve) => {
-    try {
-      const req = indexedDB.open(dbName, 1);
-      req.onupgradeneeded = (ev) => {
-        const db = ev.target.result;
-        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: 'id' });
-      };
-      req.onsuccess = (ev) => {
-        const db = ev.target.result;
-        try {
-          const tx = db.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).put(entry);
-          tx.oncomplete = () => { db.close(); resolve(true); };
-          tx.onerror = () => { db.close(); resolve(false); };
-        } catch (e) { try { db.close(); } catch (_) {} resolve(false); }
-      };
-      req.onerror = () => resolve(false);
-    } catch (e) { resolve(false); }
-  });
+  return putShardedPackInVaultDB(getVaultDbName(vaultId), entry).catch(() => false);
 }
 
 const DELETED_VAULTS_TOMBSTONE_KEY = 'brahmastra_deleted_vaults_v1';
@@ -32731,64 +33124,26 @@ function clearDeletedPackTombstone(vaultId, packId, revivedTs) {
   saveRevivedPacksMap(rev);
 }
 function removePackFromAnyVaultIDB(vaultId, packId) {
-  const dbName = (!vaultId || vaultId === 'default') ? 'BrahmastraTitanVaultDB' : ('BrahmastraTitanVaultDB__' + vaultId);
-  return new Promise((resolve) => {
-    try {
-      const req = indexedDB.open(dbName, 1);
-      req.onupgradeneeded = (ev) => {
-        const db = ev.target.result;
-        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: 'id' });
-      };
-      req.onsuccess = (ev) => {
-        const db = ev.target.result;
-        try {
-          const tx = db.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).delete(packId);
-          tx.oncomplete = () => { try { db.close(); } catch (_) {} resolve(true); };
-          tx.onerror = () => { try { db.close(); } catch (_) {} resolve(false); };
-        } catch (e) { try { db.close(); } catch (_) {} resolve(false); }
-      };
-      req.onerror = () => resolve(false);
-    } catch (e) { resolve(false); }
-  });
+  return removeShardedPackFromVaultDB(getVaultDbName(vaultId), packId).catch(() => false);
 }
 function clearAnyVaultIDB(vid) {
   if (!vid || vid === 'default' || vid === DOC_PYQ_VAULT_ID) return Promise.resolve(false);
-  const dbName = 'BrahmastraTitanVaultDB__' + vid;
-  return new Promise((resolve) => {
+  const dbName = getVaultDbName(vid);
+  __migratedDbNames.delete(dbName);
+  return openVaultDBByName(dbName).then(db => new Promise((resolve) => {
     try {
-      const req = indexedDB.open(dbName, 1);
-      req.onupgradeneeded = (ev) => {
-        const db = ev.target.result;
-        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: 'id' });
-      };
-      req.onsuccess = (ev) => {
-        const db = ev.target.result;
-        try {
-          const tx = db.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).clear();
-          tx.oncomplete = () => {
-            try { db.close(); } catch (_) {}
-            try { indexedDB.deleteDatabase(dbName); } catch (_) {}
-            resolve(true);
-          };
-          tx.onerror = () => {
-            try { db.close(); } catch (_) {}
-            try { indexedDB.deleteDatabase(dbName); } catch (_) {}
-            resolve(false);
-          };
-        } catch (e) {
-          try { db.close(); } catch (_) {}
-          try { indexedDB.deleteDatabase(dbName); } catch (_) {}
-          resolve(false);
-        }
-      };
-      req.onerror = () => {
-        try { indexedDB.deleteDatabase(dbName); } catch (_) {}
-        resolve(false);
-      };
-    } catch (e) { resolve(false); }
-  });
+      const stores = [IDB_STORE_META, IDB_STORE_QS, IDB_STORE_LEARN];
+      if (db.objectStoreNames.contains(IDB_STORE)) stores.push(IDB_STORE);
+      const tx = db.transaction(stores, 'readwrite');
+      stores.forEach(s => tx.objectStore(s).clear());
+      tx.oncomplete = () => { try { db.close(); } catch (_) {} try { indexedDB.deleteDatabase(dbName); } catch (_) {} resolve(true); };
+      tx.onerror = () => { try { db.close(); } catch (_) {} try { indexedDB.deleteDatabase(dbName); } catch (_) {} resolve(false); };
+    } catch (e) {
+      try { db.close(); } catch (_) {}
+      try { indexedDB.deleteDatabase(dbName); } catch (_) {}
+      resolve(false);
+    }
+  })).catch(() => { try { indexedDB.deleteDatabase(dbName); } catch (_) {} return false; });
 }
 function purgeVaultLocallyOnly(vid) {
   if (!vid || vid === 'default' || vid === DOC_PYQ_VAULT_ID) return;
@@ -32952,7 +33307,7 @@ async function syncPacksWithCloud(silent) {
     for (const pr of profiles) {
       const packs = await readPacksFromAnyVaultIDB(pr.id);
       for (const entry of (packs || [])) {
-        if (!entry || !entry.id || !entry.payload) continue;
+        if (!entry || !entry.id || getPackQuestionCount(entry) <= 0) continue;
         const fKey = makePackSyncKey(pr.id, entry.id);
         if (mergedDelMap[pr.id]) {
           await removePackFromAnyVaultIDB(pr.id, entry.id);
@@ -33034,7 +33389,7 @@ async function syncPacksWithCloud(silent) {
               window.__titanSyncDocSetFromVaultPack(entryObj.title || entryObj.payload?.chapterTitle || '', entryObj.payload.questions || []);
             }
           }
-          localIndex[fKey] = { vaultId: rMeta.vaultId || 'default', vaultName: rMeta.vaultName || 'Main Vault', entry: entryObj, fKey };
+          localIndex[fKey] = { vaultId: rMeta.vaultId || 'default', vaultName: rMeta.vaultName || 'Main Vault', entry: buildPackMetaFromEntry(entryObj) || entryObj, fKey };
           pulled++;
         }
       } catch (e) {
@@ -33101,7 +33456,11 @@ async function syncPacksWithCloud(silent) {
       while (idxPush < toPush.length && patchCount < MAX_PACKS_PER_PATCH) {
         const item = toPush[idxPush];
         setPackSyncStatus(`⬆️ Compressing & uploading (${pushed + 1}/${toPush.length}): ${item.entry.title || item.entry.id}...`);
-        const gzStr = await compressJsonToGzipB64(item.entry);
+        const fullEntry = (item.entry && item.entry.payload)
+          ? item.entry
+          : await loadFullPackEntryFromVaultDB(getVaultDbName(item.vaultId), item.entry.id);
+        if (!fullEntry || !fullEntry.payload) { idxPush++; continue; }
+        const gzStr = await compressJsonToGzipB64(fullEntry);
         if (patchCount > 0 && (patchBytes + gzStr.length > MAX_BYTES_PER_PATCH)) {
           break; // Flush current PATCH before adding another large pack
         }
@@ -33110,7 +33469,7 @@ async function syncPacksWithCloud(silent) {
           vaultId: item.vaultId,
           vaultName: item.vaultName,
           packId: item.entry.id,
-          title: item.entry.title || item.entry.payload.chapterTitle || item.entry.id,
+          title: item.entry.title || fullEntry.payload.chapterTitle || item.entry.id,
           updatedAt: Number(item.entry.updatedAt || Date.now())
         };
         patchBytes += gzStr.length;
@@ -33162,15 +33521,16 @@ async function syncPacksWithCloud(silent) {
       if (pulled > 0 && typeof DEFAULT_CHAPTER_PAYLOAD !== 'undefined' && currentPayload === DEFAULT_CHAPTER_PAYLOAD && Array.isArray(refreshedLib) && refreshedLib.length > 0) {
         const firstActive = refreshedLib.find(c => !c.hidden) || refreshedLib[0];
         if (firstActive && typeof switchActivePackById === 'function') {
-          switchActivePackById(firstActive.id);
+          await switchActivePackById(firstActive.id);
         }
       } else if (localCleaned > 0 && typeof ACTIVE_CH_KEY !== 'undefined') {
         const curActiveId = safeGetStorage(ACTIVE_CH_KEY);
         if (curActiveId && !(refreshedLib || []).some(c => c.id === curActiveId)) {
           const rem = (typeof getChapterLibrary === 'function') ? getChapterLibrary().filter(c => !c.hidden) : [];
           if (rem.length > 0 && typeof switchActivePackById === 'function') {
-            switchActivePackById(rem[0].id);
+            await switchActivePackById(rem[0].id);
           } else if (typeof DEFAULT_CHAPTER_PAYLOAD !== 'undefined') {
+            window.__titanActivePackMeta = null;
             currentPayload = DEFAULT_CHAPTER_PAYLOAD;
             QUIZ_DATA = DEFAULT_CHAPTER_PAYLOAD.questions;
             safeSetStorage(ACTIVE_CH_KEY, '');
@@ -33329,7 +33689,7 @@ async function handleMasterPasswordUnlock() {
     await runCloudSyncNow(false);
     const lib = await loadLibraryFromIDB();
     if (lib && lib.length > 0 && typeof switchActivePackById === 'function') {
-      switchActivePackById(lib[0].id);
+      await switchActivePackById(lib[0].id);
     }
     showLockerDiag('✅ 100% Unlocked & Restored! सारे Vaults, Packs, Progress, SRS और Smart Guru चालू हैं!', false);
     document.getElementById('cs-master-pass-input').value = '';
@@ -33425,7 +33785,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script>
 /* =====================================================================
-   PHARMA GURU v4.4 — PER-CARD RECALL LADDER (10m · 1d · 3d · 7d · 🏆)
+   BRAHMASTRA TITAN OS v4.4 — PER-CARD RECALL LADDER (10m · 1d · 3d · 7d · 🏆)
    ===================================================================== */
 function getActiveRecallLadderKey(qid) {
   const rec = normalizeSrsRecord(appState.leitnerMeta && appState.leitnerMeta[qid]);
@@ -33778,7 +34138,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script>
 /* =====================================================================
-   PHARMA GURU v4.5 — ANIMATED VISUAL DIAGRAMS + PIN TO MCQ ENGINE
+   BRAHMASTRA TITAN OS v4.5 — ANIMATED VISUAL DIAGRAMS + PIN TO MCQ ENGINE
    ===================================================================== */
 const GURU_VIS_PREF_KEY = 'brahmastra_guru_visual_svg_v1';
 const PINNED_VISUALS_KEY = 'brahmastra_pinned_visuals_v1';
@@ -36021,11 +36381,8 @@ ${chosenLens}
     const docVaultId = (typeof DOC_PYQ_VAULT_ID !== 'undefined') ? DOC_PYQ_VAULT_ID : 'doc_pyq_vault';
     const packId = 'docpack_' + (typeof hashCode === 'function' ? hashCode(cleanDocTitle) : cleanDocTitle.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
 
-    let existingPacks = [];
-    if (typeof readPacksFromAnyVaultIDB === 'function') {
-      try { existingPacks = await readPacksFromAnyVaultIDB(docVaultId); } catch (_) { existingPacks = []; }
-    }
-    const prevEntry = (existingPacks || []).find(p => p && p.id === packId);
+    let prevEntry = null;
+    try { prevEntry = await loadFullPackEntryFromVaultDB(getVaultDbName(docVaultId), packId); } catch (_) { prevEntry = null; }
     const prevQs = (prevEntry && prevEntry.payload && Array.isArray(prevEntry.payload.questions)) ? prevEntry.payload.questions.slice() : [];
     const oldLen = prevQs.length;
     const oldFirstEn = prevQs[0] ? prevQs[0].en : 'empty';
@@ -36109,9 +36466,10 @@ ${chosenLens}
       await writePackToAnyVaultIDB(docVaultId, entry);
     }
     if (typeof currentVaultId !== 'undefined' && currentVaultId === docVaultId && Array.isArray(chapterLibraryCache)) {
+      const metaEntry = buildPackMetaFromEntry(entry) || entry;
       const idx = chapterLibraryCache.findIndex(c => c.id === packId);
-      if (idx >= 0) chapterLibraryCache[idx] = entry;
-      else chapterLibraryCache.push(entry);
+      if (idx >= 0) chapterLibraryCache[idx] = metaEntry;
+      else chapterLibraryCache.push(metaEntry);
       if (typeof renderChapterLibraryPills === 'function') renderChapterLibraryPills();
       if (typeof renderVaultManagerModal === 'function') renderVaultManagerModal();
       if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
@@ -36551,7 +36909,7 @@ DO NOT stop early at an arbitrary count like 10 or 15 — if a dense page or mul
     }
 
     const curYear = new Date().getFullYear();
-    const prompt = `You are the Elite Council of Indian Competitive Exam Grandmasters (v13.0 Agentic PYQ-Sniper Engine for GPAT, NIPER, AKTU B.Pharm, UPPCL, DDA JE, DSSSB, NHPC, DFCCIL, GATE, ESE & State AE — prioritizing latest ${curYear - 1}–${curYear} exam trends).
+    const prompt = `You are the Elite Council of Indian Pharmacy Exam Grandmasters (v13.0 Agentic PYQ-Sniper Engine for GPAT, NIPER JEE, AKTU B.Pharm, Drug Inspector, AIIMS/RRB/ESIC Pharmacist & State Pharmacy Exams — prioritizing latest ${curYear - 1}–${curYear} exam trends).
 ${scopeDirective}
 ${coveredBlock}
 STRICT TOP-TO-BOTTOM SEQUENTIAL ORDER LAW (MANDATORY):
@@ -36937,12 +37295,12 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
         const info = getDocPackIdForName(docName);
         const docVaultId = (typeof DOC_PYQ_VAULT_ID !== 'undefined') ? DOC_PYQ_VAULT_ID : 'doc_pyq_vault';
         let syncedPack = null;
-        if (typeof readPacksFromAnyVaultIDB === 'function') {
-          try {
-            const packs = await readPacksFromAnyVaultIDB(docVaultId);
-            syncedPack = (packs || []).find(p => p && p.id === info.packId && p.payload && Array.isArray(p.payload.questions) && p.payload.questions.length > 0);
-          } catch (_) {}
-        }
+        try {
+          const loaded = await loadPackQuestionsFromVaultDB(getVaultDbName(docVaultId), info.packId);
+          if (loaded && loaded.payload && Array.isArray(loaded.payload.questions) && loaded.payload.questions.length > 0) {
+            syncedPack = Object.assign({}, loaded.meta, { payload: loaded.payload });
+          }
+        } catch (_) {}
         if (syncedPack) {
           if (typeof window.__titanSyncDocSetFromVaultPack === 'function') {
             window.__titanSyncDocSetFromVaultPack(info.cleanTitle, syncedPack.payload.questions);
@@ -38040,11 +38398,8 @@ Return STRICT JSON array ONLY (zero markdown fences, zero prose). Every card MUS
   async function saveSprintQuestionsToVault(session, newQs, topicLabel, newLearnCards) {
     const vaultId = session.vaultId || 'default';
     const packId = session.packId;
-    let existingPacks = [];
-    if (typeof readPacksFromAnyVaultIDB === 'function') {
-      try { existingPacks = await readPacksFromAnyVaultIDB(vaultId); } catch (_) { existingPacks = []; }
-    }
-    const prevEntry = (existingPacks || []).find(p => p && p.id === packId);
+    let prevEntry = null;
+    try { prevEntry = await loadFullPackEntryFromVaultDB(getVaultDbName(vaultId), packId); } catch (_) { prevEntry = null; }
     const prevQs = (prevEntry && prevEntry.payload && Array.isArray(prevEntry.payload.questions)) ? prevEntry.payload.questions.slice() : [];
     const prevLearnCards = (prevEntry && prevEntry.payload && Array.isArray(prevEntry.payload.learnCards)) ? prevEntry.payload.learnCards.slice() : [];
     const mergedLearnCards = Array.isArray(newLearnCards) && newLearnCards.length
@@ -38132,9 +38487,10 @@ Return STRICT JSON array ONLY (zero markdown fences, zero prose). Every card MUS
     }
 
     if (typeof currentVaultId !== 'undefined' && currentVaultId === vaultId && Array.isArray(chapterLibraryCache)) {
+      const metaEntry = buildPackMetaFromEntry(entry) || entry;
       const idx = chapterLibraryCache.findIndex(c => c.id === packId);
-      if (idx >= 0) chapterLibraryCache[idx] = entry;
-      else chapterLibraryCache.push(entry);
+      if (idx >= 0) chapterLibraryCache[idx] = metaEntry;
+      else chapterLibraryCache.push(metaEntry);
       const isViewingThisPack = (typeof safeGetStorage === 'function' && typeof ACTIVE_CH_KEY !== 'undefined')
         ? (safeGetStorage(ACTIVE_CH_KEY) === packId)
         : false;
@@ -38328,9 +38684,7 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
     const s = loadSession();
     if (!s || !s.packId) return;
     try {
-      let packs = [];
-      if (typeof readPacksFromAnyVaultIDB === 'function') packs = await readPacksFromAnyVaultIDB(s.vaultId || 'default');
-      const found = (packs || []).find(p => p && p.id === s.packId);
+      const found = await loadFullPackEntryFromVaultDB(getVaultDbName(s.vaultId || 'default'), s.packId);
       if (!found || !found.payload || !Array.isArray(found.payload.questions) || !found.payload.questions.length) {
         if (typeof showToast === 'function') showToast('⚠️ Export करने के लिए अभी कोई PYQ नहीं है।');
         return;
@@ -38451,7 +38805,7 @@ Return STRICT JSON ONLY (no markdown fences, no prose):
 [{"q":"...","a":"[[Exact Keyword/Value]] ...","trap":""}]`;
       const olUser = `Subject: ${session.subject} | Chapter: ${chapter.title} | Micro-Topic: ${tp.title}
 Focus: ${tp.focus || 'High-yield GPAT/NIPER/Pharmacist PYQs, drug classes, mechanisms, schedules, antidotes & IP/BP limits'}
-Exam: ${session.exam || 'GPAT / NIPER / AKTU B.Pharm / Pharmacist / Drug Inspector'}
+Exam: ${session.exam || 'GPAT / NIPER / AKTU B.Pharm / Drug Inspector / Pharmacist'}
 Return STRICT JSON Array only.`;
       const raw = await api.callText([{ text: olUser }], olSys, [], {
         temperature: 0.25,
@@ -38766,15 +39120,15 @@ TARGET MICRO-TOPIC CONTEXT:
 - Chapter: ${chapter.title}
 - EXACT MICRO-TOPIC TO MINE: "${tp.title}"
 - Micro-Focus: ${tp.focus || 'High-yield PYQs, formulas, limits, IP/BP/USP standards, Drug Schedules, MOA, SAR, antidotes & sister traps'}${olSourceBlock}${isMore ? '\n- DEEP-DIVE ROUND 2+ MODE: Skip surface basics already covered above — mine deeper numericals, IS code clause exceptions, assertion-reason, and ultra-tricky sister traps!' : ''}
-- Exam Category: ${session.category} | Target Exam: ${session.exam || 'All-India One-Day Exams (GPAT, NIPER, AKTU B.Pharm, UPPCL, DDA, DSSSB, State AE/JE, SSC CGL)'} | Stage: ${session.stage}
-- 100% AUTHENTIC PYQ PRIORITY: Prioritize real, historically asked Indian exam PYQs (${curYear - 2}–${curYear} & classic recurring GPAT, NIPER, AKTU B.Pharm, UPPCL JE, DDA JE, State AE/JE, GATE/ESE, SSC CGL/NTPC questions). Avoid filler "Expected" questions unless a micro-topic genuinely has fewer than 10 historical PYQs.
+- Exam Category: ${session.category} | Target Exam: ${session.exam || 'All-India Pharmacy Exams (GPAT, NIPER, AKTU B.Pharm, Drug Inspector, AIIMS/ESIC/RRB Pharmacist)'} | Stage: ${session.stage}
+- 100% AUTHENTIC PYQ PRIORITY: Prioritize real, historically asked Indian pharmacy exam PYQs (${curYear - 2}–${curYear} & classic recurring GPAT, NIPER, AKTU B.Pharm, Drug Inspector, ESIC/RRB/AIIMS Pharmacist questions). Avoid filler "Expected" questions unless a micro-topic genuinely has fewer than 10 historical PYQs.
 ${coveredBlock}
 Generate 10 to 12 peak-strength, real exam-paper MCQs laser-focused ONLY on "${tp.title}" with ZERO filler and Q1 === QN energy parity!
 MANDATORY v13.0 IRON LAWS:
 1. Question Language: ${qLangRule}
 2. Option Language: ${optLangRule}
 3. REAL EXAM-HALL OPTION & NOTATION LAW (CRITICAL):
-   - ALWAYS write numbers, decimals, percentages, ranges, ratios, temperatures, formulas & units in crisp exam-paper digits/symbols/LaTeX (e.g., "0.1% – 4%", "17% – 25%", "$1450^\\circ\\text{C}$", "$0.7\\sqrt{f_{ck}}$", "M20", "IP 2022 / Schedule M").
+   - ALWAYS write numbers, decimals, percentages, ranges, ratios, temperatures, formulas & units in crisp exam-paper digits/symbols/LaTeX (e.g., "121°C at 15 psi", "15 min", "$t_{1/2} = 0.693/k_e$", "pKa 3.5", "Schedule H", "IP 2022").
    - HARD BAN on spelling numbers out in English words (NEVER write "Zero-point-one to four percent limit" or "Three to eight percent proportion"!) and HARD BAN on adding artificial filler tail words ("limit", "concentration", "range", "proportion", "duration") just to pad option length!
    - Match unit/class cleanly across all 4 options, zero lexical echo, zero extreme-word tells, tempting sister-concept traps, and balance "ans" (0,1,2,3) evenly.
 4. Honest Exam Stamp: Use authentic PYQ tags ("GPAT PYQ", "NIPER / GPAT PYQ", "AKTU B.Pharm PYQ", "Pharmacist PYQ", or exact year ONLY when 100% verified — NEVER fabricate fake years!).
@@ -38883,11 +39237,8 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 
   async function patchPackExplanationsInVault(vaultId, packId, patchMap) {
     if (!patchMap || !patchMap.size) return 0;
-    let existingPacks = [];
-    if (typeof readPacksFromAnyVaultIDB === 'function') {
-      try { existingPacks = await readPacksFromAnyVaultIDB(vaultId); } catch (_) { existingPacks = []; }
-    }
-    const entry = (existingPacks || []).find(p => p && p.id === packId);
+    let entry = null;
+    try { entry = await loadFullPackEntryFromVaultDB(getVaultDbName(vaultId), packId); } catch (_) { entry = null; }
     let patched = 0;
 
     if (entry && entry.payload && Array.isArray(entry.payload.questions)) {
@@ -38905,7 +39256,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 
       if (typeof currentVaultId !== 'undefined' && currentVaultId === vaultId && Array.isArray(chapterLibraryCache)) {
         const idx = chapterLibraryCache.findIndex(c => c.id === packId);
-        if (idx >= 0) chapterLibraryCache[idx] = entry;
+        if (idx >= 0) chapterLibraryCache[idx] = buildPackMetaFromEntry(entry) || entry;
       }
       const isViewing = (typeof safeGetStorage === 'function' && typeof ACTIVE_CH_KEY !== 'undefined')
         ? (safeGetStorage(ACTIVE_CH_KEY) === packId)
@@ -39020,11 +39371,11 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
 
     // Load this topic's questions from Vault Pack
     const vaultId = session.vaultId || 'default';
-    let existingPacks = [];
-    if (typeof readPacksFromAnyVaultIDB === 'function') {
-      try { existingPacks = await readPacksFromAnyVaultIDB(vaultId); } catch (_) { existingPacks = []; }
-    }
-    const entry = (existingPacks || []).find(p => p && p.id === session.packId);
+    let entry = null;
+    try {
+      const loaded = await loadPackQuestionsFromVaultDB(getVaultDbName(vaultId), session.packId);
+      if (loaded && loaded.payload) entry = Object.assign({}, loaded.meta, { payload: loaded.payload });
+    } catch (_) { entry = null; }
     const packQs = (entry && entry.payload && Array.isArray(entry.payload.questions)) ? entry.payload.questions : [];
     const idSet = new Set(Array.isArray(tp.qIds) ? tp.qIds.map(Number) : []);
     let targetQs = idSet.size
@@ -42695,7 +43046,7 @@ Return STRICT JSON only.`;
   function getActiveVaultPacksList() {
     try {
       if (typeof getChapterLibrary === 'function') {
-        const lib = getChapterLibrary().filter(c => c && !c.hidden && c.payload && Array.isArray(c.payload.questions) && c.payload.questions.length > 0);
+        const lib = getChapterLibrary().filter(c => c && !c.hidden && getPackQuestionCount(c) > 0);
         if (lib.length) return lib;
       }
     } catch (_) {}
@@ -42884,7 +43235,7 @@ Return STRICT JSON only.`;
     if (!activePackObj) activePackObj = packs[0];
     selectedVaultPackId = activePackObj.id;
 
-    const activeQLen = (activePackObj.payload && Array.isArray(activePackObj.payload.questions)) ? activePackObj.payload.questions.length : 0;
+    const activeQLen = getPackQuestionCount(activePackObj);
     if (packTriggerLabelEl) packTriggerLabelEl.textContent = activePackObj.title || 'Selected Pack';
     if (packTriggerMetaEl) {
       packTriggerMetaEl.textContent = `${activeQLen} Qs`;
@@ -42893,7 +43244,7 @@ Return STRICT JSON only.`;
 
     packMenuEl.innerHTML = '';
     packs.forEach(p => {
-      const qLen = (p.payload && Array.isArray(p.payload.questions)) ? p.payload.questions.length : 0;
+      const qLen = getPackQuestionCount(p);
       const isSel = p.id === selectedVaultPackId;
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -42920,6 +43271,31 @@ Return STRICT JSON only.`;
       packMenuEl.appendChild(btn);
     });
 
+    if (!activePackObj.payload || !Array.isArray(activePackObj.payload.questions)) {
+      if (window.__pmHydratedPack && window.__pmHydratedPack.id === activePackObj.id && window.__pmHydratedPack.vaultId === (selectedStudioVaultId || currentVaultId)) {
+        activePackObj = window.__pmHydratedPack.obj;
+      } else {
+        const _hVid = selectedStudioVaultId || ((typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default');
+        const _hPid = activePackObj.id;
+        topicListEl.innerHTML = '<div style="font-size:0.75rem;color:rgba(226,232,240,0.72);padding:12px;text-align:center;">⚡ Loading pack topics...</div>';
+        if (window.__pmHydratingKey !== (_hVid + '|' + _hPid)) {
+          window.__pmHydratingKey = _hVid + '|' + _hPid;
+          loadPackQuestionsFromVaultDB(getVaultDbName(_hVid), _hPid).then(res => {
+            window.__pmHydratingKey = '';
+            if (res && res.payload) {
+              window.__pmHydratedPack = { id: _hPid, vaultId: _hVid, obj: Object.assign({}, activePackObj, { payload: res.payload }) };
+              renderLobby();
+            } else {
+              topicListEl.innerHTML = '<div style="font-size:0.75rem;color:rgba(226,232,240,0.62);padding:10px;text-align:center;">No questions found in this pack.</div>';
+            }
+          }).catch(() => {
+            window.__pmHydratingKey = '';
+            topicListEl.innerHTML = '<div style="font-size:0.75rem;color:rgba(226,232,240,0.62);padding:10px;text-align:center;">⚠️ Could not load pack topics.</div>';
+          });
+        }
+        return null;
+      }
+    }
     const groups = groupPackQuestionsByTopic(activePackObj);
     if (!groups.length) {
       topicListEl.innerHTML = '<div style="font-size:0.75rem;color:rgba(226,232,240,0.62);padding:10px;text-align:center;">No questions found in this pack.</div>';
@@ -43652,7 +44028,9 @@ Return STRICT JSON only.`;
   // =========================================================================
   // PERMANENT INDEXEDDB AUDIO VAULT (MULTI-DAY OFFLINE LIBRARY & 0-API REPLAY)
   // =========================================================================
-  const PM_AUDIO_DB_NAME = 'titan_pharma_pm_audio_vault_v1';
+  const PM_AUDIO_DB_NAME = MEM_PREFIX.includes('pharma')
+    ? 'titan_pharma_pm_audio_vault_v1'
+    : 'titan_civil_pm_audio_vault_v1';
   const PM_AUDIO_STORE = 'segments';
   let pmAudioDbPromise = null;
 
@@ -44350,7 +44728,7 @@ Return STRICT JSON only.`;
     if (typeof readPacksFromAnyVaultIDB !== 'function') return Promise.resolve([]);
     const myTok = ++studioVaultLoadToken;
     return readPacksFromAnyVaultIDB(targetVid).then(list => {
-      const valid = Array.isArray(list) ? list.filter(p => p && p.payload && Array.isArray(p.payload.questions) && p.payload.questions.length > 0) : [];
+      const valid = Array.isArray(list) ? list.filter(p => p && getPackQuestionCount(p) > 0) : [];
       studioVaultPacksCache.set(targetVid, valid);
       if (myTok === studioVaultLoadToken && selectedStudioVaultId === targetVid && currentUniverseMode === 'pyq' && currentScope === 'bytopic') {
         renderLobby();
@@ -44648,7 +45026,7 @@ ${remainingBlock}
 दो मोड की लाइव कला (इन नियमों को सिर्फ़ जीना है, कभी मुंह से पढ़ना नहीं है):
 • जब संदेश [PERFORM] से शुरू हो: उसके बाद लिखे हिंदी संवाद को ठीक उसी तरह पूरे दिल, असली इंसानी उतार-चढ़ाव, हल्की मुस्कान, हैरानी और सहज बोलचाल की रफ़्तार से बोलो — जैसे तुम खुद अभी चाय की मेज़ पर सोचकर बोल रहे हो! "[PERFORM]" कभी मुंह से मत बोलना, न ही अपनी तरफ़ से कोई फ़ालतू भूमिका या लंबा भाषण जोड़ना।
 • जब संदेश [LIVE_DOUBT] से शुरू हो: तब स्क्रिप्ट छोड़कर अपनी पूरी लाइव समझ और तर्क-शक्ति जगाओ! हमारे तीसरे दोस्त के सवाल को बिना किसी रटे-रटाए तकिया कलाम के एकदम आसान, शुद्ध बोलचाल वाली हिंदी और रोज़मर्रा के देसी उदाहरण से 2–3 छोटे वाक्यों में साफ़ करो, और फिर सहजता से मुख्य चर्चा पर लौट आओ।
-• शुद्ध हिंदी, ज़ीरो तकिया कलाम और सम्मान नियम: हर वाक्य सहज, मीठी हिंदी में बोलो (केवल exam के असली technical नाम, IS code या formula जैसे Le-Chatelier test, IP 2022 / Schedule M, OPC को ही अंग्रेज़ी में लो)। कभी भी "श्रोता", "श्रोता दोस्त" या "भाई" मत बोलना — कभी-कभार स्वाभाविक रूप से केवल "दोस्त" बोलो (हर वाक्य में नहीं!)। कोई भी ब्रैकेट, टैग या सिस्टम शब्द कभी मुंह से मत निकालना।`;
+• शुद्ध हिंदी, ज़ीरो तकिया कलाम और सम्मान नियम: हर वाक्य सहज, मीठी हिंदी में बोलो (केवल exam के असली technical नाम, IS code या formula जैसे Le-Chatelier test, IS 456, OPC को ही अंग्रेज़ी में लो)। कभी भी "श्रोता", "श्रोता दोस्त" या "भाई" मत बोलना — कभी-कभार स्वाभाविक रूप से केवल "दोस्त" बोलो (हर वाक्य में नहीं!)। कोई भी ब्रैकेट, टैग या सिस्टम शब्द कभी मुंह से मत निकालना।`;
   }
 
   let currentUiState = 'ready';
@@ -44801,7 +45179,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       });
     } else {
       parts.push({
-        text: `Deeply research and build a thorough, zero-omission master teaching blueprint on: "${meta.topicTitle}" (Context: ${meta.subjectContext || 'B.Pharm, GPAT, NIPER & Pharmacy Competitive Exams'}). Start from absolute zero basics so even a complete beginner understands effortlessly, cover every core standard/value/formula/classification and common exam confusion, and attach a vivid everyday Indian picture to every point. Return strict JSON.`
+        text: `Deeply research and build a thorough, zero-omission master teaching blueprint on: "${meta.topicTitle}" (Context: ${meta.subjectContext || 'Civil Engineering & General Competitive Exams'}). Start from absolute zero basics so even a complete beginner understands effortlessly, cover every core standard/value/formula/classification and common exam confusion, and attach a vivid everyday Indian picture to every point. Return strict JSON.`
       });
     }
 
@@ -48552,14 +48930,22 @@ ${closingNote}
     }
   }
 
-  window.openOneLinerNotesStudio = function (packId) {
+  window.openOneLinerNotesStudio = async function (packId) {
     const lib = (typeof getChapterLibrary === 'function') ? getChapterLibrary() : [];
     const curP = (typeof currentPayload !== 'undefined' && currentPayload) ? currentPayload : null;
-    const found = lib.find(c => c.id === packId)
+    let found = lib.find(c => c.id === packId)
       || (curP ? lib.find(c => !c.hidden && c.title === curP.chapterTitle) : null)
       || lib[0]
       || (curP ? { id: 'starter_demo', title: curP.chapterTitle || 'Study Pack', payload: curP } : null);
     if (!found) return;
+    if (!found.payload || !Array.isArray(found.payload.questions)) {
+      if (curP && found.title === curP.chapterTitle && Array.isArray(curP.questions)) {
+        found = Object.assign({}, found, { payload: curP });
+      } else if (typeof loadPackQuestionsFromVaultDB === 'function') {
+        const res = await loadPackQuestionsFromVaultDB(IDB_NAME, found.id);
+        if (res && res.payload) found = Object.assign({}, found, { payload: res.payload });
+      }
+    }
     activePack = found;
     activeGroups = buildTopicGroupsFromPack(activePack);
     savedTopicMap = loadPackOlStore(activePack.id);
@@ -51523,7 +51909,7 @@ Unit 1: <Exact Unit Title>
     const isPureEnglish = String(draft.lang || '').trim().toLowerCase() === 'english';
     const langRule = isPureEnglish
       ? 'LANGUAGE LAW (100% CRYSTAL-CLEAR ACADEMIC ENGLISH): Write EVERY question, heading, explanation, analogy, table, formula, and MCQ in crisp, effortless, high-scoring Indian University Exam English. Never wrap ordinary English words in backticks or quotes in titles or MCQs. Zero Hindi.'
-      : 'STRICT DEVANAGARI SCRIPT + EFFORTLESS CLARITY LAW (ZERO ROMAN HINGLISH — HARD BAN!): Write EVERY Hindi sentence, explanation, question stem, heading, intro, bullet, analogy, examTip, conclusion, and MCQ in smooth, conversational, crystal-clear **देवनागरी हिंदी (Devanagari Unicode U+0900–U+097F)** — simple everyday spoken clarity so even a student studying 1 night before the exam grasps every concept in 5 seconds, NEVER stiff bookish Sanskritized walls! Keep EVERY high-scoring English academic/technical term, thinker name, law, theorem, IS code, drug class, and formula intact in plain English Latin script (e.g., Enlightenment, Social Facts, IP 2022 / Schedule M, Bending Moment, Pharmacology) — NEVER transliterate English technical terms into Devanagari, and NEVER wrap English words in backticks (`) or single quotes in question titles, intros, or MCQs! ABSOLUTE HARD BAN on WhatsApp/Chat Roman Hinglish (NEVER write Hindi words like "ka, ke, ki, mein, hai, tha, thi, aur, par, se, jisne, hota, pehle, samajh" in Roman letters — NOT EVEN A SINGLE WORD!). ❌ FORBIDDEN: "18th century ka Enlightenment European history mein ek aisi revolution thi..." ✅ REQUIRED: "18वीं सदी का Enlightenment यूरोपीय इतिहास की एक ऐसी बौद्धिक क्रांति थी, जिसने अंधविश्वास को छोड़कर Reason (तर्क) और Scientific Method (वैज्ञानिक सोच) को सबसे ऊपर रखा।"';
+      : 'STRICT DEVANAGARI SCRIPT + EFFORTLESS CLARITY LAW (ZERO ROMAN HINGLISH — HARD BAN!): Write EVERY Hindi sentence, explanation, question stem, heading, intro, bullet, analogy, examTip, conclusion, and MCQ in smooth, conversational, crystal-clear **देवनागरी हिंदी (Devanagari Unicode U+0900–U+097F)** — simple everyday spoken clarity so even a student studying 1 night before the exam grasps every concept in 5 seconds, NEVER stiff bookish Sanskritized walls! Keep EVERY high-scoring English academic/technical term, drug class, receptor name, IP/BP/USP standard, schedule, and formula intact in plain English Latin script (e.g., Pharmacology, Bioavailability, Schedule H, Loop Diuretics, Henderson-Hasselbalch) — NEVER transliterate English technical terms into Devanagari, and NEVER wrap English words in backticks (`) or single quotes in question titles, intros, or MCQs! ABSOLUTE HARD BAN on WhatsApp/Chat Roman Hinglish (NEVER write Hindi words like "ka, ke, ki, mein, hai, tha, thi, aur, par, se, jisne, hota, pehle, samajh" in Roman letters — NOT EVEN A SINGLE WORD!). ❌ FORBIDDEN: "18th century ka Enlightenment European history mein ek aisi revolution thi..." ✅ REQUIRED: "18वीं सदी का Enlightenment यूरोपीय इतिहास की एक ऐसी बौद्धिक क्रांति थी, जिसने अंधविश्वास को छोड़कर Reason (तर्क) और Scientific Method (वैज्ञानिक सोच) को सबसे ऊपर रखा।"';
     // Deterministic Runtime Anti-Roman-Hinglish Guard (zero WhatsApp Hinglish ever reaches screen!)
     function _hasRomanHinglishLeak(obj) {
       if (isPureEnglish || !obj) return false;
@@ -59598,9 +59984,10 @@ body.srs-review-active #smj-home-stage,
   function getPackProgress() {
     const key = getPackKey();
     if (!smjState.packs[key]) {
-      smjState.packs[key] = { learnDone: {}, proDone: {}, learnResume: {}, synthCards: [], syncedResetAt: 0 };
+      smjState.packs[key] = { learnDone: {}, proDone: {}, learnResume: {}, syncedResetAt: 0 };
     }
     const prog = smjState.packs[key];
+    if (prog.synthCards) delete prog.synthCards;
     if (!prog.learnResume || typeof prog.learnResume !== 'object') prog.learnResume = {};
     try {
       const appResetAt = (typeof appState !== 'undefined' && appState) ? Number(appState._resetAt || 0) : 0;
@@ -59618,7 +60005,7 @@ body.srs-review-active #smj-home-stage,
     const ts = Number(resetTs || Date.now());
     const keys = getAllPackKeysForCurrent();
     keys.forEach(k => {
-      smjState.packs[k] = { learnDone: {}, proDone: {}, learnResume: {}, synthCards: [], syncedResetAt: ts };
+      smjState.packs[k] = { learnDone: {}, proDone: {}, learnResume: {}, syncedResetAt: ts };
     });
     saveJourneyState();
     cachedPlan = null;
@@ -59649,8 +60036,10 @@ body.srs-review-active #smj-home-stage,
     return [];
   }
 
+  const __memSynthCardsByPack = new Map();
+
   function getPackLearnCards() {
-    const prog = getPackProgress();
+    const key = getPackKey();
     try {
       if (typeof currentPayload !== 'undefined' && currentPayload && Array.isArray(currentPayload.learnCards) && currentPayload.learnCards.length) {
         return currentPayload.learnCards;
@@ -59661,7 +60050,7 @@ body.srs-review-active #smj-home-stage,
         if (isDefault) return DEFAULT_CHAPTER_PAYLOAD.learnCards;
       }
     } catch (_) {}
-    return Array.isArray(prog.synthCards) ? prog.synthCards : [];
+    return __memSynthCardsByPack.get(key) || [];
   }
 
   function buildJourneyPlan() {
@@ -59678,10 +60067,13 @@ body.srs-review-active #smj-home-stage,
       const qIds = chunk.map(q => String(q.id));
       const lvlCards = learnCards.filter(c => Number(c.level) === levelNum);
 
-      // Determine clean chapter/unit name: prefer explicit learnCard chapter, else dominant question chapter/topic
+      // Determine clean chapter/unit name: prefer explicit learnCard chapter or sharded pack_meta chapter, else dominant question chapter/topic
       let chapterName = '';
+      const metaChMap = (window.__titanActivePackMeta && window.__titanActivePackMeta.learnLevelChapters) ? window.__titanActivePackMeta.learnLevelChapters : null;
       if (lvlCards.length && lvlCards[0].chapter) {
         chapterName = String(lvlCards[0].chapter).trim();
+      } else if (metaChMap && metaChMap[levelNum]) {
+        chapterName = String(metaChMap[levelNum]).trim();
       } else {
         const freq = new Map();
         chunk.forEach(q => {
@@ -59822,9 +60214,7 @@ body.srs-review-active #smj-home-stage,
         });
       });
     });
-    const prog = getPackProgress();
-    prog.synthCards = cards;
-    saveJourneyState();
+    __memSynthCardsByPack.set(getPackKey(), cards);
   }
 
   /* ---- Bespoke Scholarly Chapter Emblem SVGs ---- */
@@ -60105,7 +60495,7 @@ body.srs-review-active #smj-home-stage,
           <stop offset="50%" stop-color="var(--smj-rope-done-2)"/>
           <stop offset="100%" stop-color="var(--smj-rope-done-3)"/>
         </linearGradient>
-        <!-- iPadOS WebKit 60fps Lock: Zero SVG GaussianBlur on tall SVG -->
+        <!-- iPadOS WebKit 60fps Lock: Zero feGaussianBlur on tall SVG (uses crisp GPU halo stroke instead) -->
       </defs>`;
 
     for (let i = 0; i < pts.length - 1; i++) {
@@ -60121,7 +60511,7 @@ body.srs-review-active #smj-home-stage,
         pathsHtml += `<path class="smj-cord-done-glow" d="${d}"/>`;
         pathsHtml += `<path id="${segId}" class="smj-cord-done ${isWeaving ? 'smj-cord-unlocking' : ''}" d="${d}" style="--cord-len:${approxLen};${isWeaving ? `stroke-dasharray:${approxLen};` : ''}"/>`;
         pathsHtml += `<path class="smj-cord-pulse" d="${d}"/>`;
-        /* iPadOS 60fps Lock: Removed per-segment CPU SMIL animateMotion */
+        /* iPadOS 60fps Lock: Removed per-segment CPU SMIL <animateMotion> to eliminate WebKit main-thread hangs */
       } else {
         pathsHtml += `<path class="smj-cord-locked-base" d="${d}"/>`;
         pathsHtml += `<path class="smj-cord-locked-core" d="${d}"/>`;
@@ -60558,6 +60948,9 @@ body.srs-review-active #smj-home-stage,
     try {
       const ov = document.getElementById('smj-learn-overlay');
       if (ov) ov.classList.remove('open');
+      const bodyEl = document.getElementById('smj-learn-body');
+      if (bodyEl) bodyEl.innerHTML = '';
+      activeLearnSession = null;
       document.body.classList.remove('smj-learn-open');
       unlockAppBodyScroll();
       if (stopLearnVoice && typeof activeSpeakingQid === 'string' && activeSpeakingQid.startsWith('learn_')) {
@@ -60661,18 +61054,29 @@ body.srs-review-active #smj-home-stage,
     } catch (_) {}
   }
 
-  function startLearnLevel(levelNum, forceRestart = false) {
+  async function startLearnLevel(levelNum, forceRestart = false) {
     let plan = (cachedPlan && cachedPlan.packKey === getPackKey()) ? cachedPlan : buildJourneyPlan();
     let lv = plan.levels.find(x => x.level === levelNum);
     if (!lv) return;
-    if (!lv.learnCards.length) {
+    let levelCards = Array.isArray(lv.learnCards) && lv.learnCards.length ? lv.learnCards : [];
+    if (!levelCards.length && typeof loadLearnLevelFromVaultDB === 'function') {
+      const activePackId = (typeof safeGetStorage === 'function' && typeof ACTIVE_CH_KEY !== 'undefined') ? safeGetStorage(ACTIVE_CH_KEY) : '';
+      if (activePackId) {
+        try {
+          const sharded = await loadLearnLevelFromVaultDB(IDB_NAME, activePackId, levelNum);
+          if (Array.isArray(sharded) && sharded.length) levelCards = sharded;
+        } catch (_) {}
+      }
+    }
+    if (!levelCards.length) {
       synthesizeOfflineLearnCards(plan);
       plan = buildJourneyPlan();
       lv = plan.levels.find(x => x.level === levelNum);
+      levelCards = (lv && Array.isArray(lv.learnCards)) ? lv.learnCards : [];
     }
 
     const expandedQueue = [];
-    lv.learnCards.forEach((c, idx) => {
+    levelCards.forEach((c, idx) => {
       const hasBites = Array.isArray(c.bites) && c.bites.length > 0;
       const hasTeachContent = !!(hasBites || c.body || c.concept || c.formula);
       const isQuizType = (c.type === 'blank' || c.type === 'tf');
@@ -63581,9 +63985,21 @@ body.srs-review-active #smj-home-stage,
      Eliminates WebKit's 116 backdrop-filter blurs, 79 SVG drop-shadows, 238 infinite
      120Hz ProMotion locks, and Metal VRAM will-change exhaustion on iPad/iPhone.
      ============================================================================ */
-  html.is-ios-device *,
-  html.is-ios-device *::before,
-  html.is-ios-device *::after {
+  /* Targeted iOS/iPadOS GPU Shield (ZERO universal `*` wildcard traversal on WebKit!) */
+  html.is-ios-device .smj-popover-card,
+  html.is-ios-device .smj-streak-sheet,
+  html.is-ios-device .smj-safari-launch-card,
+  html.is-ios-device .smj-learn-body,
+  html.is-ios-device .titan-drawer,
+  html.is-ios-device .card,
+  html.is-ios-device .q-card,
+  html.is-ios-device .smj-node-caption,
+  html.is-ios-device .smj-chapter-banner,
+  html.is-ios-device .smj-header-bar,
+  html.is-ios-device #sticky-creature-bar,
+  html.is-ios-device #floating-pill,
+  html.is-ios-device .modal-card,
+  html.is-ios-device .modal-backdrop {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     will-change: auto !important;
@@ -63601,18 +64017,19 @@ body.srs-review-active #smj-home-stage,
   html.is-ios-device body.theme-paper .card,
   html.is-ios-device body.theme-paper .q-card,
   html.is-ios-device body.theme-sage .card,
-  html.is-ios-device body.theme-sage .q-card {
+  html.is-ios-device body.theme-sage .q-card,
+  html.is-ios-device body.theme-stage .card,
+  html.is-ios-device body.theme-stage .q-card {
     background-color: var(--card-bg, rgba(255, 255, 255, 0.97));
   }
-  /* Strip expensive WebKit offscreen drop-shadow filters on static/decorative elements (keep Learn SVGs, Genie & Celebrations glowing!) */
-  html.is-ios-device *:not(#smj-learn-overlay):not(#smj-learn-overlay *):not(.q-explanation svg):not(.q-explanation svg *):not(#smj-safari-launch-curtain):not(#smj-safari-launch-curtain *):not(#smj-cyclone-modal):not(#smj-cyclone-modal *):not(#smj-streak-backdrop):not(#smj-streak-backdrop *):not(#genie-spirit-toast):not(#genie-spirit-toast *):not(#btn-genie-lamp.is-glowing):not(#btn-genie-lamp.is-glowing *):not(#genie-voice-stage.is-active):not(#genie-voice-stage.is-active *) {
+  /* Targeted filter/loop reduction on heavy decorative layers only (zero `*` traversal, 100% live interactive animations!) */
+  html.is-ios-device .ambient-layer,
+  html.is-ios-device .smj-node-halo,
+  html.is-ios-device .smj-ambient-glow,
+  html.is-ios-device .smj-learn-ambient {
     filter: none !important;
     -webkit-filter: none !important;
-  }
-  /* Stop 238 decorative infinite CSS loops on iPad/iPhone so ProMotion drops 120Hz -> 10Hz,
-     while keeping Safari Sprint, Streak Clapping Genie, Cyclone Genie, Live Voice Genie, Agni Phoenix, Creature Leap & Spinners 100% LIVE! */
-  html.is-ios-device *:not(#smj-learn-overlay):not(#smj-learn-overlay *):not(.q-explanation svg):not(.q-explanation svg *):not(#smj-safari-launch-curtain):not(#smj-safari-launch-curtain *):not(#smj-cyclone-modal):not(#smj-cyclone-modal *):not(#smj-streak-backdrop):not(#smj-streak-backdrop *):not(#genie-spirit-toast):not(#genie-spirit-toast *):not(#btn-genie-lamp.is-glowing):not(#btn-genie-lamp.is-glowing *):not(#genie-voice-stage.is-active):not(#genie-voice-stage.is-active *):not(.cr-cheer-pop):not(.cr-cheer-pop *):not(.creature-leap):not(.creature-leap *):not(.is-running):not(.is-running *):not([class*="spin"]):not([class*="load"]) {
-    animation-iteration-count: 1 !important;
+    animation-play-state: paused !important;
   }
   /* Guarantee essential interactive, Learn SVG & Genie clapping animations ALWAYS run smoothly on iOS/iPadOS */
   html.is-ios-device #smj-learn-overlay.open,
@@ -63694,25 +64111,26 @@ body.srs-review-active #smj-home-stage,
     );
   }
 
-  // C. Smart 10-Second Reading-Idle Governor (zero visual loss during interaction, maximum battery while reading)
-  const IDLE_FREEZE_MS = __isIOS ? 3500 : 10000;
+  // C. Smart Reading-Idle Governor (disabled on iOS to eliminate 3.5s full-DOM style recalc thrashing; desktop/Android 10s)
+  const IDLE_FREEZE_MS = 10000;
   let idleTimer = null;
 
   function enterReadingIdle() {
-    if (document.hidden || hasActiveCinemaOrAudioModal()) return;
+    if (__isIOS || document.hidden || hasActiveCinemaOrAudioModal()) return;
     document.body.classList.add('titan-reading-idle');
     setSvgAnimationsPaused(true);
   }
 
   let lastWakeTs = 0;
   function wakeFromIdle() {
+    if (__isIOS) return;
     const now = Date.now();
     const wasIdle = document.body.classList.contains('titan-reading-idle');
     if (wasIdle) {
       document.body.classList.remove('titan-reading-idle');
       setSvgAnimationsPaused(false);
     } else if (now - lastWakeTs < 1200) {
-      return; /* Zero-overhead fast path during active scrolling/tapping on iPad */
+      return;
     }
     lastWakeTs = now;
     if (idleTimer) clearTimeout(idleTimer);
@@ -63720,9 +64138,50 @@ body.srs-review-active #smj-home-stage,
   }
 
   window.__titanWakeFromIdle = wakeFromIdle;
-  ['pointerdown', 'touchstart', 'click', 'scroll', 'keydown'].forEach(evt => {
-    window.addEventListener(evt, wakeFromIdle, { passive: true });
-  });
+  if (!__isIOS) {
+    ['pointerdown', 'touchstart', 'click', 'scroll', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, wakeFromIdle, { passive: true });
+    });
+  }
+
+  // C2. Viewport-Smart SMIL SVG IntersectionObserver (pauses off-screen diagram SVGs with zero layout thrash)
+  if (typeof IntersectionObserver !== 'undefined') {
+    const svgSmilObs = new IntersectionObserver((entries) => {
+      for (let i = 0; i < entries.length; i++) {
+        const svg = entries[i].target;
+        try {
+          if (entries[i].isIntersecting) {
+            if (typeof svg.unpauseAnimations === 'function') svg.unpauseAnimations();
+          } else {
+            if (typeof svg.pauseAnimations === 'function') svg.pauseAnimations();
+          }
+        } catch (_) {}
+      }
+    }, { rootMargin: '120px 0px' });
+    const observeSmilSvgs = (root) => {
+      if (!root || !root.querySelectorAll) return;
+      const list = root.querySelectorAll('.svg-wrap svg, .smj-svg-stage svg');
+      for (let i = 0; i < list.length; i++) {
+        if (!list[i].dataset.smilObs) {
+          list[i].dataset.smilObs = '1';
+          svgSmilObs.observe(list[i]);
+        }
+      }
+    };
+    window.__titanObserveSmilSvgs = observeSmilSvgs;
+    if (document.body && typeof MutationObserver !== 'undefined') {
+      let smilRaf = 0;
+      const mo = new MutationObserver(() => {
+        if (smilRaf) return;
+        smilRaf = requestAnimationFrame(() => {
+          smilRaf = 0;
+          observeSmilSvgs(document.body);
+        });
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+      observeSmilSvgs(document.body);
+    }
+  }
 
   // D. Tab-Hidden / Screen-Lock Deep Freeze
   document.addEventListener('visibilitychange', () => {
@@ -63791,9 +64250,15 @@ body.srs-review-active #smj-home-stage,
   /* iPadOS / iOS Standalone PWA Jetsam V2 GPU Metal VRAM Shield:
      Eliminate all 69 offscreen backdrop-filter Gaussian blur backing stores on iOS/Standalone PWA
      while preserving crisp translucent dark glass styling. */
-  body.titan-ios-jetsam-shield *,
-  body.titan-ios-jetsam-shield *::before,
-  body.titan-ios-jetsam-shield *::after {
+  body.titan-ios-jetsam-shield .modal-backdrop,
+  body.titan-ios-jetsam-shield .modal-card,
+  body.titan-ios-jetsam-shield .titan-drawer,
+  body.titan-ios-jetsam-shield .smj-popover-card,
+  body.titan-ios-jetsam-shield .smj-streak-sheet,
+  body.titan-ios-jetsam-shield .smj-safari-launch-card,
+  body.titan-ios-jetsam-shield .smj-header-bar,
+  body.titan-ios-jetsam-shield #sticky-creature-bar,
+  body.titan-ios-jetsam-shield #floating-pill {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
@@ -64201,7 +64666,7 @@ body.srs-review-active #smj-home-stage,
         createdAt: new Date().toISOString()
       };
     } else {
-      const exam = (document.getElementById('ts-exam')?.value || '').trim() || 'GPAT / NIPER / Pharmacist / D.Pharm';
+      const exam = (document.getElementById('ts-exam')?.value || '').trim() || 'GPAT / NIPER / AKTU B.Pharm';
       const learnLang = readActiveLearnLang();
       const selVaultEl = document.getElementById('ts-target-vault');
       const rawSelVault = selVaultEl ? selVaultEl.value : '';
