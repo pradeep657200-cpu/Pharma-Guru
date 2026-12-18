@@ -60424,6 +60424,10 @@ body.theme-light .smj-review-sub { color: #475569; }
     </div>
   </div>
   <div class="smj-learn-body" id="smj-learn-body"></div>
+  <button type="button" id="smj-learn-prev-fab" class="smj-learn-prev-fab" aria-label="Previous card" title="Go to previous card">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    <span>Prev</span>
+  </button>
 </div>
 
 <!-- 3D Cyclone Vortex Genie Celebration Modal -->
@@ -61929,6 +61933,19 @@ body.theme-light .smj-review-sub { color: #475569; }
     setTimeout(() => notifyGenieLiveSmjSync('Student moved to a Learn Mode card'), 45);
     const body = document.getElementById('smj-learn-body');
     const stepTxt = document.getElementById('smj-learn-step-txt');
+    const prevFab = document.getElementById('smj-learn-prev-fab');
+    if (prevFab) {
+      if (!prevFab.dataset.wired) {
+        prevFab.dataset.wired = '1';
+        prevFab.addEventListener('click', () => {
+          if (!activeLearnSession || activeLearnSession.index <= 0) return;
+          playUiTap();
+          activeLearnSession.index--;
+          renderLearnStep();
+        });
+      }
+      prevFab.classList.toggle('is-visible', sess.index > 0 && sess.index < sess.queue.length);
+    }
 
     if (sess.index >= sess.queue.length) {
       const prog = getPackProgress();
@@ -62096,13 +62113,12 @@ body.theme-light .smj-review-sub { color: #475569; }
       const leftItems = activePairs.map((p, i) => ({ i, text: p.left || p[0] }));
       const rightItems = activePairs.map((p, i) => ({ i, text: p.right || p[1] })).sort(() => Math.random() - 0.5);
       body.innerHTML = `
-        <div class="smj-drill-card" id="smj-active-card">
+        <div class="smj-drill-card is-test-card" id="smj-active-card">
           <div class="smj-card-top-row">
             <span class="smj-drill-badge">FAMILY MATCH</span>
             <span class="smj-phase-dots">${activePairs.length} Pairs</span>
           </div>
-          <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
-          <p class="smj-teach-body" style="margin-bottom:12px;font-size:0.9rem;color:var(--muted);">${renderSmjMath(matchPrompt)}</p>
+          <p class="smj-teach-body smj-test-subprompt" style="margin-bottom:12px;font-size:0.9rem;color:var(--muted);">${renderSmjMath(matchPrompt)}</p>
           <div class="smj-match-stage" id="smj-match-stage">
             <svg class="smj-match-svg" id="smj-match-svg" aria-hidden="true"></svg>
             <div class="smj-match-grid">
@@ -62199,13 +62215,12 @@ body.theme-light .smj-review-sub { color: #475569; }
         const noEnterCls = orderInitialMounted ? ' smj-no-enter' : '';
         orderInitialMounted = true;
         body.innerHTML = `
-          <div class="smj-drill-card${noEnterCls}" id="smj-active-card">
+          <div class="smj-drill-card is-test-card${noEnterCls}" id="smj-active-card">
             <div class="smj-card-top-row">
               <span class="smj-drill-badge">3D SEQUENCE ORDER</span>
               <span class="smj-phase-dots">${currentOrder.length} Steps</span>
             </div>
-            <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
-            <p class="smj-teach-body" style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">${renderSmjMath(orderBody)}</p>
+            <p class="smj-teach-body smj-test-subprompt" style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">${renderSmjMath(orderBody)}</p>
             <div class="smj-order-list" id="smj-order-list">
               ${currentOrder.map((it, pos) => {
                 const slotCls = verifiedState ? (it.idx === pos ? 'is-slot-ok' : 'is-slot-bad') : '';
@@ -62319,13 +62334,12 @@ body.theme-light .smj-review-sub { color: #475569; }
       const correctAns = (card.answer === true || String(card.answer).toLowerCase() === 'true') ? 'True' : 'False';
       const stmtText = getCardField(card, 'statement') || getCardField(card, 'prompt') || getCardField(card, 'body') || '';
       body.innerHTML = `
-        <div class="smj-drill-card" id="smj-active-card">
+        <div class="smj-drill-card is-test-card" id="smj-active-card">
           <div class="smj-card-top-row">
             <span class="smj-drill-badge is-trap">${card._isMicroRecall ? `QUICK RECALL ${Number(card._biteIdx || 0) + 1} / ${Number(card._biteTotal || 1)}` : 'TRUE / FALSE TRAP'}</span>
             <span class="smj-phase-dots">${(() => { const n = Number(card._biteTotal || 1) + 1; const cur = card._isMicroRecall ? Number(card._biteIdx || 0) : (n - 1); return Array.from({ length: n }, (_, d) => `<span class="smj-phase-dot ${d < cur ? 'done' : (d === cur ? 'active' : '')}"></span>`).join(''); })()}</span>
           </div>
           ${card._retry ? `<div class="smj-retry-badge">🔁 Reinforce Memory</div>` : ''}
-          <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
           <div class="smj-drill-prompt">${renderSmjMath(stmtText)}</div>
           <div class="smj-tf-grid">
             <button type="button" class="smj-tf-btn" data-val="True">
@@ -62384,13 +62398,12 @@ body.theme-light .smj-review-sub { color: #475569; }
     const promptHtml = renderSmjMath(blankPromptRaw.replace(/___+/g, '@@SMJ_BLANK@@')).replace(/@@SMJ_BLANK@@/g, '<span class="smj-blank-slot" id="smj-blank-slot">_____</span>');
 
     body.innerHTML = `
-      <div class="smj-drill-card" id="smj-active-card">
+      <div class="smj-drill-card is-test-card" id="smj-active-card">
         <div class="smj-card-top-row">
           <span class="smj-drill-badge">${card._retry ? 'QUICK RETRY' : (card._isMicroRecall ? `QUICK RECALL ${Number(card._biteIdx || 0) + 1} / ${Number(card._biteTotal || 1)}` : 'FILL IN THE BLANK')}</span>
           <span class="smj-phase-dots">${(() => { const n = Number(card._biteTotal || 1) + 1; const cur = card._isMicroRecall ? Number(card._biteIdx || 0) : (n - 1); return Array.from({ length: n }, (_, d) => `<span class="smj-phase-dot ${d < cur ? 'done' : (d === cur ? 'active' : '')}"></span>`).join(''); })()}</span>
         </div>
         ${card._retry ? `<div class="smj-retry-badge">🔁 Reinforce Memory</div>` : ''}
-        <h3 class="smj-drill-title">${renderSmjMath(cardTitle)}</h3>
         <div class="smj-drill-prompt">${promptHtml}</div>
         <div class="smj-chip-tray">
           ${opts.map(o => `<button type="button" class="smj-chip-btn" data-val="${escHtml(o)}">${renderSmjMath(o)}</button>`).join('')}
@@ -64594,7 +64607,6 @@ body.theme-light .smj-review-sub { color: #475569; }
   body.titan-reading-idle .smj-node-btn,
   body.titan-reading-idle .smj-start-tag,
   body.titan-reading-idle .smj-cord-pulse,
-  body.titan-reading-idle .genie-lamp-btn,
   body.titan-bg-sleep .ambient-layer,
   body.titan-bg-sleep .nature-scenery,
   body.titan-bg-sleep #living-creature,
@@ -64810,6 +64822,151 @@ body.theme-light .smj-review-sub { color: #475569; }
   html.is-ios-device .smj-level-row {
     contain: layout style;
   }
+  /* =====================================================================
+     iPAD & DESKTOP EYE-COMFORT LEARN TEST TYPOGRAPHY + CUTE PREV FAB
+     ===================================================================== */
+  .smj-learn-prev-fab {
+    position: fixed;
+    left: calc(14px + env(safe-area-inset-left, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 1009;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 13px 8px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--smj-glass-border, rgba(148, 163, 184, 0.28));
+    background: var(--smj-chip-bg, rgba(255, 255, 255, 0.78));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--ink, #0F172A);
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px) scale(0.94);
+    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #smj-learn-overlay .smj-learn-body {
+    padding-bottom: 74px;
+  }
+  #smj-learn-overlay.open .smj-learn-prev-fab.is-visible {
+    opacity: 0.86;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+  .smj-learn-prev-fab:hover {
+    opacity: 1;
+    border-color: var(--accent, #38BDF8);
+    transform: translateY(-1.5px) scale(1.03);
+  }
+  .smj-learn-prev-fab:active {
+    transform: translateY(1px) scale(0.95);
+  }
+  body.theme-night .smj-learn-prev-fab {
+    background: rgba(15, 23, 42, 0.78);
+    border-color: rgba(148, 163, 184, 0.26);
+    color: #E2E8F0;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  }
+
+  /* Eye-Comfort Large Fonts on iPad & Tablet (arm's-length readability) */
+  @media (min-width: 768px) {
+    #smj-learn-overlay .smj-learn-body {
+      width: min(100%, 796px);
+      padding-bottom: 80px;
+    }
+    #smj-learn-overlay .smj-drill-card {
+      max-width: 760px;
+      padding: 28px 32px;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-drill-prompt {
+      font-size: 1.28rem;
+      line-height: 1.66;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-blank-slot {
+      min-width: 108px;
+      padding: 3px 16px;
+      font-size: 1.18rem;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-chip-tray {
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-chip-btn {
+      font-size: 1.12rem;
+      padding: 16px 20px;
+      min-height: 56px;
+      border-radius: 18px;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-tf-btn {
+      font-size: 1.18rem;
+      padding: 20px 18px;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-match-tile {
+      font-size: 1.08rem;
+      padding: 15px 18px;
+      line-height: 1.45;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-order-item {
+      padding: 15px 18px;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-order-text {
+      font-size: 1.08rem;
+      line-height: 1.45;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-test-subprompt {
+      font-size: 1.12rem !important;
+      line-height: 1.55;
+      margin-bottom: 16px !important;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-feedback-bar {
+      font-size: 1.04rem;
+      line-height: 1.55;
+    }
+    .smj-learn-prev-fab {
+      left: calc(20px + env(safe-area-inset-left, 0px));
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      padding: 9px 15px 9px 12px;
+      font-size: 0.84rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    #smj-learn-overlay .smj-learn-body {
+      width: min(100%, 856px);
+    }
+    #smj-learn-overlay .smj-drill-card {
+      max-width: 820px;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-drill-prompt {
+      font-size: 1.36rem;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-chip-btn {
+      font-size: 1.18rem;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-tf-btn {
+      font-size: 1.24rem;
+    }
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-match-tile,
+    #smj-learn-overlay .smj-drill-card.is-test-card .smj-order-text {
+      font-size: 1.14rem;
+    }
+  }
+  /* Living Genie Lamp: smooth GPU float stays alive while reading/studying (pauses only in background tab) */
+  body:not(.titan-bg-sleep) #btn-genie-lamp,
+  body:not(.titan-bg-sleep) #btn-genie-lamp *,
+  body:not(.titan-bg-sleep) .genie-lamp-btn,
+  body:not(.titan-bg-sleep) .genie-lamp-btn *,
+  body:not(.titan-bg-sleep) .genie-lamp-svg {
+    animation-play-state: running !important;
+  }
+
 </style>
 <script id="titan-battery-governor-js">
 (function() {
