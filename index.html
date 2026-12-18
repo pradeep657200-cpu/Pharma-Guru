@@ -23226,10 +23226,14 @@ function enrollSrsQuestion(qid, reason) {
     appState.leitnerMeta[qid] = {
       stage: 1,
       dueDate: tomorrow,
+      dueAtMs: null,
       lastReviewed: Date.now(),
       reviews: existing ? existing.reviews + 1 : 1,
       lapses: existing ? existing.lapses + (reason === 'wrong' ? 1 : 0) : (reason === 'wrong' ? 1 : 0),
-      mastered: false
+      mastered: false,
+      verifyOnly: false,
+      verifyStep: null,
+      exportedToAnki: false
     };
   }
   updateSrsUiBadges();
@@ -23489,7 +23493,9 @@ async function scanGlobalSrsAcrossAllVaults() {
           verifyCnt,
           tmrwCnt,
           ankiReadyIds,
-          questions: qs,
+          questions: (entry.payload && Array.isArray(entry.payload.questions))
+            ? entry.payload.questions
+            : ((pr.id === currentVaultId && sKey === STORAGE_KEY && Array.isArray(QUIZ_DATA)) ? QUIZ_DATA : null),
           isCurrent: (pr.id === currentVaultId && sKey === STORAGE_KEY)
         });
       }
@@ -23717,11 +23723,25 @@ function triggerBlobDownload(blob, filename) {
   setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
 }
 
-function runAnkiExportStep1Download() {
+async function runAnkiExportStep1Download() {
   const selectedItems = (__globalSrsSnapshot.items || []).filter(it => __gsrsSelectedKeys.has(it.itemKey) && it.ankiReadyIds.length > 0);
   if (!selectedItems.length) {
     showToast('⚠️ पहले कम से कम 1 Subject tick करो!');
     return;
+  }
+  // Hydrate full questions on demand from IDB for non-active packs
+  for (const it of selectedItems) {
+    if (!Array.isArray(it.questions) || !it.questions.length) {
+      try {
+        if (typeof loadFullPackEntryFromVaultDB === 'function' && typeof getVaultDbName === 'function') {
+          const full = await loadFullPackEntryFromVaultDB(getVaultDbName(it.vaultId), it.packId);
+          if (full && full.payload && Array.isArray(full.payload.questions)) {
+            it.questions = full.payload.questions;
+          }
+        }
+      } catch (_) {}
+      if (!Array.isArray(it.questions)) it.questions = [];
+    }
   }
   const safeSlug = (s) => String(s || 'Subject').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 38) || 'Subject';
   const todayStr = getLocalDateStr(0);
@@ -24007,9 +24027,10 @@ function renderSrsDashboard() {
   const pullBar = document.getElementById('srs-pull-today-bar');
   if (pullBar) {
     const todayStr = getLocalDateStr(0);
+    const nowMs = Date.now();
     const futureActive = QUIZ_DATA.filter(q => {
       const r = normalizeSrsRecord(appState.leitnerMeta && appState.leitnerMeta[q.id]);
-      return r && !r.mastered && r.dueDate && r.dueDate > todayStr;
+      return r && !r.mastered && !r.exportedToAnki && !isSrsRecordDueNow(r, todayStr, nowMs);
     });
     if (futureActive.length > 0 && !appState.srsPaused) {
       document.getElementById('srs-pull-today-text').textContent = `⚡ ${futureActive.length} upcoming questions scheduled for later dates.`;
@@ -24120,12 +24141,13 @@ function startSrsReviewSession() {
 
 function pullAllFutureSrsToToday() {
   const todayStr = getLocalDateStr(0);
+  const nowMs = Date.now();
   appState.leitnerMeta = appState.leitnerMeta || {};
   let pulled = 0;
   QUIZ_DATA.forEach(q => {
     const r = normalizeSrsRecord(appState.leitnerMeta[q.id]);
-    if (r && !r.mastered && r.dueDate && r.dueDate > todayStr) {
-      appState.leitnerMeta[q.id] = Object.assign({}, r, { dueDate: todayStr, lastReviewed: Date.now() });
+    if (r && !r.mastered && !r.exportedToAnki && !isSrsRecordDueNow(r, todayStr, nowMs)) {
+      appState.leitnerMeta[q.id] = Object.assign({}, r, { dueDate: todayStr, dueAtMs: null, lastReviewed: nowMs });
       pulled++;
     }
   });
@@ -24134,6 +24156,7 @@ function pullAllFutureSrsToToday() {
   saveState();
   checkDueBanner();
   renderSrsDashboard();
+  if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
   showToast(`⚡ ${pulled} questions moved to Today's Review`);
 }
 
@@ -24255,6 +24278,7 @@ function exitSrsReviewMode(silent = false) {
   srsEliminatedOpts = {};
   updateSrsActiveBanner();
   updateSpecialRetryCard();
+  checkDueBanner();
   if (!silent) {
     if (window.__smjReturnAfterSession && window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.open === 'function') {
       window.__smjReturnAfterSession = false;
@@ -27434,7 +27458,7 @@ function handleAnswerClick(qid, origIdx) {
   const isCorrect = origIdx === q.ans;
   try {
     if (window.ShastryaStreak && typeof window.ShastryaStreak.recordActivity === 'function') {
-      const actKind = (typeof srsReviewMode !== 'undefined' && srsReviewMode) ? 'srs' : 'pro';
+      const actKind = (typeof srsReviewActive !== 'undefined' && srsReviewActive) ? 'srs' : 'pro';
       window.ShastryaStreak.recordActivity(actKind, 1);
     }
   } catch (_) {}
@@ -29167,13 +29191,22 @@ function bindEvents() {
       if (vM && vM.style.display === 'flex') closeVoiceModal();
     }
   });
+  let __srsLastTickDueCount = -1;
   setInterval(() => {
     if (document.hidden) return;
     const nowDate = getLocalDateStr(0);
-    if (srsLastLocalDate && nowDate !== srsLastLocalDate) {
+    const curDueNow = (!appState || appState.srsPaused) ? 0 : getDueQuestionIds().length;
+    const dayRolled = Boolean(srsLastLocalDate && nowDate !== srsLastLocalDate);
+    const newlyMatured = (__srsLastTickDueCount >= 0 && curDueNow > __srsLastTickDueCount);
+    __srsLastTickDueCount = curDueNow;
+    if (dayRolled || newlyMatured) {
       checkDueBanner();
-      const dCnt = getDueQuestionIds().length;
-      if (dCnt > 0 && !appState.srsPaused) showToast(`🌙 ${dCnt} questions due for Today's Review`);
+      if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
+      if (dayRolled && curDueNow > 0 && !appState.srsPaused) {
+        showToast(`🌙 ${curDueNow} questions due for Today's Review`);
+      } else if (newlyMatured && !appState.srsPaused) {
+        showToast(`⏰ ${curDueNow} questions now due for Review`);
+      }
     }
   }, 60000);
 
@@ -33973,7 +34006,7 @@ function applyRecallLadderSelection(qid, rlKey) {
     bar.querySelectorAll('.rl-pill').forEach(b => b.classList.toggle('active', b.dataset.rl === rlKey));
   }
   saveState();
-  updateSrsUiBadges();
+  checkDueBanner();
   if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
 }
 
@@ -66999,18 +67032,19 @@ html, body {
 
   function computeDueCounts() {
     let localDue = 0;
-    let globalDue = 0;
+    let otherDue = 0;
     try {
       if (typeof appState !== 'undefined' && appState && !appState.srsPaused && typeof getDueQuestionIds === 'function') {
         localDue = getDueQuestionIds().length;
       }
     } catch (_) {}
     try {
-      if (typeof __globalSrsSnapshot !== 'undefined' && __globalSrsSnapshot && typeof __globalSrsSnapshot.totalDue === 'number') {
-        globalDue = __globalSrsSnapshot.totalDue;
+      if (typeof __globalSrsSnapshot !== 'undefined' && __globalSrsSnapshot && typeof __globalSrsSnapshot.otherDue === 'number') {
+        otherDue = __globalSrsSnapshot.otherDue;
       }
     } catch (_) {}
-    return { localDue, globalDue, totalDue: Math.max(localDue, globalDue) };
+    const totalDue = localDue + otherDue;
+    return { localDue, globalDue: totalDue, otherDue, totalDue };
   }
 
   function renderReviewDock() {
