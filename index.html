@@ -22081,58 +22081,155 @@ function escapeHtml(s) {
    Handles \frac{a}{b}, \sqrt{x}, sub/sup (_{}, ^{}, H_2O), Greek & ops
    ===================================================================== */
 const TITAN_LATEX_SYMS = [
-  ['\\alpha', 'α'], ['\\beta', 'β'], ['\\gamma', 'γ'], ['\\Gamma', 'Γ'],
-  ['\\delta', 'δ'], ['\\Delta', 'Δ'], ['\\varepsilon', 'ε'], ['\\epsilon', 'ε'],
-  ['\\eta', 'η'], ['\\vartheta', 'ϑ'], ['\\theta', 'θ'], ['\\Theta', 'Θ'],
-  ['\\iota', 'ι'], ['\\lambda', 'λ'], ['\\Lambda', 'Λ'],
-  ['\\mu', 'μ'], ['\\nu', 'ν'], ['\\varpi', 'ϖ'], ['\\pi', 'π'], ['\\Pi', 'Π'],
-  ['\\varrho', 'ϱ'], ['\\rho', 'ρ'], ['\\varsigma', 'ς'], ['\\sigma', 'σ'], ['\\Sigma', 'Σ'],
-  ['\\tau', 'τ'], ['\\upsilon', 'υ'], ['\\Upsilon', 'Υ'],
-  ['\\varphi', 'φ'], ['\\phi', 'φ'], ['\\Phi', 'Φ'], ['\\psi', 'ψ'], ['\\Psi', 'Ψ'],
-  ['\\omega', 'ω'], ['\\Omega', 'Ω'], ['\\kappa', 'κ'], ['\\zeta', 'ζ'],
-  ['\\xi', 'ξ'], ['\\Xi', 'Ξ'], ['\\chi', 'χ'],
-  ['\\angle', '∠'], ['\\measuredangle', '∡'], ['\\triangle', '△'], ['\\perp', '⊥'], ['\\parallel', '∥'],
-  ['\\therefore', '∴'], ['\\because', '∵'], ['\\simeq', '≃'], ['\\sim', '∼'], ['\\cong', '≅'],
-  ['\\sum', '∑'], ['\\prod', '∏'], ['\\iiint', '∭'], ['\\iint', '∬'], ['\\oint', '∮'], ['\\int', '∫'],
-  ['\\times', '×'], ['\\cdot', '·'], ['\\pm', '±'], ['\\mp', '∓'], ['\\div', '÷'],
-  ['\\ast', '∗'], ['\\star', '★'], ['\\bullet', '•'], ['\\oplus', '⊕'], ['\\otimes', '⊗'],
-  ['\\leq', '≤'], ['\\le', '≤'], ['\\geq', '≥'], ['\\ge', '≥'], ['\\nleq', '≰'], ['\\ngeq', '≱'],
-  ['\\neq', '≠'], ['\\ne', '≠'], ['\\approx', '≈'], ['\\equiv', '≡'], ['\\doteq', '≐'],
-  ['\\infty', '∞'], ['\\propto', '∝'], ['\\prime', '′'],
-  ['\\Leftrightarrow', '⇔'], ['\\Rightarrow', '⇒'], ['\\Leftarrow', '⇐'],
-  ['\\leftrightarrow', '↔'], ['\\rightarrow', '→'], ['\\leftarrow', '←'], ['\\to', '→'], ['\\mapsto', '↦'],
-  ['\\nearrow', '↗'], ['\\searrow', '↘'], ['\\swarrow', '↙'], ['\\nwarrow', '↖'],
-  ['\\degree', '°'], ['\\circ', '°'], ['\\partial', '∂'], ['\\nabla', '∇'],
-  ['\\bmod', ' mod '], ['\\mod', ' mod '], ['\\gcd', 'gcd'], ['\\lcm', 'lcm'], ['\\det', 'det'],
-  ['\\arg', 'arg'], ['\\sup', 'sup'], ['\\inf', 'inf'], ['\\Pr', 'Pr'],
-  ['\\arcsin', 'arcsin'], ['\\arccos', 'arccos'], ['\\arctan', 'arctan'],
-  ['\\sinh', 'sinh'], ['\\cosh', 'cosh'], ['\\tanh', 'tanh'],
-  ['\\min', 'min'], ['\\max', 'max'], ['\\sin', 'sin'], ['\\cos', 'cos'], ['\\tan', 'tan'],
-  ['\\cot', 'cot'], ['\\sec', 'sec'], ['\\csc', 'csc'], ['\\log', 'log'], ['\\ln', 'ln'],
-  ['\\exp', 'exp'], ['\\lim', 'lim'], ['\\deg', '°'],
-  ['\\forall', '∀'], ['\\nexists', '∄'], ['\\exists', '∃'], ['\\neg', '¬'], ['\\lnot', '¬'],
-  ['\\land', '∧'], ['\\wedge', '∧'], ['\\lor', '∨'], ['\\vee', '∨'],
-  ['\\subseteq', '⊆'], ['\\supseteq', '⊇'], ['\\nsubseteq', '⊈'], ['\\subset', '⊂'], ['\\supset', '⊃'],
-  ['\\cup', '∪'], ['\\cap', '∩'], ['\\emptyset', '∅'], ['\\varnothing', '∅'], ['\\setminus', '∖'],
-  ['\\in', '∈'], ['\\notin', '∉'], ['\\ni', '∋'],
+  // Greek lowercase & uppercase (all variants)
+  ['\\varepsilon', 'ε'], ['\\vartheta', 'ϑ'], ['\\varpi', 'ϖ'], ['\\varrho', 'ϱ'],
+  ['\\varsigma', 'ς'], ['\\varphi', 'φ'], ['\\varkappa', 'ϰ'], ['\\digamma', 'ϝ'],
+  ['\\alpha', 'α'], ['\\Alpha', 'Α'], ['\\beta', 'β'], ['\\Beta', 'Β'],
+  ['\\gamma', 'γ'], ['\\Gamma', 'Γ'], ['\\delta', 'δ'], ['\\Delta', 'Δ'],
+  ['\\epsilon', 'ε'], ['\\Epsilon', 'Ε'], ['\\zeta', 'ζ'], ['\\Zeta', 'Ζ'],
+  ['\\eta', 'η'], ['\\Eta', 'Η'], ['\\theta', 'θ'], ['\\Theta', 'Θ'],
+  ['\\iota', 'ι'], ['\\Iota', 'Ι'], ['\\kappa', 'κ'], ['\\Kappa', 'Κ'],
+  ['\\lambda', 'λ'], ['\\Lambda', 'Λ'], ['\\mu', 'μ'], ['\\Mu', 'Μ'],
+  ['\\nu', 'ν'], ['\\Nu', 'Ν'], ['\\xi', 'ξ'], ['\\Xi', 'Ξ'],
+  ['\\omicron', 'ο'], ['\\Omicron', 'Ο'], ['\\pi', 'π'], ['\\Pi', 'Π'],
+  ['\\rho', 'ρ'], ['\\Rho', 'Ρ'], ['\\sigma', 'σ'], ['\\Sigma', 'Σ'],
+  ['\\tau', 'τ'], ['\\Tau', 'Τ'], ['\\upsilon', 'υ'], ['\\Upsilon', 'Υ'],
+  ['\\phi', 'φ'], ['\\Phi', 'Φ'], ['\\chi', 'χ'], ['\\Chi', 'Χ'],
+  ['\\psi', 'ψ'], ['\\Psi', 'Ψ'], ['\\omega', 'ω'], ['\\Omega', 'Ω'],
+
+  // Units, Angstrom, Physics & Special Letters
+  ['\\angstrom', 'Å'], ['\\AA', 'Å'], ['\\celsius', '°C'], ['\\degC', '°C'],
+  ['\\ohm', 'Ω'], ['\\micro', 'μ'], ['\\degree', '°'], ['\\deg', '°'],
+  ['\\hslash', 'ℏ'], ['\\hbar', 'ℏ'], ['\\ell', 'ℓ'], ['\\wp', '℘'],
+  ['\\Re', 'ℜ'], ['\\Im', 'ℑ'], ['\\aleph', 'ℵ'], ['\\beth', 'ℶ'],
+  ['\\imath', 'ı'], ['\\jmath', 'ȷ'], ['\\mho', '℧'], ['\\eth', 'ð'], ['\\Finv', 'Ⅎ'],
+  ['\\AE', 'Æ'], ['\\ae', 'æ'], ['\\OE', 'Œ'], ['\\oe', 'œ'], ['\\ss', 'ß'],
+  ['\\O', 'Ø'], ['\\o', 'ø'], ['\\P', '¶'], ['\\S', '§'],
+  ['\\copyright', '©'], ['\\pounds', '£'], ['\\yen', '¥'], ['\\euro', '€'],
+  ['\\checkmark', '✓'], ['\\maltese', '✠'],
+
+  // Norms, Vertical Bars, Brackets & Delimiters
+  ['\\lVert', '‖'], ['\\rVert', '‖'], ['\\Vert', '‖'],
+  ['\\lvert', '|'], ['\\rvert', '|'], ['\\vert', '|'],
+  ['\\nparallel', '∦'], ['\\parallel', '∥'], ['\\nmid', '∤'], ['\\mid', '|'], ['\\divides', '|'],
+  ['\\smallsetminus', '∖'], ['\\setminus', '∖'], ['\\backslash', '∖'],
+  ['\\lbrace', '{'], ['\\rbrace', '}'], ['\\lbrack', '['], ['\\rbrack', ']'],
+  ['\\llangle', '⟪'], ['\\rrangle', '⟫'], ['\\llbracket', '⟦'], ['\\rrbracket', '⟧'],
   ['\\lfloor', '⌊'], ['\\rfloor', '⌋'], ['\\lceil', '⌈'], ['\\rceil', '⌉'],
   ['\\langle', '⟨'], ['\\rangle', '⟩'],
-  ['\\uparrow', '↑'], ['\\downarrow', '↓'], ['\\updownarrow', '↕'],
+  ['\\ulcorner', '⌜'], ['\\urcorner', '⌝'], ['\\llcorner', '⌞'], ['\\lrcorner', '⌟'],
+
+  // Big Operators, Calculus & Integrals
+  ['\\oiiint', '∰'], ['\\oiint', '∯'], ['\\iiint', '∭'], ['\\iint', '∬'],
+  ['\\oint', '∮'], ['\\idotsint', '∫⋯∫'], ['\\int', '∫'],
+  ['\\coprod', '∐'], ['\\prod', '∏'], ['\\sum', '∑'],
+  ['\\bigotimes', '⨂'], ['\\bigoplus', '⨁'], ['\\bigodot', '⨀'],
+  ['\\bigcup', '⋃'], ['\\bigcap', '⋂'], ['\\bigsqcup', '⨆'], ['\\biguplus', '⨄'],
+  ['\\bigvee', '⋁'], ['\\bigwedge', '⋀'],
+  ['\\partial', '∂'], ['\\nabla', '∇'], ['\\infty', '∞'], ['\\surd', '√'],
+
+  // Binary Operators, Geometry & Shapes
+  ['\\times', '×'], ['\\centerdot', '·'], ['\\cdotp', '·'], ['\\cdot', '·'], ['\\ldotp', '.'],
+  ['\\pm', '±'], ['\\mp', '∓'], ['\\div', '÷'], ['\\ast', '∗'], ['\\star', '★'],
+  ['\\bullet', '•'], ['\\circ', '°'], ['\\bigcirc', '○'],
+  ['\\oplus', '⊕'], ['\\ominus', '⊖'], ['\\otimes', '⊗'], ['\\oslash', '⊘'], ['\\odot', '⊙'],
+  ['\\amalg', '⨿'], ['\\uplus', '⊎'], ['\\sqcap', '⊓'], ['\\sqcup', '⊔'], ['\\wr', '≀'],
+  ['\\ddagger', '‡'], ['\\dagger', '†'], ['\\diamondsuit', '♦'], ['\\diamond', '◇'], ['\\lozenge', '◊'],
+  ['\\blacksquare', '■'], ['\\square', '□'], ['\\Box', '□'],
+  ['\\blacktriangledown', '▼'], ['\\blacktriangle', '▲'],
+  ['\\bigtriangleup', '△'], ['\\bigtriangledown', '▽'],
+  ['\\triangleleft', '◁'], ['\\triangleright', '▷'], ['\\triangle', '△'],
+  ['\\sphericalangle', '∢'], ['\\measuredangle', '∡'], ['\\angle', '∠'],
+  ['\\perp', '⊥'], ['\\bot', '⊥'], ['\\top', '⊤'],
+  ['\\therefore', '∴'], ['\\because', '∵'], ['\\backprime', '‵'], ['\\prime', '′'],
+  ['\\flat', '♭'], ['\\natural', '♮'], ['\\sharp', '♯'],
+  ['\\clubsuit', '♣'], ['\\heartsuit', '♥'], ['\\spadesuit', '♠'], ['\\colon', ':'],
+
+  // Relations, Comparisons & Equivalence
+  ['\\nleqslant', '≰'], ['\\ngeqslant', '≱'], ['\\leqslant', '⩽'], ['\\geqslant', '⩾'],
+  ['\\nleq', '≰'], ['\\ngeq', '≱'], ['\\leq', '≤'], ['\\le', '≤'], ['\\geq', '≥'], ['\\ge', '≥'],
+  ['\\leqq', '≦'], ['\\geqq', '≧'], ['\\lesssim', '≲'], ['\\gtrsim', '≳'],
+  ['\\lessapprox', '⪅'], ['\\gtrapprox', '⪆'], ['\\lneq', '⪇'], ['\\gneq', '⪈'],
+  ['\\lll', '⋘'], ['\\ggg', '⋙'], ['\\ll', '≪'], ['\\gg', '≫'],
+  ['\\nless', '≮'], ['\\ngtr', '≯'],
+  ['\\nequiv', '≢'], ['\\equiv', '≡'], ['\\neq', '≠'], ['\\ne', '≠'],
+  ['\\approxeq', '≊'], ['\\approx', '≈'], ['\\simeq', '≃'], ['\\ncong', '≇'], ['\\cong', '≅'],
+  ['\\nsim', '≁'], ['\\sim', '∼'], ['\\asymp', '≍'], ['\\varpropto', '∝'], ['\\propto', '∝'],
+  ['\\fallingdotseq', '≒'], ['\\risingdotseq', '≓'], ['\\doteq', '≐'],
+  ['\\triangleq', '≜'], ['\\circeq', '≗'], ['\\eqsim', '≂'], ['\\bumpeq', '≏'], ['\\Bumpeq', '≎'],
+  ['\\preceq', '≼'], ['\\succeq', '≽'], ['\\precsim', '≾'], ['\\succsim', '≿'],
+  ['\\nprec', '⊀'], ['\\nsucc', '⊁'], ['\\prec', '≺'], ['\\succ', '≻'],
+  ['\\bowtie', '⋈'], ['\\nvdash', '⊬'], ['\\nvDash', '⊭'], ['\\Vdash', '⊩'],
+  ['\\vDash', '⊨'], ['\\models', '⊨'], ['\\vdash', '⊢'], ['\\dashv', '⊣'],
+
+  // Logic & Set Theory
+  ['\\forall', '∀'], ['\\nexists', '∄'], ['\\exists', '∃'],
+  ['\\lnot', '¬'], ['\\neg', '¬'], ['\\land', '∧'], ['\\wedge', '∧'], ['\\lor', '∨'], ['\\vee', '∨'],
+  ['\\barwedge', '⊼'], ['\\veebar', '⊻'], ['\\intercal', '⊺'], ['\\xor', '⊕'],
+  ['\\nsubseteq', '⊈'], ['\\nsupseteq', '⊉'], ['\\subsetneq', '⊊'], ['\\supsetneq', '⊋'],
+  ['\\nsubset', '⊄'], ['\\nsupset', '⊅'], ['\\subseteq', '⊆'], ['\\supseteq', '⊇'],
+  ['\\sqsubseteq', '⊑'], ['\\sqsupseteq', '⊒'], ['\\sqsubset', '⊏'], ['\\sqsupset', '⊐'],
+  ['\\Subset', '⋐'], ['\\Supset', '⋑'], ['\\subset', '⊂'], ['\\supset', '⊃'],
+  ['\\cup', '∪'], ['\\cap', '∩'], ['\\varnothing', '∅'], ['\\emptyset', '∅'],
+  ['\\notin', '∉'], ['\\notni', '∌'], ['\\owns', '∋'], ['\\in', '∈'], ['\\ni', '∋'],
+
+  // Arrows (Math, Chemistry, Equilibrium, Logic)
+  ['\\Longleftrightarrow', '⟺'], ['\\Longrightarrow', '⟹'], ['\\Longleftarrow', '⟸'],
+  ['\\longleftrightarrow', '⟷'], ['\\longrightarrow', '⟶'], ['\\longleftarrow', '⟵'],
+  ['\\longmapsto', '⟼'], ['\\nLeftrightarrow', '⇎'], ['\\nRightarrow', '⇏'], ['\\nLeftarrow', '⇍'],
+  ['\\nrightarrow', '↛'], ['\\nleftarrow', '↚'],
+  ['\\Leftrightarrow', '⇔'], ['\\Rightarrow', '⇒'], ['\\Leftarrow', '⇐'],
+  ['\\leftrightarrows', '⇆'], ['\\rightleftarrows', '⇄'],
+  ['\\leftrightharpoons', '⇋'], ['\\rightleftharpoons', '⇌'],
+  ['\\leftrightarrow', '↔'], ['\\rightarrowtail', '↣'], ['\\leftarrowtail', '↢'],
+  ['\\twoheadrightarrow', '↠'], ['\\twoheadleftarrow', '↞'],
+  ['\\hookrightarrow', '↪'], ['\\hookleftarrow', '↩'],
+  ['\\curvearrowright', '↷'], ['\\curvearrowleft', '↶'],
+  ['\\circlearrowright', '↻'], ['\\circlearrowleft', '↺'],
+  ['\\rightsquigarrow', '⇝'], ['\\leadsto', '⇝'],
+  ['\\rightharpoonup', '⇀'], ['\\rightharpoondown', '⇁'], ['\\leftharpoonup', '↼'], ['\\leftharpoondown', '↽'],
+  ['\\upharpoonright', '↾'], ['\\downharpoonright', '⇂'],
+  ['\\upuparrows', '⇈'], ['\\downdownarrows', '⇊'],
+  ['\\Updownarrow', '⇕'], ['\\Uparrow', '⇑'], ['\\Downarrow', '⇓'],
+  ['\\updownarrow', '↕'], ['\\uparrow', '↑'], ['\\downarrow', '↓'],
+  ['\\nearrow', '↗'], ['\\searrow', '↘'], ['\\swarrow', '↙'], ['\\nwarrow', '↖'],
+  ['\\rightarrow', '→'], ['\\leftarrow', '←'], ['\\to', '→'], ['\\gets', '←'], ['\\mapsto', '↦'],
   ['\\implies', '⇒'], ['\\impliedby', '⇐'], ['\\iff', '⇔'],
-  ['\\longrightarrow', '⟶'], ['\\longleftarrow', '⟵'], ['\\longleftrightarrow', '⟷'],
-  ['\\rightleftarrows', '⇄'], ['\\rightleftharpoons', '⇌'],
-  ['\\dots', '…'], ['\\ldots', '…'], ['\\cdots', '⋯'], ['\\vdots', '⋮'], ['\\ddots', '⋱'],
-  ['\\mid', '|'], ['\\ll', '≪'], ['\\gg', '≫'], ['\\prec', '≺'], ['\\succ', '≻']
+
+  // Named Functions & Ellipses
+  ['\\bmod', ' mod '], ['\\mod', ' mod '], ['\\gcd', 'gcd'], ['\\lcm', 'lcm'], ['\\det', 'det'],
+  ['\\argmin', 'argmin'], ['\\argmax', 'argmax'], ['\\arg', 'arg'],
+  ['\\limsup', 'lim sup'], ['\\liminf', 'lim inf'], ['\\sup', 'sup'], ['\\inf', 'inf'], ['\\Pr', 'Pr'],
+  ['\\arcsin', 'arcsin'], ['\\arccos', 'arccos'], ['\\arctan', 'arctan'],
+  ['\\arccot', 'arccot'], ['\\arcsec', 'arcsec'], ['\\arccsc', 'arccsc'],
+  ['\\sinh', 'sinh'], ['\\cosh', 'cosh'], ['\\tanh', 'tanh'], ['\\coth', 'coth'], ['\\sech', 'sech'], ['\\csch', 'csch'],
+  ['\\min', 'min'], ['\\max', 'max'], ['\\sin', 'sin'], ['\\cos', 'cos'], ['\\tan', 'tan'],
+  ['\\cot', 'cot'], ['\\sec', 'sec'], ['\\csc', 'csc'],
+  ['\\log', 'log'], ['\\ln', 'ln'], ['\\lg', 'lg'], ['\\exp', 'exp'], ['\\lim', 'lim'],
+  ['\\ker', 'ker'], ['\\dim', 'dim'], ['\\hom', 'hom'], ['\\rank', 'rank'], ['\\tr', 'tr'],
+  ['\\diag', 'diag'], ['\\sgn', 'sgn'], ['\\Var', 'Var'], ['\\Cov', 'Cov'],
+  ['\\ldots', '…'], ['\\cdots', '⋯'], ['\\vdots', '⋮'], ['\\ddots', '⋱'], ['\\dots', '…']
 ];
 
 function replaceLatexSymbols(str) {
   let s = String(str || '');
   if (s.indexOf('\\') === -1) return s;
-  s = s.replace(/\\not\s*=/g, '≠')
+  // Escaped double vertical bar norm \| and negated relations
+  s = s.replace(/\\\|/g, '‖')
+       .replace(/\\not\s*=/g, '≠')
        .replace(/\\not\s*\\in(?![a-zA-Z])/g, '∉')
        .replace(/\\not\s*\\equiv(?![a-zA-Z])/g, '≢')
        .replace(/\\not\s*\\subseteq(?![a-zA-Z])/g, '⊈')
+       .replace(/\\not\s*\\supseteq(?![a-zA-Z])/g, '⊉')
        .replace(/\\not\s*\\subset(?![a-zA-Z])/g, '⊄')
+       .replace(/\\not\s*\\supset(?![a-zA-Z])/g, '⊅')
+       .replace(/\\not\s*\\leq?(?![a-zA-Z])/g, '≰')
+       .replace(/\\not\s*\\geq?(?![a-zA-Z])/g, '≱')
+       .replace(/\\not\s*\\approx(?![a-zA-Z])/g, '≉')
+       .replace(/\\not\s*\\sim(?![a-zA-Z])/g, '≁')
+       .replace(/\\not\s*\\parallel(?![a-zA-Z])/g, '∦')
+       .replace(/\\not\s*</g, '≮')
+       .replace(/\\not\s*>/g, '≯')
        .replace(/\\angle(?![a-zA-Z])\s*/g, '∠');
   for (let i = 0; i < TITAN_LATEX_SYMS.length; i++) {
     const cmd = TITAN_LATEX_SYMS[i][0];
@@ -22145,47 +22242,65 @@ function replaceLatexSymbols(str) {
 
 function formatMathExpr(raw) {
   let s = String(raw || '');
-  // 1. Replace LaTeX escaped punctuation & spacing commands first
-  s = s.replace(/\\%/g, '%').replace(/\\&amp;/g, '&amp;').replace(/\\&/g, '&amp;').replace(/\\#/g, '#').replace(/\\\$/g, '$');
-  s = s.replace(/\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle|limits|nolimits)(?![a-zA-Z])/g, '');
-  s = s.replace(/\\(,|;|:|>|!|quad|qquad|\s)/g, ' ');
-  // 2. Replace LaTeX symbols & Greek letters BEFORE unwrapping \text{...} (fixes \mu\text{m} & \circ\text{C}!)
-  s = replaceLatexSymbols(s);
-  s = s.replace(/\\left\s*\./g, '').replace(/\\right\s*\./g, '');
-  s = s.replace(/\\left\s*([\(\[\{|⌊⌈⟨])/g, '$1').replace(/\\right\s*([\)\]\}\|⌋⌉⟩])/g, '$1');
-  // 2b. Handle nth-root \sqrt[n]{x} and \mathbb{R/N/Z/Q/C}
-  s = s.replace(/\\sqrt\[([^\]]+)\]\{([^{}]+)\}/g, (_, n, x) => `<sup>${formatMathExpr(n)}</sup><span class="m-sqrt-wrap"><span class="m-rad">√</span><span class="m-sqrt">${formatMathExpr(x)}</span></span>`);
-  const bbMap = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', P: 'ℙ', E: '𝔼' };
-  s = s.replace(/\\mathbb\{([A-Z])\}/g, (_, ch) => bbMap[ch] || ch);
-  // 3. Now safely unwrap \text{...}, \mathrm{...}, \mathbf{...} and normalize degree ^° -> °
-  s = s.replace(/\\(?:text|mathrm|mathbf|mathit|mathsf|mathtt|mathcal|mathfrak|boldsymbol|bm|operatorname)\{([^{}]*)\}/g, '$1');
-  s = s.replace(/\^\{?°\}?/g, '°');
+  // 1. Protect escaped braces & underscores so they never confuse balanced-brace or subscript parsers
+  s = s.replace(/\\\{/g, '&#123;').replace(/\\\}/g, '&#125;').replace(/\\_/g, '&#95;');
+  s = s.replace(/\\&gt;/g, ' ').replace(/\\%/g, '%').replace(/\\&amp;/g, '&amp;').replace(/\\&/g, '&amp;').replace(/\\#/g, '#').replace(/\\\$/g, '$');
 
-  // 4. Balanced-brace parser for \frac{num}{den} and \sqrt{expr} (supports nesting!)
+  // 1b. Handle common LaTeX environments (cases, matrix, pmatrix, bmatrix, vmatrix, Vmatrix, aligned, align, split)
+  s = s.replace(/\\begin\{(p|b|B|v|V)?matrix\}([\s\S]*?)\\end\{\1matrix\}/g, (_, kind, body) => {
+    const rows = body.trim().split(/\\\\(?:\[[^\]]*\])?/).map(r => r.split(/(?:&amp;|&)/).map(c => formatMathExpr(c.trim())).join(' &nbsp; '));
+    const L = kind === 'p' ? '(' : kind === 'b' ? '[' : kind === 'B' ? '{' : kind === 'v' ? '|' : kind === 'V' ? '‖' : '';
+    const R = kind === 'p' ? ')' : kind === 'b' ? ']' : kind === 'B' ? '}' : kind === 'v' ? '|' : kind === 'V' ? '‖' : '';
+    return `${L}<span style="display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 2px;">${rows.map(r => `<span>${r}</span>`).join('')}</span>${R}`;
+  });
+  s = s.replace(/\\begin\{cases\}([\s\S]*?)\\end\{cases\}/g, (_, body) => {
+    const rows = body.trim().split(/\\\\(?:\[[^\]]*\])?/).map(r => r.split(/(?:&amp;|&)/).map(c => formatMathExpr(c.trim())).join(' &nbsp; '));
+    return `{ <span style="display:inline-flex;flex-direction:column;vertical-align:middle;text-align:left;line-height:1.3;margin:0 2px;">${rows.map(r => `<span>${r}</span>`).join('')}</span>`;
+  });
+  s = s.replace(/\\begin\{(?:aligned|align\*?|equation\*?|gather\*?|split|array)\}(?:\[[^\]]*\])?(?:\{[^}]*\})?/g, '')
+       .replace(/\\end\{(?:aligned|align\*?|equation\*?|gather\*?|split|array)\}/g, '');
+
+  // 1c. Strip layout, display-style, font-size, and spacing commands (including HTML-escaped \&gt;)
+  s = s.replace(/\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle|limits|nolimits|notag|nonumber|tiny|scriptsize|footnotesize|small|normalsize|large|Large|LARGE|huge|Huge)(?![a-zA-Z])/g, '');
+  s = s.replace(/\\(?:qquad|quad|enspace|thinspace|medspace|thickspace|negthinspace)(?![a-zA-Z])/g, ' ');
+  s = s.replace(/\\(?:hspace|vspace|kern|mkern)\*?\{[^{}]*\}/g, ' ');
+  s = s.replace(/\\(?:&gt;|,|;|:|>|!|~| )/g, ' ');
+
+  // 2. Replace LaTeX symbols, norms (\Vert, \|), and Greek letters BEFORE unwrapping commands
+  s = replaceLatexSymbols(s);
+
+  // 2a. Strip delimiter-sizing modifiers (\left, \right, \middle, \bigl, \Bigr, \biggl, \Biggr, \big, \Big, etc.)
+  s = s.replace(/\\(?:left|right|middle)\s*\./g, '');
+  s = s.replace(/\\(?:left|right|middle|[bB]ig{1,2}[lrm]?)(?![a-zA-Z])\s*/g, '');
+
+  // 2b. Blackboard bold \mathbb{...}
+  const bbMap = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', P: 'ℙ', E: '𝔼', F: '𝔽', H: 'ℍ', K: '𝕂' };
+  s = s.replace(/\\mathbb\{([A-Za-z0-9])\}/g, (_, ch) => bbMap[ch] || ch);
+
+  // 3. Balanced-brace parsers (support arbitrary nesting!)
+  function readBalanced(str, openIdx) {
+    if (str[openIdx] !== '{') return null;
+    let i = openIdx + 1, d = 1;
+    while (i < str.length && d > 0) {
+      if (str[i] === '{') d++;
+      else if (str[i] === '}') d--;
+      i++;
+    }
+    return d === 0 ? { content: str.slice(openIdx + 1, i - 1), end: i } : null;
+  }
+
   function replaceCmd2(str, cmd, fn) {
     let guard = 0;
     while (guard++ < 40) {
       const idx = str.indexOf(cmd + '{');
       if (idx === -1) break;
-      let i = idx + cmd.length + 1, d = 1;
-      while (i < str.length && d > 0) {
-        if (str[i] === '{') d++;
-        else if (str[i] === '}') d--;
-        i++;
-      }
-      if (d !== 0) break;
-      const arg1 = str.slice(idx + cmd.length + 1, i - 1);
-      while (i < str.length && str[i] === ' ') i++;
-      if (str[i] !== '{') break;
-      let j = i + 1; d = 1;
-      while (j < str.length && d > 0) {
-        if (str[j] === '{') d++;
-        else if (str[j] === '}') d--;
-        j++;
-      }
-      if (d !== 0) break;
-      const arg2 = str.slice(i + 1, j - 1);
-      str = str.slice(0, idx) + fn(formatMathExpr(arg1), formatMathExpr(arg2)) + str.slice(j);
+      const b1 = readBalanced(str, idx + cmd.length);
+      if (!b1) break;
+      let next = b1.end;
+      while (next < str.length && str[next] === ' ') next++;
+      const b2 = readBalanced(str, next);
+      if (!b2) break;
+      str = str.slice(0, idx) + fn(formatMathExpr(b1.content), formatMathExpr(b2.content), b1.content, b2.content) + str.slice(b2.end);
     }
     return str;
   }
@@ -22195,54 +22310,144 @@ function formatMathExpr(raw) {
     while (guard++ < 40) {
       const idx = str.indexOf(cmd + '{');
       if (idx === -1) break;
-      let i = idx + cmd.length + 1, d = 1;
-      while (i < str.length && d > 0) {
-        if (str[i] === '{') d++;
-        else if (str[i] === '}') d--;
-        i++;
-      }
-      if (d !== 0) break;
-      const arg1 = str.slice(idx + cmd.length + 1, i - 1);
-      str = str.slice(0, idx) + fn(formatMathExpr(arg1)) + str.slice(i);
+      const b1 = readBalanced(str, idx + cmd.length);
+      if (!b1) break;
+      str = str.slice(0, idx) + fn(formatMathExpr(b1.content), b1.content) + str.slice(b1.end);
     }
     return str;
   }
 
+  function replaceOptCmd1(str, cmd, fn) {
+    let guard = 0;
+    while (guard++ < 40) {
+      const idx = str.indexOf(cmd + '[');
+      if (idx === -1) break;
+      const closeBr = str.indexOf(']', idx + cmd.length + 1);
+      if (closeBr === -1) break;
+      const opt = str.slice(idx + cmd.length + 1, closeBr);
+      let next = closeBr + 1;
+      while (next < str.length && str[next] === ' ') next++;
+      const b1 = readBalanced(str, next);
+      if (!b1) break;
+      str = str.slice(0, idx) + fn(formatMathExpr(opt), formatMathExpr(b1.content)) + str.slice(b1.end);
+    }
+    return str;
+  }
+
+  // Optional-arg commands first: \sqrt[n]{x}, \xrightarrow[sub]{sup}, \xleftarrow[sub]{sup}
+  s = replaceOptCmd1(s, '\\sqrt', (n, x) => `<sup>${n}</sup><span class="m-sqrt-wrap"><span class="m-rad">√</span><span class="m-sqrt">${x}</span></span>`);
+  s = replaceOptCmd1(s, '\\xrightarrow', (sub, sup) => `<span class="m-xarrow" style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.05;"><span style="font-size:0.72em;opacity:0.92;">${sup}</span><span style="font-size:1.05em;">⟶</span><span style="font-size:0.68em;opacity:0.86;">${sub}</span></span>`);
+  s = replaceOptCmd1(s, '\\xleftarrow', (sub, sup) => `<span class="m-xarrow" style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.05;"><span style="font-size:0.72em;opacity:0.92;">${sup}</span><span style="font-size:1.05em;">⟵</span><span style="font-size:0.68em;opacity:0.86;">${sub}</span></span>`);
+
+  // 2-argument commands
   s = replaceCmd2(s, '\\frac', (a, b) => `<span class="m-frac"><span class="m-num">${a}</span><span class="m-den">${b}</span></span>`);
   s = replaceCmd2(s, '\\dfrac', (a, b) => `<span class="m-frac"><span class="m-num">${a}</span><span class="m-den">${b}</span></span>`);
   s = replaceCmd2(s, '\\tfrac', (a, b) => `<span class="m-frac"><span class="m-num">${a}</span><span class="m-den">${b}</span></span>`);
+  s = replaceCmd2(s, '\\cfrac', (a, b) => `<span class="m-frac"><span class="m-num">${a}</span><span class="m-den">${b}</span></span>`);
+  s = replaceCmd2(s, '\\binom', (a, b) => `C(${a}, ${b})`);
+  s = replaceCmd2(s, '\\dbinom', (a, b) => `C(${a}, ${b})`);
+  s = replaceCmd2(s, '\\tbinom', (a, b) => `C(${a}, ${b})`);
+  s = replaceCmd2(s, '\\overset', (a, b) => `${b}<sup>${a}</sup>`);
+  s = replaceCmd2(s, '\\underset', (a, b) => `${b}<sub>${a}</sub>`);
+  s = replaceCmd2(s, '\\stackrel', (a, b) => `${b}<sup>${a}</sup>`);
+  s = replaceCmd2(s, '\\SI', (val, unit) => `${val} ${unit}`);
+  s = replaceCmd2(s, '\\qty', (val, unit) => `${val} ${unit}`);
+  s = replaceCmd2(s, '\\textcolor', (c, txt, rawC) => {
+    const safeC = /^[#a-zA-Z0-9(),.\s%-]+$/.test(rawC.trim()) ? rawC.trim() : 'inherit';
+    return `<span style="color:${safeC}">${txt}</span>`;
+  });
+  s = replaceCmd2(s, '\\color', (c, txt, rawC) => {
+    const safeC = /^[#a-zA-Z0-9(),.\s%-]+$/.test(rawC.trim()) ? rawC.trim() : 'inherit';
+    return `<span style="color:${safeC}">${txt}</span>`;
+  });
+
+  // 1-argument commands (math, chemistry, units, accents, text styles)
   s = replaceCmd1(s, '\\sqrt', a => `<span class="m-sqrt-wrap"><span class="m-rad">√</span><span class="m-sqrt">${a}</span></span>`);
   s = replaceCmd1(s, '\\xrightarrow', a => `<span class="m-xarrow" style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.05;"><span style="font-size:0.72em;opacity:0.92;">${a}</span><span style="font-size:1.05em;">⟶</span></span>`);
   s = replaceCmd1(s, '\\xleftarrow', a => `<span class="m-xarrow" style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.05;"><span style="font-size:0.72em;opacity:0.92;">${a}</span><span style="font-size:1.05em;">⟵</span></span>`);
   s = replaceCmd1(s, '\\bar', a => `<span class="m-bar">${a}</span>`);
+  s = replaceCmd1(s, '\\widebar', a => `<span class="m-bar">${a}</span>`);
   s = replaceCmd1(s, '\\overline', a => `<span class="m-bar">${a}</span>`);
   s = replaceCmd1(s, '\\underline', a => `<span class="m-u">${a}</span>`);
+  s = replaceCmd1(s, '\\overbrace', a => a);
+  s = replaceCmd1(s, '\\underbrace', a => a);
   s = replaceCmd1(s, '\\boxed', a => `<span class="m-box">${a}</span>`);
+  s = replaceCmd1(s, '\\cancel', a => `<span style="text-decoration:line-through;opacity:0.8;">${a}</span>`);
+  s = replaceCmd1(s, '\\bcancel', a => `<span style="text-decoration:line-through;opacity:0.8;">${a}</span>`);
+  s = replaceCmd1(s, '\\xcancel', a => `<span style="text-decoration:line-through;opacity:0.8;">${a}</span>`);
+  s = replaceCmd1(s, '\\widehat', a => `${a}̂`);
   s = replaceCmd1(s, '\\hat', a => `${a}̂`);
+  s = replaceCmd1(s, '\\overrightarrow', a => `${a}⃗`);
+  s = replaceCmd1(s, '\\overleftarrow', a => `${a}⃖`);
   s = replaceCmd1(s, '\\vec', a => `${a}⃗`);
+  s = replaceCmd1(s, '\\widetilde', a => `${a}̃`);
   s = replaceCmd1(s, '\\tilde', a => `${a}̃`);
-  s = replaceCmd1(s, '\\dot', a => `${a}̇`);
+  s = replaceCmd1(s, '\\dddot', a => `${a}⃛`);
   s = replaceCmd1(s, '\\ddot', a => `${a}̈`);
-  s = replaceCmd1(s, '\\text', a => a);
+  s = replaceCmd1(s, '\\dot', a => `${a}̇`);
+  s = replaceCmd1(s, '\\acute', a => `${a}́`);
+  s = replaceCmd1(s, '\\grave', a => `${a}̀`);
+  s = replaceCmd1(s, '\\breve', a => `${a}̆`);
+  s = replaceCmd1(s, '\\check', a => `${a}̌`);
+  s = replaceCmd1(s, '\\mathring', a => a === 'A' ? 'Å' : a === 'a' ? 'å' : `${a}̊`);
+  s = replaceCmd1(s, '\\r', a => a === 'A' ? 'Å' : a === 'a' ? 'å' : `${a}̊`);
+  const cleanText = a => a.replace(/---/g, '—').replace(/--/g, '–');
+  s = replaceCmd1(s, '\\textnormal', cleanText);
+  s = replaceCmd1(s, '\\textrm', cleanText);
+  s = replaceCmd1(s, '\\textsf', cleanText);
+  s = replaceCmd1(s, '\\texttt', a => `<code>${a}</code>`);
+  s = replaceCmd1(s, '\\textup', cleanText);
+  s = replaceCmd1(s, '\\textbf', a => `<strong>${cleanText(a)}</strong>`);
+  s = replaceCmd1(s, '\\textit', a => `<em>${cleanText(a)}</em>`);
+  s = replaceCmd1(s, '\\emph', a => `<em>${cleanText(a)}</em>`);
+  s = replaceCmd1(s, '\\text', cleanText);
+  s = replaceCmd1(s, '\\mbox', cleanText);
+  s = replaceCmd1(s, '\\hbox', cleanText);
   s = replaceCmd1(s, '\\mathrm', a => a);
+  s = replaceCmd1(s, '\\mathnormal', a => a);
+  s = replaceCmd1(s, '\\mathit', a => `<em>${a}</em>`);
+  s = replaceCmd1(s, '\\mathsf', a => a);
+  s = replaceCmd1(s, '\\mathtt', a => `<code>${a}</code>`);
+  s = replaceCmd1(s, '\\mathcal', a => a);
+  s = replaceCmd1(s, '\\mathfrak', a => a);
+  s = replaceCmd1(s, '\\mathscr', a => a);
   s = replaceCmd1(s, '\\mathbf', a => `<strong>${a}</strong>`);
-  s = replaceCmd1(s, '\\textbf', a => `<strong>${a}</strong>`);
-  s = replaceCmd1(s, '\\textit', a => `<em>${a}</em>`);
+  s = replaceCmd1(s, '\\boldsymbol', a => `<strong>${a}</strong>`);
+  s = replaceCmd1(s, '\\bm', a => `<strong>${a}</strong>`);
   s = replaceCmd1(s, '\\operatorname', a => a);
   s = replaceCmd1(s, '\\pmod', a => ` (mod ${a})`);
   s = replaceCmd1(s, '\\pod', a => ` (${a})`);
-  s = replaceCmd1(s, '\\boldsymbol', a => `<strong>${a}</strong>`);
-  s = replaceCmd1(s, '\\bm', a => `<strong>${a}</strong>`);
-  s = replaceCmd2(s, '\\binom', (a, b) => `C(${a}, ${b})`);
-  s = replaceCmd2(s, '\\overset', (a, b) => `${b}<sup>${a}</sup>`);
-  s = replaceCmd2(s, '\\underset', (a, b) => `${b}<sub>${a}</sub>`);
-  s = replaceCmd1(s, '\\ce', a => a.replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>'));
+  s = replaceCmd1(s, '\\si', a => a);
+  s = replaceCmd1(s, '\\unit', a => a);
+  s = replaceCmd1(s, '\\pu', a => a);
+  s = replaceCmd1(s, '\\num', a => a);
+  s = replaceCmd1(s, '\\phantom', () => ' ');
+  s = replaceCmd1(s, '\\hphantom', () => ' ');
+  s = replaceCmd1(s, '\\vphantom', () => '');
+  s = replaceCmd1(s, '\\ce', a => a
+    .replace(/&lt;=&gt;/g, ' ⇌ ').replace(/<=>/g, ' ⇌ ')
+    .replace(/-&gt;/g, ' → ').replace(/->/g, ' → ')
+    .replace(/&lt;-/g, ' ← ').replace(/<-/g, ' ← ')
+    .replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>')
+  );
 
-  // 5. Superscripts & Subscripts (supports ^{...}, _{...}, ^2, _2, H_2O, f_{ck}, 10^{-4})
-  s = s.replace(/\^\{([^{}]+)\}/g, (_, inner) => `<sup>${formatMathExpr(inner)}</sup>`);
+  // Normalize ^° -> ° and LaTeX line breaks \\ -> <br>
+  s = s.replace(/\^\{?°\}?/g, '°');
+  s = s.replace(/\\\\(?:\[[^\]]*\])?/g, '<br>');
+
+  // 4. Superscripts & Subscripts (multi-pass for nested ^{...} / _{...}, tag-safe for bare ^x / _x)
+  for (let pass = 0; pass < 5; pass++) {
+    const prev = s;
+    s = s.replace(/\^\{([^{}]+)\}/g, (_, inner) => `<sup>${formatMathExpr(inner)}</sup>`);
+    s = s.replace(/_\{([^{}]+)\}/g, (_, inner) => `<sub>${formatMathExpr(inner)}</sub>`);
+    if (s === prev) break;
+  }
+  // Protect existing HTML tags before applying bare ^x / _x
+  const _tags = [];
+  s = s.replace(/<[^>]+>/g, m => { _tags.push(m); return `\x00T${_tags.length - 1}\x00`; });
   s = s.replace(/\^([a-zA-Z0-9+\-])/g, '<sup>$1</sup>');
-  s = s.replace(/_\{([^{}]+)\}/g, (_, inner) => `<sub>${formatMathExpr(inner)}</sub>`);
   s = s.replace(/_([a-zA-Z0-9])/g, '<sub>$1</sub>');
+  s = s.replace(/\x00T(\d+)\x00/g, (_, idx) => _tags[Number(idx)]);
 
   return s.replace(/ {2,}/g, ' ').trim();
 }
@@ -22262,13 +22467,15 @@ function normalizeEscapedMathDelimiters(str) {
     .replace(/\\\[([\s\S]+?)\\\]/g, (_, m) => '$$' + m + '$$');
 }
 
+const TITAN_BARE_LATEX_CMD_RE = /\\(?:frac|dfrac|tfrac|cfrac|sqrt|xrightarrow|xleftarrow|pmod|pod|binom|dbinom|tbinom|overset|underset|stackrel|mathbb|mathcal|mathfrak|mathscr|bar|widebar|overline|underline|overbrace|underbrace|boxed|cancel|bcancel|xcancel|color|textcolor|hat|widehat|vec|overrightarrow|overleftarrow|tilde|widetilde|dot|ddot|dddot|acute|grave|breve|check|mathring|r|text|textrm|textbf|textit|texttt|textsf|textup|textnormal|emph|mbox|hbox|mathrm|mathbf|mathit|mathsf|mathtt|boldsymbol|bm|operatorname|ce|SI|si|unit|pu|qty|num|phantom|hphantom|vphantom|begin)\s*[\{\[]|\\(?:left|right|middle|[bB]ig{1,2}[lrm]?)(?![a-zA-Z])/;
+
 function renderRichMath(rawText) {
   const esc = escapeHtml(normalizeEscapedMathDelimiters(rawText || ''));
   let out = esc
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`)
     .replace(/\$([^\$\n]+?)\$/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`)
     .replace(/\\\((.+?)\\\)/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`);
-  if (/\\(?:frac|dfrac|tfrac|sqrt|pmod|pod|binom|overset|underset|mathbb|bar|overline|underline|boxed|hat|vec|tilde|dot|ddot|text|mathrm|mathbf|textbf|textit|boldsymbol|bm|operatorname|ce)\{/.test(out)) {
+  if (TITAN_BARE_LATEX_CMD_RE.test(out)) {
     out = formatMathExpr(out);
   }
   out = replaceLatexSymbols(out);
@@ -22280,7 +22487,7 @@ function renderRichFlowHtml(flowStr) {
   s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`)
        .replace(/\$([^\$\n]+?)\$/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`)
        .replace(/\\\((.+?)\\\)/g, (_, m) => `<span class="m-math">${formatMathExpr(m)}</span>`);
-  if (/\\(?:frac|dfrac|tfrac|sqrt|pmod|pod|binom|overset|underset|mathbb|bar|overline|underline|boxed|hat|vec|tilde|dot|ddot|text|mathrm|mathbf|textbf|textit|boldsymbol|bm|operatorname|ce)\{/.test(s)) s = formatMathExpr(s);
+  if (TITAN_BARE_LATEX_CMD_RE.test(s)) s = formatMathExpr(s);
   s = replaceLatexSymbols(s);
   return s.replace(/\\%/g, '%').replace(/\*\*([^\*\n]+?)\*\*/g, '<strong>$1</strong>');
 }
@@ -48660,12 +48867,7 @@ ${closingNote}
   });
 
   function tick(ts) {
-    if (document.hidden || window.__TITAN_IS_IOS) { rafId = null; return; }
-    const pmOpen = !!(pmModalEl && pmModalEl.classList.contains('open'));
-    if (!pmOpen && (Date.now() - lastInteractionTs) > IDLE_SLEEP_MS) {
-      rafId = null;
-      return;
-    }
+    if (document.hidden) { rafId = null; return; }
     if (ts - lastFrameTs < FRAME_INTERVAL_MS) {
       rafId = requestAnimationFrame(tick);
       return;
@@ -60424,9 +60626,15 @@ body.theme-light .smj-review-sub { color: #475569; }
     </div>
   </div>
   <div class="smj-learn-body" id="smj-learn-body"></div>
-  <button type="button" id="smj-learn-prev-fab" class="smj-learn-prev-fab" aria-label="Previous card" title="Go to previous card">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-    <span>Prev</span>
+</div>
+
+<!-- Viewport-Fixed Dual-SVG Learn Nav Dock (Outside transformed overlay so it NEVER moves on scroll) -->
+<div id="smj-learn-nav-dock" class="smj-learn-nav-dock" role="navigation" aria-label="Learn card navigation">
+  <button type="button" id="smj-learn-prev-btn" class="smj-learn-nav-btn" aria-label="Previous card" title="Previous card" disabled>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button type="button" id="smj-learn-next-fab" class="smj-learn-nav-btn" aria-label="Forward to visited card" title="Next visited card" disabled>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
   </button>
 </div>
 
@@ -61933,18 +62141,34 @@ body.theme-light .smj-review-sub { color: #475569; }
     setTimeout(() => notifyGenieLiveSmjSync('Student moved to a Learn Mode card'), 45);
     const body = document.getElementById('smj-learn-body');
     const stepTxt = document.getElementById('smj-learn-step-txt');
-    const prevFab = document.getElementById('smj-learn-prev-fab');
-    if (prevFab) {
-      if (!prevFab.dataset.wired) {
-        prevFab.dataset.wired = '1';
-        prevFab.addEventListener('click', () => {
+    sess.maxReachedIdx = Math.max(Number(sess.maxReachedIdx || 0), sess.index);
+    const navDock = document.getElementById('smj-learn-nav-dock');
+    const prevBtn = document.getElementById('smj-learn-prev-btn');
+    const fwdBtn = document.getElementById('smj-learn-next-fab');
+    if (navDock && prevBtn && fwdBtn) {
+      if (!navDock.dataset.wired) {
+        navDock.dataset.wired = '1';
+        prevBtn.addEventListener('click', () => {
           if (!activeLearnSession || activeLearnSession.index <= 0) return;
           playUiTap();
           activeLearnSession.index--;
           renderLearnStep();
         });
+        fwdBtn.addEventListener('click', () => {
+          if (!activeLearnSession) return;
+          const maxIdx = Math.min(activeLearnSession.queue.length - 1, Number(activeLearnSession.maxReachedIdx || 0));
+          if (activeLearnSession.index >= maxIdx) return;
+          playUiTap();
+          activeLearnSession.index++;
+          renderLearnStep();
+        });
       }
-      prevFab.classList.toggle('is-visible', sess.index > 0 && sess.index < sess.queue.length);
+      const inCards = sess.index < sess.queue.length;
+      const canPrev = inCards && sess.index > 0;
+      const canFwd = inCards && sess.index < Math.min(sess.queue.length - 1, Number(sess.maxReachedIdx || 0));
+      prevBtn.disabled = !canPrev;
+      fwdBtn.disabled = !canFwd;
+      navDock.classList.toggle('is-visible', inCards && (canPrev || canFwd));
     }
 
     if (sess.index >= sess.queue.length) {
@@ -64825,53 +65049,79 @@ body.theme-light .smj-review-sub { color: #475569; }
   /* =====================================================================
      iPAD & DESKTOP EYE-COMFORT LEARN TEST TYPOGRAPHY + CUTE PREV FAB
      ===================================================================== */
-  .smj-learn-prev-fab {
+  /* Sleek Viewport-Fixed Dual-SVG Learn Nav Dock (direct child of <body>, 100% immune to scroll) */
+  .smj-learn-nav-dock {
     position: fixed;
     left: calc(14px + env(safe-area-inset-left, 0px));
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    z-index: 1009;
+    z-index: 9515;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 8px 13px 8px 10px;
+    gap: 6px;
+    padding: 5px;
     border-radius: 999px;
     border: 1px solid var(--smj-glass-border, rgba(148, 163, 184, 0.28));
-    background: var(--smj-chip-bg, rgba(255, 255, 255, 0.78));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: var(--ink, #0F172A);
-    font-size: 0.78rem;
-    font-weight: 750;
-    letter-spacing: 0.01em;
-    cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    background: var(--smj-chip-bg, rgba(255, 255, 255, 0.80));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
     opacity: 0;
     pointer-events: none;
-    transform: translateY(8px) scale(0.94);
-    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease;
-    -webkit-tap-highlight-color: transparent;
+    transform: translateY(10px) scale(0.92);
+    transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  #smj-learn-overlay .smj-learn-body {
-    padding-bottom: 74px;
+  body.theme-night .smj-learn-nav-dock {
+    background: rgba(15, 23, 42, 0.78);
+    border-color: rgba(148, 163, 184, 0.24);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
   }
-  #smj-learn-overlay.open .smj-learn-prev-fab.is-visible {
-    opacity: 0.86;
+  body.smj-learn-open .smj-learn-nav-dock.is-visible {
+    opacity: 1;
     pointer-events: auto;
     transform: translateY(0) scale(1);
   }
-  .smj-learn-prev-fab:hover {
-    opacity: 1;
-    border-color: var(--accent, #38BDF8);
-    transform: translateY(-1.5px) scale(1.03);
+  .smj-learn-nav-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink, #0F172A);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, color 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
   }
-  .smj-learn-prev-fab:active {
-    transform: translateY(1px) scale(0.95);
-  }
-  body.theme-night .smj-learn-prev-fab {
-    background: rgba(15, 23, 42, 0.78);
-    border-color: rgba(148, 163, 184, 0.26);
+  body.theme-night .smj-learn-nav-btn {
     color: #E2E8F0;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  }
+  .smj-learn-nav-btn:not(:disabled) {
+    background: rgba(56, 189, 248, 0.13);
+    border-color: rgba(56, 189, 248, 0.30);
+    color: var(--accent, #0284C7);
+  }
+  body.theme-night .smj-learn-nav-btn:not(:disabled) {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.36);
+    color: #7DD3FC;
+  }
+  .smj-learn-nav-btn:not(:disabled):hover {
+    transform: scale(1.07);
+    background: rgba(56, 189, 248, 0.24);
+  }
+  .smj-learn-nav-btn:not(:disabled):active {
+    transform: scale(0.92);
+  }
+  .smj-learn-nav-btn:disabled {
+    opacity: 0.26;
+    cursor: default;
+    pointer-events: none;
+  }
+  #smj-learn-overlay .smj-learn-body {
+    padding-bottom: 78px;
   }
 
   /* Eye-Comfort Large Fonts on iPad & Tablet (arm's-length readability) */
@@ -64930,11 +65180,15 @@ body.theme-light .smj-review-sub { color: #475569; }
       font-size: 1.04rem;
       line-height: 1.55;
     }
-    .smj-learn-prev-fab {
+    .smj-learn-nav-dock {
       left: calc(20px + env(safe-area-inset-left, 0px));
       bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-      padding: 9px 15px 9px 12px;
-      font-size: 0.84rem;
+      gap: 8px;
+      padding: 6px;
+    }
+    .smj-learn-nav-btn {
+      width: 42px;
+      height: 42px;
     }
   }
   @media (min-width: 1024px) {
