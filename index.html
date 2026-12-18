@@ -22345,11 +22345,13 @@ if (typeof window !== 'undefined' && !window._titanFlushBound) {
 function saveState() {
   appState._updatedAt = Date.now();
   const isGiantPack = (typeof QUIZ_DATA !== 'undefined' && Array.isArray(QUIZ_DATA) && QUIZ_DATA.length > 150);
-  if (isGiantPack) {
+  const mustFlushSync = (typeof srsReviewActive !== 'undefined' && srsReviewActive);
+  if (isGiantPack && !mustFlushSync) {
     saveState._dirty = true;
     clearTimeout(saveState._writeT);
     saveState._writeT = setTimeout(flushPendingStateNow, 75);
   } else {
+    clearTimeout(saveState._writeT);
     saveState._dirty = false;
     safeSetStorage(STORAGE_KEY, JSON.stringify(appState));
   }
@@ -23430,12 +23432,16 @@ let __gsrsSelectedKeys = new Set();
 let __gsrsPending2PC = null; // { filename, blob, subjects: [{ vaultId, sKey, title, qids }] }
 let __gsrsLastClearedUndo = null; // [{ vaultId, sKey, prevRecs: { qid: oldRec } }]
 
+let __gsrsScanGen = 0;
 async function scanGlobalSrsAcrossAllVaults() {
+  const myScanGen = ++__gsrsScanGen;
+  if (typeof flushPendingStateNow === 'function') flushPendingStateNow();
   const today = getLocalDateStr(0);
   const tomorrow = getLocalDateStr(1);
   const profiles = (typeof getVaultProfilesList === 'function') ? getVaultProfilesList() : [{ id: 'default', name: 'Main Vault' }];
   const allItems = [];
   const byVault = [];
+  const seenStorageKeys = new Set();
   let totalDue = 0;
   let totalTomorrow = 0;
 
@@ -23452,6 +23458,8 @@ async function scanGlobalSrsAcrossAllVaults() {
       const title = entry.title || (entry.payload && entry.payload.chapterTitle) || 'Untitled Pack';
       const firstQ = entry.firstQEn || ((entry.payload && entry.payload.questions && entry.payload.questions[0]) ? entry.payload.questions[0].en : 'empty');
       const sKey = entry.storageKey || ('brahmastra_titan_v10_' + qIds.length + '_' + hashCode(title + '|' + firstQ));
+      if (seenStorageKeys.has(sKey)) continue;
+      seenStorageKeys.add(sKey);
       let st = null;
       if (pr.id === currentVaultId && sKey === STORAGE_KEY) {
         st = appState;
@@ -23505,6 +23513,7 @@ async function scanGlobalSrsAcrossAllVaults() {
     byVault.push({ vaultId: pr.id, vaultName: pr.name, dueCnt: vDue, tmrwCnt: vTmrw });
   }
 
+  if (myScanGen !== __gsrsScanGen) return __globalSrsSnapshot;
   allItems.sort((a, b) => (b.dueCnt - a.dueCnt) || (b.ankiReadyIds.length - a.ankiReadyIds.length) || a.title.localeCompare(b.title));
   const curItem = allItems.find(it => it.isCurrent);
   const otherDue = Math.max(0, totalDue - (curItem ? curItem.dueCnt : 0));
@@ -23879,6 +23888,7 @@ window.__exitJourneyForSession = function(rememberReturn) {
 };
 
 async function jumpToGlobalSrsPack(vaultId, packId, autoStartDue) {
+  if (typeof flushPendingStateNow === 'function') flushPendingStateNow();
   const launchedFromJourney = document.body.classList.contains('smj-journey-active') || !!window.__smjReturnAfterSession;
   closeSrsModal();
   if (typeof stopActiveVoicePlayback === 'function') stopActiveVoicePlayback();
@@ -27480,7 +27490,7 @@ function handleAnswerClick(qid, origIdx) {
   if (srsReviewActive) {
     if (isCorrect) {
       if (!srsInRetryPass) {
-        const prom = advanceSrsOnCorrect(qid, true);
+        const prom = advanceSrsOnCorrect(qid, false);
         srsSessionPass++;
         if (prom && prom.mastered) {
           showToast('🏆 Marked Mastered');
@@ -28402,6 +28412,7 @@ function saveChapterToLibrary(payload, setActive = true) {
 }
 
 async function switchActivePackById(id) {
+  if (typeof flushPendingStateNow === 'function') flushPendingStateNow();
   const myGen = (typeof __vaultSwitchGen === 'number') ? (++__vaultSwitchGen) : 0;
   stopActiveVoicePlayback();
   exitSrsReviewMode(true);
@@ -30054,6 +30065,7 @@ const CS_EXTRA_JSON_KEYS = ['shastrya_pharma_mastery_journey_v2', 'shastrya_phar
 const CS_EXTRA_STR_KEYS = ['shastrya_pharma_smj_learn_lang_v1'];
 
 function collectAllLocalProgress() {
+  if (typeof flushPendingStateNow === 'function') flushPendingStateNow();
   const map = {};
   try {
     for (let i = 0; i < window.localStorage.length; i++) {
@@ -30412,12 +30424,16 @@ async function runCloudSyncNow(silent) {
       if (!patchRes.ok) throw new Error('Failed to update Private Gist (HTTP ' + patchRes.status + ')');
     }
 
-    // If user clicked an option or unlocked Next Batch WHILE PATCH was in flight, re-merge live local state so ZERO clicks are ever wiped!
-    if (Number(appState._updatedAt || 0) > prePatchStamp) {
-      mergedMap = mergeAllProgressMaps(collectAllLocalProgress(), mergedMap);
-      scheduleAutoCloudSync();
-    }
+    // ALWAYS re-merge fresh local progress across ALL subjects after PATCH so switching subjects during sync NEVER resurrects cleared SRS cards!
+    const postPatchLocal = collectAllLocalProgress();
+    const switchedOrMutated = (Number(appState._updatedAt || 0) > prePatchStamp) || (Object.keys(postPatchLocal).some(k => {
+      const a = postPatchLocal[k], b = localMap[k];
+      return a && typeof a === 'object' && (!b || typeof b !== 'object' || Number(a._updatedAt || 0) > Number(b._updatedAt || 0));
+    }));
+    mergedMap = mergeAllProgressMaps(postPatchLocal, mergedMap);
+    if (switchedOrMutated) scheduleAutoCloudSync();
     const syncedCount = applyMergedProgressToLocal(mergedMap);
+    if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
     cfg.lastSync = Date.now();
     saveCloudSyncConfig(cfg);
     if (!silent) showToast('✓ Synced ' + syncedCount + ' chapter(s) across devices!');
