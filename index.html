@@ -31040,11 +31040,46 @@ function splitLearnCardsByLevel(learnCards) {
   return byLevel;
 }
 
-function openVaultDBByName(dbName) {
+const __VAULT_SENTINEL_KEY = 'titan_vault_sentinel_v1';
+function readVaultSentinelMap() {
+  try {
+    const raw = safeGetStorage(__VAULT_SENTINEL_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return (parsed && typeof parsed === 'object') ? parsed : {};
+  } catch (_) { return {}; }
+}
+function updateVaultSentinel(dbName, count, activeId) {
+  if (!dbName) return;
+  try {
+    const map = readVaultSentinelMap();
+    map[dbName] = {
+      count: Math.max(0, Number(count) || 0),
+      activeId: typeof activeId === 'string' ? activeId : ((map[dbName] && map[dbName].activeId) || ''),
+      ts: Date.now()
+    };
+    safeSetStorage(__VAULT_SENTINEL_KEY, JSON.stringify(map));
+  } catch (_) {}
+}
+
+function openVaultDBByName(dbName, _attempt = 0) {
+  const MAX_RETRIES = 3;
+  const RETRY_DELAYS = [350, 900, 1800];
   return new Promise((resolve, reject) => {
+    let settled = false;
+    let timer = null;
+    const finish = (ok, val) => {
+      if (settled) return;
+      settled = true;
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (ok) resolve(val);
+      else reject(val);
+    };
     try {
-      if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+      if (!window.indexedDB) return finish(false, new Error('No IndexedDB'));
       const req = window.indexedDB.open(dbName, IDB_VERSION);
+      timer = setTimeout(() => {
+        finish(false, new Error('IDB open timeout (WebKit lock)'));
+      }, 4500);
       req.onupgradeneeded = e => {
         const db = e.target.result;
         if (!db.objectStoreNames.contains(IDB_STORE)) {
@@ -31067,9 +31102,26 @@ function openVaultDBByName(dbName) {
           db.createObjectStore(IDB_STORE_UNDO, { keyPath: 'packId' });
         }
       };
-      req.onsuccess = e => resolve(e.target.result);
-      req.onerror = e => reject(e.target.error || new Error('IDB error'));
-    } catch (err) { reject(err); }
+      req.onblocked = () => {
+        console.warn('[Shastrya IDB] Open blocked on ' + dbName + ' (attempt ' + (_attempt + 1) + ')');
+      };
+      req.onsuccess = e => {
+        const db = e.target.result;
+        try {
+          db.onversionchange = () => { try { db.close(); } catch (_) {} };
+        } catch (_) {}
+        finish(true, db);
+      };
+      req.onerror = e => finish(false, e.target.error || new Error('IDB error'));
+    } catch (err) {
+      finish(false, err);
+    }
+  }).catch((err) => {
+    if (_attempt < MAX_RETRIES) {
+      const waitMs = RETRY_DELAYS[_attempt] || 1500;
+      return new Promise(r => setTimeout(r, waitMs)).then(() => openVaultDBByName(dbName, _attempt + 1));
+    }
+    throw err;
   });
 }
 
@@ -31295,78 +31347,77 @@ async function putShardedPackInVaultDB(dbName, entry) {
   }
 }
 
-async function loadPackMetaListFromVaultDB(dbName) {
-  const db = await openVaultDBByName(dbName);
+async function withResilientVaultRead(dbName, readerFn, fallbackVal, _retry = 0) {
+  let db = null;
   try {
+    db = await openVaultDBByName(dbName);
     await migrateLegacyChaptersIfNeeded(db, dbName);
-    const items = await new Promise((resolve, reject) => {
-      const out = [];
-      const tx = db.transaction(IDB_STORE_META, 'readonly');
-      const cReq = tx.objectStore(IDB_STORE_META).openCursor();
-      cReq.onsuccess = (ev) => {
-        const cur = ev.target.result;
-        if (cur) {
-          if (cur.value) out.push(cur.value);
-          cur.continue();
-        } else {
-          resolve(out);
-        }
-      };
-      cReq.onerror = () => reject(cReq.error);
-    });
-    return items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    return await readerFn(db);
+  } catch (err) {
+    if (_retry < 1) {
+      await new Promise(r => setTimeout(r, 450));
+      return withResilientVaultRead(dbName, readerFn, fallbackVal, _retry + 1);
+    }
+    if (fallbackVal !== undefined) return fallbackVal;
+    throw err;
   } finally {
-    try { db.close(); } catch (_) {}
+    if (db) { try { db.close(); } catch (_) {} }
   }
+}
+
+async function loadPackMetaListFromVaultDB(dbName) {
+  return withResilientVaultRead(dbName, (db) => new Promise((resolve, reject) => {
+    const out = [];
+    const tx = db.transaction(IDB_STORE_META, 'readonly');
+    const cReq = tx.objectStore(IDB_STORE_META).openCursor();
+    cReq.onsuccess = (ev) => {
+      const cur = ev.target.result;
+      if (cur) {
+        if (cur.value) out.push(cur.value);
+        cur.continue();
+      } else {
+        resolve(out.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)));
+      }
+    };
+    cReq.onerror = () => reject(cReq.error || new Error('Meta cursor error'));
+    tx.onerror = () => reject(tx.error || new Error('Meta tx error'));
+    tx.onabort = () => reject(tx.error || new Error('Meta tx abort'));
+  }));
 }
 
 async function loadPackQuestionsFromVaultDB(dbName, packId) {
   if (!packId) return null;
-  const db = await openVaultDBByName(dbName);
-  try {
-    await migrateLegacyChaptersIfNeeded(db, dbName);
-    return await new Promise((resolve) => {
-      const tx = db.transaction([IDB_STORE_META, IDB_STORE_QS], 'readonly');
-      let meta = null, qRec = null;
-      const r1 = tx.objectStore(IDB_STORE_META).get(packId);
-      const r2 = tx.objectStore(IDB_STORE_QS).get(packId);
-      r1.onsuccess = () => { meta = r1.result || null; };
-      r2.onsuccess = () => { qRec = r2.result || null; };
-      tx.oncomplete = () => {
-        if (!meta || !qRec || !Array.isArray(qRec.questions)) { resolve(null); return; }
-        const payload = Object.assign({}, meta.extraMeta || {}, {
-          chapterTitle: meta.title,
-          targetExam: meta.targetExam || meta.group || 'General',
-          questions: qRec.questions,
-          learnCards: [] // Intentionally empty — loaded 1 level at a time via pack_learn_levels!
-        });
-        resolve({ meta, payload });
-      };
-      tx.onerror = () => resolve(null);
-    });
-  } catch (_) {
-    return null;
-  } finally {
-    try { db.close(); } catch (_) {}
-  }
+  return withResilientVaultRead(dbName, (db) => new Promise((resolve, reject) => {
+    const tx = db.transaction([IDB_STORE_META, IDB_STORE_QS], 'readonly');
+    let meta = null, qRec = null;
+    const r1 = tx.objectStore(IDB_STORE_META).get(packId);
+    const r2 = tx.objectStore(IDB_STORE_QS).get(packId);
+    r1.onsuccess = () => { meta = r1.result || null; };
+    r2.onsuccess = () => { qRec = r2.result || null; };
+    tx.oncomplete = () => {
+      if (!meta || !qRec || !Array.isArray(qRec.questions)) { resolve(null); return; }
+      const payload = Object.assign({}, meta.extraMeta || {}, {
+        chapterTitle: meta.title,
+        targetExam: meta.targetExam || meta.group || 'General',
+        questions: qRec.questions,
+        learnCards: [] // Intentionally empty — loaded 1 level at a time via pack_learn_levels!
+      });
+      resolve({ meta, payload });
+    };
+    tx.onerror = () => reject(tx.error || new Error('Qs tx error'));
+    tx.onabort = () => reject(tx.error || new Error('Qs tx abort'));
+  }), null);
 }
 
 async function loadLearnLevelFromVaultDB(dbName, packId, levelNum) {
   if (!packId) return [];
-  const db = await openVaultDBByName(dbName);
-  try {
-    await migrateLegacyChaptersIfNeeded(db, dbName);
-    return await new Promise((resolve) => {
-      const tx = db.transaction(IDB_STORE_LEARN, 'readonly');
-      const req = tx.objectStore(IDB_STORE_LEARN).get(packId + '__L' + Number(levelNum));
-      req.onsuccess = () => resolve((req.result && Array.isArray(req.result.cards)) ? req.result.cards : []);
-      req.onerror = () => resolve([]);
-    });
-  } catch (_) {
-    return [];
-  } finally {
-    try { db.close(); } catch (_) {}
-  }
+  return withResilientVaultRead(dbName, (db) => new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE_LEARN, 'readonly');
+    const req = tx.objectStore(IDB_STORE_LEARN).get(packId + '__L' + Number(levelNum));
+    req.onsuccess = () => resolve((req.result && Array.isArray(req.result.cards)) ? req.result.cards : []);
+    req.onerror = () => reject(req.error || new Error('Learn read error'));
+    tx.onabort = () => reject(tx.error || new Error('Learn tx abort'));
+  }), []);
 }
 
 async function loadFullPackEntryFromVaultDB(dbName, packId) {
@@ -31513,6 +31564,9 @@ function loadLibraryFromIDB() {
   const targetLibKey = LIBRARY_KEY;
   return loadPackMetaListFromVaultDB(targetDb).then(items => {
     if (targetDb === IDB_NAME) chapterLibraryCache = items;
+    if (Array.isArray(items) && items.length > 0) {
+      updateVaultSentinel(targetDb, items.length, safeGetStorage(ACTIVE_CH_KEY) || '');
+    }
     return items;
   }).catch(() => {
     const raw = safeGetStorage(targetLibKey);
@@ -31609,6 +31663,7 @@ function saveChapterToLibrary(payload, setActive = true) {
   if (setActive && typeof __vaultSwitchGen === 'number') __vaultSwitchGen++;
   putChapterInIDB(fullEntry);
   if (setActive) safeSetStorage(ACTIVE_CH_KEY, id);
+  updateVaultSentinel(IDB_NAME, chapterLibraryCache.length, setActive ? id : (safeGetStorage(ACTIVE_CH_KEY) || ''));
   if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
   return id;
 }
@@ -31738,10 +31793,12 @@ function deleteChapterFromLibrary(id) {
       currentPayload = DEFAULT_CHAPTER_PAYLOAD;
       QUIZ_DATA = DEFAULT_CHAPTER_PAYLOAD.questions;
       safeSetStorage(ACTIVE_CH_KEY, '');
+      updateVaultSentinel(IDB_NAME, 0, '');
       loadState();
       renderAll(true);
     }
   } else {
+    updateVaultSentinel(IDB_NAME, chapterLibraryCache.length, safeGetStorage(ACTIVE_CH_KEY) || '');
     renderChapterLibraryPills();
   }
   renderVaultManagerModal();
@@ -33408,41 +33465,110 @@ function bindEvents() {
   });
 }
 
+let __vaultSelfHealInFlight = false;
+function setVaultHealPill(mode, text) {
+  const pill = document.getElementById('titan-vault-heal-pill');
+  if (!pill) return;
+  if (!mode) {
+    pill.classList.remove('open');
+    pill.innerHTML = '';
+    return;
+  }
+  if (mode === 'loading') {
+    pill.innerHTML = `<span class="tvh-spin" aria-hidden="true"></span><span>${text || 'Reconnecting Vault…'}</span>`;
+  } else {
+    pill.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>${text || 'Reconnect Saved Vault'}</span>`;
+  }
+  pill.dataset.mode = mode;
+  pill.classList.add('open');
+}
+
+async function hydrateSavedVaultOnBoot(isHealAttempt = false) {
+  let lib = await loadLibraryFromIDB();
+  if (Array.isArray(DEFAULT_VAULT_PACKS) && DEFAULT_VAULT_PACKS.length > 0) {
+    let seeded = false;
+    for (const p of DEFAULT_VAULT_PACKS) {
+      if (!chapterLibraryCache.some(c => c.id === p.id)) {
+        chapterLibraryCache.push(buildPackMetaFromEntry(p) || p);
+        await putChapterInIDB(p);
+        seeded = true;
+      }
+    }
+    if (seeded) lib = getChapterLibrary();
+  }
+  const savedChId = safeGetStorage(ACTIVE_CH_KEY);
+  const sentinel = readVaultSentinelMap()[IDB_NAME] || null;
+  const targetId = savedChId || (sentinel && sentinel.activeId) || '';
+  if (lib.length > 0) {
+    const found = (targetId && lib.find(c => c.id === targetId)) || lib.find(c => !c.hidden) || lib[0];
+    if (found && getPackQuestionCount(found) > 0 && (found.title !== currentPayload.chapterTitle || currentPayload === DEFAULT_CHAPTER_PAYLOAD)) {
+      const res = await loadPackQuestionsFromVaultDB(IDB_NAME, found.id);
+      if (res && res.payload && Array.isArray(res.payload.questions) && res.payload.questions.length > 0) {
+        window.__titanActivePackMeta = res.meta || found;
+        currentPayload = res.payload;
+        QUIZ_DATA = res.payload.questions;
+        loadState();
+        renderAll(false);
+        setVaultHealPill(null);
+        try { if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.refresh === 'function') window.__shastryaMasteryJourney.refresh(); } catch (_) {}
+        try { if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') window.ShastryaTodayHub.refresh(); } catch (_) {}
+        if (isHealAttempt && typeof showToast === 'function') showToast('✓ Vault reconnected cleanly');
+        return true;
+      }
+    } else if (found) {
+      window.__titanActivePackMeta = found;
+      renderChapterLibraryPills();
+      setVaultHealPill(null);
+      return true;
+    }
+  }
+  renderChapterLibraryPills();
+  const expectedPacks = (sentinel && sentinel.count > 0) || Boolean(savedChId);
+  return !expectedPacks;
+}
+
+async function runVaultSelfHealLoop(manualTrigger = false) {
+  if (__vaultSelfHealInFlight) return;
+  const sentinel = readVaultSentinelMap()[IDB_NAME] || null;
+  const savedChId = safeGetStorage(ACTIVE_CH_KEY);
+  const needsHeal = (chapterLibraryCache.length === 0 || currentPayload === DEFAULT_CHAPTER_PAYLOAD) && ((sentinel && sentinel.count > 0) || Boolean(savedChId));
+  if (!needsHeal && !manualTrigger) return;
+  __vaultSelfHealInFlight = true;
+  const delays = [450, 950, 1600, 2500, 3500];
+  try {
+    setVaultHealPill('loading', 'Reconnecting Vault…');
+    for (let i = 0; i < delays.length; i++) {
+      await new Promise(r => setTimeout(r, delays[i]));
+      const ok = await hydrateSavedVaultOnBoot(true);
+      if (ok) {
+        setVaultHealPill(null);
+        return;
+      }
+    }
+    setVaultHealPill('retry', 'Tap to Reconnect Vault');
+  } finally {
+    __vaultSelfHealInFlight = false;
+  }
+}
+window.__titanRunVaultSelfHeal = runVaultSelfHealLoop;
+
 document.addEventListener('DOMContentLoaded', () => {
   loadState();
   bindEvents();
   renderAll(true);
-  loadLibraryFromIDB().then(async lib => {
-    if (Array.isArray(DEFAULT_VAULT_PACKS) && DEFAULT_VAULT_PACKS.length > 0) {
-      let seeded = false;
-      for (const p of DEFAULT_VAULT_PACKS) {
-        if (!chapterLibraryCache.some(c => c.id === p.id)) {
-          chapterLibraryCache.push(buildPackMetaFromEntry(p) || p);
-          await putChapterInIDB(p);
-          seeded = true;
-        }
-      }
-      if (seeded) lib = getChapterLibrary();
-    }
-    const savedChId = safeGetStorage(ACTIVE_CH_KEY);
-    if (savedChId && lib.length > 0) {
-      const found = lib.find(c => c.id === savedChId);
-      if (found && getPackQuestionCount(found) > 0 && found.title !== currentPayload.chapterTitle) {
-        const res = await loadPackQuestionsFromVaultDB(IDB_NAME, found.id);
-        if (res && res.payload && Array.isArray(res.payload.questions) && res.payload.questions.length > 0) {
-          window.__titanActivePackMeta = res.meta || found;
-          currentPayload = res.payload;
-          QUIZ_DATA = res.payload.questions;
-          loadState();
-          renderAll(false);
-          return;
-        }
-      } else if (found) {
-        window.__titanActivePackMeta = found;
-      }
-    }
-    renderChapterLibraryPills();
+  hydrateSavedVaultOnBoot(false).then((ok) => {
+    if (!ok) runVaultSelfHealLoop(false);
+  }).catch(() => {
+    runVaultSelfHealLoop(false);
   });
+  const healPill = document.getElementById('titan-vault-heal-pill');
+  if (healPill) {
+    healPill.addEventListener('click', () => {
+      if (healPill.dataset.mode === 'retry') {
+        runVaultSelfHealLoop(true);
+      }
+    });
+  }
   initPrevBatchUI();
   initVaultProfileUI();
   initCloudSyncUI();
@@ -33667,6 +33793,7 @@ function refreshVaultProfileSelect() {
 
 function switchVaultProfile(newVaultId, preferredPackId) {
   const myGen = ++__vaultSwitchGen;
+  if (typeof setVaultHealPill === 'function') setVaultHealPill(null);
   viewingPrevBatchIdx = null; prevBatchMode = 'review'; retestHistory = {};
   currentVaultId = newVaultId || 'default';
   safeSetStorage(VAULT_ACTIVE_PROFILE_KEY, currentVaultId);
@@ -37318,6 +37445,7 @@ function purgeVaultLocallyOnly(vid) {
   }
   try { localStorage.removeItem('brahmastra_titan_os_library_v1__' + vid); } catch (e) {}
   try { localStorage.removeItem('brahmastra_titan_os_active_ch_v1__' + vid); } catch (e) {}
+  try { if (typeof updateVaultSentinel === 'function') updateVaultSentinel(getVaultDbName(vid), 0, ''); } catch (e) {}
   const list = (typeof getVaultProfilesList === 'function') ? getVaultProfilesList().filter(x => x.id !== vid) : [];
   if (typeof saveVaultProfilesList === 'function') saveVaultProfilesList(list);
 }
@@ -64558,6 +64686,26 @@ body.theme-light .smj-review-sub { color: #475569; }
   <div class="smj-learn-body" id="smj-learn-body"></div>
 </div>
 
+<!-- Full-Screen Cinema Vector Zoom Lightbox (Learn Mode & Atlas SVGs) -->
+<div id="smj-svg-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Full-Screen Concept Diagram">
+  <div class="smj-slb-viewport" id="smj-slb-viewport">
+    <div class="smj-slb-canvas" id="smj-slb-canvas"></div>
+  </div>
+  <div class="smj-slb-dock" role="toolbar" aria-label="Diagram Zoom Controls">
+    <button type="button" class="smj-slb-btn active" data-slb-zoom="1">1×</button>
+    <button type="button" class="smj-slb-btn" data-slb-zoom="1.5">1.5×</button>
+    <button type="button" class="smj-slb-btn" data-slb-zoom="2">2×</button>
+    <button type="button" class="smj-slb-btn" id="smj-slb-reset" title="Reset Zoom &amp; Position">Reset</button>
+    <button type="button" class="smj-slb-btn is-close" id="smj-slb-close" aria-label="Close Diagram Zoom">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <span>Close</span>
+    </button>
+  </div>
+</div>
+
+<!-- iPadOS Self-Healing Vault Reconnect Pill -->
+<button type="button" id="titan-vault-heal-pill" aria-live="polite"></button>
+
 <!-- Viewport-Fixed Dual-SVG Learn Nav Dock (Outside transformed overlay so it NEVER moves on scroll) -->
 <div id="smj-learn-nav-dock" class="smj-learn-nav-dock" role="navigation" aria-label="Learn card navigation">
   <button type="button" id="smj-learn-prev-btn" class="smj-learn-nav-btn" aria-label="Previous card" title="Previous card" disabled>
@@ -65877,6 +66025,7 @@ body.theme-light .smj-review-sub { color: #475569; }
 
   function closeLearnOverlay(stopLearnVoice, skipScrollRestore) {
     try {
+      if (typeof window.__titanCloseSvgLightbox === 'function') window.__titanCloseSvgLightbox();
       const ov = document.getElementById('smj-learn-overlay');
       if (ov) ov.classList.remove('open');
       const bodyEl = document.getElementById('smj-learn-body');
@@ -66295,7 +66444,7 @@ body.theme-light .smj-review-sub { color: #475569; }
           </div>
           <h3 class="smj-drill-title">${renderSmjMath(activeTitle)}</h3>
           ${activeFormula ? `<div class="smj-formula-pill">${renderSmjMath(activeFormula)}</div>` : ''}
-          ${safeCardSvg ? `<div class="smj-svg-stage" aria-label="Concept Visual Diagram">${safeCardSvg}</div>` : ''}
+          ${safeCardSvg ? `<div class="smj-svg-stage" aria-label="Concept Visual Diagram"><div class="smj-svg-frame" role="button" tabindex="0" aria-label="Tap to expand diagram full-screen" title="Tap to zoom diagram">${safeCardSvg}<button type="button" class="smj-svg-zoom-fab" aria-label="Expand diagram" title="Full-screen Zoom"><svg class="smj-zoom-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button></div></div>` : ''}
           <p class="smj-teach-body">${renderSmjMath(teachText)}</p>
           ${activeAnalogy ? `<div class="smj-analogy-pill">${sparkSvg}<div>${renderSmjMath(activeAnalogy)}</div></div>` : ''}
           ${compareHtml}
@@ -66303,6 +66452,9 @@ body.theme-light .smj-review-sub { color: #475569; }
           ${(isLastBite && !card._hasImmediateRecall && cardInsight) ? `<div class="smj-insight-box">${bulbSvg}<div>${renderSmjMath(cardInsight)}</div></div>` : ''}
           <button type="button" class="smj-primary-cta green" id="smj-teach-next">${ctaLabel}</button>
         </div>`;
+      if (typeof window.__titanEnhanceLearnSvgStage === 'function') {
+        requestAnimationFrame(() => window.__titanEnhanceLearnSvgStage(body));
+      }
       document.getElementById('smj-teach-next').addEventListener('click', () => {
         playUiTap();
         sess.index++;
@@ -69302,12 +69454,22 @@ body.theme-light .smj-review-sub { color: #475569; }
         } catch (_) {}
       }
     }, { rootMargin: '120px 0px' });
+    const __observedSmilSvgs = new Set();
     const observeSmilSvgs = (root) => {
+      if (__observedSmilSvgs.size > 0) {
+        __observedSmilSvgs.forEach((oldSvg) => {
+          if (!oldSvg || !oldSvg.isConnected) {
+            try { svgSmilObs.unobserve(oldSvg); } catch (_) {}
+            __observedSmilSvgs.delete(oldSvg);
+          }
+        });
+      }
       if (!root || !root.querySelectorAll) return;
-      const list = root.querySelectorAll('.svg-wrap svg, .smj-svg-stage svg');
+      const list = root.querySelectorAll('.svg-wrap svg, .smj-svg-stage svg:not(.smj-zoom-ic)');
       for (let i = 0; i < list.length; i++) {
         if (!list[i].dataset.smilObs) {
           list[i].dataset.smilObs = '1';
+          __observedSmilSvgs.add(list[i]);
           svgSmilObs.observe(list[i]);
         }
       }
@@ -70066,6 +70228,14 @@ body.titan-ios-device .mini-player-pill {
     if (e && e.persisted) {
       if (typeof window.__titanWakeFromIdle === 'function') window.__titanWakeFromIdle();
       unlockAudio();
+    }
+    if (typeof window.__titanRunVaultSelfHeal === 'function') {
+      setTimeout(() => window.__titanRunVaultSelfHeal(false), 260);
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && typeof window.__titanRunVaultSelfHeal === 'function') {
+      setTimeout(() => window.__titanRunVaultSelfHeal(false), 320);
     }
   });
 
@@ -71176,10 +71346,275 @@ html, body {
   #smj-learn-overlay #smj-learn-body.smj-learn-body {
     padding: 10px 18px 68px !important;
   }
-  #smj-learn-overlay .smj-svg-stage svg {
-    max-height: 36dvh !important;
+  #smj-learn-overlay .smj-svg-stage svg:not(.smj-zoom-ic) {
+    max-height: 50dvh !important;
   }
 }
+
+/* =====================================================================
+   v5.4.4 MUSEUM-GRADE SVG VISUAL STAGE + CINEMA ZOOM LIGHTBOX +
+   IPADOS SELF-HEALING VAULT BANNER (ALL 4 THEMES · ZERO LETTERBOXING)
+   ===================================================================== */
+#smj-learn-overlay .smj-svg-stage {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 18px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+#smj-learn-overlay .smj-svg-frame {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--v5-hairline, rgba(148, 163, 184, 0.24)) !important;
+  box-shadow: var(--v5-shadow-svg, 0 12px 32px rgba(15, 23, 42, 0.16)) !important;
+  cursor: zoom-in !important;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.2s ease;
+}
+#smj-learn-overlay .smj-svg-frame:active {
+  transform: scale(0.992);
+}
+#smj-learn-overlay .smj-svg-frame:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  #smj-learn-overlay .smj-svg-frame:hover {
+    border-color: var(--accent) !important;
+  }
+  #smj-learn-overlay .smj-svg-frame:hover .smj-svg-zoom-fab {
+    opacity: 1 !important;
+    transform: scale(1.05);
+  }
+}
+/* Override legacy width:100% !important cleanly ONLY on diagram SVG (never .smj-zoom-ic) */
+#smj-learn-overlay .smj-svg-stage svg:not(.smj-zoom-ic) {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: clamp(280px, 50dvh, 440px) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: block !important;
+  margin: 0 !important;
+  text-rendering: geometricPrecision;
+  shape-rendering: geometricPrecision;
+}
+@media (min-width: 768px) {
+  #smj-learn-overlay .smj-svg-stage svg:not(.smj-zoom-ic) {
+    max-width: min(100%, 860px) !important;
+    max-height: clamp(320px, 54dvh, 480px) !important;
+  }
+}
+@media (max-height: 760px) and (min-width: 700px) {
+  #smj-learn-overlay .smj-svg-stage svg:not(.smj-zoom-ic) {
+    max-height: 50dvh !important;
+  }
+}
+.smj-svg-zoom-fab {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 4;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.58);
+  color: #F8FAFC;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.76;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.26);
+  transition: opacity 0.18s ease, transform 0.16s ease, background-color 0.16s ease;
+}
+#smj-learn-overlay .smj-svg-stage .smj-svg-zoom-fab svg.smj-zoom-ic {
+  width: 14px !important;
+  height: 14px !important;
+  max-width: 14px !important;
+  max-height: 14px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+.smj-svg-zoom-fab:active { transform: scale(0.92); }
+.tra-diagram-box svg { cursor: zoom-in; }
+
+/* Full-Screen Cinema Vector Lightbox (#smj-svg-lightbox) */
+#smj-svg-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10090 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(14px, env(safe-area-inset-top, 0px)) 14px max(18px, env(safe-area-inset-bottom, 0px));
+  background: rgba(7, 11, 20, 0.90);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.20s ease, visibility 0.20s ease;
+  box-sizing: border-box;
+}
+#smj-svg-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.smj-slb-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 96vw;
+  max-height: calc(100dvh - 102px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.smj-slb-canvas {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  cursor: grab;
+  border-radius: 18px;
+}
+.smj-slb-canvas.is-light-card {
+  background: var(--card, #FAF8F3);
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.56);
+}
+.smj-slb-canvas.is-light-card svg {
+  box-shadow: none !important;
+}
+.smj-slb-canvas.is-dragging {
+  transition: none !important;
+  cursor: grabbing;
+}
+.smj-slb-canvas svg {
+  width: min(92vw, 1080px) !important;
+  height: auto !important;
+  max-height: 78dvh !important;
+  max-width: 92vw !important;
+  border-radius: 18px;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.56);
+  display: block;
+  text-rendering: geometricPrecision;
+  shape-rendering: geometricPrecision;
+}
+.smj-slb-dock {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+  flex-shrink: 0;
+}
+.smj-slb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #CBD5E1;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.smj-slb-btn:hover { background: rgba(255, 255, 255, 0.10); color: #FFFFFF; }
+.smj-slb-btn.active {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+.smj-slb-btn.is-close {
+  background: rgba(239, 68, 68, 0.18);
+  color: #FCA5A5;
+  border-color: rgba(248, 113, 113, 0.34);
+}
+.smj-slb-btn.is-close:hover { background: rgba(239, 68, 68, 0.32); color: #FFFFFF; }
+.smj-slb-btn:active { transform: scale(0.95); }
+
+/* iPadOS Self-Healing Vault Reconnect Pill (Whisper-Subtle, Auto-Hides on Success) */
+#titan-vault-heal-pill {
+  position: fixed;
+  top: max(12px, calc(env(safe-area-inset-top, 0px) + 8px));
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  z-index: 10080;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #F8FAFC;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+}
+#titan-vault-heal-pill.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.tvh-spin {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  border: 2px solid rgba(147, 197, 253, 0.30);
+  border-top-color: #60A5FA;
+  animation: tvhSpin 0.8s linear infinite;
+}
+@keyframes tvhSpin { to { transform: rotate(360deg); } }
+
 
 /* 7. iPAD LANDSCAPE & WIDE TABLET EXECUTIVE PROPORTIONS (>= 900px) */
 @media (min-width: 900px) {
@@ -74783,6 +75218,297 @@ html, body {
 })();
 </script>
 
+
+
+<script id="titan-v544-museum-svg-and-heal">
+(function () {
+  'use strict';
+
+  /* 1. Proportional Museum SVG Frame Sizer + Optical Micro-Typography Polish */
+  function parseSvgViewBox(svgEl) {
+    if (!svgEl) return null;
+    const vbAttr = svgEl.getAttribute('viewBox');
+    if (vbAttr) {
+      const nums = vbAttr.trim().split(/[\s,]+/).map(Number);
+      if (nums.length === 4 && nums[2] > 0 && nums[3] > 0) {
+        return { x: nums[0], y: nums[1], w: nums[2], h: nums[3] };
+      }
+    }
+    const wAttr = parseFloat(svgEl.getAttribute('width') || '0');
+    const hAttr = parseFloat(svgEl.getAttribute('height') || '0');
+    if (wAttr > 20 && hAttr > 20) {
+      svgEl.setAttribute('viewBox', `0 0 ${wAttr} ${hAttr}`);
+      return { x: 0, y: 0, w: wAttr, h: hAttr };
+    }
+    try {
+      const bb = svgEl.getBBox();
+      if (bb && bb.width > 20 && bb.height > 20) {
+        const pad = 6;
+        const vb = `${Math.floor(bb.x - pad)} ${Math.floor(bb.y - pad)} ${Math.ceil(bb.width + pad * 2)} ${Math.ceil(bb.height + pad * 2)}`;
+        svgEl.setAttribute('viewBox', vb);
+        return { x: bb.x - pad, y: bb.y - pad, w: bb.width + pad * 2, h: bb.height + pad * 2 };
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function enhanceLearnSvgStage(root, _isRetry) {
+    const scope = root || document.getElementById('smj-learn-body');
+    if (!scope || !scope.querySelectorAll) return;
+    const stages = scope.querySelectorAll('.smj-svg-stage');
+    const vw = window.innerWidth || 1024;
+    const vh = window.innerHeight || 768;
+    const isTabletPlus = vw >= 768;
+    const maxStageH = isTabletPlus
+      ? Math.min(480, Math.max(320, Math.round(vh * 0.54)))
+      : Math.min(400, Math.max(250, Math.round(vh * 0.48)));
+    let needLateMeasure = false;
+
+    stages.forEach((stage) => {
+      const svg = stage.querySelector('svg:not(.smj-zoom-ic)');
+      if (!svg) return;
+      const vb = parseSvgViewBox(svg);
+      if (vb && vb.w > 0 && vb.h > 0) {
+        svg.removeAttribute('width');
+        svg.removeAttribute('height');
+        if (!svg.getAttribute('preserveAspectRatio')) {
+          svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        }
+        const stageW = stage.clientWidth || 0;
+        if (stageW < 120) needLateMeasure = true;
+        const fallbackW = isTabletPlus ? Math.min(vw - 72, 860) : (vw - 32);
+        const availW = Math.min(stageW >= 120 ? stageW : fallbackW, isTabletPlus ? 860 : (vw - 24));
+        const scale = Math.min(availW / vb.w, maxStageH / vb.h);
+        const targetW = Math.max(240, Math.round(vb.w * scale));
+        const targetH = Math.max(120, Math.round(vb.h * scale));
+        svg.style.setProperty('width', targetW + 'px', 'important');
+        svg.style.setProperty('height', targetH + 'px', 'important');
+        svg.style.setProperty('max-width', '100%', 'important');
+        svg.style.aspectRatio = `${vb.w} / ${vb.h}`;
+        svg.dataset.sized = '1';
+      }
+      // Optical Micro-Typography Clarity Pass (boosts tiny label legibility without overflowing boxes)
+      const texts = svg.querySelectorAll('text, tspan');
+      for (let i = 0; i < texts.length; i++) {
+        const t = texts[i];
+        t.style.textRendering = 'geometricPrecision';
+        const fsAttr = parseFloat(t.getAttribute('font-size') || t.style.fontSize || '0');
+        if (fsAttr > 0 && fsAttr <= 11.5 && !t.getAttribute('font-weight') && !t.style.fontWeight) {
+          t.setAttribute('font-weight', '600');
+        }
+      }
+    });
+    if (needLateMeasure && !_isRetry) {
+      setTimeout(() => enhanceLearnSvgStage(scope, true), 160);
+    }
+  }
+  window.__titanEnhanceLearnSvgStage = enhanceLearnSvgStage;
+
+  let _resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(_resizeTimer);
+    _resizeTimer = setTimeout(() => {
+      const ov = document.getElementById('smj-learn-overlay');
+      if (ov && ov.classList.contains('open')) enhanceLearnSvgStage();
+    }, 120);
+  }, { passive: true });
+
+  /* 2. Full-Screen Cinema Vector Lightbox Controller (1x/1.5x/2x + Drag-to-Pan + iPad 2-Finger Pinch) */
+  let slbScale = 1, slbTx = 0, slbTy = 0;
+  let dragActive = false, dragStartX = 0, dragStartY = 0, dragBaseX = 0, dragBaseY = 0;
+  let lastTapAt = 0;
+  const activePointers = new Map();
+  let pinchBaseDist = 0, pinchBaseScale = 1;
+
+  function clampSlbOffsets() {
+    if (slbScale <= 1.01) { slbTx = 0; slbTy = 0; return; }
+    const limitX = (window.innerWidth || 900) * 0.48 * slbScale;
+    const limitY = (window.innerHeight || 700) * 0.48 * slbScale;
+    slbTx = Math.max(-limitX, Math.min(limitX, slbTx));
+    slbTy = Math.max(-limitY, Math.min(limitY, slbTy));
+  }
+
+  function applySlbTransform() {
+    const canvas = document.getElementById('smj-slb-canvas');
+    if (!canvas) return;
+    slbScale = Math.max(1, Math.min(3, slbScale));
+    clampSlbOffsets();
+    canvas.style.transform = `translate3d(${slbTx.toFixed(1)}px, ${slbTy.toFixed(1)}px, 0) scale(${slbScale.toFixed(3)})`;
+    document.querySelectorAll('#smj-svg-lightbox [data-slb-zoom]').forEach((b) => {
+      const z = parseFloat(b.getAttribute('data-slb-zoom') || '1');
+      b.classList.toggle('active', Math.abs(z - slbScale) < 0.08);
+    });
+  }
+
+  function svgHasOpaqueBackdrop(svgEl) {
+    try {
+      const firstRect = svgEl.querySelector('rect');
+      if (!firstRect) return false;
+      const fill = String(firstRect.getAttribute('fill') || firstRect.style.fill || '').trim().toLowerCase();
+      if (!fill || fill === 'none' || fill === 'transparent') return false;
+      return true;
+    } catch (_) { return false; }
+  }
+
+  function openSvgLightbox(sourceSvg) {
+    const lb = document.getElementById('smj-svg-lightbox');
+    const canvas = document.getElementById('smj-slb-canvas');
+    if (!lb || !canvas || !sourceSvg) return;
+    const clone = sourceSvg.cloneNode(true);
+    clone.removeAttribute('style');
+    clone.removeAttribute('width');
+    clone.removeAttribute('height');
+    parseSvgViewBox(clone);
+    const isLightTheme = !document.body.classList.contains('theme-night');
+    const needsLightSurface = isLightTheme && !svgHasOpaqueBackdrop(clone);
+    canvas.classList.toggle('is-light-card', needsLightSurface);
+    canvas.innerHTML = '';
+    canvas.appendChild(clone);
+    slbScale = 1; slbTx = 0; slbTy = 0;
+    activePointers.clear();
+    pinchBaseDist = 0;
+    applySlbTransform();
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeSvgLightbox() {
+    const lb = document.getElementById('smj-svg-lightbox');
+    const canvas = document.getElementById('smj-slb-canvas');
+    if (!lb || !lb.classList.contains('open')) return;
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    if (canvas) {
+      canvas.innerHTML = '';
+      canvas.classList.remove('is-light-card', 'is-dragging');
+    }
+    activePointers.clear();
+    dragActive = false;
+    pinchBaseDist = 0;
+    slbScale = 1; slbTx = 0; slbTy = 0;
+  }
+
+  window.__titanOpenSvgLightbox = openSvgLightbox;
+  window.__titanCloseSvgLightbox = closeSvgLightbox;
+
+  document.addEventListener('click', (e) => {
+    const frame = e.target && e.target.closest ? e.target.closest('.smj-svg-frame') : null;
+    if (frame) {
+      const svg = frame.querySelector('svg:not(.smj-zoom-ic)');
+      if (svg) { e.stopPropagation(); openSvgLightbox(svg); return; }
+    }
+    const traDiag = e.target && e.target.closest ? e.target.closest('.tra-diagram-box svg') : null;
+    if (traDiag) {
+      e.stopPropagation();
+      openSvgLightbox(traDiag);
+      return;
+    }
+    const zBtn = e.target && e.target.closest ? e.target.closest('#smj-svg-lightbox [data-slb-zoom]') : null;
+    if (zBtn) {
+      slbScale = parseFloat(zBtn.getAttribute('data-slb-zoom') || '1');
+      applySlbTransform();
+      return;
+    }
+    if (e.target && e.target.closest && e.target.closest('#smj-slb-reset')) {
+      slbScale = 1; slbTx = 0; slbTy = 0;
+      applySlbTransform();
+      return;
+    }
+    if (e.target && e.target.closest && e.target.closest('#smj-slb-close')) {
+      closeSvgLightbox();
+      return;
+    }
+    const lb = document.getElementById('smj-svg-lightbox');
+    if (lb && lb.classList.contains('open') && (e.target === lb || e.target.id === 'smj-slb-viewport')) {
+      closeSvgLightbox();
+    }
+  });
+
+  // Capture-phase Escape so Lightbox ALWAYS closes FIRST without dismissing Learn Mode behind it!
+  document.addEventListener('keydown', (e) => {
+    const lb = document.getElementById('smj-svg-lightbox');
+    if (e.key === 'Escape' && lb && lb.classList.contains('open')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      closeSvgLightbox();
+      return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('smj-svg-frame')) {
+      const svg = e.target.querySelector('svg:not(.smj-zoom-ic)');
+      if (svg) {
+        e.preventDefault();
+        openSvgLightbox(svg);
+      }
+    }
+  }, true);
+
+  // Smooth Pointer Drag-to-Pan, Double-Tap Zoom & Native iPad 2-Finger Pinch-to-Zoom
+  document.addEventListener('DOMContentLoaded', () => {
+    const vp = document.getElementById('smj-slb-viewport');
+    const canvas = document.getElementById('smj-slb-canvas');
+    if (!vp || !canvas) return;
+    vp.addEventListener('pointerdown', (e) => {
+      if (!canvas.contains(e.target)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+
+      if (activePointers.size === 2) {
+        dragActive = false;
+        const pts = Array.from(activePointers.values());
+        pinchBaseDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        pinchBaseScale = slbScale;
+        canvas.classList.add('is-dragging');
+        return;
+      }
+
+      const now = Date.now();
+      if (now - lastTapAt < 300 && activePointers.size === 1) {
+        slbScale = slbScale > 1.15 ? 1 : 1.75;
+        slbTx = 0; slbTy = 0;
+        applySlbTransform();
+        lastTapAt = 0;
+        return;
+      }
+      lastTapAt = now;
+      if (slbScale <= 1.01) return;
+      dragActive = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragBaseX = slbTx;
+      dragBaseY = slbTy;
+      canvas.classList.add('is-dragging');
+    });
+    vp.addEventListener('pointermove', (e) => {
+      if (activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (activePointers.size === 2 && pinchBaseDist > 0) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        slbScale = Math.max(1, Math.min(3, pinchBaseScale * (dist / pinchBaseDist)));
+        applySlbTransform();
+        return;
+      }
+      if (!dragActive) return;
+      slbTx = dragBaseX + (e.clientX - dragStartX);
+      slbTy = dragBaseY + (e.clientY - dragStartY);
+      clampSlbOffsets();
+      canvas.style.transform = `translate3d(${slbTx.toFixed(1)}px, ${slbTy.toFixed(1)}px, 0) scale(${slbScale.toFixed(3)})`;
+    });
+    const endPointer = (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchBaseDist = 0;
+      if (activePointers.size === 0) {
+        dragActive = false;
+        canvas.classList.remove('is-dragging');
+        applySlbTransform();
+      }
+    };
+    vp.addEventListener('pointerup', endPointer);
+    vp.addEventListener('pointercancel', endPointer);
+  });
+})();
+</script>
 
 </body>
 </html>
