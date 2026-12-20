@@ -21726,11 +21726,13 @@ body {
   </section>
   <!-- UNIFIED MASTERY RETRY & CONTINUE CARD (FOR TITAN SRS + PREVIOUS BATCH RETEST) -->
   <section class="mcq-only-el batch-complete-card no-print" id="special-retry-card" style="display:none;">
-    <div id="special-retry-title" style="font-size:1.12rem; font-weight:900; margin-bottom:6px;">🔥 Mastery Check</div>
+    <div id="special-retry-badge" class="src-badge-pill" style="display:none;"></div>
+    <div id="special-retry-title" style="font-size:1.12rem; font-weight:900; margin-bottom:6px;">Mastery Check</div>
     <div id="special-retry-sub" style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;"></div>
-    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-      <button type="button" class="big-cta" id="btn-special-retry-primary">🔁 Retry Wrong Qs</button>
-      <button type="button" class="ctrl-btn btn-primary" id="btn-special-retry-continue" style="padding:11px 18px; font-weight:800; font-size:0.9rem;">🚀 Continue to Active Level</button>
+    <div id="special-retry-cross-vault" class="src-cross-vault-wrap" aria-label="Pending reviews in other subjects"></div>
+    <div class="src-actions-row">
+      <button type="button" class="big-cta" id="btn-special-retry-primary">Retry Wrong Qs</button>
+      <button type="button" class="ctrl-btn src-sec-btn" id="btn-special-retry-continue">Back to Journey</button>
     </div>
   </section>
 
@@ -26298,6 +26300,9 @@ async function scanGlobalSrsAcrossAllVaults() {
   try { if (window.ShastryaTodayHub) window.ShastryaTodayHub.renderReviewDock(); /* gsrs */ } catch (_) {}
   updateSrsUiBadges();
   updateNextDueChainBtn();
+  if (typeof srsReviewActive !== 'undefined' && srsReviewActive && typeof updateSpecialRetryCard === 'function') {
+    updateSpecialRetryCard();
+  }
   return __globalSrsSnapshot;
 }
 
@@ -27079,6 +27084,43 @@ function startPrevBatchWrongRetry() {
   showToast(`🔁 Retry Pass ${retestRetryPass} · ${retestSubPool.length} wrong`);
 }
 
+window.__titanGetGlobalMcqPending = function() {
+  const items = (__globalSrsSnapshot && Array.isArray(__globalSrsSnapshot.items)) ? __globalSrsSnapshot.items : [];
+  const otherMcqPacks = items.filter(it => it && Number(it.dueCnt || 0) > 0 && !it.isCurrent);
+  const allDueMcqPacks = items.filter(it => it && Number(it.dueCnt || 0) > 0);
+  const curDue = (typeof getDueQuestionIds === 'function' && appState && !appState.srsPaused) ? getDueQuestionIds().length : 0;
+  const otherTotal = otherMcqPacks.reduce((s, it) => s + Number(it.dueCnt || 0), 0);
+  return {
+    currentDue: curDue,
+    otherTotal,
+    totalDue: curDue + otherTotal,
+    otherPacks: otherMcqPacks,
+    allDuePacks: allDueMcqPacks,
+    currentVaultId: (typeof currentVaultId !== 'undefined') ? currentVaultId : 'default'
+  };
+};
+
+window.__titanReturnToJourneyFromReview = function(openHubAfter = false) {
+  window.__smjReturnAfterSession = false;
+  if (typeof srsReviewActive !== 'undefined' && srsReviewActive) {
+    exitSrsReviewMode(true);
+  }
+  const bc = document.getElementById('batch-complete-card');
+  if (bc) bc.style.display = 'none';
+  try { renderAll(false); } catch (_) {}
+  if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.open === 'function') {
+    window.__shastryaMasteryJourney.open();
+  }
+  try {
+    if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') {
+      window.ShastryaTodayHub.refresh();
+    }
+  } catch (_) {}
+  if (openHubAfter && window.ShastryaTodayHub && typeof window.ShastryaTodayHub.openReviewChoiceModal === 'function') {
+    setTimeout(() => window.ShastryaTodayHub.openReviewChoiceModal(), 40);
+  }
+};
+
 function updateSpecialRetryCard() {
   const card = document.getElementById('special-retry-card');
   if (!card) return;
@@ -27096,69 +27138,170 @@ function updateSpecialRetryCard() {
   const rightIds = slice.filter(qid => hist[qid] && hist[qid].status === 'correct');
   const curBatchNum = (appState.currentBatchIndex || 0) + 1;
 
+  const badgeEl = document.getElementById('special-retry-badge');
   const titleEl = document.getElementById('special-retry-title');
   const subEl = document.getElementById('special-retry-sub');
+  const cvWrap = document.getElementById('special-retry-cross-vault');
   const priBtn = document.getElementById('btn-special-retry-primary');
   const contBtn = document.getElementById('btn-special-retry-continue');
 
   card.style.display = 'block';
-  card.classList.remove('gate-mode', 'progress-mode');
-  contBtn.textContent = (inSrs && window.__smjReturnAfterSession)
-    ? '← Back to Journey'
-    : `🚀 Continue to Level L${curBatchNum}`;
+  card.classList.remove('gate-mode', 'progress-mode', 'is-srs-complete');
+  if (badgeEl) { badgeEl.style.display = 'none'; badgeEl.innerHTML = ''; }
+  if (cvWrap) { cvWrap.classList.remove('has-items'); cvWrap.innerHTML = ''; }
+
+  const hasJourney = !!(window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.open === 'function');
+  contBtn.dataset.action = (inSrs && hasJourney) ? 'back_to_journey' : 'exit_mode';
+  contBtn.textContent = (inSrs && hasJourney)
+    ? '← Back to Journey Map'
+    : `Continue to Level L${curBatchNum}`;
   contBtn.style.display = 'inline-flex';
 
   if (unattIds.length > 0) {
     card.classList.add('progress-mode');
     titleEl.textContent = inSrs
-      ? `🔥 Titan SRS Progress: ${rightIds.length + wrongIds.length} / ${slice.length} Attempted`
-      : `🔁 Previous Level Retest: ${rightIds.length + wrongIds.length} / ${slice.length} Attempted`;
-    subEl.textContent = `✅ ${rightIds.length} Right · ❌ ${wrongIds.length} Wrong · ⏳ ${unattIds.length} बाकी हैं`;
+      ? `Review Progress: ${rightIds.length + wrongIds.length} / ${slice.length} Attempted`
+      : `Previous Level Retest: ${rightIds.length + wrongIds.length} / ${slice.length} Attempted`;
+    subEl.textContent = `${rightIds.length} Right · ${wrongIds.length} Wrong · ${unattIds.length} बाकी हैं`;
     priBtn.style.display = 'inline-flex';
-    priBtn.className = 'big-cta progress-cta';
+    priBtn.className = 'big-cta cta-blue';
     priBtn.dataset.action = 'jump_unatt';
-    priBtn.textContent = `🎯 Jump to Next Unanswered (${unattIds.length} left)`;
+    priBtn.textContent = `Jump to Next Unanswered (${unattIds.length} left) ↑`;
     return;
   }
 
   if (wrongIds.length > 0) {
     card.classList.add('gate-mode');
     titleEl.textContent = inSrs
-      ? `🔒 SRS Retry · ${wrongIds.length} missed`
-      : `🔒 Retest · ${wrongIds.length} missed`;
+      ? `SRS Retry · ${wrongIds.length} missed`
+      : `Retest · ${wrongIds.length} missed`;
     subEl.textContent = inSrs
-      ? `Retry these ${wrongIds.length} missed questions now.`
+      ? `Retry these ${wrongIds.length} missed questions now to lock them in.`
       : `Missed questions synced to Vault & SRS.`;
     priBtn.style.display = 'inline-flex';
-    priBtn.className = 'big-cta gate-cta';
+    priBtn.className = 'big-cta cta-amber';
     priBtn.dataset.action = inSrs ? 'retry_srs_wrong' : 'retry_prev_wrong';
-    priBtn.textContent = `🔁 Retry ${wrongIds.length} Wrong Qs (Shuffled)`;
+    priBtn.textContent = `Retry ${wrongIds.length} Wrong Qs (Shuffled) ➔`;
     return;
   }
 
   // 0 Unattempted & 0 Wrong -> 100% MASTERED!
-  titleEl.textContent = inSrs
-    ? `🏆 Today's Review Complete (${slice.length}/${slice.length})`
-    : `🏆 Previous Level Retest 100% MASTERED! (${slice.length}/${slice.length} Right)`;
-  const recallDueAfter = (inSrs && window.TitanRecallArena && typeof window.TitanRecallArena.countGlobalDue === 'function')
-    ? Number(window.TitanRecallArena.countGlobalDue().totalDue || 0)
-    : 0;
-  if (inSrs && recallDueAfter > 0) {
-    subEl.textContent = `MCQs all clear! ${recallDueAfter} Active Recall row${recallDueAfter > 1 ? 's' : ''} ready next.`;
+  if (!inSrs) {
+    titleEl.textContent = `Previous Level Retest Mastered (${slice.length}/${slice.length})`;
+    subEl.textContent = `All cleared. Ready for Level ${curBatchNum}.`;
+    priBtn.style.display = 'none';
+    return;
+  }
+
+  card.classList.add('is-srs-complete');
+  const recallSnap = (window.TitanRecallArena && typeof window.TitanRecallArena.countGlobalDue === 'function')
+    ? (window.TitanRecallArena.countGlobalDue() || {})
+    : { activeDue: 0, otherDue: 0, totalDue: 0, duePacks: [] };
+  const recallLocalDue = Number(recallSnap.activeDue || 0);
+  const recallGlobalDue = Number(recallSnap.totalDue || 0);
+  const recallDuePacks = Array.isArray(recallSnap.duePacks) ? recallSnap.duePacks.filter(p => p && Number(p.count || 0) > 0) : [];
+
+  const mcqGlobal = window.__titanGetGlobalMcqPending();
+  const otherMcqPacks = mcqGlobal.otherPacks || [];
+  const otherMcqTotal = Number(mcqGlobal.otherTotal || 0);
+  const totalPendingElsewhere = recallGlobalDue + otherMcqTotal;
+
+  const checkSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  if (badgeEl) {
+    badgeEl.style.display = 'inline-flex';
+    badgeEl.innerHTML = totalPendingElsewhere === 0
+      ? `${checkSvg}<span>All Vaults Cleared Today</span>`
+      : `${checkSvg}<span>MCQ Review Complete · ${slice.length}/${slice.length}</span>`;
+  }
+
+  // Render Smart Cross-Vault Pending Chips (when other subjects/vaults have MCQ or Recall due)
+  if (cvWrap && (otherMcqPacks.length > 0 || recallDuePacks.length > 0)) {
+    const chipItems = [];
+    otherMcqPacks.slice(0, 4).forEach(pk => {
+      const showVault = pk.vaultId && pk.vaultId !== currentVaultId;
+      chipItems.push({
+        kind: 'mcq',
+        vaultId: pk.vaultId,
+        packId: pk.packId,
+        title: pk.title || 'Saved Pack',
+        vaultName: showVault ? (pk.vaultName || pk.vaultId) : '',
+        countLabel: `${pk.dueCnt} MCQ`
+      });
+    });
+    recallDuePacks.slice(0, 4).forEach(pk => {
+      const showVault = pk.vaultName && pk.vaultId && pk.vaultId !== currentVaultId;
+      chipItems.push({
+        kind: 'recall',
+        packObj: pk,
+        title: pk.packName || pk.title || 'Active Recall',
+        vaultName: showVault ? pk.vaultName : '',
+        countLabel: `${pk.count} Recall`
+      });
+    });
+
+    if (chipItems.length > 0) {
+      cvWrap.innerHTML = `
+        <div class="src-cv-label"><span class="src-cv-dot" aria-hidden="true"></span><span>Pending Across Your Vaults (${totalPendingElsewhere} Due)</span></div>
+        <div class="src-cv-chips"></div>`;
+      const chipsHost = cvWrap.querySelector('.src-cv-chips');
+      chipItems.slice(0, 5).forEach(ci => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'src-cv-chip' + (ci.kind === 'recall' ? ' is-recall-chip' : '');
+        const shortT = ci.title.length > 24 ? ci.title.slice(0, 23) + '…' : ci.title;
+        b.innerHTML = `<span>${escapeHtml(shortT)}</span>${ci.vaultName ? `<span class="cv-vault-tag">${escapeHtml(ci.vaultName)}</span>` : ''}<span class="cv-cnt-pill">${escapeHtml(ci.countLabel)} →</span>`;
+        b.addEventListener('click', () => {
+          if (ci.kind === 'mcq') {
+            window.__smjReturnAfterSession = true;
+            if (typeof jumpToGlobalSrsPack === 'function') jumpToGlobalSrsPack(ci.vaultId, ci.packId, true);
+          } else if (ci.kind === 'recall') {
+            window.__titanReturnToJourneyFromReview(false);
+            if (window.TitanRecallArena && typeof window.TitanRecallArena.launchPack === 'function') {
+              window.TitanRecallArena.launchPack(ci.packObj);
+            }
+          }
+        });
+        chipsHost.appendChild(b);
+      });
+      cvWrap.classList.add('has-items');
+    }
+  }
+
+  if (recallLocalDue > 0) {
+    titleEl.textContent = `Today's MCQ Review Cleared (${slice.length}/${slice.length})`;
+    subEl.textContent = `${recallLocalDue} Active Recall row${recallLocalDue > 1 ? 's' : ''} ready next in this pack${otherMcqTotal > 0 ? ` · ${otherMcqTotal} MCQ pending in other vaults` : ''}.`;
     priBtn.style.display = 'inline-flex';
     priBtn.className = 'big-cta cta-blue';
     priBtn.dataset.action = 'launch_active_recall';
-    priBtn.textContent = `⚡ Continue to Active Recall (${recallDueAfter} Due) ➔`;
+    priBtn.textContent = `Continue to Active Recall (${recallLocalDue} Due) →`;
+    contBtn.dataset.action = totalPendingElsewhere > recallLocalDue ? 'open_today_hub' : 'back_to_journey';
+    contBtn.textContent = totalPendingElsewhere > recallLocalDue ? `Today's Review Hub (${totalPendingElsewhere})` : '← Back to Journey Map';
+    contBtn.style.display = 'inline-flex';
+  } else if (totalPendingElsewhere > 0) {
+    titleEl.textContent = `This Subject's Review Complete (${slice.length}/${slice.length})`;
+    subEl.textContent = `${totalPendingElsewhere} review${totalPendingElsewhere > 1 ? 's' : ''} remaining across your other subjects and vaults.`;
+    priBtn.style.display = 'inline-flex';
+    priBtn.className = 'big-cta cta-blue';
+    priBtn.dataset.action = 'open_today_hub';
+    priBtn.textContent = `Open Today's Review Hub (${totalPendingElsewhere} Pending) →`;
+    contBtn.dataset.action = 'back_to_journey';
+    contBtn.textContent = '← Back to Journey Map';
+    contBtn.style.display = 'inline-flex';
   } else {
-    subEl.textContent = inSrs && window.__smjReturnAfterSession
-      ? 'All due MCQs cleared for today!'
-      : `All cleared. Ready for Level ${curBatchNum}.`;
-    priBtn.style.display = 'none';
+    titleEl.textContent = `All Daily Reviews Complete (${slice.length}/${slice.length})`;
+    subEl.textContent = 'Zero pending reviews across all vaults. You are completely caught up for today.';
+    priBtn.style.display = 'inline-flex';
+    priBtn.className = 'big-cta';
+    priBtn.dataset.action = 'back_to_journey';
+    priBtn.textContent = 'Back to Journey Map →';
+    contBtn.style.display = 'none';
   }
 }
 
 function exitSrsReviewMode(silent = false) {
   document.body.classList.remove('srs-review-active');
+  const bc = document.getElementById('batch-complete-card');
+  if (bc) bc.style.display = 'none';
   if (!srsReviewActive) return;
   srsReviewActive = false;
   srsInRetryPass = false;
@@ -27176,11 +27319,11 @@ function exitSrsReviewMode(silent = false) {
     }
   } catch (_) {}
   if (!silent) {
-    if (window.__smjReturnAfterSession && window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.open === 'function') {
+    if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.open === 'function') {
       window.__smjReturnAfterSession = false;
       renderAll(false);
       window.__shastryaMasteryJourney.open();
-      showToast('← Back to Journey');
+      showToast('← Back to Journey Map');
     } else {
       window.__smjReturnAfterSession = false;
       renderAll(true);
@@ -29535,7 +29678,11 @@ function updateBatchCompleteCard() {
   const jumpBtn = document.getElementById('btn-jump-unatt-helper');
   const { slice, totalBatches, batchIdx, inRetryLoop } = getActiveBatchSlice();
 
-  const isBatchFlow = !srsReviewActive && !isViewingPrevBatch() && !appState.cbtMode && appState.viewMode === 'batch' && activeFilter === 'all' && activeTopicFilter === 'all' && !searchQuery && slice.length > 0;
+  const qContainer = document.getElementById('questions-container');
+  const hasMatchingDomCard = !!(qContainer && slice.length > 0 && qContainer.querySelector(`article.q-card[data-qid="${slice[0]}"]`));
+  const firstBadgeTxt = (qContainer && qContainer.querySelector('.q-num')) ? String(qContainer.querySelector('.q-num').textContent || '') : '';
+  const hasStaleSrsDom = firstBadgeTxt.includes('SRS #');
+  const isBatchFlow = !srsReviewActive && !hasStaleSrsDom && hasMatchingDomCard && !isViewingPrevBatch() && !appState.cbtMode && appState.viewMode === 'batch' && activeFilter === 'all' && activeTopicFilter === 'all' && !searchQuery && slice.length > 0;
   if (!isBatchFlow) {
     batchCard.style.display = 'none';
     updateSpecialRetryCard();
@@ -32993,8 +33140,14 @@ function bindEvents() {
     if (act === 'retry_srs_wrong') startSrsWrongRetry();
     else if (act === 'retry_prev_wrong') startPrevBatchWrongRetry();
     else if (act === 'jump_unatt') jumpToNextUnanswered(null);
-    else if (act === 'launch_active_recall') {
-      exitSrsReviewMode(true);
+    else if (act === 'back_to_journey') {
+      window.__titanReturnToJourneyFromReview(false);
+    } else if (act === 'open_today_hub') {
+      window.__titanReturnToJourneyFromReview(true);
+    } else if (act === 'launch_active_recall') {
+      // Cleanly close SRS Review AND restore Journey Map underneath BEFORE opening Active Recall!
+      window.__titanReturnToJourneyFromReview(false);
+      window.__smjReturnAfterSession = true;
       if (window.TitanRecallArena && typeof window.TitanRecallArena.openSmartDue === 'function') {
         window.TitanRecallArena.openSmartDue();
       } else if (window.TitanRecallArena && typeof window.TitanRecallArena.open === 'function') {
@@ -33003,8 +33156,16 @@ function bindEvents() {
     }
   });
   document.getElementById('btn-special-retry-continue').addEventListener('click', () => {
-    if (srsReviewActive) exitSrsReviewMode(false);
-    else if (isViewingPrevBatch()) exitPrevBatchView();
+    const act = document.getElementById('btn-special-retry-continue').dataset.action;
+    if (act === 'open_today_hub') {
+      window.__titanReturnToJourneyFromReview(true);
+    } else if (act === 'back_to_journey') {
+      window.__titanReturnToJourneyFromReview(false);
+    } else if (srsReviewActive) {
+      exitSrsReviewMode(false);
+    } else if (isViewingPrevBatch()) {
+      exitPrevBatchView();
+    }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -64617,7 +64778,7 @@ body.theme-light .smj-review-sub { color: #475569; }
 
     <div class="smj-rev-grid">
       <!-- Card 1: MCQ Verification & SRS -->
-      <button type="button" class="smj-rev-card is-mcq" id="smj-rev-opt-mcq">
+      <div role="button" tabindex="0" class="smj-rev-card is-mcq" id="smj-rev-opt-mcq">
         <div class="smj-rev-card-top">
           <span class="smj-rev-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -64630,12 +64791,13 @@ body.theme-light .smj-review-sub { color: #475569; }
         <div class="smj-rev-card-body">
           <div class="smj-rev-card-title">MCQ Verification &amp; SRS</div>
           <div class="smj-rev-card-sub" id="smj-rev-mcq-sub">1-Day Verify &amp; spaced MCQ revisions ready</div>
+          <div class="smj-rev-pack-chips" id="smj-rev-mcq-chips" style="display:none;"></div>
         </div>
         <div class="smj-rev-card-cta" id="smj-rev-mcq-cta">
           <span>Start MCQ Review</span>
           <span aria-hidden="true">→</span>
         </div>
-      </button>
+      </div>
 
       <!-- Card 2: Active Recall Arena (FSRS-5) -->
       <div role="button" tabindex="0" class="smj-rev-card is-recall" id="smj-rev-opt-recall">
@@ -71615,6 +71777,179 @@ html, body {
 }
 @keyframes tvhSpin { to { transform: rotate(360deg); } }
 
+/* =====================================================================
+   v5.4.5 EXECUTIVE POST-REVIEW COMPLETION CARD & CROSS-VAULT HANDOFF
+   (4-Theme Native: Paper / Sage / Stage / Night · Zero Ghost Cards)
+   ===================================================================== */
+#special-retry-card.is-srs-complete {
+  background: var(--card) !important;
+  border: 1px solid color-mix(in srgb, #10B981 36%, var(--border)) !important;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.10) !important;
+  padding: 22px 20px !important;
+  text-align: center;
+}
+body.theme-night #special-retry-card.is-srs-complete {
+  background: linear-gradient(165deg, rgba(17, 27, 46, 0.96), rgba(13, 21, 37, 0.98)) !important;
+  border-color: rgba(52, 211, 153, 0.30) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42) !important;
+}
+.src-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.30);
+}
+body.theme-night .src-badge-pill {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6EE7B7;
+  border-color: rgba(52, 211, 153, 0.34);
+}
+.src-cross-vault-wrap,
+.tra-cross-vault-wrap {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 12px auto 16px;
+  padding: 11px 12px;
+  max-width: 560px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+}
+.src-cross-vault-wrap.has-items,
+.tra-cross-vault-wrap.has-items {
+  display: flex;
+}
+body.theme-night .src-cross-vault-wrap,
+body.theme-night .tra-cross-vault-wrap {
+  background: rgba(30, 41, 59, 0.52);
+  border-color: rgba(96, 165, 250, 0.24);
+}
+.src-cv-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.src-cv-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F59E0B;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.20);
+}
+.src-cv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+.src-cv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 750;
+  cursor: pointer;
+  max-width: 100%;
+  transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+.src-cv-chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.src-cv-chip:active { transform: scale(0.97); }
+body.theme-night .src-cv-chip {
+  background: rgba(15, 23, 42, 0.80);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #E2E8F0;
+}
+.src-cv-chip .cv-vault-tag {
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--muted);
+}
+.src-cv-chip .cv-cnt-pill {
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.src-cv-chip.is-recall-chip .cv-cnt-pill {
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+}
+body.theme-night .src-cv-chip.is-recall-chip .cv-cnt-pill {
+  background: rgba(16, 185, 129, 0.20);
+  color: #6EE7B7;
+}
+.src-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.src-actions-row .big-cta {
+  width: auto;
+  min-width: min(100%, 250px);
+  margin-top: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 20px;
+}
+#btn-special-retry-continue.src-sec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 18px !important;
+  border-radius: 12px !important;
+  font-size: 0.86rem !important;
+  font-weight: 750 !important;
+}
+@media (max-width: 520px) {
+  .src-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .src-actions-row .big-cta,
+  #btn-special-retry-continue.src-sec-btn {
+    width: 100%;
+  }
+}
+
+
 
 /* 7. iPAD LANDSCAPE & WIDE TABLET EXECUTIVE PROPORTIONS (>= 900px) */
 @media (min-width: 900px) {
@@ -72067,8 +72402,42 @@ html, body {
     const mcqCleared = c.mcqGlobalDue <= 0;
     if (mcqCard) {
       mcqCard.classList.toggle('is-cleared', mcqCleared);
-      mcqCard.disabled = mcqCleared;
       mcqCard.setAttribute('aria-disabled', mcqCleared ? 'true' : 'false');
+      mcqCard.setAttribute('tabindex', mcqCleared ? '-1' : '0');
+    }
+    const mcqChips = document.getElementById('smj-rev-mcq-chips');
+    if (mcqChips) {
+      const mcqSnap = (typeof window.__titanGetGlobalMcqPending === 'function') ? window.__titanGetGlobalMcqPending() : { allDuePacks: [] };
+      const dueMcqPacks = mcqSnap.allDuePacks || [];
+      if (!mcqCleared && dueMcqPacks.length > 0 && (dueMcqPacks.length > 1 || !dueMcqPacks[0].isCurrent)) {
+        mcqChips.innerHTML = '';
+        dueMcqPacks.slice(0, 5).forEach(pk => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'smj-rev-pack-chip' + (pk.isCurrent ? ' is-current' : '');
+          const rawName = String(pk.title || 'Saved Pack').trim();
+          const shortName = rawName.length > 20 ? rawName.slice(0, 19) + '…' : rawName;
+          const vSuffix = (pk.vaultId && pk.vaultId !== mcqSnap.currentVaultId && pk.vaultName) ? ` (${pk.vaultName})` : '';
+          btn.textContent = `${shortName}${vSuffix} · ${pk.dueCnt} →`;
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            closeReviewChoiceModal();
+            window.__smjReturnAfterSession = true;
+            try {
+              if (pk.isCurrent && typeof startSrsReviewSession === 'function') {
+                startSrsReviewSession();
+              } else if (typeof jumpToGlobalSrsPack === 'function') {
+                jumpToGlobalSrsPack(pk.vaultId, pk.packId, true);
+              }
+            } catch (_) {}
+          });
+          mcqChips.appendChild(btn);
+        });
+        mcqChips.style.display = 'flex';
+      } else {
+        mcqChips.innerHTML = '';
+        mcqChips.style.display = 'none';
+      }
     }
     if (mcqBadge) mcqBadge.textContent = mcqCleared ? '✓ Cleared Today' : `${c.mcqGlobalDue} Due`;
     if (mcqSub) {
@@ -72161,6 +72530,11 @@ html, body {
     try {
       if (window.TitanRecallArena && typeof window.TitanRecallArena.hydrateCrossVaultPacksAndPurge === 'function') {
         window.TitanRecallArena.hydrateCrossVaultPacksAndPurge();
+      }
+      if (typeof scanGlobalSrsAcrossAllVaults === 'function') {
+        scanGlobalSrsAcrossAllVaults().then(() => {
+          if (bd.classList.contains('open')) renderReviewChoiceModal();
+        }).catch(() => {});
       }
     } catch (_) {}
     bd.classList.add('open');
@@ -72294,17 +72668,33 @@ html, body {
 
       const optMcq = document.getElementById('smj-rev-opt-mcq');
       if (optMcq) {
-        optMcq.addEventListener('click', () => {
+        const triggerOptMcq = () => {
           const c = computeDueCounts();
           if (c.mcqGlobalDue <= 0) return;
           closeReviewChoiceModal();
           try {
             if (c.mcqLocalDue > 0 && typeof startDueRevisionRound === 'function') {
               startDueRevisionRound();
-            } else if (typeof openSrsModal === 'function') {
-              openSrsModal(false);
+            } else {
+              const snap = (typeof window.__titanGetGlobalMcqPending === 'function') ? window.__titanGetGlobalMcqPending() : { otherPacks: [] };
+              if (snap.otherPacks && snap.otherPacks.length === 1 && typeof jumpToGlobalSrsPack === 'function') {
+                window.__smjReturnAfterSession = true;
+                jumpToGlobalSrsPack(snap.otherPacks[0].vaultId, snap.otherPacks[0].packId, true);
+              } else if (typeof openSrsModal === 'function') {
+                openSrsModal(false);
+              }
             }
           } catch (_) {}
+        };
+        optMcq.addEventListener('click', (ev) => {
+          if (ev.target && ev.target.closest && ev.target.closest('.smj-rev-pack-chip')) return;
+          triggerOptMcq();
+        });
+        optMcq.addEventListener('keydown', (ev) => {
+          if ((ev.key === 'Enter' || ev.key === ' ') && !(ev.target && ev.target.closest && ev.target.closest('.smj-rev-pack-chip'))) {
+            ev.preventDefault();
+            triggerOptMcq();
+          }
         });
       }
 
@@ -73767,22 +74157,72 @@ html, body {
         }
 
         const globalSnap = countGlobalRecallDue();
-        _completionNextPack = (globalSnap.duePacks || []).find(p => !p.isActive && p.count > 0) || null;
-        const primaryCtaHtml = _completionNextPack
-          ? `<button type="button" class="tra-action-pill primary" id="tra-next-due-pack-btn"><span>Next Due Pack: ${escapeHtml(_completionNextPack.packName || _completionNextPack.title || 'Saved Pack')} (${_completionNextPack.count} due)</span><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>`
-          : `<button type="button" class="tra-action-pill primary" id="tra-back-journey-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Journey</span></button>`;
+        const otherRecallPacks = (globalSnap.duePacks || []).filter(p => p && !p.isActive && Number(p.count || 0) > 0);
+        _completionNextPack = otherRecallPacks[0] || null;
+
+        const mcqGlobal = (typeof window.__titanGetGlobalMcqPending === 'function')
+          ? window.__titanGetGlobalMcqPending()
+          : { totalDue: 0, allDuePacks: [], currentVaultId: 'default' };
+        const pendingMcqPacks = mcqGlobal.allDuePacks || [];
+        const pendingMcqTotal = Number(mcqGlobal.totalDue || 0);
+        const otherRecallTotal = otherRecallPacks.reduce((s, p) => s + Number(p.count || 0), 0);
+        const totalRemainingElsewhere = otherRecallTotal + pendingMcqTotal;
+
+        let crossVaultHtml = '';
+        if (totalRemainingElsewhere > 0) {
+          const chips = [];
+          otherRecallPacks.slice(0, 3).forEach((pk, idx) => {
+            const rawT = String(pk.packName || pk.title || 'Saved Pack').trim();
+            const shortT = rawT.length > 22 ? rawT.slice(0, 21) + '…' : rawT;
+            const vTag = (pk.vaultName && pk.vaultId && pk.vaultId !== mcqGlobal.currentVaultId) ? `<span class="cv-vault-tag">${escapeHtml(pk.vaultName)}</span>` : '';
+            chips.push(`<button type="button" class="src-cv-chip is-recall-chip" data-tra-cv-recall="${idx}"><span>${escapeHtml(shortT)}</span>${vTag}<span class="cv-cnt-pill">${pk.count} Recall →</span></button>`);
+          });
+          pendingMcqPacks.slice(0, 3).forEach((pk, idx) => {
+            const rawT = String(pk.title || 'Saved Pack').trim();
+            const shortT = rawT.length > 22 ? rawT.slice(0, 21) + '…' : rawT;
+            const vTag = (pk.vaultName && pk.vaultId && pk.vaultId !== mcqGlobal.currentVaultId) ? `<span class="cv-vault-tag">${escapeHtml(pk.vaultName)}</span>` : '';
+            chips.push(`<button type="button" class="src-cv-chip" data-tra-cv-mcq="${idx}"><span>${escapeHtml(shortT)}</span>${vTag}<span class="cv-cnt-pill">${pk.dueCnt} MCQ →</span></button>`);
+          });
+          if (chips.length > 0) {
+            crossVaultHtml = `
+              <div class="tra-cross-vault-wrap has-items">
+                <div class="src-cv-label"><span class="src-cv-dot" aria-hidden="true"></span><span>Still Pending Across Vaults (${totalRemainingElsewhere} Due)</span></div>
+                <div class="src-cv-chips">${chips.join('')}</div>
+              </div>`;
+          }
+        }
+
+        let primaryCtaHtml = '';
+        let secondaryNavHtml = '';
+        if (_completionNextPack) {
+          primaryCtaHtml = `<button type="button" class="tra-action-pill primary" id="tra-next-due-pack-btn"><span>Next Due Pack: ${escapeHtml(_completionNextPack.packName || _completionNextPack.title || 'Saved Pack')} (${_completionNextPack.count} due)</span><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>`;
+          secondaryNavHtml = `<button type="button" class="tra-action-pill" id="tra-open-hub-btn"><span>Today's Review Hub (${totalRemainingElsewhere})</span></button><button type="button" class="tra-action-pill ghost" id="tra-back-journey-btn"><span>← Back to Journey</span></button>`;
+        } else if (pendingMcqTotal > 0) {
+          primaryCtaHtml = `<button type="button" class="tra-action-pill primary" id="tra-open-hub-btn"><span>Open Today's Review Hub (${pendingMcqTotal} MCQ Pending)</span><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>`;
+          secondaryNavHtml = `<button type="button" class="tra-action-pill" id="tra-back-journey-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Journey Map</span></button>`;
+        } else {
+          primaryCtaHtml = `<button type="button" class="tra-action-pill primary" id="tra-back-journey-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Journey Map</span></button>`;
+        }
         const extraSeedHtml = unseededCount > 0
           ? `<button type="button" class="tra-action-pill ghost" id="tra-seed-15">+ Practice ${Math.min(15, unseededCount)} Extra New Rows (Optional)</button>`
           : '';
+        const compSubtitle = totalRemainingElsewhere > 0
+          ? `This pack's Active Recall is locked into FSRS-5 memory. Jump to a pending subject below or head back to your Journey Map.`
+          : `Zero pending reviews across all vaults. Every fact is locked into long-term FSRS-5 memory — rest easy until your next scheduled review.`;
+
+        arenaState._compRecallPacks = otherRecallPacks;
+        arenaState._compMcqPacks = pendingMcqPacks;
 
         html += `
           <div class="tra-empty-banner">
-            <div class="tra-empty-title"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg><span>Today's Active Recall Complete</span></div>
+            <div class="tra-empty-title"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg><span>${totalRemainingElsewhere === 0 ? 'All Daily Reviews Complete' : "Today's Active Recall Complete"}</span></div>
             ${forecastHtml}
-            <div class="tra-empty-sub">All due facts for this pack are locked into long-term FSRS-5 memory. Rest easy — your next review will appear right on schedule.</div>
+            <div class="tra-empty-sub">${compSubtitle}</div>
+            ${crossVaultHtml}
             <div class="tra-empty-actions">
               ${primaryCtaHtml}
-              <button type="button" class="tra-action-pill" id="tra-view-all-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Browse Full Atlas (${totalRows})</span></button>
+              ${secondaryNavHtml}
+              <button type="button" class="tra-action-pill ghost" id="tra-view-all-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Browse Full Atlas (${totalRows})</span></button>
               ${extraSeedHtml}
             </div>
           </div>
@@ -73932,8 +74372,31 @@ html, body {
       const _np = _completionNextPack;
       nextPackBtn.addEventListener('click', () => launchActiveRecallArena(_np));
     }
+    const openHubBtn = document.getElementById('tra-open-hub-btn');
+    if (openHubBtn) openHubBtn.addEventListener('click', () => closeRecallArena({ openHub: true, returnJourney: true }));
     const backJourneyBtn = document.getElementById('tra-back-journey-btn');
-    if (backJourneyBtn) backJourneyBtn.addEventListener('click', () => closeRecallArena());
+    if (backJourneyBtn) backJourneyBtn.addEventListener('click', () => closeRecallArena({ returnJourney: true }));
+    inner.querySelectorAll('[data-tra-cv-recall]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-tra-cv-recall'));
+        const pk = Array.isArray(arenaState._compRecallPacks) ? arenaState._compRecallPacks[idx] : null;
+        if (pk) launchActiveRecallArena(pk);
+      });
+    });
+    inner.querySelectorAll('[data-tra-cv-mcq]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-tra-cv-mcq'));
+        const pk = Array.isArray(arenaState._compMcqPacks) ? arenaState._compMcqPacks[idx] : null;
+        if (!pk) return;
+        closeRecallArena({ skipJourneyReturn: true });
+        window.__smjReturnAfterSession = true;
+        if (pk.isCurrent && typeof startSrsReviewSession === 'function') {
+          startSrsReviewSession();
+        } else if (typeof jumpToGlobalSrsPack === 'function') {
+          jumpToGlobalSrsPack(pk.vaultId, pk.packId, true);
+        }
+      });
+    });
 
     if (scrollToActive && arenaState.activeRowId) {
       requestAnimationFrame(() => {
@@ -74732,6 +75195,11 @@ html, body {
      7. OPEN / CLOSE ARENA & SMART GRADUATION BRIDGE
      ------------------------------------------------------------------- */
   async function openRecallArena() {
+    arenaState.returnToJourney = Boolean(
+      document.body.classList.contains('smj-journey-active') ||
+      window.__smjReturnAfterSession ||
+      (typeof srsReviewActive !== 'undefined' && srsReviewActive)
+    );
     const packKey = getActivePackKey();
     const meta = (typeof window !== 'undefined' && window.__titanActivePackMeta) || null;
     const legacyKey = (meta && meta.storageKey === packKey && meta.legacyStorageKey) ? String(meta.legacyStorageKey) : '';
@@ -74785,7 +75253,8 @@ html, body {
     syncRecallGenieLive('recall_open');
   }
 
-  function closeRecallArena() {
+  function closeRecallArena(opts) {
+    const safeOpts = (opts && typeof opts === 'object' && !(opts instanceof Event)) ? opts : {};
     closeRowMenu();
     const ov = document.getElementById('titan-recall-overlay');
     if (ov) {
@@ -74796,6 +75265,18 @@ html, body {
     arenaState.open = false;
     updateRecallBadges();
     if (typeof updateSrsUiBadges === 'function') updateSrsUiBadges();
+    try {
+      if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') {
+        window.ShastryaTodayHub.refresh();
+      }
+    } catch (_) {}
+
+    if (safeOpts.skipJourneyReturn) return;
+    const shouldGoJourney = Boolean(safeOpts.returnJourney || safeOpts.openHub || arenaState.returnToJourney || window.__smjReturnAfterSession);
+    if (shouldGoJourney && typeof window.__titanReturnToJourneyFromReview === 'function') {
+      arenaState.returnToJourney = false;
+      window.__titanReturnToJourneyFromReview(Boolean(safeOpts.openHub));
+    }
   }
 
   async function _loadCuratedBlocksForPack(packKey) {
