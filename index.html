@@ -3109,80 +3109,318 @@ body.theme-night .cs-v43-sub { color: #CBD5E1 !important; }
 .recall-ladder-wrap {
   margin: 8px 0 10px;
 }
-.recall-ladder-caption {
+.mcq-funnel-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 11px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 6%, var(--opt-bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.mcq-funnel-strip.is-mastered {
+  background: color-mix(in srgb, #16A34A 8%, var(--opt-bg));
+  border-color: color-mix(in srgb, #16A34A 32%, var(--border));
+}
+.mcq-funnel-strip.is-mcq-hold {
+  background: color-mix(in srgb, #D97706 7%, var(--opt-bg));
+  border-color: color-mix(in srgb, #D97706 30%, var(--border));
+}
+body.theme-night .mcq-funnel-strip {
+  background: rgba(30, 58, 138, 0.18);
+  border-color: rgba(96, 165, 250, 0.26);
+}
+body.theme-night .mcq-funnel-strip.is-mastered {
+  background: rgba(20, 83, 45, 0.28);
+  border-color: rgba(74, 222, 128, 0.30);
+}
+body.theme-night .mcq-funnel-strip.is-mcq-hold {
+  background: rgba(120, 53, 15, 0.24);
+  border-color: rgba(251, 191, 36, 0.30);
+}
+.mfs-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.005em;
+}
+.mfs-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.mcq-funnel-strip.is-mastered .mfs-dot {
+  background: #16A34A;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.20);
+}
+.mcq-funnel-strip.is-mcq-hold .mfs-dot {
+  background: #D97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.20);
+}
+.mfs-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.mfs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--muted);
-  margin: 0 2px 4px;
-  letter-spacing: 0.01em;
-}
-.recall-ladder-caption .rl-cap-hint {
-  opacity: 0.78;
-  font-weight: 600;
-}
-.recall-ladder-bar {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 4px;
-  border-radius: 14px;
-  background: rgba(15, 23, 42, 0.045);
-  border: 1px solid var(--border);
-}
-.rl-pill {
-  width: 100%;
-  min-width: 0;
-  height: 36px;
-  padding: 0 2px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
   cursor: pointer;
-  -webkit-user-select: none; user-select: none;
+  white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.12s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+.mfs-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.mfs-btn:active { transform: scale(0.96); }
+.mfs-btn.is-active-mcq {
+  color: #B45309;
+  border-color: rgba(217, 119, 6, 0.45);
+  background: rgba(245, 158, 11, 0.10);
+}
+body.theme-night .mfs-btn.is-active-mcq {
+  color: #FDE68A;
+  border-color: rgba(251, 191, 36, 0.40);
+  background: rgba(245, 158, 11, 0.16);
+}
+.mfs-btn.is-active-master {
+  color: #15803D;
+  border-color: rgba(22, 163, 74, 0.45);
+  background: rgba(22, 163, 74, 0.12);
+}
+body.theme-night .mfs-btn.is-active-master {
+  color: #86EFAC;
+  border-color: rgba(74, 222, 128, 0.40);
+  background: rgba(22, 163, 74, 0.22);
+}
+
+/* =====================================================================
+   v5.4.2 SILICON VALLEY ALIGNMENT, OPTICAL SYMMETRY & CRISP SVG POLISH
+   ===================================================================== */
+.ctrl-btn {
+  justify-content: center;
+  text-align: center;
+}
+.srs-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.srs-modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+.srs-modal-title-ic {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
 }
-.rl-pill:hover {
-  background: rgba(37, 99, 235, 0.1);
-  color: #1D4ED8;
+.srs-kpi-lbl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
 }
-.rl-pill:active {
-  transform: scale(0.96);
+.srs-stage-pill .st-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
 }
-.rl-pill.active {
-  background: linear-gradient(135deg, #2563EB, #4F46E5);
-  color: #FFFFFF !important;
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+.gsrs-verify-toggle,
+.gsrs-mini-ctrl,
+.gsrs-vpill,
+.gsrs-ver-pill,
+.gsrs-anki-pill,
+.gsrs-due-pill,
+.gsrs-tmrw-pill,
+.gsrs-vbadge,
+.gsrs-tmrw-meta,
+.gsrs-go-arrow,
+.gsrs-export-info,
+.tra-action-pill,
+.tra-seg-btn,
+.tra-order-btn,
+.tra-diagram-btn,
+.tra-empty-title,
+.tra-edit-title > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
-.rl-pill.is-trophy.active {
-  background: linear-gradient(135deg, #16A34A, #0D9488);
-  color: #FFFFFF !important;
-  box-shadow: 0 3px 10px rgba(22, 163, 74, 0.32);
+.tra-empty-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
 }
-@media (max-width: 640px) {
-  .rl-pill { height: 38px; font-size: 0.8rem; }
+.srs-migrate-bar > span,
+.tra-grad-bar > span,
+.srs-anki-bar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
-body.theme-night .recall-ladder-bar {
-  background: #111B2E !important;
-  border-color: #28354D !important;
+.srs-rule-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.05);
+  border: 1px solid var(--border);
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.55;
 }
-body.theme-night .rl-pill { color: #CBD5E1 !important; }
-body.theme-night .rl-pill:hover { background: rgba(59, 130, 246, 0.18) !important; color: #EFF6FF !important; }
-body.theme-night .rl-pill.active { color: #FFFFFF !important; }
+.srs-rule-note svg { flex-shrink: 0; margin-top: 2px; color: var(--accent); }
+
+/* Active Recall Symmetrical Pre-Reveal Dock & Hanging-Indent Knowledge Strips */
+.tra-dock-pre {
+  grid-template-columns: 62px 62px minmax(0, 1fr) 62px;
+  gap: 8px;
+  align-items: stretch;
+}
+.tra-dock-btn.tra-dock-side {
+  padding: 6px 4px;
+  gap: 3px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.tra-dock-btn.tra-dock-side span { line-height: 1; }
+.tra-hint-line,
+.tra-trap-line,
+.tra-note-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.tra-strip-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4px;
+  opacity: 0.92;
+}
+.tra-strip-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Mobile Responsive Alignment Symmetry (< 540px) */
+@media (max-width: 679px) {
+  .tra-dock-pre {
+    grid-template-columns: 52px 52px minmax(0, 1fr) 52px;
+    gap: 6px;
+  }
+  .tra-dock-btn.tra-dock-side {
+    font-size: 0.64rem;
+    padding: 6px 2px;
+  }
+}
+@media (max-width: 540px) {
+  .mcq-funnel-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .mfs-actions {
+    width: 100%;
+    margin-left: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .mfs-btn {
+    width: 100%;
+    height: 32px;
+    justify-content: center;
+  }
+  .srs-migrate-bar,
+  .srs-anki-bar,
+  .gsrs-export-dock {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+  }
+  .srs-migrate-bar > .ctrl-btn,
+  .srs-anki-bar > .ctrl-btn,
+  .gsrs-export-dock > .ctrl-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .srs-migrate-bar > div {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+  .tra-grad-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tra-grad-pills {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tra-grad-pill {
+    text-align: center;
+    padding: 6px 6px;
+  }
+  .gsrs-2pc-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+  .gsrs-2pc-actions .ctrl-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
 
 
 /* =====================================================================
@@ -22528,49 +22766,49 @@ body {
      ===================================================================== -->
 <div class="modal-backdrop no-print" id="srs-modal-backdrop" style="display:none;">
   <div class="modal-box srs-modal-box">
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
+    <div class="srs-modal-head">
       <div>
-        <div style="font-size:1.12rem; font-weight:900; color:var(--text);">🧠 Today's Due Review</div>
-        <div style="font-size:0.76rem; color:var(--muted);" id="srs-subtitle-line">Smart Spaced Recall · Auto-Unlocks Daily</div>
+        <div class="srs-modal-title"><span class="srs-modal-title-ic"><svg class="ui-svg-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span>Today's Due Review</span></div>
+        <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;" id="srs-subtitle-line">Smart Spaced Recall · Auto-Unlocks Daily</div>
       </div>
-      <button type="button" class="ctrl-btn" id="btn-close-srs" style="padding:5px 11px;">✕</button>
+      <button type="button" class="ctrl-btn" id="btn-close-srs" style="padding:6px 10px;" aria-label="Close"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     <!-- PHASE 1: MCQ REVIEW vs ACTIVE RECALL SEGMENTED CONTROL -->
     <div class="tra-mode-seg" id="tra-mode-seg">
-      <button type="button" class="tra-mode-btn active" id="tra-mode-btn-mcq">🎯 MCQ Review</button>
-      <button type="button" class="tra-mode-btn" id="tra-mode-btn-recall">⚡ Active Recall <span class="tra-mode-badge" id="tra-tab-due-badge">0</span></button>
+      <button type="button" class="tra-mode-btn active" id="tra-mode-btn-mcq"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>MCQ Review</span></button>
+      <button type="button" class="tra-mode-btn" id="tra-mode-btn-recall"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Active Recall</span> <span class="tra-mode-badge" id="tra-tab-due-badge">0</span></button>
     </div>
 
     <!-- v4.1 GLOBAL ALL-SUBJECT SRS TAB SWITCHER -->
     <div class="gsrs-tab-bar" id="gsrs-tab-bar">
-      <button type="button" class="gsrs-tab-btn active" id="btn-gsrs-tab-global" data-gsrstab="global">🌐 All Subjects Due <span class="gsrs-tab-cnt" id="gsrs-tab-global-cnt">0</span></button>
-      <button type="button" class="gsrs-tab-btn" id="btn-gsrs-tab-current" data-gsrstab="current">📘 Current Subject</button>
+      <button type="button" class="gsrs-tab-btn active" id="btn-gsrs-tab-global" data-gsrstab="global"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>All Subjects Due</span> <span class="gsrs-tab-cnt" id="gsrs-tab-global-cnt">0</span></button>
+      <button type="button" class="gsrs-tab-btn" id="btn-gsrs-tab-current" data-gsrstab="current"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Current Subject</span></button>
     </div>
 
     <!-- VIEW 0: GLOBAL ALL-VAULTS DUE RADAR + 2-STEP ANKI EXPORT PIPELINE -->
     <div id="srs-global-view" style="display:none;">
       <div class="gsrs-top-controls">
-        <button type="button" class="gsrs-verify-toggle" id="btn-toggle-1day-verify" title="1st-try Right answers get 1 blind check tomorrow; pass tomorrow = graduated forever">🛡️ 1-Day Verify: ON</button>
-        <button type="button" class="gsrs-mini-ctrl" id="btn-gsrs-select-all">☑️ Select All Anki</button>
-        <button type="button" class="gsrs-mini-ctrl" id="btn-gsrs-undo-clear" style="display:none;">↩️ Undo Last Clear</button>
+        <button type="button" class="gsrs-verify-toggle" id="btn-toggle-1day-verify" title="1st-try Right answers move to Active Recall tomorrow"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>1-Day Verify: ON</span></button>
+        <button type="button" class="gsrs-mini-ctrl" id="btn-gsrs-select-all"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Select All Anki</span></button>
+        <button type="button" class="gsrs-mini-ctrl" id="btn-gsrs-undo-clear" style="display:none;"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg><span>Undo Last Clear</span></button>
       </div>
       <div class="gsrs-vault-pills" id="gsrs-vault-pills"></div>
       <div class="gsrs-list" id="gsrs-subject-list"></div>
 
       <!-- STEP 1: DOWNLOAD BAR (ZERO DELETION!) -->
       <div class="gsrs-export-dock" id="gsrs-export-dock" style="display:none;">
-        <div class="gsrs-export-info" id="gsrs-export-info">📥 0 Anki-ready questions selected</div>
-        <button type="button" class="ctrl-btn btn-primary" id="btn-gsrs-step1-download" style="font-weight:800; padding:8px 13px;">📥 Step 1: Download .txt / .zip</button>
+        <div class="gsrs-export-info" id="gsrs-export-info"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>0 Anki-ready questions selected</span></div>
+        <button type="button" class="ctrl-btn btn-primary" id="btn-gsrs-step1-download" style="font-weight:800; padding:8px 14px;"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Step 1: Download .txt / .zip</span></button>
       </div>
 
       <!-- STEP 2: TWO-PHASE COMMIT CONFIRM & CLEAR BAR (OPENS ONLY AFTER DOWNLOAD!) -->
       <div class="gsrs-2pc-bar" id="gsrs-2pc-bar" style="display:none;">
         <div class="gsrs-2pc-title" id="gsrs-2pc-title">✅ File downloaded! पहले Downloads में file चेक कर लो — अगर सही save हुई है, तभी नीचे Clear दबाओ:</div>
         <div class="gsrs-2pc-actions">
-          <button type="button" class="ctrl-btn btn-warn" id="btn-gsrs-step2-clear" style="font-weight:900;">🧹 Step 2: Confirm &amp; Clear from SRS</button>
-          <button type="button" class="ctrl-btn" id="btn-gsrs-step2-redownload">🔄 Re-Download</button>
-          <button type="button" class="ctrl-btn" id="btn-gsrs-step2-cancel">❌ Keep in SRS</button>
+          <button type="button" class="ctrl-btn btn-warn" id="btn-gsrs-step2-clear" style="font-weight:900;"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg><span>Step 2: Confirm &amp; Clear from SRS</span></button>
+          <button type="button" class="ctrl-btn" id="btn-gsrs-step2-redownload"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>Re-Download</span></button>
+          <button type="button" class="ctrl-btn" id="btn-gsrs-step2-cancel"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Keep in SRS</span></button>
         </div>
       </div>
     </div>
@@ -22580,19 +22818,19 @@ body {
       <div class="srs-kpi-grid">
         <div class="srs-kpi-card kpi-due">
           <div class="srs-kpi-val" id="srs-kpi-due">0</div>
-          <div class="srs-kpi-lbl">🔥 Due Today</div>
+          <div class="srs-kpi-lbl"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>Due Today</span></div>
         </div>
         <div class="srs-kpi-card">
           <div class="srs-kpi-val" id="srs-kpi-tmrw">0</div>
-          <div class="srs-kpi-lbl">📅 Tomorrow</div>
+          <div class="srs-kpi-lbl"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Tomorrow</span></div>
         </div>
         <div class="srs-kpi-card">
           <div class="srs-kpi-val" id="srs-kpi-week">0</div>
-          <div class="srs-kpi-lbl">📆 Next 7 Days</div>
+          <div class="srs-kpi-lbl"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg><span>Next 7 Days</span></div>
         </div>
         <div class="srs-kpi-card kpi-mastered">
           <div class="srs-kpi-val" id="srs-kpi-mastered">0</div>
-          <div class="srs-kpi-lbl">🏆 Mastered (30d+)</div>
+          <div class="srs-kpi-lbl"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>Mastered (30d+)</span></div>
         </div>
       </div>
 
@@ -22604,31 +22842,35 @@ body {
           <div class="srs-stage-pill"><span class="st-num" id="srs-st-3">0</span><span class="st-tag">Day 7</span></div>
           <div class="srs-stage-pill"><span class="st-num" id="srs-st-4">0</span><span class="st-tag">Day 15</span></div>
           <div class="srs-stage-pill"><span class="st-num" id="srs-st-5">0</span><span class="st-tag">Day 30</span></div>
-          <div class="srs-stage-pill"><span class="st-num" id="srs-st-6">0</span><span class="st-tag">🏆 Master</span></div>
+          <div class="srs-stage-pill"><span class="st-num" id="srs-st-6">0</span><span class="st-tag"><svg class="ui-svg-ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>Master</span></span></div>
         </div>
       </div>
 
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-        <button type="button" class="ctrl-btn btn-warn" id="btn-srs-launch" style="flex:1; padding:13px 18px; font-size:0.98rem; font-weight:800; border-radius:12px;">⚡ Today's Due Review</button>
+        <button type="button" class="ctrl-btn btn-warn" id="btn-srs-launch" style="flex:1; padding:13px 18px; font-size:0.96rem; font-weight:800; border-radius:12px;"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Today's Due Review</span></button>
+      </div>
+      <div class="srs-migrate-bar" id="srs-shift-recall-bar" style="display:none; border-color:rgba(37,99,235,0.42); background:rgba(37,99,235,0.08);">
+        <span id="srs-shift-recall-text"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg><span>0 legacy MCQ verify cards ready to move to Active Recall.</span></span>
+        <button type="button" class="ctrl-btn btn-primary" id="btn-srs-shift-recall" style="font-size:0.75rem; font-weight:800;"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Shift All to Active Recall</span><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
       </div>
       <div class="srs-migrate-bar" id="srs-pull-today-bar" style="display:none; border-color:rgba(234,88,12,0.45); background:rgba(234,88,12,0.08);">
-        <span id="srs-pull-today-text">⚡ 0 पुराने Wrong/50-50/Starred सवाल future dates में अटके हैं।</span>
-        <button type="button" class="ctrl-btn btn-warn" id="btn-srs-pull-today" style="font-size:0.75rem; font-weight:800;">🔥 Pull All to Today's Due</button>
+        <span id="srs-pull-today-text"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>0 upcoming questions scheduled for later dates.</span></span>
+        <button type="button" class="ctrl-btn btn-warn" id="btn-srs-pull-today" style="font-size:0.75rem; font-weight:800;"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>Pull All to Today's Due</span></button>
       </div>
       <div id="srs-empty-msg" style="display:none; margin-top:10px; padding:10px 12px; border-radius:10px; background:rgba(22,163,74,0.09); border:1px solid rgba(22,163,74,0.28); font-size:0.82rem; font-weight:700; color:#15803d; text-align:center;">
-        ✨ Today's review is complete. Tomorrow's due questions unlock at 12:00 AM.
+        ✓ Today's review is complete. Tomorrow's due questions unlock at 12:00 AM.
       </div>
 
       <div class="srs-migrate-bar" id="srs-migrate-bar">
-        <span id="srs-migrate-text">🌱 0 पुराने All-Time Vault सवाल अभी SRS में scheduled नहीं हैं।</span>
+        <span id="srs-migrate-text">0 पुराने All-Time Vault सवाल अभी SRS में scheduled नहीं हैं।</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="ctrl-btn btn-primary" id="btn-srs-seed-today" style="font-size:0.75rem;">🔥 Add to Today</button>
-          <button type="button" class="ctrl-btn" id="btn-srs-seed-tmrw" style="font-size:0.75rem;">📅 Add to Tomorrow</button>
+          <button type="button" class="ctrl-btn btn-primary" id="btn-srs-seed-today" style="font-size:0.75rem;"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>Add to Today</span></button>
+          <button type="button" class="ctrl-btn" id="btn-srs-seed-tmrw" style="font-size:0.75rem;"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Add to Tomorrow</span></button>
         </div>
       </div>
 
       <div class="tra-grad-bar" id="tra-grad-bar">
-        <span>🎓 <strong>Graduate Wrong/Starred to Active Recall after:</strong></span>
+        <span><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><strong>Graduate Wrong/Starred to Active Recall after:</strong></span>
         <div class="tra-grad-pills">
           <button type="button" class="tra-grad-pill active" data-gradpass="1">1 Pass ★</button>
           <button type="button" class="tra-grad-pill" data-gradpass="2">2 Passes</button>
@@ -22637,12 +22879,13 @@ body {
       </div>
 
       <div class="srs-anki-bar" id="srs-anki-bar">
-        <span id="srs-anki-status">📦 Moved this subject to Anki? Pause its SRS here.</span>
-        <button type="button" class="ctrl-btn" id="btn-srs-toggle-pause" style="font-size:0.76rem; font-weight:800;">⏸️ Pause SRS (Moved to Anki)</button>
+        <span id="srs-anki-status"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Moved this subject to Anki? Pause its SRS here.</span></span>
+        <button type="button" class="ctrl-btn" id="btn-srs-toggle-pause" style="font-size:0.76rem; font-weight:800;"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><span>Pause SRS (Moved to Anki)</span></button>
       </div>
 
-      <div style="margin-top:12px; font-size:0.74rem; color:var(--muted); line-height:1.5;">
-        💡 <strong>Rule:</strong> केवल <strong>Wrong</strong>, <strong>50-50 Lifeline</strong>, और <strong>⭐ Starred</strong> सवाल ही SRS में जुड़ते हैं (पहली बार सही हुए सवाल queue नहीं भरते)। यह Review Mode तुम्हारे मुख्य Running Batch को बिल्कुल नहीं छेड़ता और <strong>Auto-Sync</strong> के साथ अपने-आप iPad ↔ Android पर sync होता है।
+      <div class="srs-rule-note">
+        <svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span><strong>Rule:</strong> केवल <strong>Wrong</strong>, <strong>50-50 Lifeline</strong>, और <strong>Starred</strong> सवाल ही MCQ SRS में जुड़ते हैं; पहली बार सही हुए सवाल सीधे <strong>Active Recall</strong> में जाते हैं। Auto-Sync के साथ iPad ↔ Android पर अपने-आप sync होता है।</span>
       </div>
     </div>
 
@@ -25563,18 +25806,21 @@ function epochToLocalDateStr(ms) {
 function normalizeSrsRecord(raw) {
   if (!raw || typeof raw !== 'object') return null;
   if (typeof raw.stage === 'number') {
+    const isGrad = Boolean(raw.graduatedToRecall);
+    const isMast = Boolean(raw.mastered || (!isGrad && raw.stage >= 6));
     return {
       stage: raw.stage,
-      dueDate: (raw.mastered || raw.exportedToAnki) ? null : (raw.dueDate || getLocalDateStr(1)),
+      dueDate: (isMast || raw.exportedToAnki || isGrad) ? null : (raw.dueDate || getLocalDateStr(1)),
       lastReviewed: Number(raw.lastReviewed || 0),
       reviews: Number(raw.reviews || 0),
       lapses: Number(raw.lapses || 0),
-      mastered: Boolean(raw.mastered || raw.stage >= 6),
-      verifyOnly: Boolean(raw.verifyOnly),
-      verifyStep: (typeof raw.verifyStep === 'number') ? raw.verifyStep : (raw.verifyOnly ? 1 : null),
-      dueAtMs: raw.dueAtMs ? Number(raw.dueAtMs) : null,
+      mastered: isMast,
+      verifyOnly: isGrad ? false : Boolean(raw.verifyOnly),
+      verifyStep: isGrad ? null : ((typeof raw.verifyStep === 'number') ? raw.verifyStep : (raw.verifyOnly ? 1 : null)),
+      dueAtMs: (isMast || raw.exportedToAnki || isGrad) ? null : (raw.dueAtMs ? Number(raw.dueAtMs) : null),
       exportedToAnki: Boolean(raw.exportedToAnki),
-      graduatedToRecall: Boolean(raw.graduatedToRecall)
+      graduatedToRecall: isGrad,
+      recallOffsetDays: raw.recallOffsetDays ? Number(raw.recallOffsetDays) : null
     };
   }
   // Backward-compatible migration from legacy { box, nextDue }
@@ -25646,8 +25892,8 @@ function enrollSrsQuestion(qid, reason) {
   const existing = normalizeSrsRecord(appState.leitnerMeta[qid]);
   const tomorrow = getLocalDateStr(1);
   if (reason === 'star') {
-    // Only enroll on star if not already actively tracked in SRS (or if previously mastered)
-    if (existing && !existing.mastered && !existing.verifyOnly) return;
+    // Enroll on star if not already actively queued in MCQ SRS (including graduated/mastered/verifyOnly cards)
+    if (existing && !existing.mastered && !existing.verifyOnly && !existing.graduatedToRecall) return;
     appState.leitnerMeta[qid] = {
       stage: 1,
       dueDate: tomorrow,
@@ -25658,7 +25904,9 @@ function enrollSrsQuestion(qid, reason) {
       mastered: false,
       verifyOnly: false,
       verifyStep: null,
-      exportedToAnki: false
+      exportedToAnki: false,
+      graduatedToRecall: false,
+      recallOffsetDays: null
     };
   } else {
     // Wrong or 50-50 lifeline resets/enrolls directly to Stage 1 (+1 Day)
@@ -25672,26 +25920,40 @@ function enrollSrsQuestion(qid, reason) {
       mastered: false,
       verifyOnly: false,
       verifyStep: null,
-      exportedToAnki: false
+      exportedToAnki: false,
+      graduatedToRecall: false,
+      recallOffsetDays: null
     };
   }
+  if (window.TitanRecallArena && typeof window.TitanRecallArena.deferFromMcq === 'function') {
+    window.TitanRecallArena.deferFromMcq(qid);
+  }
   updateSrsUiBadges();
+}
+
+function computeSmartRecallOffsetDays(rec) {
+  if (!rec) return 1;
+  const effStage = rec.verifyOnly
+    ? (typeof rec.verifyStep === 'number' ? rec.verifyStep : 1)
+    : Number(rec.stage || 1);
+  if (effStage >= 4) return 3; // Previously strong (15d/30d) -> gentle +3d start in FSRS-5
+  if (effStage === 3) return 2; // Previously 7d -> +2d start in FSRS-5
+  return 1; // Fresh / 1d / 3d -> Tomorrow (+1d)
 }
 
 function advanceSrsOnCorrect(qid, forcePromote = false) {
   appState.leitnerMeta = appState.leitnerMeta || {};
   const rec = normalizeSrsRecord(appState.leitnerMeta[qid]);
-  if (!rec || rec.mastered || rec.exportedToAnki) return null;
+  if (!rec || rec.mastered || rec.exportedToAnki || rec.graduatedToRecall) return null;
   const today = getLocalDateStr(0);
   if (!forcePromote && !isSrsRecordDueNow(rec, today, Date.now())) {
     return rec;
   }
-  // Per-Card Scientific Recall Ladder: 10m(0) -> 1d(1) -> 3d(2) -> 7d(3) -> 15d(4) -> 30d(5) -> 🏆 Mastered(6)
+  // Unified One-Way Funnel: Legacy verifyOnly cards auto-graduate to Active Recall (FSRS-5) on 1st correct!
   if (rec.verifyOnly) {
     const curStep = (typeof rec.verifyStep === 'number') ? rec.verifyStep : 1;
-    const nextStep = curStep + 1;
-    if (nextStep >= 6) {
-      const gradRec = {
+    if (curStep >= 5) {
+      const mastRec = {
         stage: 6,
         dueDate: null,
         dueAtMs: null,
@@ -25701,26 +25963,35 @@ function advanceSrsOnCorrect(qid, forcePromote = false) {
         mastered: true,
         verifyOnly: false,
         verifyStep: 6,
-        exportedToAnki: false
+        exportedToAnki: false,
+        graduatedToRecall: false
       };
-      appState.leitnerMeta[qid] = gradRec;
-      return gradRec;
+      appState.leitnerMeta[qid] = mastRec;
+      if (window.TitanRecallArena && typeof window.TitanRecallArena.masterFromMcq === 'function') {
+        window.TitanRecallArena.masterFromMcq(qid);
+      }
+      return mastRec;
     }
-    const stepDays = { 1: 1, 2: 3, 3: 7, 4: 15, 5: 30 };
-    const nextRec = {
-      stage: Math.max(1, Math.min(5, nextStep)),
-      dueDate: getLocalDateStr(stepDays[nextStep] || 1),
+    const offsetDays = computeSmartRecallOffsetDays(rec);
+    const gradRec = {
+      stage: Math.max(2, Math.min(5, curStep + 1)),
+      dueDate: null,
       dueAtMs: null,
       lastReviewed: Date.now(),
       reviews: rec.reviews + 1,
       lapses: rec.lapses,
       mastered: false,
-      verifyOnly: true,
-      verifyStep: nextStep,
-      exportedToAnki: false
+      verifyOnly: false,
+      verifyStep: null,
+      exportedToAnki: false,
+      graduatedToRecall: true,
+      recallOffsetDays: offsetDays
     };
-    appState.leitnerMeta[qid] = nextRec;
-    return nextRec;
+    appState.leitnerMeta[qid] = gradRec;
+    if (window.TitanRecallArena && typeof window.TitanRecallArena.unlockFromMcq === 'function') {
+      window.TitanRecallArena.unlockFromMcq(qid, 'graduated', { offsetDays });
+    }
+    return gradRec;
   }
   const nextStage = rec.stage + 1;
   if (nextStage >= 6) {
@@ -25730,27 +26001,38 @@ function advanceSrsOnCorrect(qid, forcePromote = false) {
       lastReviewed: Date.now(),
       reviews: rec.reviews + 1,
       lapses: rec.lapses,
-      mastered: true
+      mastered: true,
+      graduatedToRecall: false
     };
     appState.leitnerMeta[qid] = masteredRec;
+    if (window.TitanRecallArena && typeof window.TitanRecallArena.masterFromMcq === 'function') {
+      window.TitanRecallArena.masterFromMcq(qid);
+    }
     return masteredRec;
   }
   const addDays = SRS_STAGE_DAYS[nextStage] || 30;
   const newReviews = rec.reviews + 1;
   const gradPasses = (typeof window.getTitanRecallGradPasses === 'function') ? window.getTitanRecallGradPasses() : 1;
-  const shouldGraduate = newReviews >= gradPasses;
+  const passesCompleted = Math.max(1, nextStage - 1);
+  const shouldGraduate = passesCompleted >= gradPasses;
+  const offsetDays = shouldGraduate ? computeSmartRecallOffsetDays(rec) : null;
   const promoted = {
     stage: nextStage,
     dueDate: shouldGraduate ? null : getLocalDateStr(addDays),
+    dueAtMs: null,
     lastReviewed: Date.now(),
     reviews: newReviews,
     lapses: rec.lapses,
     mastered: false,
-    graduatedToRecall: shouldGraduate
+    verifyOnly: false,
+    verifyStep: null,
+    exportedToAnki: false,
+    graduatedToRecall: shouldGraduate,
+    recallOffsetDays: offsetDays
   };
   appState.leitnerMeta[qid] = promoted;
   if (shouldGraduate && window.TitanRecallArena && typeof window.TitanRecallArena.unlockFromMcq === 'function') {
-    window.TitanRecallArena.unlockFromMcq(qid, 'graduated');
+    window.TitanRecallArena.unlockFromMcq(qid, 'graduated', { offsetDays });
   }
   return promoted;
 }
@@ -25767,21 +26049,24 @@ function updateLeitner(qid, isCorrect) {
     appState.leitnerMeta = appState.leitnerMeta || {};
     const existing = normalizeSrsRecord(appState.leitnerMeta[qid]);
     if (!existing) {
-      appState.leitnerMeta[qid] = {
-        stage: 1,
-        dueDate: null,
-        dueAtMs: null,
-        lastReviewed: Date.now(),
-        reviews: 1,
-        lapses: 0,
-        mastered: false,
-        verifyOnly: false,
-        verifyStep: null,
-        exportedToAnki: false,
-        graduatedToRecall: true
-      };
-      if (isOneDayVerifyOn() && window.TitanRecallArena && typeof window.TitanRecallArena.unlockFromMcq === 'function') {
-        window.TitanRecallArena.unlockFromMcq(qid, 'first_correct');
+      if (isOneDayVerifyOn()) {
+        appState.leitnerMeta[qid] = {
+          stage: 1,
+          dueDate: null,
+          dueAtMs: null,
+          lastReviewed: Date.now(),
+          reviews: 1,
+          lapses: 0,
+          mastered: false,
+          verifyOnly: false,
+          verifyStep: null,
+          exportedToAnki: false,
+          graduatedToRecall: true,
+          recallOffsetDays: 1
+        };
+        if (window.TitanRecallArena && typeof window.TitanRecallArena.unlockFromMcq === 'function') {
+          window.TitanRecallArena.unlockFromMcq(qid, 'first_correct', { offsetDays: 1 });
+        }
       }
     } else {
       advanceSrsOnCorrect(qid, false);
@@ -25809,11 +26094,14 @@ function getEffectiveSrsStage(rec) {
 function formatSrsStageBadge(rec) {
   if (!rec) return 'Stage 1 (+1d)';
   if (rec.mastered || rec.exportedToAnki) return '🏆 Mastered';
-  if (rec.graduatedToRecall) return '⚡ Active Recall';
+  if (rec.graduatedToRecall) {
+    const od = Number(rec.recallOffsetDays || 1);
+    return od <= 1 ? '✦ Active Recall · Tomorrow' : `✦ Active Recall · +${od}d`;
+  }
   if (rec.verifyOnly) {
     if (rec.verifyStep === 0 || (rec.dueAtMs && rec.dueAtMs > 0)) return '10m Relearn';
     const st = getEffectiveSrsStage(rec);
-    return `Stage ${st} (+${SRS_STAGE_DAYS[st] || 1}d)`;
+    return `Verify · Stage ${st} (+${SRS_STAGE_DAYS[st] || 1}d)`;
   }
   const st = Math.max(1, Math.min(5, Number(rec.stage || 1)));
   return `Stage ${st} (+${SRS_STAGE_DAYS[st] || 1}d)`;
@@ -25967,7 +26255,7 @@ async function scanGlobalSrsAcrossAllVaults() {
       for (let i = 0; i < qIds.length; i++) {
         const qid = qIds[i];
         const rec = normalizeSrsRecord(meta[qid]);
-        if (!rec || rec.mastered || rec.exportedToAnki) continue;
+        if (!rec || rec.mastered || rec.exportedToAnki || rec.graduatedToRecall) continue;
         if (!rec.verifyOnly) ankiReadyIds.push(qid);
         if (isSrsRecordDueNow(rec, today, Date.now())) {
           dueCnt++;
@@ -26049,7 +26337,9 @@ function updateOneDayVerifyUi() {
   if (!b) return;
   const on = isOneDayVerifyOn();
   b.classList.toggle('is-on', on);
-  b.textContent = on ? '🛡️ 1-Day Verify: ON' : '🛡️ 1-Day Verify: OFF';
+  b.innerHTML = on
+    ? '<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>1-Day Verify: ON</span>'
+    : '<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg><span>1-Day Verify: OFF</span>';
 }
 
 function updateGlobalExportDockUi() {
@@ -26058,8 +26348,8 @@ function updateGlobalExportDockUi() {
   const btn = document.getElementById('btn-gsrs-step1-download');
   const undoBtn = document.getElementById('btn-gsrs-undo-clear');
   if (undoBtn) {
-    undoBtn.style.display = (__gsrsLastClearedUndo && __gsrsLastClearedUndo.totalQs > 0) ? 'inline-block' : 'none';
-    if (__gsrsLastClearedUndo) undoBtn.textContent = `↩️ Undo Clear (${__gsrsLastClearedUndo.totalQs})`;
+    undoBtn.style.display = (__gsrsLastClearedUndo && __gsrsLastClearedUndo.totalQs > 0) ? 'inline-flex' : 'none';
+    if (__gsrsLastClearedUndo) undoBtn.innerHTML = `<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg><span>Undo Clear (${__gsrsLastClearedUndo.totalQs})</span>`;
   }
   if (!dock || !info || !btn) return;
   const selectedItems = (__globalSrsSnapshot.items || []).filter(it => __gsrsSelectedKeys.has(it.itemKey) && it.ankiReadyIds.length > 0);
@@ -26070,8 +26360,8 @@ function updateGlobalExportDockUi() {
   }
   dock.style.display = 'flex';
   const ext = selectedItems.length === 1 ? '.txt' : '.zip';
-  info.textContent = `📥 ${totalQs} Anki-Ready Qs · ${selectedItems.length} Subject${selectedItems.length > 1 ? 's' : ''}`;
-  btn.textContent = `📥 Step 1: Download ${ext} (${totalQs} Qs)`;
+  info.innerHTML = `<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>${totalQs} Anki-Ready Qs · ${selectedItems.length} Subject${selectedItems.length > 1 ? 's' : ''}</span>`;
+  btn.innerHTML = `<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Step 1: Download ${ext} (${totalQs} Qs)</span>`;
 }
 
 function renderGlobalSrsView() {
@@ -26082,15 +26372,15 @@ function renderGlobalSrsView() {
 
   const snap = __globalSrsSnapshot;
   const vList = snap.byVault || [];
-  let pHtml = `<button type="button" class="gsrs-vpill ${__globalSrsActiveVaultFilter === 'ALL' ? 'active' : ''}" data-gv="ALL">✨ All Vaults (${snap.totalDue})</button>`;
+  let pHtml = `<button type="button" class="gsrs-vpill ${__globalSrsActiveVaultFilter === 'ALL' ? 'active' : ''}" data-gv="ALL"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg><span>All Vaults (${snap.totalDue})</span></button>`;
   vList.forEach(v => {
-    pHtml += `<button type="button" class="gsrs-vpill ${__globalSrsActiveVaultFilter === v.vaultId ? 'active' : ''}" data-gv="${escapeHtml(v.vaultId)}">🗂️ ${escapeHtml(v.vaultName)} (${v.dueCnt})</button>`;
+    pHtml += `<button type="button" class="gsrs-vpill ${__globalSrsActiveVaultFilter === v.vaultId ? 'active' : ''}" data-gv="${escapeHtml(v.vaultId)}"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>${escapeHtml(v.vaultName)} (${v.dueCnt})</span></button>`;
   });
   pillsEl.innerHTML = pHtml;
 
   const filtered = (snap.items || []).filter(it => (__globalSrsActiveVaultFilter === 'ALL' || it.vaultId === __globalSrsActiveVaultFilter));
   if (filtered.length === 0) {
-    listEl.innerHTML = `<div class="gsrs-empty">✨ All clear — no due questions in this vault.</div>`;
+    listEl.innerHTML = `<div class="gsrs-empty">✓ All clear — no due questions in this vault.</div>`;
     updateGlobalExportDockUi();
     return;
   }
@@ -26106,14 +26396,14 @@ function renderGlobalSrsView() {
         <div class="gsrs-card-main">
           <div class="gsrs-card-title">${escapeHtml(it.title)} ${it.isCurrent ? '<span class="gsrs-cur-tag">Open</span>' : ''}</div>
           <div class="gsrs-card-meta">
-            <span class="gsrs-vbadge">🗂️ ${escapeHtml(it.vaultName)}</span>
-            ${it.verifyCnt > 0 ? `<span class="gsrs-ver-pill">🛡️ ${it.verifyCnt} Verify</span>` : ''}
-            ${hasAnki ? `<span class="gsrs-anki-pill">📥 ${it.ankiReadyIds.length} Anki-Ready</span>` : ''}
-            ${it.tmrwCnt > 0 ? `<span class="gsrs-tmrw-meta">📅 +${it.tmrwCnt} Tmrw</span>` : ''}
+            <span class="gsrs-vbadge"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>${escapeHtml(it.vaultName)}</span></span>
+            ${it.verifyCnt > 0 ? `<span class="gsrs-ver-pill"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>${it.verifyCnt} Verify</span></span>` : ''}
+            ${hasAnki ? `<span class="gsrs-anki-pill"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>${it.ankiReadyIds.length} Anki-Ready</span></span>` : ''}
+            ${it.tmrwCnt > 0 ? `<span class="gsrs-tmrw-meta"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>+${it.tmrwCnt} Tmrw</span></span>` : ''}
           </div>
         </div>
         <div class="gsrs-card-right">
-          ${it.dueCnt > 0 ? `<span class="gsrs-due-pill">🔥 ${it.dueCnt} Due</span><span class="gsrs-go-arrow">Start ➔</span>` : `<span class="gsrs-tmrw-pill">📥 Export</span>`}
+          ${it.dueCnt > 0 ? `<span class="gsrs-due-pill"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>${it.dueCnt} Due</span></span><span class="gsrs-go-arrow"><span>Start</span><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>` : `<span class="gsrs-tmrw-pill"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Export</span></span>`}
         </div>
       </div>`;
   });
@@ -26492,13 +26782,13 @@ function renderSrsDashboard() {
     launchBtn.disabled = false;
     launchBtn.style.opacity = '1';
     launchBtn.classList.add('srs-cta-live');
-    launchBtn.textContent = `⚡ Today's Due Review · ${stats.dueIds.length}`;
+    launchBtn.innerHTML = `<svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Today's Due Review · ${stats.dueIds.length}</span>`;
     emptyMsg.style.display = 'none';
   } else {
     launchBtn.disabled = true;
     launchBtn.style.opacity = '0.6';
     launchBtn.classList.remove('srs-cta-live');
-    launchBtn.textContent = `✓ All Caught Up`;
+    launchBtn.innerHTML = `<svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>All Caught Up</span>`;
     emptyMsg.style.display = 'block';
   }
 
@@ -26508,18 +26798,35 @@ function renderSrsDashboard() {
   if (ankiBar && ankiStatus && pauseBtn) {
     if (appState.srsPaused) {
       ankiBar.classList.add('paused-active');
-      ankiStatus.innerHTML = '✅ <strong>SRS Paused</strong> (Moved to Anki) · Resume anytime.';
-      pauseBtn.textContent = '▶️ Resume Titan SRS';
+      ankiStatus.innerHTML = `<svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>SRS Paused</strong> (Moved to Anki) · Resume anytime.</span>`;
+      pauseBtn.innerHTML = `<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Resume Titan SRS</span>`;
       pauseBtn.classList.add('btn-primary');
       launchBtn.disabled = true;
       launchBtn.style.opacity = '0.55';
-      launchBtn.textContent = '⏸️ SRS Paused (Moved to Anki — Tap Resume Anytime)';
+      launchBtn.innerHTML = `<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><span>SRS Paused — Tap Resume Anytime</span>`;
       emptyMsg.style.display = 'none';
     } else {
       ankiBar.classList.remove('paused-active');
-      ankiStatus.textContent = '📦 Moved this subject to Anki? Pause its SRS here.';
-      pauseBtn.textContent = '⏸️ Pause SRS (Moved to Anki)';
+      ankiStatus.innerHTML = `<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Moved this subject to Anki? Pause its SRS here.</span>`;
+      pauseBtn.innerHTML = `<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><span>Pause SRS (Moved to Anki)</span>`;
       pauseBtn.classList.remove('btn-primary');
+    }
+  }
+
+  const shiftBar = document.getElementById('srs-shift-recall-bar');
+  if (shiftBar) {
+    const legacyVerifyIds = QUIZ_DATA.filter(q => {
+      const r = normalizeSrsRecord(appState.leitnerMeta && appState.leitnerMeta[q.id]);
+      return r && r.verifyOnly && !r.mastered && !r.exportedToAnki && !r.graduatedToRecall;
+    });
+    if (legacyVerifyIds.length > 0 && !appState.srsPaused) {
+      const txtEl = document.getElementById('srs-shift-recall-text');
+      if (txtEl) {
+        txtEl.innerHTML = `<svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg><span>${legacyVerifyIds.length} legacy MCQ verify card${legacyVerifyIds.length > 1 ? 's' : ''} ready to move to Active Recall.</span>`;
+      }
+      shiftBar.style.display = 'flex';
+    } else {
+      shiftBar.style.display = 'none';
     }
   }
 
@@ -26529,10 +26836,10 @@ function renderSrsDashboard() {
     const nowMs = Date.now();
     const futureActive = QUIZ_DATA.filter(q => {
       const r = normalizeSrsRecord(appState.leitnerMeta && appState.leitnerMeta[q.id]);
-      return r && !r.mastered && !r.exportedToAnki && !isSrsRecordDueNow(r, todayStr, nowMs);
+      return r && !r.mastered && !r.exportedToAnki && !r.graduatedToRecall && !isSrsRecordDueNow(r, todayStr, nowMs);
     });
     if (futureActive.length > 0 && !appState.srsPaused) {
-      document.getElementById('srs-pull-today-text').textContent = `⚡ ${futureActive.length} upcoming questions scheduled for later dates.`;
+      document.getElementById('srs-pull-today-text').innerHTML = `<svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>${futureActive.length} upcoming questions scheduled for later dates.</span>`;
       pullBar.style.display = 'flex';
     } else {
       pullBar.style.display = 'none';
@@ -26541,7 +26848,7 @@ function renderSrsDashboard() {
 
   const migBar = document.getElementById('srs-migrate-bar');
   if (stats.unscheduledVaultIds.length > 0 && !appState.srsPaused) {
-    document.getElementById('srs-migrate-text').textContent = `🌱 ${stats.unscheduledVaultIds.length} पुराने All-Time Vault सवाल अभी SRS में scheduled नहीं हैं।`;
+    document.getElementById('srs-migrate-text').innerHTML = `<svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg><span>${stats.unscheduledVaultIds.length} पुराने All-Time Vault सवाल अभी SRS में scheduled नहीं हैं।</span>`;
     migBar.style.display = 'flex';
   } else {
     migBar.style.display = 'none';
@@ -26647,7 +26954,7 @@ function pullAllFutureSrsToToday() {
   let pulled = 0;
   QUIZ_DATA.forEach(q => {
     const r = normalizeSrsRecord(appState.leitnerMeta[q.id]);
-    if (r && !r.mastered && !r.exportedToAnki && !isSrsRecordDueNow(r, todayStr, nowMs)) {
+    if (r && !r.mastered && !r.exportedToAnki && !r.graduatedToRecall && !isSrsRecordDueNow(r, todayStr, nowMs)) {
       appState.leitnerMeta[q.id] = Object.assign({}, r, { dueDate: todayStr, dueAtMs: null, lastReviewed: nowMs });
       pulled++;
     }
@@ -26659,6 +26966,71 @@ function pullAllFutureSrsToToday() {
   renderSrsDashboard();
   if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
   showToast(`⚡ ${pulled} questions moved to Today's Review`);
+}
+
+async function shiftAllLegacyToActiveRecall() {
+  appState.leitnerMeta = appState.leitnerMeta || {};
+  const now = Date.now();
+  const itemsToUnlock = [];
+  let tomorrowBucket = 0;
+
+  QUIZ_DATA.forEach(q => {
+    const r = normalizeSrsRecord(appState.leitnerMeta[q.id]);
+    if (!r || !r.verifyOnly || r.mastered || r.exportedToAnki || r.graduatedToRecall) return;
+    let offsetDays = computeSmartRecallOffsetDays(r);
+    if (offsetDays === 1) {
+      tomorrowBucket++;
+      if (tomorrowBucket > 50) offsetDays = 3;
+      else if (tomorrowBucket > 25) offsetDays = 2;
+    }
+    appState.leitnerMeta[q.id] = {
+      stage: Math.max(2, Math.min(5, (typeof r.verifyStep === 'number' ? r.verifyStep : 1) + 1)),
+      dueDate: null,
+      dueAtMs: null,
+      lastReviewed: now,
+      reviews: Math.max(1, r.reviews),
+      lapses: r.lapses,
+      mastered: false,
+      verifyOnly: false,
+      verifyStep: null,
+      exportedToAnki: false,
+      graduatedToRecall: true,
+      recallOffsetDays: offsetDays
+    };
+    itemsToUnlock.push({ qid: q.id, offsetDays, mode: 'graduated' });
+  });
+
+  if (itemsToUnlock.length === 0) {
+    showToast('✓ No legacy MCQ verify cards pending.');
+    return;
+  }
+
+  if (window.TitanRecallArena && typeof window.TitanRecallArena.bulkUnlockFromMcq === 'function') {
+    await window.TitanRecallArena.bulkUnlockFromMcq(itemsToUnlock);
+  } else if (window.TitanRecallArena && typeof window.TitanRecallArena.unlockFromMcq === 'function') {
+    for (let i = 0; i < itemsToUnlock.length; i++) {
+      await window.TitanRecallArena.unlockFromMcq(itemsToUnlock[i].qid, 'graduated', { offsetDays: itemsToUnlock[i].offsetDays });
+    }
+  }
+
+  saveState();
+  updateSrsUiBadges();
+  checkDueBanner();
+  renderSrsDashboard();
+  if (typeof srsReviewActive !== 'undefined' && srsReviewActive) {
+    if (getDueQuestionIds().length === 0 && typeof exitSrsReviewMode === 'function') {
+      exitSrsReviewMode(false);
+    } else if (typeof updateSrsActiveBanner === 'function') {
+      updateSrsActiveBanner();
+    }
+  }
+  if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
+  try {
+    if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') {
+      window.ShastryaTodayHub.refresh();
+    }
+  } catch (_) {}
+  showToast(`✦ ${itemsToUnlock.length} card${itemsToUnlock.length > 1 ? 's' : ''} shifted to Active Recall`);
 }
 
 function startSrsWrongRetry() {
@@ -30217,12 +30589,22 @@ function toggleStar(qid) {
     addUnique(appState.allTimeStarredSet, qid);
     addUnique(appState.allTimeVaultSet, qid);
     enrollSrsQuestion(qid, 'star');
-    const rlBar = document.getElementById('rl-bar-' + qid);
-    if (rlBar) rlBar.remove();
+    const mfsStrip = document.getElementById('mfs-strip-' + qid);
+    if (mfsStrip) mfsStrip.remove();
+    syncSrsCardNumBadge(qid);
     if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
     if (typeof window.playMagicSfx === 'function') window.playMagicSfx('star');
-  } else if (typeof window.playMagicSfx === 'function') {
-    window.playMagicSfx('tick');
+  } else {
+    const hist = getActiveHist();
+    const res = hist && hist[qid];
+    if (res && res.status === 'correct' && !appState.cbtMode && !getActiveUsedLifeline()[qid]) {
+      const fbEl = document.getElementById('fb-' + qid);
+      if (fbEl && fbEl.style.display !== 'none' && !document.getElementById('mfs-strip-' + qid)) {
+        const statusEl = fbEl.querySelector('.fb-status');
+        if (statusEl) statusEl.insertAdjacentHTML('afterend', buildRecallLadderBarHtml(qid));
+      }
+    }
+    if (typeof window.playMagicSfx === 'function') window.playMagicSfx('tick');
   }
   saveState();
   patchCardInPlace(qid);
@@ -32548,6 +32930,7 @@ function bindEvents() {
     });
   }
   document.getElementById('btn-srs-pull-today').addEventListener('click', pullAllFutureSrsToToday);
+  document.getElementById('btn-srs-shift-recall')?.addEventListener('click', shiftAllLegacyToActiveRecall);
   document.getElementById('btn-special-retry-primary').addEventListener('click', () => {
     const act = document.getElementById('btn-special-retry-primary').dataset.action;
     if (act === 'retry_srs_wrong') startSrsWrongRetry();
@@ -37557,83 +37940,113 @@ document.addEventListener('DOMContentLoaded', () => {
 /* =====================================================================
    BRAHMASTRA TITAN OS v4.4 — PER-CARD RECALL LADDER (10m · 1d · 3d · 7d · 🏆)
    ===================================================================== */
-function getActiveRecallLadderKey(qid) {
+function getFunnelStripState(qid) {
   const rec = normalizeSrsRecord(appState.leitnerMeta && appState.leitnerMeta[qid]);
-  if (!rec) return 'done';
-  if (rec.mastered || rec.exportedToAnki) return 'done';
-  if (!rec.verifyOnly) return ''; // In Anki/SRS queue, do not override with verify ladder
-  if (rec.verifyStep === 0 || (rec.dueAtMs && rec.dueAtMs > 0)) return '10m';
-  if (rec.verifyStep === 2) return '3d';
-  if (rec.verifyStep === 3) return '7d';
-  if (rec.verifyStep === 4) return '15d';
-  if (rec.verifyStep === 5) return '30d';
-  return '1d';
-}
-
-function formatRecallLadderCaption(rlKey, isManual) {
-  if (rlKey === 'done') return isManual ? '🏆 Marked Mastered' : '🏆 Mastered (auto)';
-  if (rlKey === '10m') return isManual ? '⏱️ Relearn in 10m' : '⏱️ Relearn: 10m (auto)';
-  const tag = isManual ? 'set' : 'auto';
-  return `📅 Next review: +${rlKey} (${tag})`;
+  if (!rec) {
+    return isOneDayVerifyOn()
+      ? { mode: 'recall', label: 'Active Recall · Tomorrow', offsetDays: 1 }
+      : { mode: 'idle', label: 'Passed · Active Recall OFF', offsetDays: 0 };
+  }
+  if (rec.mastered || rec.exportedToAnki) {
+    return { mode: 'mastered', label: 'Mastered · Synced', offsetDays: 0 };
+  }
+  if (rec.graduatedToRecall) {
+    const od = Number(rec.recallOffsetDays || 1);
+    const when = od <= 1 ? 'Tomorrow' : `+${od}d`;
+    return { mode: 'recall', label: `Active Recall · ${when}`, offsetDays: od };
+  }
+  const gradPasses = (typeof window.getTitanRecallGradPasses === 'function') ? window.getTitanRecallGradPasses() : 1;
+  const stDays = SRS_STAGE_DAYS[rec.stage] || 1;
+  const when = stDays <= 1 ? 'Tomorrow' : `+${stDays}d`;
+  const passesDone = Math.max(0, Number(rec.stage || 1) - 1);
+  if (gradPasses > 1 && passesDone > 0 && passesDone < gradPasses) {
+    return { mode: 'mcq', label: `MCQ Pass ${passesDone}/${gradPasses} · Next ${when}`, offsetDays: stDays };
+  }
+  return { mode: 'mcq', label: `MCQ Review · ${when}`, offsetDays: stDays };
 }
 
 function buildRecallLadderBarHtml(qid) {
-  const rec = normalizeSrsRecord(appState.leitnerMeta && appState.leitnerMeta[qid]);
-  // If already in real Anki/SRS queue (not verifyOnly and not mastered), skip verify pills
-  if (rec && !rec.verifyOnly && !rec.mastered) return '';
-  const act = getActiveRecallLadderKey(qid);
-  const pills = [
-    { k: '10m', lbl: '10m', cls: '' },
-    { k: '1d', lbl: '1d', cls: '' },
-    { k: '3d', lbl: '3d', cls: '' },
-    { k: '7d', lbl: '7d', cls: '' },
-    { k: '15d', lbl: '15d', cls: '' },
-    { k: '30d', lbl: '30d', cls: '' },
-    { k: 'done', lbl: '🏆', cls: ' is-trophy' }
-  ];
-  return `<div class="recall-ladder-wrap">
-    <div class="recall-ladder-caption">
-      <span id="rl-cap-${qid}">${formatRecallLadderCaption(act, false)}</span>
-      <span class="rl-cap-hint">Optional · Tap to adjust</span>
-    </div>
-    <div class="recall-ladder-bar" id="rl-bar-${qid}" data-qid="${qid}">${pills.map(p =>
-      `<button type="button" class="rl-pill${p.cls}${act === p.k ? ' active' : ''}" data-rl="${p.k}">${p.lbl}</button>`
-    ).join('')}</div>
+  const st = getFunnelStripState(qid);
+  const cls = st.mode === 'mastered' ? ' is-mastered' : (st.mode === 'mcq' ? ' is-mcq-hold' : '');
+  const leftBtnAct = (st.mode === 'mcq' || st.mode === 'idle') ? 'recall' : 'mcq';
+  const leftBtnLbl = (st.mode === 'mcq' || st.mode === 'idle')
+    ? '<svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg><span>Active Recall</span>'
+    : '<svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg><span>Re-test MCQ</span>';
+  const leftBtnCls = st.mode === 'mcq' ? 'mfs-btn is-active-mcq' : 'mfs-btn';
+  const masterBtnLbl = st.mode === 'mastered'
+    ? '<svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Mastered</span>'
+    : '<svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>Master</span>';
+  const masterBtnCls = st.mode === 'mastered' ? 'mfs-btn is-active-master' : 'mfs-btn';
+  return `<div class="mcq-funnel-strip${cls}" id="mfs-strip-${qid}" data-qid="${qid}">
+    <span class="mfs-status"><span class="mfs-dot" aria-hidden="true"></span><span id="mfs-lbl-${qid}">${st.label}</span></span>
+    <span class="mfs-actions">
+      <button type="button" class="${leftBtnCls}" data-mfs-act="${leftBtnAct}" title="Switch between Active Recall and MCQ Review">${leftBtnLbl}</button>
+      <button type="button" class="${masterBtnCls}" data-mfs-act="master" title="Mark permanently mastered across MCQ &amp; Active Recall">${masterBtnLbl}</button>
+    </span>
   </div>`;
 }
 
-function applyRecallLadderSelection(qid, rlKey) {
+function applyFunnelStripAction(qid, act) {
   appState.leitnerMeta = appState.leitnerMeta || {};
   const prev = normalizeSrsRecord(appState.leitnerMeta[qid]);
-  const reviews = prev ? prev.reviews : 0;
+  const reviews = prev ? prev.reviews : 1;
   const lapses = prev ? prev.lapses : 0;
   const now = Date.now();
+  let toastMsg = '';
 
-  if (rlKey === 'done') {
+  if (act === 'master') {
+    const nextMastered = !(prev && prev.mastered);
+    if (nextMastered) {
+      appState.leitnerMeta[qid] = {
+        stage: 6, dueDate: null, dueAtMs: null, lastReviewed: now,
+        reviews: Math.max(1, reviews), lapses, mastered: true,
+        verifyOnly: false, verifyStep: null, exportedToAnki: false,
+        graduatedToRecall: false, recallOffsetDays: null
+      };
+      if (window.TitanRecallArena && typeof window.TitanRecallArena.masterFromMcq === 'function') {
+        window.TitanRecallArena.masterFromMcq(qid);
+      }
+      toastMsg = '🏆 Mastered across MCQ & Active Recall';
+    } else {
+      appState.leitnerMeta[qid] = {
+        stage: 2, dueDate: null, dueAtMs: null, lastReviewed: now,
+        reviews: Math.max(1, reviews), lapses, mastered: false,
+        verifyOnly: false, verifyStep: null, exportedToAnki: false,
+        graduatedToRecall: true, recallOffsetDays: 1
+      };
+      if (window.TitanRecallArena && typeof window.TitanRecallArena.unlockFromMcq === 'function') {
+        window.TitanRecallArena.unlockFromMcq(qid, 'graduated', { offsetDays: 1, unmaster: true });
+      }
+      toastMsg = '✦ Returned to Active Recall · Tomorrow';
+    }
+  } else if (act === 'mcq') {
     appState.leitnerMeta[qid] = {
-      stage: 6, dueDate: null, dueAtMs: null, lastReviewed: now,
-      reviews: reviews + 1, lapses, mastered: true, verifyOnly: false, verifyStep: 6, exportedToAnki: false
+      stage: 1, dueDate: getLocalDateStr(1), dueAtMs: null, lastReviewed: now,
+      reviews: 0, lapses, mastered: false,
+      verifyOnly: false, verifyStep: null, exportedToAnki: false,
+      graduatedToRecall: false, recallOffsetDays: null
     };
-  } else if (rlKey === '10m') {
+    if (window.TitanRecallArena && typeof window.TitanRecallArena.deferFromMcq === 'function') {
+      window.TitanRecallArena.deferFromMcq(qid);
+    }
+    toastMsg = '↺ Scheduled for MCQ Review · Tomorrow';
+  } else if (act === 'recall') {
     appState.leitnerMeta[qid] = {
-      stage: 1, dueDate: getLocalDateStr(0), dueAtMs: now + 10 * 60 * 1000, lastReviewed: now,
-      reviews, lapses, mastered: false, verifyOnly: true, verifyStep: 0, exportedToAnki: false
+      stage: 2, dueDate: null, dueAtMs: null, lastReviewed: now,
+      reviews: Math.max(1, reviews), lapses, mastered: false,
+      verifyOnly: false, verifyStep: null, exportedToAnki: false,
+      graduatedToRecall: true, recallOffsetDays: 1
     };
-  } else {
-    const map = { '1d': [1, 1], '3d': [2, 3], '7d': [3, 7], '15d': [4, 15], '30d': [5, 30] };
-    const [vStep, addDays] = map[rlKey] || [1, 1];
-    appState.leitnerMeta[qid] = {
-      stage: vStep, dueDate: getLocalDateStr(addDays), dueAtMs: null, lastReviewed: now,
-      reviews, lapses, mastered: false, verifyOnly: true, verifyStep: vStep, exportedToAnki: false
-    };
+    if (window.TitanRecallArena && typeof window.TitanRecallArena.unlockFromMcq === 'function') {
+      window.TitanRecallArena.unlockFromMcq(qid, 'graduated', { offsetDays: 1, unmaster: true });
+    }
+    toastMsg = '✦ Moved to Active Recall · Tomorrow';
   }
 
-  const bar = document.getElementById('rl-bar-' + qid);
-  if (bar) {
-    bar.querySelectorAll('.rl-pill').forEach(b => b.classList.toggle('active', b.dataset.rl === rlKey));
+  const oldStrip = document.getElementById('mfs-strip-' + qid);
+  if (oldStrip) {
+    oldStrip.outerHTML = buildRecallLadderBarHtml(qid);
   }
-  const cap = document.getElementById('rl-cap-' + qid);
-  if (cap) cap.textContent = formatRecallLadderCaption(rlKey, true);
   syncSrsCardNumBadge(qid);
   saveState();
   updateSrsUiBadges();
@@ -37644,20 +38057,18 @@ function applyRecallLadderSelection(qid, rlKey) {
       window.ShastryaTodayHub.renderReviewDock();
     }
   } catch (_) {}
-  if (typeof showToast === 'function') {
-    showToast(rlKey === 'done' ? '🏆 Marked Mastered' : (rlKey === '10m' ? '⏱️ Scheduled in 10 min' : `📅 Next review set: +${rlKey}`));
-  }
+  if (toastMsg && typeof showToast === 'function') showToast(toastMsg);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('questions-container')?.addEventListener('click', (e) => {
-    const pill = e.target.closest('.rl-pill');
-    if (!pill) return;
+    const btn = e.target.closest('[data-mfs-act]');
+    if (!btn) return;
     e.stopPropagation();
-    const bar = pill.closest('.recall-ladder-bar');
-    if (!bar) return;
-    const qid = Number(bar.dataset.qid);
-    if (!Number.isNaN(qid)) applyRecallLadderSelection(qid, pill.dataset.rl);
+    const strip = btn.closest('.mcq-funnel-strip');
+    if (!strip) return;
+    const qid = Number(strip.dataset.qid);
+    if (!Number.isNaN(qid)) applyFunnelStripAction(qid, btn.dataset.mfsAct);
   });
 
   // Zen Water-Glass Auto-Dim + Round-Completion Lifecycle Controller for Top Scenic Mini-World
@@ -71570,12 +71981,12 @@ html, body {
   <header class="tra-topbar">
     <div class="tra-topbar-inner">
       <div class="tra-top-left">
-        <button type="button" class="tra-back-btn" id="tra-btn-close">← Back</button>
+        <button type="button" class="tra-back-btn" id="tra-btn-close"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back</span></button>
         <div class="tra-title-wrap">
           <div class="tra-pack-title" id="tra-pack-title">Active Recall Atlas</div>
           <div class="tra-session-meta">
             <span id="tra-session-counter">0 Due · ~0m</span>
-            <span class="tra-relearn-pill" id="tra-relearn-pill" style="display:none;">🔄 Relearning</span>
+            <span class="tra-relearn-pill" id="tra-relearn-pill" style="display:none;"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>Relearning</span></span>
           </div>
         </div>
       </div>
@@ -71584,9 +71995,9 @@ html, body {
           <button type="button" class="tra-seg-btn" data-trafilter="all">All</button>
           <button type="button" class="tra-seg-btn active" data-trafilter="due">Due</button>
           <button type="button" class="tra-seg-btn" data-trafilter="weak">Weak</button>
-          <button type="button" class="tra-seg-btn" data-trafilter="mastered">🏆</button>
+          <button type="button" class="tra-seg-btn" data-trafilter="mastered" title="Mastered" aria-label="Mastered"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></button>
         </div>
-        <button type="button" class="tra-order-btn" id="tra-btn-order" title="Toggle Topic Order vs Exam Shuffle">Topic Order</button>
+        <button type="button" class="tra-order-btn" id="tra-btn-order" title="Toggle Topic Order vs Exam Shuffle"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Topic Order</span></button>
       </div>
     </div>
     <div class="tra-progress-track"><div class="tra-progress-fill" id="tra-progress-fill"></div></div>
@@ -71599,13 +72010,13 @@ html, body {
   <footer class="tra-dock" id="tra-dock" style="display:none;">
     <div class="tra-dock-inner">
       <div class="tra-dock-pre" id="tra-dock-pre">
-        <button type="button" class="tra-dock-btn" id="tra-btn-undo" title="Undo last rating (Z)">↩️ Undo</button>
-        <button type="button" class="tra-dock-btn" id="tra-btn-hint" title="Show Hint (H)">💡 Hint</button>
+        <button type="button" class="tra-dock-btn tra-dock-side" id="tra-btn-undo" title="Undo last rating (Z)" aria-label="Undo"><svg class="ui-svg-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg><span>Undo</span></button>
+        <button type="button" class="tra-dock-btn tra-dock-side" id="tra-btn-hint" title="Show Hint (H)" aria-label="Hint"><svg class="ui-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Hint</span></button>
         <button type="button" class="tra-dock-btn tra-show-btn" id="tra-btn-show" title="Show Answer (Space / Enter)">Show Answer</button>
-        <button type="button" class="tra-dock-btn" id="tra-btn-bury" title="Bury until tomorrow">💤 Bury</button>
+        <button type="button" class="tra-dock-btn tra-dock-side" id="tra-btn-bury" title="Bury until tomorrow" aria-label="Bury"><svg class="ui-svg-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Bury</span></button>
       </div>
       <div class="tra-dock-post" id="tra-dock-post" style="display:none;">
-        <button type="button" class="tra-dock-btn tra-btn-undo-square" id="tra-btn-undo-post" title="Undo last rating (Z)" aria-label="Undo last rating">↩️</button>
+        <button type="button" class="tra-dock-btn tra-btn-undo-square" id="tra-btn-undo-post" title="Undo last rating (Z)" aria-label="Undo last rating"><svg class="ui-svg-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></button>
         <button type="button" class="tra-dock-btn tra-rate-again" data-trarate="1" title="Again (1)">
           <span class="tra-rate-lbl">Again</span>
           <span class="tra-rate-int" id="tra-int-1">10m</span>
@@ -71651,7 +72062,7 @@ html, body {
 <div id="tra-edit-backdrop" class="no-print" aria-hidden="true">
   <div class="tra-edit-card">
     <div class="tra-edit-title">
-      <span>✏️ Edit Recall Row &amp; Personal Trick</span>
+      <span><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit Recall Row &amp; Personal Trick</span></span>
       <button type="button" class="tra-back-btn" id="tra-edit-close" style="padding:3px 9px;">✕</button>
     </div>
     <div class="tra-edit-field">
@@ -71946,6 +72357,11 @@ html, body {
     try { localStorage.setItem(k, JSON.stringify(mapObj || {})); } catch (_) {}
     updateRecallBadges();
     if (typeof updateSrsUiBadges === 'function') updateSrsUiBadges();
+    try {
+      if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.renderReviewDock === 'function') {
+        window.ShastryaTodayHub.renderReviewDock();
+      }
+    } catch (_) {}
     if (typeof scheduleAutoCloudSync === 'function') scheduleAutoCloudSync();
   }
 
@@ -72883,11 +73299,11 @@ html, body {
       if (scheduledCount === 0) {
         html += `
           <div class="tra-empty-banner">
-            <div class="tra-empty-title">⚡ Living Vertical Atlas Ready</div>
+            <div class="tra-empty-title"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Living Vertical Atlas Ready</span></div>
             <div class="tra-empty-sub">This pack has <strong>${totalRows}</strong> high-yield recall rows ready across <strong>${arenaState.blocks.length}</strong> concept blocks. Seed your first batch now or solve MCQs to auto-graduate facts here.</div>
             <div class="tra-empty-actions">
-              <button type="button" class="tra-action-pill primary" id="tra-seed-15">⚡ Seed 15 Recall Rows Now</button>
-              <button type="button" class="tra-action-pill" id="tra-view-all-btn">📖 Browse Full Atlas (${totalRows})</button>
+              <button type="button" class="tra-action-pill primary" id="tra-seed-15"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Seed 15 Recall Rows</span></button>
+              <button type="button" class="tra-action-pill" id="tra-view-all-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Browse Full Atlas (${totalRows})</span></button>
             </div>
           </div>
         `;
@@ -72912,26 +73328,26 @@ html, body {
           const diffDays = Math.max(1, Math.round((eMs - tMs) / 86400000));
           const whenLabel = diffDays === 1 ? 'Tomorrow' : `in ${diffDays} days`;
           const eCnt = dateCounts[earliestDate] || 1;
-          forecastHtml = `<div class="tra-forecast-pill">📅 Next scheduled: ${eCnt} row${eCnt === 1 ? '' : 's'} due ${whenLabel}</div>`;
+          forecastHtml = `<div class="tra-forecast-pill"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Next scheduled: ${eCnt} row${eCnt === 1 ? '' : 's'} due ${whenLabel}</span></div>`;
         }
 
         const globalSnap = countGlobalRecallDue();
         _completionNextPack = (globalSnap.duePacks || []).find(p => !p.isActive && p.count > 0) || null;
         const primaryCtaHtml = _completionNextPack
-          ? `<button type="button" class="tra-action-pill primary" id="tra-next-due-pack-btn">➡️ Next Due Pack: ${escapeHtml(_completionNextPack.packName || _completionNextPack.title || 'Saved Pack')} (${_completionNextPack.count} due)</button>`
-          : `<button type="button" class="tra-action-pill primary" id="tra-back-journey-btn">← Back to Journey</button>`;
+          ? `<button type="button" class="tra-action-pill primary" id="tra-next-due-pack-btn"><span>Next Due Pack: ${escapeHtml(_completionNextPack.packName || _completionNextPack.title || 'Saved Pack')} (${_completionNextPack.count} due)</span><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>`
+          : `<button type="button" class="tra-action-pill primary" id="tra-back-journey-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Journey</span></button>`;
         const extraSeedHtml = unseededCount > 0
           ? `<button type="button" class="tra-action-pill ghost" id="tra-seed-15">+ Practice ${Math.min(15, unseededCount)} Extra New Rows (Optional)</button>`
           : '';
 
         html += `
           <div class="tra-empty-banner">
-            <div class="tra-empty-title">✨ Today's Active Recall Complete!</div>
+            <div class="tra-empty-title"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg><span>Today's Active Recall Complete</span></div>
             ${forecastHtml}
             <div class="tra-empty-sub">All due facts for this pack are locked into long-term FSRS-5 memory. Rest easy — your next review will appear right on schedule.</div>
             <div class="tra-empty-actions">
               ${primaryCtaHtml}
-              <button type="button" class="tra-action-pill" id="tra-view-all-btn">📖 Browse Full Atlas (${totalRows})</button>
+              <button type="button" class="tra-action-pill" id="tra-view-all-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Browse Full Atlas (${totalRows})</span></button>
               ${extraSeedHtml}
             </div>
           </div>
@@ -72967,7 +73383,7 @@ html, body {
       const safeBlkId = escAttr(blk.blockId);
       const blockMasteredCnt = rows.filter(r => arenaState.fsrsMap[r.rowId]?.mastered).length;
       const diagBtn = blk.svgDiagram
-        ? `<button type="button" class="tra-diagram-btn" data-tradiag="${safeBlkId}">📊 Diagram ▾</button>`
+        ? `<button type="button" class="tra-diagram-btn" data-tradiag="${safeBlkId}"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>Diagram ▾</span></button>`
         : '';
       const isSniping = arenaState.sniperInFlight.has(blk.blockId);
       const isEmptyFlash = arenaState.sniperEmptyFlash.has(blk.blockId);
@@ -73020,18 +73436,18 @@ html, body {
         const safeRowId = escAttr(r.rowId);
         const extraLines = [];
         if (isActive && !isRevealed && arenaState.hintShown) {
-          extraLines.push(`<div class="tra-hint-line">💡 ${safeRenderMath(makeAutoHint(r, rec))}</div>`);
+          extraLines.push(`<div class="tra-hint-line"><span class="tra-strip-ic"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span><span class="tra-strip-txt">${safeRenderMath(makeAutoHint(r, rec))}</span></div>`);
         }
         if ((isRevealed || isMastered) && r.trap) {
-          extraLines.push(`<div class="tra-trap-line">⚡ ${safeRenderMath(r.trap)}</div>`);
+          extraLines.push(`<div class="tra-trap-line"><span class="tra-strip-ic"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span class="tra-strip-txt">${safeRenderMath(r.trap)}</span></div>`);
         }
         if ((isRevealed || isMastered) && noteTxt) {
-          extraLines.push(`<div class="tra-note-line">🧠 ${safeRenderMath(noteTxt)}</div>`);
+          extraLines.push(`<div class="tra-note-line"><span class="tra-strip-ic"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg></span><span class="tra-strip-txt">${safeRenderMath(noteTxt)}</span></div>`);
         }
 
         const metaTags = [];
         if (isLeech) {
-          metaTags.push(`<span class="tra-leech-pill">⚠️ Leech (${rec.lapses} lapses)</span>`);
+          metaTags.push(`<span class="tra-leech-pill"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Leech (${rec.lapses} lapses)</span></span>`);
           metaTags.push(`<button type="button" class="tra-fix-genie-btn" data-trafix="${safeRowId}">🪔 Fix with Genie</button>`);
         }
         if (retPct !== null && !isMastered) {
@@ -73300,7 +73716,7 @@ html, body {
       arenaState.order = 'topic';
     }
     const btn = document.getElementById('tra-btn-order');
-    if (btn) btn.textContent = arenaState.order === 'shuffle' ? '🔀 Exam Shuffle' : 'Topic Order';
+    if (btn) btn.innerHTML = arenaState.order === 'shuffle' ? '<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span>Exam Shuffle</span>' : '<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Topic Order</span>';
     pickNextActiveRow(null);
     renderAtlasStream(true);
   }
@@ -73918,7 +74334,7 @@ html, body {
       b.classList.toggle('active', b.getAttribute('data-trafilter') === 'due');
     });
     const ordBtn = document.getElementById('tra-btn-order');
-    if (ordBtn) ordBtn.textContent = 'Topic Order';
+    if (ordBtn) ordBtn.innerHTML = '<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Topic Order</span>';
 
     const initialDueCount = pickNextActiveRow(null);
     arenaState.sessionTotalDue = initialDueCount;
@@ -73947,27 +74363,36 @@ html, body {
     if (typeof updateSrsUiBadges === 'function') updateSrsUiBadges();
   }
 
-  async function unlockFromMcq(qid, mode) {
-    if (qid == null) return;
-    const packKey = getActivePackKey();
-    const tomorrow = localDateStrOffset(1);
-    const now = Date.now();
-    let changed = false;
-
-    // Phase 2/3 Sharded Check: inspect curated recallBlocks FIRST so zero orphan auto_* ghost rows are created!
+  async function _loadCuratedBlocksForPack(packKey) {
     let curatedBlocks = null;
     if (typeof loadPackRecallBlocksFromIDB === 'function') {
       try {
-        const stored = await loadPackRecallBlocksFromIDB(packKey);
-        if (stored && Array.isArray(stored.recallBlocks) && stored.recallBlocks.length > 0) {
-          curatedBlocks = stored.recallBlocks;
+        const keysToTry = [packKey];
+        if (window.__titanActivePackMeta) {
+          if (window.__titanActivePackMeta.storageKey) keysToTry.push(window.__titanActivePackMeta.storageKey);
+          if (window.__titanActivePackMeta.legacyStorageKey) keysToTry.push(window.__titanActivePackMeta.legacyStorageKey);
+          if (window.__titanActivePackMeta.id) keysToTry.push(window.__titanActivePackMeta.id);
+        }
+        const tried = new Set();
+        for (let i = 0; i < keysToTry.length; i++) {
+          const tryK = keysToTry[i];
+          if (!tryK || tried.has(tryK)) continue;
+          tried.add(tryK);
+          const stored = await loadPackRecallBlocksFromIDB(tryK);
+          if (stored && Array.isArray(stored.recallBlocks) && stored.recallBlocks.length > 0) {
+            curatedBlocks = stored.recallBlocks;
+            break;
+          }
         }
       } catch (_) {}
     }
     if (!curatedBlocks && typeof currentPayload === 'object' && currentPayload && Array.isArray(currentPayload.recallBlocks) && currentPayload.recallBlocks.length > 0) {
       curatedBlocks = currentPayload.recallBlocks;
     }
+    return curatedBlocks;
+  }
 
+  function _resolveRowIdsForQid(packKey, curatedBlocks, qid) {
     const curatedIds = new Set();
     if (Array.isArray(curatedBlocks)) {
       curatedBlocks.forEach(blk => {
@@ -73978,11 +74403,22 @@ html, body {
         });
       });
     }
+    if (curatedIds.size > 0) return curatedIds;
+    return curatedBlocks ? new Set() : new Set(['auto_' + packKey + '_' + qid]);
+  }
 
-    // Only fall back to auto_<packKey>_<qid> when the pack has no curated recallBlocks (Day-1 mode)
-    const targetIds = curatedIds.size > 0
-      ? curatedIds
-      : (curatedBlocks ? new Set() : new Set(['auto_' + packKey + '_' + qid]));
+  async function unlockFromMcq(qid, mode, opts) {
+    if (qid == null) return;
+    const packKey = getActivePackKey();
+    const rawOffset = (opts && typeof opts.offsetDays === 'number') ? opts.offsetDays : 1;
+    const offsetDays = Math.max(0, Math.min(7, Math.round(rawOffset)));
+    const targetDue = localDateStrOffset(offsetDays);
+    const allowUnmaster = Boolean(opts && opts.unmaster);
+    const now = Date.now();
+    let changed = false;
+
+    const curatedBlocks = await _loadCuratedBlocksForPack(packKey);
+    const targetIds = _resolveRowIdsForQid(packKey, curatedBlocks, qid);
     if (targetIds.size === 0) return;
 
     const map = loadRecallMap(packKey);
@@ -73995,7 +74431,7 @@ html, body {
           state: 'new',
           D: mode === 'graduated' ? 5.6 : 4.8,
           S: 0,
-          dueDate: tomorrow,
+          dueDate: targetDue,
           dueAtMs: 0,
           lastReviewMs: 0,
           lastInterval: 0,
@@ -74009,9 +74445,108 @@ html, body {
           updatedAt: now
         };
         changed = true;
+      } else if (allowUnmaster && map[rid].mastered) {
+        map[rid] = Object.assign({}, map[rid], {
+          mastered: false,
+          masteredChangedAt: now,
+          dueDate: targetDue,
+          dueAtMs: 0,
+          updatedAt: now
+        });
+        changed = true;
       }
     });
     if (changed) saveRecallMap(packKey, map);
+  }
+
+  async function masterFromMcq(qid) {
+    if (qid == null) return;
+    const packKey = getActivePackKey();
+    const now = Date.now();
+    const curatedBlocks = await _loadCuratedBlocksForPack(packKey);
+    const targetIds = _resolveRowIdsForQid(packKey, curatedBlocks, qid);
+    if (targetIds.size === 0) return;
+
+    const map = loadRecallMap(packKey);
+    const hiddenSet = loadHiddenRowIds(packKey);
+    let changed = false;
+
+    targetIds.forEach(rid => {
+      if (hiddenSet.has(rid)) return;
+      const cur = map[rid] || {
+        state: 'review', D: 3.0, S: 30, dueDate: null, dueAtMs: 0,
+        lastReviewMs: now, lastInterval: 30, reps: 1, lapses: 0,
+        mastered: false, buriedUntil: null, customPrompt: null, customAnswer: null, customNote: null
+      };
+      map[rid] = Object.assign({}, cur, {
+        mastered: true,
+        masteredChangedAt: now,
+        dueDate: null,
+        dueAtMs: 0,
+        updatedAt: now
+      });
+      changed = true;
+    });
+    if (changed) saveRecallMap(packKey, map);
+  }
+
+  async function deferFromMcq(qid) {
+    if (qid == null) return;
+    const packKey = getActivePackKey();
+    const curatedBlocks = await _loadCuratedBlocksForPack(packKey);
+    const targetIds = _resolveRowIdsForQid(packKey, curatedBlocks, qid);
+    if (targetIds.size === 0) return;
+
+    const map = loadRecallMap(packKey);
+    let changed = false;
+    targetIds.forEach(rid => {
+      if (map[rid] && Number(map[rid].reps || 0) === 0 && !map[rid].mastered) {
+        delete map[rid];
+        changed = true;
+      }
+    });
+    if (changed) saveRecallMap(packKey, map);
+  }
+
+  async function bulkUnlockFromMcq(items) {
+    if (!Array.isArray(items) || items.length === 0) return 0;
+    const packKey = getActivePackKey();
+    const now = Date.now();
+    const curatedBlocks = await _loadCuratedBlocksForPack(packKey);
+    const map = loadRecallMap(packKey);
+    const hiddenSet = loadHiddenRowIds(packKey);
+    let added = 0;
+
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      if (!it || it.qid == null) continue;
+      const offsetDays = Math.max(0, Math.min(7, Math.round(typeof it.offsetDays === 'number' ? it.offsetDays : 1)));
+      const targetDue = localDateStrOffset(offsetDays);
+      const targetIds = _resolveRowIdsForQid(packKey, curatedBlocks, it.qid);
+      targetIds.forEach(rid => {
+        if (hiddenSet.has(rid) || map[rid]) return;
+        map[rid] = {
+          state: 'new',
+          D: it.mode === 'graduated' ? 5.6 : 4.8,
+          S: 0,
+          dueDate: targetDue,
+          dueAtMs: 0,
+          lastReviewMs: 0,
+          lastInterval: 0,
+          reps: 0,
+          lapses: 0,
+          mastered: false,
+          buriedUntil: null,
+          customPrompt: null,
+          customAnswer: null,
+          customNote: null,
+          updatedAt: now
+        };
+        added++;
+      });
+    }
+    if (added > 0) saveRecallMap(packKey, map);
+    return added;
   }
 
   function syncGradPassPillsUI() {
@@ -74227,6 +74762,9 @@ html, body {
     openSmartRecallDue: openSmartRecallDue,
     close: closeRecallArena,
     unlockFromMcq,
+    masterFromMcq,
+    deferFromMcq,
+    bulkUnlockFromMcq,
     updateBadges: updateRecallBadges,
     countGlobalDue: countGlobalRecallDue,
     purgeOrphanedLegacyRecallKeys,
