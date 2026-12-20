@@ -19427,48 +19427,70 @@ body.recall-arena-open.genie-speaker-open #genie-lamp-dock {
   word-break: break-word;
 }
 
-/* Tactile Woven Matte Silk Veil (Zero-Leak before paint) */
+/* Pure Tactile Matte Satin Silk Veil (Zero-Text Minimalism, Zero Per-Row Blur Lag, 4-Theme Native) */
 .tra-silk-veil {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: center;
   min-height: 40px;
   padding: 9px 14px;
   border-radius: 12px;
-  background-color: var(--tra-veil-bg);
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0px,
-    transparent 9px,
-    var(--tra-veil-stripe) 9px,
-    var(--tra-veil-stripe) 11px
-  );
-  border: 1.5px dashed var(--tra-veil-border);
-  color: var(--tra-veil-ink);
-  font-size: 0.79rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(135deg, var(--tra-veil-bg) 0%, var(--tra-surface-hdr) 100%);
+  border: 1px solid var(--tra-veil-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 2px rgba(15, 23, 42, 0.03);
+  -webkit-user-select: none;
   user-select: none;
   cursor: pointer;
-  transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+  transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+}
+body.theme-night .tra-silk-veil {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(135deg, var(--tra-veil-bg) 0%, var(--tra-surface-hdr) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+.tra-silk-veil:hover {
+  border-color: var(--tra-border-strong);
 }
 .tra-row.is-active .tra-silk-veil {
-  border-style: solid;
   border-color: var(--tra-accent);
-  color: var(--tra-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 0 0 2px color-mix(in srgb, var(--tra-accent) 14%, transparent);
+}
+body.theme-night .tra-row.is-active .tra-silk-veil {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 0 0 2px color-mix(in srgb, var(--tra-accent) 22%, transparent);
 }
 .tra-silk-veil:active { transform: scale(0.985); }
 
-/* Luminous Emerald Revealed Answer Card (GPU transform + opacity) */
+.tra-veil-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--tra-muted);
+  opacity: 0.42;
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+.tra-row.is-active .tra-veil-dot {
+  background: var(--tra-accent);
+  opacity: 0.90;
+  animation: traVeilDotPulse 2.4s ease-in-out infinite;
+}
+@keyframes traVeilDotPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--tra-accent) 34%, transparent); }
+  50% { transform: scale(1.24); box-shadow: 0 0 0 5px color-mix(in srgb, var(--tra-accent) 0%, transparent); }
+}
+
+/* Luminous Emerald Revealed Answer Card (Typography Locked Left-Aligned) */
 .tra-ans-revealed {
-  padding: 9px 13px;
+  padding: 10px 14px;
   border-radius: 12px;
   background: var(--tra-ans-bg);
   border: 1px solid var(--tra-ans-border);
   color: var(--tra-ans-ink);
   font-weight: 800;
   line-height: 1.66;
+  text-align: left;
   animation: traRevealSlide 0.20s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes traRevealSlide {
@@ -19511,19 +19533,14 @@ body.recall-arena-open.genie-speaker-open #genie-lamp-dock {
   line-height: 1.62;
   font-weight: 600;
   letter-spacing: 0.005em;
-  color: #78350F;
-  padding: 9px 12px;
+  text-align: left;
+  color: var(--tra-trap-ink);
+  padding: 9px 14px;
   margin-top: 8px;
   border-radius: 10px;
-  background: rgba(245, 158, 11, 0.10);
-  border: 1px solid rgba(217, 119, 6, 0.22);
-  border-left: 3.5px solid #D97706;
-}
-body.theme-night .tra-trap-line {
-  color: #FEF3C7;
-  background: #251D10;
-  border: 1px solid rgba(245, 158, 11, 0.24);
-  border-left: 3.5px solid #F59E0B;
+  background: var(--tra-trap-bg);
+  border: 1px solid color-mix(in srgb, var(--tra-trap-border) 26%, transparent);
+  border-left: 3.5px solid var(--tra-trap-border);
 }
 .tra-note-line {
   font-size: 0.94rem;
@@ -19813,10 +19830,159 @@ body.theme-night .tra-dock-btn.tra-btn-master-post.is-mastered {
   .tra-dock-btn.tra-btn-undo-square, .tra-dock-btn.tra-btn-master-post { width: 44px; padding: 0; }
 }
 
+/* v5.1 Row Soft-Delete Collapse, Floating ⋮ Menu, ✦+ Exam-Gap Sniper & 10px Golden ✦ Marker */
+.tra-ans-cell { text-align: left; }
+.tra-row.is-deleting {
+  opacity: 0 !important;
+  transform: translateX(18px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+/* Floating Glassmorphic ⋮ Row Popover Menu */
+#tra-row-menu {
+  position: fixed;
+  z-index: 10060;
+  min-width: 176px;
+  padding: 6px;
+  border-radius: 13px;
+  background: var(--tra-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--tra-border-strong);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.08);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  animation: traMenuPop 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#tra-row-menu.open { display: flex; }
+body.theme-night #tra-row-menu {
+  background: rgba(15, 23, 42, 0.94);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+}
+@keyframes traMenuPop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.tra-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 11px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--tra-ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.tra-menu-item:hover,
+.tra-menu-item:focus-visible {
+  background: var(--tra-surface-hdr);
+  outline: none;
+}
+.tra-menu-item svg { flex-shrink: 0; opacity: 0.85; }
+.tra-menu-sep {
+  height: 1px;
+  margin: 3px 6px;
+  background: var(--tra-border);
+}
+.tra-menu-item.is-danger { color: var(--tra-again-ink); }
+.tra-menu-item.is-danger:hover,
+.tra-menu-item.is-danger:focus-visible {
+  background: var(--tra-again-bg);
+  color: var(--tra-again-ink);
+}
+
+/* On-Demand Topic-Block AI Exam-Gap Sniper (✦+) Button */
+.tra-sniper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--tra-border-strong);
+  background: var(--tra-key-bg);
+  color: var(--tra-ink-soft);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.tra-sniper-btn:hover {
+  border-color: #D97706;
+  color: #B45309;
+  background: color-mix(in srgb, #F59E0B 10%, var(--tra-key-bg));
+}
+body.theme-night .tra-sniper-btn:hover {
+  border-color: #FBBF24;
+  color: #FCD34D;
+  background: rgba(245, 158, 11, 0.14);
+}
+.tra-sniper-btn:active { transform: scale(0.94); }
+.tra-sniper-btn.is-loading {
+  pointer-events: none;
+  border-color: #D97706;
+  color: #D97706;
+  background: var(--tra-surface-active);
+}
+body.theme-night .tra-sniper-btn.is-loading {
+  border-color: #FBBF24;
+  color: #FBBF24;
+}
+.tra-sniper-btn.is-done-empty {
+  border-color: var(--tra-ans-border);
+  background: var(--tra-ans-bg);
+  color: var(--tra-ans-ink);
+}
+.tra-sniper-ring {
+  width: 14px;
+  height: 14px;
+  animation: traSniperSpin 0.9s linear infinite;
+}
+@keyframes traSniperSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Quiet 10px Golden 4-Point Star (✦) + Warm Entrance Glow for Freshly Sniped Rows */
+.tra-ai-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-left: 5px;
+  color: #D97706;
+  opacity: 0.92;
+  line-height: 1;
+}
+body.theme-night .tra-ai-star { color: #FBBF24; }
+.tra-row.is-ai-fresh {
+  animation: traAiFreshGlow 1.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes traAiFreshGlow {
+  0% { background: color-mix(in srgb, #F59E0B 18%, var(--tra-surface-active)); }
+  100% { background: transparent; }
+}
+@media (hover: none) {
+  .tra-row-tools { opacity: 0.76; }
+}
+@media (max-width: 679px) {
+  .tra-sniper-btn { width: 34px; height: 34px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #titan-recall-overlay,
   .tra-row,
   .tra-silk-veil,
+  .tra-veil-dot,
   .tra-ans-revealed,
   .tra-dock-post,
   .tra-progress-fill,
@@ -19824,7 +19990,10 @@ body.theme-night .tra-dock-btn.tra-btn-master-post.is-mastered {
   .tra-icon-btn,
   .tra-back-btn,
   .tra-order-btn,
-  .tra-mode-btn {
+  .tra-mode-btn,
+  #tra-row-menu,
+  .tra-sniper-ring,
+  .tra-row.is-ai-fresh {
     transition: none !important;
     animation: none !important;
   }
@@ -24441,6 +24610,22 @@ function migrateLegacyProgressToUid(uid, legacyKey) {
           } catch (_) {}
         }
         try { localStorage.removeItem(recLeg); } catch (_) {}
+      }
+      // Migrate soft-deleted Active Recall rows (titan_recall_hidden_v1::) from legacyKey -> permKey
+      const hidPerm = 'titan_recall_hidden_v1::' + permKey;
+      const hidLeg = 'titan_recall_hidden_v1::' + legacyKey;
+      const legHidRaw = localStorage.getItem(hidLeg);
+      if (legHidRaw) {
+        try {
+          const lArr = JSON.parse(legHidRaw);
+          const pRaw = localStorage.getItem(hidPerm);
+          const pArr = pRaw ? JSON.parse(pRaw) : [];
+          const mergedHid = Array.from(new Set(
+            (Array.isArray(pArr) ? pArr : []).concat(Array.isArray(lArr) ? lArr : []).filter(Boolean).map(String)
+          ));
+          localStorage.setItem(hidPerm, JSON.stringify(mergedHid));
+        } catch (_) {}
+        try { localStorage.removeItem(hidLeg); } catch (_) {}
       }
     }
     if (window.TitanRecallArena && typeof window.TitanRecallArena.purgeOrphanedLegacyRecallKeys === 'function') {
@@ -30447,7 +30632,7 @@ async function loadPackRecallBlocksFromIDB(packKey) {
   }
 }
 
-async function savePackRecallBlocksToIDB(packKey, recallBlocks) {
+async function savePackRecallBlocksToIDB(packKey, recallBlocks, hiddenRowIdsOpt) {
   if (!packKey || !Array.isArray(recallBlocks)) return false;
   let db = null;
   try {
@@ -30456,7 +30641,22 @@ async function savePackRecallBlocksToIDB(packKey, recallBlocks) {
     return await new Promise((resolve) => {
       try {
         const tx = db.transaction(IDB_STORE_RECALL, 'readwrite');
-        tx.objectStore(IDB_STORE_RECALL).put({ packKey, recallBlocks, updatedAt: Date.now() });
+        const store = tx.objectStore(IDB_STORE_RECALL);
+        const rec = { packKey, recallBlocks, updatedAt: Date.now() };
+        if (Array.isArray(hiddenRowIdsOpt)) {
+          rec.hiddenRowIds = hiddenRowIdsOpt;
+          store.put(rec);
+        } else {
+          const getReq = store.get(packKey);
+          getReq.onsuccess = () => {
+            const prev = getReq.result;
+            if (prev && Array.isArray(prev.hiddenRowIds) && prev.hiddenRowIds.length > 0) {
+              rec.hiddenRowIds = prev.hiddenRowIds;
+            }
+            store.put(rec);
+          };
+          getReq.onerror = () => store.put(rec);
+        }
         tx.oncomplete = () => resolve(true);
         tx.onerror = () => resolve(false);
       } catch (_) { resolve(false); }
@@ -31548,8 +31748,22 @@ async function executeAppendAddonToPack(targetPackId, incomingPayload, addonBann
   if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
   if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
   try { if (typeof reconcileSrsWithVault === 'function' && typeof appState !== 'undefined') reconcileSrsWithVault(appState); } catch (_) {}
-  try { if (window.TitanRecallArena && typeof window.TitanRecallArena.purgeOrphanedLegacyRecallKeys === 'function') window.TitanRecallArena.purgeOrphanedLegacyRecallKeys(); } catch (_) {}
-  try { if (window.TitanRecallArena && typeof window.TitanRecallArena.updateBadges === 'function') window.TitanRecallArena.updateBadges(); } catch (_) {}
+  try {
+    if (window.TitanRecallArena) {
+      if (typeof window.TitanRecallArena.reconcileFromPayload === 'function') {
+        window.TitanRecallArena.reconcileFromPayload(newMeta.storageKey, nextPayload, newMeta.legacyStorageKey);
+      }
+      if (typeof window.TitanRecallArena.purgeOrphanedLegacyRecallKeys === 'function') {
+        window.TitanRecallArena.purgeOrphanedLegacyRecallKeys();
+      }
+      if (typeof window.TitanRecallArena.hydrateCrossVaultPacksAndPurge === 'function') {
+        window.TitanRecallArena.hydrateCrossVaultPacksAndPurge();
+      }
+      if (typeof window.TitanRecallArena.updateBadges === 'function') {
+        window.TitanRecallArena.updateBadges();
+      }
+    }
+  } catch (_) {}
   try { if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') window.ShastryaTodayHub.refresh(); } catch (_) {}
   try { if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.refresh === 'function') window.__shastryaMasteryJourney.refresh(); } catch (_) {}
   return stitched;
@@ -31647,8 +31861,22 @@ async function executeUpgradeReplacePack(targetPackId, incomingPayload) {
   if (typeof updateVaultHeroBanner === 'function') updateVaultHeroBanner();
   if (typeof scheduleAutoPackSync === 'function') scheduleAutoPackSync();
   try { if (typeof reconcileSrsWithVault === 'function' && typeof appState !== 'undefined') reconcileSrsWithVault(appState); } catch (_) {}
-  try { if (window.TitanRecallArena && typeof window.TitanRecallArena.purgeOrphanedLegacyRecallKeys === 'function') window.TitanRecallArena.purgeOrphanedLegacyRecallKeys(); } catch (_) {}
-  try { if (window.TitanRecallArena && typeof window.TitanRecallArena.updateBadges === 'function') window.TitanRecallArena.updateBadges(); } catch (_) {}
+  try {
+    if (window.TitanRecallArena) {
+      if (typeof window.TitanRecallArena.reconcileFromPayload === 'function') {
+        window.TitanRecallArena.reconcileFromPayload(newMeta.storageKey, nextPayload, newMeta.legacyStorageKey);
+      }
+      if (typeof window.TitanRecallArena.purgeOrphanedLegacyRecallKeys === 'function') {
+        window.TitanRecallArena.purgeOrphanedLegacyRecallKeys();
+      }
+      if (typeof window.TitanRecallArena.hydrateCrossVaultPacksAndPurge === 'function') {
+        window.TitanRecallArena.hydrateCrossVaultPacksAndPurge();
+      }
+      if (typeof window.TitanRecallArena.updateBadges === 'function') {
+        window.TitanRecallArena.updateBadges();
+      }
+    }
+  } catch (_) {}
   try { if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') window.ShastryaTodayHub.refresh(); } catch (_) {}
   try { if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.refresh === 'function') window.__shastryaMasteryJourney.refresh(); } catch (_) {}
   return { title: newMeta.title, qCount: nextPayload.questions.length, recallCount: (nextPayload.recallBlocks || []).length };
@@ -33270,7 +33498,7 @@ function collectAllLocalProgress() {
   try {
     for (let i = 0; i < window.localStorage.length; i++) {
       const k = window.localStorage.key(i);
-      if (k && (k.startsWith('brahmastra_titan_v10_') || k.startsWith('titan_fsrs_recall_v1::') || CS_EXTRA_JSON_KEYS.includes(k))) {
+      if (k && (k.startsWith('brahmastra_titan_v10_') || k.startsWith('titan_fsrs_recall_v1::') || k.startsWith('titan_recall_hidden_v1::') || CS_EXTRA_JSON_KEYS.includes(k))) {
         const val = window.localStorage.getItem(k);
         if (val) {
           try { map[k] = JSON.parse(val); } catch (e) {}
@@ -33496,6 +33724,10 @@ function mergeAllProgressMaps(localMap, remoteMap) {
         outR[rid] = winner;
       });
       merged[k] = outR;
+    } else if (k.startsWith('titan_recall_hidden_v1::')) {
+      const la = (localMap && Array.isArray(localMap[k])) ? localMap[k] : [];
+      const rb = (remoteMap && Array.isArray(remoteMap[k])) ? remoteMap[k] : [];
+      merged[k] = Array.from(new Set([...la, ...rb].filter(Boolean).map(String)));
     } else if (k === 'titan_recall_grad_passes') {
       merged[k] = (localMap && localMap[k]) || (remoteMap && remoteMap[k]) || '1';
     } else if (CS_EXTRA_STR_KEYS.includes(k)) {
@@ -33511,7 +33743,7 @@ function applyMergedProgressToLocal(mergedMap) {
   let count = 0;
   let journeyOrStreakSynced = false;
   Object.keys(mergedMap || {}).forEach(k => {
-    if (k.startsWith('brahmastra_titan_v10_') || k.startsWith('titan_fsrs_recall_v1::')) {
+    if (k.startsWith('brahmastra_titan_v10_') || k.startsWith('titan_fsrs_recall_v1::') || k.startsWith('titan_recall_hidden_v1::')) {
       safeSetStorage(k, JSON.stringify(mergedMap[k]));
       count++;
     } else if (k === 'titan_recall_grad_passes' && typeof mergedMap[k] === 'string') {
@@ -33549,6 +33781,7 @@ function applyMergedProgressToLocal(mergedMap) {
     } else if (journeyOrStreakSynced && window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.refresh === 'function') {
       window.__shastryaMasteryJourney.refresh();
     }
+    if (window.TitanRecallArena && typeof window.TitanRecallArena.purgeOrphanedLegacyRecallKeys === 'function') window.TitanRecallArena.purgeOrphanedLegacyRecallKeys();
     if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') { window.ShastryaTodayHub.refresh(); /* sync */ }
     if (window.TitanRecallArena && typeof window.TitanRecallArena.updateBadges === 'function') window.TitanRecallArena.updateBadges();
     if (window.ShastryaStreak && typeof window.ShastryaStreak.refresh === 'function') {
@@ -71228,6 +71461,23 @@ html, body {
       </div>
     </div>
   </footer>
+
+  <!-- Floating Glassmorphic Row Action Menu (⋮) -->
+  <div id="tra-row-menu" role="menu" aria-hidden="true">
+    <button type="button" class="tra-menu-item" data-tramenuact="edit" role="menuitem">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Edit</span>
+    </button>
+    <button type="button" class="tra-menu-item" data-tramenuact="reset" role="menuitem">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      <span>Reset Progress</span>
+    </button>
+    <div class="tra-menu-sep" role="separator"></div>
+    <button type="button" class="tra-menu-item is-danger" data-tramenuact="delete" role="menuitem">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+      <span>Delete Row</span>
+    </button>
+  </div>
 </div>
 
 <!-- Lightweight Inline Edit & Personal Trick Note Popover -->
@@ -71267,6 +71517,7 @@ html, body {
   'use strict';
 
   const FSRS_PREFIX = 'titan_fsrs_recall_v1::';
+  const HIDDEN_ROWS_PREFIX = 'titan_recall_hidden_v1::';
   const GRAD_PASSES_KEY = 'titan_recall_grad_passes';
   const DAY_MS = 86400000;
   const RELEARN_MS = 10 * 60 * 1000;
@@ -71560,6 +71811,238 @@ html, body {
 
   let _liveCrossVaultPacks = [];
   let _crossVaultHydrated = false;
+  const _packValidRowIdsCache = new Map(); // packKey -> Set<string>
+
+  /* -------------------------------------------------------------------
+     2B. PERSISTENT SOFT-DELETE (hiddenRowIds) & STRICT ROW-ID RECONCILER
+     ------------------------------------------------------------------- */
+  function loadHiddenRowIds(packKey, legacyKeyOpt) {
+    const pk = packKey || getActivePackKey();
+    const out = new Set();
+    const keysToRead = [pk];
+    if (legacyKeyOpt && legacyKeyOpt !== pk) keysToRead.push(legacyKeyOpt);
+    if (!legacyKeyOpt && window.__titanActivePackMeta && window.__titanActivePackMeta.storageKey === pk && window.__titanActivePackMeta.legacyStorageKey) {
+      const leg = window.__titanActivePackMeta.legacyStorageKey;
+      if (leg && leg !== pk) keysToRead.push(leg);
+    }
+    let migrated = false;
+    for (let i = 0; i < keysToRead.length; i++) {
+      try {
+        const raw = localStorage.getItem(HIDDEN_ROWS_PREFIX + keysToRead[i]);
+        if (!raw) continue;
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          arr.forEach(id => { if (id) out.add(String(id)); });
+          if (i > 0 && arr.length > 0) migrated = true;
+        }
+      } catch (_) {}
+    }
+    if (migrated && pk) {
+      try { localStorage.setItem(HIDDEN_ROWS_PREFIX + pk, JSON.stringify(Array.from(out))); } catch (_) {}
+    }
+    return out;
+  }
+
+  function saveHiddenRowIds(packKey, hiddenSet) {
+    const pk = packKey || getActivePackKey();
+    if (!pk) return;
+    const arr = Array.from(hiddenSet instanceof Set ? hiddenSet : (Array.isArray(hiddenSet) ? hiddenSet : []));
+    try { localStorage.setItem(HIDDEN_ROWS_PREFIX + pk, JSON.stringify(arr)); } catch (_) {}
+    try { if (typeof scheduleAutoCloudSync === 'function') scheduleAutoCloudSync(); } catch (_) {}
+  }
+
+  function _extractValidRowIdsFromBlocks(blocks) {
+    const s = new Set();
+    if (!Array.isArray(blocks)) return s;
+    for (let i = 0; i < blocks.length; i++) {
+      const rows = (blocks[i] && Array.isArray(blocks[i].rows)) ? blocks[i].rows : [];
+      for (let j = 0; j < rows.length; j++) {
+        if (rows[j] && rows[j].rowId) s.add(String(rows[j].rowId));
+      }
+    }
+    return s;
+  }
+
+  function _buildFallbackValidRowIdsSync(packKey, qIdsArr) {
+    const s = new Set();
+    if (!packKey) return s;
+    if (Array.isArray(qIdsArr) && qIdsArr.length > 0) {
+      for (let i = 0; i < qIdsArr.length; i++) {
+        if (qIdsArr[i] !== undefined && qIdsArr[i] !== null) {
+          s.add('auto_' + packKey + '_' + qIdsArr[i]);
+        }
+      }
+      return s;
+    }
+    if (packKey === getActivePackKey() && typeof QUIZ_DATA !== 'undefined' && Array.isArray(QUIZ_DATA)) {
+      for (let i = 0; i < QUIZ_DATA.length; i++) {
+        const q = QUIZ_DATA[i];
+        if (q && q.id !== undefined && q.id !== null) {
+          s.add('auto_' + packKey + '_' + q.id);
+        }
+      }
+    }
+    return s;
+  }
+
+  function _getCachedValidWhitelistSync(entry, effectiveKey) {
+    if (effectiveKey && _packValidRowIdsCache.has(effectiveKey)) {
+      return _packValidRowIdsCache.get(effectiveKey);
+    }
+    if (entry && entry.storageKey && _packValidRowIdsCache.has(entry.storageKey)) {
+      return _packValidRowIdsCache.get(entry.storageKey);
+    }
+    const activeSk = getActivePackKey();
+    const isAct = effectiveKey === activeSk || (entry && (entry.storageKey === activeSk || entry.legacyStorageKey === activeSk));
+    if (isAct) {
+      if (arenaState && arenaState.packKey === activeSk && Array.isArray(arenaState.blocks) && arenaState.blocks.length > 0) {
+        const s = _extractValidRowIdsFromBlocks(arenaState.blocks);
+        if (s.size > 0) { _packValidRowIdsCache.set(activeSk, s); return s; }
+      }
+      if (typeof currentPayload === 'object' && currentPayload && Array.isArray(currentPayload.recallBlocks) && currentPayload.recallBlocks.length > 0) {
+        const s = _extractValidRowIdsFromBlocks(currentPayload.recallBlocks);
+        if (s.size > 0) { _packValidRowIdsCache.set(activeSk, s); return s; }
+      }
+      const fb = _buildFallbackValidRowIdsSync(activeSk, null);
+      if (fb.size > 0) return fb;
+    }
+    if (entry && Array.isArray(entry.qIds) && entry.qIds.length > 0) {
+      return _buildFallbackValidRowIdsSync(effectiveKey || entry.storageKey, entry.qIds);
+    }
+    return null;
+  }
+
+  /**
+   * MODULE 1: Strict Row-ID Reconciler
+   * - Remaps legacy auto_<legacyKey>_<qid> -> auto_<packKey>_<qid> when valid
+   * - Permanently prunes any FSRS key not in validRowIdsSet OR present in hiddenRowIdsSet
+   * - Persists cleaned fsrsMap back to localStorage immediately
+   */
+  function reconcilePackFsrsKeys(packKey, validRowIdsSet, hiddenRowIdsSet, legacyKeyOpt) {
+    if (!packKey) return { pruned: 0, remapped: 0, changed: false };
+    if (legacyKeyOpt && legacyKeyOpt !== packKey) {
+      _mergeRecallRecordMaps(packKey, legacyKeyOpt);
+    }
+    const hidden = (hiddenRowIdsSet instanceof Set) ? hiddenRowIdsSet : loadHiddenRowIds(packKey, legacyKeyOpt);
+    const hasWhitelist = (validRowIdsSet instanceof Set && validRowIdsSet.size > 0);
+    if (hasWhitelist) {
+      _packValidRowIdsCache.set(packKey, new Set(validRowIdsSet));
+    }
+
+    const storageName = FSRS_PREFIX + packKey;
+    let raw = null;
+    try { raw = localStorage.getItem(storageName); } catch (_) { return { pruned: 0, remapped: 0, changed: false }; }
+    if (!raw) return { pruned: 0, remapped: 0, changed: false };
+
+    let map = null;
+    try { map = JSON.parse(raw); } catch (_) { return { pruned: 0, remapped: 0, changed: false }; }
+    if (!map || typeof map !== 'object') return { pruned: 0, remapped: 0, changed: false };
+
+    let changed = false;
+    let remapped = 0;
+    let pruned = 0;
+
+    // Pass 1: Legacy auto_<legacyKey>_<qid> -> auto_<packKey>_<qid> remap
+    if (hasWhitelist) {
+      const keysSnap = Object.keys(map);
+      for (let i = 0; i < keysSnap.length; i++) {
+        const k = keysSnap[i];
+        if (validRowIdsSet.has(k) || !k.startsWith('auto_')) continue;
+        const lastUs = k.lastIndexOf('_');
+        if (lastUs <= 4 || lastUs >= k.length - 1) continue;
+        const qidPart = k.slice(lastUs + 1);
+        const candidate = 'auto_' + packKey + '_' + qidPart;
+        if (candidate !== k && validRowIdsSet.has(candidate) && !hidden.has(candidate)) {
+          const oldRec = map[k];
+          const curRec = map[candidate];
+          const oldTs = oldRec ? Math.max(Number(oldRec.lastReviewMs || 0), Number(oldRec.updatedAt || 0)) : 0;
+          const curTs = curRec ? Math.max(Number(curRec.lastReviewMs || 0), Number(curRec.updatedAt || 0)) : -1;
+          if (!curRec || oldTs > curTs) {
+            map[candidate] = oldRec;
+          }
+          delete map[k];
+          remapped++;
+          changed = true;
+        }
+      }
+    }
+
+    // Pass 2: Strict Prune of orphans and soft-deleted rows
+    const postKeys = Object.keys(map);
+    for (let i = 0; i < postKeys.length; i++) {
+      const k = postKeys[i];
+      if (hidden.has(k) || (hasWhitelist && !validRowIdsSet.has(k))) {
+        delete map[k];
+        pruned++;
+        changed = true;
+      }
+    }
+
+    if (changed) {
+      try { localStorage.setItem(storageName, JSON.stringify(map)); } catch (_) {}
+      if (arenaState && arenaState.packKey === packKey && arenaState.fsrsMap) {
+        arenaState.fsrsMap = Object.assign({}, map);
+      }
+    }
+    return { pruned, remapped, changed };
+  }
+
+  function reconcileFromPayload(packKey, payload, legacyKeyOpt) {
+    if (!packKey || !payload) return { pruned: 0, remapped: 0, changed: false };
+    let validSet = null;
+    if (Array.isArray(payload.recallBlocks) && payload.recallBlocks.length > 0) {
+      validSet = _extractValidRowIdsFromBlocks(payload.recallBlocks);
+    } else if (Array.isArray(payload.questions) && payload.questions.length > 0) {
+      validSet = _buildFallbackValidRowIdsSync(packKey, payload.questions.map(q => q && q.id));
+    }
+    const hidden = loadHiddenRowIds(packKey, legacyKeyOpt);
+    return reconcilePackFsrsKeys(packKey, validSet, hidden, legacyKeyOpt);
+  }
+
+  async function _loadPackRecallRecordFromVaultIDB(vaultId, candidateKeys) {
+    if (!Array.isArray(candidateKeys) || candidateKeys.length === 0) return null;
+    const keys = Array.from(new Set(candidateKeys.filter(Boolean)));
+    if (keys.length === 0) return null;
+    const curV = (typeof currentVaultId !== 'undefined' && currentVaultId) ? String(currentVaultId) : 'default';
+    if ((!vaultId || vaultId === curV) && typeof loadPackRecallBlocksFromIDB === 'function') {
+      for (let i = 0; i < keys.length; i++) {
+        try {
+          const rec = await loadPackRecallBlocksFromIDB(keys[i]);
+          if (rec && Array.isArray(rec.recallBlocks) && rec.recallBlocks.length > 0) return rec;
+        } catch (_) {}
+      }
+      return null;
+    }
+    if (typeof indexedDB === 'undefined' || typeof getVaultDbName !== 'function') return null;
+    const dbName = getVaultDbName(vaultId);
+    let db = null;
+    try {
+      db = await new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(dbName);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (_) { resolve(null); }
+      });
+      if (!db || !db.objectStoreNames.contains('pack_recall_blocks')) return null;
+      for (let i = 0; i < keys.length; i++) {
+        const rec = await new Promise((resolve) => {
+          try {
+            const tx = db.transaction('pack_recall_blocks', 'readonly');
+            const r = tx.objectStore('pack_recall_blocks').get(keys[i]);
+            r.onsuccess = () => resolve(r.result || null);
+            r.onerror = () => resolve(null);
+          } catch (_) { resolve(null); }
+        });
+        if (rec && Array.isArray(rec.recallBlocks) && rec.recallBlocks.length > 0) return rec;
+      }
+      return null;
+    } catch (_) {
+      return null;
+    } finally {
+      if (db) { try { db.close(); } catch (_) {} }
+    }
+  }
 
   function _mergeRecallRecordMaps(uidKey, legacyKey) {
     if (!uidKey || !legacyKey || uidKey === legacyKey) return false;
@@ -71621,7 +72104,8 @@ html, body {
         vaultName: vName || curVaultName,
         packName: entry.title || (entry.payload && entry.payload.chapterTitle) || 'Saved Pack',
         storageKey: sk,
-        legacyStorageKey: leg
+        legacyStorageKey: leg,
+        qIds: Array.isArray(entry.qIds) ? entry.qIds : (entry.payload && Array.isArray(entry.payload.questions) ? entry.payload.questions.map(q => q && q.id) : null)
       });
     };
 
@@ -71639,7 +72123,8 @@ html, body {
         id: cp.packId,
         title: cp.packName,
         storageKey: cp.storageKey,
-        legacyStorageKey: cp.legacyStorageKey
+        legacyStorageKey: cp.legacyStorageKey,
+        qIds: cp.qIds
       }, cp.vaultId, cp.vaultName);
     }
 
@@ -71653,7 +72138,8 @@ html, body {
         vaultName: curVaultName,
         packName: (meta && meta.title) || getActivePackTitle() || 'Current Pack',
         storageKey: activeSk,
-        legacyStorageKey: (meta && meta.legacyStorageKey) ? String(meta.legacyStorageKey) : ''
+        legacyStorageKey: (meta && meta.legacyStorageKey) ? String(meta.legacyStorageKey) : '',
+        qIds: (meta && Array.isArray(meta.qIds)) ? meta.qIds : null
       });
     }
     return out;
@@ -71667,6 +72153,13 @@ html, body {
         const e = liveEntries[i];
         if (e.storageKey && e.legacyStorageKey && e.storageKey !== e.legacyStorageKey) {
           if (_mergeRecallRecordMaps(e.storageKey, e.legacyStorageKey)) purgedCount++;
+        }
+        const pk = e.storageKey || e.legacyStorageKey;
+        if (pk) {
+          const cachedWhitelist = _getCachedValidWhitelistSync(e, pk);
+          const hidden = loadHiddenRowIds(pk, e.legacyStorageKey);
+          const res = reconcilePackFsrsKeys(pk, cachedWhitelist, hidden, e.legacyStorageKey);
+          purgedCount += res.pruned;
         }
       }
     } catch (_) {}
@@ -71682,39 +72175,91 @@ html, body {
           const pr = profiles[pi];
           if (!pr || !pr.id) continue;
           const packs = await readPacksFromAnyVaultIDB(pr.id);
-          (packs || []).forEach(entry => {
+          const packList = packs || [];
+          for (let ei = 0; ei < packList.length; ei++) {
+            const entry = packList[ei];
             const sk = resolveEntryStorageKey(entry);
             const leg = entry.legacyStorageKey ? String(entry.legacyStorageKey) : '';
             if (sk && leg && sk !== leg) _mergeRecallRecordMaps(sk, leg);
-            if (sk || leg) {
-              collected.push({
-                packId: entry.id || '',
-                vaultId: pr.id,
-                vaultName: pr.name || 'Vault',
-                packName: entry.title || (entry.payload && entry.payload.chapterTitle) || 'Saved Pack',
-                storageKey: sk,
-                legacyStorageKey: leg
+            const primaryKey = sk || leg;
+            if (!primaryKey) continue;
+
+            // Resolve strict validRowIdsSet from pack_recall_blocks IDB or fallback qIds
+            let validSet = null;
+            const rec = await _loadPackRecallRecordFromVaultIDB(pr.id, [sk, leg, entry.id]);
+            const hiddenSet = loadHiddenRowIds(primaryKey, leg);
+            if (rec && Array.isArray(rec.hiddenRowIds) && rec.hiddenRowIds.length > 0) {
+              let synced = false;
+              rec.hiddenRowIds.forEach(hid => {
+                if (hid && !hiddenSet.has(String(hid))) {
+                  hiddenSet.add(String(hid));
+                  synced = true;
+                }
               });
+              if (synced) saveHiddenRowIds(primaryKey, hiddenSet);
             }
-          });
+            if (rec && Array.isArray(rec.recallBlocks) && rec.recallBlocks.length > 0) {
+              validSet = _extractValidRowIdsFromBlocks(rec.recallBlocks);
+            } else if (primaryKey === getActivePackKey() && typeof currentPayload === 'object' && currentPayload && Array.isArray(currentPayload.recallBlocks) && currentPayload.recallBlocks.length > 0) {
+              validSet = _extractValidRowIdsFromBlocks(currentPayload.recallBlocks);
+            } else {
+              const qIds = Array.isArray(entry.qIds) ? entry.qIds : (entry.payload && Array.isArray(entry.payload.questions) ? entry.payload.questions.map(q => q && q.id) : null);
+              validSet = _buildFallbackValidRowIdsSync(primaryKey, qIds);
+            }
+            if (validSet && validSet.size > 0) {
+              _packValidRowIdsCache.set(primaryKey, validSet);
+              reconcilePackFsrsKeys(primaryKey, validSet, hiddenSet, leg);
+            } else if (hiddenSet.size > 0) {
+              reconcilePackFsrsKeys(primaryKey, null, hiddenSet, leg);
+            }
+
+            collected.push({
+              packId: entry.id || '',
+              vaultId: pr.id,
+              vaultName: pr.name || 'Vault',
+              packName: entry.title || (entry.payload && entry.payload.chapterTitle) || 'Saved Pack',
+              storageKey: sk,
+              legacyStorageKey: leg,
+              qIds: Array.isArray(entry.qIds) ? entry.qIds : null
+            });
+          }
         }
         _liveCrossVaultPacks = collected;
         _crossVaultHydrated = true;
+      }
+    } catch (_) {}
+    // Also reconcile the active pack directly in case it is not yet in IDB library
+    try {
+      const actKey = getActivePackKey();
+      if (actKey) {
+        const blocks = await loadActivePackBlocks(actKey);
+        const validSet = _extractValidRowIdsFromBlocks(blocks);
+        const meta = (typeof window !== 'undefined' && window.__titanActivePackMeta) || null;
+        const hiddenSet = loadHiddenRowIds(actKey, meta && meta.legacyStorageKey);
+        if (validSet.size > 0) {
+          _packValidRowIdsCache.set(actKey, validSet);
+          reconcilePackFsrsKeys(actKey, validSet, hiddenSet, meta && meta.legacyStorageKey);
+        }
       }
     } catch (_) {}
     purgeOrphanedLegacyRecallKeys();
     updateRecallBadges();
   }
 
-  function _countDueInRecallMapRaw(raw, today, now) {
+  function _countDueInRecallMapRaw(raw, today, now, validSet, hiddenSet) {
     if (!raw) return 0;
     try {
       const m = JSON.parse(raw);
       if (!m || typeof m !== 'object') return 0;
+      const hasWhitelist = (validSet instanceof Set && validSet.size > 0);
+      const hasHidden = (hiddenSet instanceof Set && hiddenSet.size > 0);
       let cnt = 0;
       const keys = Object.keys(m);
       for (let j = 0; j < keys.length; j++) {
-        if (isRowDueNow(m[keys[j]], today, now, true)) cnt++;
+        const rk = keys[j];
+        if (hasHidden && hiddenSet.has(rk)) continue;
+        if (hasWhitelist && !validSet.has(rk)) continue;
+        if (isRowDueNow(m[rk], today, now, true)) cnt++;
       }
       return cnt;
     } catch (_) {
@@ -71748,7 +72293,9 @@ html, body {
         const primaryRaw = e.storageKey ? localStorage.getItem(FSRS_PREFIX + e.storageKey) : null;
         const legacyRaw = (!primaryRaw && e.legacyStorageKey) ? localStorage.getItem(FSRS_PREFIX + e.legacyStorageKey) : null;
         const effectiveKey = primaryRaw ? e.storageKey : (legacyRaw ? e.legacyStorageKey : primarySk);
-        const cnt = _countDueInRecallMapRaw(primaryRaw || legacyRaw, today, now);
+        const validSet = _getCachedValidWhitelistSync(e, effectiveKey);
+        const hiddenSet = loadHiddenRowIds(effectiveKey, e.legacyStorageKey);
+        const cnt = _countDueInRecallMapRaw(primaryRaw || legacyRaw, today, now, validSet, hiddenSet);
         const isActive = (e.storageKey === activePackKey) || (e.legacyStorageKey && e.legacyStorageKey === activePackKey);
 
         if (cnt > 0) {
@@ -71789,8 +72336,19 @@ html, body {
       if (typeof updateSrsUiBadges === 'function') updateSrsUiBadges();
     } catch (_) {}
     try {
-      if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.renderReviewDock === 'function') {
-        window.ShastryaTodayHub.renderReviewDock();
+      if (window.ShastryaTodayHub) {
+        if (typeof window.ShastryaTodayHub.renderReviewDock === 'function') {
+          window.ShastryaTodayHub.renderReviewDock();
+        }
+        const revBd = document.getElementById('smj-review-choice-backdrop');
+        if (revBd && revBd.classList.contains('open') && typeof window.ShastryaTodayHub.renderReviewChoiceModal === 'function') {
+          window.ShastryaTodayHub.renderReviewChoiceModal();
+        }
+      }
+    } catch (_) {}
+    try {
+      if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.refresh === 'function') {
+        window.__shastryaMasteryJourney.refresh();
       }
     } catch (_) {}
   }
@@ -71940,6 +72498,12 @@ html, body {
           tried.add(tryK);
           const stored = await loadPackRecallBlocksFromIDB(tryK);
           if (stored && Array.isArray(stored.recallBlocks) && stored.recallBlocks.length > 0) {
+            if (Array.isArray(stored.hiddenRowIds) && stored.hiddenRowIds.length > 0) {
+              const curHid = loadHiddenRowIds(packKey);
+              let changed = false;
+              stored.hiddenRowIds.forEach(h => { if (h && !curHid.has(String(h))) { curHid.add(String(h)); changed = true; } });
+              if (changed) saveHiddenRowIds(packKey, curHid);
+            }
             return stored.recallBlocks;
           }
         }
@@ -71971,7 +72535,12 @@ html, body {
     sessionTotalDue: 0,
     sessionDone: 0,
     undoStack: [],
-    editingRowId: null
+    editingRowId: null,
+    hiddenRowIds: new Set(),
+    menuRowId: null,
+    sniperInFlight: new Set(),
+    sniperEmptyFlash: new Set(),
+    freshAiRowIds: new Set()
   };
 
   function safeRenderMath(txt) {
@@ -71998,7 +72567,10 @@ html, body {
     const pendingRelearn = [];
 
     const allRowIds = [];
-    arenaState.blocks.forEach(b => (b.rows || []).forEach(r => allRowIds.push(r.rowId)));
+    const hidden = arenaState.hiddenRowIds || new Set();
+    arenaState.blocks.forEach(b => (b.rows || []).forEach(r => {
+      if (r && r.rowId && !hidden.has(r.rowId)) allRowIds.push(r.rowId);
+    }));
 
     for (let i = 0; i < allRowIds.length; i++) {
       const rid = allRowIds[i];
@@ -72103,8 +72675,12 @@ html, body {
     }
   }
 
-  const MEDAL_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.2 7 22l5-2.6L17 22l-1.5-7.8"/></svg>';
-  const EDIT_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+  const MEDAL_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.2 7 22l5-2.6L17 22l-1.5-7.8"/></svg>';
+  const DOTS_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+  const SPARKLE_PLUS_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 11.7 8.3 16.5 10 11.7 11.7 10 16.5 8.3 11.7 3.5 10 8.3 8.3 10 3.5Z" fill="currentColor" stroke="none"/><path d="M18.5 14v6"/><path d="M15.5 17h6"/></svg>';
+  const SNIPER_RING_SVG = '<svg class="tra-sniper-ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity="0.22"/><path d="M12 3a9 9 0 0 1 9 9"/></svg>';
+  const SNIPER_CHECK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  const AI_STAR_10PX_SVG = '<span class="tra-ai-star" title="Exam-Gap Sniper addition" aria-label="Exam-Gap Sniper addition"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/></svg></span>';
 
   function renderAtlasStream(scrollToActive = false) {
     const stream = document.getElementById('tra-stream');
@@ -72190,9 +72766,10 @@ html, body {
     // Always keep real Family Blocks intact (even in Exam Shuffle) so jumps smoothly traverse real Atlas context!
     const blocksToRender = arenaState.blocks;
 
+    const hiddenSet = arenaState.hiddenRowIds || new Set();
     for (let bi = 0; bi < blocksToRender.length; bi++) {
       const blk = blocksToRender[bi];
-      const rows = blk.rows || [];
+      const rows = (blk.rows || []).filter(r => r && r.rowId && !hiddenSet.has(r.rowId));
       const hasDueInBlock = rows.some(r => {
         const rec = arenaState.fsrsMap[r.rowId];
         return isRowDueNow(rec, today, now, true) || r.rowId === arenaState.activeRowId;
@@ -72215,12 +72792,18 @@ html, body {
       const diagBtn = blk.svgDiagram
         ? `<button type="button" class="tra-diagram-btn" data-tradiag="${blk.blockId}">📊 Diagram ▾</button>`
         : '';
+      const isSniping = arenaState.sniperInFlight.has(blk.blockId);
+      const isEmptyFlash = arenaState.sniperEmptyFlash.has(blk.blockId);
+      const sniperIcon = isSniping ? SNIPER_RING_SVG : (isEmptyFlash ? SNIPER_CHECK_SVG : SPARKLE_PLUS_SVG);
+      const sniperCls = 'tra-sniper-btn' + (isSniping ? ' is-loading' : '') + (isEmptyFlash ? ' is-done-empty' : '');
+      const sniperBtn = `<button type="button" class="${sniperCls}" data-trasniper="${blk.blockId}" title="Scan for missing 2025–2026 exam-critical facts" aria-label="Scan for missing 2025–2026 exam-critical facts"${isSniping ? ' disabled' : ''}>${sniperIcon}</button>`;
 
       html += `<section class="tra-block" data-blockid="${blk.blockId}">`;
       html += `<div class="tra-block-hdr">
         <div class="tra-block-title">${safeRenderMath(blk.title)}</div>
         <div class="tra-block-right">
           ${diagBtn}
+          ${sniperBtn}
           <span class="tra-block-stat">${blockMasteredCnt}/${rows.length} ✓</span>
         </div>
       </div>`;
@@ -72241,6 +72824,7 @@ html, body {
         const promptTxt = (rec && rec.customPrompt) || r.prompt;
         const ansTxt = (rec && rec.customAnswer) || r.answer;
         const noteTxt = (rec && rec.customNote) || '';
+        const aiStarHtml = r.isAiAddon ? AI_STAR_10PX_SVG : '';
 
         let ansHtml = '';
         if (isMastered) {
@@ -72248,11 +72832,10 @@ html, body {
         } else if (isRevealed) {
           ansHtml = `<div class="tra-ans-cell tra-ans-revealed">${safeRenderMath(ansTxt)}</div>`;
         } else {
-          // ZERO-LEAK SILK VEIL rendered directly in initial DOM before paint!
+          // ZERO-TEXT SILK VEIL rendered directly in initial DOM before paint!
           ansHtml = `<div class="tra-ans-cell">
-            <div class="tra-silk-veil" data-trareveal="${r.rowId}" role="button" tabindex="0">
-              <span>${isActive ? 'Tap or press Space to reveal' : 'Veiled · Tap to focus'}</span>
-              <span style="opacity:0.65;">•••</span>
+            <div class="tra-silk-veil" data-trareveal="${r.rowId}" role="button" tabindex="0" aria-label="Reveal answer">
+              <span class="tra-veil-dot" aria-hidden="true"></span>
             </div>
           </div>`;
         }
@@ -72278,17 +72861,17 @@ html, body {
         }
 
         html += `
-          <div class="tra-row${isActive ? ' is-active' : ''}${isMastered ? ' is-mastered' : ''}" data-rowid="${r.rowId}">
+          <div class="tra-row${isActive ? ' is-active' : ''}${isMastered ? ' is-mastered' : ''}${arenaState.freshAiRowIds && arenaState.freshAiRowIds.has(r.rowId) ? ' is-ai-fresh' : ''}" data-rowid="${r.rowId}">
             <div class="tra-row-left">
-              <div class="tra-prompt">${safeRenderMath(promptTxt)}</div>
+              <div class="tra-prompt">${safeRenderMath(promptTxt)}${aiStarHtml}</div>
               ${metaTags.length ? `<div class="tra-row-meta-tags">${metaTags.join('')}</div>` : ''}
             </div>
             <div class="tra-row-right">
               <div class="tra-ans-wrap">
                 ${ansHtml}
                 <div class="tra-row-tools">
-                  <button type="button" class="tra-icon-btn${isMastered ? ' is-mastered' : ''}" data-tramaster="${r.rowId}" title="${isMastered ? 'Un-master row' : 'Master permanently (M)'}">${MEDAL_SVG}</button>
-                  <button type="button" class="tra-icon-btn" data-traedit="${r.rowId}" title="Edit prompt, answer or personal trick">${EDIT_SVG}</button>
+                  <button type="button" class="tra-icon-btn${isMastered ? ' is-mastered' : ''}" data-tramaster="${r.rowId}" title="${isMastered ? 'Un-master row' : 'Master permanently (M)'}" aria-label="${isMastered ? 'Un-master row' : 'Master permanently'}">${MEDAL_SVG}</button>
+                  <button type="button" class="tra-icon-btn" data-tramenu="${r.rowId}" title="Row options" aria-label="Row options" aria-haspopup="menu" aria-expanded="false">${DOTS_SVG}</button>
                 </div>
               </div>
               ${extraLines.join('')}
@@ -72439,12 +73022,52 @@ html, body {
   function undoLastAction() {
     if (arenaState.undoStack.length === 0) return;
     const item = arenaState.undoStack.pop();
+    if (item.type === 'delete') {
+      const pk = arenaState.packKey;
+      if (item.packKey && item.packKey !== pk) return;
+      if (arenaState.hiddenRowIds instanceof Set) {
+        arenaState.hiddenRowIds.delete(String(item.rowId));
+        saveHiddenRowIds(pk, arenaState.hiddenRowIds);
+      }
+      // Rebuild rowIndex in exact original block order (prevents restored row jumping to end)
+      arenaState.rowIndex = new Map();
+      (arenaState.blocks || []).forEach(b => {
+        (b.rows || []).forEach(r => {
+          if (r && r.rowId && !(arenaState.hiddenRowIds && arenaState.hiddenRowIds.has(String(r.rowId)))) {
+            arenaState.rowIndex.set(r.rowId, { block: b, row: r });
+          }
+        });
+      });
+      if (!arenaState.rowIndex.has(item.rowId) && item.entry && item.entry.row) {
+        arenaState.rowIndex.set(item.rowId, item.entry);
+      }
+      if (item.prev) arenaState.fsrsMap[item.rowId] = item.prev;
+      arenaState.sessionDone = item.prevSessionDone;
+      saveRecallMap(pk, arenaState.fsrsMap);
+      if (typeof loadPackRecallBlocksFromIDB === 'function' && typeof savePackRecallBlocksToIDB === 'function') {
+        const hidSnap = Array.from(arenaState.hiddenRowIds || []);
+        (async () => {
+          try {
+            const existing = await loadPackRecallBlocksFromIDB(pk);
+            if (existing && Array.isArray(existing.recallBlocks) && existing.recallBlocks.length > 0) {
+              await savePackRecallBlocksToIDB(pk, existing.recallBlocks, hidSnap);
+            }
+          } catch (_) {}
+        })();
+      }
+      pickNextActiveRow(item.rowId);
+      renderAtlasStream(true);
+      updateRecallBadges();
+      if (typeof showToast === 'function') showToast('↩️ Deleted row restored!');
+      return;
+    }
     if (item.prev) arenaState.fsrsMap[item.rowId] = item.prev;
     else delete arenaState.fsrsMap[item.rowId];
     arenaState.sessionDone = item.prevSessionDone;
     saveRecallMap(arenaState.packKey, arenaState.fsrsMap);
     pickNextActiveRow(item.rowId);
     renderAtlasStream(true);
+    updateRecallBadges();
     if (typeof showToast === 'function') showToast('↩️ Undone!');
   }
 
@@ -72566,6 +73189,468 @@ html, body {
     renderAtlasStream(false);
   }
 
+  /* -------------------------------------------------------------------
+     6B. VERTICAL THREE-DOT (⋮) ROW MENU: EDIT + RESET + SOFT-DELETE
+     ------------------------------------------------------------------- */
+  function closeRowMenu() {
+    const menu = document.getElementById('tra-row-menu');
+    if (menu) {
+      menu.classList.remove('open');
+      menu.setAttribute('aria-hidden', 'true');
+    }
+    if (arenaState.menuRowId) {
+      const prevBtn = document.querySelector(`.tra-icon-btn[data-tramenu="${((window.CSS && CSS.escape) ? CSS.escape(arenaState.menuRowId) : String(arenaState.menuRowId).replace(/"/g, '\\"'))}"]`);
+      if (prevBtn) prevBtn.setAttribute('aria-expanded', 'false');
+    }
+    arenaState.menuRowId = null;
+  }
+
+  function openRowMenu(rowId, anchorBtn) {
+    if (!rowId || !anchorBtn) return;
+    if (arenaState.menuRowId === rowId) {
+      closeRowMenu();
+      return;
+    }
+    closeRowMenu();
+    const menu = document.getElementById('tra-row-menu');
+    if (!menu) return;
+    arenaState.menuRowId = rowId;
+    anchorBtn.setAttribute('aria-expanded', 'true');
+
+    menu.style.visibility = 'hidden';
+    menu.classList.add('open');
+    menu.setAttribute('aria-hidden', 'false');
+
+    const rect = anchorBtn.getBoundingClientRect();
+    const mW = menu.offsetWidth || 178;
+    const mH = menu.offsetHeight || 136;
+    const vw = window.innerWidth || 390;
+    const vh = window.innerHeight || 800;
+
+    let left = rect.right - mW;
+    if (left < 10) left = 10;
+    if (left + mW > vw - 10) left = Math.max(10, vw - mW - 10);
+
+    let top = rect.bottom + 6;
+    if (top + mH > vh - 12) {
+      top = Math.max(10, rect.top - mH - 6);
+    }
+
+    menu.style.left = Math.round(left) + 'px';
+    menu.style.top = Math.round(top) + 'px';
+    menu.style.visibility = 'visible';
+  }
+
+  function resetRowProgress(rowId) {
+    if (!rowId) return;
+    closeRowMenu();
+    pushUndo(rowId);
+    if (arenaState.fsrsMap && arenaState.fsrsMap[rowId]) {
+      delete arenaState.fsrsMap[rowId];
+    }
+    saveRecallMap(arenaState.packKey, arenaState.fsrsMap);
+    if (rowId === arenaState.activeRowId) pickNextActiveRow(null);
+    renderAtlasStream(false);
+    updateRecallBadges();
+    if (typeof showToast === 'function') showToast('🔄 Row progress reset.');
+  }
+
+  function softDeleteRow(rowId) {
+    if (!rowId) return;
+    closeRowMenu();
+    const pk = arenaState.packKey;
+    const meta = (typeof window !== 'undefined' && window.__titanActivePackMeta) || null;
+    const leg = (meta && meta.storageKey === pk) ? meta.legacyStorageKey : '';
+
+    // Capture reversible undo snapshot BEFORE mutating state
+    const prevRec = (arenaState.fsrsMap && arenaState.fsrsMap[rowId])
+      ? JSON.parse(JSON.stringify(arenaState.fsrsMap[rowId]))
+      : null;
+    const prevEntry = arenaState.rowIndex.get(rowId) || null;
+    arenaState.undoStack.push({
+      type: 'delete',
+      packKey: pk,
+      rowId,
+      entry: prevEntry,
+      prev: prevRec,
+      prevSessionDone: arenaState.sessionDone
+    });
+    if (arenaState.undoStack.length > 20) arenaState.undoStack.shift();
+
+    // 1. Persist to hiddenRowIds (localStorage + Cloud Sync)
+    if (!(arenaState.hiddenRowIds instanceof Set)) arenaState.hiddenRowIds = loadHiddenRowIds(pk, leg);
+    arenaState.hiddenRowIds.add(String(rowId));
+    saveHiddenRowIds(pk, arenaState.hiddenRowIds);
+
+    // 2. Remove from fsrsMap & run strict reconciler immediately
+    if (arenaState.fsrsMap && arenaState.fsrsMap[rowId]) {
+      delete arenaState.fsrsMap[rowId];
+    }
+    const validSet = _extractValidRowIdsFromBlocks(arenaState.blocks);
+    reconcilePackFsrsKeys(pk, validSet, arenaState.hiddenRowIds, leg);
+    saveRecallMap(pk, arenaState.fsrsMap);
+
+    // 2B. Guarded IDB write: ONLY persist hiddenRowIds into IDB if pack ALREADY has curated recallBlocks
+    // (Prevents freezing dynamic Day-1 fallback blocks into IDB!)
+    if (typeof loadPackRecallBlocksFromIDB === 'function' && typeof savePackRecallBlocksToIDB === 'function') {
+      const hidSnap = Array.from(arenaState.hiddenRowIds);
+      (async () => {
+        try {
+          const existing = await loadPackRecallBlocksFromIDB(pk);
+          if (existing && Array.isArray(existing.recallBlocks) && existing.recallBlocks.length > 0) {
+            await savePackRecallBlocksToIDB(pk, existing.recallBlocks, hidSnap);
+          }
+        } catch (_) {}
+      })();
+    }
+
+    // 3. Smoothly animate out of DOM, then update rowIndex, block ratio & counters
+    const finishDelete = () => {
+      if (arenaState.packKey !== pk || !(arenaState.hiddenRowIds && arenaState.hiddenRowIds.has(String(rowId)))) return;
+      arenaState.rowIndex.delete(rowId);
+      if (rowId === arenaState.activeRowId) pickNextActiveRow(null);
+      renderAtlasStream(false);
+      updateRecallBadges();
+      if (typeof showToast === 'function') showToast('🗑️ Row removed · Tap Undo (Z) to restore');
+    };
+
+    const rowEl = document.querySelector(`.tra-row[data-rowid="${((window.CSS && CSS.escape) ? CSS.escape(rowId) : String(rowId).replace(/"/g, '\\"'))}"]`);
+    if (rowEl) {
+      rowEl.classList.add('is-deleting');
+      setTimeout(finishDelete, 210);
+    } else {
+      finishDelete();
+    }
+  }
+
+  /* -------------------------------------------------------------------
+     6C. ON-DEMAND TOPIC-BLOCK "AI EXAM-GAP SNIPER" (✦+)
+     4-Layer Anti-Garbage Shield + Live google_search Grounding
+     ------------------------------------------------------------------- */
+  function _getSniperApiKeys() {
+    const keys = [];
+    try {
+      if (typeof getVoiceConfig === 'function') {
+        const cfg = getVoiceConfig();
+        if (cfg && cfg.apiKey) keys.push(cfg.apiKey);
+        if (cfg && Array.isArray(cfg.backupApiKeys)) {
+          cfg.backupApiKeys.forEach(k => { if (k && !keys.includes(k)) keys.push(k); });
+        }
+      }
+    } catch (_) {}
+    if (keys.length === 0) {
+      try {
+        const inp = document.getElementById('voice-api-key');
+        if (inp && inp.value && inp.value.trim()) keys.push(inp.value.trim());
+      } catch (_) {}
+    }
+    return keys
+      .map(k => (typeof sanitizeTitanApiKey === 'function') ? sanitizeTitanApiKey(k) : String(k || '').replace(/[^\x21-\x7E]/g, ''))
+      .filter(k => k.length >= 16);
+  }
+
+  function _normalizeSniperText(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097F]+/g, ' ').trim();
+  }
+
+  const _SNIPER_STOP = new Set(['the', 'and', 'for', 'with', 'from', 'what', 'which', 'that', 'this', 'are', 'was', 'were', 'has', 'have', 'into', 'over', 'under', 'about', 'used', 'when', 'where']);
+  function _sniperTokens(normStr) {
+    return new Set(
+      normStr.split(' ').filter(w => w && (/\d/.test(w) || (w.length >= 3 && !_SNIPER_STOP.has(w))))
+    );
+  }
+  function _isSemanticOverlap(candPrompt, candAnswer, existingRows) {
+    const cp = _normalizeSniperText(candPrompt);
+    const ca = _normalizeSniperText(candAnswer);
+    if (!cp || !ca) return true;
+    const pTokens = _sniperTokens(cp);
+    const aTokens = _sniperTokens(ca);
+    for (let i = 0; i < existingRows.length; i++) {
+      const er = existingRows[i];
+      const ep = _normalizeSniperText(er.prompt);
+      const ea = _normalizeSniperText(er.answer);
+      if (ep === cp) return true;
+      if (ea && ea === ca && ep.slice(0, 24) === cp.slice(0, 24)) return true;
+      const eTokens = _sniperTokens(ep);
+      if (pTokens.size >= 3 && eTokens.size >= 3) {
+        let inter = 0;
+        pTokens.forEach(t => { if (eTokens.has(t)) inter++; });
+        const jaccardP = inter / (pTokens.size + eTokens.size - inter);
+        if (jaccardP >= 0.85) return true;
+        if (jaccardP >= 0.72 && aTokens.size >= 1) {
+          const eaTokens = _sniperTokens(ea);
+          let aInter = 0;
+          aTokens.forEach(t => { if (eaTokens.has(t)) aInter++; });
+          const jaccardA = eaTokens.size ? (aInter / (aTokens.size + eaTokens.size - aInter)) : 0;
+          if (jaccardA >= 0.5) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function _parseSniperJsonArray(rawText) {
+    if (!rawText) return { ok: false, items: [] };
+    let clean = String(rawText).trim();
+    clean = clean.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const startIdx = clean.indexOf('[');
+    const endIdx = clean.lastIndexOf(']');
+    if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
+      return { ok: false, items: [] };
+    }
+    const slice = clean.slice(startIdx, endIdx + 1);
+    try {
+      const parsed = JSON.parse(slice);
+      if (!Array.isArray(parsed)) return { ok: false, items: [] };
+      const items = parsed
+        .filter(it => it && typeof it === 'object' && typeof it.prompt === 'string' && typeof it.answer === 'string' && it.prompt.trim() && it.answer.trim())
+        .slice(0, 10)
+        .map(it => ({
+          prompt: String(it.prompt).trim(),
+          answer: String(it.answer).trim(),
+          trap: typeof it.trap === 'string' ? it.trap.trim() : ''
+        }));
+      return { ok: true, items };
+    } catch (_) {
+      return { ok: false, items: [] };
+    }
+  }
+
+  function _syncSniperBtnDom(blockId) {
+    const esc = (window.CSS && CSS.escape) ? CSS.escape(blockId) : String(blockId).replace(/"/g, '\\"');
+    const btn = document.querySelector(`.tra-sniper-btn[data-trasniper="${esc}"]`);
+    if (!btn) return;
+    const isSniping = arenaState.sniperInFlight.has(blockId);
+    const isEmpty = arenaState.sniperEmptyFlash.has(blockId);
+    btn.classList.toggle('is-loading', isSniping);
+    btn.classList.toggle('is-done-empty', isEmpty);
+    btn.disabled = isSniping;
+    btn.innerHTML = isSniping ? SNIPER_RING_SVG : (isEmpty ? SNIPER_CHECK_SVG : SPARKLE_PLUS_SVG);
+  }
+
+  async function runTopicExamGapSniper(blockId) {
+    if (!blockId || arenaState.sniperInFlight.has(blockId)) return;
+    const blk = (arenaState.blocks || []).find(b => b && b.blockId === blockId);
+    if (!blk) return;
+
+    const apiKeys = _getSniperApiKeys();
+    if (apiKeys.length === 0) {
+      if (typeof showToast === 'function') {
+        showToast('🔑 Add your Gemini API key in Guru Setup to use Exam-Gap Sniper.');
+      }
+      return;
+    }
+
+    const activePackKeyAtStart = arenaState.packKey;
+    const blocksAtStart = arenaState.blocks;
+    const hiddenSet = arenaState.hiddenRowIds || new Set();
+    const existingVisibleRows = (blk.rows || []).filter(r => r && r.rowId && !hiddenSet.has(r.rowId));
+    const blacklistLines = existingVisibleRows.map((r, idx) => {
+      const rec = arenaState.fsrsMap[r.rowId] || {};
+      const p = (rec.customPrompt || r.prompt || '').replace(/\s+/g, ' ').trim();
+      const a = (rec.customAnswer || r.answer || '').replace(/\s+/g, ' ').trim();
+      return `${idx + 1}. Prompt: "${p}" | Answer: "${a}"`;
+    }).join('\n');
+
+    const packTitle = getActivePackTitle();
+    const targetExam = (typeof currentPayload === 'object' && currentPayload && currentPayload.targetExam)
+      || (window.__titanActivePackMeta && window.__titanActivePackMeta.targetExam)
+      || 'Competitive Exam';
+
+    const systemPrompt = [
+      'You are an ultra-strict 2025-2026 Exam-Gap Sniper for competitive exam Active Recall.',
+      'Use live Google Search grounding to check 2025-2026 exam trends, latest PYQs, recent IS/statutory/guideline updates, and high-yield examinable facts specifically for the given topic.',
+      'ZERO-FORCE GATE: If the existing rows already cover all high-yield, genuinely examinable facts for this topic, return an empty JSON array []. NEVER invent trivia, filler, or low-yield details just to return output.',
+      'HARD CAP: Return at most 1 to 3 ultra-high-yield rows.',
+      'NO DUPLICATES: Every returned row MUST be completely distinct from and must not overlap semantically with any row in the provided DEDUPLICATION BLACKLIST.',
+      'OUTPUT FORMAT: Return ONLY a strict JSON array of objects: [{"prompt":"...","answer":"...","trap":"..."}] (or [] if nothing high-yield is missing). Each "trap" must be a crisp, high-yield exam trap/distinction (without a leading ⚡ emoji). No markdown prose, no commentary.'
+    ].join('\n');
+
+    const userPrompt = [
+      `Target Exam / Domain: ${targetExam}`,
+      `Pack / Chapter: ${packTitle}`,
+      `Topic Block: ${blk.title}`,
+      '',
+      'STRICT DEDUPLICATION BLACKLIST (DO NOT REPEAT OR PARAPHRASE THESE):',
+      blacklistLines || '(None yet)',
+      '',
+      'Task: Search live for 2025-2026 exam-critical facts/PYQs missing from this Topic Block. Return [] if already complete, or 1-3 ultra-high-yield JSON rows.'
+    ].join('\n');
+
+    arenaState.sniperInFlight.add(blockId);
+    arenaState.sniperEmptyFlash.delete(blockId);
+    _syncSniperBtnDom(blockId);
+
+    try {
+      let parsedResult = null;
+      let lastErr = null;
+      const baseModels = ['gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-carbon', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-2.5-flash'];
+
+      outerKeyLoop:
+      for (let ki = 0; ki < apiKeys.length; ki++) {
+        const cleanKey = apiKeys[ki];
+        const models = (typeof pgGetRankedModels === 'function')
+          ? await pgGetRankedModels(cleanKey, baseModels)
+          : baseModels.slice();
+        let triedDiscovery = false;
+
+        for (let mi = 0; mi < models.length; mi++) {
+          const m = models[mi];
+          try {
+            const buildSniperPayload = (useSearch) => {
+              const pl = {
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+                generationConfig: { temperature: 0.25, maxOutputTokens: 4096 }
+              };
+              if (useSearch) pl.tools = [{ google_search: {} }];
+              return JSON.stringify(pl);
+            };
+            let resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: buildSniperPayload(true)
+            });
+            // Only drop google_search on the very last model if search caused a non-auth 400
+            if (!resp.ok && resp.status === 400 && mi === models.length - 1) {
+              const peekErr = (typeof pgParseApiError === 'function') ? await pgParseApiError(resp.clone()) : '';
+              if (!/API_KEY_INVALID|API key not valid/i.test(peekErr)) {
+                resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: buildSniperPayload(false)
+                });
+              }
+            }
+            if (!resp.ok) {
+              const errMsg = (typeof pgParseApiError === 'function') ? await pgParseApiError(resp) : ('HTTP ' + resp.status);
+              lastErr = new Error(errMsg);
+              if (resp.status === 429 || resp.status === 403 || resp.status === 401) {
+                break; // rotate to next backup API key
+              }
+              if (mi === models.length - 1 && !triedDiscovery && typeof pgDiscoverFlashModels === 'function') {
+                triedDiscovery = true;
+                const disc = await pgDiscoverFlashModels(cleanKey);
+                disc.forEach(dm => { if (!models.includes(dm)) models.push(dm); });
+              }
+              continue;
+            }
+            const json = await resp.json();
+            const parts = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts;
+            const textOut = Array.isArray(parts)
+              ? parts.filter(p => p && !p.thought && p.text).map(p => p.text).join('\n').trim()
+              : '';
+            const parsed = _parseSniperJsonArray(textOut);
+            if (parsed.ok) {
+              parsedResult = parsed;
+              break outerKeyLoop;
+            }
+            lastErr = new Error('Malformed or truncated JSON from ' + m);
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+      }
+
+      if (!parsedResult || !parsedResult.ok) {
+        throw lastErr || new Error('Invalid AI response');
+      }
+
+      const uniqueNew = [];
+      for (let i = 0; i < parsedResult.items.length; i++) {
+        const cand = parsedResult.items[i];
+        if (!_isSemanticOverlap(cand.prompt, cand.answer, existingVisibleRows.concat(uniqueNew))) {
+          uniqueNew.push(cand);
+        }
+      }
+
+      arenaState.sniperInFlight.delete(blockId);
+
+      // Zero-False-Green Gate: ONLY flash ✓ when parsedResult.ok === true && genuinely 0 missing high-yield rows
+      if (uniqueNew.length === 0) {
+        arenaState.sniperEmptyFlash.add(blockId);
+        _syncSniperBtnDom(blockId);
+        setTimeout(() => {
+          arenaState.sniperEmptyFlash.delete(blockId);
+          _syncSniperBtnDom(blockId);
+        }, 2500);
+        return;
+      }
+
+      // Append 1-3 verified high-yield rows with deterministic IDs & isAiAddon: true
+      const ts = Date.now();
+      const addedRows = uniqueNew.slice(0, 3).map((item, idx) => ({
+        rowId: `ai_addon_${ts}_${idx}`,
+        prompt: item.prompt,
+        answer: item.answer,
+        trap: item.trap ? item.trap.replace(/^⚡\s*/, '') : '',
+        hint: '',
+        linkedQids: [],
+        isAiAddon: true
+      }));
+
+      const todayStr = localDateStrOffset(0);
+      if (!Array.isArray(blk.rows)) blk.rows = [];
+      addedRows.forEach(nr => {
+        blk.rows.push(nr);
+        if (arenaState.packKey === activePackKeyAtStart) {
+          arenaState.rowIndex.set(nr.rowId, { block: blk, row: nr });
+          arenaState.freshAiRowIds.add(nr.rowId);
+          if (!arenaState.fsrsMap[nr.rowId]) {
+            arenaState.fsrsMap[nr.rowId] = {
+              state: 'new', D: 5.0, S: 0, dueDate: todayStr, dueAtMs: 0,
+              lastReviewMs: 0, lastInterval: 0, reps: 0, lapses: 0,
+              mastered: false, buriedUntil: null,
+              customPrompt: null, customAnswer: null, customNote: null, updatedAt: ts
+            };
+          }
+        }
+      });
+      if (arenaState.packKey === activePackKeyAtStart) {
+        arenaState.sessionTotalDue += addedRows.length;
+        saveRecallMap(activePackKeyAtStart, arenaState.fsrsMap);
+      }
+
+      // Permanently persist updated blocks into IndexedDB using snapshotted blocksAtStart (pack-switch safe!)
+      if (typeof savePackRecallBlocksToIDB === 'function') {
+        await savePackRecallBlocksToIDB(activePackKeyAtStart, blocksAtStart, Array.from(hiddenSet));
+      }
+      if (typeof currentPayload === 'object' && currentPayload && arenaState.packKey === activePackKeyAtStart) {
+        currentPayload.recallBlocks = blocksAtStart;
+      }
+      const updatedValidSet = _extractValidRowIdsFromBlocks(blocksAtStart);
+      _packValidRowIdsCache.set(activePackKeyAtStart, updatedValidSet);
+      updateRecallBadges();
+
+      if (arenaState.open && arenaState.packKey === activePackKeyAtStart) {
+        renderAtlasStream(false);
+        const firstNewId = addedRows[0] && addedRows[0].rowId;
+        if (firstNewId) {
+          requestAnimationFrame(() => {
+            const escId = (window.CSS && CSS.escape) ? CSS.escape(firstNewId) : String(firstNewId).replace(/"/g, '\\"');
+            const newEl = document.querySelector(`.tra-row[data-rowid="${escId}"]`);
+            if (newEl) {
+              const prefersReduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+              newEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' });
+            }
+          });
+        }
+        setTimeout(() => {
+          addedRows.forEach(nr => arenaState.freshAiRowIds.delete(nr.rowId));
+        }, 2100);
+      }
+      if (typeof showToast === 'function') {
+        showToast(`✦ Added ${addedRows.length} high-yield 2025–2026 fact${addedRows.length > 1 ? 's' : ''} to ${blk.title}`);
+      }
+    } catch (err) {
+      arenaState.sniperInFlight.delete(blockId);
+      _syncSniperBtnDom(blockId);
+      if (typeof showToast === 'function') {
+        showToast('⚠️ Exam-Gap Sniper could not reach Gemini right now.', true);
+      }
+    }
+  }
+
   function syncRecallGenieLive(reason) {
     if (typeof window.syncGuruToOmniContext === 'function') {
       const c = window.__getRecallLiveGenieContext();
@@ -72618,13 +73703,27 @@ html, body {
      ------------------------------------------------------------------- */
   async function openRecallArena() {
     const packKey = getActivePackKey();
+    const meta = (typeof window !== 'undefined' && window.__titanActivePackMeta) || null;
+    const legacyKey = (meta && meta.storageKey === packKey && meta.legacyStorageKey) ? String(meta.legacyStorageKey) : '';
     arenaState.packKey = packKey;
     arenaState.blocks = await loadActivePackBlocks(packKey);
+    arenaState.hiddenRowIds = loadHiddenRowIds(packKey, legacyKey);
+    arenaState.menuRowId = null;
+
+    // MODULE 1 HOOK #2: Reconcile FSRS keys strictly BEFORE computing due queues
+    const validWhitelist = _extractValidRowIdsFromBlocks(arenaState.blocks);
+    reconcilePackFsrsKeys(packKey, validWhitelist, arenaState.hiddenRowIds, legacyKey);
+
     arenaState.rowIndex = new Map();
     arenaState.blocks.forEach(blk => {
-      (blk.rows || []).forEach(r => arenaState.rowIndex.set(r.rowId, { block: blk, row: r }));
+      (blk.rows || []).forEach(r => {
+        if (r && r.rowId && !arenaState.hiddenRowIds.has(r.rowId)) {
+          arenaState.rowIndex.set(r.rowId, { block: blk, row: r });
+        }
+      });
     });
     arenaState.fsrsMap = loadRecallMap(packKey);
+    updateRecallBadges();
     arenaState.filter = 'due';
     arenaState.order = 'topic';
     arenaState.undoStack = [];
@@ -72657,6 +73756,7 @@ html, body {
   }
 
   function closeRecallArena() {
+    closeRowMenu();
     const ov = document.getElementById('titan-recall-overlay');
     if (ov) {
       ov.classList.remove('open');
@@ -72707,8 +73807,10 @@ html, body {
     if (targetIds.size === 0) return;
 
     const map = loadRecallMap(packKey);
+    const hiddenSet = loadHiddenRowIds(packKey);
 
     targetIds.forEach(rid => {
+      if (hiddenSet.has(rid)) return;
       if (!map[rid]) {
         map[rid] = {
           state: 'new',
@@ -72808,14 +73910,27 @@ html, body {
           }
           return;
         }
+        const sniperBtn = e.target.closest('[data-trasniper]');
+        if (sniperBtn) {
+          e.stopPropagation();
+          runTopicExamGapSniper(sniperBtn.getAttribute('data-trasniper'));
+          return;
+        }
         const mBtn = e.target.closest('[data-tramaster]');
-        if (mBtn) { toggleMasterRow(mBtn.getAttribute('data-tramaster')); return; }
+        if (mBtn) { closeRowMenu(); toggleMasterRow(mBtn.getAttribute('data-tramaster')); return; }
+        const menuBtn = e.target.closest('[data-tramenu]');
+        if (menuBtn) {
+          e.stopPropagation();
+          openRowMenu(menuBtn.getAttribute('data-tramenu'), menuBtn);
+          return;
+        }
         const eBtn = e.target.closest('[data-traedit]');
         if (eBtn) { openEditPopover(eBtn.getAttribute('data-traedit')); return; }
         const fBtn = e.target.closest('[data-trafix]');
         if (fBtn) { launchLeechGenieFix(fBtn.getAttribute('data-trafix')); return; }
         const veil = e.target.closest('[data-trareveal]');
         if (veil) {
+          closeRowMenu();
           const rid = veil.getAttribute('data-trareveal');
           if (rid === arenaState.activeRowId) revealActiveRow(rid);
           else {
@@ -72827,7 +73942,35 @@ html, body {
           }
         }
       });
+      stream.addEventListener('scroll', () => { if (arenaState.menuRowId) closeRowMenu(); }, { passive: true });
     }
+
+    // Floating ⋮ Row Menu delegation & outside-click auto-close
+    const rowMenu = document.getElementById('tra-row-menu');
+    if (rowMenu) {
+      rowMenu.addEventListener('click', e => {
+        const item = e.target.closest('[data-tramenuact]');
+        if (!item) return;
+        e.stopPropagation();
+        const act = item.getAttribute('data-tramenuact');
+        const rid = arenaState.menuRowId;
+        if (!rid) { closeRowMenu(); return; }
+        if (act === 'edit') {
+          closeRowMenu();
+          openEditPopover(rid);
+        } else if (act === 'reset') {
+          resetRowProgress(rid);
+        } else if (act === 'delete') {
+          softDeleteRow(rid);
+        }
+      });
+    }
+    document.addEventListener('click', e => {
+      if (!arenaState.menuRowId) return;
+      if (e.target && (e.target.closest('#tra-row-menu') || e.target.closest('[data-tramenu]'))) return;
+      closeRowMenu();
+    });
+    window.addEventListener('resize', () => { if (arenaState.menuRowId) closeRowMenu(); }, { passive: true });
 
     // Inline Edit Popover
     const editClose = document.getElementById('tra-edit-close');
@@ -72848,11 +73991,20 @@ html, body {
         return;
       }
       if (e.key === 'Escape') {
-        if (arenaState.editingRowId) closeEditPopover();
+        if (arenaState.menuRowId) closeRowMenu();
+        else if (arenaState.editingRowId) closeEditPopover();
         else closeRecallArena();
         return;
       }
       if (arenaState.editingRowId) return;
+      if (e.key === ' ' || e.key === 'Enter') {
+        const focusedVeil = e.target && e.target.closest ? e.target.closest('[data-trareveal]') : null;
+        if (focusedVeil) {
+          e.preventDefault();
+          revealActiveRow(focusedVeil.getAttribute('data-trareveal'));
+          return;
+        }
+      }
       if ((e.key === ' ' || e.key === 'Enter') && arenaState.activeRowId && !arenaState.isRevealed) {
         e.preventDefault();
         revealActiveRow();
@@ -72888,6 +74040,7 @@ html, body {
   }
 
   window.purgeOrphanedLegacyRecallKeys = purgeOrphanedLegacyRecallKeys;
+  window.reconcilePackFsrsKeys = reconcilePackFsrsKeys;
   window.TitanRecallArena = {
     open: openRecallArena,
     launchPack: launchActiveRecallArena,
@@ -72899,6 +74052,12 @@ html, body {
     countGlobalDue: countGlobalRecallDue,
     purgeOrphanedLegacyRecallKeys,
     hydrateCrossVaultPacksAndPurge,
+    reconcilePackFsrsKeys,
+    reconcileFromPayload,
+    loadHiddenRowIds,
+    softDeleteRow,
+    resetRowProgress,
+    runTopicExamGapSniper,
     fsrs: fsrsEngine
   };
 
