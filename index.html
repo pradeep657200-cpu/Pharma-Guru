@@ -1003,9 +1003,20 @@ body.theme-night .due-banner {
 
 /* 10-Dot Clickable Batch Stepper */
 .batch-stepper { display: flex; flex-wrap: wrap; gap: 6px; }
+.batch-stepper.is-scroll-rail {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 1px 4px;
+  mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
+}
+.batch-stepper.is-scroll-rail::-webkit-scrollbar { display: none; }
 .step-dot {
-  flex: 1;
+  flex: 1 1 28px;
   min-width: 28px;
+  max-width: 56px;
   height: 28px;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -1023,6 +1034,7 @@ body.theme-night .due-banner {
 .step-dot.st-wrong { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-bd); }
 .step-dot.st-starred { box-shadow: 0 0 0 2px #F59E0B; }
 .step-dot.st-current { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.batch-stepper.is-scroll-rail .step-dot { flex: 0 0 34px; min-width: 34px; max-width: 34px; height: 30px; }
 
 /* =====================================================================
    BREATHING CINEMATIC BATCH TRANSITION STAGE (3.3s SERENE JOURNEY)
@@ -3094,13 +3106,31 @@ body.theme-night .cs-v43-sub { color: #CBD5E1 !important; }
 /* =====================================================================
    PHARMA GURU v4.4 — ULTRA-CLEAN PER-CARD RECALL LADDER PILLS
    ===================================================================== */
+.recall-ladder-wrap {
+  margin: 8px 0 10px;
+}
+.recall-ladder-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 2px 4px;
+  letter-spacing: 0.01em;
+}
+.recall-ladder-caption .rl-cap-hint {
+  opacity: 0.78;
+  font-weight: 600;
+}
 .recall-ladder-bar {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 4px;
   width: 100%;
   box-sizing: border-box;
-  margin: 8px 0 10px;
+  margin: 0;
   padding: 4px;
   border-radius: 14px;
   background: rgba(15, 23, 42, 0.045);
@@ -25678,7 +25708,7 @@ function advanceSrsOnCorrect(qid, forcePromote = false) {
     }
     const stepDays = { 1: 1, 2: 3, 3: 7, 4: 15, 5: 30 };
     const nextRec = {
-      stage: 1,
+      stage: Math.max(1, Math.min(5, nextStep)),
       dueDate: getLocalDateStr(stepDays[nextStep] || 1),
       dueAtMs: null,
       lastReviewed: Date.now(),
@@ -25765,6 +25795,43 @@ function isSrsRecordDueNow(rec, todayStr, nowMs) {
   if (rec.dueAtMs && rec.dueAtMs > 0) return rec.dueAtMs <= (nowMs || Date.now());
   return Boolean(rec.dueDate && rec.dueDate <= (todayStr || getLocalDateStr(0)));
 }
+function getEffectiveSrsStage(rec) {
+  if (!rec) return 1;
+  if (rec.mastered || rec.exportedToAnki || rec.graduatedToRecall) return 6;
+  if (rec.verifyOnly) {
+    const vs = typeof rec.verifyStep === 'number' ? rec.verifyStep : 1;
+    if (vs <= 1) return 1;
+    return Math.max(1, Math.min(5, vs));
+  }
+  return Math.max(1, Math.min(5, Number(rec.stage || 1)));
+}
+
+function formatSrsStageBadge(rec) {
+  if (!rec) return 'Stage 1 (+1d)';
+  if (rec.mastered || rec.exportedToAnki) return '🏆 Mastered';
+  if (rec.graduatedToRecall) return '⚡ Active Recall';
+  if (rec.verifyOnly) {
+    if (rec.verifyStep === 0 || (rec.dueAtMs && rec.dueAtMs > 0)) return '10m Relearn';
+    const st = getEffectiveSrsStage(rec);
+    return `Stage ${st} (+${SRS_STAGE_DAYS[st] || 1}d)`;
+  }
+  const st = Math.max(1, Math.min(5, Number(rec.stage || 1)));
+  return `Stage ${st} (+${SRS_STAGE_DAYS[st] || 1}d)`;
+}
+
+function syncSrsCardNumBadge(qid) {
+  if (typeof srsReviewActive === 'undefined' || !srsReviewActive) return;
+  const el = document.getElementById('qnum-' + qid);
+  if (!el) return;
+  const rec = normalizeSrsRecord(appState.leitnerMeta && appState.leitnerMeta[qid]);
+  const sIdx = el.dataset.srsIdx || '?';
+  const lbl = `🧠 SRS #${sIdx} · ${formatSrsStageBadge(rec)} (मूल #${qid})`;
+  const q = QUIZ_DATA.find(x => x.id === qid);
+  const pgPre = (typeof DOC_PYQ_VAULT_ID !== 'undefined' && currentVaultId === DOC_PYQ_VAULT_ID && q && q.pageNum)
+    ? `Pg ${q.pageNum} · ` : '';
+  el.textContent = pgPre + lbl;
+}
+
 function getSrsStats() {
   const today = getLocalDateStr(0);
   const tomorrow = getLocalDateStr(1);
@@ -25779,7 +25846,7 @@ function getSrsStats() {
   QUIZ_DATA.forEach(q => {
     const rec = normalizeSrsRecord(meta[q.id]);
     if (!rec) return;
-    const stKey = Math.max(1, Math.min(6, rec.mastered ? 6 : rec.stage));
+    const stKey = getEffectiveSrsStage(rec);
     stageCounts[stKey]++;
     if (rec.mastered || rec.exportedToAnki || rec.graduatedToRecall) {
       masteredIds.push(q.id);
@@ -26564,7 +26631,9 @@ function startSrsReviewSession() {
   if (dueBanner) dueBanner.style.display = 'none';
   srsInRetryPass = false;
   updateSrsActiveBanner();
+  renderBatchNavAndBanner();
   renderQuestions(true);
+  updateSafariAndStats(false);
   updateBatchCompleteCard();
   updateSpecialRetryCard();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -26609,7 +26678,9 @@ function startSrsWrongRetry() {
   srsEliminatedOpts = {};
   resetQuestionFocusTimers();
   updateSrsActiveBanner();
+  renderBatchNavAndBanner();
   renderQuestions(true);
+  updateSafariAndStats(false);
   updateSpecialRetryCard();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   showToast(`🔁 Retry Pass · ${srsReviewPool.length} wrong`);
@@ -26660,7 +26731,9 @@ function updateSpecialRetryCard() {
 
   card.style.display = 'block';
   card.classList.remove('gate-mode', 'progress-mode');
-  contBtn.textContent = `🚀 Continue to Level L${curBatchNum}`;
+  contBtn.textContent = (inSrs && window.__smjReturnAfterSession)
+    ? '← Back to Journey'
+    : `🚀 Continue to Level L${curBatchNum}`;
   contBtn.style.display = 'inline-flex';
 
   if (unattIds.length > 0) {
@@ -26695,8 +26768,21 @@ function updateSpecialRetryCard() {
   titleEl.textContent = inSrs
     ? `🏆 Today's Review Complete (${slice.length}/${slice.length})`
     : `🏆 Previous Level Retest 100% MASTERED! (${slice.length}/${slice.length} Right)`;
-  subEl.textContent = `All cleared. Ready for Level ${curBatchNum}.`;
-  priBtn.style.display = 'none';
+  const recallDueAfter = (inSrs && window.TitanRecallArena && typeof window.TitanRecallArena.countGlobalDue === 'function')
+    ? Number(window.TitanRecallArena.countGlobalDue().totalDue || 0)
+    : 0;
+  if (inSrs && recallDueAfter > 0) {
+    subEl.textContent = `MCQs all clear! ${recallDueAfter} Active Recall row${recallDueAfter > 1 ? 's' : ''} ready next.`;
+    priBtn.style.display = 'inline-flex';
+    priBtn.className = 'big-cta cta-blue';
+    priBtn.dataset.action = 'launch_active_recall';
+    priBtn.textContent = `⚡ Continue to Active Recall (${recallDueAfter} Due) ➔`;
+  } else {
+    subEl.textContent = inSrs && window.__smjReturnAfterSession
+      ? 'All due MCQs cleared for today!'
+      : `All cleared. Ready for Level ${curBatchNum}.`;
+    priBtn.style.display = 'none';
+  }
 }
 
 function exitSrsReviewMode(silent = false) {
@@ -26709,8 +26795,14 @@ function exitSrsReviewMode(silent = false) {
   srsUsedLifeline = {};
   srsEliminatedOpts = {};
   updateSrsActiveBanner();
+  renderBatchNavAndBanner();
   updateSpecialRetryCard();
   checkDueBanner();
+  try {
+    if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') {
+      window.ShastryaTodayHub.refresh();
+    }
+  } catch (_) {}
   if (!silent) {
     if (window.__smjReturnAfterSession && window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.open === 'function') {
       window.__smjReturnAfterSession = false;
@@ -29201,7 +29293,7 @@ function renderQuestions(animateCards = true) {
     const showCurtain = appState.recallBlur && !res && !appState.cbtMode;
 
     const srsRecCard = srsReviewActive ? normalizeSrsRecord(appState.leitnerMeta && appState.leitnerMeta[qid]) : null;
-    const srsStLabel = srsRecCard ? (srsRecCard.mastered ? '🏆 Mastered' : `Stage ${srsRecCard.stage} (+${SRS_STAGE_DAYS[srsRecCard.stage] || 1}d)`) : 'Stage 1 (+1d)';
+    const srsStLabel = formatSrsStageBadge(srsRecCard);
     const qNumLabel = srsReviewActive
       ? `🧠 SRS #${idx + 1} · ${srsStLabel} (मूल #${qid})`
       : (appState.currentRound === 1 && !appState.isSpecialMode
@@ -29240,7 +29332,7 @@ function renderQuestions(animateCards = true) {
 
     html += `<article class="${cardCls}" id="q-${qid}" data-qid="${qid}" style="${animateCards ? `animation-delay:${Math.min(idx * 22, 200)}ms;` : ''}">
       <div class="q-meta">
-        <span class="q-num">${escapeHtml((typeof DOC_PYQ_VAULT_ID !== 'undefined' && currentVaultId === DOC_PYQ_VAULT_ID && q.pageNum) ? ('Pg ' + q.pageNum + ' · ' + qNumLabel) : qNumLabel)}</span>
+        <span class="q-num" id="qnum-${qid}" data-srs-idx="${idx + 1}">${escapeHtml((typeof DOC_PYQ_VAULT_ID !== 'undefined' && currentVaultId === DOC_PYQ_VAULT_ID && q.pageNum) ? ('Pg ' + q.pageNum + ' · ' + qNumLabel) : qNumLabel)}</span>
         <span class="q-topic">${escapeHtml(q.topic)}</span>
         ${(() => {
           const ex = (q.exam || '').trim();
@@ -29320,6 +29412,7 @@ function patchCardInPlace(qid, clickedOrigIdx) {
       }
     });
 
+    syncSrsCardNumBadge(qid);
     const fbEl = document.getElementById('fb-' + qid);
     if (fbEl && fbEl.style.display === 'none') {
       fbEl.innerHTML = buildFeedbackInnerHtml(q, res, order);
@@ -29368,22 +29461,40 @@ function updateSafariAndStats(animateCreature, wasCorrect) {
   const score = (right * 1.0 - wrong * 0.25).toFixed(2);
   const starredNow = pool.filter(id => appState.starredInCurrentRound[id]).length;
 
-  const pctRound = totalInRound > 0 ? Math.round((answered / totalInRound) * 100) : 100;
-  document.getElementById('top-progress-bar').style.width = pctRound + '%';
-
-  const { slice, totalBatches, batchIdx, startNum, endNum, inRetryLoop } = getActiveBatchSlice();
+  const { slice, totalBatches, batchIdx, startNum, endNum, inRetryLoop, isSrsView } = getActiveBatchSlice();
   const activeHist = getActiveHist();
   const batchAnswered = slice.filter(id => appState.cbtMode ? cbtDraftAnswers[id] !== undefined : !!activeHist[id]).length;
   const batchPct = slice.length > 0 ? Math.round((batchAnswered / slice.length) * 100) : 0;
 
+  let srsRight = 0, srsWrong = 0;
+  if (isSrsView) {
+    slice.forEach(qid => {
+      const sr = activeHist[qid];
+      if (sr) { if (sr.status === 'correct') srsRight++; else srsWrong++; }
+    });
+  }
+  const srsLeft = Math.max(0, slice.length - batchAnswered);
+  const srsAcc = batchAnswered > 0 ? Math.round((srsRight / batchAnswered) * 100) : 0;
+
+  const pctRound = isSrsView
+    ? batchPct
+    : (totalInRound > 0 ? Math.round((answered / totalInRound) * 100) : 100);
+  document.getElementById('top-progress-bar').style.width = pctRound + '%';
+
   const companion = getCurrentCompanion(batchIdx);
-  document.getElementById('safari-batch-label').textContent = inRetryLoop
-    ? `🔁 Level ${batchIdx + 1} Mastery Loop • Pass ${appState.batchRetryAttempt} (${slice.length - batchAnswered} Left)`
-    : (appState.viewMode === 'batch' && !appState.cbtMode
-      ? `🎯 Level ${batchIdx + 1}/${totalBatches} (Q${startNum}–Q${endNum})`
-      : `📜 Showing ${slice.length} Questions`);
+  document.getElementById('safari-batch-label').textContent = isSrsView
+    ? (srsInRetryPass
+      ? `🔁 SRS Retry Pass (${batchAnswered}/${slice.length})`
+      : `🧠 Today's Review (${batchAnswered}/${slice.length})`)
+    : (inRetryLoop
+      ? `🔁 Level ${batchIdx + 1} Mastery Loop • Pass ${appState.batchRetryAttempt} (${slice.length - batchAnswered} Left)`
+      : (appState.viewMode === 'batch' && !appState.cbtMode
+        ? `🎯 Level ${batchIdx + 1}/${totalBatches} (Q${startNum}–Q${endNum})`
+        : `📜 Showing ${slice.length} Questions`));
   document.getElementById('companion-name-tag').textContent = companion.label;
-  document.getElementById('safari-round-label').textContent = `Round: ${answered}/${totalInRound} | 🔥 ${appState.currentStreak} | 💯 ${acc}%`;
+  document.getElementById('safari-round-label').textContent = isSrsView
+    ? `✅ ${srsRight} · 🔄 ${srsWrong} · ⏳ ${srsLeft} Left`
+    : `Round: ${answered}/${totalInRound} | 🔥 ${appState.currentStreak} | 💯 ${acc}%`;
 
   document.getElementById('safari-fill').style.width = batchPct + '%';
   if (typeof window.__bsnRefreshBar === 'function') window.__bsnRefreshBar();
@@ -29428,7 +29539,7 @@ function updateSafariAndStats(animateCreature, wasCorrect) {
     stickyCr.classList.toggle('is-fire-streak', appState.currentStreak >= 5);
     if (stickyFill) stickyFill.style.width = batchPct + '%';
     if (stickyCup) stickyCup.classList.toggle('reached', batchPct >= 100);
-    if (stickyBadge) stickyBadge.textContent = 'B' + (batchIdx + 1);
+    if (stickyBadge) stickyBadge.textContent = isSrsView ? 'SRS' : ('B' + (batchIdx + 1));
     if (stickyPct) stickyPct.textContent = `${batchAnswered}/${slice.length}`;
   }
 
@@ -29476,17 +29587,38 @@ function updateSafariAndStats(animateCreature, wasCorrect) {
     if (appState.starredInCurrentRound[qid]) cls += ' st-starred';
     dotsHtml += `<button type="button" class="${cls}" data-jump-qid="${qid}" title="Jump to Q${startNum + idx}">${startNum + idx}</button>`;
   });
+  stepper.classList.toggle('is-scroll-rail', slice.length > 10);
   stepper.innerHTML = dotsHtml;
+  if (slice.length > 10) {
+    const curDot = stepper.querySelector('.step-dot.st-current');
+    if (curDot) {
+      const targetLeft = Math.max(0, curDot.offsetLeft - Math.round((stepper.clientWidth - curDot.offsetWidth) / 2));
+      try { stepper.scrollTo({ left: targetLeft, behavior: animateCreature ? 'smooth' : 'auto' }); }
+      catch (_) { stepper.scrollLeft = targetLeft; }
+    }
+  }
 
-  document.getElementById('fp-round').textContent = '🔄 ' + getShortRoundLabel();
-  document.getElementById('fp-batch').textContent = '📦 B' + (batchIdx + 1);
-  document.getElementById('fp-left').textContent = `🎯 Left: ${left}/${totalInRound}`;
-  document.getElementById('fp-right').textContent = `✅ ${right}`;
-  document.getElementById('fp-wrong').textContent = `❌ ${wrong}`;
-  document.getElementById('fp-star').textContent = `⭐ ${starredNow}`;
-  document.getElementById('fp-streak').textContent = `🔥 ${appState.currentStreak}`;
-  document.getElementById('fp-acc').textContent = `💯 ${acc}%`;
-  document.getElementById('fp-score').textContent = `Score: ${score}`;
+  if (isSrsView) {
+    document.getElementById('fp-round').textContent = '🧠 SRS Review';
+    document.getElementById('fp-batch').textContent = `📋 ${batchAnswered}/${slice.length}`;
+    document.getElementById('fp-left').textContent = `⏳ Left: ${srsLeft}`;
+    document.getElementById('fp-right').textContent = `✅ ${srsRight}`;
+    document.getElementById('fp-wrong').textContent = `🔄 ${srsWrong}`;
+    document.getElementById('fp-star').textContent = `⭐ ${starredNow}`;
+    document.getElementById('fp-streak').textContent = `🔥 ${appState.currentStreak}`;
+    document.getElementById('fp-acc').textContent = `💯 ${srsAcc}%`;
+    document.getElementById('fp-score').textContent = `Promoted: ${srsSessionPass}`;
+  } else {
+    document.getElementById('fp-round').textContent = '🔄 ' + getShortRoundLabel();
+    document.getElementById('fp-batch').textContent = '📦 B' + (batchIdx + 1);
+    document.getElementById('fp-left').textContent = `🎯 Left: ${left}/${totalInRound}`;
+    document.getElementById('fp-right').textContent = `✅ ${right}`;
+    document.getElementById('fp-wrong').textContent = `❌ ${wrong}`;
+    document.getElementById('fp-star').textContent = `⭐ ${starredNow}`;
+    document.getElementById('fp-streak').textContent = `🔥 ${appState.currentStreak}`;
+    document.getElementById('fp-acc').textContent = `💯 ${acc}%`;
+    document.getElementById('fp-score').textContent = `Score: ${score}`;
+  }
   if (animateCreature && typeof wakeStickyScenicWorld === 'function') {
     wakeStickyScenicWorld();
   }
@@ -32421,6 +32553,14 @@ function bindEvents() {
     if (act === 'retry_srs_wrong') startSrsWrongRetry();
     else if (act === 'retry_prev_wrong') startPrevBatchWrongRetry();
     else if (act === 'jump_unatt') jumpToNextUnanswered(null);
+    else if (act === 'launch_active_recall') {
+      exitSrsReviewMode(true);
+      if (window.TitanRecallArena && typeof window.TitanRecallArena.openSmartDue === 'function') {
+        window.TitanRecallArena.openSmartDue();
+      } else if (window.TitanRecallArena && typeof window.TitanRecallArena.open === 'function') {
+        window.TitanRecallArena.open();
+      }
+    }
   });
   document.getElementById('btn-special-retry-continue').addEventListener('click', () => {
     if (srsReviewActive) exitSrsReviewMode(false);
@@ -32951,7 +33091,7 @@ function renderBatchNavAndBanner() {
   }
   if (!strip || !banner) return;
 
-  const canShowNav = appState.viewMode === 'batch' && !appState.cbtMode && activeFilter === 'all' && activeTopicFilter === 'all' && !searchQuery && appState.currentBatchIndex > 0 && appState.activeRoundPool.length > 0;
+  const canShowNav = !srsReviewActive && appState.viewMode === 'batch' && !appState.cbtMode && activeFilter === 'all' && activeTopicFilter === 'all' && !searchQuery && appState.currentBatchIndex > 0 && appState.activeRoundPool.length > 0;
   if (!canShowNav) {
     strip.classList.remove('has-prev');
     strip.innerHTML = '';
@@ -37430,6 +37570,13 @@ function getActiveRecallLadderKey(qid) {
   return '1d';
 }
 
+function formatRecallLadderCaption(rlKey, isManual) {
+  if (rlKey === 'done') return isManual ? '🏆 Marked Mastered' : '🏆 Mastered (auto)';
+  if (rlKey === '10m') return isManual ? '⏱️ Relearn in 10m' : '⏱️ Relearn: 10m (auto)';
+  const tag = isManual ? 'set' : 'auto';
+  return `📅 Next review: +${rlKey} (${tag})`;
+}
+
 function buildRecallLadderBarHtml(qid) {
   const rec = normalizeSrsRecord(appState.leitnerMeta && appState.leitnerMeta[qid]);
   // If already in real Anki/SRS queue (not verifyOnly and not mastered), skip verify pills
@@ -37444,9 +37591,15 @@ function buildRecallLadderBarHtml(qid) {
     { k: '30d', lbl: '30d', cls: '' },
     { k: 'done', lbl: '🏆', cls: ' is-trophy' }
   ];
-  return `<div class="recall-ladder-bar" id="rl-bar-${qid}" data-qid="${qid}">${pills.map(p =>
-    `<button type="button" class="rl-pill${p.cls}${act === p.k ? ' active' : ''}" data-rl="${p.k}">${p.lbl}</button>`
-  ).join('')}</div>`;
+  return `<div class="recall-ladder-wrap">
+    <div class="recall-ladder-caption">
+      <span id="rl-cap-${qid}">${formatRecallLadderCaption(act, false)}</span>
+      <span class="rl-cap-hint">Optional · Tap to adjust</span>
+    </div>
+    <div class="recall-ladder-bar" id="rl-bar-${qid}" data-qid="${qid}">${pills.map(p =>
+      `<button type="button" class="rl-pill${p.cls}${act === p.k ? ' active' : ''}" data-rl="${p.k}">${p.lbl}</button>`
+    ).join('')}</div>
+  </div>`;
 }
 
 function applyRecallLadderSelection(qid, rlKey) {
@@ -37470,7 +37623,7 @@ function applyRecallLadderSelection(qid, rlKey) {
     const map = { '1d': [1, 1], '3d': [2, 3], '7d': [3, 7], '15d': [4, 15], '30d': [5, 30] };
     const [vStep, addDays] = map[rlKey] || [1, 1];
     appState.leitnerMeta[qid] = {
-      stage: 1, dueDate: getLocalDateStr(addDays), dueAtMs: null, lastReviewed: now,
+      stage: vStep, dueDate: getLocalDateStr(addDays), dueAtMs: null, lastReviewed: now,
       reviews, lapses, mastered: false, verifyOnly: true, verifyStep: vStep, exportedToAnki: false
     };
   }
@@ -37479,9 +37632,21 @@ function applyRecallLadderSelection(qid, rlKey) {
   if (bar) {
     bar.querySelectorAll('.rl-pill').forEach(b => b.classList.toggle('active', b.dataset.rl === rlKey));
   }
+  const cap = document.getElementById('rl-cap-' + qid);
+  if (cap) cap.textContent = formatRecallLadderCaption(rlKey, true);
+  syncSrsCardNumBadge(qid);
   saveState();
+  updateSrsUiBadges();
   checkDueBanner();
   if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
+  try {
+    if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.renderReviewDock === 'function') {
+      window.ShastryaTodayHub.renderReviewDock();
+    }
+  } catch (_) {}
+  if (typeof showToast === 'function') {
+    showToast(rlKey === 'done' ? '🏆 Marked Mastered' : (rlKey === '10m' ? '⏱️ Scheduled in 10 min' : `📅 Next review set: +${rlKey}`));
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -59911,6 +60076,8 @@ ${docStyles}
   body.academic-mode #smj-home-stage,
   body.titan-univ-academic #smj-home-stage,
   body.cbt-active #smj-home-stage,
+body.srs-review-active #round-breadcrumb,
+body.srs-review-active #tools-drawer,
 body.srs-review-active #smj-home-stage,
   body[data-universe="pdf"] #smj-home-stage,
   body[data-universe="chat"] #smj-home-stage {
@@ -72543,6 +72710,15 @@ html, body {
     freshAiRowIds: new Set()
   };
 
+  function escAttr(val) {
+    return String(val == null ? '' : val)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
   function safeRenderMath(txt) {
     if (!txt) return '';
     if (typeof renderRichMath === 'function') {
@@ -72788,17 +72964,18 @@ html, body {
       });
       if (matchingRows.length === 0) continue;
 
+      const safeBlkId = escAttr(blk.blockId);
       const blockMasteredCnt = rows.filter(r => arenaState.fsrsMap[r.rowId]?.mastered).length;
       const diagBtn = blk.svgDiagram
-        ? `<button type="button" class="tra-diagram-btn" data-tradiag="${blk.blockId}">📊 Diagram ▾</button>`
+        ? `<button type="button" class="tra-diagram-btn" data-tradiag="${safeBlkId}">📊 Diagram ▾</button>`
         : '';
       const isSniping = arenaState.sniperInFlight.has(blk.blockId);
       const isEmptyFlash = arenaState.sniperEmptyFlash.has(blk.blockId);
       const sniperIcon = isSniping ? SNIPER_RING_SVG : (isEmptyFlash ? SNIPER_CHECK_SVG : SPARKLE_PLUS_SVG);
       const sniperCls = 'tra-sniper-btn' + (isSniping ? ' is-loading' : '') + (isEmptyFlash ? ' is-done-empty' : '');
-      const sniperBtn = `<button type="button" class="${sniperCls}" data-trasniper="${blk.blockId}" title="Scan for missing 2025–2026 exam-critical facts" aria-label="Scan for missing 2025–2026 exam-critical facts"${isSniping ? ' disabled' : ''}>${sniperIcon}</button>`;
+      const sniperBtn = `<button type="button" class="${sniperCls}" data-trasniper="${safeBlkId}" title="Scan for missing 2025–2026 exam-critical facts" aria-label="Scan for missing 2025–2026 exam-critical facts"${isSniping ? ' disabled' : ''}>${sniperIcon}</button>`;
 
-      html += `<section class="tra-block" data-blockid="${blk.blockId}">`;
+      html += `<section class="tra-block" data-blockid="${safeBlkId}">`;
       html += `<div class="tra-block-hdr">
         <div class="tra-block-title">${safeRenderMath(blk.title)}</div>
         <div class="tra-block-right">
@@ -72808,7 +72985,7 @@ html, body {
         </div>
       </div>`;
       if (blk.svgDiagram) {
-        html += `<div class="tra-diagram-box" id="tra-diag-${blk.blockId}">${blk.svgDiagram}</div>`;
+        html += `<div class="tra-diagram-box" id="tra-diag-${safeBlkId}">${blk.svgDiagram}</div>`;
       }
 
       for (let ri = 0; ri < matchingRows.length; ri++) {
@@ -72834,12 +73011,13 @@ html, body {
         } else {
           // ZERO-TEXT SILK VEIL rendered directly in initial DOM before paint!
           ansHtml = `<div class="tra-ans-cell">
-            <div class="tra-silk-veil" data-trareveal="${r.rowId}" role="button" tabindex="0" aria-label="Reveal answer">
+            <div class="tra-silk-veil" data-trareveal="${escAttr(r.rowId)}" role="button" tabindex="0" aria-label="Reveal answer">
               <span class="tra-veil-dot" aria-hidden="true"></span>
             </div>
           </div>`;
         }
 
+        const safeRowId = escAttr(r.rowId);
         const extraLines = [];
         if (isActive && !isRevealed && arenaState.hintShown) {
           extraLines.push(`<div class="tra-hint-line">💡 ${safeRenderMath(makeAutoHint(r, rec))}</div>`);
@@ -72854,14 +73032,14 @@ html, body {
         const metaTags = [];
         if (isLeech) {
           metaTags.push(`<span class="tra-leech-pill">⚠️ Leech (${rec.lapses} lapses)</span>`);
-          metaTags.push(`<button type="button" class="tra-fix-genie-btn" data-trafix="${r.rowId}">🪔 Fix with Genie</button>`);
+          metaTags.push(`<button type="button" class="tra-fix-genie-btn" data-trafix="${safeRowId}">🪔 Fix with Genie</button>`);
         }
         if (retPct !== null && !isMastered) {
           metaTags.push(`<span class="tra-ret-tag">R ${retPct}%</span>`);
         }
 
         html += `
-          <div class="tra-row${isActive ? ' is-active' : ''}${isMastered ? ' is-mastered' : ''}${arenaState.freshAiRowIds && arenaState.freshAiRowIds.has(r.rowId) ? ' is-ai-fresh' : ''}" data-rowid="${r.rowId}">
+          <div class="tra-row${isActive ? ' is-active' : ''}${isMastered ? ' is-mastered' : ''}${arenaState.freshAiRowIds && arenaState.freshAiRowIds.has(r.rowId) ? ' is-ai-fresh' : ''}" data-rowid="${safeRowId}">
             <div class="tra-row-left">
               <div class="tra-prompt">${safeRenderMath(promptTxt)}${aiStarHtml}</div>
               ${metaTags.length ? `<div class="tra-row-meta-tags">${metaTags.join('')}</div>` : ''}
@@ -72870,8 +73048,8 @@ html, body {
               <div class="tra-ans-wrap">
                 ${ansHtml}
                 <div class="tra-row-tools">
-                  <button type="button" class="tra-icon-btn${isMastered ? ' is-mastered' : ''}" data-tramaster="${r.rowId}" title="${isMastered ? 'Un-master row' : 'Master permanently (M)'}" aria-label="${isMastered ? 'Un-master row' : 'Master permanently'}">${MEDAL_SVG}</button>
-                  <button type="button" class="tra-icon-btn" data-tramenu="${r.rowId}" title="Row options" aria-label="Row options" aria-haspopup="menu" aria-expanded="false">${DOTS_SVG}</button>
+                  <button type="button" class="tra-icon-btn${isMastered ? ' is-mastered' : ''}" data-tramaster="${safeRowId}" title="${isMastered ? 'Un-master row' : 'Master permanently (M)'}" aria-label="${isMastered ? 'Un-master row' : 'Master permanently'}">${MEDAL_SVG}</button>
+                  <button type="button" class="tra-icon-btn" data-tramenu="${safeRowId}" title="Row options" aria-label="Row options" aria-haspopup="menu" aria-expanded="false">${DOTS_SVG}</button>
                 </div>
               </div>
               ${extraLines.join('')}
@@ -72943,6 +73121,7 @@ html, body {
   function rateActiveRow(rating) {
     const rid = arenaState.activeRowId;
     if (!rid || !arenaState.isRevealed) return;
+    arenaState.isRevealed = false; // Immediate lock prevents double-rating during 110ms pulse
     pushUndo(rid);
     const prevRec = arenaState.fsrsMap[rid] || null;
     const nextRec = fsrsEngine.schedule(prevRec, rating, Date.now(), true);
