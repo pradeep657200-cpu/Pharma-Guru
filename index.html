@@ -20312,6 +20312,16 @@ body.theme-night .tra-ai-star { color: #FBBF24; }
   transition: transform 0.12s ease, background-color 0.15s ease;
 }
 .smj-review-hub-pill:active { transform: scale(0.95); }
+body.theme-sage .smj-review-hub-pill {
+  border-color: rgba(21, 128, 61, 0.30);
+  background: rgba(21, 128, 61, 0.10);
+  color: #14532D;
+}
+body.theme-stage .smj-review-hub-pill {
+  border-color: rgba(92, 115, 26, 0.32);
+  background: rgba(92, 115, 26, 0.11);
+  color: #3F5010;
+}
 body.theme-night .smj-review-hub-pill {
   border-color: rgba(147, 197, 253, 0.30);
   background: rgba(59, 130, 246, 0.16);
@@ -24827,7 +24837,10 @@ function getDefaultState() {
   };
 }
 
-function generatePackUid() {
+function generatePackUid(seedStr) {
+  if (seedStr && typeof hashCode === 'function') {
+    return 'pk_d_' + hashCode(String(seedStr));
+  }
   const rnd = Math.random().toString(36).slice(2, 6).padEnd(4, 'x');
   return 'pk_' + Date.now().toString(36) + '_' + rnd;
 }
@@ -24874,11 +24887,24 @@ function migrateLegacyProgressToUid(uid, legacyKey) {
               const lRec = lObj[rk];
               if (!lRec || typeof lRec !== 'object') return;
               const pRec = pObj[rk];
-              const lTs = Math.max(Number(lRec.lastReviewMs || 0), Number(lRec.updatedAt || 0));
-              const pTs = pRec ? Math.max(Number(pRec.lastReviewMs || 0), Number(pRec.updatedAt || 0)) : -1;
-              if (!pRec || lTs > pTs) {
+              if (!pRec) {
                 pObj[rk] = lRec;
                 mergedChanged = true;
+              } else if (typeof _mergeSingleRecallRec === 'function') {
+                const win = _mergeSingleRecallRec(pRec, lRec);
+                if (JSON.stringify(win) !== JSON.stringify(pRec)) {
+                  pObj[rk] = win;
+                  mergedChanged = true;
+                }
+              } else {
+                const lReal = Number(lRec.reps || 0) > 0 || Boolean(lRec.mastered) || Number(lRec.lastReviewMs || 0) > 0;
+                const pReal = Number(pRec.reps || 0) > 0 || Boolean(pRec.mastered) || Number(pRec.lastReviewMs || 0) > 0;
+                const lTs = Math.max(Number(lRec.lastReviewMs || 0), Number(lRec.updatedAt || 0));
+                const pTs = Math.max(Number(pRec.lastReviewMs || 0), Number(pRec.updatedAt || 0));
+                if ((lReal && !pReal) || (lReal === pReal && lTs > pTs)) {
+                  pObj[rk] = lRec;
+                  mergedChanged = true;
+                }
               }
             });
             if (mergedChanged) localStorage.setItem(recPerm, JSON.stringify(pObj));
@@ -24914,10 +24940,11 @@ function computeStorageKey() {
   const firstQ = QUIZ_DATA[0] ? QUIZ_DATA[0].en : 'empty';
   const legacyKey = computeLegacyStorageKey(currentPayload.chapterTitle, firstQ, QUIZ_DATA.length);
   const uid = resolveActivePackUid();
+  const metaLeg = (window.__titanActivePackMeta && window.__titanActivePackMeta.legacyStorageKey)
+    ? window.__titanActivePackMeta.legacyStorageKey
+    : legacyKey;
+  window.__titanActiveSyncFp = metaLeg || legacyKey;
   if (uid) {
-    const metaLeg = (window.__titanActivePackMeta && window.__titanActivePackMeta.legacyStorageKey)
-      ? window.__titanActivePackMeta.legacyStorageKey
-      : legacyKey;
     migrateLegacyProgressToUid(uid, metaLeg);
     if (legacyKey !== metaLeg) migrateLegacyProgressToUid(uid, legacyKey);
     STORAGE_KEY = 'brahmastra_titan_v10_uid_' + uid;
@@ -24943,6 +24970,7 @@ if (typeof window !== 'undefined' && !window._titanFlushBound) {
 }
 function saveState() {
   appState._updatedAt = Date.now();
+  if (window.__titanActiveSyncFp) appState._syncFp = window.__titanActiveSyncFp;
   const isGiantPack = (typeof QUIZ_DATA !== 'undefined' && Array.isArray(QUIZ_DATA) && QUIZ_DATA.length > 150);
   const mustFlushSync = (typeof srsReviewActive !== 'undefined' && srsReviewActive);
   if (isGiantPack && !mustFlushSync) {
@@ -25862,8 +25890,8 @@ function reconcileSrsWithVault(st) {
         st.leitnerMeta[k] = {
           stage: 1,
           dueDate: today, // Old Leitner bumped same-day retries to +3d/+7d; reset cleanly to Today
-          lastReviewed: Date.now() - 60000,
-          reviews: 1,
+          lastReviewed: Number(raw.nextDue || 0) > 0 ? Math.min(Number(raw.nextDue), Date.now() - 86400000) : 0,
+          reviews: 0,
           lapses: (st.everWrongSet || []).includes(qid) ? 1 : 0,
           mastered: false
         };
@@ -25878,7 +25906,7 @@ function reconcileSrsWithVault(st) {
       st.leitnerMeta[qid] = {
         stage: 1,
         dueDate: today,
-        lastReviewed: Date.now() - 60000,
+        lastReviewed: 0,
         reviews: 0,
         lapses: (st.everWrongSet || []).includes(qid) ? 1 : 0,
         mastered: false
@@ -26224,6 +26252,26 @@ async function scanGlobalSrsAcrossAllVaults() {
   let totalDue = 0;
   let totalTomorrow = 0;
 
+  // v5.4.7: Pre-index localStorage _syncFp aliases once (<2ms) so cross-device UIDs always resolve
+  const fpToLsKeys = {};
+  try {
+    for (let li = 0; li < window.localStorage.length; li++) {
+      const lk = window.localStorage.key(li);
+      if (!lk || !lk.startsWith('brahmastra_titan_v10_') || lk === HEATMAP_STORAGE_KEY) continue;
+      const lraw = safeGetStorage(lk);
+      if (!lraw) continue;
+      try {
+        const lobj = JSON.parse(lraw);
+        if (lobj && typeof lobj === 'object' && typeof lobj._syncFp === 'string' && lobj._syncFp) {
+          if (!fpToLsKeys[lobj._syncFp]) fpToLsKeys[lobj._syncFp] = [];
+          fpToLsKeys[lobj._syncFp].push(lk);
+        }
+      } catch (_) {}
+    }
+  } catch (_) {}
+
+  window.__titanAllVaultFpMap = window.__titanAllVaultFpMap || {};
+
   for (const pr of profiles) {
     const packs = await readPacksFromAnyVaultIDB(pr.id);
     let vDue = 0;
@@ -26233,29 +26281,63 @@ async function scanGlobalSrsAcrossAllVaults() {
       const qIds = Array.isArray(entry.qIds)
         ? entry.qIds
         : ((entry.payload && Array.isArray(entry.payload.questions)) ? entry.payload.questions.map(q => q.id) : []);
-      if (!qIds.length) continue;
+      const qCount = qIds.length || Number(entry.questionCount || 0);
       const title = entry.title || (entry.payload && entry.payload.chapterTitle) || 'Untitled Pack';
       const firstQ = entry.firstQEn || ((entry.payload && entry.payload.questions && entry.payload.questions[0]) ? entry.payload.questions[0].en : 'empty');
-      const sKey = entry.storageKey || ('brahmastra_titan_v10_' + qIds.length + '_' + hashCode(title + '|' + firstQ));
-      if (seenStorageKeys.has(sKey)) continue;
-      seenStorageKeys.add(sKey);
+      const computedLegKey = qCount > 0 ? ('brahmastra_titan_v10_' + qCount + '_' + hashCode(title + '|' + firstQ)) : '';
+      const uidKey = entry.packUid ? ('brahmastra_titan_v10_uid_' + entry.packUid) : '';
+      const entryKey = entry.storageKey ? String(entry.storageKey) : '';
+      const legKey = entry.legacyStorageKey ? String(entry.legacyStorageKey) : computedLegKey;
+      const fpAliasKeys = [].concat(
+        (legKey && fpToLsKeys[legKey]) ? fpToLsKeys[legKey] : [],
+        (computedLegKey && computedLegKey !== legKey && fpToLsKeys[computedLegKey]) ? fpToLsKeys[computedLegKey] : []
+      );
+      const candKeys = Array.from(new Set([uidKey, entryKey, legKey, computedLegKey, ...fpAliasKeys].filter(Boolean)));
+      if (!candKeys.length) continue;
+      const sKey = candKeys[0];
+      if (legKey) {
+        if (uidKey && uidKey !== legKey) window.__titanAllVaultFpMap[uidKey] = legKey;
+        if (entryKey && entryKey !== legKey) window.__titanAllVaultFpMap[entryKey] = legKey;
+      }
+      if (candKeys.some(ck => seenStorageKeys.has(ck))) continue;
+      candKeys.forEach(ck => seenStorageKeys.add(ck));
+
+      const isCurrentPack = (pr.id === currentVaultId && candKeys.includes(STORAGE_KEY));
       let st = null;
-      if (pr.id === currentVaultId && sKey === STORAGE_KEY) {
+      if (isCurrentPack) {
         st = appState;
       } else {
-        try {
-          const raw = safeGetStorage(sKey);
-          if (raw) st = JSON.parse(raw);
-        } catch (e) {}
+        for (let ci = 0; ci < candKeys.length; ci++) {
+          try {
+            const raw = safeGetStorage(candKeys[ci]);
+            if (raw) {
+              const parsedSt = JSON.parse(raw);
+              if (parsedSt && typeof parsedSt === 'object') {
+                st = st
+                  ? (typeof mergeSingleChapterState === 'function' ? mergeSingleChapterState(st, parsedSt) : parsedSt)
+                  : parsedSt;
+              }
+            }
+          } catch (e) {}
+        }
+        if (st && !st.srsPaused && typeof reconcileSrsWithVault === 'function') {
+          try {
+            const stClone = JSON.parse(JSON.stringify(st));
+            reconcileSrsWithVault(stClone);
+            st = stClone;
+          } catch (_) {}
+        }
       }
       if (!st || st.srsPaused) continue;
       const meta = st.leitnerMeta || {};
+      const iterIds = qIds.length > 0 ? qIds : Object.keys(meta).map(k => Number(k)).filter(n => !Number.isNaN(n));
+      if (!iterIds.length) continue;
       let dueCnt = 0;
       let verifyCnt = 0;
       let tmrwCnt = 0;
       const ankiReadyIds = [];
-      for (let i = 0; i < qIds.length; i++) {
-        const qid = qIds[i];
+      for (let i = 0; i < iterIds.length; i++) {
+        const qid = iterIds[i];
         const rec = normalizeSrsRecord(meta[qid]);
         if (!rec || rec.mastered || rec.exportedToAnki || rec.graduatedToRecall) continue;
         if (!rec.verifyOnly) ankiReadyIds.push(qid);
@@ -26282,8 +26364,8 @@ async function scanGlobalSrsAcrossAllVaults() {
           ankiReadyIds,
           questions: (entry.payload && Array.isArray(entry.payload.questions))
             ? entry.payload.questions
-            : ((pr.id === currentVaultId && sKey === STORAGE_KEY && Array.isArray(QUIZ_DATA)) ? QUIZ_DATA : null),
-          isCurrent: (pr.id === currentVaultId && sKey === STORAGE_KEY)
+            : ((isCurrentPack && Array.isArray(QUIZ_DATA)) ? QUIZ_DATA : null),
+          isCurrent: isCurrentPack
         });
       }
     }
@@ -31776,7 +31858,7 @@ function saveChapterToLibrary(payload, setActive = true) {
   if (existingIdx < 0) existingIdx = chapterLibraryCache.findIndex(c => c.id === defaultId);
   const prev = existingIdx >= 0 ? chapterLibraryCache[existingIdx] : null;
   const id = prev ? prev.id : defaultId;
-  const packUid = (payload && payload.packUid) || (prev && prev.packUid) || generatePackUid();
+  const packUid = (payload && payload.packUid) || (prev && prev.packUid) || generatePackUid((payload.chapterTitle || '') + '|' + (payload.questions[0]?.en || ''));
   if (payload && !payload.packUid) payload.packUid = packUid;
   const maxOrder = chapterLibraryCache.reduce((m, c) => Math.max(m, typeof c.order === 'number' ? c.order : 0), 0);
   const activeVidForSave = (typeof currentVaultId !== 'undefined' && currentVaultId) ? currentVaultId : 'default';
@@ -34278,6 +34360,45 @@ const CS_CFG_KEY = 'brahmastra_titan_cloud_sync_cfg_v1';
 const CS_GIST_FILENAME = 'brahmastra_titan_progress_sync.json';
 let csAutoTimer = null;
 let csSyncInFlight = false;
+let csSyncQueued = false;
+let csPendingDirty = false;
+let __csLastResumePullAt = 0;
+let __csMutationEpoch = 0;
+window.__titanAllVaultFpMap = window.__titanAllVaultFpMap || {};
+
+async function hydrateAllVaultFpMap() {
+  try {
+    window.__titanAllVaultFpMap = window.__titanAllVaultFpMap || {};
+    const profiles = (typeof getVaultProfilesList === 'function') ? getVaultProfilesList() : [{ id: 'default' }];
+    for (let pi = 0; pi < profiles.length; pi++) {
+      const pr = profiles[pi];
+      if (!pr || !pr.id) continue;
+      const packs = (typeof readPacksFromAnyVaultIDB === 'function') ? await readPacksFromAnyVaultIDB(pr.id) : [];
+      for (let ei = 0; ei < (packs || []).length; ei++) {
+        const c = packs[ei];
+        if (!c) continue;
+        const sk = c.storageKey || (c.packUid ? ('brahmastra_titan_v10_uid_' + c.packUid) : '');
+        const qCnt = Number(c.questionCount || (Array.isArray(c.qIds) ? c.qIds.length : 0) || (c.payload && Array.isArray(c.payload.questions) ? c.payload.questions.length : 0));
+        const firstQ = c.firstQEn || ((c.payload && c.payload.questions && c.payload.questions[0]) ? c.payload.questions[0].en : 'empty');
+        const title = c.title || (c.payload && c.payload.chapterTitle) || '';
+        const computedLeg = (qCnt > 0 && title && typeof hashCode === 'function')
+          ? ('brahmastra_titan_v10_' + qCnt + '_' + hashCode(title + '|' + firstQ))
+          : '';
+        const leg = c.legacyStorageKey || computedLeg;
+        if (sk && leg && sk !== leg) {
+          window.__titanAllVaultFpMap[sk] = leg;
+        }
+      }
+    }
+  } catch (_) {}
+}
+
+function _stableSyncSerialize(val) {
+  if (val === null || typeof val !== 'object') return JSON.stringify(val);
+  if (Array.isArray(val)) return '[' + val.map(_stableSyncSerialize).join(',') + ']';
+  const keys = Object.keys(val).sort();
+  return '{' + keys.map(k => JSON.stringify(k) + ':' + _stableSyncSerialize(val[k])).join(',') + '}';
+}
 
 function getCloudSyncConfig() {
   try {
@@ -34321,8 +34442,31 @@ function collectAllLocalProgress() {
     }
   } catch (e) {}
   if (STORAGE_KEY && appState) {
+    if (window.__titanActiveSyncFp && !appState._syncFp) appState._syncFp = window.__titanActiveSyncFp;
     map[STORAGE_KEY] = appState;
   }
+  try {
+    const knownMeta = [];
+    if (typeof chapterLibraryCache !== 'undefined' && Array.isArray(chapterLibraryCache)) {
+      chapterLibraryCache.forEach(c => { if (c) knownMeta.push(c); });
+    }
+    if (window.__titanActivePackMeta) knownMeta.push(window.__titanActivePackMeta);
+    knownMeta.forEach(c => {
+      const sk = c.storageKey || (c.packUid ? ('brahmastra_titan_v10_uid_' + c.packUid) : '');
+      const leg = c.legacyStorageKey || '';
+      if (sk && leg && sk !== leg) {
+        window.__titanAllVaultFpMap = window.__titanAllVaultFpMap || {};
+        window.__titanAllVaultFpMap[sk] = leg;
+      }
+    });
+    const fpMap = window.__titanAllVaultFpMap || {};
+    Object.keys(fpMap).forEach(sk => {
+      const leg = fpMap[sk];
+      if (sk && leg && sk !== leg && map[sk] && typeof map[sk] === 'object' && !map[sk]._syncFp) {
+        map[sk]._syncFp = leg;
+      }
+    });
+  } catch (_) {}
   return map;
 }
 
@@ -34456,33 +34600,92 @@ function mergeSingleChapterState(localSt, remoteSt) {
       other.batchRetryHistory) {
     base.batchRetryHistory = Object.assign({}, other.batchRetryHistory, base.batchRetryHistory || {});
   }
-  // Merge Titan SRS metadata: new v3 format ALWAYS beats legacy {box,nextDue}; among v3, latest lastReviewed wins
+  // Merge Titan SRS metadata (v5.4.6 Resurrection-Proof):
+  // Real reviewed/graduated/mastered records ALWAYS beat auto-enrolled reviews:0 placeholders!
   base.leitnerMeta = base.leitnerMeta || {};
   if (other.leitnerMeta) {
+    const _isRealSrs = (r) => Boolean(r && (Number(r.reviews || 0) > 0 || r.mastered || r.graduatedToRecall || r.exportedToAnki));
+    const _srsRank = (r) => {
+      if (!r) return 0;
+      if (r.mastered) return 4;
+      if (r.graduatedToRecall) return 3;
+      if (r.exportedToAnki) return 2;
+      return 1;
+    };
     Object.keys(other.leitnerMeta).forEach(qid => {
-      const a = base.leitnerMeta[qid];
-      const b = other.leitnerMeta[qid];
-      if (!b) return;
-      if (!a) { base.leitnerMeta[qid] = b; return; }
-      const aIsNew = typeof a.stage === 'number';
-      const bIsNew = typeof b.stage === 'number';
+      const aRaw = base.leitnerMeta[qid];
+      const bRaw = other.leitnerMeta[qid];
+      if (!bRaw) return;
+      if (!aRaw) { base.leitnerMeta[qid] = bRaw; return; }
+      const aIsNew = typeof aRaw.stage === 'number';
+      const bIsNew = typeof bRaw.stage === 'number';
       if (bIsNew && !aIsNew) {
-        base.leitnerMeta[qid] = b;
+        base.leitnerMeta[qid] = bRaw;
       } else if (aIsNew && bIsNew) {
-        if (Number(b.lastReviewed || 0) > Number(a.lastReviewed || 0)) {
-          base.leitnerMeta[qid] = b;
+        const aReal = _isRealSrs(aRaw);
+        const bReal = _isRealSrs(bRaw);
+        if (bReal && !aReal) {
+          base.leitnerMeta[qid] = bRaw;
+        } else if (aReal === bReal) {
+          const aTs = Number(aRaw.lastReviewed || 0);
+          const bTs = Number(bRaw.lastReviewed || 0);
+          if (bTs > aTs) {
+            base.leitnerMeta[qid] = bRaw;
+          } else if (bTs === aTs) {
+            const aRev = Number(aRaw.reviews || 0), bRev = Number(bRaw.reviews || 0);
+            if (bRev > aRev || (bRev === aRev && _srsRank(bRaw) > _srsRank(aRaw)) || (bRev === aRev && _srsRank(bRaw) === _srsRank(aRaw) && Number(bRaw.stage || 0) > Number(aRaw.stage || 0))) {
+              base.leitnerMeta[qid] = bRaw;
+            }
+          }
         }
       } else if (!aIsNew && !bIsNew) {
-        if (Number(b.nextDue || 0) > Number(a.nextDue || 0)) {
-          base.leitnerMeta[qid] = b;
+        if (Number(bRaw.nextDue || 0) > Number(aRaw.nextDue || 0)) {
+          base.leitnerMeta[qid] = bRaw;
         }
       }
     });
   }
+  base._syncFp = base._syncFp || other._syncFp || '';
   base._resetAt = Math.max(lReset, rReset);
   reconcileSrsWithVault(base);
   base._updatedAt = Math.max(lTime, rTime, Date.now());
   return base;
+}
+
+function _mergeSingleRecallRec(a, b) {
+  if (!a) return JSON.parse(JSON.stringify(b));
+  if (!b) return JSON.parse(JSON.stringify(a));
+  const aReal = Number(a.reps || 0) > 0 || Boolean(a.mastered) || Number(a.lastReviewMs || 0) > 0;
+  const bReal = Number(b.reps || 0) > 0 || Boolean(b.mastered) || Number(b.lastReviewMs || 0) > 0;
+  let pickB = false;
+  if (bReal && !aReal) {
+    pickB = true;
+  } else if (aReal && !bReal) {
+    pickB = Boolean(b.buriedUntil && Number(b.updatedAt || 0) > Math.max(Number(a.lastReviewMs || 0), Number(a.updatedAt || 0)));
+  } else {
+    const aT = Math.max(Number(a.lastReviewMs || 0), Number(a.updatedAt || 0));
+    const bT = Math.max(Number(b.lastReviewMs || 0), Number(b.updatedAt || 0));
+    pickB = (bT > aT) || (bT === aT && Number(b.reps || 0) > Number(a.reps || 0));
+  }
+  const winner = JSON.parse(JSON.stringify(pickB ? b : a));
+  const loser = pickB ? a : b;
+  if (loser.mastered && !winner.mastered) {
+    const winUnm = Number(winner.masteredChangedAt || 0);
+    const losM = Number(loser.masteredChangedAt || loser.updatedAt || 0);
+    if (winUnm <= losM) { winner.mastered = true; winner.dueDate = null; winner.dueAtMs = 0; }
+  }
+  return winner;
+}
+
+function _mergeRecallMapsResurrectionProof(la, rb) {
+  const outR = {};
+  new Set([...Object.keys(la || {}), ...Object.keys(rb || {})]).forEach(rid => {
+    const a = la ? la[rid] : null;
+    const b = rb ? rb[rid] : null;
+    if (!a && !b) return;
+    outR[rid] = _mergeSingleRecallRec(a, b);
+  });
+  return outR;
 }
 
 function mergeAllProgressMaps(localMap, remoteMap) {
@@ -34508,9 +34711,12 @@ function mergeAllProgressMaps(localMap, remoteMap) {
       new Set([...Object.keys(la), ...Object.keys(rb)]).forEach(dk => {
         const x = la[dk] || {};
         const y = rb[dk] || {};
+        const mergedDedup = Object.assign({}, (y.recallDeduped && typeof y.recallDeduped === 'object') ? y.recallDeduped : {}, (x.recallDeduped && typeof x.recallDeduped === 'object') ? x.recallDeduped : {});
+        const dedupCnt = Object.keys(mergedDedup).length;
         outDays[dk] = {
           newCount: Math.max(Number(x.newCount || 0) || 0, Number(y.newCount || 0) || 0),
-          reviewCount: Math.max(Number(x.reviewCount || 0) || 0, Number(y.reviewCount || 0) || 0),
+          reviewCount: Math.max(Number(x.reviewCount || 0) || 0, Number(y.reviewCount || 0) || 0, dedupCnt),
+          recallDeduped: mergedDedup,
           updatedAt: Math.max(Number(x.updatedAt || 0) || 0, Number(y.updatedAt || 0) || 0)
         };
       });
@@ -34518,23 +34724,7 @@ function mergeAllProgressMaps(localMap, remoteMap) {
     } else if (k.startsWith('titan_fsrs_recall_v1::')) {
       const la = (localMap && localMap[k] && typeof localMap[k] === 'object') ? localMap[k] : {};
       const rb = (remoteMap && remoteMap[k] && typeof remoteMap[k] === 'object') ? remoteMap[k] : {};
-      const outR = {};
-      new Set([...Object.keys(la), ...Object.keys(rb)]).forEach(rid => {
-        const a = la[rid], b = rb[rid];
-        if (!a) { outR[rid] = JSON.parse(JSON.stringify(b)); return; }
-        if (!b) { outR[rid] = JSON.parse(JSON.stringify(a)); return; }
-        const aT = Number(a.updatedAt || 0), bT = Number(b.updatedAt || 0);
-        const winner = JSON.parse(JSON.stringify(bT > aT ? b : a));
-        const loser = bT > aT ? a : b;
-        // Sticky-true mastered merge unless explicitly un-mastered with a newer masteredChangedAt
-        if (loser.mastered && !winner.mastered) {
-          const winUnm = Number(winner.masteredChangedAt || 0);
-          const losM = Number(loser.masteredChangedAt || loser.updatedAt || 0);
-          if (winUnm <= losM) { winner.mastered = true; winner.dueDate = null; winner.dueAtMs = 0; }
-        }
-        outR[rid] = winner;
-      });
-      merged[k] = outR;
+      merged[k] = _mergeRecallMapsResurrectionProof(la, rb);
     } else if (k.startsWith('titan_recall_hidden_v1::')) {
       const la = (localMap && Array.isArray(localMap[k])) ? localMap[k] : [];
       const rb = (remoteMap && Array.isArray(remoteMap[k])) ? remoteMap[k] : [];
@@ -34547,6 +34737,71 @@ function mergeAllProgressMaps(localMap, remoteMap) {
       merged[k] = mergeSingleChapterState(localMap ? localMap[k] : null, remoteMap ? remoteMap[k] : null);
     }
   });
+
+  // v5.4.6 Cross-Device Fingerprint Key Bridge (_syncFp):
+  // If Device A & Device B created different random pk_... UIDs for the SAME pack,
+  // unify BOTH their MCQ SRS states AND Active Recall FSRS-5 maps seamlessly!
+  try {
+    const fpGroups = {};
+    Object.keys(merged).forEach(k => {
+      if (!k.startsWith('brahmastra_titan_v10_') || k === HEATMAP_STORAGE_KEY) return;
+      const st = merged[k];
+      if (!st || typeof st !== 'object') return;
+      const fp = (st._syncFp && typeof st._syncFp === 'string') ? st._syncFp : (!k.includes('_uid_') ? k : '');
+      if (!fp) return;
+      if (!fpGroups[fp]) fpGroups[fp] = new Set();
+      fpGroups[fp].add(k);
+      if (merged[fp] && typeof merged[fp] === 'object') fpGroups[fp].add(fp);
+    });
+    Object.keys(fpGroups).forEach(fp => {
+      const groupKeys = Array.from(fpGroups[fp]);
+      if (groupKeys.length < 2) return;
+      let unifiedSt = null;
+      groupKeys.forEach(gk => {
+        if (merged[gk] && typeof merged[gk] === 'object') {
+          unifiedSt = unifiedSt ? mergeSingleChapterState(unifiedSt, merged[gk]) : merged[gk];
+        }
+      });
+      if (unifiedSt) {
+        unifiedSt._syncFp = fp;
+        groupKeys.forEach(gk => { merged[gk] = JSON.parse(JSON.stringify(unifiedSt)); });
+      }
+      // Bridge Active Recall FSRS-5 maps across the same pack alias group
+      const recMaps = groupKeys.map(gk => merged['titan_fsrs_recall_v1::' + gk]).filter(m => m && typeof m === 'object');
+      if (recMaps.length > 0) {
+        // Normalize auto_<gk>_<qid> rows to canonical qid tag during cross-key fold
+        const canonByRow = {};
+        const isAutoPrefix = (rid, gk) => rid.startsWith('auto_' + gk + '_');
+        groupKeys.forEach(gk => {
+          const m = merged['titan_fsrs_recall_v1::' + gk];
+          if (!m || typeof m !== 'object') return;
+          Object.keys(m).forEach(rid => {
+            const normKey = isAutoPrefix(rid, gk) ? ('__auto_qid__' + rid.slice(('auto_' + gk + '_').length)) : rid;
+            canonByRow[normKey] = canonByRow[normKey] ? _mergeSingleRecallRec(canonByRow[normKey], m[rid]) : JSON.parse(JSON.stringify(m[rid]));
+          });
+        });
+        groupKeys.forEach(gk => {
+          const rebuilt = {};
+          Object.keys(canonByRow).forEach(nk => {
+            const targetRid = nk.startsWith('__auto_qid__') ? ('auto_' + gk + '_' + nk.slice(12)) : nk;
+            rebuilt[targetRid] = JSON.parse(JSON.stringify(canonByRow[nk]));
+          });
+          merged['titan_fsrs_recall_v1::' + gk] = rebuilt;
+        });
+      }
+      // Union hidden rows across the alias group
+      const hidUnion = new Set();
+      groupKeys.forEach(gk => {
+        const arr = merged['titan_recall_hidden_v1::' + gk];
+        if (Array.isArray(arr)) arr.forEach(x => { if (x) hidUnion.add(String(x)); });
+      });
+      if (hidUnion.size > 0) {
+        const hArr = Array.from(hidUnion);
+        groupKeys.forEach(gk => { merged['titan_recall_hidden_v1::' + gk] = hArr.slice(); });
+      }
+    });
+  } catch (_) {}
+
   return merged;
 }
 
@@ -34575,7 +34830,8 @@ function applyMergedProgressToLocal(mergedMap) {
     appState = Object.assign(getDefaultState(), liveSafeMerged);
     reconcileSrsWithVault(appState);
     const newAnsCnt = Object.keys((appState.roundHistory && appState.roundHistory[appState.currentRound]) || {}).length;
-    if (!isTransitioningBatch) {
+    const inProtectedSession = (typeof srsReviewActive !== 'undefined' && srsReviewActive) || Boolean(appState && appState.cbtMode);
+    if (!isTransitioningBatch && !inProtectedSession) {
       if (appState.currentBatchIndex !== prevBatchIdx || newAnsCnt !== prevAnsCnt) {
         renderAll(false);
         requestAnimationFrame(() => window.scrollTo({ top: prevY, behavior: 'auto' }));
@@ -34627,7 +34883,10 @@ function updateCloudSyncBadge(overrideLabel) {
 }
 
 async function runCloudSyncNow(silent) {
-  if (csSyncInFlight) return false;
+  if (csSyncInFlight) {
+    csSyncQueued = true;
+    return false;
+  }
   const cfg = getCloudSyncConfig();
   if (!cfg.token) {
     if (!silent) showToast('⚠️ Paste your GitHub Token first!', true);
@@ -34651,34 +34910,46 @@ async function runCloudSyncNow(silent) {
     let gistId = cfg.gistId;
 
     if (gistId) {
-      const getRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(gistId), { headers });
+      const getRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(gistId) + '?_t=' + Date.now(), { headers, cache: 'no-store' });
       if (!getRes.ok) throw new Error('GitHub Gist read failed (HTTP ' + getRes.status + ')');
       const gistData = await getRes.json();
       const fileObj = gistData.files && gistData.files[CS_GIST_FILENAME];
-      if (fileObj && fileObj.content) {
+      if (fileObj) {
         try {
-          const parsed = JSON.parse(fileObj.content);
-          if (parsed && parsed.chaptersProgress) remoteMap = parsed.chaptersProgress;
+          let rawTxt = fileObj.content || '';
+          if (fileObj.truncated && fileObj.raw_url) {
+            const rawSep = fileObj.raw_url.includes('?') ? '&' : '?';
+            const rawRes = await fetch(fileObj.raw_url + rawSep + '_t=' + Date.now(), { cache: 'no-store' });
+            if (rawRes.ok) rawTxt = await rawRes.text();
+          }
+          if (rawTxt) {
+            const parsed = JSON.parse(rawTxt);
+            if (parsed && parsed.chaptersProgress) remoteMap = parsed.chaptersProgress;
+          }
         } catch (e) {}
       }
     }
 
+    // Hydrate lightweight All-Vault _syncFp map so cross-device random UIDs bridge across EVERY vault
+    await hydrateAllVaultFpMap();
     // Read FRESH localMap AFTER network GET so clicks during GET are NEVER lost!
+    const preSyncEpoch = __csMutationEpoch;
     const prePatchStamp = Number(appState._updatedAt || 0);
     const localMap = collectAllLocalProgress();
     let mergedMap = mergeAllProgressMaps(localMap, remoteMap);
-    const payloadStr = JSON.stringify({
+    const remoteChanged = !gistId || (_stableSyncSerialize(mergedMap) !== _stableSyncSerialize(remoteMap));
+    const payloadStr = remoteChanged ? JSON.stringify({
       schemaVersion: 'brahmastra_titan_sync_1.0',
       syncedAt: Date.now(),
       totalChapters: Object.keys(mergedMap).length,
       chaptersProgress: mergedMap
-    });
+    }) : '';
 
-    const body = JSON.stringify({
+    const body = remoteChanged ? JSON.stringify({
       description: 'Pharma Guru — Private Progress Sync Vault',
       public: false,
       files: { [CS_GIST_FILENAME]: { content: payloadStr } }
-    });
+    }) : '';
 
     if (!gistId) {
       const createRes = await fetch('https://api.github.com/gists', { method: 'POST', headers, body });
@@ -34688,21 +34959,43 @@ async function runCloudSyncNow(silent) {
       cfg.gistId = gistId;
       const gInput = document.getElementById('cs-gist-input');
       if (gInput) gInput.value = gistId;
-    } else {
+    } else if (remoteChanged) {
       const patchRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(gistId), { method: 'PATCH', headers, body });
       if (!patchRes.ok) throw new Error('Failed to update Private Gist (HTTP ' + patchRes.status + ')');
     }
 
-    // ALWAYS re-merge fresh local progress across ALL subjects after PATCH so switching subjects during sync NEVER resurrects cleared SRS cards!
+    // ALWAYS re-merge fresh local progress across ALL subjects & stores (MCQ + Active Recall + Daily Pulse) after network I/O!
     const postPatchLocal = collectAllLocalProgress();
-    const switchedOrMutated = (Number(appState._updatedAt || 0) > prePatchStamp) || (Object.keys(postPatchLocal).some(k => {
+    const mutatedDuringSync = (__csMutationEpoch !== preSyncEpoch) || (Number(appState._updatedAt || 0) > prePatchStamp) || (Object.keys(postPatchLocal).some(k => {
       const a = postPatchLocal[k], b = localMap[k];
       return a && typeof a === 'object' && (!b || typeof b !== 'object' || Number(a._updatedAt || 0) > Number(b._updatedAt || 0));
     }));
     mergedMap = mergeAllProgressMaps(postPatchLocal, mergedMap);
-    if (switchedOrMutated) scheduleAutoCloudSync();
     const syncedCount = applyMergedProgressToLocal(mergedMap);
-    if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
+    if (mutatedDuringSync) {
+      csPendingDirty = true;
+      csSyncQueued = true;
+    } else {
+      csPendingDirty = false;
+    }
+    try {
+      if (window.TitanRecallArena && typeof window.TitanRecallArena.reloadFromStorage === 'function') {
+        window.TitanRecallArena.reloadFromStorage();
+      }
+      if (window.TitanRecallArena && typeof window.TitanRecallArena.hydrateCrossVaultPacksAndPurge === 'function') {
+        await window.TitanRecallArena.hydrateCrossVaultPacksAndPurge();
+      }
+    } catch (_) {}
+    if (typeof scanGlobalSrsAcrossAllVaults === 'function') {
+      try { await scanGlobalSrsAcrossAllVaults(); } catch (_) {}
+    }
+    try {
+      if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') {
+        window.ShastryaTodayHub.refresh();
+      }
+      if (typeof updateSrsUiBadges === 'function') updateSrsUiBadges();
+      if (typeof checkDueBanner === 'function') checkDueBanner();
+    } catch (_) {}
     cfg.lastSync = Date.now();
     saveCloudSyncConfig(cfg);
     if (!silent) showToast('✓ Synced ' + syncedCount + ' chapter(s) across devices!');
@@ -34714,15 +35007,21 @@ async function runCloudSyncNow(silent) {
   } finally {
     csSyncInFlight = false;
     updateCloudSyncBadge();
+    if (csSyncQueued) {
+      csSyncQueued = false;
+      setTimeout(() => { runCloudSyncNow(true); }, 250);
+    }
   }
 }
 
 function scheduleAutoCloudSync() {
+  __csMutationEpoch++;
   const cfg = getCloudSyncConfig();
   if (!cfg.token || !cfg.gistId || !cfg.autoSync) return;
+  csPendingDirty = true;
   if (navigator.onLine === false) { updateCloudSyncBadge('○ Offline'); return; }
   clearTimeout(csAutoTimer);
-  csAutoTimer = setTimeout(() => { runCloudSyncNow(true); }, 4000);
+  csAutoTimer = setTimeout(() => { csAutoTimer = null; runCloudSyncNow(true); }, 1600);
 }
 
 function initCloudSyncUI() {
@@ -34865,10 +35164,44 @@ function initCloudSyncUI() {
   window.addEventListener('offline', () => updateCloudSyncBadge('○ Offline'));
 
   hydrateInputs();
+  const triggerProgressResumeSync = (forceNow) => {
+    const cfg = getCloudSyncConfig();
+    if (!cfg.token || !cfg.gistId || !cfg.autoSync || navigator.onLine === false) return;
+    const now = Date.now();
+    if (!forceNow && (now - __csLastResumePullAt < 2500)) return;
+    __csLastResumePullAt = now;
+    runCloudSyncNow(true);
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      triggerProgressResumeSync(Boolean(csPendingDirty));
+    } else if ((csAutoTimer || csPendingDirty) && !csSyncInFlight) {
+      clearTimeout(csAutoTimer);
+      csAutoTimer = null;
+      runCloudSyncNow(true);
+    }
+  });
+  window.addEventListener('focus', () => triggerProgressResumeSync(Boolean(csPendingDirty)));
+  window.addEventListener('pageshow', (ev) => {
+    if (ev && ev.persisted) triggerProgressResumeSync(true);
+  });
+  window.addEventListener('pagehide', () => {
+    if (csAutoTimer || csPendingDirty) {
+      clearTimeout(csAutoTimer);
+      csAutoTimer = null;
+      runCloudSyncNow(true);
+    }
+  });
+  // Quiet 45s foreground heartbeat so iPad & Mobile stay in live lockstep (lightweight ~50KB progress JSON only)
+  setInterval(() => {
+    if (document.hidden || csSyncInFlight) return;
+    triggerProgressResumeSync(false);
+  }, 45000);
+
   // Auto-pull on startup when connected & online
   const initCfg = getCloudSyncConfig();
   if (initCfg.token && initCfg.gistId && initCfg.autoSync && navigator.onLine !== false) {
-    setTimeout(() => runCloudSyncNow(true), 1200);
+    setTimeout(() => triggerProgressResumeSync(true), 900);
   }
 }
 
@@ -37687,8 +38020,8 @@ async function syncPacksWithCloud(silent) {
     if (typeof __lastIdbWritePromise !== 'undefined' && __lastIdbWritePromise) {
       try { await __lastIdbWritePromise; } catch (e) {}
     }
-    // 1. Fetch Gist metadata & manifest
-    const gRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId), { headers });
+    // 1. Fetch Gist metadata & manifest (cache-busted for iPadOS/Safari freshness)
+    const gRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId) + '?_t=' + Date.now(), { headers, cache: 'no-store' });
     if (!gRes.ok) throw new Error('Gist read failed (HTTP ' + gRes.status + ')');
     const gistData = await gRes.json();
     const gistFiles = gistData.files || {};
@@ -37984,6 +38317,10 @@ async function syncPacksWithCloud(silent) {
       if (typeof refreshVaultProfileSelect === 'function') refreshVaultProfileSelect();
       if (typeof renderChapterLibraryPills === 'function') renderChapterLibraryPills();
       if (typeof renderVaultManagerModal === 'function') renderVaultManagerModal();
+      if (typeof hydrateAllVaultFpMap === 'function') { try { await hydrateAllVaultFpMap(); } catch (_) {} }
+      if (window.TitanRecallArena && typeof window.TitanRecallArena.hydrateCrossVaultPacksAndPurge === 'function') {
+        try { await window.TitanRecallArena.hydrateCrossVaultPacksAndPurge(); } catch (_) {}
+      }
       if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
     }
 
@@ -71948,6 +72285,120 @@ body.theme-night .src-cv-chip.is-recall-chip .cv-cnt-pill {
     width: 100%;
   }
 }
+/* =====================================================================
+   v5.4.6 EXECUTIVE 2-ROW MOBILE TODAY'S REVIEW DOCK (4-THEME NATIVE)
+   Zero title wrapping · Zero subtitle truncation · Tactile CTA grid
+   ===================================================================== */
+.smj-review-dock {
+  gap: 14px !important;
+  padding: 13px 16px !important;
+}
+.smj-review-title-row {
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.smj-review-title {
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em;
+}
+.smj-review-badge {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.smj-review-copy {
+  gap: 4px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.smj-review-sub {
+  display: block !important;
+  line-height: 1.38 !important;
+}
+.smj-review-actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+.smj-review-hub-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 38px !important;
+  padding: 0 14px !important;
+  white-space: nowrap !important;
+}
+.smj-review-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 12px !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 620px) {
+  .smj-review-dock {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    padding: 13px 14px !important;
+    border-radius: 18px !important;
+  }
+  .smj-review-left {
+    width: 100% !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .smj-review-mascot {
+    width: 42px !important;
+    height: 42px !important;
+  }
+  .smj-review-title-row {
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+  }
+  .smj-review-title {
+    font-size: 0.96rem !important;
+    white-space: nowrap !important;
+  }
+  .smj-review-badge {
+    font-size: 0.72rem !important;
+    padding: 2.5px 9px !important;
+  }
+  .smj-review-sub {
+    display: block !important;
+    font-size: 0.77rem !important;
+    line-height: 1.42 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+  .smj-review-actions {
+    display: grid !important;
+    grid-template-columns: auto 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .smj-review-hub-pill {
+    min-width: 82px !important;
+    min-height: 40px !important;
+    padding: 0 16px !important;
+    border-radius: 12px !important;
+    font-size: 0.80rem !important;
+  }
+  .smj-review-cta {
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 0 16px !important;
+    border-radius: 12px !important;
+    font-size: 0.84rem !important;
+    justify-content: center !important;
+  }
+}
+
 
 
 
@@ -72372,6 +72823,12 @@ body.theme-night .src-cv-chip.is-recall-chip .cv-cnt-pill {
           startDueRevisionRound();
           return;
         }
+        const snap = (typeof window.__titanGetGlobalMcqPending === 'function') ? window.__titanGetGlobalMcqPending() : { otherPacks: [] };
+        if (snap.otherPacks && snap.otherPacks.length === 1 && typeof jumpToGlobalSrsPack === 'function') {
+          window.__smjReturnAfterSession = true;
+          jumpToGlobalSrsPack(snap.otherPacks[0].vaultId, snap.otherPacks[0].packId, true);
+          return;
+        }
         if (typeof openSrsModal === 'function') {
           openSrsModal(false);
           return;
@@ -72754,6 +73211,12 @@ body.theme-night .src-cv-chip.is-recall-chip .cv-cnt-pill {
         renderReviewDock();
         renderBedtime();
       }
+    });
+    window.addEventListener('storage', () => {
+      try {
+        renderPulse();
+        renderReviewDock();
+      } catch (_) {}
     });
   }
 
@@ -73470,11 +73933,24 @@ body.theme-night .src-cv-chip.is-recall-chip .cv-cnt-pill {
           const lRec = lMap[rk];
           if (!lRec || typeof lRec !== 'object') return;
           const uRec = uMap[rk];
-          const lTs = Math.max(Number(lRec.lastReviewMs || 0), Number(lRec.updatedAt || 0));
-          const uTs = uRec ? Math.max(Number(uRec.lastReviewMs || 0), Number(uRec.updatedAt || 0)) : -1;
-          if (!uRec || lTs > uTs) {
+          if (!uRec) {
             uMap[rk] = lRec;
             changed = true;
+          } else if (typeof _mergeSingleRecallRec === 'function') {
+            const win = _mergeSingleRecallRec(uRec, lRec);
+            if (JSON.stringify(win) !== JSON.stringify(uRec)) {
+              uMap[rk] = win;
+              changed = true;
+            }
+          } else {
+            const lReal = Number(lRec.reps || 0) > 0 || Boolean(lRec.mastered) || Number(lRec.lastReviewMs || 0) > 0;
+            const uReal = Number(uRec.reps || 0) > 0 || Boolean(uRec.mastered) || Number(uRec.lastReviewMs || 0) > 0;
+            const lTs = Math.max(Number(lRec.lastReviewMs || 0), Number(lRec.updatedAt || 0));
+            const uTs = Math.max(Number(uRec.lastReviewMs || 0), Number(uRec.updatedAt || 0));
+            if ((lReal && !uReal) || (lReal === uReal && lTs > uTs)) {
+              uMap[rk] = lRec;
+              changed = true;
+            }
           }
         });
         if (changed) localStorage.setItem(recUid, JSON.stringify(uMap));
@@ -75671,8 +76147,23 @@ body.theme-night .src-cv-chip.is-recall-chip .cv-cnt-pill {
 
   window.purgeOrphanedLegacyRecallKeys = purgeOrphanedLegacyRecallKeys;
   window.reconcilePackFsrsKeys = reconcilePackFsrsKeys;
+  function reloadRecallFromStorage() {
+    try {
+      const pk = arenaState.packKey || getActivePackKey();
+      if (pk) {
+        arenaState.fsrsMap = loadRecallMap(pk);
+        if (arenaState.open) {
+          pickNextActiveRow(null);
+          renderAtlasStream(false);
+        }
+      }
+      updateRecallBadges();
+    } catch (_) {}
+  }
+
   window.TitanRecallArena = {
     open: openRecallArena,
+    reloadFromStorage: reloadRecallFromStorage,
     launchPack: launchActiveRecallArena,
     openSmartDue: openSmartRecallDue,
     openSmartRecallDue: openSmartRecallDue,
