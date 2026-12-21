@@ -2066,6 +2066,33 @@ body.genie-speaker-open .guru-live-dock #guru-text-input {
   background: rgba(239, 68, 68, 0.85);
   border-color: #ef4444;
 }
+.guru-dock-btn.guru-flow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #e2e8f0;
+  letter-spacing: 0.01em;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease, transform 0.14s ease, color 0.18s ease;
+}
+.guru-dock-btn.guru-flow-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+.guru-dock-btn.guru-flow-btn:active {
+  transform: scale(0.94);
+}
+.guru-dock-btn.guru-flow-btn.is-flow-on {
+  background: linear-gradient(135deg, #10b981, #6366f1) !important;
+  border-color: rgba(167, 243, 208, 0.78) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.48), 0 0 22px rgba(99, 102, 241, 0.30);
+}
+.guru-dock-btn.guru-flow-btn.is-flow-on svg {
+  transform: translateX(1px);
+}
 
 
 /* =====================================================================
@@ -23008,7 +23035,7 @@ body {
           <span>🔁 Backup API Keys (Optional Auto-Failover Pool)</span>
           <span id="voice-key-pool-badge" style="font-size:0.70rem; color:#10b981; font-weight:800;"></span>
         </label>
-        <textarea class="voice-field" id="voice-backup-keys" rows="2" style="resize:vertical;font-family:monospace;font-size:0.78rem;line-height:1.4;" placeholder="Optional: Paste 1–5 backup API keys (one per line or comma-separated) for seamless auto-failover..." autocomplete="off"></textarea>
+        <textarea class="voice-field" id="voice-backup-keys" rows="3" style="resize:vertical;font-family:monospace;font-size:0.78rem;line-height:1.4;" placeholder="Optional: Paste up to 20+ backup API keys (one per line or comma-separated) for non-stop Live Voice &amp; Flow auto-rotation..." autocomplete="off"></textarea>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -23077,8 +23104,7 @@ body {
       </div>
     </div>
     <div class="guru-dock-btn-group" style="display:flex; gap:5px; flex-shrink:0; align-items:center;">
-      <button type="button" class="guru-dock-btn" id="btn-guru-hook" title="Instant Desi Phonetic / Visual Memory Hook" style="padding:5px 8px; font-size:0.86rem;">💡</button>
-      <button type="button" class="guru-dock-btn" id="btn-guru-basic" title="Zero-Level Ultra-Basic Explanation" style="padding:5px 8px; font-size:0.86rem;">😵‍💫</button>
+      <button type="button" class="guru-dock-btn guru-flow-btn" id="btn-guru-flow" aria-pressed="false" title="Toggle Hands-Free Flow Mode (Voice Autopilot + Surety Lock)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2.2-4 5.2-4 7.4 0s5.2 4 7.4 0c1.2-2.2 2.7-3.2 4.2-3"/><path d="M18 6l3 3-3 3"/></svg><span>Flow</span></button>
       <button type="button" class="guru-dock-btn" id="btn-guru-mute" title="Tap to Interrupt or Mute Hands-Free Mic">🎙️ Live</button>
       <button type="button" class="guru-dock-btn btn-end" id="btn-guru-stop" title="End Session">End</button>
     </div>
@@ -27730,6 +27756,17 @@ let guruLiveConnected = false;
 let guruSwitchDebounce = null;
 let guruSessionMode = 'tutor'; // 'tutor' (card 🎙️) | 'quiz' (top-bar 🎯 Hands-Free Quiz Mode)
 let guruWakeLock = null;
+let guruFlowMode = false;
+let __guruFlowToggling = false;
+let __guruLastFlowToolAt = 0;
+let __guruFlowLockDebounceAt = 0;
+let __guruIntentionalReconnect = false;
+let __guruMidSessionRotations = 0;
+let __guruMidSessionRotWindow = 0;
+let __voiceKeyCursor = 0;
+let __voiceActiveLiveKey = '';
+const VOICE_KEY_COOLDOWN_MS = 15 * 60 * 1000;
+const VOICE_KEY_CD_STORE = 'titan_voice_key_cd_v1';
 
 async function acquireGuruWakeLock() {
   try {
@@ -27768,14 +27805,93 @@ function getVoiceConfig() {
 
 function saveVoiceConfig(cfg) {
   safeSetStorage(VOICE_CFG_KEY, JSON.stringify(cfg));
+  try { window.sessionStorage.removeItem(VOICE_KEY_CD_STORE); } catch (_) {}
+  __voiceKeyCursor = 0;
   updateVoiceHeaderBtn();
+}
+
+function getVoiceKeyPool(cfg) {
+  const out = [];
+  const pushK = (raw) => {
+    const clean = String(raw || '').replace(/[^\x21-\x7E]/g, '').trim();
+    if (clean.length >= 16 && !out.includes(clean)) out.push(clean);
+  };
+  if (cfg) {
+    pushK(cfg.apiKey);
+    if (Array.isArray(cfg.backupApiKeys)) cfg.backupApiKeys.forEach(pushK);
+  }
+  return out;
+}
+
+function getVoiceKeyCooldownMap() {
+  try {
+    const raw = window.sessionStorage.getItem(VOICE_KEY_CD_STORE);
+    const map = raw ? JSON.parse(raw) : {};
+    const now = Date.now();
+    const clean = {};
+    Object.keys(map || {}).forEach(k => {
+      if (Number(map[k] || 0) > now) clean[k] = Number(map[k]);
+    });
+    return clean;
+  } catch (_) { return {}; }
+}
+
+function markVoiceKeyCooldown(key, ms) {
+  if (!key) return;
+  try {
+    const map = getVoiceKeyCooldownMap();
+    map[key] = Date.now() + (ms || VOICE_KEY_COOLDOWN_MS);
+    window.sessionStorage.setItem(VOICE_KEY_CD_STORE, JSON.stringify(map));
+  } catch (_) {}
+}
+
+function pickHealthyVoiceKey(cfg, excludeSet) {
+  const pool = getVoiceKeyPool(cfg);
+  if (pool.length === 0) return { key: '', index: 0, total: 0 };
+  const cdMap = getVoiceKeyCooldownMap();
+  const now = Date.now();
+  const skip = excludeSet instanceof Set ? excludeSet : new Set();
+  for (let off = 0; off < pool.length; off++) {
+    const idx = (__voiceKeyCursor + off) % pool.length;
+    const k = pool[idx];
+    if (skip.has(k)) continue;
+    if (!cdMap[k] || cdMap[k] <= now) {
+      __voiceKeyCursor = idx;
+      return { key: k, index: idx + 1, total: pool.length };
+    }
+  }
+  let bestIdx = -1;
+  let bestTs = Infinity;
+  for (let i = 0; i < pool.length; i++) {
+    if (skip.has(pool[i])) continue;
+    const ts = Number(cdMap[pool[i]] || 0);
+    if (ts < bestTs) { bestTs = ts; bestIdx = i; }
+  }
+  if (bestIdx >= 0) {
+    __voiceKeyCursor = bestIdx;
+    return { key: pool[bestIdx], index: bestIdx + 1, total: pool.length };
+  }
+  return { key: '', index: 0, total: pool.length };
+}
+
+function updateGuruFlowBtn() {
+  const fb = document.getElementById('btn-guru-flow');
+  if (!fb) return;
+  const supported = (guruSessionMode !== 'chat_live' && guruSessionMode !== 'doc_live');
+  fb.style.display = supported ? 'inline-flex' : 'none';
+  fb.classList.toggle('is-flow-on', Boolean(guruFlowMode && supported));
+  fb.setAttribute('aria-pressed', String(Boolean(guruFlowMode && supported)));
+  fb.title = guruFlowMode
+    ? 'Flow Mode ON — Hands-Free Voice Autopilot + Surety Lock (Tap to turn OFF)'
+    : 'Toggle Hands-Free Flow Mode (Voice Autopilot + Surety Lock)';
 }
 
 function updateVoiceHeaderBtn() {
   const btn = document.getElementById('btn-open-voice');
   if (!btn) return;
   const cfg = getVoiceConfig();
-  btn.textContent = cfg.apiKey ? '🎙️ Titan Guru' : '🎙️ Guru Setup';
+  const pool = getVoiceKeyPool(cfg);
+  btn.textContent = pool.length > 0 ? '🎙️ Titan Guru' : '🎙️ Guru Setup';
 }
 
 function parseBackupKeysInput() {
@@ -27783,16 +27899,22 @@ function parseBackupKeysInput() {
   if (!el) return [];
   return Array.from(new Set(String(el.value || '').split(/[\n,;\s]+/).map(k => k.replace(/[^\x21-\x7E]/g, '').trim()).filter(k => k.length >= 16)));
 }
+function refreshVoiceKeyPoolBadge() {
+  const badge = document.getElementById('voice-key-pool-badge');
+  if (!badge) return;
+  const pRaw = String((document.getElementById('voice-api-key') || {}).value || '').replace(/[^\x21-\x7E]/g, '').trim();
+  const backups = parseBackupKeysInput();
+  const pool = [];
+  if (pRaw.length >= 16) pool.push(pRaw);
+  backups.forEach(k => { if (!pool.includes(k)) pool.push(k); });
+  badge.textContent = pool.length > 1 ? `🔑 ${pool.length} Keys Active` : (pool.length === 1 ? '🔑 1 Key Active' : '');
+}
 function openVoiceModal() {
   const cfg = getVoiceConfig();
   document.getElementById('voice-api-key').value = cfg.apiKey;
   const bkEl = document.getElementById('voice-backup-keys');
   if (bkEl) bkEl.value = (cfg.backupApiKeys || []).join('\n');
-  const badge = document.getElementById('voice-key-pool-badge');
-  if (badge) {
-    const total = (cfg.apiKey ? 1 : 0) + (cfg.backupApiKeys || []).filter(k => k !== cfg.apiKey).length;
-    badge.textContent = total > 1 ? `🔑 ${total} Keys Active` : (total === 1 ? '🔑 1 Key Active' : '');
-  }
+  refreshVoiceKeyPoolBadge();
   document.getElementById('voice-model-sel').value = cfg.model;
   document.getElementById('voice-name-sel').value = cfg.voiceName;
   document.getElementById('voice-style-sel').value = cfg.style;
@@ -28165,6 +28287,11 @@ function stopActiveVoicePlayback() {
   });
   releaseGuruWakeLock();
   guruSessionMode = 'tutor';
+  guruFlowMode = false;
+  __guruFlowToggling = false;
+  __guruIntentionalReconnect = false;
+  __voiceActiveLiveKey = '';
+  updateGuruFlowBtn();
   document.body.classList.remove('doc-live-active');
   const _spb = document.getElementById('pdf-pointer-ball'); if (_spb) _spb.classList.remove('is-spot-armed');
   if (typeof window.__resetDocGenieDockPos === 'function') window.__resetDocGenieDockPos();
@@ -28219,19 +28346,27 @@ function formatQuestionContextSnippet(q) {
     if (q.analogy) parts.push(`Built-in Analogy: ${cleanTextForSpeech(q.analogy)}`);
     if (q.compare) parts.push(`Comparison Strip: ${cleanTextForSpeech(q.compare)}`);
     if (q.optionsText) parts.push(`Options / Pairs / Steps on Screen: ${cleanTextForSpeech(q.optionsText)}`);
+    if (q.ctaLabel) parts.push(`Bottom Action Button on Screen: ${cleanTextForSpeech(q.ctaLabel)}`);
+    if (q.nextCardHint) parts.push(`What Comes Immediately Next: ${cleanTextForSpeech(q.nextCardHint)}`);
     if (q.cardKind === 'teach' || q.cardKind === 'learn_complete') {
       if (q.insight) parts.push(`Key Exam Insight: ${cleanTextForSpeech(q.insight)}`);
-      parts.push(`RULE: Explain THIS exact Learn Card naturally in warm conversational Hindi with everyday Indian examples. NEVER ask for MCQ A/B/C/D option lock ("ताला लगा दें क्या?").`);
+      parts.push(guruFlowMode
+        ? `FLOW MODE RULE: Explain THIS exact Learn Card like a vivid eyes-free story so the student understands everything without looking at the screen. When done, look at "Bottom Action Button on Screen" / "What Comes Immediately Next" and warmly ask permission to proceed (e.g., "आका, समझ आ गया? अब Quick Recall का सवाल पूछूँ?" or "अगले हिस्से पर चलें?").`
+        : `RULE: Explain THIS exact Learn Card naturally in warm conversational Hindi with everyday Indian examples. NEVER ask for MCQ A/B/C/D option lock ("ताला लगा दें क्या?").`);
     } else if (q.isAnswered) {
       parts.push(`STATUS: Student ALREADY answered/checked this drill on screen.`);
       if (q.correctAnswer) parts.push(`Correct Answer: ${cleanTextForSpeech(q.correctAnswer)}`);
       if (q.insight) parts.push(`Key Exam Insight: ${cleanTextForSpeech(q.insight)}`);
-      parts.push(`RULE: Explain clearly why this answer works and lock the concept into memory. NEVER ask for MCQ A/B/C/D option lock.`);
+      parts.push(guruFlowMode
+        ? `FLOW MODE RULE: Briefly reinforce why this answer wins and ask if ready to move to the next card ("आगे बढ़ें आका?").`
+        : `RULE: Explain clearly why this answer works and lock the concept into memory. NEVER ask for MCQ A/B/C/D option lock.`);
     } else {
       parts.push(`STATUS: Student has NOT answered this Learn drill yet.`);
       if (q.correctAnswer) parts.push(`Hidden Correct Answer (DO NOT SPOIL unless student explicitly asks!): ${cleanTextForSpeech(q.correctAnswer)}`);
       if (q.insight) parts.push(`Key Insight (for gentle hinting): ${cleanTextForSpeech(q.insight)}`);
-      parts.push(`RULE: Guide the student with smart hints and everyday analogies WITHOUT spoiling the final answer unless they explicitly ask for the answer. NEVER ask for MCQ A/B/C/D option lock.`);
+      parts.push(guruFlowMode
+        ? `FLOW MODE RULE: Read this drill clearly for eyes-free listening WITHOUT spoiling the answer. If the student states an answer with clear certainty, IMMEDIATELY call flow_submit_answer. If they sound unsure or ask "क्या ये होगा?", DO NOT lock — give a 1-line hint and ask for confirmation.`
+        : `RULE: Guide the student with smart hints and everyday analogies WITHOUT spoiling the final answer unless they explicitly ask for the answer. NEVER ask for MCQ A/B/C/D option lock.`);
     }
     return parts.join('\n');
   }
@@ -28250,14 +28385,20 @@ function formatQuestionContextSnippet(q) {
     return `ACTIVE ACADEMIC QUESTION (LOCKED TO SINGLE QUESTION ON SCREEN):\nSubject: ${q.acadSubject || ''}\nUnit: ${q.acadUnit || ''}\nQuestion / Topic: ${cleanTextForSpeech(q.en || '')}\nMarks: ${q.acadMarks || '10-15 Marks'}\nKeywords: ${q.acadKeywords || ''}\nTextbook Answer on Screen:\n${cleanTextForSpeech(q.flowHtml || '')}\nExam Tip: ${cleanTextForSpeech(q.hook || '')}\nRULE: Stay 100% locked to THIS single Academic question & answer shown on screen. Explain it clearly in warm conversational Hindi with everyday Indian examples and exam-writing tips. Never ask for MCQ A/B/C/D option lock unless the student asks.`;
   }
   if (q && q.__isRecallArena) {
+    if (q.isComplete) {
+      return `ACTIVE SCREEN: ACTIVE RECALL ARENA — ALL DUE CARDS COMPLETE!\nCongratulate the student warmly in Hindi for finishing all due Active Recall cards in this pack.`;
+    }
     return [
       `ACTIVE SCREEN: LIVING VERTICAL ATLAS — ACTIVE RECALL ARENA (NOT AN MCQ)`,
       `Concept Family Block: ${cleanTextForSpeech(q.topic || 'Active Recall')}`,
       `Prompt on Screen: ${cleanTextForSpeech(q.en || '')}`,
       `Reveal Status: ${q.isRevealed ? 'ANSWER REVEALED BY STUDENT' : 'ANSWER STILL VEILED / HIDDEN'}`,
+      q.dueRemaining ? `Remaining Due Cards: ${q.dueRemaining}` : '',
       q.isRevealed && q.oneLiner ? `Revealed Answer: ${cleanTextForSpeech(q.oneLiner)}` : '',
       `GUIDANCE: ${cleanTextForSpeech(q.hi || '')}`,
-      `RULE: NEVER mention MCQ options A/B/C/D or ask "ताला लगा दें क्या?". Follow the Reveal Status strictly!`
+      guruFlowMode
+        ? `FLOW MODE RULE: If veiled, read the prompt clearly and let the student recall it aloud. When they answer (or say reveal/बताओ), call flow_recall_action(action="reveal"), check their answer against the revealed fact + trap, and ask them to rate it (Again, Hard, Good, or Easy) — then call flow_recall_action with their rating!`
+        : `RULE: NEVER mention MCQ options A/B/C/D or ask "ताला लगा दें क्या?". Follow the Reveal Status strictly!`
     ].filter(Boolean).join('\n');
   }
   const hist = typeof getActiveHist === 'function' ? getActiveHist() : {};
@@ -28351,15 +28492,39 @@ ULTRA-HUMANIZED GENIE VOICE & EMOTIONAL INTELLIGENCE RULES:
 4. INCINERATE JARGON: Turn every dry textbook line into a vivid, unforgettable real-life Indian picture.
 5. CREATOR IDENTITY: If anyone ever asks who created or built you (or this app), proudly and warmly say you were crafted by Pradeep Prajapati ("मुझे प्रदीप प्रजापति ने बड़े प्यार और मेहनत से बनाया है!") — NEVER say Google or an AI company built you.
 6. PLAYFUL ROAST & GENTLE REDIRECT: If the student goes too far off-topic, over-probes personal/random things, or starts procrastinating, deliver a light, affectionate, witty one-liner roast that genuinely makes them laugh and relieves their stress—then smoothly bring them back to the study mission with warmth (never preachy, never rude, always emotionally perceptive).
-7. OPTIONAL OPTION LOCK: If the student asks you to lock an option, confirm once ("पक्का ताला लगा दें आका?") and call lock_mcq_option (or [LOCK:X]). If they ask to move on, call go_to_next_question (or [NEXT_Q]).${ctx}`;
+7. OPTIONAL OPTION LOCK: If the student asks you to lock an option, confirm once ("पक्का ताला लगा दें आका?") and call lock_mcq_option (or [LOCK:X]). If they ask to move on, call go_to_next_question (or [NEXT_Q]).${guruFlowMode ? `
+
+========================================================================
+HANDS-FREE FLOW AUTOPILOT PROTOCOL (ACTIVE RIGHT NOW — STRICTLY FOLLOW!)
+========================================================================
+The student has activated FLOW MODE (they may be cooking, walking, or resting their eyes — NOT looking at the screen!). You are their hands-free voice co-pilot across Learn Mode, Active Recall Arena, and Pro Mode MCQs:
+A. EYES-FREE STORYTELLING FOR CONCEPT CARDS (Learn Mode):
+   - Paint the full concept like a crystal-clear cinema story in conversational Hindi: unpack Title, read any Formula cleanly in spoken words, explain the core idea, analogy, and comparison strip so they understand 100% WITHOUT seeing the screen!
+   - At the end of a Concept card, inspect "Bottom Action Button on Screen" and "What Comes Immediately Next", then ask naturally:
+     * If Quick Recall / Drill is next: "आका, पूरी कहानी दिमाग़ में बैठ गई? अब Quick Recall का सवाल पूछूँ?"
+     * If Continue (next concept bite) is next: "आका, यह हिस्सा मक्खन क्लियर है? अगले हिस्से पर चलें?"
+     * If Level Complete: congratulate warmly and ask "अब Pro Mode शुरू करें आका?"
+B. SURETY vs DOUBT ANSWER-LOCKING (GOLDEN RULE):
+   - HIGH SURETY (Confident statement like "इसका आंसर B ही होगा", "पक्का True है", "C लॉक कर दो", "B होगा", "पहला वाला ही है", or clearly stating the exact choice with conviction): IMMEDIATELY call \`flow_submit_answer\` (do NOT ask "पक्का ताला लगा दें क्या?" again!). Then announce Right/Wrong warmly + 1 crisp Exam Trap/Insight line + ask "आगे बढ़ें आका?"
+   - DOUBT / QUESTIONING TONE (Uncertain phrasing like "क्या इसका B होगा?", "शायद True लग रहा है?", "B या C में कंफ्यूजन है", "पता नहीं B है क्या?"): NEVER call \`flow_submit_answer\`! Instead give a sharp 1-line first-principles clue/hint and ask: "आका, यहाँ यह नियम लगता है — तो क्या इस पर पक्का ताला लगा दें?" Lock ONLY after they confirm!
+   - AMBIENT / KITCHEN NOISE SAFETY: If audio is cut off, faint, or background noise (cooker whistle, utensils, fan), NEVER call any tool — politely say "आका, आवाज़ थोड़ी कटी, एक बार फिर से बता दीजिए?"
+C. VERBAL MATCH & SEQUENCE ORDER DRILLS (Learn Mode):
+   - For Match-the-Pairs: read the left & right items clearly and ask them to pair them verbally; once they give the right pairs, call \`flow_submit_answer\` with answer="all_verified".
+   - For Sequence Order: read the scrambled steps clearly and ask for the right order; once they state the exact correct order, call \`flow_submit_answer\` with answer="verified_sequence".
+D. NAVIGATION BY VOICE:
+   - When the student gives consent to proceed ("हाँ", "हूँ", "बिल्कुल", "पूछो", "आगे बढ़ो", "चलो", "next"), IMMEDIATELY call \`flow_advance\` (and immediately narrate the new card returned in toolResponse!).
+   - When the student asks to go back ("पीछे जाओ", "पिछला कार्ड", "previous", "दोबारा पुराना वाला"), call \`flow_go_prev\`.
+E. ACTIVE RECALL ARENA FLOW:
+   - Read the Prompt cleanly while keeping the answer hidden.
+   - When student recalls their answer aloud (or asks to reveal), call \`flow_recall_action(action="reveal")\`, compare their recall against the revealed answer + exam trap, and ask: "कैसा लगा आका — Again, Hard, Good या Easy?"
+   - Once they rate it, call \`flow_recall_action\` with \`rate_again\`, \`rate_hard\`, \`rate_good\`, \`rate_easy\`, or \`master\` (if they say "मास्टर कर दो / पक्का याद है"), then immediately read the next due card returned in toolResponse!
+   - If using text fallback without tool-calling, append exact tags at the end ONLY when executing an action: [FLOW_ADVANCE], [FLOW_PREV], [FLOW_ANS:value], [FLOW_RECALL:action].` : ''}${ctx}`;
 }
 
 // KBC VOICE OPTION LOCK + AUTO-NEXT QUESTION EXECUTOR (SHUFFLED-SAFE!)
 function executeGuruLockOption(letterRaw) {
   if (guruActiveQ && (guruActiveQ.__isLearnCard || guruActiveQ.__isJourneyMap || guruActiveQ.__isAcademicNote || guruActiveQ.__isRecallArena)) return { ok: false, error: 'MCQ option lock is only available in Pro MCQ Mode.' };
-  const letter = String(letterRaw || '').trim().toUpperCase().replace(/[^ABCD]/g, '').slice(0, 1);
-  const dispIdx = ['A', 'B', 'C', 'D'].indexOf(letter);
-  if (dispIdx < 0 || !activeSpeakingQid || activeSpeakingQid === 'test') {
+  if (!activeSpeakingQid || activeSpeakingQid === 'test') {
     return { ok: false, error: 'No active question or invalid option letter' };
   }
   const q = QUIZ_DATA.find(x => x.id === activeSpeakingQid);
@@ -28369,6 +28534,32 @@ function executeGuruLockOption(letterRaw) {
     return { ok: true, alreadyAnswered: true, isCorrect: hist[q.id].status === 'correct', correctAnswer: cleanTextForSpeech(q.opts[q.ans]) };
   }
   const order = (appState && appState.optionOrders && appState.optionOrders[q.id]) || [0, 1, 2, 3];
+  const rawClean = String(letterRaw || '').trim();
+  const rawLower = rawClean.toLowerCase();
+  let dispIdx = -1;
+  const exactTokenM = rawLower.match(/^(?:option|opt|answer|ans|choice|विकल्प|ऑप्शन)?\s*([abcd1234])(?:\s*[\.\):])?$/i);
+  if (exactTokenM) {
+    dispIdx = { a: 0, '1': 0, b: 1, '2': 1, c: 2, '3': 2, d: 3, '4': 3 }[exactTokenM[1].toLowerCase()];
+  } else if (/^(?:first|1st|pehla|pahla|पहला)(?:\s+(?:option|wala|वाला))?$/i.test(rawLower)) {
+    dispIdx = 0;
+  } else if (/^(?:second|2nd|doosra|dusra|दूसरा)(?:\s+(?:option|wala|वाला))?$/i.test(rawLower)) {
+    dispIdx = 1;
+  } else if (/^(?:third|3rd|teesra|tisra|तीसरा)(?:\s+(?:option|wala|वाला))?$/i.test(rawLower)) {
+    dispIdx = 2;
+  } else if (/^(?:fourth|4th|chautha|चौथा)(?:\s+(?:option|wala|वाला))?$/i.test(rawLower)) {
+    dispIdx = 3;
+  } else if (rawLower.length >= 2) {
+    const dispTexts = order.map(idx => cleanTextForSpeech((q.opts && q.opts[idx]) || '').toLowerCase());
+    dispIdx = dispTexts.findIndex(txt => txt && txt === rawLower);
+    if (dispIdx < 0) {
+      const partialMatches = dispTexts.map((txt, idx) => (txt && (txt.includes(rawLower) || (txt.length >= 2 && rawLower.includes(txt)))) ? idx : -1).filter(i => i >= 0);
+      if (partialMatches.length === 1) dispIdx = partialMatches[0];
+    }
+  }
+  if (dispIdx < 0 || dispIdx > 3) {
+    return { ok: false, error: 'Could not unambiguously match option. Clarify A, B, C, or D.' };
+  }
+  const letter = ['A', 'B', 'C', 'D'][dispIdx];
   const origIdx = order[dispIdx];
   handleAnswerClick(q.id, origIdx);
   const isCorrect = (origIdx === q.ans);
@@ -28413,6 +28604,281 @@ function executeGuruGoNextQuestion() {
   if (nextQ) updateGuruLiveContextPill(`${guruSessionMode === 'quiz' ? '🎯 Voice Quiz' : '🎯 Pro Mode'} · Q#${nextQ.id}`, true);
   guruChatHistory = [];
   return { ok: true, nextQuestionId: nextQid, context: formatQuestionContextSnippet(nextQ) };
+}
+
+function executeGuruGoPrevQuestion() {
+  if (guruActiveQ && (guruActiveQ.__isLearnCard || guruActiveQ.__isJourneyMap || guruActiveQ.__isAcademicNote || guruActiveQ.__isRecallArena)) {
+    return { ok: false, error: 'Previous MCQ navigation is only available in Pro MCQ Mode.' };
+  }
+  const { slice } = getActiveBatchSlice();
+  const curIdx = slice.indexOf(activeSpeakingQid);
+  if (curIdx <= 0) return { ok: false, message: 'Already on the first question of this batch.' };
+  const prevQid = slice[curIdx - 1];
+  const el = document.getElementById('q-' + prevQid);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const oldBtn = document.getElementById('speak-' + activeSpeakingQid);
+  if (oldBtn) { oldBtn.classList.remove('is-loading', 'is-speaking'); oldBtn.textContent = '🎙️'; }
+  const newBtn = document.getElementById('speak-' + prevQid);
+  if (newBtn) { newBtn.classList.add('is-speaking'); newBtn.textContent = '✨'; }
+  activeSpeakingQid = prevQid;
+  const prevQ = QUIZ_DATA.find(x => x.id === prevQid);
+  guruActiveQ = prevQ;
+  const titleEl = document.getElementById('guru-dock-title');
+  if (titleEl && prevQ) titleEl.textContent = `${guruSessionMode === 'quiz' ? '🎯 Voice Quiz' : 'Titan Guru'} · Q#${prevQ.id}`;
+  if (prevQ) updateGuruLiveContextPill(`${guruSessionMode === 'quiz' ? '🎯 Voice Quiz' : '🎯 Pro Mode'} · Q#${prevQ.id}`, true);
+  guruChatHistory = [];
+  return { ok: true, prevQuestionId: prevQid, context: formatQuestionContextSnippet(prevQ) };
+}
+
+function getFreshActiveOmniContext() {
+  if (document.body.classList.contains('recall-arena-open') && typeof window.__getRecallLiveGenieContext === 'function') {
+    return window.__getRecallLiveGenieContext();
+  }
+  if (document.querySelector('#smj-learn-overlay.open') && typeof window.__getSmjLiveGenieContext === 'function') {
+    return window.__getSmjLiveGenieContext();
+  }
+  if (guruActiveQ && !guruActiveQ.__isLearnCard && !guruActiveQ.__isRecallArena && !guruActiveQ.__isJourneyMap && !guruActiveQ.__isAcademicNote) {
+    const q = (typeof QUIZ_DATA !== 'undefined') ? QUIZ_DATA.find(x => String(x.id) === String(activeSpeakingQid)) : null;
+    if (q) return q;
+  }
+  return guruActiveQ;
+}
+
+function buildFlowKickoffPrompt(q) {
+  if (!q) return 'हुकुम आका! Flow मोड चालू है — 2 लाइन का प्यारा स्वागत बोलो और बताओ कि क्या पढ़ना शुरू करें।';
+  if (q.__isLearnCard) {
+    if (q.cardKind === 'teach') {
+      return 'Flow मोड चालू है! मान लो मैं स्क्रीन नहीं देख रहा — इस Learn Concept कार्ड को पूरी कहानी, फॉर्मूला और देसी उदाहरण के साथ मक्खन की तरह समझाओ, फिर नीचे के बटन के हिसाब से पूछो कि क्या आगे बढ़ें या Quick Recall का सवाल पूछें।';
+    }
+    if (q.cardKind === 'learn_complete') {
+      return 'Flow मोड चालू है! इस लेवल के पूरा होने की बधाई दो और पूछो कि क्या Pro Mode शुरू करें?';
+    }
+    return 'Flow मोड चालू है! इस Learn Drill के सवाल और स्क्रीन पर दिख रहे विकल्पों को बिना जवाब लीक किए साफ-साफ पढ़कर सुनाओ और मेरा जवाब पूछो।';
+  }
+  if (q.__isRecallArena) {
+    if (q.isComplete) return 'बधाई हो आका! सारे due Active Recall कार्ड्स पूरे हो गए हैं — 2 लाइन में शाबाशी दो!';
+    return q.isRevealed
+      ? 'Flow मोड चालू है! इस Active Recall कार्ड का खुला हुआ जवाब और exam trap संक्षिप्त में समझाओ, और पूछो इसे Again, Hard, Good या Easy में क्या रेट करना है।'
+      : 'Flow मोड चालू है! बिना जवाब लीक किए इस Active Recall कार्ड का prompt साफ-साफ पढ़कर सुनाओ और मुझे याद करके बोलने का मौका दो।';
+  }
+  if (q.__isJourneyMap) {
+    return 'Flow मोड चालू है! मेरे Journey Map के एक्टिव लेवल का छोटा-सा स्टेटस बताओ और पूछो क्या शुरू करें।';
+  }
+  return 'Flow मोड चालू है! इस MCQ सवाल और चारों options (A, B, C, D) को साफ-साफ पढ़कर सुनाओ। अगर मैं पक्के यकीन से जवाब दूँ तो तुरंत लॉक कर देना, और अगर डाउट या सवालिया लहजे में बोलूँ तो बिना लॉक किए छोटा-सा hint देना।';
+}
+
+function buildNormalKickoffPrompt(q) {
+  if (!q) return 'हुकुम आका! 2 लाइन का एकदम natural, warm human स्वागत बोलो।';
+  if (q.__isRecallArena) {
+    if (q.isComplete) return 'बधाई हो आका! सारे due Active Recall कार्ड्स पूरे हो गए हैं — 2 लाइन में शाबाशी दो!';
+    return q.isRevealed
+      ? 'हुकुम आका! इस Active Recall कार्ड का खुला हुआ जवाब, देसी ट्रिक और exam trap आराम से समझाओ, और पूछो कोई डाउट है क्या।'
+      : 'हुकुम आका! बिना जवाब लीक किए इस Active Recall कार्ड का prompt साफ-साफ पढ़कर सुनाओ और मुझे याद करके बोलने का मौका दो (ज़रूरत पड़े तो छोटा-सा hint दे देना)।';
+  }
+  if (q.__isLearnCard) {
+    if (q.cardKind === 'teach') {
+      return 'हुकुम आका! इस Learn Card के कॉन्सेप्ट को एकदम ज़ीरो लेवल से, एक मज़ेदार रोज़मर्रा के देसी उदाहरण के साथ आराम से समझाओ, और फिर प्यार से पूछो कि कोई डाउट है क्या।';
+    }
+    if (q.cardKind === 'learn_complete') {
+      return 'हुकुम आका! इस लेवल के पूरा होने की बधाई दो और पूछो कि क्या Pro Mode शुरू करें।';
+    }
+    return 'हुकुम आका! इस Learn Drill को बिना सीधा जवाब लीक किए, एक smart देसी hint के साथ समझाओ ताकि मैं खुद सही जवाब पकड़ सकूँ!';
+  }
+  if (q.__isJourneyMap) {
+    return 'हुकुम आका! मेरे Journey Map की करंट प्रोग्रेस देखकर जोश भर दो और अगले एक्टिव लेवल के बारे में 2-3 लाइन का प्यारा सा प्लान बताओ!';
+  }
+  if (guruSessionMode === 'quiz') {
+    return 'Hands-free quiz शुरू करो! पहले यह सवाल साफ-साफ पढ़ो, फिर चारों options (A, B, C, D) आराम से पढ़ो और विनम्रता से पूछो कि किस option पर ताला लगाया जाए।';
+  }
+  return 'हुकुम आका! इस सवाल को आराम से, तसल्ली से, एक बढ़िया रोज़मर्रा के देसी उदाहरण के साथ समझाओ कि असल में क्या पूछा गया है, इसका सही कॉन्सेप्ट और एग्जाम ट्रैप क्या है, और फिर प्यार से पूछो कि कोई डाउट है क्या।';
+}
+
+async function executeGuruFlowTool(name, args) {
+  const now = Date.now();
+  __guruLastFlowToolAt = now;
+  const inRecall = document.body.classList.contains('recall-arena-open') && window.__traFlowBridge;
+  const inLearn = Boolean(document.querySelector('#smj-learn-overlay.open')) && window.__smjFlowBridge;
+
+  if (name === 'flow_advance') {
+    if (inLearn) {
+      const res = window.__smjFlowBridge.advance();
+      if (res && res.enteredPro) {
+        await new Promise(r => setTimeout(r, 260));
+        const q = (typeof window.findActiveViewportQuestion === 'function') ? window.findActiveViewportQuestion() : null;
+        if (q) {
+          activeSpeakingQid = q.id;
+          guruActiveQ = q;
+          updateGuruLiveContextPill(`🎯 Pro Mode · Q#${q.id}`, true);
+          return { ok: true, modeSwitchedTo: 'pro_mcq', nextContext: formatQuestionContextSnippet(q) };
+        }
+        return res;
+      }
+      if (res && res.ok) {
+        const fresh = window.__smjFlowBridge.getContext();
+        if (fresh) {
+          activeSpeakingQid = fresh.id;
+          guruActiveQ = fresh;
+          updateGuruLiveContextPill(fresh.liveBadge || `🧠 Learn L${fresh.learnLevel}`, true);
+          const titleEl = document.getElementById('guru-dock-title');
+          if (titleEl) titleEl.textContent = `🧠 Learn L${fresh.learnLevel || 1} · ${fresh.stepNo || 1}/${fresh.stepTotal || 1}`;
+        }
+        return Object.assign({}, res, { nextContext: fresh ? formatQuestionContextSnippet(fresh) : '' });
+      }
+      return res || { ok: false, error: 'Could not advance Learn card.' };
+    }
+    if (inRecall) {
+      return { ok: false, error: 'In Active Recall Arena, use flow_recall_action(reveal or rate_good/hard/again/easy) to move forward.' };
+    }
+    const mv = executeGuruGoNextQuestion();
+    return mv && mv.ok ? Object.assign({}, mv, { nextContext: mv.context }) : (mv || { ok: false });
+  }
+
+  if (name === 'flow_go_prev') {
+    if (inLearn) {
+      const res = window.__smjFlowBridge.goPrev();
+      if (res && res.ok) {
+        const fresh = window.__smjFlowBridge.getContext();
+        if (fresh) {
+          activeSpeakingQid = fresh.id;
+          guruActiveQ = fresh;
+          updateGuruLiveContextPill(fresh.liveBadge || `🧠 Learn L${fresh.learnLevel}`, true);
+          const titleEl = document.getElementById('guru-dock-title');
+          if (titleEl) titleEl.textContent = `🧠 Learn L${fresh.learnLevel || 1} · ${fresh.stepNo || 1}/${fresh.stepTotal || 1}`;
+        }
+        return Object.assign({}, res, { nextContext: fresh ? formatQuestionContextSnippet(fresh) : '' });
+      }
+      return res || { ok: false };
+    }
+    if (inRecall) {
+      const u = window.__traFlowBridge.undo();
+      if (!u || !u.ok) return u || { ok: false, error: 'Nothing to undo.' };
+      await new Promise(r => setTimeout(r, 150));
+      const fresh = window.__traFlowBridge.getContext();
+      if (fresh) { activeSpeakingQid = fresh.id; guruActiveQ = fresh; updateGuruLiveContextPill(fresh.liveBadge || '⚡ Active Recall', true); }
+      return Object.assign({}, u, { nextContext: fresh ? formatQuestionContextSnippet(fresh) : '' });
+    }
+    const pv = executeGuruGoPrevQuestion();
+    return pv && pv.ok ? Object.assign({}, pv, { nextContext: pv.context }) : (pv || { ok: false });
+  }
+
+  if (name === 'flow_submit_answer') {
+    if (now - __guruFlowLockDebounceAt < 650) {
+      return { ok: false, error: 'Debounced rapid duplicate lock; wait a moment.' };
+    }
+    __guruFlowLockDebounceAt = now;
+    const ansVal = (args && (args.answer || args.option_letter || args.value)) || '';
+    if (inLearn) {
+      const res = window.__smjFlowBridge.submitAnswer(ansVal);
+      if (res && res.ok) {
+        const fresh = window.__smjFlowBridge.getContext();
+        if (fresh) guruActiveQ = fresh;
+      }
+      return res || { ok: false, error: 'Could not submit Learn answer.' };
+    }
+    if (inRecall) {
+      const rev = window.__traFlowBridge.reveal();
+      const fresh = window.__traFlowBridge.getContext();
+      if (fresh) { guruActiveQ = fresh; updateGuruLiveContextPill(fresh.liveBadge || '⚡ Recall · ✨', true); }
+      return Object.assign({}, rev, { note: 'Revealed Active Recall answer so you can compare the student recall and ask for FSRS rating.' });
+    }
+    return executeGuruLockOption(ansVal);
+  }
+
+  if (name === 'flow_recall_action') {
+    if (!inRecall) return { ok: false, error: 'Active Recall Arena is not open right now.' };
+    const act = String((args && args.action) || '').trim().toLowerCase();
+    if (act === 'reveal') {
+      const rev = window.__traFlowBridge.reveal();
+      const fresh = window.__traFlowBridge.getContext();
+      if (fresh) { guruActiveQ = fresh; updateGuruLiveContextPill(fresh.liveBadge || '⚡ Recall · ✨', true); }
+      return Object.assign({}, rev, { nextContext: fresh ? formatQuestionContextSnippet(fresh) : '' });
+    }
+    if (act === 'hint') {
+      return window.__traFlowBridge.showHint();
+    }
+    if (act === 'undo') {
+      const u = window.__traFlowBridge.undo();
+      if (!u || !u.ok) return u || { ok: false, error: 'Nothing to undo.' };
+      await new Promise(r => setTimeout(r, 150));
+      const fresh = window.__traFlowBridge.getContext();
+      if (fresh) { activeSpeakingQid = fresh.id; guruActiveQ = fresh; updateGuruLiveContextPill(fresh.liveBadge || '⚡ Active Recall', true); }
+      return Object.assign({}, u, { nextContext: fresh ? formatQuestionContextSnippet(fresh) : '' });
+    }
+    if (act === 'master') {
+      const m = window.__traFlowBridge.markMastered();
+      if (!m || !m.ok) return m || { ok: false, error: 'Could not mark mastered.' };
+      await new Promise(r => setTimeout(r, 160));
+      const fresh = window.__traFlowBridge.getContext();
+      if (fresh) { activeSpeakingQid = fresh.id; guruActiveQ = fresh; updateGuruLiveContextPill(fresh.liveBadge || '⚡ Active Recall', true); }
+      return Object.assign({}, m, { nextContext: fresh ? formatQuestionContextSnippet(fresh) : '' });
+    }
+    const rateMap = { rate_again: 1, again: 1, '1': 1, rate_hard: 2, hard: 2, '2': 2, rate_good: 3, good: 3, '3': 3, rate_easy: 4, easy: 4, '4': 4 };
+    if (rateMap[act]) {
+      const rr = window.__traFlowBridge.rate(rateMap[act]);
+      if (rr && rr.ok) {
+        await new Promise(r => setTimeout(r, 180));
+        const fresh = window.__traFlowBridge.getContext();
+        if (fresh) {
+          activeSpeakingQid = fresh.id;
+          guruActiveQ = fresh;
+          updateGuruLiveContextPill(fresh.liveBadge || '⚡ Active Recall', true);
+          const titleEl = document.getElementById('guru-dock-title');
+          if (titleEl) titleEl.textContent = fresh.liveBadge || '⚡ Active Recall';
+        }
+        return Object.assign({}, rr, { nextContext: fresh ? formatQuestionContextSnippet(fresh) : '' });
+      }
+      return rr || { ok: false };
+    }
+    return { ok: false, error: 'Unknown recall action: ' + act };
+  }
+
+  return { ok: false, error: 'Unknown tool: ' + name };
+}
+
+async function toggleGuruFlowMode() {
+  if (guruSessionMode === 'chat_live' || guruSessionMode === 'doc_live') return;
+  if (__guruFlowToggling) return;
+  __guruFlowToggling = true;
+  try {
+    if (typeof unlockGuruAudioSync === 'function') unlockGuruAudioSync();
+    guruFlowMode = !guruFlowMode;
+    updateGuruFlowBtn();
+    showToast(guruFlowMode ? '✨ Flow ON — बोलकर चलाओ (Hands-Free Autopilot)' : 'Flow OFF — Normal Genie Mode');
+
+    const freshCtx = getFreshActiveOmniContext();
+    if (freshCtx) guruActiveQ = freshCtx;
+    const cfg = getVoiceConfig();
+    if (!activeSpeakingQid || activeSpeakingQid === 'test') return;
+
+    const canTryLive = (cfg.model === 'auto_hybrid') && (location.protocol === 'https:' || location.hostname === 'localhost');
+    if (canTryLive && (guruLiveConnected || guruLiveWs)) {
+      __guruIntentionalReconnect = true;
+      flushLiveAudioQueue();
+      stopGuruAudioOnly();
+      if (guruLiveWs) {
+        try { guruLiveWs.onclose = null; guruLiveWs.onerror = null; guruLiveWs.close(); } catch (_) {}
+        guruLiveWs = null;
+      }
+      guruLiveConnected = false;
+      updateGuruDockState(guruFlowMode ? '⚡ Starting Flow...' : '⚡ Reconnecting...', false);
+      const ok = await tryStartInstantLiveWebSocket(guruActiveQ, activeSpeakingQid, null, cfg, { autoSpeakOnOpen: guruFlowMode });
+      __guruIntentionalReconnect = false;
+      if (!ok && guruFlowMode && activeSpeakingQid !== null) {
+        await sendGuruTurn(buildFlowKickoffPrompt(guruActiveQ));
+      }
+      return;
+    }
+
+    if (guruFlowMode) {
+      guruLiveAwaitingStart = false;
+      guruPendingKickoff = null;
+      updateGuruMicBtn();
+      await sendGuruTurn(buildFlowKickoffPrompt(guruActiveQ));
+    }
+  } finally {
+    __guruIntentionalReconnect = false;
+    __guruFlowToggling = false;
+  }
 }
 
 function triggerGuruQuickAction(kind) {
@@ -28465,14 +28931,23 @@ window.syncGuruToOmniContext = function(ctxObj, reason) {
   }
 
   if (guruLiveConnected && guruLiveWs && guruLiveWs.readyState === WebSocket.OPEN) {
-    try {
-      guruLiveWs.send(JSON.stringify({
-        clientContent: {
-          turns: [{ role: 'user', parts: [{ text: `[LIVE CONTEXT SWITCH: ${reason || 'Student moved to a new screen/card'}]\n${formatQuestionContextSnippet(ctxObj)}` }] }],
-          turnComplete: false
-        }
-      }));
-    } catch (_) {}
+    const justTriggeredByFlowTool = guruFlowMode && (Date.now() - __guruLastFlowToolAt < 1200);
+    if (!justTriggeredByFlowTool) {
+      try {
+        const shouldAutoNarrate = Boolean(guruFlowMode && reason && !/checked their answer|recall_reveal/i.test(String(reason)));
+        const snippet = formatQuestionContextSnippet(ctxObj);
+        const promptBody = shouldAutoNarrate
+          ? `[FLOW CARD CHANGED: ${reason}]\n${snippet}\nNow seamlessly narrate this new card for hands-free listening.`
+          : `[LIVE CONTEXT SWITCH: ${reason || 'Student moved to a new screen/card'}]\n${snippet}`;
+        if (shouldAutoNarrate) flushLiveAudioQueue();
+        guruLiveWs.send(JSON.stringify({
+          clientContent: {
+            turns: [{ role: 'user', parts: [{ text: promptBody }] }],
+            turnComplete: shouldAutoNarrate
+          }
+        }));
+      } catch (_) {}
+    }
   } else {
     guruChatHistory = [];
   }
@@ -28570,24 +29045,104 @@ async function attachLiveWsMic(cfg) {
   }
 }
 
-function tryStartInstantLiveWebSocket(q, qidTag, btnEl, cfg) {
-  return new Promise(async (resolve) => {
+function buildLiveWsToolsPayload(q) {
+  if (guruSessionMode === 'chat_live') return {};
+  if (guruSessionMode === 'doc_live') {
+    return {
+      tools: [{
+        functionDeclarations: [{
+          name: 'advance_doc_spotlight',
+          description: 'Moves the Document Reader Spotlight smoothly down to the next unread concept/section on the current PDF or Image page (or next PDF page) ONLY when the student explicitly asks to go next or move forward.',
+          parameters: { type: 'OBJECT', properties: {} }
+        }]
+      }]
+    };
+  }
+  if (guruFlowMode) {
+    return {
+      tools: [{
+        functionDeclarations: [
+          {
+            name: 'flow_advance',
+            description: 'Moves forward to the next Learn Mode card (Continue / Quick Recall / Enter Pro Mode) or the next Pro Mode MCQ. Call ONLY after the student gives consent or asks to move forward.',
+            parameters: { type: 'OBJECT', properties: {} }
+          },
+          {
+            name: 'flow_go_prev',
+            description: 'Moves back to the previous card/question (or undoes last Active Recall action) when the student asks to go back or revisit the previous card.',
+            parameters: { type: 'OBJECT', properties: {} }
+          },
+          {
+            name: 'flow_submit_answer',
+            description: 'Locks/submits the student answer on the active Learn drill or Pro MCQ (A/B/C/D, True/False, chip text, or all_verified/verified_sequence for verbal Match/Order). Call IMMEDIATELY ONLY when the student speaks with clear certainty (NEVER when they ask doubtfully like "क्या B होगा?" or "शायद B है?").',
+            parameters: {
+              type: 'OBJECT',
+              properties: { answer: { type: 'STRING', description: 'Confirmed answer: A, B, C, D, True, False, exact option text, or verified' } },
+              required: ['answer']
+            }
+          },
+          {
+            name: 'flow_recall_action',
+            description: 'Controls Active Recall Arena hands-free: reveal the veiled answer, show hint, mark row mastered, undo, or submit FSRS rating (rate_again, rate_hard, rate_good, rate_easy).',
+            parameters: {
+              type: 'OBJECT',
+              properties: { action: { type: 'STRING', description: 'One of: reveal, hint, rate_again, rate_hard, rate_good, rate_easy, master, undo' } },
+              required: ['action']
+            }
+          }
+        ]
+      }]
+    };
+  }
+  if (q && (q.__isLearnCard || q.__isJourneyMap || q.__isAcademicNote || q.__isRecallArena)) return {};
+  return {
+    tools: [{
+      functionDeclarations: [
+        {
+          name: 'lock_mcq_option',
+          description: 'Locks and submits the confirmed MCQ option (A, B, C, or D) ONLY AFTER the student explicitly confirms locking it.',
+          parameters: {
+            type: 'OBJECT',
+            properties: { option_letter: { type: 'STRING', description: 'Displayed option letter: A, B, C, or D' } },
+            required: ['option_letter']
+          }
+        },
+        {
+          name: 'go_to_next_question',
+          description: 'Scrolls smoothly to the next unanswered question and switches focus to it when the student asks to move forward.',
+          parameters: { type: 'OBJECT', properties: {} }
+        }
+      ]
+    }]
+  };
+}
+
+function tryStartSingleLiveWsWithKey(q, qidTag, btnEl, cfg, keyInfo, opts) {
+  const safeOpts = opts || {};
+  return new Promise((resolve) => {
     let settled = false;
-    const finish = (ok) => { if (!settled) { settled = true; if (!ok) stopGuruMicOnly(); resolve(ok); } };
+    const finish = (ok, failReason) => {
+      if (!settled) {
+        settled = true;
+        if (!ok) stopGuruMicOnly();
+        resolve({ ok, failReason: failReason || '' });
+      }
+    };
     const timeoutId = setTimeout(() => {
       if (!guruLiveConnected) {
-        if (guruLiveWs) { try { guruLiveWs.close(); } catch (e) {} guruLiveWs = null; }
-        finish(false);
+        if (guruLiveWs) { try { guruLiveWs.onclose = null; guruLiveWs.onerror = null; guruLiveWs.close(); } catch (e) {} guruLiveWs = null; }
+        finish(false, 'timeout');
       }
     }, 4500);
 
     try {
-      let micReady = false;
-      const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(cfg.apiKey)}`;
-      guruLiveWs = new WebSocket(wsUrl);
+      const wsUrl = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(keyInfo.key)}`;
+      const ws = new WebSocket(wsUrl);
+      guruLiveWs = ws;
+      __voiceActiveLiveKey = keyInfo.key;
 
-      guruLiveWs.onopen = () => {
-        guruLiveWs.send(JSON.stringify({
+      ws.onopen = () => {
+        ws.send(JSON.stringify({
           setup: {
             model: 'models/gemini-3.8-live',
             generationConfig: {
@@ -28595,65 +29150,28 @@ function tryStartInstantLiveWebSocket(q, qidTag, btnEl, cfg) {
               speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: cfg.voiceName } } }
             },
             systemInstruction: { parts: [{ text: buildTitanGuruSystemPrompt(q, cfg) }] },
-            ...((guruSessionMode === 'chat_live' || (q && (q.__isLearnCard || q.__isJourneyMap || q.__isAcademicNote))) ? {} : {
-              tools: [{
-                functionDeclarations: guruSessionMode === 'doc_live'
-                  ? [
-                      {
-                        name: 'advance_doc_spotlight',
-                        description: 'Moves the Document Reader Spotlight smoothly down to the next unread concept/section on the current PDF or Image page (or next PDF page) ONLY when the student explicitly asks to go next or move forward.',
-                        parameters: { type: 'OBJECT', properties: {} }
-                      }
-                    ]
-                  : [
-                      {
-                        name: 'lock_mcq_option',
-                        description: 'Locks and submits the confirmed MCQ option (A, B, C, or D) ONLY AFTER the student explicitly confirms locking it.',
-                        parameters: {
-                          type: 'OBJECT',
-                          properties: { option_letter: { type: 'STRING', description: 'Displayed option letter: A, B, C, or D' } },
-                          required: ['option_letter']
-                        }
-                      },
-                      {
-                        name: 'go_to_next_question',
-                        description: 'Scrolls smoothly to the next unanswered question and switches focus to it when the student asks to move forward.',
-                        parameters: { type: 'OBJECT', properties: {} }
-                      }
-                    ]
-              }]
-            })
+            ...buildLiveWsToolsPayload(q)
           }
         }));
       };
 
-      guruLiveWs.onmessage = async (evt) => {
+      ws.onmessage = async (evt) => {
         try {
           const raw = (evt.data instanceof Blob) ? await evt.data.text() : String(evt.data || '');
           const msg = JSON.parse(raw);
           if (msg.setupComplete) {
             clearTimeout(timeoutId);
             guruLiveConnected = true;
-            
             if (btnEl) { btnEl.classList.remove('is-loading'); btnEl.classList.add('is-speaking'); btnEl.textContent = '✨'; }
-            updateGuruDockState('⚡ Instant Live · Speaking', false);
+            updateGuruDockState(guruFlowMode ? '⚡ Flow Live · Listening' : '⚡ Instant Live · Speaking', false);
             updateGuruMicBtn();
+            updateGuruFlowBtn();
 
             await attachLiveWsMic(cfg);
 
-            const kickoff = !q
-              ? '2 लाइन का एकदम natural, warm human स्वागत बोलो।'
-              : (q.__isLearnCard
-                ? (q.cardKind === 'teach'
-                  ? 'हुकुम आका! इस Learn Card के कॉन्सेप्ट को एकदम ज़ीरो लेवल से, एक मज़ेदार रोज़मर्रा के देसी उदाहरण के साथ आराम से समझाओ, और फिर प्यार से पूछो कि कोई डाउट है क्या।'
-                  : 'हुकुम आका! इस Learn Drill को बिना सीधा जवाब लीक किए, एक smart देसी hint के साथ समझाओ ताकि मैं खुद सही जवाब पकड़ सकूँ!')
-                : (q.__isJourneyMap
-                  ? 'हुकुम आका! मेरे Journey Map की करंट प्रोग्रेस देखकर जोश भर दो और अगले एक्टिव लेवल के बारे में 2-3 लाइन का प्यारा सा प्लान बताओ!'
-                  : (guruSessionMode === 'quiz'
-                    ? 'Hands-free quiz शुरू करो! पहले यह सवाल साफ-साफ पढ़ो, फिर चारों options (A, B, C, D) आराम से पढ़ो और विनम्रता से पूछो कि किस option पर ताला लगाया जाए।'
-                    : 'हुकुम आका! इस सवाल को आराम से, तसल्ली से, एक बढ़िया रोज़मर्रा के देसी उदाहरण के साथ समझाओ कि असल में क्या पूछा गया है, इसका सही कॉन्सेप्ट और एग्जाम ट्रैप क्या है, और फिर प्यार से पूछो कि कोई डाउट है क्या।')));
+            const kickoff = guruFlowMode ? buildFlowKickoffPrompt(q) : buildNormalKickoffPrompt(q);
+
             if (guruSessionMode === 'doc_live') {
-              // Stay completely SILENT on launch! Wait until student taps the cute ▶ inside Spotlight or speaks!
               window.__guruPendingDocSnaps = null;
               guruLiveAwaitingStart = true;
               guruPendingKickoff = null;
@@ -28662,14 +29180,20 @@ function tryStartInstantLiveWebSocket(q, qidTag, btnEl, cfg) {
               updateGuruMicBtn();
               const spBall = document.getElementById('pdf-pointer-ball');
               if (spBall) spBall.classList.add('is-spot-armed');
-            } else if (qidTag === 'test') {
+            } else if (qidTag === 'test' || safeOpts.autoSpeakOnOpen) {
               guruLiveAwaitingStart = false;
               guruPendingKickoff = null;
-              guruLiveWs.send(JSON.stringify({
+              if (typeof window.setLiveLampGenieMode === 'function') window.setLiveLampGenieMode('thinking');
+              ws.send(JSON.stringify({
                 clientContent: { turns: [{ role: 'user', parts: [{ text: kickoff }] }], turnComplete: true }
               }));
+            } else if (safeOpts.isFailover) {
+              guruLiveAwaitingStart = false;
+              guruPendingKickoff = null;
+              if (typeof window.setLiveLampGenieMode === 'function') window.setLiveLampGenieMode('listening');
+              updateGuruDockState(guruFlowMode ? '⚡ Flow Live · Listening' : '⚡ Instant Live · Listening', true);
+              updateGuruMicBtn();
             } else {
-              // Wait silently until user speaks OR taps glowing "▶ Start" button!
               guruLiveAwaitingStart = true;
               guruPendingKickoff = kickoff;
               if (typeof window.setLiveLampGenieMode === 'function') window.setLiveLampGenieMode('listening');
@@ -28681,7 +29205,7 @@ function tryStartInstantLiveWebSocket(q, qidTag, btnEl, cfg) {
           }
           if (msg.toolCall && Array.isArray(msg.toolCall.functionCalls)) {
             let triggerDocVoiceNext = false;
-            const responses = msg.toolCall.functionCalls.map(fc => {
+            const responses = await Promise.all(msg.toolCall.functionCalls.map(async (fc) => {
               let resObj = { ok: false };
               if (guruSessionMode === 'chat_live') {
                 resObj = { ok: false, error: 'No external tools in Ask Guru Live mode.' };
@@ -28692,6 +29216,8 @@ function tryStartInstantLiveWebSocket(q, qidTag, btnEl, cfg) {
                 } else {
                   resObj = { ok: false, error: 'MCQ tools are disabled inside Document Reader.' };
                 }
+              } else if (fc.name && fc.name.startsWith('flow_')) {
+                resObj = await executeGuruFlowTool(fc.name, fc.args || {});
               } else {
                 if (fc.name === 'lock_mcq_option') {
                   resObj = executeGuruLockOption(fc.args && fc.args.option_letter);
@@ -28700,7 +29226,7 @@ function tryStartInstantLiveWebSocket(q, qidTag, btnEl, cfg) {
                 }
               }
               return { id: fc.id, name: fc.name, response: { result: resObj } };
-            });
+            }));
             if (guruLiveWs && guruLiveWs.readyState === WebSocket.OPEN) {
               guruLiveWs.send(JSON.stringify({ toolResponse: { functionResponses: responses } }));
             }
@@ -28711,7 +29237,7 @@ function tryStartInstantLiveWebSocket(q, qidTag, btnEl, cfg) {
           }
           if (msg.serverContent && msg.serverContent.interrupted) {
             flushLiveAudioQueue();
-            updateGuruDockState('Listening · Instant Live', true);
+            updateGuruDockState(guruFlowMode ? '⚡ Flow · Listening' : 'Listening · Instant Live', true);
             updateGuruMicBtn();
             return;
           }
@@ -28724,7 +29250,7 @@ function tryStartInstantLiveWebSocket(q, qidTag, btnEl, cfg) {
                   if (__iosMicReopenTimer) { clearTimeout(__iosMicReopenTimer); __iosMicReopenTimer = null; }
                   if (guruMicStream) { stopGuruMicOnly(); setTitanAudioSession('playback'); __iosRouteSwitchAt = performance.now(); }
                 }
-                resetWaveBarsCss(); updateGuruDockState(IS_IOS_WEBKIT ? '⚡ Instant Live · Tap to interrupt' : '⚡ Instant Live · Speak to interrupt', false);
+                resetWaveBarsCss(); updateGuruDockState(guruFlowMode ? '⚡ Flow Live · Speaking' : (IS_IOS_WEBKIT ? '⚡ Instant Live · Tap to interrupt' : '⚡ Instant Live · Speak to interrupt'), false);
                 updateGuruMicBtn();
                 playLivePcm24k(p.inlineData.data, p.inlineData.mimeType);
               }
@@ -28733,20 +29259,69 @@ function tryStartInstantLiveWebSocket(q, qidTag, btnEl, cfg) {
         } catch (e) {}
       };
 
-      guruLiveWs.onerror = () => {
+      ws.onerror = () => {
         clearTimeout(timeoutId);
-        if (!guruLiveConnected) { stopGuruMicOnly(); finish(false); }
+        if (!guruLiveConnected) { stopGuruMicOnly(); finish(false, 'ws_error'); }
       };
-      guruLiveWs.onclose = () => {
+      ws.onclose = async (ev) => {
         clearTimeout(timeoutId);
-        if (!guruLiveConnected) { stopGuruMicOnly(); finish(false); }
-        else if (activeSpeakingQid !== null) { stopActiveVoicePlayback(); }
+        const closeCode = Number((ev && ev.code) || 0);
+        const closeReason = String((ev && ev.reason) || '');
+        const isQuotaOrPolicy = closeCode === 1008 || closeCode === 1011 || closeCode === 4008 || /quota|limit|exhaust|rate|429|resource|exceed/i.test(closeReason);
+        if (!guruLiveConnected) {
+          stopGuruMicOnly();
+          finish(false, isQuotaOrPolicy ? 'quota' : ('closed_' + closeCode));
+          return;
+        }
+        if (__guruIntentionalReconnect) return;
+        guruLiveConnected = false;
+        const poolNow = getVoiceKeyPool(cfg);
+        const nowMs = Date.now();
+        if (nowMs - __guruMidSessionRotWindow > 60000) {
+          __guruMidSessionRotWindow = nowMs;
+          __guruMidSessionRotations = 0;
+        }
+        if (activeSpeakingQid !== null && isQuotaOrPolicy && poolNow.length > 1 && __guruMidSessionRotations < 4) {
+          __guruMidSessionRotations++;
+          markVoiceKeyCooldown(keyInfo.key);
+          const freshCtx = getFreshActiveOmniContext() || q;
+          updateGuruDockState('🔁 Switching API Key...', false);
+          __guruIntentionalReconnect = true;
+          const rotated = await tryStartInstantLiveWebSocket(freshCtx, activeSpeakingQid, null, cfg, { autoSpeakOnOpen: false, isFailover: true });
+          __guruIntentionalReconnect = false;
+          if (rotated) return;
+        }
+        if (activeSpeakingQid !== null) { stopActiveVoicePlayback(); }
       };
     } catch (e) {
       clearTimeout(timeoutId);
-      finish(false);
+      finish(false, 'exception');
     }
   });
+}
+
+async function tryStartInstantLiveWebSocket(q, qidTag, btnEl, cfg, opts) {
+  const pool = getVoiceKeyPool(cfg);
+  if (pool.length === 0) return false;
+  const maxAttempts = Math.min(pool.length, 6);
+  const tried = new Set();
+  for (let att = 0; att < maxAttempts; att++) {
+    const pick = pickHealthyVoiceKey(cfg, tried);
+    if (!pick.key) break;
+    tried.add(pick.key);
+    const res = await tryStartSingleLiveWsWithKey(q, qidTag, btnEl, cfg, pick, opts);
+    if (res && res.ok) {
+      if ((att > 0 || (opts && opts.isFailover)) && pick.total > 1) {
+        showToast(`🔁 Key #${pick.index}/${pick.total} active — Flow seamless!`);
+      }
+      return true;
+    }
+    if (res && (res.failReason === 'quota' || res.failReason === 'ws_error')) {
+      markVoiceKeyCooldown(pick.key);
+      __voiceKeyCursor = (__voiceKeyCursor + 1) % pool.length;
+    }
+  }
+  return false;
 }
 
 // ENGINE B: TURBO HTTPS MULTIMODAL FALLBACK (2X FASTER WITH gemini-3.5-flash-lite FIRST!)
@@ -28833,17 +29408,25 @@ async function pgParseApiError(resp) {
 }
 
 async function callGuruBrain(userParts, cfg) {
-  const cleanKey = sanitizeTitanApiKey(cfg.apiKey);
+  const pool = getVoiceKeyPool(cfg);
+  const maxKeyTries = Math.max(1, Math.min(pool.length, 4));
+  const triedKeys = new Set();
   const baseModels = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-4-hydrogen'];
-  const models = await pgGetRankedModels(cleanKey, baseModels);
   const sysText = buildTitanGuruSystemPrompt(guruActiveQ, cfg);
   guruChatHistory.push({ role: 'user', parts: userParts });
   let lastErr = null;
-  let triedDiscovery = false;
-  for (let i = 0; i < models.length; i++) {
-    const m = models[i];
-    try {
-      const resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
+  for (let kt = 0; kt < maxKeyTries; kt++) {
+    const picked = pickHealthyVoiceKey(cfg, triedKeys);
+    const cleanKey = picked.key || sanitizeTitanApiKey(cfg.apiKey);
+    if (!cleanKey) break;
+    triedKeys.add(cleanKey);
+    const models = await pgGetRankedModels(cleanKey, baseModels);
+    let triedDiscovery = false;
+    let hitKeyQuota = false;
+    for (let i = 0; i < models.length; i++) {
+      const m = models[i];
+      try {
+        const resp = await pgFetchGemini(`models/${m}:generateContent`, cleanKey, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -28860,7 +29443,16 @@ async function callGuruBrain(userParts, cfg) {
         if (!lastErr || !/HTTP (429|403|401)/.test(lastErr.message || '') || resp.status !== 404) {
           lastErr = new Error(errMsg);
         }
-        if (resp.status === 400 && /API_KEY_INVALID|API key not valid/i.test(errMsg)) break;
+        if (resp.status === 429 || (resp.status === 403 && /quota|limit|rate|exhaust/i.test(errMsg))) {
+          markVoiceKeyCooldown(cleanKey);
+          hitKeyQuota = true;
+          break;
+        }
+        if (resp.status === 400 && /API_KEY_INVALID|API key not valid/i.test(errMsg)) {
+          markVoiceKeyCooldown(cleanKey);
+          hitKeyQuota = true;
+          break;
+        }
         if (i === models.length - 1 && !triedDiscovery) {
           triedDiscovery = true;
           const disc = await pgDiscoverFlashModels(cleanKey);
@@ -28884,6 +29476,8 @@ async function callGuruBrain(userParts, cfg) {
       if (e && e.name === 'AbortError') { guruChatHistory.pop(); throw e; }
       lastErr = e;
     }
+    }
+    if (!hitKeyQuota) break;
   }
   guruChatHistory.pop();
   throw lastErr || new Error('Voice engine unreachable');
@@ -28894,12 +29488,21 @@ async function speakWithStudioVoice(text, cfg, onFinish) {
   await new Promise(r => setTimeout(r, 320)); // Let Android audio router settle back to loud Media Speaker
   const ttsModels = ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts', 'gemini-2.5-flash-preview-tts'];
   const styleDesc = 'Speak at a calm, unhurried, relaxed teaching pace (around 0.88x speed, NEVER rushed or fast) like a patient North Indian elder brother sitting right next to the student—clear pronunciation, gentle pauses between sentences so a first-time learner absorbs every single concept effortlessly.';
-  if (cfg && cfg.apiKey) {
+  const ttsPool = getVoiceKeyPool(cfg);
+  if (ttsPool.length > 0) {
+  const ttsTriedKeys = new Set();
+  const maxTtsKeyTries = Math.min(ttsPool.length, 4);
+  for (let kt = 0; kt < maxTtsKeyTries; kt++) {
+    const pickedTts = pickHealthyVoiceKey(cfg, ttsTriedKeys);
+    const ttsKey = pickedTts.key || ttsPool[0];
+    if (!ttsKey) break;
+    ttsTriedKeys.add(ttsKey);
+    let hitTtsQuota = false;
   for (const m of ttsModels) {
     try {
       const is38 = m.startsWith('gemini-3.8');
       const partObj = is38 ? { text: text, speech_metadata: { style: styleDesc } } : { text: `${styleDesc}\n${text}` };
-      const resp = await pgFetchGemini(`models/${m}:generateContent`, cfg.apiKey, {
+      const resp = await pgFetchGemini(`models/${m}:generateContent`, ttsKey, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -28911,7 +29514,14 @@ async function speakWithStudioVoice(text, cfg, onFinish) {
         }),
         signal: guruAbortCtrl ? guruAbortCtrl.signal : undefined
       });
-      if (!resp.ok) continue;
+      if (!resp.ok) {
+        if (resp.status === 429 || resp.status === 403 || resp.status === 401) {
+          markVoiceKeyCooldown(ttsKey);
+          hitTtsQuota = true;
+          break;
+        }
+        continue;
+      }
       const json = await resp.json();
       const inlinePart = json && json.candidates && json.candidates[0] && json.candidates[0].content &&
         json.candidates[0].content.parts && json.candidates[0].content.parts.find(p => p.inlineData && p.inlineData.data);
@@ -29020,6 +29630,8 @@ async function speakWithStudioVoice(text, cfg, onFinish) {
     } catch (e) {
       if (e && e.name === 'AbortError') return false;
     }
+  }
+    if (!hitTtsQuota) break;
   }
   }
   if (window.speechSynthesis) {
@@ -29190,7 +29802,7 @@ async function sendGuruTurn(userInput) {
     updateGuruMicBtn();
   }
   const cfg = getVoiceConfig();
-  if (!cfg.apiKey) return;
+  if (getVoiceKeyPool(cfg).length === 0) return;
   // If Instant Live WebSocket is active and user typed text, send straight over Live WS!
   if (guruLiveConnected && guruLiveWs && guruLiveWs.readyState === WebSocket.OPEN && typeof userInput === 'string') {
     flushLiveAudioQueue();
@@ -29208,13 +29820,37 @@ async function sendGuruTurn(userInput) {
   try {
     const parts = Array.isArray(userInput) ? userInput : [{ text: String(userInput) }];
     let reply = await callGuruBrain(parts, cfg);
+    let movedNextInQuiz = false;
+    let movedNextInFlow = false;
+    if (guruFlowMode && guruSessionMode !== 'doc_live' && guruSessionMode !== 'chat_live') {
+      const fAnsM = reply.match(/\[FLOW_ANS:([^\]]+)\]/i);
+      if (fAnsM) {
+        await executeGuruFlowTool('flow_submit_answer', { answer: fAnsM[1].trim() });
+        reply = reply.replace(/\[FLOW_ANS:[^\]]+\]/gi, '').trim();
+      }
+      const fRecM = reply.match(/\[FLOW_RECALL:([a-z0-9_]+)\]/i);
+      if (fRecM) {
+        const rr = await executeGuruFlowTool('flow_recall_action', { action: fRecM[1].trim() });
+        reply = reply.replace(/\[FLOW_RECALL:[a-z0-9_]+\]/gi, '').trim();
+        if (rr && rr.ok && /^rate_|^master|^undo/i.test(fRecM[1].trim())) movedNextInFlow = true;
+      }
+      if (/\[FLOW_PREV\]/i.test(reply)) {
+        const pv = await executeGuruFlowTool('flow_go_prev', {});
+        reply = reply.replace(/\[FLOW_PREV\]/gi, '').trim();
+        if (pv && pv.ok) movedNextInFlow = true;
+      }
+      if (/\[FLOW_ADVANCE\]/i.test(reply)) {
+        const av = await executeGuruFlowTool('flow_advance', {});
+        reply = reply.replace(/\[FLOW_ADVANCE\]/gi, '').trim();
+        if (av && av.ok) movedNextInFlow = true;
+      }
+    }
     const lockM = reply.match(/\[LOCK:([ABCD])\]/i);
     if (lockM && guruSessionMode !== 'doc_live' && guruSessionMode !== 'chat_live') {
       executeGuruLockOption(lockM[1]);
       reply = reply.replace(/\[LOCK:[ABCD]\]/gi, '').trim();
     }
     const nextM = /\[NEXT_Q\]/i.test(reply);
-    let movedNextInQuiz = false;
     if (nextM && guruSessionMode !== 'doc_live' && guruSessionMode !== 'chat_live') {
       reply = reply.replace(/\[NEXT_Q\]/gi, '').trim();
       const mv = executeGuruGoNextQuestion();
@@ -29222,6 +29858,10 @@ async function sendGuruTurn(userInput) {
     }
     setGuruCaption(reply);
     await speakWithStudioVoice(reply, cfg, () => {
+      if (movedNextInFlow && guruFlowMode && activeSpeakingQid !== null) {
+        sendGuruTurn(buildFlowKickoffPrompt(getFreshActiveOmniContext()));
+        return;
+      }
       if (movedNextInQuiz && activeSpeakingQid !== null) {
         sendGuruTurn('अब यह नया सवाल और इसके चारों options (A, B, C, D) आराम से पढ़ो और पूछो किस option पर ताला लगाया जाए।');
         return;
@@ -29397,7 +30037,7 @@ window.toggleLampVoiceAssistant = function() {
 
 async function startTitanGuruLive(q, qidTag, btnEl) {
   const cfg = getVoiceConfig();
-  if (!cfg.apiKey) {
+  if (getVoiceKeyPool(cfg).length === 0) {
     openVoiceModal();
     showToast('🔑 पहले Titan Guru Settings में अपनी Private Key paste कर दो!');
     return;
@@ -29423,6 +30063,7 @@ async function startTitanGuruLive(q, qidTag, btnEl) {
   if (typeof window.showLiveLampGenie === 'function') window.showLiveLampGenie('thinking');
   updateGuruDockState('Connecting...', false);
   updateGuruMicBtn();
+  updateGuruFlowBtn();
 
   // On HTTPS (GitHub Pages / localhost) in auto_hybrid mode -> Try Instant <0.7s Streaming Live FIRST!
   const canTryLive = (cfg.model === 'auto_hybrid') && (location.protocol === 'https:' || location.hostname === 'localhost');
@@ -29434,17 +30075,7 @@ async function startTitanGuruLive(q, qidTag, btnEl) {
   // Seamless Turbo HTTPS Fallback (works on BOTH file:// and HTTPS!)
   if (activeSpeakingQid !== qidTag) return;
   if (btnEl) { btnEl.classList.remove('is-loading'); btnEl.classList.add('is-speaking'); btnEl.textContent = '✨'; }
-  const kickoff = !q
-    ? 'हुकुम आका! 2 लाइन का एकदम natural, warm human स्वागत बोलो।'
-    : (q.__isLearnCard
-      ? (q.cardKind === 'teach'
-        ? 'हुकुम आका! इस Learn Card के कॉन्सेप्ट को एकदम ज़ीरो लेवल से, एक मज़ेदार रोज़मर्रा के देसी उदाहरण के साथ आराम से समझाओ, और फिर प्यार से पूछो कि कोई डाउट है क्या।'
-        : 'हुकुम आका! इस Learn Drill को बिना सीधा जवाब लीक किए, एक smart देसी hint के साथ समझाओ ताकि मैं खुद सही जवाब पकड़ सकूँ!')
-      : (q.__isJourneyMap
-        ? 'हुकुम आका! मेरे Journey Map की करंट प्रोग्रेस देखकर जोश भर दो और अगले एक्टिव लेवल के बारे में 2-3 लाइन का प्यारा सा प्लान बताओ!'
-        : (guruSessionMode === 'quiz'
-          ? 'Hands-free quiz शुरू करो! पहले यह सवाल साफ-साफ पढ़ो, फिर चारों options (A, B, C, D) आराम से पढ़ो और विनम्रता से पूछो कि किस option पर ताला लगाया जाए।'
-          : 'इस सवाल को एकदम तसल्ली से, आराम-आराम से, बिल्कुल आसान देसी हिंदी और असली ज़िंदगी के उदाहरण से पूरा समझाओ कि सवाल क्या पूछ रहा है, इसके पीछे का असली concept क्या है, और फिर प्यार से पूछो कि कोई और doubt या cross-question हो तो खुलकर पूछो।')));
+  const kickoff = guruFlowMode ? buildFlowKickoffPrompt(q) : buildNormalKickoffPrompt(q);
   if (guruSessionMode === 'doc_live') {
     window.__guruPendingDocSnaps = null;
     guruLiveAwaitingStart = true;
@@ -33169,6 +33800,8 @@ function bindEvents() {
   document.getElementById('btn-close-heatmap').addEventListener('click', closeHeatmapModal);
   document.getElementById('heatmap-modal-backdrop').addEventListener('click', (e) => { if (e.target && e.target.id === 'heatmap-modal-backdrop') closeHeatmapModal(); });
   document.getElementById('btn-open-voice').addEventListener('click', openVoiceModal);
+  document.getElementById('voice-api-key')?.addEventListener('input', refreshVoiceKeyPoolBadge);
+  document.getElementById('voice-backup-keys')?.addEventListener('input', refreshVoiceKeyPoolBadge);
   document.getElementById('btn-close-voice').addEventListener('click', closeVoiceModal);
   document.getElementById('voice-modal-backdrop').addEventListener('click', (e) => { if (e.target && e.target.id === 'voice-modal-backdrop') closeVoiceModal(); });
   document.getElementById('btn-save-voice-cfg').addEventListener('click', () => {
@@ -33224,8 +33857,7 @@ function bindEvents() {
     guruMicMuted = false;
     startGuruVoiceListen(false);
   });
-  document.getElementById('btn-guru-hook').addEventListener('click', () => triggerGuruQuickAction('hook'));
-  document.getElementById('btn-guru-basic').addEventListener('click', () => triggerGuruQuickAction('basic'));
+  document.getElementById('btn-guru-flow')?.addEventListener('click', () => { toggleGuruFlowMode(); });
   document.getElementById('btn-start-voice-quiz').addEventListener('click', startHandsFreeVoiceQuiz);
   document.getElementById('btn-guru-send').addEventListener('click', () => {
     const inp = document.getElementById('guru-text-input');
@@ -35420,23 +36052,29 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   if (btnVerifyKey && diagEl) {
     btnVerifyKey.addEventListener('click', async () => {
       const keyInput = document.getElementById('voice-api-key');
-      const cleanKey = sanitizeTitanApiKey(keyInput ? keyInput.value : '');
-      if (keyInput) keyInput.value = cleanKey;
+      const primaryClean = sanitizeTitanApiKey(keyInput ? keyInput.value : '');
+      if (keyInput) keyInput.value = primaryClean;
+      const backupsClean = parseBackupKeysInput();
+      const verifyPool = [];
+      if (primaryClean.length >= 16) verifyPool.push(primaryClean);
+      backupsClean.forEach(k => { if (!verifyPool.includes(k)) verifyPool.push(k); });
+      const cleanKey = verifyPool[0] || '';
       diagEl.style.display = 'block';
       if (!cleanKey) {
         diagEl.style.background = 'rgba(225,29,72,0.10)';
         diagEl.style.color = '#BE123C';
-        diagEl.textContent = '❌ पहले ऊपर box में अपनी API Key paste करो!';
+        diagEl.textContent = '❌ पहले Primary या Backup Pool में अपनी API Key paste करो!';
         return;
       }
       saveVoiceConfig({
-        apiKey: cleanKey,
-        backupApiKeys: parseBackupKeysInput(),
+        apiKey: primaryClean,
+        backupApiKeys: backupsClean,
         model: document.getElementById('voice-model-sel').value,
         voiceName: document.getElementById('voice-name-sel').value,
         style: document.getElementById('voice-style-sel').value,
         scope: document.getElementById('voice-scope-sel').value
       });
+      refreshVoiceKeyPoolBadge();
       diagEl.style.background = 'rgba(37,99,235,0.10)';
       diagEl.style.color = '#1D4ED8';
       diagEl.textContent = '⏳ API Key verify हो रही है और सबसे तेज़ model चुना जा रहा है...';
@@ -35463,7 +36101,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           __pgCachedWorkingModel = okModel;
           diagEl.style.background = 'rgba(16,185,129,0.12)';
           diagEl.style.color = '#047857';
-          diagEl.textContent = `✅ API Key active · Connected to ${okModel}`;
+          diagEl.textContent = `✅ API Key active (${verifyPool.length} ${verifyPool.length > 1 ? 'Keys in Pool' : 'Key'}) · Connected to ${okModel}`;
         } else {
           diagEl.style.background = 'rgba(225,29,72,0.10)';
           diagEl.style.color = '#BE123C';
@@ -35482,8 +36120,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   // --- Shared Multimodal Vision/Audio/Text Helper ---
   async function callTitanMultimodal(parts, systemInstruction, historyTurns, genOpts) {
     const cfg = getVoiceConfig();
-    const cleanKey = sanitizeTitanApiKey(cfg.apiKey);
-    if (!cleanKey) {
+    const keyPool = getVoiceKeyPool(cfg);
+    if (keyPool.length === 0) {
       openVoiceModal();
       throw new Error('NO_API_KEY');
     }
@@ -35491,7 +36129,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const baseModels = wantSearchGlobal
       ? ['gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-carbon', 'gemini-3.8-flash', 'gemini-3.6-flash']
       : ['gemini-4-hydrogen', 'gemini-4-neon', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash'];
-    const models = await pgGetRankedModels(cleanKey, baseModels);
 
     const contents = [];
     if (Array.isArray(historyTurns)) {
@@ -35502,7 +36139,16 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     contents.push({ role: 'user', parts: parts });
 
     let lastErr = 'Network or API key error';
-    let triedDiscovery = false;
+    const triedKeys = new Set();
+    const maxKeyTries = Math.min(keyPool.length, 4);
+    for (let kt = 0; kt < maxKeyTries; kt++) {
+      const picked = pickHealthyVoiceKey(cfg, triedKeys);
+      const cleanKey = picked.key || keyPool[0];
+      if (!cleanKey) break;
+      triedKeys.add(cleanKey);
+      const models = await pgGetRankedModels(cleanKey, baseModels);
+      let triedDiscovery = false;
+      let hitKeyQuota = false;
     for (let i = 0; i < models.length; i++) {
       const m = models[i];
       try {
@@ -35581,7 +36227,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           if (!/HTTP (429|403|401)/.test(lastErr) || resp.status !== 404) {
             lastErr = errMsg;
           }
-          if (resp.status === 400 && /API_KEY_INVALID|API key not valid/i.test(errMsg)) break;
+          if (resp.status === 429 || (resp.status === 403 && /quota|limit|rate|exhaust/i.test(errMsg)) || (resp.status === 400 && /API_KEY_INVALID|API key not valid/i.test(errMsg))) {
+            markVoiceKeyCooldown(cleanKey);
+            hitKeyQuota = true;
+            break;
+          }
           if (i === models.length - 1 && !triedDiscovery) {
             triedDiscovery = true;
             const disc = await pgDiscoverFlashModels(cleanKey);
@@ -35616,19 +36266,20 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         lastErr = e && e.message ? e.message : 'Request failed';
       }
     }
+      if (!hitKeyQuota) break;
+    }
     throw new Error(lastErr);
   }
 
   // --- Turbo Live SSE Streaming Engine (:streamGenerateContent?alt=sse) ---
   async function callTitanMultimodalStream(parts, systemInstruction, historyTurns, onChunk) {
     const cfg = getVoiceConfig();
-    const cleanKey = sanitizeTitanApiKey(cfg.apiKey);
-    if (!cleanKey) {
+    const keyPool = getVoiceKeyPool(cfg);
+    if (keyPool.length === 0) {
       openVoiceModal();
       throw new Error('NO_API_KEY');
     }
     const baseModels = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash'];
-    const models = await pgGetRankedModels(cleanKey, baseModels);
 
     const contents = [];
     if (Array.isArray(historyTurns)) {
@@ -35639,7 +36290,16 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     contents.push({ role: 'user', parts: parts });
 
     let lastErr = 'Network or API key error';
-    let triedDiscovery = false;
+    const triedKeys = new Set();
+    const maxKeyTries = Math.min(keyPool.length, 4);
+    for (let kt = 0; kt < maxKeyTries; kt++) {
+      const picked = pickHealthyVoiceKey(cfg, triedKeys);
+      const cleanKey = picked.key || keyPool[0];
+      if (!cleanKey) break;
+      triedKeys.add(cleanKey);
+      const models = await pgGetRankedModels(cleanKey, baseModels);
+      let triedDiscovery = false;
+      let hitKeyQuota = false;
     for (let i = 0; i < models.length; i++) {
       const m = models[i];
       try {
@@ -35657,7 +36317,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           const sugM = errMsg.match(/use\s+models\/([a-z0-9._-]+)/i);
           if (sugM && sugM[1] && !models.includes(sugM[1])) models.splice(i + 1, 0, sugM[1]);
           if (!/HTTP (429|403|401)/.test(lastErr) || resp.status !== 404) lastErr = errMsg;
-          if (resp.status === 400 && /API_KEY_INVALID|API key not valid/i.test(errMsg)) break;
+          if (resp.status === 429 || (resp.status === 403 && /quota|limit|rate|exhaust/i.test(errMsg)) || (resp.status === 400 && /API_KEY_INVALID|API key not valid/i.test(errMsg))) {
+            markVoiceKeyCooldown(cleanKey);
+            hitKeyQuota = true;
+            break;
+          }
           if (i === models.length - 1 && !triedDiscovery) {
             triedDiscovery = true;
             const disc = await pgDiscoverFlashModels(cleanKey);
@@ -35717,6 +36381,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       } catch (e) {
         lastErr = e && e.message ? e.message : 'Stream failed';
       }
+    }
+      if (!hitKeyQuota) break;
     }
     throw new Error(lastErr);
   }
@@ -35855,7 +36521,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   let __pdfMemVault = [];
   window.__shastryaGetActivePdf = () => ({ pdfDoc, pdfLoadedImg, pdfCurrentId, pdfTotalPages, pdfCurrentPage });
 
-  window.__titanBatchApi = { callText: callTitanMultimodal, callStream: callTitanMultimodalStream, renderRich: renderColorfulGuruCard, hasKey: () => { try { return window.__titanBatchApi.getApiKeys().length > 0; } catch (e) { return false; } }, getApiKey: () => { try { return sanitizeTitanApiKey((getVoiceConfig() || {}).apiKey) || ''; } catch (e) { return ''; } }, getApiKeys: () => { try { const c = getVoiceConfig() || {}; const primary = sanitizeTitanApiKey(c.apiKey); const list = []; if (primary) list.push(primary); (c.backupApiKeys || []).forEach(k => { const ck = sanitizeTitanApiKey(k); if (ck && !list.includes(ck)) list.push(ck); }); return list; } catch (e) { return []; } }, openKeyModal: () => { try { if (typeof openVoiceModal === 'function') openVoiceModal(); } catch (e) {} } };
+  window.__titanBatchApi = { callText: callTitanMultimodal, callStream: callTitanMultimodalStream, renderRich: renderColorfulGuruCard, hasKey: () => { try { return window.__titanBatchApi.getApiKeys().length > 0; } catch (e) { return false; } }, getApiKey: () => { try { const ks = window.__titanBatchApi.getApiKeys(); return ks[0] || ''; } catch (e) { return ''; } }, getApiKeys: () => { try { const c = getVoiceConfig() || {}; const primary = sanitizeTitanApiKey(c.apiKey); const list = []; if (primary) list.push(primary); (c.backupApiKeys || []).forEach(k => { const ck = sanitizeTitanApiKey(k); if (ck && !list.includes(ck)) list.push(ck); }); return list; } catch (e) { return []; } }, openKeyModal: () => { try { if (typeof openVoiceModal === 'function') openVoiceModal(); } catch (e) {} } };
 
   function openPdfDB() {
     return new Promise((resolve, reject) => {
@@ -36393,14 +37059,23 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (myGen !== __docStoryGen) return;
     const ttsModels = ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts', 'gemini-2.5-flash-preview-tts'];
     const indianStoryStyle = 'Speak in a 100% authentic, warm, expressive native North-Indian Hindi storytelling accent (like a beloved Patna or Lucknow mentor — NEVER a foreign, American, or British accent!). Pronounce every Hindi word with natural Indian rhythm, warm emotional highs and lows, joyful storytelling expression on real-life analogies, slight thoughtful pauses before key concepts, and clear Indian-English pronunciation for technical terms at a relaxed, unhurried pace.';
-    if (cfg && cfg.apiKey) {
+    const docTtsPool = getVoiceKeyPool(cfg);
+    if (docTtsPool.length > 0) {
+      const docTriedKeys = new Set();
+      const maxDocKeyTries = Math.min(docTtsPool.length, 4);
+      for (let kt = 0; kt < maxDocKeyTries; kt++) {
+        const pickedDoc = pickHealthyVoiceKey(cfg, docTriedKeys);
+        const docKey = pickedDoc.key || docTtsPool[0];
+        if (!docKey) break;
+        docTriedKeys.add(docKey);
+        let hitDocQuota = false;
       for (const m of ttsModels) {
         try {
           const is38 = m.startsWith('gemini-3.8');
           const partObj = is38 ? { text: text, speech_metadata: { style: indianStoryStyle } } : { text: `${indianStoryStyle}
 ${text}` };
           guruAbortCtrl = new AbortController();
-          const resp = await pgFetchGemini(`models/${m}:generateContent`, cfg.apiKey, {
+          const resp = await pgFetchGemini(`models/${m}:generateContent`, docKey, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -36412,7 +37087,14 @@ ${text}` };
             }),
             signal: guruAbortCtrl.signal
           });
-          if (!resp.ok) continue;
+          if (!resp.ok) {
+            if (resp.status === 429 || resp.status === 403 || resp.status === 401) {
+              markVoiceKeyCooldown(docKey);
+              hitDocQuota = true;
+              break;
+            }
+            continue;
+          }
           const json = await resp.json();
           const inlinePart = json && json.candidates && json.candidates[0] && json.candidates[0].content &&
             json.candidates[0].content.parts && json.candidates[0].content.parts.find(p => p.inlineData && p.inlineData.data);
@@ -36453,6 +37135,8 @@ ${text}` };
         } catch (e) {
           if (e && e.name === 'AbortError') { syncDocAudioUi('idle'); return; }
         }
+      }
+        if (!hitDocQuota) break;
       }
     }
     // Native Hindi Indian fallback if no API key / TTS unavailable
@@ -38622,6 +39306,7 @@ async function handleGenerateVaultLockFile() {
       token: csCfg.token,
       gistId: csCfg.gistId,
       apiKey: vCfg.apiKey || '',
+      backupApiKeys: Array.isArray(vCfg.backupApiKeys) ? vCfg.backupApiKeys : [],
       voiceName: vCfg.voiceName || 'Kore',
       style: vCfg.style || 'patna_guru'
     }, pw);
@@ -38661,9 +39346,12 @@ async function handleMasterPasswordUnlock() {
     if (tokIn) tokIn.value = csCfg.token;
     if (gistIn) gistIn.value = csCfg.gistId;
 
-    if (secrets.apiKey && typeof VOICE_CFG_KEY !== 'undefined') {
+    if ((secrets.apiKey || (Array.isArray(secrets.backupApiKeys) && secrets.backupApiKeys.length)) && typeof VOICE_CFG_KEY !== 'undefined') {
       const vCfg = (typeof getVoiceConfig === 'function') ? getVoiceConfig() : {};
-      vCfg.apiKey = secrets.apiKey;
+      if (secrets.apiKey) vCfg.apiKey = secrets.apiKey;
+      if (Array.isArray(secrets.backupApiKeys) && secrets.backupApiKeys.length) {
+        vCfg.backupApiKeys = secrets.backupApiKeys;
+      }
       if (secrets.voiceName) vCfg.voiceName = secrets.voiceName;
       if (secrets.style) vCfg.style = secrets.style;
       safeSetStorage(VOICE_CFG_KEY, JSON.stringify(vCfg));
@@ -39992,7 +40680,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (typeof getVoiceConfig === 'function') {
         const cfg = getVoiceConfig();
-        return !!(cfg && cfg.apiKey && cfg.apiKey.trim().length > 10);
+        return typeof getVoiceKeyPool === 'function' ? getVoiceKeyPool(cfg).length > 0 : !!(cfg && cfg.apiKey && cfg.apiKey.trim().length > 10);
       }
       return false;
     } catch (e) {
@@ -40155,7 +40843,7 @@ ${chosenLens}
 
     // PRIMARY: Real Titan Guru Studio Voice (Gemini Natural Indian Voice — ZERO robotic TTS!)
     const cfg = (typeof getVoiceConfig === 'function') ? getVoiceConfig() : null;
-    const hasTitanKey = !!(cfg && cfg.apiKey && (typeof sanitizeTitanApiKey === 'function' ? sanitizeTitanApiKey(cfg.apiKey) : cfg.apiKey));
+    const hasTitanKey = typeof getVoiceKeyPool === 'function' ? getVoiceKeyPool(cfg).length > 0 : !!(cfg && cfg.apiKey && (typeof sanitizeTitanApiKey === 'function' ? sanitizeTitanApiKey(cfg.apiKey) : cfg.apiKey));
     if (hasTitanKey && typeof speakWithStudioVoice === 'function') {
       __bsnUsingStudioVoice = true;
       __bsnSpeakState = 'loading';
@@ -67388,6 +68076,14 @@ body.theme-light .smj-review-sub { color: #475569; }
         });
         document.getElementById('smj-next-btn').addEventListener('click', (e) => { if (e.currentTarget.disabled || e.currentTarget.classList.contains('is-locked-recall')) return; playUiTap(); sess.index++; renderLearnStep(); });
       };
+      window.__smjCompleteOrderFromVoice = () => {
+        if (orderLocked) return true;
+        currentOrder.sort((a, b) => a.idx - b.idx);
+        renderOrderDom(-1, false);
+        const chkBtn = document.getElementById('smj-check-order');
+        if (chkBtn) chkBtn.click();
+        return true;
+      };
       renderOrderDom(-1, false);
       return;
     }
@@ -67974,11 +68670,24 @@ body.theme-light .smj-review-sub { color: #475569; }
         const cardTitle = getCardField(card, 'title') || 'Core Concept';
         const cardInsight = getCardField(card, 'insight') || '';
         const nextBtn = document.getElementById('smj-next-btn');
+        const teachNextBtn = document.getElementById('smj-teach-next');
         const fbEl = document.getElementById('smj-fb');
-        const isAnswered = !!(
-          (nextBtn && nextBtn.style.display && nextBtn.style.display !== 'none') ||
+        const isAnswered = Boolean(
+          card._phase === 'teach' ||
+          (nextBtn && !nextBtn.disabled && !nextBtn.classList.contains('is-locked-recall')) ||
           (fbEl && fbEl.classList.contains('show'))
         );
+        const ctaBtn = teachNextBtn || nextBtn;
+        const ctaLabel = ctaBtn ? String(ctaBtn.textContent || '').replace(/\s+/g, ' ').trim() : '';
+        const nextQCard = (sess.index + 1 < total) ? sess.queue[sess.index + 1] : null;
+        const nextCardHint = !nextQCard
+          ? 'Level Complete Screen (Ready to enter Pro Mode)'
+          : (nextQCard._phase === 'teach'
+            ? 'Next Concept Explanation Part'
+            : (nextQCard.type === 'tf' ? 'Quick Recall: True / False Exam Trap'
+              : (nextQCard.type === 'match' ? 'Family Match Drill (Match Pairs)'
+                : (nextQCard.type === 'order' ? 'Sequence Order Drill'
+                  : 'Quick Recall: Fill-in-the-Blank Question'))));
 
         let cardKind = card._phase === 'teach' ? 'teach' : (card.type || 'blank');
         let activeTitle = cardTitle;
@@ -68030,8 +68739,9 @@ body.theme-light .smj-review-sub { color: #475569; }
         } else {
           bodyTxt = getCardField(card, 'prompt') || getCardField(card, 'body') || '';
           const useHiAns = isHi && Array.isArray(card.options_hi) && card.options_hi.length >= 2 && card.answer_hi;
-          const optsArr = useHiAns ? card.options_hi : (Array.isArray(card.options) ? card.options : []);
-          optionsTxt = optsArr.join(' | ');
+          const domChips = Array.from(document.querySelectorAll('#smj-learn-body .smj-chip-btn')).map(b => String(b.dataset.val || b.textContent || '').trim()).filter(Boolean);
+          const optsArr = domChips.length ? domChips : (useHiAns ? card.options_hi : (Array.isArray(card.options) ? card.options : []));
+          optionsTxt = optsArr.map((o, idx) => `${['A', 'B', 'C', 'D'][idx] || (idx + 1)}) ${o}`).join(' | ');
           correctAnsTxt = String((useHiAns ? card.answer_hi : card.answer) || '');
         }
 
@@ -68053,6 +68763,9 @@ body.theme-light .smj-review-sub { color: #475569; }
           optionsText: optionsTxt,
           correctAnswer: correctAnsTxt,
           insight: cardInsight,
+          ctaLabel,
+          nextCardHint,
+          canGoPrev: sess.index > 0,
           isAnswered,
           liveBadge: `🧠 Learn L${sess.level} · ${sess.index + 1}/${total}${shortTitle ? ' · ' + shortTitle : ''}`
         };
@@ -68098,6 +68811,131 @@ body.theme-light .smj-review-sub { color: #475569; }
     return null;
   }
   window.__getSmjLiveGenieContext = buildSmjLiveGenieContext;
+
+  window.__smjFlowBridge = {
+    getContext: buildSmjLiveGenieContext,
+    advance() {
+      const learnEl = document.getElementById('smj-learn-overlay');
+      if (!learnEl || !learnEl.classList.contains('open') || !activeLearnSession) {
+        return { ok: false, error: 'Learn Mode is not currently open.' };
+      }
+      const goProBtn = document.getElementById('smj-learn-go-pro');
+      if (goProBtn) {
+        goProBtn.click();
+        return { ok: true, enteredPro: true, status: 'Entered Pro Mode for this level.' };
+      }
+      const teachBtn = document.getElementById('smj-teach-next');
+      if (teachBtn) {
+        teachBtn.click();
+        return { ok: true, action: 'teach_next' };
+      }
+      const nextBtn = document.getElementById('smj-next-btn');
+      if (nextBtn) {
+        if (nextBtn.disabled || nextBtn.classList.contains('is-locked-recall')) {
+          return { ok: false, error: 'This drill card is not answered yet. Ask the student for the answer first.' };
+        }
+        nextBtn.click();
+        return { ok: true, action: 'drill_next' };
+      }
+      return { ok: false, error: 'No advance button available on this card.' };
+    },
+    goPrev() {
+      if (!activeLearnSession || activeLearnSession.index <= 0) {
+        return { ok: false, error: 'Already at the first card of this level.' };
+      }
+      playUiTap();
+      activeLearnSession.index--;
+      renderLearnStep();
+      return { ok: true, stepNo: activeLearnSession.index + 1 };
+    },
+    submitAnswer(rawAnswer) {
+      const learnEl = document.getElementById('smj-learn-overlay');
+      if (!learnEl || !learnEl.classList.contains('open') || !activeLearnSession) {
+        return { ok: false, error: 'Learn Mode is not open.' };
+      }
+      const sess = activeLearnSession;
+      const card = sess.queue && sess.queue[sess.index];
+      if (!card || card._phase === 'teach') {
+        return { ok: false, error: 'Current card is a Concept Teaching card, not a quiz drill. Use flow_advance to continue.' };
+      }
+      const val = String(rawAnswer || '').trim();
+      const norm = val.toLowerCase();
+      const fbEl = document.getElementById('smj-fb');
+
+      const tfBtns = Array.from(document.querySelectorAll('#smj-learn-body .smj-tf-btn'));
+      if (tfBtns.length > 0) {
+        if (tfBtns[0].disabled) return { ok: true, alreadyAnswered: true, feedback: fbEl ? fbEl.textContent.trim() : '' };
+        const isTrue = /^(true|t|yes|right|correct|sahi|sach|haan|हाँ|सही|सच|सत्य)/i.test(norm);
+        const isFalse = /^(false|f|no|wrong|galat|jhoot|nahi|नहीं|गलत|झूठ|असत्य)/i.test(norm);
+        if (!isTrue && !isFalse) return { ok: false, error: 'Clarify whether the student chose True or False.' };
+        const targetVal = isTrue ? 'True' : 'False';
+        const btn = tfBtns.find(b => b.dataset.val === targetVal);
+        if (!btn) return { ok: false, error: 'True/False button not found.' };
+        btn.click();
+        return {
+          ok: true,
+          lockedAnswer: targetVal,
+          isCorrect: btn.classList.contains('is-correct'),
+          feedback: fbEl ? fbEl.textContent.trim() : ''
+        };
+      }
+
+      const chipBtns = Array.from(document.querySelectorAll('#smj-learn-body .smj-chip-btn'));
+      if (chipBtns.length > 0) {
+        if (chipBtns[0].disabled) return { ok: true, alreadyAnswered: true, feedback: fbEl ? fbEl.textContent.trim() : '' };
+        let chosen = chipBtns.find(b => String(b.dataset.val || '').trim().toLowerCase() === norm) || null;
+        if (!chosen) {
+          const letterM = norm.match(/^(?:option|opt|choice|विकल्प|ऑप्शन)?\s*([abcd1234])(?:\s*[\.\):])?$/i);
+          if (letterM) {
+            const mapIdx = { a: 0, '1': 0, b: 1, '2': 1, c: 2, '3': 2, d: 3, '4': 3 }[letterM[1].toLowerCase()];
+            if (mapIdx >= 0 && chipBtns[mapIdx]) chosen = chipBtns[mapIdx];
+          } else if (/^(?:first|1st|pehla|pahla|पहला)(?:\s+(?:option|wala|वाला))?$/i.test(norm)) {
+            chosen = chipBtns[0] || null;
+          } else if (/^(?:second|2nd|doosra|dusra|दूसरा)(?:\s+(?:option|wala|वाला))?$/i.test(norm)) {
+            chosen = chipBtns[1] || null;
+          } else if (/^(?:third|3rd|teesra|tisra|तीसरा)(?:\s+(?:option|wala|वाला))?$/i.test(norm)) {
+            chosen = chipBtns[2] || null;
+          } else if (/^(?:fourth|4th|chautha|चौथा)(?:\s+(?:option|wala|वाला))?$/i.test(norm)) {
+            chosen = chipBtns[3] || null;
+          }
+        }
+        if (!chosen && norm.length >= 2) {
+          const partialChips = chipBtns.filter(b => {
+            const cv = String(b.dataset.val || '').trim().toLowerCase();
+            return cv && (cv.includes(norm) || (cv.length >= 2 && norm.includes(cv)));
+          });
+          if (partialChips.length === 1) chosen = partialChips[0];
+        }
+        if (!chosen) {
+          return { ok: false, error: 'Could not match option. Displayed options: ' + chipBtns.map((b, i) => `${['A','B','C','D'][i]}) ${b.dataset.val}`).join(' | ') };
+        }
+        chosen.click();
+        return {
+          ok: true,
+          lockedAnswer: chosen.dataset.val,
+          isCorrect: chosen.classList.contains('is-correct'),
+          feedback: fbEl ? fbEl.textContent.trim() : ''
+        };
+      }
+
+      const leftTiles = Array.from(document.querySelectorAll('#smj-m-left .smj-match-tile:not(.matched)'));
+      const rightTiles = Array.from(document.querySelectorAll('#smj-m-right .smj-match-tile:not(.matched)'));
+      if (leftTiles.length > 0 && rightTiles.length > 0) {
+        leftTiles.forEach(lt => {
+          const rt = rightTiles.find(r => r.dataset.pair === lt.dataset.pair);
+          if (rt) { lt.click(); rt.click(); }
+        });
+        return { ok: true, isCorrect: true, lockedAnswer: 'All pairs matched', feedback: fbEl ? fbEl.textContent.trim() : 'All pairs locked!' };
+      }
+
+      if (typeof window.__smjCompleteOrderFromVoice === 'function' && document.getElementById('smj-check-order')) {
+        window.__smjCompleteOrderFromVoice();
+        return { ok: true, isCorrect: true, lockedAnswer: 'Sequence verified', feedback: fbEl ? fbEl.textContent.trim() : 'Exact sequence verified!' };
+      }
+
+      return { ok: false, error: 'No interactive answer target found on this Learn card.' };
+    }
+  };
 
   function notifyGenieLiveSmjSync(reason) {
     try {
@@ -75137,6 +75975,7 @@ body.theme-night .src-cv-chip.is-recall-chip .cv-cnt-pill {
     setTimeout(() => {
       pickNextActiveRow(null);
       renderAtlasStream(true);
+      syncRecallGenieLive('recall_next_card');
     }, 110);
   }
 
@@ -75171,6 +76010,7 @@ body.theme-night .src-cv-chip.is-recall-chip .cv-cnt-pill {
     }
     if (rowId === arenaState.activeRowId) pickNextActiveRow(null);
     renderAtlasStream(true);
+    syncRecallGenieLive('recall_master_next');
     if (typeof showToast === 'function') {
       showToast(nextMastered ? '🏆 Row permanently mastered & uncovered!' : '🔄 Row returned to Active Recall queue.');
     }
@@ -75837,7 +76677,24 @@ body.theme-night .src-cv-chip.is-recall-chip .cv-cnt-pill {
   // TRUE Zero-Spoiler Context Bridge for Live Omni Genie (Priority 0 in genie-lamp-dock!)
   window.__getRecallLiveGenieContext = function (forceLeechRowId) {
     const rid = forceLeechRowId || arenaState.activeRowId;
-    if (!rid || !arenaState.rowIndex.has(rid)) return null;
+    if (!rid || !arenaState.rowIndex.has(rid)) {
+      if (!forceLeechRowId && arenaState.open) {
+        return {
+          __isRecallArena: true,
+          isComplete: true,
+          isRevealed: true,
+          liveBadge: '⚡ Recall · All Done!',
+          id: 'recall_complete',
+          topic: 'Active Recall Complete',
+          en: 'All due Active Recall cards in this pack are completed!',
+          hi: 'Congratulate the student warmly!',
+          oneLiner: '',
+          options: [],
+          ans: -1
+        };
+      }
+      return null;
+    }
     const { block, row } = arenaState.rowIndex.get(rid);
     const rec = arenaState.fsrsMap[rid] || {};
     const promptTxt = (rec.customPrompt || row.prompt || '').trim();
@@ -76367,6 +77224,51 @@ body.theme-night .src-cv-chip.is-recall-chip .cv-cnt-pill {
       updateRecallBadges();
     } catch (_) {}
   }
+
+  window.__traFlowBridge = {
+    getContext: () => window.__getRecallLiveGenieContext(),
+    reveal() {
+      if (!arenaState.open || !arenaState.activeRowId) return { ok: false, error: 'No active Recall card.' };
+      if (!arenaState.isRevealed) revealActiveRow(arenaState.activeRowId);
+      const entry = arenaState.rowIndex.get(arenaState.activeRowId);
+      const rec = arenaState.fsrsMap[arenaState.activeRowId] || {};
+      const row = entry ? entry.row : {};
+      return {
+        ok: true,
+        revealedAnswer: (rec.customAnswer || row.answer || '').trim(),
+        examTrap: row.trap || '',
+        customNote: rec.customNote || ''
+      };
+    },
+    rate(ratingNum) {
+      if (!arenaState.open || !arenaState.activeRowId) return { ok: false, error: 'No active Recall card.' };
+      if (!arenaState.isRevealed) return { ok: false, error: 'Reveal the answer first before rating.' };
+      const rNum = Number(ratingNum);
+      if (![1, 2, 3, 4].includes(rNum)) return { ok: false, error: 'Invalid rating (must be 1-4).' };
+      const labels = { 1: 'Again', 2: 'Hard', 3: 'Good', 4: 'Easy' };
+      rateActiveRow(rNum);
+      return { ok: true, rated: labels[rNum] };
+    },
+    markMastered() {
+      if (!arenaState.open || !arenaState.activeRowId) return { ok: false, error: 'No active Recall card.' };
+      toggleMasterRow(arenaState.activeRowId);
+      return { ok: true, mastered: true };
+    },
+    showHint() {
+      if (!arenaState.open || !arenaState.activeRowId) return { ok: false, error: 'No active Recall card.' };
+      arenaState.hintShown = true;
+      renderAtlasStream(false);
+      const entry = arenaState.rowIndex.get(arenaState.activeRowId);
+      const hint = (entry && entry.row && entry.row.hint) ? entry.row.hint : '';
+      return { ok: true, hint: hint || 'No written hint on card; give a crisp 1-line Socratic clue without spoiling.' };
+    },
+    undo() {
+      if (!arenaState.open || arenaState.undoStack.length === 0) return { ok: false, error: 'Nothing to undo.' };
+      undoLastAction();
+      syncRecallGenieLive('recall_undo');
+      return { ok: true, undone: true };
+    }
+  };
 
   window.TitanRecallArena = {
     open: openRecallArena,
