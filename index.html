@@ -25959,7 +25959,7 @@ function reconcileSrsWithVault(st) {
       } else {
         st.leitnerMeta[k] = {
           stage: 1,
-          dueDate: (Number(raw.nextDue || 0) > Date.now() && typeof epochToLocalDateStr === 'function') ? epochToLocalDateStr(Number(raw.nextDue)) : today,
+          dueDate: today, // Old Leitner bumped same-day retries to +3d/+7d; reset cleanly to Today
           lastReviewed: Number(raw.nextDue || 0) > 0 ? Math.min(Number(raw.nextDue), Date.now() - 86400000) : 0,
           reviews: 0,
           lapses: (st.everWrongSet || []).includes(qid) ? 1 : 0,
@@ -35539,17 +35539,10 @@ function mergeAllProgressMaps(localMap, remoteMap) {
           });
           merged['titan_fsrs_recall_v1::' + gk] = rebuilt;
         });
-        // Purge superseded legacy FSRS alias keys from merged map AND track for localStorage cleanup!
+        // Purge superseded legacy FSRS alias keys from merged map so Gist never resurrects stale legacy copies!
         if (uidTargets.length > 0) {
-          window.__titanSupersededRecallKeys = window.__titanSupersededRecallKeys || [];
           groupKeys.forEach(gk => {
-            if (!gk.includes('_uid_')) {
-              const supKey = 'titan_fsrs_recall_v1::' + gk;
-              delete merged[supKey];
-              if (!window.__titanSupersededRecallKeys.includes(supKey)) {
-                window.__titanSupersededRecallKeys.push(supKey);
-              }
-            }
+            if (!gk.includes('_uid_')) delete merged['titan_fsrs_recall_v1::' + gk];
           });
         }
       }
@@ -35586,22 +35579,6 @@ function applyMergedProgressToLocal(mergedMap) {
       safeSetStorage(k, mergedMap[k]);
     }
   });
-  try {
-    const supList = window.__titanSupersededRecallKeys;
-    if (Array.isArray(supList) && supList.length > 0) {
-      const fpMapNow = window.__titanAllVaultFpMap || {};
-      const hasUidForLeg = (legK) => Object.keys(fpMapNow).some(sk => fpMapNow[sk] === legK && mergedMap && mergedMap['titan_fsrs_recall_v1::' + sk]);
-      supList.forEach(sk => {
-        if (sk && sk.startsWith('titan_fsrs_recall_v1::') && !(mergedMap && mergedMap[sk])) {
-          const legPart = sk.slice('titan_fsrs_recall_v1::'.length);
-          if (hasUidForLeg(legPart)) {
-            try { localStorage.removeItem(sk); } catch (_) {}
-          }
-        }
-      });
-      window.__titanSupersededRecallKeys = [];
-    }
-  } catch (_) {}
   if (STORAGE_KEY && mergedMap[STORAGE_KEY]) {
     const prevBatchIdx = appState.currentBatchIndex;
     const prevAnsCnt = Object.keys((appState.roundHistory && appState.roundHistory[appState.currentRound]) || {}).length;
@@ -35681,7 +35658,6 @@ function updateCloudSyncBadge(overrideLabel) {
 }
 
 let __csForceFlushQueued = false;
-let __csPendingFlushLevel = 0; // 0=normal(25s), 1=fast(8s), 2=immediate(650ms)
 async function runCloudSyncNow(silent, forceFlushImmediate) {
   if (csSyncInFlight) {
     csSyncQueued = true;
@@ -35710,8 +35686,7 @@ async function runCloudSyncNow(silent, forceFlushImmediate) {
     let remoteMap = {};
     let gistId = cfg.gistId;
 
-    const forceFlushWrite = !silent || Boolean(forceFlushImmediate) || (__csPendingFlushLevel >= 2) || Boolean(document.hidden);
-    __csPendingFlushLevel = 0;
+    const forceFlushWrite = !silent || Boolean(forceFlushImmediate) || Boolean(document.hidden);
     if (gistId) {
       const getRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(gistId) + '?_t=' + Date.now(), { headers, cache: 'no-store' });
       if (!getRes.ok) {
@@ -35883,10 +35858,7 @@ async function runCloudSyncNow(silent, forceFlushImmediate) {
 
 function scheduleAutoCloudSync(opts) {
   __csMutationEpoch++;
-  const reqLevel = (opts && opts.immediate) ? 2 : ((opts && opts.fast) ? 1 : 0);
-  if (reqLevel > __csPendingFlushLevel) __csPendingFlushLevel = reqLevel;
-  const effectiveLevel = __csPendingFlushLevel;
-  const immediate = effectiveLevel >= 2;
+  const immediate = Boolean(opts && opts.immediate);
   const cfg = getCloudSyncConfig();
   if (!cfg.token || !cfg.gistId || !cfg.autoSync) return;
   csPendingDirty = true;
@@ -35899,7 +35871,7 @@ function scheduleAutoCloudSync(opts) {
   if (immediate && rlUntil <= now) {
     waitMs = 650;
   } else {
-    const batchGap = (effectiveLevel >= 1) ? 8000 : CS_MIN_AUTO_PATCH_MS;
+    const batchGap = (opts && opts.fast) ? 8000 : CS_MIN_AUTO_PATCH_MS;
     waitMs = (__csLastPatchAt > 0 && (now - __csLastPatchAt) < batchGap)
       ? Math.max(2500, batchGap - (now - __csLastPatchAt) + 300)
       : 2800;
@@ -35907,11 +35879,7 @@ function scheduleAutoCloudSync(opts) {
       waitMs = Math.max(waitMs, Math.min(915000, rlUntil - now + 1500));
     }
   }
-  csAutoTimer = setTimeout(() => {
-    csAutoTimer = null;
-    const goImmediate = __csPendingFlushLevel >= 2;
-    runCloudSyncNow(true, goImmediate);
-  }, waitMs);
+  csAutoTimer = setTimeout(() => { csAutoTimer = null; runCloudSyncNow(true, immediate); }, waitMs);
 }
 
 async function pushLocalAsMasterToCloud() {
@@ -35938,14 +35906,6 @@ async function pushLocalAsMasterToCloud() {
     const localMap = collectAllLocalProgress();
     // Cleanly unify any local UID/legacy FSRS aliases without pulling stale remote ghost records!
     const cleanLocal = mergeAllProgressMaps(localMap, {});
-    if (Array.isArray(window.__titanSupersededRecallKeys) && window.__titanSupersededRecallKeys.length > 0) {
-      window.__titanSupersededRecallKeys.forEach(sk => {
-        if (sk && sk.startsWith('titan_fsrs_recall_v1::') && !cleanLocal[sk]) {
-          try { localStorage.removeItem(sk); } catch (_) {}
-        }
-      });
-      window.__titanSupersededRecallKeys = [];
-    }
     const payloadStr = JSON.stringify({
       schemaVersion: 'brahmastra_titan_sync_1.0',
       syncedAt: Date.now(),
@@ -35962,7 +35922,7 @@ async function pushLocalAsMasterToCloud() {
       method: 'PATCH',
       headers,
       body: JSON.stringify({
-        description: 'Pharma Guru — Private Progress Sync Vault',
+        description: 'Brahmastra Titan OS — Private Progress Sync Vault',
         public: false,
         files: { [CS_GIST_FILENAME]: { content: payloadStr } }
       })
@@ -73821,11 +73781,6 @@ body.theme-sage #smj-today-deck .smj-pulse-card {
   border-color: rgba(21, 128, 61, 0.26) !important;
 }
 body.theme-sage #smj-today-deck .smj-pulse-kicker { color: #166534 !important; }
-body.theme-sage #smj-today-deck .smj-pulse-tier {
-  color: #14532D !important;
-  background: rgba(21, 128, 61, 0.12) !important;
-  border-color: rgba(21, 128, 61, 0.28) !important;
-}
 body.theme-sage #smj-today-deck .smj-pulse-mascot-wrap { border-color: rgba(21, 128, 61, 0.26); }
 
 /* Stage Wheat Theme Harmony */
@@ -73834,13 +73789,6 @@ body.theme-stage #smj-today-deck .smj-pulse-card {
   border-color: rgba(92, 115, 26, 0.28) !important;
 }
 body.theme-stage #smj-today-deck .smj-pulse-kicker { color: #4D6114 !important; }
-body.theme-stage #smj-today-deck .smj-pulse-tier {
-  color: #3F5010 !important;
-  background: rgba(92, 115, 26, 0.14) !important;
-  border-color: rgba(92, 115, 26, 0.30) !important;
-}
-body.theme-stage #smj-today-deck .smj-pulse-mascot-wrap { border-color: rgba(92, 115, 26, 0.28); }
-.smj-pulse-mascot-wrap { overflow: visible; margin: 2px 2px 3px 0; }
 
 /* Midnight Night Theme Harmony */
 body.theme-night #smj-today-deck .smj-pulse-card {
@@ -75107,8 +75055,7 @@ body.theme-night #smj-today-deck .smj-pulse-stage-pip {
       }
     } catch (_) {}
     if (typeof scheduleAutoCloudSync === 'function') {
-      let remNow = -1;
-      try { remNow = countGlobalRecallDue().totalDue; } catch (_) {}
+      const remNow = countGlobalRecallDue().totalDue;
       scheduleAutoCloudSync(syncOpts || (remNow === 0 ? { immediate: true } : { fast: true }));
     }
   }
@@ -75228,15 +75175,18 @@ body.theme-night #smj-today-deck .smj-pulse-stage-pip {
     if (isAct) {
       if (arenaState && arenaState.packKey === activeSk && Array.isArray(arenaState.blocks) && arenaState.blocks.length > 0) {
         const s = _extractValidRowIdsFromBlocks(arenaState.blocks);
-        if (s.size > 0) return s;
+        if (s.size > 0) { _packValidRowIdsCache.set(activeSk, s); return s; }
       }
       if (typeof currentPayload === 'object' && currentPayload && Array.isArray(currentPayload.recallBlocks) && currentPayload.recallBlocks.length > 0) {
         const s = _extractValidRowIdsFromBlocks(currentPayload.recallBlocks);
         if (s.size > 0) { _packValidRowIdsCache.set(activeSk, s); return s; }
       }
+      const fb = _buildFallbackValidRowIdsSync(activeSk, null);
+      if (fb.size > 0) return fb;
     }
-    // v5.5.2 Audit Fix: NEVER return synthetic auto_<pk>_<qid> fallback here — prevents both
-    // accidental curated FSRS pruning and startup 0->38 badge jumps before IDB blocks hydrate!
+    if (entry && Array.isArray(entry.qIds) && entry.qIds.length > 0) {
+      return _buildFallbackValidRowIdsSync(effectiveKey || entry.storageKey, entry.qIds);
+    }
     return null;
   }
 
@@ -75577,17 +75527,13 @@ body.theme-night #smj-today-deck .smj-pulse-stage-pip {
     try {
       const actKey = getActivePackKey();
       if (actKey) {
+        const blocks = await loadActivePackBlocks(actKey);
+        const validSet = _extractValidRowIdsFromBlocks(blocks);
         const meta = (typeof window !== 'undefined' && window.__titanActivePackMeta) || null;
         const hiddenSet = loadHiddenRowIds(actKey, meta && meta.legacyStorageKey);
-        const curated = await _loadCuratedBlocksForPack(actKey);
-        if (Array.isArray(curated) && curated.length > 0) {
-          const validSet = _extractValidRowIdsFromBlocks(curated);
-          if (validSet.size > 0) {
-            _packValidRowIdsCache.set(actKey, validSet);
-            reconcilePackFsrsKeys(actKey, validSet, hiddenSet, meta && meta.legacyStorageKey);
-          }
-        } else if (hiddenSet.size > 0) {
-          reconcilePackFsrsKeys(actKey, null, hiddenSet, meta && meta.legacyStorageKey);
+        if (validSet.size > 0) {
+          _packValidRowIdsCache.set(actKey, validSet);
+          reconcilePackFsrsKeys(actKey, validSet, hiddenSet, meta && meta.legacyStorageKey);
         }
       }
     } catch (_) {}
