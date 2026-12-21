@@ -19742,6 +19742,19 @@ body.recall-arena-open.genie-speaker-open #genie-lamp-dock {
   color: var(--tra-muted);
   font-variant-numeric: tabular-nums;
 }
+.tra-relearn-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: var(--tra-trap-bg, rgba(245, 158, 11, 0.14));
+  border: 1px solid var(--tra-trap-border, rgba(245, 158, 11, 0.36));
+  color: var(--tra-trap-ink, #B45309);
+}
 
 .tra-row-right {
   min-width: 0;
@@ -24953,17 +24966,19 @@ function migrateLegacyProgressToUid(uid, legacyKey) {
             const pObj = JSON.parse(permRecRaw) || {};
             const lObj = JSON.parse(legRecRaw) || {};
             let mergedChanged = false;
+            const legAutoPrefix = 'auto_' + legacyKey + '_';
             Object.keys(lObj).forEach(rk => {
               const lRec = lObj[rk];
               if (!lRec || typeof lRec !== 'object') return;
-              const pRec = pObj[rk];
+              const targetRk = rk.startsWith(legAutoPrefix) ? ('auto_' + permKey + '_' + rk.slice(legAutoPrefix.length)) : rk;
+              const pRec = pObj[targetRk];
               if (!pRec) {
-                pObj[rk] = lRec;
+                pObj[targetRk] = lRec;
                 mergedChanged = true;
               } else if (typeof _mergeSingleRecallRec === 'function') {
                 const win = _mergeSingleRecallRec(pRec, lRec);
                 if (JSON.stringify(win) !== JSON.stringify(pRec)) {
-                  pObj[rk] = win;
+                  pObj[targetRk] = win;
                   mergedChanged = true;
                 }
               } else {
@@ -24972,7 +24987,7 @@ function migrateLegacyProgressToUid(uid, legacyKey) {
                 const lTs = Math.max(Number(lRec.lastReviewMs || 0), Number(lRec.updatedAt || 0));
                 const pTs = Math.max(Number(pRec.lastReviewMs || 0), Number(pRec.updatedAt || 0));
                 if ((lReal && !pReal) || (lReal === pReal && lTs > pTs)) {
-                  pObj[rk] = lRec;
+                  pObj[targetRk] = lRec;
                   mergedChanged = true;
                 }
               }
@@ -35369,32 +35384,39 @@ function mergeSingleChapterState(localSt, remoteSt) {
 function _mergeSingleRecallRec(a, b) {
   if (!a) return JSON.parse(JSON.stringify(b));
   if (!b) return JSON.parse(JSON.stringify(a));
+  const aActTs = Math.max(Number(a.lastReviewMs || 0), Number(a.updatedAt || 0));
+  const bActTs = Math.max(Number(b.lastReviewMs || 0), Number(b.updatedAt || 0));
+  // Honor explicit user Reset / Undo when strictly newer than the other side's activity
+  const aResetTs = Math.max(Number(a.resetAt || 0), Number(a.undoneAt || 0));
+  const bResetTs = Math.max(Number(b.resetAt || 0), Number(b.undoneAt || 0));
+  if (aResetTs > bActTs && aResetTs >= bResetTs) return JSON.parse(JSON.stringify(a));
+  if (bResetTs > aActTs && bResetTs > aResetTs) return JSON.parse(JSON.stringify(b));
+
   const aReal = Number(a.reps || 0) > 0 || Boolean(a.mastered) || Number(a.lastReviewMs || 0) > 0;
   const bReal = Number(b.reps || 0) > 0 || Boolean(b.mastered) || Number(b.lastReviewMs || 0) > 0;
   let pickB = false;
   if (bReal && !aReal) {
     pickB = true;
   } else if (aReal && !bReal) {
-    pickB = Boolean(b.buriedUntil && Number(b.updatedAt || 0) > Math.max(Number(a.lastReviewMs || 0), Number(a.updatedAt || 0)));
+    pickB = Boolean(b.buriedUntil && Number(b.updatedAt || 0) > aActTs);
   } else if (aReal && bReal) {
     const aRevMs = Number(a.lastReviewMs || 0);
     const bRevMs = Number(b.lastReviewMs || 0);
-    if (bRevMs !== aRevMs) {
+    const aReps = Number(a.reps || 0);
+    const bReps = Number(b.reps || 0);
+    const aDue = String(a.dueDate || '');
+    const bDue = String(b.dueDate || '');
+    // Clock-skew shield: if timestamps are within 15m and one side clearly advanced reps & dueDate, prefer the advanced side
+    if (Math.abs(bRevMs - aRevMs) <= 900000 && bReps !== aReps) {
+      pickB = bReps > aReps;
+    } else if (bRevMs !== aRevMs) {
       pickB = bRevMs > aRevMs;
+    } else if (bReps !== aReps) {
+      pickB = bReps > aReps;
+    } else if (bDue !== aDue && aDue && bDue) {
+      pickB = bDue > aDue; // Later dueDate = already cleared for today
     } else {
-      const aReps = Number(a.reps || 0);
-      const bReps = Number(b.reps || 0);
-      if (bReps !== aReps) {
-        pickB = bReps > aReps;
-      } else {
-        const aDue = String(a.dueDate || '');
-        const bDue = String(b.dueDate || '');
-        if (bDue !== aDue && aDue && bDue) {
-          pickB = bDue > aDue; // Later dueDate = already cleared for today
-        } else {
-          pickB = Number(b.updatedAt || 0) > Number(a.updatedAt || 0);
-        }
-      }
+      pickB = Number(b.updatedAt || 0) > Number(a.updatedAt || 0);
     }
   } else {
     const aDue = String(a.dueDate || '');
@@ -35406,7 +35428,7 @@ function _mergeSingleRecallRec(a, b) {
   const winner = JSON.parse(JSON.stringify(pickB ? b : a));
   const loser = pickB ? a : b;
   if (loser.mastered && !winner.mastered) {
-    const winUnm = Number(winner.masteredChangedAt || 0);
+    const winUnm = Math.max(Number(winner.masteredChangedAt || 0), Number(winner.resetAt || 0), Number(winner.undoneAt || 0));
     const losM = Number(loser.masteredChangedAt || loser.updatedAt || 0);
     if (winUnm <= losM) { winner.mastered = true; winner.dueDate = null; winner.dueAtMs = 0; }
   }
@@ -35520,12 +35542,24 @@ function mergeAllProgressMaps(localMap, remoteMap) {
       const recMaps = groupKeys.map(gk => merged['titan_fsrs_recall_v1::' + gk]).filter(m => m && typeof m === 'object');
       if (recMaps.length > 0) {
         const canonByRow = {};
-        const isAutoPrefix = (rid, gk) => rid.startsWith('auto_' + gk + '_');
+        const extractAutoQid = (rid, gk) => {
+          if (rid.startsWith('auto_' + gk + '_')) return rid.slice(('auto_' + gk + '_').length);
+          for (let gi = 0; gi < groupKeys.length; gi++) {
+            const pref = 'auto_' + groupKeys[gi] + '_';
+            if (rid.startsWith(pref)) return rid.slice(pref.length);
+          }
+          if (rid.startsWith('auto_brahmastra_titan_v10_')) {
+            const lastUs = rid.lastIndexOf('_');
+            if (lastUs > 26 && lastUs < rid.length - 1) return rid.slice(lastUs + 1);
+          }
+          return '';
+        };
         groupKeys.forEach(gk => {
           const m = merged['titan_fsrs_recall_v1::' + gk];
           if (!m || typeof m !== 'object') return;
           Object.keys(m).forEach(rid => {
-            const normKey = isAutoPrefix(rid, gk) ? ('__auto_qid__' + rid.slice(('auto_' + gk + '_').length)) : rid;
+            const aQid = extractAutoQid(rid, gk);
+            const normKey = aQid ? ('__auto_qid__' + aQid) : rid;
             canonByRow[normKey] = canonByRow[normKey] ? _mergeSingleRecallRec(canonByRow[normKey], m[rid]) : JSON.parse(JSON.stringify(m[rid]));
           });
         });
@@ -35587,7 +35621,7 @@ function applyMergedProgressToLocal(mergedMap) {
     appState = Object.assign(getDefaultState(), liveSafeMerged);
     reconcileSrsWithVault(appState);
     const newAnsCnt = Object.keys((appState.roundHistory && appState.roundHistory[appState.currentRound]) || {}).length;
-    const inProtectedSession = (typeof srsReviewActive !== 'undefined' && srsReviewActive) || Boolean(appState && appState.cbtMode);
+    const inProtectedSession = (typeof srsReviewActive !== 'undefined' && srsReviewActive) || Boolean(appState && appState.cbtMode) || document.body.classList.contains('recall-arena-open') || Boolean(document.querySelector('#smj-learn-overlay.open'));
     if (!isTransitioningBatch && !inProtectedSession) {
       if (appState.currentBatchIndex !== prevBatchIdx || newAnsCnt !== prevAnsCnt) {
         renderAll(false);
@@ -35859,6 +35893,7 @@ async function runCloudSyncNow(silent, forceFlushImmediate) {
 function scheduleAutoCloudSync(opts) {
   __csMutationEpoch++;
   const immediate = Boolean(opts && opts.immediate);
+  const quiet = Boolean(opts && opts.quiet);
   const cfg = getCloudSyncConfig();
   if (!cfg.token || !cfg.gistId || !cfg.autoSync) return;
   csPendingDirty = true;
@@ -35870,6 +35905,12 @@ function scheduleAutoCloudSync(opts) {
   let waitMs;
   if (immediate && rlUntil <= now) {
     waitMs = 650;
+  } else if (quiet) {
+    // Calm Study-Mode Debounce: wait 25s of inactivity before syncing so rapid Active Recall never interrupts!
+    waitMs = Math.max(25000, CS_MIN_AUTO_PATCH_MS);
+    if (rlUntil > now) {
+      waitMs = Math.max(waitMs, Math.min(915000, rlUntil - now + 1500));
+    }
   } else {
     const batchGap = (opts && opts.fast) ? 8000 : CS_MIN_AUTO_PATCH_MS;
     waitMs = (__csLastPatchAt > 0 && (now - __csLastPatchAt) < batchGap)
@@ -36136,6 +36177,10 @@ function initCloudSyncUI() {
     if (getCsRateLimitUntil() > now) {
       updateCloudSyncBadge();
       return;
+    }
+    if (!forceNow && document.body.classList.contains('recall-arena-open')) {
+      const lastAct = Number(window.__titanRecallLastInteractAt || 0);
+      if (now - lastAct < 20000) return;
     }
     if (!forceNow && (now - __csLastResumePullAt < 12000)) return;
     __csLastResumePullAt = now;
@@ -75154,8 +75199,8 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     }
 
     schedule(rec, rating, nowMs, applyFuzz = true) {
-      const now = nowMs || Date.now();
       const base = rec || {};
+      const now = Math.max(nowMs || Date.now(), Number(base.lastReviewMs || 0) + 1, Number(base.updatedAt || 0) + 1);
       const state = base.state || 'new';
       const reps = Number(base.reps || 0);
       const lapses = Number(base.lapses || 0);
@@ -75335,7 +75380,10 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     } catch (_) {}
     if (typeof scheduleAutoCloudSync === 'function') {
       const remNow = countGlobalRecallDue().totalDue;
-      scheduleAutoCloudSync(syncOpts || (remNow === 0 ? { immediate: true } : { fast: true }));
+      const defaultOpts = (remNow === 0)
+        ? { immediate: true }
+        : ((arenaState && arenaState.open) ? { quiet: true } : { fast: true });
+      scheduleAutoCloudSync(syncOpts || defaultOpts);
     }
   }
 
@@ -75442,7 +75490,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     return s;
   }
 
-  function _getCachedValidWhitelistSync(entry, effectiveKey) {
+  function _getCachedValidWhitelistSync(entry, effectiveKey, authoritativeOnly = false) {
     if (effectiveKey && _packValidRowIdsCache.has(effectiveKey)) {
       return _packValidRowIdsCache.get(effectiveKey);
     }
@@ -75460,10 +75508,12 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         const s = _extractValidRowIdsFromBlocks(currentPayload.recallBlocks);
         if (s.size > 0) { _packValidRowIdsCache.set(activeSk, s); return s; }
       }
-      const fb = _buildFallbackValidRowIdsSync(activeSk, null);
-      if (fb.size > 0) return fb;
+      if (!authoritativeOnly) {
+        const fb = _buildFallbackValidRowIdsSync(activeSk, null);
+        if (fb.size > 0) return fb;
+      }
     }
-    if (entry && Array.isArray(entry.qIds) && entry.qIds.length > 0) {
+    if (!authoritativeOnly && entry && Array.isArray(entry.qIds) && entry.qIds.length > 0) {
       return _buildFallbackValidRowIdsSync(effectiveKey || entry.storageKey, entry.qIds);
     }
     return null;
@@ -75538,7 +75588,16 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     if (changed) {
       try { localStorage.setItem(storageName, JSON.stringify(map)); } catch (_) {}
       if (arenaState && arenaState.packKey === packKey && arenaState.fsrsMap) {
-        arenaState.fsrsMap = Object.assign({}, map);
+        if (arenaState.open && typeof _mergeRecallMapsResurrectionProof === 'function') {
+          const safeLive = _mergeRecallMapsResurrectionProof(arenaState.fsrsMap, map);
+          Object.keys(safeLive).forEach(rk => {
+            if (hidden.has(rk) || (hasWhitelist && !validRowIdsSet.has(rk))) delete safeLive[rk];
+          });
+          arenaState.fsrsMap = safeLive;
+          try { localStorage.setItem(storageName, JSON.stringify(safeLive)); } catch (_) {}
+        } else {
+          arenaState.fsrsMap = Object.assign({}, map);
+        }
       }
     }
     return { pruned, remapped, changed };
@@ -75615,17 +75674,19 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         const uMap = JSON.parse(uidRaw) || {};
         const lMap = JSON.parse(legRaw) || {};
         let changed = false;
+        const legAutoPref = 'auto_' + legacyKey + '_';
         Object.keys(lMap).forEach(rk => {
           const lRec = lMap[rk];
           if (!lRec || typeof lRec !== 'object') return;
-          const uRec = uMap[rk];
+          const targetRk = rk.startsWith(legAutoPref) ? ('auto_' + uidKey + '_' + rk.slice(legAutoPref.length)) : rk;
+          const uRec = uMap[targetRk];
           if (!uRec) {
-            uMap[rk] = lRec;
+            uMap[targetRk] = lRec;
             changed = true;
           } else if (typeof _mergeSingleRecallRec === 'function') {
             const win = _mergeSingleRecallRec(uRec, lRec);
             if (JSON.stringify(win) !== JSON.stringify(uRec)) {
-              uMap[rk] = win;
+              uMap[targetRk] = win;
               changed = true;
             }
           } else {
@@ -75634,7 +75695,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
             const lTs = Math.max(Number(lRec.lastReviewMs || 0), Number(lRec.updatedAt || 0));
             const uTs = Math.max(Number(uRec.lastReviewMs || 0), Number(uRec.updatedAt || 0));
             if ((lReal && !uReal) || (lReal === uReal && lTs > uTs)) {
-              uMap[rk] = lRec;
+              uMap[targetRk] = lRec;
               changed = true;
             }
           }
@@ -75726,7 +75787,8 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         }
         const pk = e.storageKey || e.legacyStorageKey;
         if (pk) {
-          const cachedWhitelist = _getCachedValidWhitelistSync(e, pk);
+          // v5.5.4 Safety: ONLY prune with an authoritative recallBlocks whitelist — never wipe unhydrated curated rows!
+          const cachedWhitelist = _getCachedValidWhitelistSync(e, pk, true);
           const hidden = loadHiddenRowIds(pk, e.legacyStorageKey);
           const res = reconcilePackFsrsKeys(pk, cachedWhitelist, hidden, e.legacyStorageKey);
           purgedCount += res.pruned;
@@ -75867,7 +75929,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         const primaryRaw = e.storageKey ? localStorage.getItem(FSRS_PREFIX + e.storageKey) : null;
         const legacyRaw = (!primaryRaw && e.legacyStorageKey) ? localStorage.getItem(FSRS_PREFIX + e.legacyStorageKey) : null;
         const effectiveKey = primaryRaw ? e.storageKey : (legacyRaw ? e.legacyStorageKey : primarySk);
-        const validSet = _getCachedValidWhitelistSync(e, effectiveKey);
+        const validSet = _getCachedValidWhitelistSync(e, effectiveKey, true);
         const hiddenSet = loadHiddenRowIds(effectiveKey, e.legacyStorageKey);
         const cnt = _countDueInRecallMapRaw(primaryRaw || legacyRaw, today, now, validSet, hiddenSet);
         const isActive = (e.storageKey === activePackKey) || (e.legacyStorageKey && e.legacyStorageKey === activePackKey);
@@ -76114,7 +76176,9 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     menuRowId: null,
     sniperInFlight: new Set(),
     sniperEmptyFlash: new Set(),
-    freshAiRowIds: new Set()
+    freshAiRowIds: new Set(),
+    _advanceTimer: null,
+    lastInteractionAt: 0
   };
 
   function escAttr(val) {
@@ -76491,6 +76555,10 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           metaTags.push(`<span class="tra-leech-pill"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Leech (${rec.lapses} lapses)</span></span>`);
           metaTags.push(`<button type="button" class="tra-fix-genie-btn" data-trafix="${safeRowId}">🪔 Fix with Genie</button>`);
         }
+        if (rec && rec.state === 'relearning' && !isMastered) {
+          const minsLeft = (rec.dueAtMs && rec.dueAtMs > now) ? Math.max(1, Math.ceil((rec.dueAtMs - now) / 60000)) : 0;
+          metaTags.push(`<span class="tra-relearn-tag">${minsLeft > 0 ? ('🔄 ' + minsLeft + 'm') : '🔄 Relearn'}</span>`);
+        }
         if (retPct !== null && !isMastered) {
           metaTags.push(`<span class="tra-ret-tag">R ${retPct}%</span>`);
         }
@@ -76584,9 +76652,24 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     if (arenaState.undoStack.length > 20) arenaState.undoStack.shift();
   }
 
+  function _markRecallInteraction() {
+    const ts = Date.now();
+    arenaState.lastInteractionAt = ts;
+    window.__titanRecallLastInteractAt = ts;
+  }
+
+  function _clearPendingAdvance() {
+    if (arenaState._advanceTimer) {
+      clearTimeout(arenaState._advanceTimer);
+      arenaState._advanceTimer = null;
+    }
+  }
+
   function revealActiveRow(rowId) {
     const targetId = rowId || arenaState.activeRowId;
     if (!targetId) return;
+    _clearPendingAdvance();
+    _markRecallInteraction();
     if (arenaState.activeRowId !== targetId) {
       arenaState.activeRowId = targetId;
       arenaState.isRevealed = true;
@@ -76601,6 +76684,8 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   function rateActiveRow(rating) {
     const rid = arenaState.activeRowId;
     if (!rid || !arenaState.isRevealed) return;
+    _clearPendingAdvance();
+    _markRecallInteraction();
     arenaState.isRevealed = false; // Immediate lock prevents double-rating during 110ms pulse
     pushUndo(rid);
     const prevRec = arenaState.fsrsMap[rid] || null;
@@ -76614,10 +76699,12 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       }
     } catch (_) {}
 
-    // Subtle micro-pulse before smooth glide to next due row
+    // Subtle micro-pulse before smooth glide to next due row (cancellable on rapid tap/undo!)
     const rowEl = document.querySelector(`.tra-row[data-rowid="${((window.CSS && CSS.escape) ? CSS.escape(rid) : String(rid).replace(/"/g, '\\"'))}"]`);
     if (rowEl) rowEl.classList.add('is-pulse');
-    setTimeout(() => {
+    arenaState._advanceTimer = setTimeout(() => {
+      arenaState._advanceTimer = null;
+      if (!arenaState.open) return;
       pickNextActiveRow(null);
       renderAtlasStream(true);
       syncRecallGenieLive('recall_next_card');
@@ -76626,9 +76713,12 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
 
   function toggleMasterRow(rowId) {
     if (!rowId) return;
+    _clearPendingAdvance();
+    _markRecallInteraction();
     pushUndo(rowId);
-    const now = Date.now();
-    const cur = arenaState.fsrsMap[rowId] || {
+    const existingRaw = arenaState.fsrsMap[rowId];
+    const now = Math.max(Date.now(), Number(existingRaw && existingRaw.lastReviewMs || 0) + 1, Number(existingRaw && existingRaw.updatedAt || 0) + 1);
+    const cur = existingRaw || {
       state: 'review', D: 3.0, S: 30, dueDate: null, dueAtMs: 0,
       lastReviewMs: now, lastInterval: 30, reps: 1, lapses: 0,
       mastered: false, buriedUntil: null, customPrompt: null, customAnswer: null, customNote: null, updatedAt: now
@@ -76664,9 +76754,12 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   function buryActiveRow() {
     const rid = arenaState.activeRowId;
     if (!rid) return;
+    _clearPendingAdvance();
+    _markRecallInteraction();
     pushUndo(rid);
-    const now = Date.now();
-    const cur = arenaState.fsrsMap[rid] || {
+    const existingRaw = arenaState.fsrsMap[rid];
+    const now = Math.max(Date.now(), Number(existingRaw && existingRaw.lastReviewMs || 0) + 1, Number(existingRaw && existingRaw.updatedAt || 0) + 1);
+    const cur = existingRaw || {
       state: 'new', D: 5.0, S: 0, dueDate: localDateStrOffset(1), dueAtMs: 0,
       lastReviewMs: 0, lastInterval: 0, reps: 0, lapses: 0, mastered: false
     };
@@ -76722,8 +76815,21 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       if (typeof showToast === 'function') showToast('↩️ Deleted row restored!');
       return;
     }
-    if (item.prev) arenaState.fsrsMap[item.rowId] = item.prev;
-    else delete arenaState.fsrsMap[item.rowId];
+    _clearPendingAdvance();
+    _markRecallInteraction();
+    const curRecForUndo = arenaState.fsrsMap[item.rowId];
+    const undoTs = Math.max(Date.now(), Number(curRecForUndo && curRecForUndo.lastReviewMs || 0) + 1, Number(curRecForUndo && curRecForUndo.updatedAt || 0) + 1);
+    if (item.prev) {
+      arenaState.fsrsMap[item.rowId] = Object.assign({}, item.prev, { updatedAt: undoTs, undoneAt: undoTs });
+    } else {
+      arenaState.fsrsMap[item.rowId] = {
+        state: 'new', D: 5.0, S: 0, dueDate: localDateStrOffset(0), dueAtMs: 0,
+        lastReviewMs: 0, lastInterval: 0, reps: 0, lapses: 0,
+        mastered: false, buriedUntil: null,
+        customPrompt: null, customAnswer: null, customNote: null,
+        updatedAt: undoTs, undoneAt: undoTs
+      };
+    }
     arenaState.sessionDone = item.prevSessionDone;
     saveRecallMap(arenaState.packKey, arenaState.fsrsMap);
     pickNextActiveRow(item.rowId);
@@ -76904,11 +77010,21 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
 
   function resetRowProgress(rowId) {
     if (!rowId) return;
+    _clearPendingAdvance();
+    _markRecallInteraction();
     closeRowMenu();
     pushUndo(rowId);
-    if (arenaState.fsrsMap && arenaState.fsrsMap[rowId]) {
-      delete arenaState.fsrsMap[rowId];
-    }
+    const curR = arenaState.fsrsMap && arenaState.fsrsMap[rowId];
+    const resetTs = Math.max(Date.now(), Number(curR && curR.lastReviewMs || 0) + 1, Number(curR && curR.updatedAt || 0) + 1);
+    arenaState.fsrsMap[rowId] = {
+      state: 'new', D: 5.0, S: 0, dueDate: localDateStrOffset(0), dueAtMs: 0,
+      lastReviewMs: 0, lastInterval: 0, reps: 0, lapses: 0,
+      mastered: false, buriedUntil: null,
+      customPrompt: (curR && curR.customPrompt) || null,
+      customAnswer: (curR && curR.customAnswer) || null,
+      customNote: (curR && curR.customNote) || null,
+      updatedAt: resetTs, resetAt: resetTs
+    };
     saveRecallMap(arenaState.packKey, arenaState.fsrsMap);
     if (rowId === arenaState.activeRowId) pickNextActiveRow(null);
     renderAtlasStream(false);
@@ -77440,6 +77556,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
 
   function closeRecallArena(opts) {
     const safeOpts = (opts && typeof opts === 'object' && !(opts instanceof Event)) ? opts : {};
+    _clearPendingAdvance();
     closeRowMenu();
     const ov = document.getElementById('titan-recall-overlay');
     if (ov) {
@@ -77448,7 +77565,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     }
     document.body.classList.remove('recall-arena-open');
     arenaState.open = false;
-    if (arenaState.sessionDone > 0 && typeof scheduleAutoCloudSync === 'function') {
+    if ((arenaState.sessionDone > 0 || arenaState.undoStack.length > 0) && typeof scheduleAutoCloudSync === 'function') {
       scheduleAutoCloudSync({ immediate: true });
     }
     updateRecallBadges();
@@ -77750,14 +77867,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         if (veil) {
           closeRowMenu();
           const rid = veil.getAttribute('data-trareveal');
-          if (rid === arenaState.activeRowId) revealActiveRow(rid);
-          else {
-            arenaState.activeRowId = rid;
-            arenaState.isRevealed = false;
-            arenaState.hintShown = false;
-            renderAtlasStream(true);
-            syncRecallGenieLive('recall_focus');
-          }
+          if (rid) revealActiveRow(rid);
         }
       });
       stream.addEventListener('scroll', () => { if (arenaState.menuRowId) closeRowMenu(); }, { passive: true });
@@ -77863,10 +77973,42 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     try {
       const pk = arenaState.packKey || getActivePackKey();
       if (pk) {
-        arenaState.fsrsMap = loadRecallMap(pk);
+        const storedMap = loadRecallMap(pk);
         if (arenaState.open) {
-          pickNextActiveRow(null);
-          renderAtlasStream(false);
+          // v5.5.4 ACTIVE SESSION SHIELD:
+          // 1. Resurrection-proof merge so in-memory ratings are NEVER overwritten by a background sync!
+          const mergedLive = (typeof _mergeRecallMapsResurrectionProof === 'function')
+            ? _mergeRecallMapsResurrectionProof(arenaState.fsrsMap || {}, storedMap || {})
+            : Object.assign({}, storedMap || {}, arenaState.fsrsMap || {});
+          const prevStr = JSON.stringify(arenaState.fsrsMap || {});
+          const nextStr = JSON.stringify(mergedLive);
+          arenaState.fsrsMap = mergedLive;
+          if (nextStr !== JSON.stringify(storedMap || {})) {
+            try { localStorage.setItem(FSRS_PREFIX + pk, nextStr); } catch (_) {}
+          }
+          // 2. NEVER slam shut a revealed answer or yank focus off the card the student is reading!
+          const curId = arenaState.activeRowId;
+          const curValid = Boolean(curId && arenaState.rowIndex && arenaState.rowIndex.has(curId));
+          if (curValid && arenaState.isRevealed) {
+            updateTopbarStats();
+            updateBottomDock();
+          } else if (curValid) {
+            const curRec = arenaState.fsrsMap[curId];
+            const stillDue = isRowDueNow(curRec, localDateStrOffset(0), Date.now(), true);
+            if (arenaState.filter !== 'due' || stillDue) {
+              if (prevStr !== nextStr) renderAtlasStream(false);
+              else { updateTopbarStats(); updateBottomDock(); }
+            } else {
+              // Only advance if another device actually completed this unrevealed card!
+              pickNextActiveRow(null);
+              renderAtlasStream(false);
+            }
+          } else {
+            pickNextActiveRow(null);
+            renderAtlasStream(false);
+          }
+        } else {
+          arenaState.fsrsMap = storedMap;
         }
       }
       updateRecallBadges();
