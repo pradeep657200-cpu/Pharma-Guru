@@ -154,7 +154,6 @@ body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
   font-size: var(--font-size);
   line-height: 1.55;
-  transition: background 0.25s ease, color 0.25s ease;
 }
 
 #top-progress-bar {
@@ -1028,7 +1027,7 @@ body.theme-night .due-banner {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 .step-dot.st-correct { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd); }
 .step-dot.st-wrong { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-bd); }
@@ -1044,7 +1043,7 @@ body.theme-night .due-banner {
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.74);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+backdrop-filter: blur(8px);
   z-index: 2200;
   align-items: center;
   justify-content: center;
@@ -1402,7 +1401,7 @@ sub { bottom: -0.24em; }
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.58);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+backdrop-filter: blur(4px);
   z-index: 2000;
   align-items: center;
   justify-content: center;
@@ -1500,7 +1499,7 @@ sub { bottom: -0.24em; }
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 .bnav-pill:hover { border-color: var(--accent); background: var(--opt-hover); }
 .bnav-pill.is-done { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-bd); }
@@ -1833,7 +1832,7 @@ body.theme-night .hm-cell.lv4 { background: #4ade80; }
   padding: 4px 9px !important;
   font-size: 0.85rem !important;
   position: relative;
-  transition: all 0.22s ease;
+  transition: transform 0.22s ease, opacity 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
 }
 .btn-speak-q.is-loading {
   background: linear-gradient(135deg, #0ea5e9, #6366f1) !important;
@@ -2133,7 +2132,7 @@ body.genie-speaker-open .guru-live-dock #guru-text-input {
   font-weight: 800;
   font-size: 0.84rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
 }
 .pg-uni-btn:hover { color: var(--ink); background: rgba(37, 99, 235, 0.08); }
@@ -2572,7 +2571,7 @@ body.theme-night .pg-typing-dots span { background: #60A5FA; }
   font-size: 0.77rem;
   font-weight: 900;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 .chat-img-toggle-pill.active {
   background: linear-gradient(135deg, #16A34A, #0D9488);
@@ -2838,7 +2837,7 @@ body.theme-night .spd-sink { background: rgba(248, 113, 113, 0.2) !important; co
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 .gsrs-tab-btn.active {
   background: linear-gradient(135deg, #2563EB, #7C3AED);
@@ -3463,7 +3462,7 @@ body.theme-night .mfs-btn.is-active-master {
   font-size: 0.77rem;
   font-weight: 900;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 .chat-vis-toggle-pill.active {
   background: linear-gradient(135deg, #7C3AED, #2563EB);
@@ -3561,7 +3560,7 @@ body.theme-night .mfs-btn.is-active-master {
   inset: 0;
   z-index: 10060;
   background: rgba(4, 8, 18, 0.92);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+backdrop-filter: blur(8px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -5461,7 +5460,7 @@ body[data-universe="chat"] .chat-shell {
   font-weight: 700 !important;
   border-radius: 999px !important;
   white-space: nowrap;
-  transition: all 0.16s ease;
+  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 .chat-icon-btn {
   width: 31px;
@@ -6322,7 +6321,7 @@ body[data-universe="chat"].genie-speaker-open .guru-live-dock.is-dragging-dock {
   font-size: 0.70rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
 .doc-hist-del-btn:hover { color: var(--bad-ink); border-color: var(--bad-bd); }
 
@@ -6647,8 +6646,6 @@ body.theme-night .bsn-pill-btn.bsn-notes-btn {
   inset: 0;
   z-index: 2400;
   background: rgba(15, 23, 42, 0.54);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -6793,7 +6790,7 @@ body.theme-night .bsn-pill-btn.bsn-notes-btn {
   font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 .bsn-batch-tab.active {
   background: var(--accent);
@@ -6923,7 +6920,7 @@ body.theme-night .bsn-pill-btn.bsn-notes-btn {
   font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   line-height: 1.1;
 }
 .bsn-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -7051,7 +7048,7 @@ body.theme-night .bsn-visual-card {
   font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
 .dna-chip-btn:hover { border-color: var(--accent); color: var(--accent); }
 .dna-chip-btn.active {
@@ -7226,7 +7223,7 @@ body.theme-night .dna-insight-banner {
 .dpyq-vault-btn {
   border: 1px solid var(--border); background: var(--opt-bg); color: var(--ink);
   border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; font-weight: 700;
-  cursor: pointer; transition: all .15s ease;
+  cursor: pointer; transition: transform .15s ease, opacity .15s ease, background-color .15s ease, border-color .15s ease;
 }
 .dpyq-vault-btn:hover { border-color: var(--accent); color: var(--accent); }
 .dpyq-vault-btn.in-vault {
@@ -7241,7 +7238,7 @@ body.theme-night .dna-insight-banner {
   width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 9px;
   padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--opt-bg); color: var(--ink); font-size: 0.85rem; line-height: 1.4;
-  cursor: pointer; transition: all .14s ease;
+  cursor: pointer; transition: transform .14s ease, opacity .14s ease, background-color .14s ease, border-color .14s ease;
 }
 .dpyq-opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--opt-hover); }
 .dpyq-opt-btn:disabled { cursor: default; }
@@ -7841,7 +7838,7 @@ body.theme-night .dna-insight-banner {
 .dpyq-ico-btn {
   border: 1px solid var(--border); background: var(--opt-bg); color: var(--muted);
   border-radius: 8px; padding: 3px 7px; font-size: 0.72rem; font-weight: 700;
-  cursor: pointer; transition: all .14s ease;
+  cursor: pointer; transition: transform .14s ease, opacity .14s ease, background-color .14s ease, border-color .14s ease;
 }
 .dpyq-ico-btn:hover { border-color: var(--accent); color: var(--ink); }
 .dpyq-ico-btn.is-armed {
@@ -7943,7 +7940,7 @@ body.theme-night .dna-insight-banner {
 }
 
 </style>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+<!-- v5.5.5 F-14: pdf.min.js lazy-loaded on Doc Studio demand via ensurePdfJsReady() -->
 
 <style id="titan-liquid-glass-v5">
 /* === 2026 LIQUID WATER-DROP GLASS BUTTONS + CRISP MATTE MODALS & STUDY SURFACES === */
@@ -9346,7 +9343,7 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
   font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 .pm-scope-pill.active {
   background: linear-gradient(180deg, rgba(251, 191, 36, 0.32), rgba(217, 119, 6, 0.28));
@@ -9387,7 +9384,7 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
   height: 8px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.16);
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 .pm-prog-dot.done {
   background: #34D399;
@@ -9648,7 +9645,7 @@ body.theme-night .tsl-vault-polish-btn.is-polishing {
   align-items: center;
   justify-content: center;
   box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.36), 0 8px 24px rgba(0,0,0,0.36);
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 .pm-mic-btn.is-listening {
   background: linear-gradient(180deg, rgba(16, 185, 129, 0.92), rgba(5, 150, 105, 0.96));
@@ -9968,7 +9965,7 @@ body.theme-night .pm-chat-pod-btn {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: rgba(226, 232, 240, 0.56);
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 .pm-step-pill.active {
   background: rgba(251, 191, 36, 0.18);
@@ -10159,7 +10156,7 @@ body.theme-night .pm-chat-pod-btn {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: rgba(226, 232, 240, 0.55);
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 .pm-part-chip.active {
   background: rgba(245, 158, 11, 0.22);
@@ -13342,7 +13339,7 @@ body.theme-night {
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .titan-univ-tab:hover:not(.active) {
   color: var(--ink);
@@ -13556,7 +13553,7 @@ body.titan-univ-academic #titan-academic-home {
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .acad-mode-tab:hover:not(.active) { color: var(--ink); }
 .acad-mode-tab.active[data-amode="descriptive"] {
@@ -13717,7 +13714,7 @@ body.titan-univ-academic #titan-academic-home {
   font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 .acad-tq-opt:hover:not(:disabled) { border-color: var(--t-acad-bd); background: var(--t-acad-soft); }
 .acad-tq-opt.is-right {
@@ -14685,7 +14682,7 @@ body.theme-night .acad-unlock-victory-txt { color: #6EE7B7; }
   border: 1px solid var(--t-border);
   background: var(--opt-bg);
   color: var(--ink); font-size: 0.75rem; font-weight: 700;
-  cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+  cursor: pointer; transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease, border-color 0.16s ease; white-space: nowrap;
 }
 .acad-btn:hover { background: var(--opt-hover); border-color: var(--t-border-hi); }
 .acad-btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -14734,7 +14731,7 @@ body.theme-night .acad-unlock-victory-txt { color: #6EE7B7; }
   border: 1px solid var(--t-border);
   background: var(--opt-bg); color: var(--ink-hi);
   font-size: 0.74rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 .acad-utab:hover:not(.active) { background: var(--opt-hover); }
 .acad-utab.active {
@@ -15099,7 +15096,7 @@ body.theme-night .acad-unlock-victory-txt { color: #6EE7B7; }
   border: 1px solid var(--t-border);
   color: var(--ink);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 .acad-mcq-opt-btn:hover:not(:disabled) {
   border-color: var(--t-acad-bd);
@@ -15185,7 +15182,7 @@ body.theme-night #titan-slot-audio-theme #btn-toggle-sound:not(.active) {
   font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 .ts-acad-upload-btn:hover {
   background: rgba(79, 70, 229, 0.15);
@@ -15597,7 +15594,7 @@ body.theme-night .ts-unit-row {
   font-size: 0.78rem;
   font-weight: 800;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 .ts-add-unit-btn:hover {
   background: rgba(124, 58, 237, 0.15);
@@ -15779,7 +15776,7 @@ body.theme-night .ald-timer {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 body[data-theme="dark"] .ald-step,
 body.theme-night .ald-step {
@@ -16435,7 +16432,7 @@ body.theme-night .acad-retry-diag-title { color: #FCA5A5; }
   font-size: 0.73rem;
   font-weight: 700;
   color: var(--muted);
-  transition: all 0.22s ease;
+  transition: transform 0.22s ease, opacity 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
 }
 .acad-retry-stage.is-active {
   background: rgba(99, 102, 241, 0.15);
@@ -16970,7 +16967,7 @@ body.theme-night .acad-pod-item-s { color: #94A3B8; }
   font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -19527,7 +19524,11 @@ body.recall-arena-open.genie-speaker-open #genie-lamp-dock .genie-lamp-btn {
 body.recall-arena-open #sticky-creature-bar,
 body.recall-arena-open #btn-royal-scroll,
 body.recall-arena-open #floating-pill,
-body.recall-arena-open #genie-spirit-toast {
+body.recall-arena-open #genie-spirit-toast,
+body.recall-arena-open #ts-mini-pill,
+body.recall-arena-open #pm-mini-pill,
+body.recall-arena-open .dpyq-mini-pill,
+body.recall-arena-open .pm-cloud-mini-pill {
   display: none !important;
 }
 body.recall-arena-open.genie-speaker-open .guru-live-dock {
@@ -19741,19 +19742,6 @@ body.recall-arena-open.genie-speaker-open #genie-lamp-dock {
   font-weight: 800;
   color: var(--tra-muted);
   font-variant-numeric: tabular-nums;
-}
-.tra-relearn-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 1.5px 7px;
-  border-radius: 999px;
-  font-size: 0.67rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  background: var(--tra-trap-bg, rgba(245, 158, 11, 0.14));
-  border: 1px solid var(--tra-trap-border, rgba(245, 158, 11, 0.36));
-  color: var(--tra-trap-ink, #B45309);
 }
 
 .tra-row-right {
@@ -35157,7 +35145,7 @@ function collectAllLocalProgress() {
   try {
     for (let i = 0; i < window.localStorage.length; i++) {
       const k = window.localStorage.key(i);
-      if (k && (k.startsWith('brahmastra_titan_v10_') || k.startsWith('titan_fsrs_recall_v1::') || k.startsWith('titan_recall_hidden_v1::') || CS_EXTRA_JSON_KEYS.includes(k))) {
+      if (k && (k.startsWith('brahmastra_titan_v10_') || k.startsWith('titan_fsrs_recall_v1::') || k.startsWith('titan_recall_hidden_v1::') || k.startsWith('titan_recall_hidden_meta_v1::') || CS_EXTRA_JSON_KEYS.includes(k))) {
         const val = window.localStorage.getItem(k);
         if (val) {
           try { map[k] = JSON.parse(val); } catch (e) {}
@@ -35483,10 +35471,36 @@ function mergeAllProgressMaps(localMap, remoteMap) {
       const la = (localMap && localMap[k] && typeof localMap[k] === 'object') ? localMap[k] : {};
       const rb = (remoteMap && remoteMap[k] && typeof remoteMap[k] === 'object') ? remoteMap[k] : {};
       merged[k] = _mergeRecallMapsResurrectionProof(la, rb);
+    } else if (k.startsWith('titan_recall_hidden_meta_v1::')) {
+      const lm = (localMap && localMap[k] && typeof localMap[k] === 'object') ? localMap[k] : {};
+      const rm = (remoteMap && remoteMap[k] && typeof remoteMap[k] === 'object') ? remoteMap[k] : {};
+      const outMeta = {};
+      new Set([...Object.keys(lm), ...Object.keys(rm)]).forEach(rid => {
+        const a = lm[rid], b = rm[rid];
+        const ta = Number(a && a.updatedAt || 0);
+        const tb = Number(b && b.updatedAt || 0);
+        outMeta[rid] = (ta >= tb ? a : b);
+      });
+      merged[k] = outMeta;
     } else if (k.startsWith('titan_recall_hidden_v1::')) {
+      const pkSuffix = k.slice('titan_recall_hidden_v1::'.length);
+      const metaKey = 'titan_recall_hidden_meta_v1::' + pkSuffix;
+      const lm = (localMap && localMap[metaKey] && typeof localMap[metaKey] === 'object') ? localMap[metaKey] : {};
+      const rm = (remoteMap && remoteMap[metaKey] && typeof remoteMap[metaKey] === 'object') ? remoteMap[metaKey] : {};
       const la = (localMap && Array.isArray(localMap[k])) ? localMap[k] : [];
       const rb = (remoteMap && Array.isArray(remoteMap[k])) ? remoteMap[k] : [];
-      merged[k] = Array.from(new Set([...la, ...rb].filter(Boolean).map(String)));
+      const outSet = new Set([...la, ...rb].filter(Boolean).map(String));
+      new Set([...Object.keys(lm), ...Object.keys(rm)]).forEach(rid => {
+        const a = lm[rid], b = rm[rid];
+        const ta = Number(a && a.updatedAt || 0);
+        const tb = Number(b && b.updatedAt || 0);
+        const winner = (ta >= tb ? a : b);
+        if (winner && typeof winner.hidden === 'boolean') {
+          if (winner.hidden) outSet.add(String(rid));
+          else outSet.delete(String(rid));
+        }
+      });
+      merged[k] = Array.from(outSet);
     } else if (k === 'titan_recall_grad_passes') {
       merged[k] = (localMap && localMap[k]) || (remoteMap && remoteMap[k]) || '1';
     } else if (CS_EXTRA_STR_KEYS.includes(k)) {
@@ -35580,15 +35594,39 @@ function mergeAllProgressMaps(localMap, remoteMap) {
           });
         }
       }
-      // Union hidden rows across the alias group
+      // Union hidden rows across the alias group while honoring newer timestamped Undo restores
+      const hidMetaUnion = {};
+      groupKeys.forEach(gk => {
+        const m = merged['titan_recall_hidden_meta_v1::' + gk];
+        if (m && typeof m === 'object') {
+          Object.keys(m).forEach(rid => {
+            const cur = hidMetaUnion[rid];
+            if (!cur || Number(m[rid] && m[rid].updatedAt || 0) >= Number(cur.updatedAt || 0)) {
+              hidMetaUnion[rid] = m[rid];
+            }
+          });
+        }
+      });
       const hidUnion = new Set();
       groupKeys.forEach(gk => {
         const arr = merged['titan_recall_hidden_v1::' + gk];
         if (Array.isArray(arr)) arr.forEach(x => { if (x) hidUnion.add(String(x)); });
       });
-      if (hidUnion.size > 0) {
+      Object.keys(hidMetaUnion).forEach(rid => {
+        const w = hidMetaUnion[rid];
+        if (w && typeof w.hidden === 'boolean') {
+          if (w.hidden) hidUnion.add(String(rid));
+          else hidUnion.delete(String(rid));
+        }
+      });
+      if (hidUnion.size > 0 || Object.keys(hidMetaUnion).length > 0) {
         const hArr = Array.from(hidUnion);
-        groupKeys.forEach(gk => { merged['titan_recall_hidden_v1::' + gk] = hArr.slice(); });
+        groupKeys.forEach(gk => {
+          merged['titan_recall_hidden_v1::' + gk] = hArr.slice();
+          if (Object.keys(hidMetaUnion).length > 0) {
+            merged['titan_recall_hidden_meta_v1::' + gk] = Object.assign({}, hidMetaUnion);
+          }
+        });
       }
     });
   } catch (_) {}
@@ -35599,8 +35637,9 @@ function mergeAllProgressMaps(localMap, remoteMap) {
 function applyMergedProgressToLocal(mergedMap) {
   let count = 0;
   let journeyOrStreakSynced = false;
+  const inProtectedSession = (typeof srsReviewActive !== 'undefined' && srsReviewActive) || Boolean(appState && appState.cbtMode) || document.body.classList.contains('recall-arena-open') || Boolean(document.querySelector('#smj-learn-overlay.open'));
   Object.keys(mergedMap || {}).forEach(k => {
-    if (k.startsWith('brahmastra_titan_v10_') || k.startsWith('titan_fsrs_recall_v1::') || k.startsWith('titan_recall_hidden_v1::')) {
+    if (k.startsWith('brahmastra_titan_v10_') || k.startsWith('titan_fsrs_recall_v1::') || k.startsWith('titan_recall_hidden_v1::') || k.startsWith('titan_recall_hidden_meta_v1::')) {
       safeSetStorage(k, JSON.stringify(mergedMap[k]));
       count++;
     } else if (k === 'titan_recall_grad_passes' && typeof mergedMap[k] === 'string') {
@@ -35621,7 +35660,6 @@ function applyMergedProgressToLocal(mergedMap) {
     appState = Object.assign(getDefaultState(), liveSafeMerged);
     reconcileSrsWithVault(appState);
     const newAnsCnt = Object.keys((appState.roundHistory && appState.roundHistory[appState.currentRound]) || {}).length;
-    const inProtectedSession = (typeof srsReviewActive !== 'undefined' && srsReviewActive) || Boolean(appState && appState.cbtMode) || document.body.classList.contains('recall-arena-open') || Boolean(document.querySelector('#smj-learn-overlay.open'));
     if (!isTransitioningBatch && !inProtectedSession) {
       if (appState.currentBatchIndex !== prevBatchIdx || newAnsCnt !== prevAnsCnt) {
         renderAll(false);
@@ -35631,6 +35669,10 @@ function applyMergedProgressToLocal(mergedMap) {
         updateBatchCompleteCard();
       }
     }
+  }
+  if (inProtectedSession) {
+    window.__csDeferredBackgroundUiRefresh = true;
+    return count;
   }
   renderChapterLibraryPills();
   try {
@@ -35731,18 +35773,27 @@ async function runCloudSyncNow(silent, forceFlushImmediate) {
       const gistData = await getRes.json();
       const fileObj = gistData.files && gistData.files[CS_GIST_FILENAME];
       if (fileObj) {
-        try {
-          let rawTxt = fileObj.content || '';
-          if (fileObj.truncated && fileObj.raw_url) {
-            const rawSep = fileObj.raw_url.includes('?') ? '&' : '?';
-            const rawRes = await fetch(fileObj.raw_url + rawSep + '_t=' + Date.now(), { cache: 'no-store' });
-            if (rawRes.ok) rawTxt = await rawRes.text();
+        let rawTxt = fileObj.content || '';
+        if (fileObj.truncated) {
+          if (!fileObj.raw_url) {
+            throw new Error('Remote Gist is truncated and missing raw_url — sync aborted safely.');
           }
-          if (rawTxt) {
-            const parsed = JSON.parse(rawTxt);
-            if (parsed && parsed.chaptersProgress) remoteMap = parsed.chaptersProgress;
+          const rawSep = fileObj.raw_url.includes('?') ? '&' : '?';
+          const rawRes = await fetch(fileObj.raw_url + rawSep + '_t=' + Date.now(), { cache: 'no-store' });
+          if (!rawRes.ok) {
+            throw new Error('Truncated Gist fetch failed (HTTP ' + rawRes.status + ') — sync aborted safely.');
           }
-        } catch (e) {}
+          rawTxt = await rawRes.text();
+        }
+        if (rawTxt && rawTxt.trim()) {
+          let parsed = null;
+          try {
+            parsed = JSON.parse(rawTxt);
+          } catch (parseErr) {
+            throw new Error('Remote Gist JSON parse failed — sync aborted to protect multi-device progress.');
+          }
+          if (parsed && parsed.chaptersProgress) remoteMap = parsed.chaptersProgress;
+        }
       }
     }
 
@@ -35777,8 +35828,10 @@ async function runCloudSyncNow(silent, forceFlushImmediate) {
       files: { [CS_GIST_FILENAME]: { content: payloadStr } }
     }) : '';
 
-    if (!gistId) {
-      const createRes = await fetch('https://api.github.com/gists', { method: 'POST', headers, body });
+    if (!gistId && shouldWriteRemote) {
+      const createOpts = { method: 'POST', headers, body };
+      if (body.length < 55000) createOpts.keepalive = true;
+      const createRes = await fetch('https://api.github.com/gists', createOpts);
       if (!createRes.ok) {
         const errInfo = await readGitHubErrorDetail(createRes);
         if (errInfo.status === 403 || errInfo.status === 429) setCsRateLimitUntil(Date.now() + errInfo.waitSec * 1000);
@@ -35789,10 +35842,13 @@ async function runCloudSyncNow(silent, forceFlushImmediate) {
       cfg.gistId = gistId;
       __csLastPatchAt = Date.now();
       setCsRateLimitUntil(0);
+      try { localStorage.removeItem('brahmastra_cs_needs_flush_v1'); } catch (_) {}
       const gInput = document.getElementById('cs-gist-input');
       if (gInput) gInput.value = gistId;
-    } else if (shouldWriteRemote) {
-      const patchRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(gistId), { method: 'PATCH', headers, body });
+    } else if (gistId && shouldWriteRemote) {
+      const patchOpts = { method: 'PATCH', headers, body };
+      if (body.length < 55000) patchOpts.keepalive = true;
+      const patchRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(gistId), patchOpts);
       if (!patchRes.ok) {
         const errInfo = await readGitHubErrorDetail(patchRes);
         if (errInfo.status === 403 || errInfo.status === 429) {
@@ -35834,6 +35890,7 @@ async function runCloudSyncNow(silent, forceFlushImmediate) {
       csSyncQueued = true;
     } else {
       csPendingDirty = false;
+      try { localStorage.removeItem('brahmastra_cs_needs_flush_v1'); } catch (_) {}
     }
     try {
       if (window.TitanRecallArena && typeof window.TitanRecallArena.reloadFromStorage === 'function') {
@@ -36170,6 +36227,7 @@ function initCloudSyncUI() {
   window.addEventListener('offline', () => updateCloudSyncBadge('○ Offline'));
 
   hydrateInputs();
+  const CS_NEEDS_FLUSH_KEY = 'brahmastra_cs_needs_flush_v1';
   const triggerProgressResumeSync = (forceNow) => {
     const cfg = getCloudSyncConfig();
     if (!cfg.token || !cfg.gistId || !cfg.autoSync || navigator.onLine === false) return;
@@ -36178,21 +36236,26 @@ function initCloudSyncUI() {
       updateCloudSyncBadge();
       return;
     }
-    if (!forceNow && document.body.classList.contains('recall-arena-open')) {
+    let needsFlush = false;
+    try { needsFlush = localStorage.getItem(CS_NEEDS_FLUSH_KEY) === '1'; } catch (_) {}
+    if (!forceNow && !needsFlush && document.body.classList.contains('recall-arena-open')) {
       const lastAct = Number(window.__titanRecallLastInteractAt || 0);
       if (now - lastAct < 20000) return;
     }
-    if (!forceNow && (now - __csLastResumePullAt < 12000)) return;
+    if (!forceNow && !needsFlush && (now - __csLastResumePullAt < 12000)) return;
     __csLastResumePullAt = now;
-    runCloudSyncNow(true);
+    runCloudSyncNow(true, needsFlush);
   };
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
       triggerProgressResumeSync(false);
-    } else if ((csAutoTimer || csPendingDirty) && !csSyncInFlight && getCsRateLimitUntil() <= Date.now()) {
-      clearTimeout(csAutoTimer);
-      csAutoTimer = null;
-      runCloudSyncNow(true);
+    } else if (csAutoTimer || csPendingDirty) {
+      try { localStorage.setItem(CS_NEEDS_FLUSH_KEY, '1'); } catch (_) {}
+      if (!csSyncInFlight && getCsRateLimitUntil() <= Date.now()) {
+        clearTimeout(csAutoTimer);
+        csAutoTimer = null;
+        runCloudSyncNow(true, true);
+      }
     }
   });
   window.addEventListener('focus', () => triggerProgressResumeSync(false));
@@ -36200,10 +36263,13 @@ function initCloudSyncUI() {
     if (ev && ev.persisted) triggerProgressResumeSync(true);
   });
   window.addEventListener('pagehide', () => {
-    if ((csAutoTimer || csPendingDirty) && getCsRateLimitUntil() <= Date.now()) {
-      clearTimeout(csAutoTimer);
-      csAutoTimer = null;
-      runCloudSyncNow(true);
+    if (csAutoTimer || csPendingDirty) {
+      try { localStorage.setItem(CS_NEEDS_FLUSH_KEY, '1'); } catch (_) {}
+      if (getCsRateLimitUntil() <= Date.now()) {
+        clearTimeout(csAutoTimer);
+        csAutoTimer = null;
+        runCloudSyncNow(true, true);
+      }
     }
   });
   // Quiet 90s Zero-Write foreground pull heartbeat so iPad & Mobile stay in lockstep with ZERO wasted Gist writes
@@ -36826,25 +36892,35 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       return true;
     }
-    for (let i = 0; i < 20; i++) {
-      await new Promise(r => setTimeout(r, 150));
-      if (window.pdfjsLib) {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        return true;
-      }
-    }
-    return new Promise((resolve) => {
+    if (navigator.onLine === false) return false;
+    if (window.__titanPdfJsLoadPromise) return window.__titanPdfJsLoadPromise;
+    const loadFromCdn = (scriptUrl, workerUrl) => new Promise((resolve) => {
       const s = document.createElement('script');
-      s.src = 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js';
+      s.src = scriptUrl;
+      s.crossOrigin = 'anonymous';
       s.onload = () => {
         if (window.pdfjsLib) {
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
           resolve(true);
         } else resolve(false);
       };
       s.onerror = () => resolve(false);
       document.head.appendChild(s);
     });
+    window.__titanPdfJsLoadPromise = (async () => {
+      const okPrimary = await loadFromCdn(
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+      );
+      if (okPrimary) return true;
+      const okFallback = await loadFromCdn(
+        'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js',
+        'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+      );
+      if (!okFallback) window.__titanPdfJsLoadPromise = null;
+      return okFallback;
+    })();
+    return window.__titanPdfJsLoadPromise;
   }
 
   function updateDocDeleteBtn() {
@@ -61388,6 +61464,7 @@ ${docStyles}
   async function fetchManifest(force) {
     const cached = loadCachedManifest();
     if (!force && Object.keys(cached).length) return cached;
+    if (location.protocol === 'file:' || navigator.onLine === false) return cached;
     try {
       const resp = await fetch('cloud_podcasts/manifest.json?ts=' + Date.now(), { cache: 'no-store' });
       if (resp.ok) {
@@ -63368,7 +63445,7 @@ body.srs-review-active #smj-home-stage,
     height: 7px;
     border-radius: 999px;
     background: rgba(128, 128, 128, 0.20);
-    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .smj-seg-pill.is-done {
     background: linear-gradient(90deg, #10B981, #34D399);
@@ -63491,7 +63568,7 @@ body.srs-review-active #smj-home-stage,
     height: 8px;
     border-radius: 50%;
     background: rgba(128, 128, 128, 0.26);
-    transition: all 0.25s ease;
+    transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
   }
   .smj-phase-dot.active {
     width: 22px;
@@ -63651,7 +63728,7 @@ body.srs-review-active #smj-home-stage,
     background: color-mix(in srgb, var(--accent) 10%, transparent);
     color: var(--accent);
     font-weight: 850;
-    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .smj-blank-slot.filled-ok {
     border-style: solid;
@@ -70878,8 +70955,6 @@ body.theme-light .smj-review-sub { color: #475569; }
   html.is-ios-device #floating-pill,
   html.is-ios-device .modal-card,
   html.is-ios-device .modal-backdrop {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
     will-change: auto !important;
   }
   /* Crisp rich translucent fallback so glass cards still look sleek without Metal blur */
@@ -71322,8 +71397,6 @@ body.theme-light .smj-review-sub { color: #475569; }
   body.titan-ios-jetsam-shield .smj-header-bar,
   body.titan-ios-jetsam-shield #sticky-creature-bar,
   body.titan-ios-jetsam-shield #floating-pill {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
   }
   body.titan-ios-jetsam-shield #smj-cyclone-modal.open,
   body.titan-ios-jetsam-shield #smj-popover-backdrop.open,
@@ -71662,7 +71735,7 @@ body.theme-light .smj-review-sub { color: #475569; }
     const isOpen = modal.classList.contains('open');
     const hasPending = loadLocalJobs().length > 0;
     if (isOpen && hasPending && !pollTimer) {
-      pollTimer = setInterval(() => syncCloudManifest(true), 20000);
+      pollTimer = setInterval(() => { if (document.hidden || navigator.onLine === false) return; syncCloudManifest(true); }, 20000);
     } else if ((!isOpen || !hasPending) && pollTimer) {
       clearInterval(pollTimer);
       pollTimer = null;
@@ -74603,7 +74676,14 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           const rawName = String(pk.title || 'Saved Pack').trim();
           const shortName = rawName.length > 20 ? rawName.slice(0, 19) + '…' : rawName;
           const vSuffix = (pk.vaultId && pk.vaultId !== mcqSnap.currentVaultId && pk.vaultName) ? ` (${pk.vaultName})` : '';
-          btn.textContent = `${shortName}${vSuffix} · ${pk.dueCnt} →`;
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'chip-name';
+          nameSpan.textContent = `${shortName}${vSuffix}`;
+          const cntSpan = document.createElement('span');
+          cntSpan.className = 'chip-cnt';
+          cntSpan.textContent = `· ${pk.dueCnt} →`;
+          btn.appendChild(nameSpan);
+          btn.appendChild(cntSpan);
           btn.addEventListener('click', (ev) => {
             ev.stopPropagation();
             closeReviewChoiceModal();
@@ -74681,7 +74761,14 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           btn.type = 'button';
           btn.className = 'smj-rev-pack-chip' + (pk.isActive ? ' is-current' : '');
           const shortName = fmtName(pk).length > 22 ? fmtName(pk).slice(0, 21) + '…' : fmtName(pk);
-          btn.textContent = `${shortName} · ${pk.count} →`;
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'chip-name';
+          nameSpan.textContent = shortName;
+          const cntSpan = document.createElement('span');
+          cntSpan.className = 'chip-cnt';
+          cntSpan.textContent = `· ${pk.count} →`;
+          btn.appendChild(nameSpan);
+          btn.appendChild(cntSpan);
           btn.addEventListener('click', (ev) => {
             ev.stopPropagation();
             closeReviewChoiceModal();
@@ -74724,6 +74811,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     } catch (_) {}
     bd.classList.add('open');
     bd.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('smj-review-choice-open');
     document.body.classList.add('smj-review-choice-open');
     const firstActive = bd.querySelector('.smj-rev-card:not(.is-cleared)') || document.getElementById('smj-rev-close-btn');
     if (firstActive && typeof firstActive.focus === 'function') {
@@ -74736,6 +74824,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     if (!bd) return;
     bd.classList.remove('open');
     bd.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('smj-review-choice-open');
     document.body.classList.remove('smj-review-choice-open');
     if (restoreFocus) {
       const dock = document.getElementById('smj-review-dock');
@@ -75448,11 +75537,46 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     return out;
   }
 
-  function saveHiddenRowIds(packKey, hiddenSet) {
+  const HIDDEN_META_PREFIX = 'titan_recall_hidden_meta_v1::';
+  function _recordHiddenMeta(packKey, rowId, isHidden) {
+    if (!packKey || !rowId) return;
+    try {
+      const raw = localStorage.getItem(HIDDEN_META_PREFIX + packKey);
+      const meta = raw ? JSON.parse(raw) : {};
+      meta[String(rowId)] = { hidden: Boolean(isHidden), updatedAt: Date.now() };
+      localStorage.setItem(HIDDEN_META_PREFIX + packKey, JSON.stringify(meta));
+    } catch (_) {}
+  }
+
+  function saveHiddenRowIds(packKey, hiddenSet, metaChangeOpt) {
     const pk = packKey || getActivePackKey();
     if (!pk) return;
     const arr = Array.from(hiddenSet instanceof Set ? hiddenSet : (Array.isArray(hiddenSet) ? hiddenSet : []));
     try { localStorage.setItem(HIDDEN_ROWS_PREFIX + pk, JSON.stringify(arr)); } catch (_) {}
+    if (metaChangeOpt && metaChangeOpt.rowId) {
+      _recordHiddenMeta(pk, metaChangeOpt.rowId, metaChangeOpt.hidden);
+    }
+    // Clean up legacyStorageKey hidden entry so restored rows never resurrect on next loadHiddenRowIds()
+    try {
+      const activeMeta = window.__titanActivePackMeta;
+      const leg = (activeMeta && activeMeta.storageKey === pk && activeMeta.legacyStorageKey && activeMeta.legacyStorageKey !== pk)
+        ? activeMeta.legacyStorageKey : '';
+      if (leg) {
+        const legRaw = localStorage.getItem(HIDDEN_ROWS_PREFIX + leg);
+        if (legRaw) {
+          const legArr = JSON.parse(legRaw);
+          if (Array.isArray(legArr)) {
+            const curSet = new Set(arr.map(String));
+            const filtered = legArr.filter(id => curSet.has(String(id)));
+            if (filtered.length === 0) localStorage.removeItem(HIDDEN_ROWS_PREFIX + leg);
+            else localStorage.setItem(HIDDEN_ROWS_PREFIX + leg, JSON.stringify(filtered));
+          }
+        }
+        if (metaChangeOpt && metaChangeOpt.rowId) {
+          _recordHiddenMeta(leg, metaChangeOpt.rowId, metaChangeOpt.hidden);
+        }
+      }
+    } catch (_) {}
     try { if (typeof scheduleAutoCloudSync === 'function') scheduleAutoCloudSync(); } catch (_) {}
   }
 
@@ -76555,10 +76679,6 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           metaTags.push(`<span class="tra-leech-pill"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Leech (${rec.lapses} lapses)</span></span>`);
           metaTags.push(`<button type="button" class="tra-fix-genie-btn" data-trafix="${safeRowId}">🪔 Fix with Genie</button>`);
         }
-        if (rec && rec.state === 'relearning' && !isMastered) {
-          const minsLeft = (rec.dueAtMs && rec.dueAtMs > now) ? Math.max(1, Math.ceil((rec.dueAtMs - now) / 60000)) : 0;
-          metaTags.push(`<span class="tra-relearn-tag">${minsLeft > 0 ? ('🔄 ' + minsLeft + 'm') : '🔄 Relearn'}</span>`);
-        }
         if (retPct !== null && !isMastered) {
           metaTags.push(`<span class="tra-ret-tag">R ${retPct}%</span>`);
         }
@@ -76781,7 +76901,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       if (item.packKey && item.packKey !== pk) return;
       if (arenaState.hiddenRowIds instanceof Set) {
         arenaState.hiddenRowIds.delete(String(item.rowId));
-        saveHiddenRowIds(pk, arenaState.hiddenRowIds);
+        saveHiddenRowIds(pk, arenaState.hiddenRowIds, { rowId: String(item.rowId), hidden: false });
       }
       // Rebuild rowIndex in exact original block order (prevents restored row jumping to end)
       arenaState.rowIndex = new Map();
@@ -76867,6 +76987,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   }
 
   function setArenaFilter(f) {
+    _clearPendingAdvance();
     arenaState.filter = f;
     document.querySelectorAll('#tra-filter-group .tra-seg-btn').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-trafilter') === f);
@@ -76876,6 +76997,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   }
 
   function toggleArenaOrder() {
+    _clearPendingAdvance();
     if (arenaState.order === 'topic') {
       arenaState.order = 'shuffle';
       const ids = Array.from(arenaState.rowIndex.keys());
@@ -77057,7 +77179,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     // 1. Persist to hiddenRowIds (localStorage + Cloud Sync)
     if (!(arenaState.hiddenRowIds instanceof Set)) arenaState.hiddenRowIds = loadHiddenRowIds(pk, leg);
     arenaState.hiddenRowIds.add(String(rowId));
-    saveHiddenRowIds(pk, arenaState.hiddenRowIds);
+    saveHiddenRowIds(pk, arenaState.hiddenRowIds, { rowId: String(rowId), hidden: true });
 
     // 2. Remove from fsrsMap & run strict reconciler immediately
     if (arenaState.fsrsMap && arenaState.fsrsMap[rowId]) {
@@ -78381,5 +78503,186 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
 })();
 </script>
 
+
+<style id="titan-v555-forensic-fixes-css">
+/* ============================================================================
+   v5.5.5 FORENSIC FIXES — F-01, F-02, F-03, F-08, F-11, F-12, F-13
+   ============================================================================ */
+
+/* F-01 & F-08: Today's Review Hub — Flex-Column Shell, Safe-Area, Sticky Head/Foot, Contained Scroll */
+html.smj-review-choice-open,
+body.smj-review-choice-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+#smj-review-choice-backdrop {
+  overscroll-behavior: contain !important;
+  padding: max(14px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)) !important;
+  z-index: 10140 !important;
+}
+#smj-review-choice-backdrop .smj-rev-sheet {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: calc(100dvh - max(28px, env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 28px)) !important;
+  overflow: hidden !important;
+}
+#smj-review-choice-backdrop .smj-rev-head {
+  flex-shrink: 0 !important;
+}
+#smj-review-choice-backdrop .smj-rev-grid {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  align-content: start;
+}
+#smj-review-choice-backdrop .smj-rev-foot {
+  flex-shrink: 0 !important;
+}
+
+/* F-02: Edit Popover & Cyclone Modal — Internal Scroll + Safe-Area Containment */
+#tra-edit-backdrop {
+  overscroll-behavior: contain !important;
+  padding: max(14px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)) !important;
+  z-index: 10160 !important;
+}
+#tra-edit-backdrop .tra-edit-card {
+  max-height: calc(100dvh - max(28px, env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 28px)) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+}
+#smj-cyclone-modal {
+  overscroll-behavior: contain !important;
+  padding: max(14px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)) !important;
+  z-index: 10170 !important;
+}
+#smj-cyclone-modal > .smj-cyclone-card {
+  max-height: calc(100dvh - max(28px, env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 28px)) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+}
+
+/* F-08: Overscroll Containment on Streak & Popover Sheets */
+#smj-streak-backdrop,
+.smj-streak-sheet,
+#smj-popover-backdrop {
+  overscroll-behavior: contain !important;
+}
+
+/* F-03: Strict Non-Breaking Z-Index Layer Hierarchy */
+/* Tier 1: Floating mini-orbs (9250) */
+#ts-mini-pill,
+#pm-mini-pill,
+.dpyq-mini-pill,
+.pm-cloud-mini-pill {
+  z-index: 9250 !important;
+}
+/* Tier 2: Full-screen arenas (9400-9500) */
+#titan-recall-overlay {
+  z-index: 9400 !important;
+}
+#smj-learn-overlay {
+  z-index: 9500 !important;
+}
+/* Tier 3: Genie Lamp & Live Dock (9610-9645, usable inside Recall/Learn/MCQ) */
+#genie-lamp-dock {
+  z-index: 9610 !important;
+}
+.guru-live-dock {
+  z-index: 9640 !important;
+}
+/* Tier 4: Standard modals & overlays (10100-10180) */
+.modal-backdrop {
+  z-index: 10110 !important;
+}
+#podcast-mehfil-modal {
+  z-index: 10120 !important;
+}
+#voice-modal-backdrop {
+  z-index: 10130 !important;
+}
+#smj-popover-backdrop {
+  z-index: 10145 !important;
+}
+#smj-streak-backdrop {
+  z-index: 10150 !important;
+}
+/* Tier 5: Image/SVG Lightboxes (10250 — always above any modal) */
+#v36-lightbox,
+.v36-lightbox,
+#v45-svg-modal,
+.v45-svg-modal {
+  z-index: 10250 !important;
+}
+/* Tier 6: Toast notifications (2147483645) */
+.toast {
+  z-index: 2147483645 !important;
+}
+
+/* F-11: Single-line .smj-rev-pack-chip with truncating .chip-name + flex-shrink:0 .chip-cnt */
+.smj-rev-pack-chip {
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  gap: 4px !important;
+  line-height: 1.2 !important;
+  box-sizing: border-box !important;
+}
+.smj-rev-pack-chip .chip-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.smj-rev-pack-chip .chip-cnt {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* F-12: Targeted 40px Ergonomic Touch Targets ONLY (preserving compact .ctrl-btn grids) */
+#smj-rev-close-btn {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+}
+#smj-rev-open-global-srs {
+  min-height: 40px !important;
+}
+.titan-univ-tab {
+  min-height: 40px !important;
+}
+
+/* F-15: Strip backdrop-filter ONLY from full-screen modal backdrops/overlays (preserve docks) */
+.modal-backdrop,
+.bsn-overlay,
+.transition-overlay,
+.v45-svg-modal {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* F-13: WCAG >= 4.5:1 Contrast for #app-exam-subtitle across all 4 themes + Instant Theme Switch */
+body {
+  transition: none !important;
+}
+#app-exam-subtitle {
+  color: #475569 !important;
+}
+body.theme-sage #app-exam-subtitle {
+  color: #355243 !important;
+}
+body.theme-stage #app-exam-subtitle {
+  color: #465425 !important;
+}
+body.theme-night #app-exam-subtitle {
+  color: #B4C6DF !important;
+}
+</style>
 </body>
 </html>
