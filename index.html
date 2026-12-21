@@ -6256,17 +6256,17 @@ body[data-universe="chat"] #genie-lamp-dock {
   bottom: calc(146px + env(safe-area-inset-bottom, 0px)) !important;
   right: 12px !important;
 }
-body[data-universe="pdf"].genie-speaker-open .guru-live-dock,
-body[data-universe="chat"].genie-speaker-open .guru-live-dock {
+body[data-universe="pdf"]:not(.recall-arena-open).genie-speaker-open .guru-live-dock,
+body[data-universe="chat"]:not(.recall-arena-open).genie-speaker-open .guru-live-dock {
   cursor: grab;
   touch-action: none;
   transform: translate3d(var(--dock-dx, 0px), var(--dock-dy, 0px), 0) !important;
   transition: box-shadow 0.16s ease !important;
 }
-body[data-universe="pdf"].genie-speaker-open .guru-live-dock {
+body[data-universe="pdf"]:not(.recall-arena-open).genie-speaker-open .guru-live-dock {
   bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
 }
-body[data-universe="chat"].genie-speaker-open .guru-live-dock {
+body[data-universe="chat"]:not(.recall-arena-open).genie-speaker-open .guru-live-dock {
   bottom: calc(146px + env(safe-area-inset-bottom, 0px)) !important;
 }
 body[data-universe="pdf"].genie-speaker-open .guru-live-dock.is-dragging-dock,
@@ -15847,33 +15847,33 @@ body.acad-dock-open #titan-academic-home #acad-home-prog-bar {
 </style>
 <style id="doordrishti-polish-styles">
 /* === DOORDRISHTI POLISH v1: Cross-Universe Genie Lamp Clearance & Academic Typography === */
-body[data-universe="chat"] #genie-lamp-dock,
-body.titan-univ-academic[data-universe="chat"] #genie-lamp-dock {
+body[data-universe="chat"]:not(.recall-arena-open) #genie-lamp-dock,
+body.titan-univ-academic[data-universe="chat"]:not(.recall-arena-open) #genie-lamp-dock {
   bottom: calc(176px + env(safe-area-inset-bottom, 0px)) !important;
   right: 12px !important;
   transform: scale(0.84) !important;
   opacity: 0.90 !important;
   z-index: 1005 !important;
 }
-body[data-universe="chat"] #genie-lamp-dock:hover,
-body.titan-univ-academic[data-universe="chat"] #genie-lamp-dock:hover {
+body[data-universe="chat"]:not(.recall-arena-open) #genie-lamp-dock:hover,
+body.titan-univ-academic[data-universe="chat"]:not(.recall-arena-open) #genie-lamp-dock:hover {
   opacity: 1 !important;
   transform: scale(0.92) !important;
 }
-body[data-universe="pdf"] #genie-lamp-dock,
-body.titan-univ-academic[data-universe="pdf"] #genie-lamp-dock {
+body[data-universe="pdf"]:not(.recall-arena-open) #genie-lamp-dock,
+body.titan-univ-academic[data-universe="pdf"]:not(.recall-arena-open) #genie-lamp-dock {
   bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
   right: 12px !important;
   transform: scale(0.86) !important;
   opacity: 0.90 !important;
 }
-body.titan-univ-academic:not([data-universe="chat"]):not([data-universe="pdf"]) #genie-lamp-dock {
+body.titan-univ-academic:not([data-universe="chat"]):not([data-universe="pdf"]):not(.recall-arena-open) #genie-lamp-dock {
   bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
   right: 10px !important;
   transform: scale(0.86) !important;
   opacity: 0.94 !important;
 }
-body.titan-univ-academic:not([data-universe="chat"]):not([data-universe="pdf"]) #genie-lamp-dock:hover {
+body.titan-univ-academic:not([data-universe="chat"]):not([data-universe="pdf"]):not(.recall-arena-open) #genie-lamp-dock:hover {
   opacity: 1 !important;
   transform: scale(0.96) !important;
 }
@@ -19451,19 +19451,62 @@ body.recall-arena-open { overflow: hidden !important; }
   -webkit-overflow-scrolling: touch;
   padding: 20px 16px calc(146px + env(safe-area-inset-bottom, 0px));
 }
+/* v5.4.9 Active Recall Arena: Calm Bottom-Right 3D Golden Magic Lamp (Cascade-Immune + Optical Symmetry) */
 body.recall-arena-open #genie-lamp-dock {
-  bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
-  right: max(12px, env(safe-area-inset-right, 0px)) !important;
-  z-index: 9450 !important;
+  display: flex !important;
+  right: max(10px, env(safe-area-inset-right, 0px)) !important;
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+  transform: none !important;
+  opacity: 1 !important;
+  z-index: 9610 !important;
+}
+body.recall-arena-open #genie-lamp-dock .genie-lamp-btn {
+  opacity: 0.72 !important;
+  transform: scale(0.86);
+  transform-origin: bottom right;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+body.recall-arena-open #genie-lamp-dock .genie-lamp-btn:hover,
+body.recall-arena-open #genie-lamp-dock .genie-lamp-btn:active,
+body.recall-arena-open #genie-lamp-dock .genie-lamp-btn.is-glowing,
+body.recall-arena-open.genie-speaker-open #genie-lamp-dock .genie-lamp-btn {
+  opacity: 1 !important;
+  transform: scale(0.98);
+}
+/* iPad & Wide Screens (>=768px): Tuck Genie Lamp cleanly right inside the open Bottom-Right Corner beside the centered Rating Dock! */
+@media (min-width: 768px) {
+  body.recall-arena-open #genie-lamp-dock {
+    right: max(14px, env(safe-area-inset-right, 0px)) !important;
+    bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.recall-arena-open #genie-lamp-dock .genie-lamp-btn {
+    opacity: 0.74 !important;
+    transform: scale(0.90);
+  }
+  body.recall-arena-open #genie-lamp-dock .genie-lamp-btn:hover,
+  body.recall-arena-open #genie-lamp-dock .genie-lamp-btn:active,
+  body.recall-arena-open #genie-lamp-dock .genie-lamp-btn.is-glowing,
+  body.recall-arena-open.genie-speaker-open #genie-lamp-dock .genie-lamp-btn {
+    opacity: 1 !important;
+    transform: scale(1.02);
+  }
+}
+@media (min-width: 768px) and (max-width: 959px) {
+  body.recall-arena-open .tra-dock {
+    padding-left: max(86px, calc(14px + env(safe-area-inset-left, 0px))) !important;
+    padding-right: max(86px, calc(14px + env(safe-area-inset-right, 0px))) !important;
+  }
 }
 body.recall-arena-open #sticky-creature-bar,
 body.recall-arena-open #btn-royal-scroll,
-body.recall-arena-open #floating-pill {
+body.recall-arena-open #floating-pill,
+body.recall-arena-open #genie-spirit-toast {
   display: none !important;
 }
 body.recall-arena-open.genie-speaker-open .guru-live-dock {
+  display: flex !important;
   z-index: 9640 !important;
-  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
 }
 body.recall-arena-open.genie-speaker-open #genie-lamp-dock {
   z-index: 9645 !important;
@@ -22703,7 +22746,7 @@ body {
       </div>
       <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; cursor:pointer;">
         <input type="checkbox" id="cs-auto-toggle" checked>
-        <span><strong>Auto-Sync ON</strong> (Auto-pull on open + silent auto-push 4s after answering when online)</span>
+        <span><strong>Auto-Sync ON</strong> (Zero-write auto-pull + smart batched auto-push while studying &amp; instant flush on exit)</span>
       </label>
     </div>
 
@@ -29299,16 +29342,6 @@ window.toggleLampVoiceAssistant = function() {
     stopActiveVoicePlayback();
     return;
   }
-  // PRIORITY 1: Interactive Learn Mode Overlay (always auto-lock to the exact active Learn Card!)
-  if (document.querySelector('#smj-learn-overlay.open') && typeof window.__getSmjLiveGenieContext === 'function') {
-    const learnCtx = window.__getSmjLiveGenieContext();
-    if (learnCtx) {
-      unlockGuruAudioSync();
-      guruSessionMode = 'tutor';
-      startTitanGuruLive(learnCtx, learnCtx.id, null);
-      return;
-    }
-  }
   // PRIORITY 0: Living Vertical Atlas Active Recall Arena (with Zero-Spoiler Guard!)
   if (document.body.classList.contains('recall-arena-open') && typeof window.__getRecallLiveGenieContext === 'function') {
     const recallCtx = window.__getRecallLiveGenieContext();
@@ -29316,6 +29349,16 @@ window.toggleLampVoiceAssistant = function() {
       unlockGuruAudioSync();
       guruSessionMode = 'tutor';
       startTitanGuruLive(recallCtx, recallCtx.id, null);
+      return;
+    }
+  }
+  // PRIORITY 1: Interactive Learn Mode Overlay (always auto-lock to the exact active Learn Card!)
+  if (document.querySelector('#smj-learn-overlay.open') && typeof window.__getSmjLiveGenieContext === 'function') {
+    const learnCtx = window.__getSmjLiveGenieContext();
+    if (learnCtx) {
+      unlockGuruAudioSync();
+      guruSessionMode = 'tutor';
+      startTitanGuruLive(learnCtx, learnCtx.id, null);
       return;
     }
   }
@@ -34364,6 +34407,33 @@ let csSyncQueued = false;
 let csPendingDirty = false;
 let __csLastResumePullAt = 0;
 let __csMutationEpoch = 0;
+let __csLastPatchAt = 0;
+const CS_RATE_LIMIT_KEY = 'titan_cs_ratelimit_until_v1';
+const CS_MIN_AUTO_PATCH_MS = 25000;
+function getCsRateLimitUntil() {
+  try { return Number(window.localStorage.getItem(CS_RATE_LIMIT_KEY) || 0) || 0; } catch (_) { return 0; }
+}
+function setCsRateLimitUntil(ts) {
+  try {
+    if (ts > Date.now()) window.localStorage.setItem(CS_RATE_LIMIT_KEY, String(ts));
+    else window.localStorage.removeItem(CS_RATE_LIMIT_KEY);
+  } catch (_) {}
+}
+async function readGitHubErrorDetail(res) {
+  let msg = '';
+  try {
+    const j = await res.json();
+    if (j && j.message) msg = String(j.message).trim();
+  } catch (_) {}
+  const retryAfterHdr = Number(res.headers && res.headers.get ? (res.headers.get('retry-after') || 0) : 0);
+  const resetHdr = Number(res.headers && res.headers.get ? (res.headers.get('x-ratelimit-reset') || 0) : 0);
+  const remHdr = res.headers && res.headers.get ? res.headers.get('x-ratelimit-remaining') : null;
+  let waitSec = 0;
+  if (retryAfterHdr > 0) waitSec = Math.min(900, Math.max(30, retryAfterHdr));
+  else if (remHdr === '0' && resetHdr > 0) waitSec = Math.min(900, Math.max(30, Math.ceil(resetHdr - Date.now() / 1000)));
+  else if (res.status === 403 || res.status === 429) waitSec = 180;
+  return { status: res.status, msg, waitSec };
+}
 window.__titanAllVaultFpMap = window.__titanAllVaultFpMap || {};
 
 async function hydrateAllVaultFpMap() {
@@ -34493,7 +34563,7 @@ function mergeJourneyMapState(localJ, remoteJ) {
     Object.keys(b.learnDone || {}).forEach(lv => { if (b.learnDone[lv]) mergedPack.learnDone[lv] = true; });
     Object.keys(a.learnDone || {}).forEach(lv => { if (a.learnDone[lv]) mergedPack.learnDone[lv] = true; });
     mergedPack.syncedResetAt = Math.max(aRes, bRes);
-    mergedPack._updatedAt = Math.max(aUpd, bUpd, Date.now());
+    mergedPack._updatedAt = Math.max(aUpd, bUpd);
     out.packs[pk] = mergedPack;
   });
   return out;
@@ -34645,10 +34715,12 @@ function mergeSingleChapterState(localSt, remoteSt) {
       }
     });
   }
-  base._syncFp = base._syncFp || other._syncFp || '';
-  base._resetAt = Math.max(lReset, rReset);
+  const mergedFp = base._syncFp || other._syncFp || '';
+  if (mergedFp) base._syncFp = mergedFp;
+  const maxReset = Math.max(lReset, rReset);
+  if (maxReset > 0 || ('_resetAt' in base)) base._resetAt = maxReset;
   reconcileSrsWithVault(base);
-  base._updatedAt = Math.max(lTime, rTime, Date.now());
+  base._updatedAt = Math.max(lTime, rTime);
   return base;
 }
 
@@ -34863,16 +34935,34 @@ function updateCloudSyncBadge(overrideLabel) {
   const stText = document.getElementById('cs-status-text');
   const lastEl = document.getElementById('cs-last-sync');
   const cfg = getCloudSyncConfig();
+  const rlUntil = getCsRateLimitUntil();
+  const rlRemMs = rlUntil - Date.now();
+  const inCooldown = rlRemMs > 0;
+  const rlMins = inCooldown ? Math.max(1, Math.ceil(rlRemMs / 60000)) : 0;
   if (btn) {
-    if (overrideLabel) btn.textContent = overrideLabel;
-    else if (cfg.token && cfg.gistId) btn.textContent = navigator.onLine === false ? '○ Offline' : '✓ Synced';
-    else btn.textContent = '↻ Sync';
+    const lblSpan = btn.querySelector('span');
+    let nextTxt = 'Sync';
+    if (overrideLabel) nextTxt = overrideLabel;
+    else if (cfg.token && cfg.gistId) {
+      if (navigator.onLine === false) nextTxt = '○ Offline';
+      else if (inCooldown) nextTxt = '⏳ Cooldown';
+      else if (csPendingDirty) nextTxt = '↻ Pending';
+      else nextTxt = '✓ Synced';
+    }
+    if (lblSpan) lblSpan.textContent = nextTxt;
+    else btn.textContent = nextTxt;
   }
   if (stText) {
     if (cfg.token && cfg.gistId) {
-      stText.textContent = navigator.onLine === false
-        ? '🟠 Offline Mode — Progress saved locally, will auto-sync when online'
-        : '🟢 Connected — Private GitHub Gist Active (' + cfg.gistId.slice(0, 8) + '…)';
+      if (navigator.onLine === false) {
+        stText.textContent = '🟠 Offline Mode — Progress saved locally, will auto-sync when online';
+      } else if (inCooldown) {
+        stText.textContent = '⏳ GitHub Write Cooldown (~' + rlMins + 'm left) — Progress saved safely locally; auto-uploads after cooldown';
+      } else if (csPendingDirty) {
+        stText.textContent = '🟡 Connected — Batching local edits for calm upload (' + cfg.gistId.slice(0, 8) + '…)';
+      } else {
+        stText.textContent = '🟢 Connected — Private GitHub Gist Active (' + cfg.gistId.slice(0, 8) + '…)';
+      }
     } else {
       stText.textContent = '⚪ Not Connected — Paste GitHub Token once to enable lifetime Auto-Sync';
     }
@@ -34909,9 +34999,14 @@ async function runCloudSyncNow(silent) {
     let remoteMap = {};
     let gistId = cfg.gistId;
 
+    const forceFlushWrite = !silent || Boolean(document.hidden);
     if (gistId) {
       const getRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(gistId) + '?_t=' + Date.now(), { headers, cache: 'no-store' });
-      if (!getRes.ok) throw new Error('GitHub Gist read failed (HTTP ' + getRes.status + ')');
+      if (!getRes.ok) {
+        const errInfo = await readGitHubErrorDetail(getRes);
+        if (errInfo.status === 403 || errInfo.status === 429) setCsRateLimitUntil(Date.now() + errInfo.waitSec * 1000);
+        throw new Error('GitHub Gist read failed (HTTP ' + errInfo.status + (errInfo.msg ? ': ' + errInfo.msg : '') + ')');
+      }
       const gistData = await getRes.json();
       const fileObj = gistData.files && gistData.files[CS_GIST_FILENAME];
       if (fileObj) {
@@ -34938,14 +35033,24 @@ async function runCloudSyncNow(silent) {
     const localMap = collectAllLocalProgress();
     let mergedMap = mergeAllProgressMaps(localMap, remoteMap);
     const remoteChanged = !gistId || (_stableSyncSerialize(mergedMap) !== _stableSyncSerialize(remoteMap));
-    const payloadStr = remoteChanged ? JSON.stringify({
+
+    // Smart 403 Cooldown + 25s Write-Batching Guard so rapid 60-card reviews NEVER trigger GitHub Secondary Rate Limit!
+    const nowMs = Date.now();
+    const rateLimitUntil = getCsRateLimitUntil();
+    const inRateCooldown = (rateLimitUntil > nowMs);
+    const inAutoBatchWindow = (silent && !forceFlushWrite && (__csLastPatchAt > 0) && (nowMs - __csLastPatchAt < CS_MIN_AUTO_PATCH_MS));
+    let deferredWriteReason = '';
+    let patchErrorMsg = '';
+    const shouldWriteRemote = remoteChanged && (!inRateCooldown || !silent) && !inAutoBatchWindow;
+
+    const payloadStr = shouldWriteRemote ? JSON.stringify({
       schemaVersion: 'brahmastra_titan_sync_1.0',
       syncedAt: Date.now(),
       totalChapters: Object.keys(mergedMap).length,
       chaptersProgress: mergedMap
     }) : '';
 
-    const body = remoteChanged ? JSON.stringify({
+    const body = shouldWriteRemote ? JSON.stringify({
       description: 'Pharma Guru — Private Progress Sync Vault',
       public: false,
       files: { [CS_GIST_FILENAME]: { content: payloadStr } }
@@ -34953,18 +35058,39 @@ async function runCloudSyncNow(silent) {
 
     if (!gistId) {
       const createRes = await fetch('https://api.github.com/gists', { method: 'POST', headers, body });
-      if (!createRes.ok) throw new Error('Failed to create Private Gist (HTTP ' + createRes.status + ')');
+      if (!createRes.ok) {
+        const errInfo = await readGitHubErrorDetail(createRes);
+        if (errInfo.status === 403 || errInfo.status === 429) setCsRateLimitUntil(Date.now() + errInfo.waitSec * 1000);
+        throw new Error('Failed to create Private Gist (HTTP ' + errInfo.status + (errInfo.msg ? ': ' + errInfo.msg : '') + ')');
+      }
       const created = await createRes.json();
       gistId = created.id;
       cfg.gistId = gistId;
+      __csLastPatchAt = Date.now();
+      setCsRateLimitUntil(0);
       const gInput = document.getElementById('cs-gist-input');
       if (gInput) gInput.value = gistId;
-    } else if (remoteChanged) {
+    } else if (shouldWriteRemote) {
       const patchRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(gistId), { method: 'PATCH', headers, body });
-      if (!patchRes.ok) throw new Error('Failed to update Private Gist (HTTP ' + patchRes.status + ')');
+      if (!patchRes.ok) {
+        const errInfo = await readGitHubErrorDetail(patchRes);
+        if (errInfo.status === 403 || errInfo.status === 429) {
+          setCsRateLimitUntil(Date.now() + errInfo.waitSec * 1000);
+          deferredWriteReason = 'rate_limit';
+          const mins = Math.max(1, Math.ceil(errInfo.waitSec / 60));
+          patchErrorMsg = 'GitHub write limit (HTTP ' + errInfo.status + (errInfo.msg ? ' · ' + errInfo.msg : '') + '). Pulled latest data safely; upload will auto-resume in ~' + mins + 'm.';
+        } else {
+          throw new Error('Failed to update Private Gist (HTTP ' + errInfo.status + (errInfo.msg ? ': ' + errInfo.msg : '') + ')');
+        }
+      } else {
+        __csLastPatchAt = Date.now();
+        setCsRateLimitUntil(0);
+      }
+    } else if (remoteChanged) {
+      deferredWriteReason = inRateCooldown ? 'rate_limit' : 'batch_wait';
     }
 
-    // ALWAYS re-merge fresh local progress across ALL subjects & stores (MCQ + Active Recall + Daily Pulse) after network I/O!
+    // ALWAYS re-merge & apply remote progress locally even if write is deferred or cooling down!
     const postPatchLocal = collectAllLocalProgress();
     const mutatedDuringSync = (__csMutationEpoch !== preSyncEpoch) || (Number(appState._updatedAt || 0) > prePatchStamp) || (Object.keys(postPatchLocal).some(k => {
       const a = postPatchLocal[k], b = localMap[k];
@@ -34972,7 +35098,17 @@ async function runCloudSyncNow(silent) {
     }));
     mergedMap = mergeAllProgressMaps(postPatchLocal, mergedMap);
     const syncedCount = applyMergedProgressToLocal(mergedMap);
-    if (mutatedDuringSync) {
+    if (deferredWriteReason === 'batch_wait') {
+      csPendingDirty = true;
+      clearTimeout(csAutoTimer);
+      const waitLeft = Math.max(2500, CS_MIN_AUTO_PATCH_MS - (Date.now() - __csLastPatchAt) + 400);
+      csAutoTimer = setTimeout(() => { csAutoTimer = null; runCloudSyncNow(true); }, waitLeft);
+    } else if (deferredWriteReason === 'rate_limit') {
+      csPendingDirty = true;
+      clearTimeout(csAutoTimer);
+      const rlWait = Math.min(915000, Math.max(30000, getCsRateLimitUntil() - Date.now() + 1500));
+      csAutoTimer = setTimeout(() => { csAutoTimer = null; runCloudSyncNow(true); }, rlWait);
+    } else if (mutatedDuringSync) {
       csPendingDirty = true;
       csSyncQueued = true;
     } else {
@@ -34996,10 +35132,25 @@ async function runCloudSyncNow(silent) {
       if (typeof updateSrsUiBadges === 'function') updateSrsUiBadges();
       if (typeof checkDueBanner === 'function') checkDueBanner();
     } catch (_) {}
-    cfg.lastSync = Date.now();
-    saveCloudSyncConfig(cfg);
-    if (!silent) showToast('✓ Synced ' + syncedCount + ' chapter(s) across devices!');
-    return true;
+    if (patchErrorMsg) {
+      updateCloudSyncBadge('⏳ Cooldown');
+      if (!silent) showToast('⏳ ' + patchErrorMsg, true);
+      return false;
+    }
+    if (!deferredWriteReason) {
+      cfg.lastSync = Date.now();
+      saveCloudSyncConfig(cfg);
+      if (!silent) showToast(remoteChanged ? ('✓ Synced ' + syncedCount + ' chapter(s) across devices!') : ('✓ Already up-to-date (' + syncedCount + ' chapters · 0 writes)'));
+      return true;
+    }
+    updateCloudSyncBadge();
+    if (!silent) {
+      const mins = Math.max(1, Math.ceil(Math.max(0, getCsRateLimitUntil() - Date.now()) / 60000));
+      showToast(deferredWriteReason === 'rate_limit'
+        ? ('⏳ Pulled latest data; GitHub write cooldown active (~' + mins + 'm left). Auto-uploads soon.')
+        : '✓ Pulled latest data; local changes queued for next batch upload.');
+    }
+    return false;
   } catch (err) {
     updateCloudSyncBadge('⚠ Sync Retry');
     if (!silent) showToast('❌ Sync failed: ' + (err && err.message ? err.message : 'Check Token/Internet'));
@@ -35009,7 +35160,9 @@ async function runCloudSyncNow(silent) {
     updateCloudSyncBadge();
     if (csSyncQueued) {
       csSyncQueued = false;
-      setTimeout(() => { runCloudSyncNow(true); }, 250);
+      if (getCsRateLimitUntil() <= Date.now()) {
+        setTimeout(() => { runCloudSyncNow(true); }, 1500);
+      }
     }
   }
 }
@@ -35020,8 +35173,17 @@ function scheduleAutoCloudSync() {
   if (!cfg.token || !cfg.gistId || !cfg.autoSync) return;
   csPendingDirty = true;
   if (navigator.onLine === false) { updateCloudSyncBadge('○ Offline'); return; }
+  updateCloudSyncBadge();
   clearTimeout(csAutoTimer);
-  csAutoTimer = setTimeout(() => { csAutoTimer = null; runCloudSyncNow(true); }, 1600);
+  const now = Date.now();
+  const rlUntil = getCsRateLimitUntil();
+  let waitMs = (__csLastPatchAt > 0 && (now - __csLastPatchAt) < CS_MIN_AUTO_PATCH_MS)
+    ? Math.max(3500, CS_MIN_AUTO_PATCH_MS - (now - __csLastPatchAt) + 300)
+    : 3500;
+  if (rlUntil > now) {
+    waitMs = Math.max(waitMs, Math.min(915000, rlUntil - now + 1500));
+  }
+  csAutoTimer = setTimeout(() => { csAutoTimer = null; runCloudSyncNow(true); }, waitMs);
 }
 
 function initCloudSyncUI() {
@@ -35071,12 +35233,20 @@ function initCloudSyncUI() {
   document.getElementById('btn-cs-connect').addEventListener('click', async () => {
     tryDecodePairKeyIntoInputs(tokIn.value);
     const cfg = getCloudSyncConfig();
+    const prevTok = cfg.token;
+    const prevGist = cfg.gistId;
     cfg.token = (tokIn.value || '').trim();
     cfg.gistId = (gistIn.value || '').trim();
     cfg.autoSync = !!autoChk.checked;
+    if (cfg.token !== prevTok || cfg.gistId !== prevGist) {
+      setCsRateLimitUntil(0);
+      __csLastPatchAt = 0;
+      clearTimeout(csAutoTimer);
+      csAutoTimer = null;
+    }
     saveCloudSyncConfig(cfg);
-    await runCloudSyncNow(false);
-    if (typeof syncPacksWithCloud === 'function' && isAutoPackSyncOn()) {
+    const ok = await runCloudSyncNow(false);
+    if (ok && getCsRateLimitUntil() <= Date.now() && typeof syncPacksWithCloud === 'function' && isAutoPackSyncOn()) {
       syncPacksWithCloud(true);
     }
   });
@@ -35112,6 +35282,12 @@ function initCloudSyncUI() {
   });
 
   document.getElementById('btn-cs-disconnect').addEventListener('click', () => {
+    clearTimeout(csAutoTimer);
+    csAutoTimer = null;
+    csPendingDirty = false;
+    csSyncQueued = false;
+    __csLastPatchAt = 0;
+    setCsRateLimitUntil(0);
     saveCloudSyncConfig({ token: '', gistId: '', autoSync: true, lastSync: 0 });
     hydrateInputs();
     showToast('🔌 Auto-Sync disconnected (your local progress is safe).');
@@ -35168,35 +35344,39 @@ function initCloudSyncUI() {
     const cfg = getCloudSyncConfig();
     if (!cfg.token || !cfg.gistId || !cfg.autoSync || navigator.onLine === false) return;
     const now = Date.now();
-    if (!forceNow && (now - __csLastResumePullAt < 2500)) return;
+    if (getCsRateLimitUntil() > now) {
+      updateCloudSyncBadge();
+      return;
+    }
+    if (!forceNow && (now - __csLastResumePullAt < 12000)) return;
     __csLastResumePullAt = now;
     runCloudSyncNow(true);
   };
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
-      triggerProgressResumeSync(Boolean(csPendingDirty));
-    } else if ((csAutoTimer || csPendingDirty) && !csSyncInFlight) {
+      triggerProgressResumeSync(false);
+    } else if ((csAutoTimer || csPendingDirty) && !csSyncInFlight && getCsRateLimitUntil() <= Date.now()) {
       clearTimeout(csAutoTimer);
       csAutoTimer = null;
       runCloudSyncNow(true);
     }
   });
-  window.addEventListener('focus', () => triggerProgressResumeSync(Boolean(csPendingDirty)));
+  window.addEventListener('focus', () => triggerProgressResumeSync(false));
   window.addEventListener('pageshow', (ev) => {
     if (ev && ev.persisted) triggerProgressResumeSync(true);
   });
   window.addEventListener('pagehide', () => {
-    if (csAutoTimer || csPendingDirty) {
+    if ((csAutoTimer || csPendingDirty) && getCsRateLimitUntil() <= Date.now()) {
       clearTimeout(csAutoTimer);
       csAutoTimer = null;
       runCloudSyncNow(true);
     }
   });
-  // Quiet 45s foreground heartbeat so iPad & Mobile stay in live lockstep (lightweight ~50KB progress JSON only)
+  // Quiet 90s Zero-Write foreground pull heartbeat so iPad & Mobile stay in lockstep with ZERO wasted Gist writes
   setInterval(() => {
     if (document.hidden || csSyncInFlight) return;
     triggerProgressResumeSync(false);
-  }, 45000);
+  }, 90000);
 
   // Auto-pull on startup when connected & online
   const initCfg = getCloudSyncConfig();
@@ -38003,6 +38183,11 @@ async function syncPacksWithCloud(silent) {
     if (!silent) showToast('🟠 Offline — Internet आते ही Packs sync हो जाएँगे।');
     return false;
   }
+  if (silent && typeof getCsRateLimitUntil === 'function' && getCsRateLimitUntil() > Date.now()) {
+    const rlMins = Math.max(1, Math.ceil((getCsRateLimitUntil() - Date.now()) / 60000));
+    setPackSyncStatus('⏳ GitHub write cooldown (~' + rlMins + 'm left) — Pack sync paused safely.');
+    return false;
+  }
 
   __csPackSyncInFlight = true;
   const btn = document.getElementById('btn-cs-sync-packs');
@@ -38022,7 +38207,14 @@ async function syncPacksWithCloud(silent) {
     }
     // 1. Fetch Gist metadata & manifest (cache-busted for iPadOS/Safari freshness)
     const gRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId) + '?_t=' + Date.now(), { headers, cache: 'no-store' });
-    if (!gRes.ok) throw new Error('Gist read failed (HTTP ' + gRes.status + ')');
+    if (!gRes.ok) {
+      const errInfo = (typeof readGitHubErrorDetail === 'function') ? await readGitHubErrorDetail(gRes) : { status: gRes.status, msg: '', waitSec: 180 };
+      if ((errInfo.status === 403 || errInfo.status === 429) && typeof setCsRateLimitUntil === 'function') {
+        setCsRateLimitUntil(Date.now() + errInfo.waitSec * 1000);
+        if (typeof updateCloudSyncBadge === 'function') updateCloudSyncBadge();
+      }
+      throw new Error('Gist read failed (HTTP ' + errInfo.status + (errInfo.msg ? ': ' + errInfo.msg : '') + ')');
+    }
     const gistData = await gRes.json();
     const gistFiles = gistData.files || {};
 
@@ -38264,7 +38456,14 @@ async function syncPacksWithCloud(silent) {
         headers,
         body: JSON.stringify({ files: filesPayload })
       });
-      if (!pRes.ok) throw new Error('Pack upload failed (HTTP ' + pRes.status + ')');
+      if (!pRes.ok) {
+        const errInfo = (typeof readGitHubErrorDetail === 'function') ? await readGitHubErrorDetail(pRes) : { status: pRes.status, msg: '', waitSec: 180 };
+        if ((errInfo.status === 403 || errInfo.status === 429) && typeof setCsRateLimitUntil === 'function') {
+          setCsRateLimitUntil(Date.now() + errInfo.waitSec * 1000);
+          if (typeof updateCloudSyncBadge === 'function') updateCloudSyncBadge();
+        }
+        throw new Error('Pack upload failed (HTTP ' + errInfo.status + (errInfo.msg ? ': ' + errInfo.msg : '') + ')');
+      }
     }
     const needManifestOnlySync = toPush.length === 0 && (
       Object.keys(filesToDeleteInGist).length > 0 ||
@@ -38282,7 +38481,14 @@ async function syncPacksWithCloud(silent) {
         headers,
         body: JSON.stringify({ files: delPayload })
       });
-      if (!dRes.ok) throw new Error('Manifest delete sync failed (HTTP ' + dRes.status + ')');
+      if (!dRes.ok) {
+        const errInfo = (typeof readGitHubErrorDetail === 'function') ? await readGitHubErrorDetail(dRes) : { status: dRes.status, msg: '', waitSec: 180 };
+        if ((errInfo.status === 403 || errInfo.status === 429) && typeof setCsRateLimitUntil === 'function') {
+          setCsRateLimitUntil(Date.now() + errInfo.waitSec * 1000);
+          if (typeof updateCloudSyncBadge === 'function') updateCloudSyncBadge();
+        }
+        throw new Error('Manifest delete sync failed (HTTP ' + errInfo.status + (errInfo.msg ? ': ' + errInfo.msg : '') + ')');
+      }
     }
 
     safeSetStorage(PACK_DELETE_PENDING_KEY, '');
@@ -38541,7 +38747,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // users can still tap "Sync Packs" manually anytime to pull new JSON packs.
     if (__IS_IOS_OR_STANDALONE_PWA) return;
     const now = Date.now();
-    if (now - __lastAutoPullAt < 8000) return;
+    if (typeof getCsRateLimitUntil === 'function' && getCsRateLimitUntil() > now) return;
+    if (now - __lastAutoPullAt < 60000) return;
     const cfg = (typeof getCloudSyncConfig === 'function') ? getCloudSyncConfig() : {};
     if (cfg.token && cfg.gistId && isAutoPackSyncOn() && navigator.onLine !== false) {
       __lastAutoPullAt = now;
@@ -63874,8 +64081,8 @@ body.srs-review-active #smj-home-stage,
      VIEWPORT-LOCKED LIVING MAP + JOURNEY-MODE GENIE/GURU ISOLATION + 3D TILT
      ========================================================================== */
   /* Hide Genie Lamp & Live Guru Dock ONLY on Journey Map (stay beautifully visible inside Learn Mode via body.smj-learn-open!) */
-  body.smj-journey-active:not(.smj-learn-open):not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not(.srs-review-active):not([data-universe="pdf"]):not([data-universe="chat"]) #genie-lamp-dock,
-  body.smj-journey-active:not(.smj-learn-open):not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not(.srs-review-active):not([data-universe="pdf"]):not([data-universe="chat"]) .guru-live-dock,
+  body.smj-journey-active:not(.smj-learn-open):not(.recall-arena-open):not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not(.srs-review-active):not([data-universe="pdf"]):not([data-universe="chat"]) #genie-lamp-dock,
+  body.smj-journey-active:not(.smj-learn-open):not(.recall-arena-open):not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not(.srs-review-active):not([data-universe="pdf"]):not([data-universe="chat"]) .guru-live-dock,
   /* Always hide Pro-Quiz-only docks (Genie Toast, Royal Scroll Rod, Floating Pill) on both Journey Map & Learn Mode */
   body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not(.srs-review-active):not([data-universe="pdf"]):not([data-universe="chat"]) #genie-spirit-toast,
   body.smj-journey-active:not(.academic-mode):not(.titan-univ-academic):not(.cbt-active):not(.srs-review-active):not([data-universe="pdf"]):not([data-universe="chat"]) #btn-royal-scroll,
@@ -63889,7 +64096,7 @@ body.srs-review-active #smj-home-stage,
     0% { opacity: 0; transform: translateY(14px) scale(0.84); }
     100% { opacity: 1; transform: translateY(0) scale(1); }
   }
-  body.smj-learn-open #genie-lamp-dock {
+  body.smj-learn-open:not(.recall-arena-open) #genie-lamp-dock {
     display: flex !important;
     right: 12px;
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
@@ -71285,16 +71492,16 @@ body.titan-superapp-clean #smj-learn-overlay.open {
 }
 
 /* Keep Genie Lamp Calmly Tucked in Bottom-Right Corner inside Learn Mode */
-body.smj-learn-open #genie-lamp-dock {
+body.smj-learn-open:not(.recall-arena-open) #genie-lamp-dock {
   right: max(12px, env(safe-area-inset-right, 0px)) !important;
   bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
 }
-body.smj-learn-open #genie-lamp-dock .genie-lamp-btn {
+body.smj-learn-open:not(.recall-arena-open) #genie-lamp-dock .genie-lamp-btn {
   opacity: 0.68 !important;
   transform: scale(0.90);
 }
-body.smj-learn-open #genie-lamp-dock .genie-lamp-btn:active,
-body.smj-learn-open #genie-lamp-dock .genie-lamp-btn:hover {
+body.smj-learn-open:not(.recall-arena-open) #genie-lamp-dock .genie-lamp-btn:active,
+body.smj-learn-open:not(.recall-arena-open) #genie-lamp-dock .genie-lamp-btn:hover {
   opacity: 1 !important;
   transform: scale(1.00);
 }
