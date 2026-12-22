@@ -74738,7 +74738,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       if (recCleared) {
         recSub.textContent = 'All caught up';
       } else if (c.recallLocalDue > 0 && c.recallOtherDue > 0) {
-        const otherNames = route.otherPacks.slice(0, 2).map(fmtName).join(', ');
+        const otherNames = route.otherPacks.slice(0, 2).map(p => { const s = fmtName(p); return s.length > 20 ? s.slice(0, 19) + '…' : s; }).join(', ');
         recSub.textContent = `${c.recallLocalDue} here · ${c.recallOtherDue} in ${otherNames || 'other packs'}`;
       } else if (c.recallLocalDue > 0) {
         recSub.textContent = `${c.recallLocalDue} due in current pack`;
@@ -76284,7 +76284,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   let arenaState = {
     open: false,
     packKey: '',
-    spotlight: (() => { try { return localStorage.getItem(SPOTLIGHT_KEY) !== '0'; } catch (_) { return true; } })(),
+    spotlight: (localStorage.getItem(SPOTLIGHT_KEY) !== '0'),
     blocks: [],
     rowIndex: new Map(), // rowId -> { block, row }
     fsrsMap: {},
@@ -76410,15 +76410,14 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     if (fill) fill.style.width = pct + '%';
   }
 
-  function updateBottomDock(activeRowVisible = true) {
+  function updateBottomDock() {
     const dock = document.getElementById('tra-dock');
     const pre = document.getElementById('tra-dock-pre');
     const post = document.getElementById('tra-dock-post');
     const undoBtn = document.getElementById('tra-btn-undo');
     if (!dock) return;
 
-    const activeRec = arenaState.activeRowId && arenaState.fsrsMap ? arenaState.fsrsMap[arenaState.activeRowId] : null;
-    if (!arenaState.activeRowId || activeRowVisible === false || Boolean(activeRec && activeRec.mastered)) {
+    if (!arenaState.activeRowId) {
       dock.style.display = 'none';
       return;
     }
@@ -76464,11 +76463,11 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     const today = localDateStrOffset(0);
     const now = Date.now();
     const filter = arenaState.filter;
+    stream.classList.toggle('has-active', Boolean(arenaState.activeRowId));
     stream.classList.toggle('tra-spotlight-on', Boolean(arenaState.spotlight));
 
     let html = '';
     let visibleRowsTotal = 0;
-    let activeRowVisible = false;
 
     // If Due filter & 0 due rows, render Day-1 Seed OR Anti-Burnout Completion Screen
     const dueInfo = getOrderedDueRowIds();
@@ -76644,7 +76643,6 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         const rec = arenaState.fsrsMap[r.rowId] || null;
         const isMastered = Boolean(rec && rec.mastered);
         const isActive = (r.rowId === arenaState.activeRowId);
-        if (isActive) activeRowVisible = true;
         const isRevealed = isActive && arenaState.isRevealed;
         const isLeech = Boolean(rec && Number(rec.lapses || 0) >= 4 && !isMastered);
         const retPct = (!isMastered && rec && rec.S) ? fsrsEngine.currentRetrievability(rec, now) : null;
@@ -76718,10 +76716,9 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       </div>`;
     }
 
-    stream.classList.toggle('has-active', activeRowVisible);
     inner.innerHTML = html;
     updateTopbarStats();
-    updateBottomDock(activeRowVisible);
+    updateBottomDock();
 
     // Wire empty-state / completion buttons if present
     const seedBtn = document.getElementById('tra-seed-15');
@@ -76809,8 +76806,6 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   }
 
   function focusRow(rowId, scrollSmooth = true) {
-    const targetRec = arenaState.fsrsMap && arenaState.fsrsMap[rowId];
-    if (targetRec && targetRec.mastered) return;
     _clearPendingAdvance();
     _markRecallInteraction();
     if (!rowId || arenaState.activeRowId === rowId) return;
@@ -78038,7 +78033,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         if (!e.target.closest('button, a, input, textarea, select')) {
           const rowEl = e.target.closest('.tra-row[data-rowid]');
           const selTxt = (window.getSelection && window.getSelection().toString()) || '';
-          if (rowEl && !selTxt && !rowEl.classList.contains('is-mastered')) {
+          if (rowEl && !selTxt) {
             const rid = rowEl.getAttribute('data-rowid');
             if (rid && rid !== arenaState.activeRowId) {
               closeRowMenu();
@@ -78826,14 +78821,8 @@ body.theme-night .tra-focus-btn.active {
   opacity: 1;
 }
 #tra-stream.tra-spotlight-on.has-active .tra-block:not(.is-active-block) {
-  opacity: 1;
-}
-#tra-stream.tra-spotlight-on.has-active .tra-block:not(.is-active-block) .tra-block-hdr {
-  opacity: 0.46;
+  opacity: 0.44;
   transition: opacity 0.22s ease;
-}
-#tra-stream:not(.tra-spotlight-on) .tra-block .tra-block-hdr {
-  opacity: 1;
 }
 #tra-stream.tra-spotlight-on.has-active .tra-block.is-active-block {
   opacity: 1;
@@ -78879,6 +78868,108 @@ body.theme-night #tra-stream.has-active .tra-row.is-active {
 }
 #tra-stream .tra-row.is-active .tra-row-tools {
   opacity: 0.92;
+}
+
+/* ============================================================================
+   v5.5.6 REVIEW HUB — SPACIOUS FULL-CANVAS LAYOUT & ZERO HORIZONTAL CLIPPING
+   Fixes CSS Grid 1fr min-width:auto blowout & cramped 560px iPad box
+   ============================================================================ */
+#smj-review-choice-backdrop {
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)) !important;
+}
+#smj-review-choice-backdrop .smj-rev-sheet {
+  width: min(94vw, 880px) !important;
+  max-width: 880px !important;
+  padding: 20px 22px 16px !important;
+  overflow: hidden !important;
+}
+#smj-review-choice-backdrop .smj-rev-head {
+  margin-bottom: 14px !important;
+  align-items: center !important;
+}
+#smj-review-choice-backdrop .smj-rev-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 14px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  align-items: stretch !important;
+}
+#smj-review-choice-backdrop .smj-rev-card {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  padding: 16px 16px 14px !important;
+  gap: 10px !important;
+}
+#smj-review-choice-backdrop .smj-rev-card-body {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+#smj-review-choice-backdrop .smj-rev-card-sub {
+  min-width: 0 !important;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#smj-review-choice-backdrop .smj-rev-pack-chips {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  margin-top: 8px !important;
+}
+#smj-review-choice-backdrop .smj-rev-pack-chip {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#smj-review-choice-backdrop .smj-rev-foot {
+  margin-top: 12px !important;
+  padding-top: 10px !important;
+}
+
+/* Mobile Portrait (< 680px): Full-width compact fit with zero wasted margins & zero unnecessary scroll */
+@media (max-width: 679px) {
+  #smj-review-choice-backdrop {
+    padding: max(8px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)) !important;
+  }
+  #smj-review-choice-backdrop .smj-rev-sheet {
+    width: calc(100vw - 16px) !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - max(16px, env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 16px)) !important;
+    padding: 14px 13px 12px !important;
+    border-radius: 22px !important;
+  }
+  #smj-review-choice-backdrop .smj-rev-head {
+    margin-bottom: 10px !important;
+  }
+  #smj-review-choice-backdrop .smj-rev-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  #smj-review-choice-backdrop .smj-rev-card {
+    padding: 12px 13px 11px !important;
+    gap: 8px !important;
+    border-radius: 16px !important;
+  }
+  #smj-review-choice-backdrop .smj-rev-icon {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+  }
+  #smj-review-choice-backdrop .smj-rev-pack-chips {
+    gap: 5px !important;
+    margin-top: 6px !important;
+  }
+  #smj-review-choice-backdrop .smj-rev-foot {
+    margin-top: 10px !important;
+    padding-top: 8px !important;
+  }
 }
 </style>
 </body>
