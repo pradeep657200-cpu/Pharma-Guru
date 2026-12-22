@@ -26254,7 +26254,10 @@ let __globalSrsNextTarget = null;
 function updateSrsUiBadges() {
   const stats = getSrsStats();
   const curDue = appState.srsPaused ? 0 : stats.dueIds.length;
-  const globalDue = curDue + Number(__globalSrsSnapshot.otherDue || 0);
+  const __liveMcq = (typeof window.__titanGetGlobalMcqPending === 'function')
+    ? window.__titanGetGlobalMcqPending()
+    : null;
+  const globalDue = __liveMcq ? Number(__liveMcq.totalDue || 0) : (curDue + Number(__globalSrsSnapshot.otherDue || 0));
   const recallDue = (window.TitanRecallArena && typeof window.TitanRecallArena.countGlobalDue === 'function')
     ? Number(window.TitanRecallArena.countGlobalDue().totalDue || 0)
     : 0;
@@ -26418,6 +26421,7 @@ async function scanGlobalSrsAcrossAllVaults() {
           vaultName: pr.name,
           packId: entry.id,
           sKey,
+          candKeys,
           title,
           dueCnt,
           verifyCnt,
@@ -26456,7 +26460,7 @@ function updateNextDueChainBtn() {
   const total = srsReviewPool.length;
   const done = Object.keys(srsReviewHistory).length;
   if (done < total) { btn.style.display = 'none'; __globalSrsNextTarget = null; return; }
-  const nextSubj = (__globalSrsSnapshot.items || []).find(it => it.dueCnt > 0 && !it.isCurrent);
+  const nextSubj = (__globalSrsSnapshot.items || []).find(it => it.dueCnt > 0 && !(typeof isGlobalSrsItemCurrent === 'function' ? isGlobalSrsItemCurrent(it) : it.isCurrent));
   if (nextSubj) {
     __globalSrsNextTarget = nextSubj;
     const shortTitle = nextSubj.title.length > 22 ? nextSubj.title.slice(0, 22) + '…' : nextSubj.title;
@@ -27227,19 +27231,67 @@ function startPrevBatchWrongRetry() {
   showToast(`🔁 Retry Pass ${retestRetryPass} · ${retestSubPool.length} wrong`);
 }
 
+function isGlobalSrsItemCurrent(it) {
+  if (!it) return false;
+  const liveVault = (typeof currentVaultId !== 'undefined' && currentVaultId) ? String(currentVaultId) : 'default';
+  if (String(it.vaultId || 'default') !== liveVault) return false;
+  const liveKey = (typeof STORAGE_KEY !== 'undefined' && STORAGE_KEY) ? String(STORAGE_KEY) : '';
+  if (liveKey && Array.isArray(it.candKeys) && it.candKeys.includes(liveKey)) return true;
+  if (liveKey && it.sKey && String(it.sKey) === liveKey) return true;
+  const activeMeta = (typeof window !== 'undefined' && window.__titanActivePackMeta) || null;
+  if (activeMeta && activeMeta.id && it.packId && String(activeMeta.id) === String(it.packId)) return true;
+  return false;
+}
+
 window.__titanGetGlobalMcqPending = function() {
   const items = (__globalSrsSnapshot && Array.isArray(__globalSrsSnapshot.items)) ? __globalSrsSnapshot.items : [];
-  const otherMcqPacks = items.filter(it => it && Number(it.dueCnt || 0) > 0 && !it.isCurrent);
-  const allDueMcqPacks = items.filter(it => it && Number(it.dueCnt || 0) > 0);
+  const liveVault = (typeof currentVaultId !== 'undefined' && currentVaultId) ? String(currentVaultId) : 'default';
   const curDue = (typeof getDueQuestionIds === 'function' && appState && !appState.srsPaused) ? getDueQuestionIds().length : 0;
+  const otherMcqPacks = [];
+  let matchedCurItem = null;
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    if (!it) continue;
+    if (isGlobalSrsItemCurrent(it)) {
+      if (!matchedCurItem) matchedCurItem = it;
+      continue;
+    }
+    if (Number(it.dueCnt || 0) > 0) {
+      otherMcqPacks.push(Object.assign({}, it, { isCurrent: false }));
+    }
+  }
   const otherTotal = otherMcqPacks.reduce((s, it) => s + Number(it.dueCnt || 0), 0);
+  const allDueMcqPacks = otherMcqPacks.slice();
+  if (curDue > 0) {
+    const activeMeta = (typeof window !== 'undefined' && window.__titanActivePackMeta) || null;
+    const liveTitle = (activeMeta && activeMeta.title)
+      || (matchedCurItem && matchedCurItem.title)
+      || (typeof currentPayload !== 'undefined' && currentPayload && currentPayload.chapterTitle)
+      || 'Current Pack';
+    const livePackId = (activeMeta && activeMeta.id) || (matchedCurItem && matchedCurItem.packId) || '';
+    const liveVaultName = (matchedCurItem && matchedCurItem.vaultName) || '';
+    allDueMcqPacks.unshift({
+      itemKey: liveVault + '::' + (livePackId || 'active'),
+      vaultId: liveVault,
+      vaultName: liveVaultName,
+      packId: livePackId,
+      sKey: (typeof STORAGE_KEY !== 'undefined' && STORAGE_KEY) ? String(STORAGE_KEY) : (matchedCurItem ? matchedCurItem.sKey : ''),
+      title: liveTitle,
+      dueCnt: curDue,
+      isCurrent: true
+    });
+  }
+  allDueMcqPacks.sort((a, b) => {
+    if (Boolean(a.isCurrent) !== Boolean(b.isCurrent)) return a.isCurrent ? -1 : 1;
+    return Number(b.dueCnt || 0) - Number(a.dueCnt || 0);
+  });
   return {
     currentDue: curDue,
     otherTotal,
     totalDue: curDue + otherTotal,
     otherPacks: otherMcqPacks,
     allDuePacks: allDueMcqPacks,
-    currentVaultId: (typeof currentVaultId !== 'undefined') ? currentVaultId : 'default'
+    currentVaultId: liveVault
   };
 };
 
@@ -32615,6 +32667,12 @@ async function switchActivePackById(id) {
   const kwEl = document.getElementById('keyword-search');
   if (kwEl) kwEl.value = '';
   renderAll(true);
+  try {
+    if (typeof updateSrsUiBadges === 'function') updateSrsUiBadges();
+    if (window.TitanRecallArena && typeof window.TitanRecallArena.updateBadges === 'function') window.TitanRecallArena.updateBadges();
+    if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') window.ShastryaTodayHub.refresh();
+    if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults().catch(() => {});
+  } catch (_) {}
   window.scrollTo({ top: 0, behavior: 'smooth' });
   showToast(`🚀 Switched to "${found.title}" (${QUIZ_DATA.length} Qs)`);
 }
@@ -34760,6 +34818,22 @@ function switchVaultProfile(newVaultId, preferredPackId) {
     renderAll(true);
     refreshVaultProfileSelect();
     renderVaultManagerModal();
+    try {
+      if (typeof updateSrsUiBadges === 'function') updateSrsUiBadges();
+      if (window.TitanRecallArena && typeof window.TitanRecallArena.updateBadges === 'function') window.TitanRecallArena.updateBadges();
+      if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') window.ShastryaTodayHub.refresh();
+      if (typeof scanGlobalSrsAcrossAllVaults === 'function') {
+        scanGlobalSrsAcrossAllVaults().then(() => {
+          if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') window.ShastryaTodayHub.refresh();
+        }).catch(() => {});
+      }
+      if (window.TitanRecallArena && typeof window.TitanRecallArena.hydrateCrossVaultPacksAndPurge === 'function') {
+        Promise.resolve(window.TitanRecallArena.hydrateCrossVaultPacksAndPurge()).then(() => {
+          if (window.TitanRecallArena && typeof window.TitanRecallArena.updateBadges === 'function') window.TitanRecallArena.updateBadges();
+          if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') window.ShastryaTodayHub.refresh();
+        }).catch(() => {});
+      }
+    } catch (_) {}
     const pObj = getVaultProfilesList().find(x => x.id === currentVaultId);
     showToast('🏛️ Switched to "' + (pObj ? pObj.name : currentVaultId) + '" (' + (lib ? lib.length : 0) + ' Packs)');
   });
@@ -74491,17 +74565,23 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   function computeDueCounts() {
     let mcqLocalDue = 0;
     let mcqOtherDue = 0;
+    let mcqGlobalDue = 0;
     try {
-      if (typeof appState !== 'undefined' && appState && !appState.srsPaused && typeof getDueQuestionIds === 'function') {
-        mcqLocalDue = getDueQuestionIds().length;
+      if (typeof window.__titanGetGlobalMcqPending === 'function') {
+        const snap = window.__titanGetGlobalMcqPending() || {};
+        mcqLocalDue = Number(snap.currentDue || 0);
+        mcqOtherDue = Number(snap.otherTotal || 0);
+        mcqGlobalDue = Number(snap.totalDue || (mcqLocalDue + mcqOtherDue));
+      } else {
+        if (typeof appState !== 'undefined' && appState && !appState.srsPaused && typeof getDueQuestionIds === 'function') {
+          mcqLocalDue = getDueQuestionIds().length;
+        }
+        if (typeof __globalSrsSnapshot !== 'undefined' && __globalSrsSnapshot && typeof __globalSrsSnapshot.otherDue === 'number') {
+          mcqOtherDue = __globalSrsSnapshot.otherDue;
+        }
+        mcqGlobalDue = mcqLocalDue + mcqOtherDue;
       }
     } catch (_) {}
-    try {
-      if (typeof __globalSrsSnapshot !== 'undefined' && __globalSrsSnapshot && typeof __globalSrsSnapshot.otherDue === 'number') {
-        mcqOtherDue = __globalSrsSnapshot.otherDue;
-      }
-    } catch (_) {}
-    const mcqGlobalDue = mcqLocalDue + mcqOtherDue;
 
     let recallLocalDue = 0;
     let recallOtherDue = 0;
@@ -74812,6 +74892,8 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     bd.setAttribute('aria-hidden', 'false');
     document.documentElement.classList.add('smj-review-choice-open');
     document.body.classList.add('smj-review-choice-open');
+    const revGrid = bd.querySelector('.smj-rev-grid');
+    if (revGrid) revGrid.scrollTop = 0;
     const firstActive = bd.querySelector('.smj-rev-card:not(.is-cleared)') || document.getElementById('smj-rev-close-btn');
     if (firstActive && typeof firstActive.focus === 'function') {
       try { firstActive.focus({ preventScroll: true }); } catch (_) {}
@@ -75846,7 +75928,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     } catch (_) {}
 
     const pushEntry = (entry, vId, vName) => {
-      if (!entry) return;
+      if (!entry || entry.hidden) return;
       const sk = resolveEntryStorageKey(entry);
       const leg = entry.legacyStorageKey ? String(entry.legacyStorageKey) : '';
       if (!sk && !leg) return;
@@ -75871,9 +75953,10 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       }
     } catch (_) {}
 
+    const curLibLoaded = (typeof getChapterLibrary === 'function') && ((getChapterLibrary() || []).length > 0);
     for (let i = 0; i < _liveCrossVaultPacks.length; i++) {
       const cp = _liveCrossVaultPacks[i];
-      if (!cp || cp.vaultId === curVaultId) continue;
+      if (!cp || (curLibLoaded && cp.vaultId === curVaultId)) continue;
       pushEntry({
         id: cp.packId,
         title: cp.packName,
@@ -78880,6 +78963,8 @@ body.theme-night #tra-stream.has-active .tra-row.is-active {
 #smj-review-choice-backdrop .smj-rev-sheet {
   width: min(94vw, 880px) !important;
   max-width: 880px !important;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - max(24px, env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 24px)) !important;
   padding: 20px 22px 16px !important;
   overflow: hidden !important;
 }
@@ -78890,18 +78975,24 @@ body.theme-night #tra-stream.has-active .tra-row.is-active {
 #smj-review-choice-backdrop .smj-rev-grid {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-auto-rows: max-content !important;
   gap: 14px !important;
   width: 100% !important;
   min-width: 0 !important;
+  min-height: 0 !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
   align-items: stretch !important;
+  align-content: start !important;
 }
 #smj-review-choice-backdrop .smj-rev-card {
   min-width: 0 !important;
   max-width: 100% !important;
   width: 100% !important;
-  overflow: hidden !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
   padding: 16px 16px 14px !important;
   gap: 10px !important;
 }
@@ -78941,6 +79032,7 @@ body.theme-night #tra-stream.has-active .tra-row.is-active {
   #smj-review-choice-backdrop .smj-rev-sheet {
     width: calc(100vw - 16px) !important;
     max-width: 100% !important;
+    max-height: calc(100vh - 16px);
     max-height: calc(100dvh - max(16px, env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 16px)) !important;
     padding: 14px 13px 12px !important;
     border-radius: 22px !important;
@@ -78949,7 +79041,9 @@ body.theme-night #tra-stream.has-active .tra-row.is-active {
     margin-bottom: 10px !important;
   }
   #smj-review-choice-backdrop .smj-rev-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
     gap: 10px !important;
   }
   #smj-review-choice-backdrop .smj-rev-card {
