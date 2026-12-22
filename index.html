@@ -22954,7 +22954,7 @@ body {
       </div>
 
       <div class="tra-grad-bar" id="tra-grad-bar">
-        <span><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><strong>Graduate Wrong/Starred to Active Recall after:</strong></span>
+        <span><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><strong>Move to Active Recall after:</strong></span>
         <div class="tra-grad-pills">
           <button type="button" class="tra-grad-pill active" data-gradpass="1">1 Pass ★</button>
           <button type="button" class="tra-grad-pill" data-gradpass="2">2 Passes</button>
@@ -22969,7 +22969,7 @@ body {
 
       <div class="srs-rule-note">
         <svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        <span><strong>Rule:</strong> केवल <strong>Wrong</strong>, <strong>50-50 Lifeline</strong>, और <strong>Starred</strong> सवाल ही MCQ SRS में जुड़ते हैं; पहली बार सही हुए सवाल सीधे <strong>Active Recall</strong> में जाते हैं। Auto-Sync के साथ iPad ↔ Android पर अपने-आप sync होता है।</span>
+        <span><strong>Auto-route:</strong> Wrong / 50-50 / Starred → MCQ Review · First-try Correct → Active Recall</span>
       </div>
     </div>
 
@@ -66282,7 +66282,6 @@ body.theme-light .smj-review-sub { color: #475569; }
           <h3 class="smj-rev-title" id="smj-rev-hub-title">Today's Review Hub</h3>
           <span class="smj-rev-total-pill" id="smj-rev-total-pill">0 Total Due</span>
         </div>
-        <p class="smj-rev-subtitle">Choose your review mode — cleared modes lock automatically</p>
       </div>
       <button type="button" class="smj-rev-close" id="smj-rev-close-btn" aria-label="Close Review Hub">✕</button>
     </div>
@@ -66300,12 +66299,12 @@ body.theme-light .smj-review-sub { color: #475569; }
           <span class="smj-rev-pill" id="smj-rev-mcq-badge">0 Due</span>
         </div>
         <div class="smj-rev-card-body">
-          <div class="smj-rev-card-title">MCQ Verification &amp; SRS</div>
-          <div class="smj-rev-card-sub" id="smj-rev-mcq-sub">1-Day Verify &amp; spaced MCQ revisions ready</div>
+          <div class="smj-rev-card-title">MCQ Review</div>
+          <div class="smj-rev-card-sub" id="smj-rev-mcq-sub">Spaced MCQ queue</div>
           <div class="smj-rev-pack-chips" id="smj-rev-mcq-chips" style="display:none;"></div>
         </div>
         <div class="smj-rev-card-cta" id="smj-rev-mcq-cta">
-          <span>Start MCQ Review</span>
+          <span>Start MCQ</span>
           <span aria-hidden="true">→</span>
         </div>
       </div>
@@ -66321,12 +66320,12 @@ body.theme-light .smj-review-sub { color: #475569; }
           <span class="smj-rev-pill" id="smj-rev-recall-badge">0 Due</span>
         </div>
         <div class="smj-rev-card-body">
-          <div class="smj-rev-card-title">Active Recall (FSRS-5)</div>
-          <div class="smj-rev-card-sub" id="smj-rev-recall-sub">Living Vertical Atlas rows ready for recall</div>
+          <div class="smj-rev-card-title">Active Recall</div>
+          <div class="smj-rev-card-sub" id="smj-rev-recall-sub">Recall queue</div>
           <div class="smj-rev-pack-chips" id="smj-rev-recall-chips" style="display:none;"></div>
         </div>
         <div class="smj-rev-card-cta" id="smj-rev-recall-cta">
-          <span>Open Active Recall</span>
+          <span>Start Recall</span>
           <span aria-hidden="true">→</span>
         </div>
       </div>
@@ -66334,7 +66333,7 @@ body.theme-light .smj-review-sub { color: #475569; }
 
     <div class="smj-rev-foot">
       <button type="button" class="smj-rev-global-btn" id="smj-rev-open-global-srs">
-        <span>Open Full Global SRS Radar &amp; Anki Export</span>
+        <span>Global SRS &amp; Anki Export</span>
         <span aria-hidden="true">→</span>
       </button>
     </div>
@@ -74704,22 +74703,22 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         mcqChips.style.display = 'none';
       }
     }
-    if (mcqBadge) mcqBadge.textContent = mcqCleared ? '✓ Cleared Today' : `${c.mcqGlobalDue} Due`;
+    if (mcqBadge) mcqBadge.textContent = mcqCleared ? '✓ Done' : `${c.mcqGlobalDue} Due`;
     if (mcqSub) {
       if (mcqCleared) {
-        mcqSub.textContent = 'All 1-Day Verify & SRS MCQs completed for today';
+        mcqSub.textContent = 'All caught up';
       } else if (c.mcqLocalDue > 0 && c.mcqOtherDue > 0) {
-        mcqSub.textContent = `${c.mcqLocalDue} in current pack · ${c.mcqOtherDue} in other subjects`;
+        mcqSub.textContent = `${c.mcqLocalDue} here · ${c.mcqOtherDue} in other packs`;
       } else if (c.mcqLocalDue > 0) {
-        mcqSub.textContent = `1-Day Verify & ${c.mcqLocalDue} due MCQs ready in this subject`;
+        mcqSub.textContent = `${c.mcqLocalDue} due in current pack`;
       } else {
-        mcqSub.textContent = `${c.mcqOtherDue} due across your saved subjects`;
+        mcqSub.textContent = `${c.mcqOtherDue} due in other packs`;
       }
     }
     if (mcqCta) {
       mcqCta.innerHTML = mcqCleared
-        ? '<span>✓ Cleared Today</span>'
-        : '<span>Start MCQ Review</span><span aria-hidden="true">→</span>';
+        ? '<span>✓ Done</span>'
+        : '<span>Start MCQ</span><span aria-hidden="true">→</span>';
     }
 
     // Card 2: Active Recall Arena (FSRS-5)
@@ -74734,23 +74733,23 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       recCard.setAttribute('aria-disabled', recCleared ? 'true' : 'false');
       recCard.setAttribute('tabindex', recCleared ? '-1' : '0');
     }
-    if (recBadge) recBadge.textContent = recCleared ? '✓ All Recalled' : `${c.recallGlobalDue} Due`;
+    if (recBadge) recBadge.textContent = recCleared ? '✓ Done' : `${c.recallGlobalDue} Due`;
     if (recSub) {
       if (recCleared) {
-        recSub.textContent = 'Every unlocked Active Recall row is locked in';
+        recSub.textContent = 'All caught up';
       } else if (c.recallLocalDue > 0 && c.recallOtherDue > 0) {
         const otherNames = route.otherPacks.slice(0, 2).map(fmtName).join(', ');
-        recSub.textContent = `${c.recallLocalDue} due here · ${c.recallOtherDue} due in ${otherNames || 'saved packs'}`;
+        recSub.textContent = `${c.recallLocalDue} here · ${c.recallOtherDue} in ${otherNames || 'other packs'}`;
       } else if (c.recallLocalDue > 0) {
-        recSub.textContent = `${c.recallLocalDue} Living Vertical Atlas rows ready for FSRS-5 recall`;
+        recSub.textContent = `${c.recallLocalDue} due in current pack`;
       } else if (route.otherPacks.length === 1) {
         const p = route.otherPacks[0];
-        recSub.textContent = `${p.count || c.recallOtherDue} due rows in ${fmtName(p)} — tap to jump`;
+        recSub.textContent = `${p.count || c.recallOtherDue} due in ${fmtName(p)}`;
       } else if (route.otherPacks.length > 1) {
         const preview = route.otherPacks.slice(0, 2).map(fmtName).join(', ') + (route.otherPacks.length > 2 ? ` +${route.otherPacks.length - 2}` : '');
-        recSub.textContent = `${c.recallOtherDue} due rows across ${preview}`;
+        recSub.textContent = `${c.recallOtherDue} due across ${preview}`;
       } else {
-        recSub.textContent = `${c.recallGlobalDue} Active Recall rows ready`;
+        recSub.textContent = `${c.recallGlobalDue} due`;
       }
     }
     if (recChips) {
@@ -74790,8 +74789,8 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     }
     if (recCta) {
       recCta.innerHTML = recCleared
-        ? '<span>✓ All Recalled</span>'
-        : '<span>Open Active Recall</span><span aria-hidden="true">→</span>';
+        ? '<span>✓ Done</span>'
+        : '<span>Start Recall</span><span aria-hidden="true">→</span>';
     }
   }
 
@@ -75088,7 +75087,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       <div class="tra-top-left">
         <button type="button" class="tra-back-btn" id="tra-btn-close"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back</span></button>
         <div class="tra-title-wrap">
-          <div class="tra-pack-title" id="tra-pack-title">Active Recall Atlas</div>
+          <div class="tra-pack-title" id="tra-pack-title">Active Recall</div>
           <div class="tra-session-meta">
             <span id="tra-session-counter">0 Due · ~0m</span>
             <span class="tra-relearn-pill" id="tra-relearn-pill" style="display:none;"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>Relearning</span></span>
@@ -75103,6 +75102,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           <button type="button" class="tra-seg-btn" data-trafilter="mastered" title="Mastered" aria-label="Mastered"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></button>
         </div>
         <button type="button" class="tra-order-btn" id="tra-btn-order" title="Toggle Topic Order vs Exam Shuffle"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Topic Order</span></button>
+        <button type="button" class="tra-focus-btn active" id="tra-btn-focus" title="Cinema Spotlight (F)" aria-pressed="true" aria-label="Toggle Cinema Spotlight"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Focus</span></button>
       </div>
     </div>
     <div class="tra-progress-track"><div class="tra-progress-fill" id="tra-progress-fill"></div></div>
@@ -75167,11 +75167,11 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
 <div id="tra-edit-backdrop" class="no-print" aria-hidden="true">
   <div class="tra-edit-card">
     <div class="tra-edit-title">
-      <span><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit Recall Row &amp; Personal Trick</span></span>
+      <span><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit Card</span></span>
       <button type="button" class="tra-back-btn" id="tra-edit-close" style="padding:3px 9px;">✕</button>
     </div>
     <div class="tra-edit-field">
-      <label for="tra-edit-prompt">Prompt (Question / Cue)</label>
+      <label for="tra-edit-prompt">Prompt</label>
       <textarea id="tra-edit-prompt"></textarea>
     </div>
     <div class="tra-edit-field">
@@ -75179,12 +75179,12 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       <textarea id="tra-edit-answer"></textarea>
     </div>
     <div class="tra-edit-field">
-      <label for="tra-edit-note">Desi Trick / Major-System Peg / Personal Note</label>
-      <textarea id="tra-edit-note" placeholder="e.g. OPC SG = 3.15 (Pi ≈ 3.14 + 0.01)..."></textarea>
+      <label for="tra-edit-note">Memory Note</label>
+      <textarea id="tra-edit-note" placeholder="Personal trick or peg..."></textarea>
     </div>
     <div class="tra-edit-actions">
       <button type="button" class="tra-action-pill" id="tra-edit-reset">Reset Default</button>
-      <button type="button" class="tra-action-pill primary" id="tra-edit-save">Save Row</button>
+      <button type="button" class="tra-action-pill primary" id="tra-edit-save">Save</button>
     </div>
   </div>
 </div>
@@ -75418,7 +75418,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   function getActivePackTitle() {
     if (typeof currentPayload === 'object' && currentPayload && currentPayload.chapterTitle) return currentPayload.chapterTitle;
     if (window.__titanActivePackMeta && window.__titanActivePackMeta.title) return window.__titanActivePackMeta.title;
-    return 'Active Recall Atlas';
+    return 'Active Recall';
   }
 
   function getGradPasses() {
@@ -76280,9 +76280,11 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   /* -------------------------------------------------------------------
      4. ARENA STATE & RENDERING
      ------------------------------------------------------------------- */
+  const SPOTLIGHT_KEY = 'titan_recall_spotlight_v1';
   let arenaState = {
     open: false,
     packKey: '',
+    spotlight: (() => { try { return localStorage.getItem(SPOTLIGHT_KEY) !== '0'; } catch (_) { return true; } })(),
     blocks: [],
     rowIndex: new Map(), // rowId -> { block, row }
     fsrsMap: {},
@@ -76408,14 +76410,15 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     if (fill) fill.style.width = pct + '%';
   }
 
-  function updateBottomDock() {
+  function updateBottomDock(activeRowVisible = true) {
     const dock = document.getElementById('tra-dock');
     const pre = document.getElementById('tra-dock-pre');
     const post = document.getElementById('tra-dock-post');
     const undoBtn = document.getElementById('tra-btn-undo');
     if (!dock) return;
 
-    if (!arenaState.activeRowId) {
+    const activeRec = arenaState.activeRowId && arenaState.fsrsMap ? arenaState.fsrsMap[arenaState.activeRowId] : null;
+    if (!arenaState.activeRowId || activeRowVisible === false || Boolean(activeRec && activeRec.mastered)) {
       dock.style.display = 'none';
       return;
     }
@@ -76461,10 +76464,11 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     const today = localDateStrOffset(0);
     const now = Date.now();
     const filter = arenaState.filter;
-    stream.classList.toggle('has-active', Boolean(arenaState.activeRowId));
+    stream.classList.toggle('tra-spotlight-on', Boolean(arenaState.spotlight));
 
     let html = '';
     let visibleRowsTotal = 0;
+    let activeRowVisible = false;
 
     // If Due filter & 0 due rows, render Day-1 Seed OR Anti-Burnout Completion Screen
     const dueInfo = getOrderedDueRowIds();
@@ -76478,11 +76482,11 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       if (scheduledCount === 0) {
         html += `
           <div class="tra-empty-banner">
-            <div class="tra-empty-title"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Living Vertical Atlas Ready</span></div>
-            <div class="tra-empty-sub">This pack has <strong>${totalRows}</strong> high-yield recall rows ready across <strong>${arenaState.blocks.length}</strong> concept blocks. Seed your first batch now or solve MCQs to auto-graduate facts here.</div>
+            <div class="tra-empty-title"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Active Recall</span></div>
+            <div class="tra-empty-sub"><strong>${totalRows}</strong> cards · <strong>${arenaState.blocks.length}</strong> topics</div>
             <div class="tra-empty-actions">
-              <button type="button" class="tra-action-pill primary" id="tra-seed-15"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Seed 15 Recall Rows</span></button>
-              <button type="button" class="tra-action-pill" id="tra-view-all-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Browse Full Atlas (${totalRows})</span></button>
+              <button type="button" class="tra-action-pill primary" id="tra-seed-15"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Start 15 Cards</span></button>
+              <button type="button" class="tra-action-pill" id="tra-view-all-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>View All (${totalRows})</span></button>
             </div>
           </div>
         `;
@@ -76507,7 +76511,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           const diffDays = Math.max(1, Math.round((eMs - tMs) / 86400000));
           const whenLabel = diffDays === 1 ? 'Tomorrow' : `in ${diffDays} days`;
           const eCnt = dateCounts[earliestDate] || 1;
-          forecastHtml = `<div class="tra-forecast-pill"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Next scheduled: ${eCnt} row${eCnt === 1 ? '' : 's'} due ${whenLabel}</span></div>`;
+          forecastHtml = `<div class="tra-forecast-pill"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Next: ${eCnt} due ${whenLabel}</span></div>`;
         }
 
         const globalSnap = countGlobalRecallDue();
@@ -76540,7 +76544,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           if (chips.length > 0) {
             crossVaultHtml = `
               <div class="tra-cross-vault-wrap has-items">
-                <div class="src-cv-label"><span class="src-cv-dot" aria-hidden="true"></span><span>Still Pending Across Vaults (${totalRemainingElsewhere} Due)</span></div>
+                <div class="src-cv-label"><span class="src-cv-dot" aria-hidden="true"></span><span>Other Packs (${totalRemainingElsewhere} Due)</span></div>
                 <div class="src-cv-chips">${chips.join('')}</div>
               </div>`;
           }
@@ -76558,25 +76562,25 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           primaryCtaHtml = `<button type="button" class="tra-action-pill primary" id="tra-back-journey-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Journey Map</span></button>`;
         }
         const extraSeedHtml = unseededCount > 0
-          ? `<button type="button" class="tra-action-pill ghost" id="tra-seed-15">+ Practice ${Math.min(15, unseededCount)} Extra New Rows (Optional)</button>`
+          ? `<button type="button" class="tra-action-pill ghost" id="tra-seed-15">+ ${Math.min(15, unseededCount)} New Cards</button>`
           : '';
         const compSubtitle = totalRemainingElsewhere > 0
-          ? `This pack's Active Recall is locked into FSRS-5 memory. Jump to a pending subject below or head back to your Journey Map.`
-          : `Zero pending reviews across all vaults. Every fact is locked into long-term FSRS-5 memory — rest easy until your next scheduled review.`;
+          ? `Continue with another pack below.`
+          : `Zero pending reviews across all vaults.`;
 
         arenaState._compRecallPacks = otherRecallPacks;
         arenaState._compMcqPacks = pendingMcqPacks;
 
         html += `
           <div class="tra-empty-banner">
-            <div class="tra-empty-title"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg><span>${totalRemainingElsewhere === 0 ? 'All Daily Reviews Complete' : "Today's Active Recall Complete"}</span></div>
+            <div class="tra-empty-title"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg><span>${totalRemainingElsewhere === 0 ? 'All Caught Up' : 'Pack Complete'}</span></div>
             ${forecastHtml}
             <div class="tra-empty-sub">${compSubtitle}</div>
             ${crossVaultHtml}
             <div class="tra-empty-actions">
               ${primaryCtaHtml}
               ${secondaryNavHtml}
-              <button type="button" class="tra-action-pill ghost" id="tra-view-all-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Browse Full Atlas (${totalRows})</span></button>
+              <button type="button" class="tra-action-pill ghost" id="tra-view-all-btn"><svg class="ui-svg-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>View All (${totalRows})</span></button>
               ${extraSeedHtml}
             </div>
           </div>
@@ -76620,7 +76624,8 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       const sniperCls = 'tra-sniper-btn' + (isSniping ? ' is-loading' : '') + (isEmptyFlash ? ' is-done-empty' : '');
       const sniperBtn = `<button type="button" class="${sniperCls}" data-trasniper="${safeBlkId}" title="Scan for missing 2025–2026 exam-critical facts" aria-label="Scan for missing 2025–2026 exam-critical facts"${isSniping ? ' disabled' : ''}>${sniperIcon}</button>`;
 
-      html += `<section class="tra-block" data-blockid="${safeBlkId}">`;
+      const blockHasActive = Boolean(arenaState.activeRowId && matchingRows.some(r => r.rowId === arenaState.activeRowId));
+      html += `<section class="tra-block${blockHasActive ? ' is-active-block' : ''}" data-blockid="${safeBlkId}">`;
       html += `<div class="tra-block-hdr">
         <div class="tra-block-title">${safeRenderMath(blk.title)}</div>
         <div class="tra-block-right">
@@ -76639,6 +76644,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         const rec = arenaState.fsrsMap[r.rowId] || null;
         const isMastered = Boolean(rec && rec.mastered);
         const isActive = (r.rowId === arenaState.activeRowId);
+        if (isActive) activeRowVisible = true;
         const isRevealed = isActive && arenaState.isRevealed;
         const isLeech = Boolean(rec && Number(rec.lapses || 0) >= 4 && !isMastered);
         const retPct = (!isMastered && rec && rec.S) ? fsrsEngine.currentRetrievability(rec, now) : null;
@@ -76676,7 +76682,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
 
         const metaTags = [];
         if (isLeech) {
-          metaTags.push(`<span class="tra-leech-pill"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Leech (${rec.lapses} lapses)</span></span>`);
+          metaTags.push(`<span class="tra-leech-pill"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Leech · ${rec.lapses}</span></span>`);
           metaTags.push(`<button type="button" class="tra-fix-genie-btn" data-trafix="${safeRowId}">🪔 Fix with Genie</button>`);
         }
         if (retPct !== null && !isMastered) {
@@ -76707,14 +76713,15 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
 
     if (visibleRowsTotal === 0 && filter !== 'due') {
       html = `<div class="tra-empty-banner">
-        <div class="tra-empty-title">${filter === 'weak' ? '💪 Zero Weak / Leech Rows!' : filter === 'mastered' ? '🏆 No Mastered Rows Yet' : 'No Recall Rows Found'}</div>
-        <div class="tra-empty-sub">${filter === 'weak' ? 'Every reviewed fact is holding strong. Keep going!' : 'Tap the medal icon on any row you know cold to permanently uncover it as a memory landmark.'}</div>
+        <div class="tra-empty-title">${filter === 'weak' ? 'No Weak Cards' : filter === 'mastered' ? 'No Mastered Cards' : 'No Cards Found'}</div>
+        <div class="tra-empty-sub">${filter === 'weak' ? 'Everything reviewed is holding strong.' : 'Mark any card mastered to keep it open.'}</div>
       </div>`;
     }
 
+    stream.classList.toggle('has-active', activeRowVisible);
     inner.innerHTML = html;
     updateTopbarStats();
-    updateBottomDock();
+    updateBottomDock(activeRowVisible);
 
     // Wire empty-state / completion buttons if present
     const seedBtn = document.getElementById('tra-seed-15');
@@ -76783,6 +76790,35 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       clearTimeout(arenaState._advanceTimer);
       arenaState._advanceTimer = null;
     }
+  }
+
+  function syncSpotlightUI() {
+    const stream = document.getElementById('tra-stream');
+    if (stream) stream.classList.toggle('tra-spotlight-on', Boolean(arenaState.spotlight));
+    const btn = document.getElementById('tra-btn-focus');
+    if (btn) {
+      btn.classList.toggle('active', Boolean(arenaState.spotlight));
+      btn.setAttribute('aria-pressed', arenaState.spotlight ? 'true' : 'false');
+    }
+  }
+
+  function toggleSpotlightMode() {
+    arenaState.spotlight = !arenaState.spotlight;
+    try { localStorage.setItem(SPOTLIGHT_KEY, arenaState.spotlight ? '1' : '0'); } catch (_) {}
+    syncSpotlightUI();
+  }
+
+  function focusRow(rowId, scrollSmooth = true) {
+    const targetRec = arenaState.fsrsMap && arenaState.fsrsMap[rowId];
+    if (targetRec && targetRec.mastered) return;
+    _clearPendingAdvance();
+    _markRecallInteraction();
+    if (!rowId || arenaState.activeRowId === rowId) return;
+    arenaState.activeRowId = rowId;
+    arenaState.isRevealed = false;
+    arenaState.hintShown = false;
+    renderAtlasStream(scrollSmooth);
+    syncRecallGenieLive('recall_open');
   }
 
   function revealActiveRow(rowId) {
@@ -76867,7 +76903,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     renderAtlasStream(true);
     syncRecallGenieLive('recall_master_next');
     if (typeof showToast === 'function') {
-      showToast(nextMastered ? '🏆 Row permanently mastered & uncovered!' : '🔄 Row returned to Active Recall queue.');
+      showToast(nextMastered ? 'Mastered' : 'Returned to queue');
     }
   }
 
@@ -76890,7 +76926,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     saveRecallMap(arenaState.packKey, arenaState.fsrsMap);
     pickNextActiveRow(null);
     renderAtlasStream(true);
-    if (typeof showToast === 'function') showToast('💤 Buried until tomorrow.');
+    if (typeof showToast === 'function') showToast('Buried until tomorrow');
   }
 
   function undoLastAction() {
@@ -76980,9 +77016,9 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       arenaState.sessionDone = 0;
       pickNextActiveRow(null);
       renderAtlasStream(true);
-      if (typeof showToast === 'function') showToast(`⚡ Seeded ${added} Active Recall rows for today!`);
+      if (typeof showToast === 'function') showToast(`Added ${added} cards`);
     } else if (typeof showToast === 'function') {
-      showToast('✨ All rows in this pack are already scheduled!');
+      showToast('All cards already scheduled');
     }
   }
 
@@ -77061,7 +77097,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     saveRecallMap(arenaState.packKey, arenaState.fsrsMap);
     closeEditPopover();
     renderAtlasStream(false);
-    if (typeof showToast === 'function') showToast('✅ Recall row & personal trick saved!');
+    if (typeof showToast === 'function') showToast('Card saved');
   }
 
   function resetEditPopover() {
@@ -77151,7 +77187,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     if (rowId === arenaState.activeRowId) pickNextActiveRow(null);
     renderAtlasStream(false);
     updateRecallBadges();
-    if (typeof showToast === 'function') showToast('🔄 Row progress reset.');
+    if (typeof showToast === 'function') showToast('Progress reset');
   }
 
   function softDeleteRow(rowId) {
@@ -77210,7 +77246,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       if (rowId === arenaState.activeRowId) pickNextActiveRow(null);
       renderAtlasStream(false);
       updateRecallBadges();
-      if (typeof showToast === 'function') showToast('🗑️ Row removed · Tap Undo (Z) to restore');
+      if (typeof showToast === 'function') showToast('Card removed · Undo (Z)');
     };
 
     const rowEl = document.querySelector(`.tra-row[data-rowid="${((window.CSS && CSS.escape) ? CSS.escape(rowId) : String(rowId).replace(/"/g, '\\"'))}"]`);
@@ -77656,6 +77692,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
 
     const titleEl = document.getElementById('tra-pack-title');
     if (titleEl) titleEl.textContent = getActivePackTitle();
+    syncSpotlightUI();
     document.querySelectorAll('#tra-filter-group .tra-seg-btn').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-trafilter') === 'due');
     });
@@ -77929,6 +77966,9 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     });
     const ordBtn = document.getElementById('tra-btn-order');
     if (ordBtn) ordBtn.addEventListener('click', toggleArenaOrder);
+    const focusBtn = document.getElementById('tra-btn-focus');
+    if (focusBtn) focusBtn.addEventListener('click', toggleSpotlightMode);
+    syncSpotlightUI();
 
     // Bottom Dock
     const showBtn = document.getElementById('tra-btn-show');
@@ -77989,7 +78029,22 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         if (veil) {
           closeRowMenu();
           const rid = veil.getAttribute('data-trareveal');
-          if (rid) revealActiveRow(rid);
+          if (rid) {
+            if (rid === arenaState.activeRowId) revealActiveRow(rid);
+            else focusRow(rid, true);
+          }
+          return;
+        }
+        if (!e.target.closest('button, a, input, textarea, select')) {
+          const rowEl = e.target.closest('.tra-row[data-rowid]');
+          const selTxt = (window.getSelection && window.getSelection().toString()) || '';
+          if (rowEl && !selTxt && !rowEl.classList.contains('is-mastered')) {
+            const rid = rowEl.getAttribute('data-rowid');
+            if (rid && rid !== arenaState.activeRowId) {
+              closeRowMenu();
+              focusRow(rid, true);
+            }
+          }
         }
       });
       stream.addEventListener('scroll', () => { if (arenaState.menuRowId) closeRowMenu(); }, { passive: true });
@@ -78051,7 +78106,11 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         const focusedVeil = e.target && e.target.closest ? e.target.closest('[data-trareveal]') : null;
         if (focusedVeil) {
           e.preventDefault();
-          revealActiveRow(focusedVeil.getAttribute('data-trareveal'));
+          const rid = focusedVeil.getAttribute('data-trareveal');
+          if (rid) {
+            if (rid === arenaState.activeRowId) revealActiveRow(rid);
+            else focusRow(rid, true);
+          }
           return;
         }
       }
@@ -78072,6 +78131,9 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           arenaState.hintShown = true;
           renderAtlasStream(false);
         }
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleSpotlightMode();
       }
     });
 
@@ -78682,6 +78744,141 @@ body.theme-stage #app-exam-subtitle {
 }
 body.theme-night #app-exam-subtitle {
   color: #B4C6DF !important;
+}
+</style>
+
+<style id="titan-v556-cinema-spotlight-css">
+/* ============================================================================
+   v5.5.6 CINEMA SPOTLIGHT ENGINE — 60fps Optical Dimming (Zero filter: blur())
+   ============================================================================ */
+
+/* Topbar Focus Toggle Button (matches .tra-order-btn) */
+.tra-focus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--tra-border);
+  background: var(--tra-key-bg);
+  color: var(--tra-ink-soft);
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, opacity 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.tra-focus-btn:hover {
+  border-color: var(--tra-border-strong);
+  color: var(--tra-ink);
+}
+.tra-focus-btn:active {
+  transform: scale(0.96);
+}
+.tra-focus-btn.active {
+  background: var(--tra-accent-soft);
+  border-color: color-mix(in srgb, var(--tra-accent) 48%, var(--tra-border));
+  color: var(--tra-accent);
+}
+body.theme-night .tra-focus-btn.active {
+  color: #BFDBFE;
+  border-color: color-mix(in srgb, var(--tra-accent) 56%, var(--tra-border));
+}
+@media (max-width: 479px) {
+  #titan-recall-overlay .tra-top-right {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    width: 100%;
+    justify-content: space-between;
+  }
+  #titan-recall-overlay .tra-seg-btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+  #titan-recall-overlay .tra-order-btn,
+  #titan-recall-overlay .tra-focus-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  #titan-recall-overlay .tra-order-btn span,
+  #titan-recall-overlay .tra-focus-btn span {
+    display: none;
+  }
+}
+
+/* Cinema Spotlight Optical Hierarchy (Zero filter: blur(), Pure Opacity/Elevation) */
+#tra-stream .tra-block {
+  transition: opacity 0.22s ease, border-color 0.22s ease;
+}
+#tra-stream .tra-row {
+  filter: none !important;
+  transition: opacity 0.20s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.20s ease;
+}
+#tra-stream:not(.tra-spotlight-on) .tra-block,
+#tra-stream:not(.tra-spotlight-on) .tra-row,
+#tra-stream:not(.tra-spotlight-on).has-active .tra-row:not(.is-active),
+#tra-stream:not(.tra-spotlight-on).has-active .tra-row.is-mastered:not(.is-active) {
+  opacity: 1;
+}
+#tra-stream.tra-spotlight-on.has-active .tra-block:not(.is-active-block) {
+  opacity: 1;
+}
+#tra-stream.tra-spotlight-on.has-active .tra-block:not(.is-active-block) .tra-block-hdr {
+  opacity: 0.46;
+  transition: opacity 0.22s ease;
+}
+#tra-stream:not(.tra-spotlight-on) .tra-block .tra-block-hdr {
+  opacity: 1;
+}
+#tra-stream.tra-spotlight-on.has-active .tra-block.is-active-block {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--tra-accent) 34%, var(--tra-border));
+}
+#tra-stream.tra-spotlight-on.has-active .tra-row:not(.is-active) {
+  opacity: 0.24;
+  cursor: pointer;
+}
+#tra-stream.tra-spotlight-on.has-active .tra-row.is-mastered:not(.is-active) {
+  opacity: 0.34;
+}
+@media (hover: hover) and (pointer: fine) {
+  #tra-stream.tra-spotlight-on.has-active .tra-row:not(.is-active):hover {
+    opacity: 0.56;
+  }
+}
+
+/* Active Row Spotlight Elevation & Left Accent Rail */
+#tra-stream.has-active .tra-row.is-active {
+  opacity: 1 !important;
+  border-left: 3.5px solid var(--tra-accent) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08), inset 0 0 0 1px color-mix(in srgb, var(--tra-accent) 22%, transparent);
+}
+body.theme-night #tra-stream.has-active .tra-row.is-active {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.46), inset 0 0 0 1px color-mix(in srgb, var(--tra-accent) 34%, transparent);
+}
+
+/* Inactive vs Active Silk Veil & Row Tools Clarity */
+#tra-stream .tra-row:not(.is-active) .tra-silk-veil {
+  border-color: var(--tra-border);
+  background: color-mix(in srgb, var(--tra-surface) 88%, var(--tra-border));
+}
+#tra-stream .tra-row:not(.is-active) .tra-veil-dot {
+  animation: none !important;
+  opacity: 0.24;
+}
+#tra-stream .tra-row:not(.is-active) .tra-row-tools {
+  opacity: 0.22;
+}
+#tra-stream .tra-row.is-active .tra-silk-veil {
+  border-color: color-mix(in srgb, var(--tra-accent) 52%, var(--tra-border));
+}
+#tra-stream .tra-row.is-active .tra-row-tools {
+  opacity: 0.92;
 }
 </style>
 </body>
