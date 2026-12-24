@@ -21069,6 +21069,41 @@ body {
   }
 }
 </style>
+<style>
+#shastrya-cinema-intro,
+#shastrya-cinema-intro * {
+  pointer-events: none !important;
+}
+.titan-univ-tab:not(.active) {
+  color: #334155 !important;
+}
+body.theme-night .titan-univ-tab:not(.active) {
+  color: #CBD5E1 !important;
+}
+.vault-hero-eyebrow {
+  color: #1E40AF !important;
+  opacity: 1 !important;
+}
+body.theme-night .vault-hero-eyebrow {
+  color: #93C5FD !important;
+}
+.studio-drawer-toggle .sd-chev {
+  opacity: 1 !important;
+  color: var(--ink) !important;
+}
+@media (max-width: 480px) {
+  #smj-resume-btn,
+  #btn-open-mastery-journey,
+  #btn-bsn-warmup,
+  #btn-open-dna {
+    min-height: 36px !important;
+  }
+  #btn-toggle-sticky-creature {
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+}
+</style>
 </head>
 <body data-universe="mcq">
 <!-- SHASTRYA ARCHITECTURAL CINEMA INTRO (MASTERPIECE EDITION) -->
@@ -35615,6 +35650,14 @@ function mergeAllProgressMaps(localMap, remoteMap) {
       merged[k] = (localMap && localMap[k]) || (remoteMap && remoteMap[k]) || 'hi';
     } else {
       merged[k] = mergeSingleChapterState(localMap ? localMap[k] : null, remoteMap ? remoteMap[k] : null);
+    }
+  });
+
+  Object.keys(merged).forEach(hk => {
+    if (!hk.startsWith('titan_recall_hidden_v1::') || !Array.isArray(merged[hk]) || merged[hk].length === 0) return;
+    const fk = 'titan_fsrs_recall_v1::' + hk.slice('titan_recall_hidden_v1::'.length);
+    if (merged[fk] && typeof merged[fk] === 'object') {
+      merged[hk].forEach(rid => { if (rid) delete merged[fk][String(rid)]; });
     }
   });
 
@@ -74413,7 +74456,9 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
 
   function loadStore() {
     try {
-      const raw = window.localStorage.getItem(DAILY_PRO_KEY);
+      const raw = (typeof safeGetStorage === 'function')
+        ? safeGetStorage(DAILY_PRO_KEY)
+        : window.localStorage.getItem(DAILY_PRO_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object' && parsed.days && typeof parsed.days === 'object') {
@@ -74492,8 +74537,26 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     saveStore(store);
     renderPulse();
     try {
-      if (typeof scheduleAutoCloudSync === 'function') scheduleAutoCloudSync();
+      if (typeof scheduleAutoCloudSync === 'function') {
+        const inRecall = Boolean(document.body && document.body.classList.contains('recall-arena-open'));
+        scheduleAutoCloudSync(inRecall ? { quiet: true } : undefined);
+      }
     } catch (_) {}
+    return true;
+  }
+
+  function unrecordRecallAnswer(packKey, rowId) {
+    if (!rowId) return false;
+    const store = loadStore();
+    const dk = todayKey();
+    if (!store.days[dk] || !store.days[dk].recallDeduped) return false;
+    const dedupeKey = `${dk}::${String(packKey || 'default')}::${String(rowId)}`;
+    if (!store.days[dk].recallDeduped[dedupeKey]) return false;
+    delete store.days[dk].recallDeduped[dedupeKey];
+    store.days[dk].reviewCount = Math.max(0, (Number(store.days[dk].reviewCount || 0) || 0) - 1);
+    store.days[dk].updatedAt = Date.now();
+    saveStore(store);
+    renderPulse();
     return true;
   }
 
@@ -75173,6 +75236,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     DAILY_PRO_KEY,
     recordProAnswer,
     recordRecallAnswer,
+    unrecordRecallAnswer,
     renderPulse,
     getTodayStats,
     getMilestoneInfo,
@@ -75586,7 +75650,17 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
 
   function saveRecallMap(packKey, mapObj, syncOpts) {
     const k = FSRS_PREFIX + (packKey || getActivePackKey());
-    try { localStorage.setItem(k, JSON.stringify(mapObj || {})); } catch (_) {}
+    const serialized = JSON.stringify(mapObj || {});
+    try {
+      localStorage.setItem(k, serialized);
+    } catch (err) {
+      try {
+        if (typeof safeSetStorage === 'function') safeSetStorage(k, serialized);
+      } catch (_) {}
+      if (typeof showToast === 'function') {
+        showToast('⚠️ Device storage full — progress could not save locally. Tap Sync or free browser storage.', true);
+      }
+    }
     updateRecallBadges();
     if (typeof updateSrsUiBadges === 'function') updateSrsUiBadges();
     try {
@@ -76518,12 +76592,12 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     arenaState.isRevealed = false;
     arenaState.hintShown = false;
     if (arenaState.open) syncRecallGenieLive('recall_step');
-    return list.length;
+    return list.length + (isPendingRelearnFallback ? 0 : pendingRelearnCount);
   }
 
   function updateTopbarStats() {
-    const { list } = getOrderedDueRowIds();
-    const remaining = list.length;
+    const { list, isPendingRelearnFallback, pendingRelearnCount } = getOrderedDueRowIds();
+    const remaining = list.length + (isPendingRelearnFallback ? 0 : pendingRelearnCount);
     const estMin = remaining === 0 ? 0 : Math.max(1, Math.ceil(remaining * 0.25));
     const counter = document.getElementById('tra-session-counter');
     if (counter) {
@@ -76972,11 +77046,13 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     arenaState.fsrsMap[rid] = nextRec;
     if (rating > 1) arenaState.sessionDone++;
     saveRecallMap(arenaState.packKey, arenaState.fsrsMap);
-    try {
-      if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.recordRecallAnswer === 'function') {
-        window.ShastryaTodayHub.recordRecallAnswer(arenaState.packKey, rid);
-      }
-    } catch (_) {}
+    if (rating > 1) {
+      try {
+        if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.recordRecallAnswer === 'function') {
+          window.ShastryaTodayHub.recordRecallAnswer(arenaState.packKey, rid);
+        }
+      } catch (_) {}
+    }
 
     // Subtle micro-pulse before smooth glide to next due row (cancellable on rapid tap/undo!)
     const rowEl = document.querySelector(`.tra-row[data-rowid="${((window.CSS && CSS.escape) ? CSS.escape(rid) : String(rid).replace(/"/g, '\\"'))}"]`);
@@ -77109,8 +77185,16 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         updatedAt: undoTs, undoneAt: undoTs
       };
     }
+    const wasDoneBeforeUndo = arenaState.sessionDone > item.prevSessionDone;
     arenaState.sessionDone = item.prevSessionDone;
     saveRecallMap(arenaState.packKey, arenaState.fsrsMap);
+    if (wasDoneBeforeUndo) {
+      try {
+        if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.unrecordRecallAnswer === 'function') {
+          window.ShastryaTodayHub.unrecordRecallAnswer(arenaState.packKey, item.rowId);
+        }
+      } catch (_) {}
+    }
     pickNextActiveRow(item.rowId);
     renderAtlasStream(true);
     updateRecallBadges();
@@ -78287,6 +78371,13 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           const mergedLive = (typeof _mergeRecallMapsResurrectionProof === 'function')
             ? _mergeRecallMapsResurrectionProof(arenaState.fsrsMap || {}, storedMap || {})
             : Object.assign({}, storedMap || {}, arenaState.fsrsMap || {});
+          const hasLiveWhitelist = Boolean(arenaState.rowIndex && arenaState.rowIndex.size > 0);
+          const liveHidden = arenaState.hiddenRowIds instanceof Set ? arenaState.hiddenRowIds : null;
+          Object.keys(mergedLive).forEach(rk => {
+            if ((liveHidden && liveHidden.has(rk)) || (hasLiveWhitelist && !arenaState.rowIndex.has(rk))) {
+              delete mergedLive[rk];
+            }
+          });
           const prevStr = JSON.stringify(arenaState.fsrsMap || {});
           const nextStr = JSON.stringify(mergedLive);
           arenaState.fsrsMap = mergedLive;
