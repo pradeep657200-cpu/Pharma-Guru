@@ -24,6 +24,7 @@
   --ink-hi: #3A4659;
   --hi-bar: #94A3B8;
   --muted: #64748B;
+  --ink-lo: #64748B;
   --accent: #2563EB;
   --accent-soft: #DBEAFE;
   --ok-bg: #DCFCE7;
@@ -65,6 +66,7 @@ body.theme-sage {
   --ink-hi: #2E473B;
   --hi-bar: #6E9E83;
   --muted: #527060;
+  --ink-lo: #527060;
   --accent: #15803D;
   --accent-soft: #DCFCE7;
   --fc-node-bg: #ECFDF5;
@@ -88,6 +90,7 @@ body.theme-stage {
   --ink-hi: #3E4A28;
   --hi-bar: #8FA34D;
   --muted: #5C6B3B;
+  --ink-lo: #5C6B3B;
   --accent: #6B8226;
   --accent-soft: #ECFCCB;
   --fc-node-bg: #F7FEE7;
@@ -111,6 +114,7 @@ body.theme-night {
   --ink-hi: #B8C7DC;
   --hi-bar: #4F6B94;
   --muted: #8FA3BF;
+  --ink-lo: #8FA3BF;
   --accent: #60A5FA;
   --accent-soft: #1E3A5F;
   --ok-bg: #123524;
@@ -148,7 +152,7 @@ body {
   --card-bg: var(--card);
   --panel-2: var(--opt-hover);
   margin: 0;
-  padding: 0 12px 152px;
+  padding: env(safe-area-inset-top, 0px) 12px 152px;
   background: var(--bg);
   color: var(--ink);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
@@ -9857,7 +9861,7 @@ body.theme-night .pm-chat-pod-btn {
 .pm-doc-pop-btn:hover { border-color: rgba(245, 158, 11, 0.65); }
 .pm-doc-pop-btn:active { transform: scale(0.97); }
 .pm-doc-pop-btn strong { display: block; font-size: 0.80rem; }
-.pm-doc-pop-btn small { display: block; font-size: 0.68rem; color: var(--ink-lo); }
+.pm-doc-pop-btn small { display: block; font-size: 0.68rem; color: var(--ink-lo, var(--muted, #64748B)); }
 
 /* Ask Guru Custom Topic Input inside Podcast Mehfil Lobby */
 .pm-topic-box {
@@ -17966,8 +17970,37 @@ body.theme-stage .top-header .header-row-1 {
 }
 .top-header .vault-hero-card {
   margin-top: 0 !important;
-  margin-bottom: 10px !important;
+  margin-bottom: 6px !important;
 }
+
+/* Editorial Zen Rhythm, Touch Targets, Tabular Numerals & Devanagari Matra Clearance */
+.top-header .titan-master-topbar { margin-bottom: 8px !important; }
+.top-header .header-row-1 { margin-bottom: 6px !important; padding: 8px 12px !important; }
+.top-header .vault-hero-card { margin-bottom: 6px !important; }
+.pro-pulse-card, .smj-hero-bar, .smj-progress-meta, .smj-review-dock {
+  font-variant-numeric: tabular-nums;
+}
+.q-text-hi, .opt-hi, .exp-hi, .hi-text, [lang="hi"] {
+  line-height: 1.78;
+  padding-block: 3px;
+}
+@media (max-width: 480px) {
+  .titan-univ-tab,
+  #btn-open-loader,
+  #btn-open-cloudsync,
+  #btn-open-srs,
+  #btn-open-heatmap,
+  #keyword-search {
+    min-height: 40px !important;
+  }
+  #smj-btn-streak,
+  #smj-btn-dna,
+  #smj-bedtime-dismiss {
+    min-height: 36px !important;
+    min-width: 36px !important;
+  }
+}
+
 
 /* Permanently hide non-interactive Round / Auto-Saved dead pills (DOM preserved for JS) */
 .header-badges,
@@ -21040,6 +21073,7 @@ body {
 <body data-universe="mcq">
 <!-- SHASTRYA ARCHITECTURAL CINEMA INTRO (MASTERPIECE EDITION) -->
 <div id="shastrya-cinema-intro" role="presentation" aria-label="Shastrya">
+<script>(function(){try{var o=document.getElementById("shastrya-cinema-intro");if(!o)return;if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)||(window.sessionStorage&&window.sessionStorage.getItem("shastrya_intro_seen_v1")==="1")){o.classList.add("is-gone");o.style.pointerEvents="none";}}catch(_){}})();</script>
   <canvas id="shastrya-intro-canvas" aria-hidden="true"></canvas>
   <div class="sh-stage">
     <div class="sh-aura" aria-hidden="true"></div>
@@ -21833,7 +21867,7 @@ body {
     </div>
 
     <div>
-      <h3 class="dock-title">📤 Brahmastra Dual Power Export &amp; Anki Extractor Dock</h3>
+      <h3 class="dock-title">📤 Pharma Guru Dual Power Export &amp; Anki Extractor Dock</h3>
       <div class="pill-group" id="export-source-pills">
         <button type="button" class="ctrl-btn active" data-esrc="round_all">🎯 Current Round — Wrong+Star+Unattempted</button>
         <button type="button" class="ctrl-btn" data-esrc="round_wrong">❌ Current Round — Wrong Only</button>
@@ -24246,13 +24280,13 @@ const LIVING_CREATURES = [
 /* =====================================================================
    BRAHMASTRA TITAN OS — CORE ENGINE (ZERO-BLINK IN-PLACE PATCHING!)
    ===================================================================== */
-const VAULT_PROFILES_LIST_KEY = 'brahmastra_titan_vault_profiles_v1';
-const VAULT_ACTIVE_PROFILE_KEY = 'brahmastra_titan_active_vault_profile_' + (DEFAULT_VAULT_PROFILE.id || 'default');
+const VAULT_PROFILES_LIST_KEY = 'pharma_guru_vault_profiles_v1';
+const VAULT_ACTIVE_PROFILE_KEY = 'pharma_guru_active_vault_profile_' + (DEFAULT_VAULT_PROFILE.id || 'default');
 let currentVaultId = (DEFAULT_VAULT_PROFILE && DEFAULT_VAULT_PROFILE.id && DEFAULT_VAULT_PROFILE.id !== 'default')
   ? DEFAULT_VAULT_PROFILE.id
   : (function(){ try { return window.localStorage.getItem(VAULT_ACTIVE_PROFILE_KEY) || 'default'; } catch(e){ return 'default'; } })();
-let LIBRARY_KEY = currentVaultId === 'default' ? 'brahmastra_titan_os_library_v1' : ('brahmastra_titan_os_library_v1__' + currentVaultId);
-let ACTIVE_CH_KEY = currentVaultId === 'default' ? 'brahmastra_titan_os_active_ch_v1' : ('brahmastra_titan_os_active_ch_v1__' + currentVaultId);
+let LIBRARY_KEY = currentVaultId === 'default' ? 'pharma_guru_os_library_v1' : ('pharma_guru_os_library_v1__' + currentVaultId);
+let ACTIVE_CH_KEY = currentVaultId === 'default' ? 'pharma_guru_os_active_ch_v1' : ('pharma_guru_os_active_ch_v1__' + currentVaultId);
 const BATCH_SIZE = 5;
 
 let currentPayload = DEFAULT_CHAPTER_PAYLOAD;
@@ -24981,7 +25015,7 @@ function migrateLegacyProgressToUid(uid, legacyKey) {
               }
             });
             if (mergedChanged) localStorage.setItem(recPerm, JSON.stringify(pObj));
-          } catch (_) {}
+          } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
         }
         try { localStorage.removeItem(recLeg); } catch (_) {}
       }
@@ -24998,14 +25032,14 @@ function migrateLegacyProgressToUid(uid, legacyKey) {
             (Array.isArray(pArr) ? pArr : []).concat(Array.isArray(lArr) ? lArr : []).filter(Boolean).map(String)
           ));
           localStorage.setItem(hidPerm, JSON.stringify(mergedHid));
-        } catch (_) {}
+        } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
         try { localStorage.removeItem(hidLeg); } catch (_) {}
       }
     }
     if (window.TitanRecallArena && typeof window.TitanRecallArena.purgeOrphanedLegacyRecallKeys === 'function') {
       window.TitanRecallArena.purgeOrphanedLegacyRecallKeys();
     }
-  } catch (_) {}
+  } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
 }
 window.migrateLegacyProgressToUid = migrateLegacyProgressToUid;
 
@@ -26286,7 +26320,7 @@ function updateSrsUiBadges() {
 
 function readPacksFromAnyVaultIDB(vaultId) {
   const dbName = getVaultDbName(vaultId);
-  const libKey = (!vaultId || vaultId === 'default') ? 'brahmastra_titan_os_library_v1' : ('brahmastra_titan_os_library_v1__' + vaultId);
+  const libKey = (!vaultId || vaultId === 'default') ? 'pharma_guru_os_library_v1' : ('pharma_guru_os_library_v1__' + vaultId);
   if (vaultId === currentVaultId && Array.isArray(chapterLibraryCache) && chapterLibraryCache.length > 0) {
     return Promise.resolve(chapterLibraryCache);
   }
@@ -26330,9 +26364,9 @@ async function scanGlobalSrsAcrossAllVaults() {
           if (!fpToLsKeys[lobj._syncFp]) fpToLsKeys[lobj._syncFp] = [];
           fpToLsKeys[lobj._syncFp].push(lk);
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
-  } catch (_) {}
+  } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
 
   window.__titanAllVaultFpMap = window.__titanAllVaultFpMap || {};
 
@@ -26382,14 +26416,14 @@ async function scanGlobalSrsAcrossAllVaults() {
                   : parsedSt;
               }
             }
-          } catch (e) {}
+          } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
         }
         if (st && !st.srsPaused && typeof reconcileSrsWithVault === 'function') {
           try {
             const stClone = JSON.parse(JSON.stringify(st));
             reconcileSrsWithVault(stClone);
             st = stClone;
-          } catch (_) {}
+          } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
         }
       }
       if (!st || st.srsPaused) continue;
@@ -26679,7 +26713,7 @@ async function runAnkiExportStep1Download() {
             it.questions = full.payload.questions;
           }
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       if (!Array.isArray(it.questions)) it.questions = [];
     }
   }
@@ -26738,7 +26772,7 @@ function runAnkiExportStep2ConfirmClear() {
     if (isLive) {
       st = appState;
     } else {
-      try { const raw = safeGetStorage(sub.sKey); if (raw) st = JSON.parse(raw); } catch (e) {}
+      try { const raw = safeGetStorage(sub.sKey); if (raw) st = JSON.parse(raw); } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     }
     if (!st) return;
     st.leitnerMeta = st.leitnerMeta || {};
@@ -26785,7 +26819,7 @@ function undoLastAnkiClear() {
   __gsrsLastClearedUndo.entries.forEach(ent => {
     const isLive = (ent.vaultId === currentVaultId && ent.sKey === STORAGE_KEY);
     let st = isLive ? appState : null;
-    if (!st) { try { const raw = safeGetStorage(ent.sKey); if (raw) st = JSON.parse(raw); } catch (e) {} }
+    if (!st) { try { const raw = safeGetStorage(ent.sKey); if (raw) st = JSON.parse(raw); } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); } }
     if (!st) return;
     st.leitnerMeta = st.leitnerMeta || {};
     Object.keys(ent.prevRecs).forEach(qid => {
@@ -26830,8 +26864,8 @@ async function jumpToGlobalSrsPack(vaultId, packId, autoStartDue) {
     currentVaultId = vaultId || 'default';
     safeSetStorage(VAULT_ACTIVE_PROFILE_KEY, currentVaultId);
     IDB_NAME = currentVaultId === 'default' ? 'BrahmastraTitanVaultDB' : ('BrahmastraTitanVaultDB__' + currentVaultId);
-    LIBRARY_KEY = currentVaultId === 'default' ? 'brahmastra_titan_os_library_v1' : ('brahmastra_titan_os_library_v1__' + currentVaultId);
-    ACTIVE_CH_KEY = currentVaultId === 'default' ? 'brahmastra_titan_os_active_ch_v1' : ('brahmastra_titan_os_active_ch_v1__' + currentVaultId);
+    LIBRARY_KEY = currentVaultId === 'default' ? 'pharma_guru_os_library_v1' : ('pharma_guru_os_library_v1__' + currentVaultId);
+    ACTIVE_CH_KEY = currentVaultId === 'default' ? 'pharma_guru_os_active_ch_v1' : ('pharma_guru_os_active_ch_v1__' + currentVaultId);
     chapterLibraryCache = [];
     await loadLibraryFromIDB();
     if (typeof refreshVaultProfileSelect === 'function') refreshVaultProfileSelect();
@@ -27818,7 +27852,7 @@ async function acquireGuruWakeLock() {
       guruWakeLock = await navigator.wakeLock.request('screen');
       guruWakeLock.addEventListener('release', () => { guruWakeLock = null; });
     }
-  } catch (e) {}
+  } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
 }
 
 function releaseGuruWakeLock() {
@@ -29321,7 +29355,7 @@ function tryStartSingleLiveWsWithKey(q, qidTag, btnEl, cfg, keyInfo, opts) {
               }
             });
           }
-        } catch (e) {}
+        } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
       };
 
       ws.onerror = () => {
@@ -29468,7 +29502,7 @@ async function pgParseApiError(resp) {
     const j = await resp.json();
     const msg = j && j.error && j.error.message ? String(j.error.message) : '';
     if (msg) return `HTTP ${resp.status}: ${msg.slice(0, 110)}`;
-  } catch (e) {}
+  } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
   return `HTTP ${resp.status}`;
 }
 
@@ -29652,7 +29686,7 @@ async function speakWithStudioVoice(text, cfg, onFinish) {
         if (playCtx.state === 'suspended') await playCtx.resume().catch(() => {});
         let audioBuf = null;
         if (mime.includes('wav') || isEncoded) {
-          try { audioBuf = await playCtx.decodeAudioData(bytes.buffer.slice(0)); } catch (de) {}
+          try { audioBuf = await playCtx.decodeAudioData(bytes.buffer.slice(0)); } catch (de) { if (typeof console !== 'undefined' && console.warn) console.warn(de); }
         } else {
           const sampleCnt = Math.floor(bytes.length / 2);
           if (sampleCnt > 0) {
@@ -33175,7 +33209,7 @@ function appendNewQidsToSavedAppState(storageKey, addedQids, isCurrentlyActive) 
     });
     st._updatedAt = Date.now();
     safeSetStorage(storageKey, JSON.stringify(st));
-  } catch (_) {}
+  } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
 }
 
 function removeQidsFromSavedAppState(storageKey, removeQids, isCurrentlyActive) {
@@ -33196,7 +33230,7 @@ function removeQidsFromSavedAppState(storageKey, removeQids, isCurrentlyActive) 
       st._updatedAt = Date.now();
       safeSetStorage(storageKey, JSON.stringify(st));
     }
-  } catch (_) {}
+  } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
 }
 
 async function loadFullTargetPackForStitch(targetPackId) {
@@ -33398,7 +33432,7 @@ async function executeUpgradeReplacePack(targetPackId, incomingPayload) {
         st._updatedAt = Date.now();
         safeSetStorage(newMeta.storageKey, JSON.stringify(st));
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
   }
 
   if (typeof renderChapterLibraryPills === 'function') renderChapterLibraryPills();
@@ -34264,7 +34298,7 @@ function bindEvents() {
       try {
         const hdr = new Uint8Array(await file.slice(0, 2).arrayBuffer());
         if (hdr[0] === 0x1f && hdr[1] === 0x8b) isGzip = true;
-      } catch (e) {}
+      } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     }
     if (isGzip) {
       if (typeof DecompressionStream !== 'function') {
@@ -34736,7 +34770,7 @@ function getVaultProfilesList() {
         });
       }
     }
-  } catch (e) {}
+  } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
   return base;
 }
 
@@ -34787,8 +34821,8 @@ function switchVaultProfile(newVaultId, preferredPackId) {
   currentVaultId = newVaultId || 'default';
   safeSetStorage(VAULT_ACTIVE_PROFILE_KEY, currentVaultId);
   IDB_NAME = currentVaultId === 'default' ? 'BrahmastraTitanVaultDB' : ('BrahmastraTitanVaultDB__' + currentVaultId);
-  LIBRARY_KEY = currentVaultId === 'default' ? 'brahmastra_titan_os_library_v1' : ('brahmastra_titan_os_library_v1__' + currentVaultId);
-  ACTIVE_CH_KEY = currentVaultId === 'default' ? 'brahmastra_titan_os_active_ch_v1' : ('brahmastra_titan_os_active_ch_v1__' + currentVaultId);
+  LIBRARY_KEY = currentVaultId === 'default' ? 'pharma_guru_os_library_v1' : ('pharma_guru_os_library_v1__' + currentVaultId);
+  ACTIVE_CH_KEY = currentVaultId === 'default' ? 'pharma_guru_os_active_ch_v1' : ('pharma_guru_os_active_ch_v1__' + currentVaultId);
   chapterLibraryCache = [];
   loadLibraryFromIDB().then(async lib => {
     if (myGen !== __vaultSwitchGen) return;
@@ -35015,7 +35049,7 @@ function switchVaultProfile(newVaultId, preferredPackId) {
         const entry = chapterLibraryCache.find(c => c.id === activeId) || chapterLibraryCache[0];
         if (entry) {
           const deadTitle = entry.title || currentPayload.chapterTitle;
-          try { if (typeof removeChapterFromIDB === 'function') await removeChapterFromIDB(entry.id); } catch (_) {}
+          try { if (typeof removeChapterFromIDB === 'function') await removeChapterFromIDB(entry.id); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
           try { if (typeof markPackDeletedTombstone === 'function') markPackDeletedTombstone(DOC_PYQ_VAULT_ID, entry.id); } catch (_) {}
           chapterLibraryCache = chapterLibraryCache.filter(c => c.id !== entry.id);
           if (typeof window.__titanPurgeDocMemoryForPack === 'function') {
@@ -35143,7 +35177,7 @@ async function readGitHubErrorDetail(res) {
   try {
     const j = await res.json();
     if (j && j.message) msg = String(j.message).trim();
-  } catch (_) {}
+  } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
   const retryAfterHdr = Number(res.headers && res.headers.get ? (res.headers.get('retry-after') || 0) : 0);
   const resetHdr = Number(res.headers && res.headers.get ? (res.headers.get('x-ratelimit-reset') || 0) : 0);
   const remHdr = res.headers && res.headers.get ? res.headers.get('x-ratelimit-remaining') : null;
@@ -35179,7 +35213,7 @@ async function hydrateAllVaultFpMap() {
         }
       }
     }
-  } catch (_) {}
+  } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
 }
 
 function _stableSyncSerialize(val) {
@@ -35222,14 +35256,14 @@ function collectAllLocalProgress() {
       if (k && (k.startsWith('brahmastra_titan_v10_') || k.startsWith('titan_fsrs_recall_v1::') || k.startsWith('titan_recall_hidden_v1::') || k.startsWith('titan_recall_hidden_meta_v1::') || CS_EXTRA_JSON_KEYS.includes(k))) {
         const val = window.localStorage.getItem(k);
         if (val) {
-          try { map[k] = JSON.parse(val); } catch (e) {}
+          try { map[k] = JSON.parse(val); } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
         }
       } else if (k && (CS_EXTRA_STR_KEYS.includes(k) || k === 'titan_recall_grad_passes')) {
         const val = window.localStorage.getItem(k);
         if (val) map[k] = val;
       }
     }
-  } catch (e) {}
+  } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
   if (STORAGE_KEY && appState) {
     if (window.__titanActiveSyncFp && !appState._syncFp) appState._syncFp = window.__titanActiveSyncFp;
     map[STORAGE_KEY] = appState;
@@ -35703,7 +35737,7 @@ function mergeAllProgressMaps(localMap, remoteMap) {
         });
       }
     });
-  } catch (_) {}
+  } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
 
   return merged;
 }
@@ -35973,9 +36007,9 @@ async function runCloudSyncNow(silent, forceFlushImmediate) {
       if (window.TitanRecallArena && typeof window.TitanRecallArena.hydrateCrossVaultPacksAndPurge === 'function') {
         await window.TitanRecallArena.hydrateCrossVaultPacksAndPurge();
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     if (typeof scanGlobalSrsAcrossAllVaults === 'function') {
-      try { await scanGlobalSrsAcrossAllVaults(); } catch (_) {}
+      try { await scanGlobalSrsAcrossAllVaults(); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
     try {
       if (window.ShastryaTodayHub && typeof window.ShastryaTodayHub.refresh === 'function') {
@@ -36160,7 +36194,7 @@ function initCloudSyncUI() {
         showToast('✅ Pair Key auto-detected! Token & Gist ID filled.');
         return true;
       }
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     return false;
   }
 
@@ -36702,7 +36736,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
                   if (typeof onChunk === 'function') onChunk(fullText);
                 }
               }
-            } catch (pe) {}
+            } catch (pe) { if (typeof console !== 'undefined' && console.warn) console.warn(pe); }
           }
         }
         const tail = sseBuf.trim();
@@ -36713,7 +36747,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
             if (Array.isArray(cParts)) {
               for (const p of cParts) { if (p && !p.thought && p.text) fullText += p.text; }
             }
-          } catch (pe) {}
+          } catch (pe) { if (typeof console !== 'undefined' && console.warn) console.warn(pe); }
         }
         if (fullText.trim()) {
           __pgCachedWorkingModel = m;
@@ -36914,7 +36948,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       });
       try { db.close(); } catch (_) {}
       if (rec) return rec;
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     return __pdfMemVault.find(x => x.id === id) || null;
   }
   async function getAllPdfsFromVault() {
@@ -36938,7 +36972,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       });
       try { db.close(); } catch (_) {}
       if (rows && rows.length) return rows;
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     return __pdfMemVault.map(stripPdfBinaryForMeta).filter(Boolean);
   }
   async function deletePdfFromVault(id) {
@@ -36950,7 +36984,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         tx.objectStore(PG_PDF_STORE).delete(id);
         tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
       });
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
   }
   function pickSafeAudioMime() {
     if (window.MediaRecorder && typeof MediaRecorder.isTypeSupported === 'function') {
@@ -37035,7 +37069,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         }
       }
       updateDocDeleteBtn();
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
   }
 
   function normalizeColumnBlocks(rawBlocks, colIdx, defaultX) {
@@ -37244,7 +37278,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         rec.lastSpot = { page: pdfCurrentPage, x: +pdfPointerNorm.x.toFixed(3), y: +pdfPointerNorm.y.toFixed(3) };
         await savePdfToVault(rec);
       }
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
   }
 
   async function loadNotesForCurrentDoc(docId) {
@@ -37267,7 +37301,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           scrollSpotlightIntoCenter();
         }
       }
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     updateDocHistoryBadge();
   }
 
@@ -37281,7 +37315,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         rec.lastSpot = { page: pdfCurrentPage, x: +pdfPointerNorm.x.toFixed(3), y: +pdfPointerNorm.y.toFixed(3) };
         await savePdfToVault(rec);
       }
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
   }
 
   function extractNoteTitle(replyText) {
@@ -37728,7 +37762,7 @@ ${text}` };
     try {
       const rec = await getPdfByIdFromVault(pdfCurrentId);
       if (rec) { rec.lastPage = pdfCurrentPage; await savePdfToVault(rec); }
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
   }
 
   function updatePointerBallCss() {
@@ -38749,7 +38783,7 @@ STRICT ZERO-SCRIPT-SWAPPING LAW (NON-NEGOTIABLE):
             pushIfGood(thumb, full, label, 5);
           }
         }
-      } catch (e) {}
+      } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     }
 
     candidates.sort((a, b) => b.score - a.score);
@@ -39021,7 +39055,7 @@ async function compressJsonToGzipB64(obj) {
       // WebKit/iOS Safari safe streaming pipe (eliminates writable backpressure deadlock & peak RAM spike)
       const ab = await new Response(new Blob([rawStr]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
       return 'GZ1:' + bytesToBase64Safe(new Uint8Array(ab));
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
   }
   return 'RAW1:' + bytesToBase64Safe(new TextEncoder().encode(rawStr));
 }
@@ -39126,14 +39160,14 @@ function clearAnyVaultIDB(vid) {
       if (db.objectStoreNames.contains(IDB_STORE)) stores.push(IDB_STORE);
       const tx = db.transaction(stores, 'readwrite');
       stores.forEach(s => tx.objectStore(s).clear());
-      tx.oncomplete = () => { try { db.close(); } catch (_) {} try { indexedDB.deleteDatabase(dbName); } catch (_) {} resolve(true); };
-      tx.onerror = () => { try { db.close(); } catch (_) {} try { indexedDB.deleteDatabase(dbName); } catch (_) {} resolve(false); };
+      tx.oncomplete = () => { try { db.close(); } catch (_) {} try { indexedDB.deleteDatabase(dbName); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); } resolve(true); };
+      tx.onerror = () => { try { db.close(); } catch (_) {} try { indexedDB.deleteDatabase(dbName); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); } resolve(false); };
     } catch (e) {
       try { db.close(); } catch (_) {}
-      try { indexedDB.deleteDatabase(dbName); } catch (_) {}
+      try { indexedDB.deleteDatabase(dbName); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       resolve(false);
     }
-  })).catch(() => { try { indexedDB.deleteDatabase(dbName); } catch (_) {} return false; });
+  })).catch(() => { try { indexedDB.deleteDatabase(dbName); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); } return false; });
 }
 function purgeVaultLocallyOnly(vid) {
   if (!vid || vid === 'default' || vid === DOC_PYQ_VAULT_ID) return;
@@ -39151,10 +39185,10 @@ function purgeVaultLocallyOnly(vid) {
       clearAnyVaultIDB(vid);
     }
   } catch (e) {
-    try { indexedDB.deleteDatabase('BrahmastraTitanVaultDB__' + vid); } catch (_) {}
+    try { indexedDB.deleteDatabase('BrahmastraTitanVaultDB__' + vid); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
   }
-  try { localStorage.removeItem('brahmastra_titan_os_library_v1__' + vid); } catch (e) {}
-  try { localStorage.removeItem('brahmastra_titan_os_active_ch_v1__' + vid); } catch (e) {}
+  try { localStorage.removeItem('pharma_guru_os_library_v1__' + vid); } catch (e) {}
+  try { localStorage.removeItem('pharma_guru_os_active_ch_v1__' + vid); } catch (e) {}
   try { if (typeof updateVaultSentinel === 'function') updateVaultSentinel(getVaultDbName(vid), 0, ''); } catch (e) {}
   const list = (typeof getVaultProfilesList === 'function') ? getVaultProfilesList().filter(x => x.id !== vid) : [];
   if (typeof saveVaultProfilesList === 'function') saveVaultProfilesList(list);
@@ -39239,7 +39273,7 @@ async function syncPacksWithCloud(silent) {
   try {
     // Wait for any in-flight local IDB save to complete before scanning packs
     if (typeof __lastIdbWritePromise !== 'undefined' && __lastIdbWritePromise) {
-      try { await __lastIdbWritePromise; } catch (e) {}
+      try { await __lastIdbWritePromise; } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     }
     // 1. Fetch Gist metadata & manifest (cache-busted for iPadOS/Safari freshness)
     const gRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId) + '?_t=' + Date.now(), { headers, cache: 'no-store' });
@@ -39265,7 +39299,7 @@ async function syncPacksWithCloud(silent) {
         }
         const parsed = JSON.parse(mText);
         if (parsed && parsed.packs) remoteManifest = parsed;
-      } catch (e) {}
+      } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     }
 
     // Merge deleted-vault tombstones across devices so deleted vaults NEVER resurrect
@@ -39559,9 +39593,9 @@ async function syncPacksWithCloud(silent) {
       if (typeof refreshVaultProfileSelect === 'function') refreshVaultProfileSelect();
       if (typeof renderChapterLibraryPills === 'function') renderChapterLibraryPills();
       if (typeof renderVaultManagerModal === 'function') renderVaultManagerModal();
-      if (typeof hydrateAllVaultFpMap === 'function') { try { await hydrateAllVaultFpMap(); } catch (_) {} }
+      if (typeof hydrateAllVaultFpMap === 'function') { try { await hydrateAllVaultFpMap(); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); } }
       if (window.TitanRecallArena && typeof window.TitanRecallArena.hydrateCrossVaultPacksAndPurge === 'function') {
-        try { await window.TitanRecallArena.hydrateCrossVaultPacksAndPurge(); } catch (_) {}
+        try { await window.TitanRecallArena.hydrateCrossVaultPacksAndPurge(); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       }
       if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
     }
@@ -39728,10 +39762,10 @@ async function handleGuestDeviceWipe() {
     const profiles = (typeof getVaultProfilesList === 'function') ? getVaultProfilesList() : [{ id: 'default' }];
     for (const pr of profiles) {
       const dbName = pr.id === 'default' ? 'BrahmastraTitanVaultDB' : ('BrahmastraTitanVaultDB__' + pr.id);
-      try { indexedDB.deleteDatabase(dbName); } catch (e) {}
+      try { indexedDB.deleteDatabase(dbName); } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     }
-    try { indexedDB.deleteDatabase('BrahmastraPdfVaultDB'); } catch (e) {}
-    try { indexedDB.deleteDatabase('BrahmastraFocusMusicDB'); } catch (e) {}
+    try { indexedDB.deleteDatabase('BrahmastraPdfVaultDB'); } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
+    try { indexedDB.deleteDatabase('BrahmastraFocusMusicDB'); } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     try { localStorage.clear(); } catch (e) {}
     showToast('🚪 Device 100% Wiped! Reloading clean...');
     setTimeout(() => location.reload(), 650);
@@ -40421,7 +40455,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (pinBtn) {
       const idx = Number(pinBtn.dataset.pinMsg);
       let hist = [];
-      try { hist = JSON.parse(safeGetStorage('brahmastra_titan_ask_chat_history_v3') || '[]'); } catch (er) {}
+      try { hist = JSON.parse(safeGetStorage('brahmastra_titan_ask_chat_history_v3') || '[]'); } catch (er) { if (typeof console !== 'undefined' && console.warn) console.warn(er); }
       const msg = hist[idx];
       if (!msg) return;
       const targetQid = msg.sourceQid || window.__activeGuruMcqId || null;
@@ -40563,7 +40597,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (p && typeof p.trackId === 'string') pref.trackId = p.trackId;
       if (p && typeof p.vol === 'number' && p.vol >= 0.05 && p.vol <= 1) pref.vol = p.vol;
     }
-  } catch (e) {}
+  } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
 
   let tracksCache = [];
   let isPlaying = false;
@@ -40807,7 +40841,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             if (!firstNewId) firstNewId = id;
             added++;
-          } catch (err) {}
+          } catch (err) { if (typeof console !== 'undefined' && console.warn) console.warn(err); }
         }
         e.target.value = '';
         isSavingFiles = false;
@@ -40997,7 +41031,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tx.oncomplete = () => resolve(true);
         tx.onerror = () => reject(tx.error);
       });
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
   }
 
   function getBatchQuestionsByIdx(batchIdx) {
@@ -42632,7 +42666,7 @@ ${chosenLens}
           });
           if (typeof safeSetStorage === 'function') safeSetStorage(newStateKey, JSON.stringify(st)); else localStorage.setItem(newStateKey, JSON.stringify(st));
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       if (srsTargetStems.size > 0 && typeof updateSrsUiBadges === 'function') {
         try { updateSrsUiBadges(); } catch (_) {}
       }
@@ -43379,7 +43413,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
           if (loaded && loaded.payload && Array.isArray(loaded.payload.questions) && loaded.payload.questions.length > 0) {
             syncedPack = Object.assign({}, loaded.meta, { payload: loaded.payload });
           }
-        } catch (_) {}
+        } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
         if (syncedPack) {
           if (typeof window.__titanSyncDocSetFromVaultPack === 'function') {
             window.__titanSyncDocSetFromVaultPack(info.cleanTitle, syncedPack.payload.questions);
@@ -43784,7 +43818,7 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
           return migrated;
         }
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     return tsMemSession;
   }
 
@@ -44364,9 +44398,9 @@ Return STRICT JSON array ONLY (no markdown fences, no prose):
 
     function tryParse(s) {
       if (!s) return null;
-      try { return JSON.parse(s); } catch (_) {}
-      try { return JSON.parse(cleanBasicJson(s)); } catch (_) {}
-      try { return JSON.parse(healJsonStr(s)); } catch (_) {}
+      try { return JSON.parse(s); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
+      try { return JSON.parse(cleanBasicJson(s)); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
+      try { return JSON.parse(healJsonStr(s)); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       return null;
     }
 
@@ -44561,7 +44595,7 @@ Return STRICT JSON array ONLY (zero markdown fences, zero prose). Every card MUS
             else localStorage.setItem(newStateKey, JSON.stringify(stObj));
             if (typeof safeRemoveStorage === 'function') safeRemoveStorage(oldStateKey);
           }
-        } catch (_) {}
+        } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       }
     }
 
@@ -44912,7 +44946,7 @@ Return STRICT JSON Array only.`;
       try {
         const prev = (typeof safeGetStorage === 'function') ? safeGetStorage(olKey) : localStorage.getItem(olKey);
         if (prev) olMap = JSON.parse(prev) || {};
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       olMap[tp.title] = clean;
       try {
         const val = JSON.stringify(olMap);
@@ -45191,7 +45225,7 @@ Return STRICT JSON Array only.`;
               + topicOl.slice(0, 28).map((x, idx) => `${idx + 1}. ${x.q} => ${String(x.a || '').replace(/\[\[|\]\]/g, '')}${x.trap ? ' [Trap: ' + x.trap + ']' : ''}`).join('\n') + '\n';
           }
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
 
       const sprintPrompt = `You are the Elite Council of 5 Indian Competitive Exam Grandmasters (v13.0 Pure JSON PYQ-Sniper Engine).
 TARGET MICRO-TOPIC CONTEXT:
@@ -47703,7 +47737,7 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
             return bgmBuffer;
           }
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
     bgmBuffer = buildProceduralBrownianRainBuffer(ctx);
     return bgmBuffer;
@@ -47744,8 +47778,7 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
       src.start(0);
       bgmSourceNode = src;
       applyBgmDucking(bgmIsSpeakingNow);
-    } catch (_) {
-    } finally {
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); } finally {
       bgmStarting = false;
     }
   }
@@ -48176,7 +48209,7 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
           return p;
         }
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     return null;
   }
 
@@ -48536,7 +48569,7 @@ Return STRICT JSON only.`;
           p.isFallback = false;
           notesObj = p;
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
 
     if (!notesObj) {
@@ -49682,7 +49715,7 @@ Return STRICT JSON only.`;
             parsedJson = obj.chapters;
             break;
           }
-        } catch (_) {}
+        } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       }
 
       if (!parsedJson || !parsedJson.length) return null;
@@ -49744,7 +49777,7 @@ Return STRICT JSON only.`;
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.macroTopics) && parsed.macroTopics.length) return parsed.macroTopics;
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
 
     if (!pdfDocInst) {
@@ -49782,12 +49815,12 @@ Return STRICT JSON only.`;
                 rawEntries.push({ title: item.title, startPage: pIdx + 1 });
               }
             }
-          } catch (_) {}
+          } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
         }
         const nonBoiler = rawEntries.filter(e => !_isBoilerplateHeading(e.title));
         if (nonBoiler.length >= 2) rawEntries = nonBoiler;
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
 
     // Tier 2: Deterministic Multi-Page Typography & Heading Scanner (Zero API cost)
     if (rawEntries.length < 2) {
@@ -49833,7 +49866,7 @@ Return STRICT JSON only.`;
               repeatLineFreq.set(norm, (repeatLineFreq.get(norm) || 0) + 1);
             }
           });
-        } catch (_) {}
+        } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
         if (i % 10 === 9) await new Promise(r => setTimeout(r, 0));
       }
 
@@ -49928,7 +49961,7 @@ Return STRICT JSON only.`;
         const tc = await page.getTextContent();
         const txt = (tc.items || []).map(it => String(it.str || '')).join(' ').replace(/\s+/g, ' ').trim();
         if (txt.length >= 20) pageTexts.push({ page: p, text: txt });
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
     const fullText = pageTexts.map(pt => `[Page ${pt.page}] ${pt.text}`).join('\n\n');
     if (fullText.trim().length < 60) {
@@ -50221,7 +50254,7 @@ Return STRICT JSON only.`;
         tx.oncomplete = () => resolve();
         tx.onerror = () => resolve();
       });
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
   }
 
   async function pmVaultLoadSegmentBuffer(memKey, segIdx) {
@@ -50303,7 +50336,7 @@ Return STRICT JSON only.`;
         tx.oncomplete = () => resolve();
         tx.onerror = () => resolve();
       });
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
   }
 
   async function downloadEpisodeWavFromVault(memKey, titleStr) {
@@ -50695,7 +50728,7 @@ Return STRICT JSON only.`;
                         tx2.oncomplete = () => res(); tx2.onerror = () => res();
                       });
                     }
-                  } catch (_) {}
+                  } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
                 }
               }
               if (activeCtx && activeCtx.memKey === job.epKey) {
@@ -50964,7 +50997,7 @@ Return STRICT JSON only.`;
           };
         }
       }
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     return { fingerprint: ctx.fingerprint, coveredIndices: [], transcriptTail: [], scriptCursor: 0, elapsedMs: 0, userDoubts: [], updatedAt: Date.now() };
   }
 
@@ -51214,7 +51247,7 @@ ${remainingBlock}
           return parsed;
         }
       }
-    } catch (e) {}
+    } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
 
     if (!window.__titanBatchApi || typeof window.__titanBatchApi.callText !== 'function') {
       throw new Error('NO_CALL_API');
@@ -51275,7 +51308,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       try {
         const p = JSON.parse(cleaned);
         if (p && Array.isArray(p.items) && p.items.length) return p;
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       const itemsIdx = cleaned.indexOf('"items"');
       const arrStart = itemsIdx >= 0 ? cleaned.indexOf('[', itemsIdx) : cleaned.indexOf('[');
       if (arrStart >= 0) {
@@ -51284,7 +51317,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
           try {
             const cand = JSON.parse(cleaned.slice(0, cut + 1).replace(/,\s*$/, '') + ']}');
             if (cand && Array.isArray(cand.items) && cand.items.length) return cand;
-          } catch (__) {}
+          } catch (__) { if (typeof console !== 'undefined' && console.warn) console.warn(__); }
           cut = cleaned.lastIndexOf('}', cut - 1);
         }
         const salvaged = [];
@@ -51302,7 +51335,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
               try {
                 const obj = JSON.parse(cleaned.slice(start, i + 1).replace(/,\s*([}\]])/g, '$1'));
                 if (obj && (obj.topic || obj.ans || obj.qText)) salvaged.push(obj);
-              } catch (__) {}
+              } catch (__) { if (typeof console !== 'undefined' && console.warn) console.warn(__); }
               start = -1;
             }
           }
@@ -51408,7 +51441,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
     try {
       const p = JSON.parse(cleaned);
       if (Array.isArray(p) && p.length) return p;
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     const salvaged = [];
     const reObj = /\{[^{}]*"s"\s*:\s*"(m|f)"[^{}]*"t"\s*:\s*"((?:[^"\\]|\\.)+)"[^{}]*\}/g;
     let m;
@@ -51416,7 +51449,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
       try {
         const obj = JSON.parse(m[0]);
         if (obj && obj.t) salvaged.push(obj);
-      } catch (__) {}
+      } catch (__) { if (typeof console !== 'undefined' && console.warn) console.warn(__); }
     }
     return salvaged.length ? salvaged : null;
   }
@@ -51592,7 +51625,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
             }
           }
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
 
     const buildFallbackTurns = (sliceItems) => buildInstantFallbackScript(sliceItems);
@@ -51630,7 +51663,7 @@ Return STRICT JSON ONLY (no markdown fences) with this schema:
             if (Array.isArray(pp.usedOpenersAndAnalogies)) usedOpenersAndAnalogies = pp.usedOpenersAndAnalogies.slice(0, 36);
           }
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
 
     // STAGE 1 & 2 AGENTIC SWARM (Deep Research -> Editorial Deduplication & Story Blueprint):
@@ -51750,7 +51783,7 @@ Return ONLY strict JSON:
           }
           workingItems = builtPlan;
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
 
     const totalChunks = Math.max(1, Math.ceil(workingItems.length / CHUNK_SIZE));
@@ -52019,7 +52052,7 @@ ${closingNote}
           if (auditedTurns && auditedTurns.length >= minAudited && !hasHeavyEnglishSentence(auditedTurns, isAcadDeep)) {
             chunkTurns = auditedTurns;
           }
-        } catch (_) {}
+        } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       }
       const cleanChunk = polishMasterScriptTurns(chunkTurns, ctx);
       allRawTurns = dedupeRepeatedTurnsAndSentences(allRawTurns.concat(cleanChunk));
@@ -52133,7 +52166,7 @@ ${closingNote}
         try {
           const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v5::' + tKey) : localStorage.getItem(MEM_PREFIX + 'bp_v5::' + tKey);
           if (rawBp) cachedTopicBp = JSON.parse(rawBp);
-        } catch (_) {}
+        } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       }
       if (cachedTopicBp && Array.isArray(cachedTopicBp.items) && cachedTopicBp.items.length) {
         customEpisodeCtx = cachedTopicBp;
@@ -52215,7 +52248,7 @@ ${closingNote}
       try {
         const rawBp = (typeof safeGetStorage === 'function') ? safeGetStorage(MEM_PREFIX + 'bp_v5::' + docKey) : localStorage.getItem(MEM_PREFIX + 'bp_v5::' + docKey);
         if (rawBp) cachedBp = JSON.parse(rawBp);
-      } catch (e) {}
+      } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
       if (contextSub) contextSub.textContent = `${customDocData.docName} · Page ${customDocData.pageNum}`;
       if (lobbyTitle) lobbyTitle.textContent = (cachedBp && cachedBp.chapterTitle) ? cachedBp.chapterTitle : `${customDocData.docName} (Page ${customDocData.pageNum})`;
       if (cachedBp && Array.isArray(cachedBp.items) && cachedBp.items.length) {
@@ -53408,7 +53441,7 @@ ${closingNote}
           ? data.candidates[0].content.parts.map(p => p.text || '').join('').trim()
           : '';
         if (txt) return txt;
-        } catch (_) {}
+        } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       }
     }
     if (window.__titanBatchApi && typeof window.__titanBatchApi.callText === 'function') {
@@ -53519,7 +53552,7 @@ ${closingNote}
           }
         }
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
 
     if (myGen !== sessionGen || myPlayGen !== playbackGen) return;
 
@@ -53581,7 +53614,7 @@ ${closingNote}
           }
           ctxReady = (ctxNow.state === 'running');
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
 
       // 1) Play Guru & Sona's LIVE SPOKEN AUDIO REPLY right inside the podcast FIRST!
       if (ctxReady) {
@@ -53923,7 +53956,7 @@ ${closingNote}
             masterScript = parsed.turns;
           }
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       if (!masterScript.length && episodeMem.coveredIndices.length < activeCtx.count) {
         masterScript = polishMasterScriptTurns(buildInstantFallbackScript(activeCtx.items), activeCtx);
       }
@@ -54772,7 +54805,7 @@ ${closingNote}
         const p = JSON.parse(raw);
         if (p && typeof p === 'object') return p;
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     return {};
   }
 
@@ -54877,7 +54910,7 @@ ${closingNote}
           return true;
         }
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     return false;
   }
 
@@ -55898,7 +55931,7 @@ ${closingNote}
     try {
       const slice1 = (lObj > 0) ? txt.slice(0, lObj + 1) : txt;
       return JSON.parse(baseClean(slice1));
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
 
     // Layer 2: Escape raw unescaped newlines/tabs inside JSON string literals
     const escapeInsideStrings = (s) => {
@@ -55919,7 +55952,7 @@ ${closingNote}
     try {
       const l2 = repaired.lastIndexOf('}');
       if (l2 > 0) return JSON.parse(repaired.slice(0, l2 + 1));
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
 
     // Layer 3: Truncated-JSON Auto-Salvage (recovers all complete objects in truncated "notes"/"mcqs"/"questions" arrays!)
     let cut = repaired.length;
@@ -55931,7 +55964,7 @@ ${closingNote}
         try {
           const obj = JSON.parse(candidate + suffix);
           if (obj && typeof obj === 'object') return obj;
-        } catch (_) {}
+        } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       }
       cut = lastBrace;
     }
@@ -56237,7 +56270,7 @@ ${closingNote}
         _acadWakeLock = await navigator.wakeLock.request('screen');
         _acadWakeLock.addEventListener('release', () => { _acadWakeLock = null; });
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
   }
   function _relAcadWakeLock() {
     try { if (_acadWakeLock) { _acadWakeLock.release().catch(() => {}); _acadWakeLock = null; } } catch (_) {}
@@ -57754,7 +57787,7 @@ CRITICAL ZERO-TRUNCATION & ACCURACY LAWS:
             const p = JSON.parse(str);
             if (Array.isArray(p) && p.length) return { units: p, verifiedSource: '' };
             if (p && Array.isArray(p.units) && p.units.length) return { units: p.units, verifiedSource: p.verifiedSource || '' };
-          } catch (_) {}
+          } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
           return null;
         };
         let out = tryParseObj(clean);
@@ -58003,7 +58036,7 @@ Unit 1: <Exact Unit Title>
         const fixSys = `You are a strict Devanagari Hindi Script Editor. Convert ALL Romanized/WhatsApp Hindi words ("ka, ke, ki, mein, aur, hai, tha, thi, jisne, hota...") in the given JSON into natural, crisp, exam-ready **देवनागरी हिंदी (Devanagari Unicode)** while keeping EVERY English technical term, thinker name, book title, code, formula, and backticked \`Keyword\` strictly in English Latin script. Preserve the EXACT JSON structure, keys, Markdown formatting, tables, and LaTeX. Return ONLY valid JSON.`;
         const fixed = await runner(`Convert ALL Roman Hinglish to pure देवनागरी हिंदी + English technical terms:\n${JSON.stringify(rawObj)}`, fixSys, { temperature: 0.15, maxOutputTokens: 16384, thinkingLevel: 'low', _skipDevaGuard: true });
         if (fixed && typeof fixed === 'object') return fixed;
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       return rawObj;
     }
 
@@ -58209,7 +58242,7 @@ STRICT ANTI-GIVEAWAY & OPTION SYMMETRY RULES (NON-NEGOTIABLE):
             setProg(true, `⚡ Recovering Unit ${u.unitNo}: ${String(u.title || '').slice(0, 26)}...`, 95);
             const s1P = `University: ${draft.university} (${draft.degree} ${draft.semester})\nSubject: ${draft.subject}${draft.paperCode ? ' (' + draft.paperCode + ')' : ''}\nUnit ${u.unitNo}: ${u.title}\nSyllabus Topics:\n${(u.topics || []).map((t, ti) => `${ti + 1}. ${t}`).join('\n')}`;
             let p1 = {};
-            try { p1 = await callJsonResilient(s1P, s1Sys, { temperature: 0.3, maxOutputTokens: 4096, thinkingLevel: 'low' }); } catch (_) {}
+            try { p1 = await callJsonResilient(s1P, s1Sys, { temperature: 0.3, maxOutputTokens: 4096, thinkingLevel: 'low' }); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
             const qL = Array.isArray(p1.questions) && p1.questions.length
               ? p1.questions
               : (u.topics && u.topics.length ? u.topics : [u.title || `Unit ${u.unitNo} Core Concepts`]).map(t => ({ topic: t, weight: '15 Marks · Long', frequency: '🔥 Most Expected', focusPoints: [] }));
@@ -60073,10 +60106,10 @@ ${docStyles}
         entries[k] = v;
         totalBytes += (k.length + v.length) * 2;
         if (k.includes('podcast_history') || k.includes('pm_hist')) {
-          try { const a = JSON.parse(v); if (Array.isArray(a)) podCount = Math.max(podCount, a.length); } catch (_) {}
+          try { const a = JSON.parse(v); if (Array.isArray(a)) podCount = Math.max(podCount, a.length); } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
         }
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     return { entries, keyCount: Object.keys(entries).length, podCount, kb: Math.max(1, Math.round(totalBytes / 1024)) };
   }
 
@@ -60265,6 +60298,7 @@ ${docStyles}
     active = false;
     clearTimeout(closeTimer);
     if (rafId) cancelAnimationFrame(rafId);
+    overlay.style.pointerEvents = 'none';
     overlay.classList.add('is-leaving');
     clearTimeout(goneTimer);
     goneTimer = setTimeout(() => {
@@ -60293,7 +60327,17 @@ ${docStyles}
 
   overlay.addEventListener('click', dismissIntro);
   window.__playShastryaIntro = playIntro;
-  playIntro();
+  var __skipIntro = false;
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) __skipIntro = true;
+    else if (window.sessionStorage && window.sessionStorage.getItem('shastrya_intro_seen_v1') === '1') __skipIntro = true;
+    else if (window.sessionStorage) window.sessionStorage.setItem('shastrya_intro_seen_v1', '1');
+  } catch (_) {}
+  if (__skipIntro) {
+    overlay.classList.add('is-gone');
+  } else {
+    playIntro();
+  }
 })();
 </script>
 
@@ -61469,7 +61513,7 @@ ${docStyles}
     try {
       const raw = localStorage.getItem(CFG_KEY);
       if (raw) return JSON.parse(raw);
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     return { repo: detectDefaultRepo(), token: '' };
   }
   function saveCfg(cfg) {
@@ -61523,7 +61567,7 @@ ${docStyles}
     try {
       const parsed = JSON.parse(localStorage.getItem(MANIFEST_CACHE_KEY) || '{}');
       if (parsed && typeof parsed === 'object') { manifestCache = parsed; return parsed; }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     return {};
   }
   function saveCachedManifest(obj) {
@@ -61546,7 +61590,7 @@ ${docStyles}
         saveCachedManifest(fresh);
         return fresh;
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     return cached;
   }
   // Silently pre-warm manifest cache on app boot for 0ms instant offline readiness
@@ -61606,7 +61650,7 @@ ${docStyles}
         const errObj = await resp.json();
         if (errObj && errObj.message) return String(errObj.message);
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     if (cfg.token && runObj && runObj.id) {
       try {
         const jResp = await fetch(
@@ -61621,7 +61665,7 @@ ${docStyles}
             return `Failed at step: ${failedStep.name} · Check Repo Secrets (GEMINI_API_KEYS) & Actions log`;
           }
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
     return '';
   }
@@ -63167,14 +63211,15 @@ body.srs-review-active #smj-home-stage,
   /* ---- Floating Resume Dock ---- */
   .smj-resume-dock {
     position: sticky;
-    bottom: 16px;
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
     z-index: 6;
     display: flex;
     justify-content: center;
     padding: 0 16px;
-    margin-top: -54px;
+    margin-top: 12px;
     pointer-events: none;
   }
+  .smj-resume-dock[aria-hidden="true"] { display: none !important; }
   .smj-resume-btn {
     pointer-events: auto;
     display: inline-flex;
@@ -65526,7 +65571,7 @@ body.srs-review-active #smj-home-stage,
     /* Expand main app wrapper so Header, Journey, Safari & Pro Quiz fill iPad edge-to-edge cleanly */
     .app-wrap {
       max-width: min(94vw, 960px) !important;
-      padding: 16px 20px 36px !important;
+      padding: max(18px, calc(env(safe-area-inset-top, 0px) + 12px)) 20px 36px !important;
     }
     /* Align Journey Hero Bar pixel-perfectly with .top-header above it */
     .smj-hero-bar {
@@ -66694,7 +66739,7 @@ body.theme-light .smj-review-sub { color: #475569; }
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) return JSON.parse(raw);
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     return { packs: {} };
   }
   function saveJourneyState(skipCloud) {
@@ -67891,7 +67936,7 @@ body.theme-light .smj-review-sub { color: #475569; }
         try {
           const sharded = await loadLearnLevelFromVaultDB(IDB_NAME, activePackId, levelNum);
           if (Array.isArray(sharded) && sharded.length) levelCards = sharded;
-        } catch (_) {}
+        } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       }
     }
     if (!levelCards.length) {
@@ -69976,7 +70021,7 @@ body.theme-light .smj-review-sub { color: #475569; }
           return parsed;
         }
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     return { days: {}, shields: 1, bestStreak: 0, celebratedDate: '', lastShieldAwardAt: 0 };
   }
 
@@ -71575,7 +71620,7 @@ body.theme-light .smj-review-sub { color: #475569; }
       if (!raw) return null;
       const c = JSON.parse(raw);
       if (c && c.owner && c.repo && c.token) return { owner: c.owner.trim(), repo: c.repo.trim(), branch: (c.branch || 'main').trim(), token: c.token.trim() };
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     return null;
   }
 
@@ -71798,7 +71843,7 @@ body.theme-light .smj-review-sub { color: #475569; }
     try {
       remoteManifest = await readGithubJsonFile(cfg, 'cloud_packs/manifest.json').catch(() => ({}));
       lastErrorObj = await readGithubJsonFile(cfg, 'cloud_jobs/last_error.json').catch(() => null);
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     if (refreshBtn && !silent) refreshBtn.textContent = '↻ Sync';
     renderCloudPanel();
     managePolling();
@@ -74375,7 +74420,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           return parsed;
         }
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     return { days: {} };
   }
 
@@ -75611,7 +75656,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           arr.forEach(id => { if (id) out.add(String(id)); });
           if (i > 0 && arr.length > 0) migrated = true;
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
     if (migrated && pk) {
       try { localStorage.setItem(HIDDEN_ROWS_PREFIX + pk, JSON.stringify(Array.from(out))); } catch (_) {}
@@ -75627,7 +75672,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       const meta = raw ? JSON.parse(raw) : {};
       meta[String(rowId)] = { hidden: Boolean(isHidden), updatedAt: Date.now() };
       localStorage.setItem(HIDDEN_META_PREFIX + packKey, JSON.stringify(meta));
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
   }
 
   function saveHiddenRowIds(packKey, hiddenSet, metaChangeOpt) {
@@ -75658,7 +75703,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           _recordHiddenMeta(leg, metaChangeOpt.rowId, metaChangeOpt.hidden);
         }
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     try { if (typeof scheduleAutoCloudSync === 'function') scheduleAutoCloudSync(); } catch (_) {}
   }
 
@@ -75831,7 +75876,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         try {
           const rec = await loadPackRecallBlocksFromIDB(keys[i]);
           if (rec && Array.isArray(rec.recallBlocks) && rec.recallBlocks.length > 0) return rec;
-        } catch (_) {}
+        } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       }
       return null;
     }
@@ -76070,7 +76115,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         _liveCrossVaultPacks = collected;
         _crossVaultHydrated = true;
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     // Also reconcile the active pack directly in case it is not yet in IDB library
     try {
       const actKey = getActivePackKey();
@@ -76084,7 +76129,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           reconcilePackFsrsKeys(actKey, validSet, hiddenSet, meta && meta.legacyStorageKey);
         }
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     purgeOrphanedLegacyRecallKeys();
     updateRecallBadges();
   }
@@ -76221,7 +76266,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           return openRecallArena();
         }
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     // 2. True Cross-Vault Smart Jump: scan ALL Vault profiles via IDB & match both storageKey + legacyStorageKey
     try {
       if (typeof getVaultProfilesList === 'function' && typeof readPacksFromAnyVaultIDB === 'function' && typeof jumpToGlobalSrsPack === 'function') {
@@ -76238,7 +76283,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           }
         }
       }
-    } catch (_) {}
+    } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     // 3. Fallback only if pack genuinely no longer exists
     if (typeof openSrsModal === 'function') {
       openSrsModal(false);
@@ -76350,7 +76395,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
             return stored.recallBlocks;
           }
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
     // 2. Fallback: in-memory payload.recallBlocks if present
     if (typeof currentPayload === 'object' && currentPayload && Array.isArray(currentPayload.recallBlocks) && currentPayload.recallBlocks.length > 0) {
@@ -76367,7 +76412,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   let arenaState = {
     open: false,
     packKey: '',
-    spotlight: (localStorage.getItem(SPOTLIGHT_KEY) !== '0'),
+    spotlight: (function () { try { return localStorage.getItem(SPOTLIGHT_KEY) !== '0'; } catch (_) { return true; } })(),
     blocks: [],
     rowIndex: new Map(), // rowId -> { block, row }
     fsrsMap: {},
@@ -77040,7 +77085,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
             if (existing && Array.isArray(existing.recallBlocks) && existing.recallBlocks.length > 0) {
               await savePackRecallBlocksToIDB(pk, existing.recallBlocks, hidSnap);
             }
-          } catch (_) {}
+          } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
         })();
       }
       pickNextActiveRow(item.rowId);
@@ -77313,7 +77358,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           if (existing && Array.isArray(existing.recallBlocks) && existing.recallBlocks.length > 0) {
             await savePackRecallBlocksToIDB(pk, existing.recallBlocks, hidSnap);
           }
-        } catch (_) {}
+        } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
       })();
     }
 
@@ -77842,7 +77887,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
             break;
           }
         }
-      } catch (_) {}
+      } catch (_) { if (typeof console !== 'undefined' && console.warn) console.warn(_); }
     }
     if (!curatedBlocks && typeof currentPayload === 'object' && currentPayload && Array.isArray(currentPayload.recallBlocks) && currentPayload.recallBlocks.length > 0) {
       curatedBlocks = currentPayload.recallBlocks;
