@@ -43920,6 +43920,9 @@ function _mergeSingleRecallRec(a, b) {
   } else if (!winner.lastReviewDate && Number(winner.lastReviewMs || 0) > 0 && typeof window.getStudyDateStr === 'function') {
     winner.lastReviewDate = window.getStudyDateStr(0, Number(winner.lastReviewMs));
   }
+  if ((!winner.state || winner.state === 'new') && Number(winner.reps || 0) > 0 && Number(winner.S || 0) > 0) {
+    winner.state = (Number(winner.dueAtMs || 0) > 0 && Number(winner.lastInterval || 0) === 0) ? 'relearning' : 'review';
+  }
   if (typeof winner.isLeech !== 'boolean') {
     winner.isLeech = Number(winner.lapses || 0) >= 6;
   }
@@ -76901,15 +76904,21 @@ ${docStyles}
       const base = rec || {};
       const now = Math.max(nowMs || Date.now(), Number(base.lastReviewMs || 0) + 1, Number(base.updatedAt || 0) + 1);
       const studyToday = getStudyDateStr(0, now);
-      const state = base.state || 'new';
       const reps = Number(base.reps || 0);
       const lapses = Number(base.lapses || 0);
-      const lastMs = Number(base.lastReviewMs || 0);
-      const lastReviewDate = base.lastReviewDate || (lastMs > 0 ? getStudyDateStr(0, lastMs) : studyToday);
-      const calendarElapsed = (state === 'new' || reps === 0) ? 0 : studyDayDiff(lastReviewDate, studyToday);
-
       const baseD = Number(base.D || 5.0);
       const baseS = Number(base.S || 0);
+      const state = (base.state && base.state !== 'new')
+        ? base.state
+        : ((reps > 0 && baseS > 0)
+            ? ((Number(base.dueAtMs || 0) > 0 && Number(base.lastInterval || 0) === 0) ? 'relearning' : 'review')
+            : (base.state || 'new'));
+      const lastMs = Number(base.lastReviewMs || 0);
+      const hasLastDate = Boolean(base.lastReviewDate || lastMs > 0);
+      const lastReviewDate = base.lastReviewDate || (lastMs > 0 ? getStudyDateStr(0, lastMs) : studyToday);
+      const calendarElapsed = (state === 'new' || reps === 0)
+        ? 0
+        : (hasLastDate ? studyDayDiff(lastReviewDate, studyToday) : Math.max(1, Number(base.lastInterval || 1)));
       const R = (state === 'review' && baseS > 0) ? this.forgettingCurve(calendarElapsed, baseS) : 1.0;
 
       let D = baseD;
@@ -77098,7 +77107,14 @@ ${docStyles}
       }
       if (!raw) return {};
       const parsed = JSON.parse(raw);
-      return (parsed && typeof parsed === 'object') ? parsed : {};
+      if (!parsed || typeof parsed !== 'object') return {};
+      Object.keys(parsed).forEach(rk => {
+        const rec = parsed[rk];
+        if (rec && typeof rec === 'object' && (!rec.state || rec.state === 'new') && Number(rec.reps || 0) > 0 && Number(rec.S || 0) > 0) {
+          rec.state = (Number(rec.dueAtMs || 0) > 0 && Number(rec.lastInterval || 0) === 0) ? 'relearning' : 'review';
+        }
+      });
+      return parsed;
     } catch (_) { return {}; }
   }
 
