@@ -21106,6 +21106,40 @@ body.theme-night .vault-hero-eyebrow {
 </style>
 </head>
 <body data-universe="mcq">
+<script id="titan-ios-early-detect">
+(function () {
+  'use strict';
+  try {
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+      (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    window.__titanIsIOS = isIOS;
+    if (isIOS && document.body) {
+      document.body.classList.add('titan-ios-device');
+    }
+    window.__titanLastUserInteractAt = Date.now();
+    // Safe QuotaExceededError guard on Storage.prototype.setItem for iPadOS Safari PWA
+    if (!window.__titanSafeStoragePatched && typeof Storage !== 'undefined' && Storage.prototype && typeof Storage.prototype.setItem === 'function') {
+      window.__titanSafeStoragePatched = true;
+      var _origSetItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) {
+        try {
+          return _origSetItem.call(this, k, v);
+        } catch (err) {
+          if (err && (err.name === 'QuotaExceededError' || err.name === 'SecurityError' || err.code === 22 || err.code === 1014 || err.code === 18)) {
+            if (typeof console !== 'undefined' && console.warn) {
+              console.warn('[TitanSafeStorage] QuotaExceededError suppressed for key:', k);
+            }
+            return;
+          }
+          throw err;
+        }
+      };
+    }
+  } catch (_) {}
+})();
+</script>
 <!-- SHASTRYA ARCHITECTURAL CINEMA INTRO (MASTERPIECE EDITION) -->
 <div id="shastrya-cinema-intro" role="presentation" aria-label="Shastrya">
 <script>(function(){try{var o=document.getElementById("shastrya-cinema-intro");if(!o)return;if((window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)||(window.sessionStorage&&window.sessionStorage.getItem("shastrya_intro_seen_v1")==="1")){o.classList.add("is-gone");o.style.pointerEvents="none";}}catch(_){}})();</script>
@@ -25348,6 +25382,7 @@ function getAudioCtx() {
   return audioCtx;
 }
 window.__titanGetSharedAudioCtx = getAudioCtx;
+window.__titanPeekSharedAudioCtx = function () { return audioCtx || null; };
 
 function playFeedbackSound(type) {
   if (!appState.soundOn) return;
@@ -26922,7 +26957,7 @@ async function jumpToGlobalSrsPack(vaultId, packId, autoStartDue) {
 }
 
 function checkDueBanner() {
-  srsLastLocalDate = getLocalDateStr(0);
+  srsLastLocalDate = (typeof window.getStudyDateStr === 'function') ? window.getStudyDateStr(0) : getLocalDateStr(0);
   updateSrsUiBadges();
   const dueIds = getDueQuestionIds();
   const banner = document.getElementById('due-banner');
@@ -27736,12 +27771,19 @@ function primeSilentAudioBuffer(ctx) {
   } catch (e) {}
 }
 function createSafeAudioCtx(preferredRate) {
+  if (typeof window.__titanGetSharedAudioCtx === 'function') {
+    const shared = window.__titanGetSharedAudioCtx();
+    if (shared) return shared;
+  }
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
+  let ctx = null;
   if (preferredRate) {
-    try { return new AC({ sampleRate: preferredRate }); } catch (e) {}
+    try { ctx = new AC({ sampleRate: preferredRate }); } catch (e) {}
   }
-  return new AC();
+  if (!ctx) ctx = new AC();
+  if (ctx && typeof window.__titanTrackAudioCtx === 'function') window.__titanTrackAudioCtx(ctx);
+  return ctx;
 }
 let guruHtml5Player = null;
 let guruActiveBlobUrl = null;
@@ -34074,19 +34116,26 @@ function bindEvents() {
       if (vM && vM.style.display === 'flex') closeVoiceModal();
     }
   });
+  // Lightweight 60s in-memory rollover check (ZERO IndexedDB reads inside setInterval!)
   let __srsLastTickDueCount = -1;
+  window.addEventListener('titan:study-day-rollover', () => {
+    if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
+  });
   setInterval(() => {
     if (document.hidden) return;
-    const nowDate = getLocalDateStr(0);
+    const nowDate = (typeof window.getStudyDateStr === 'function') ? window.getStudyDateStr(0) : getLocalDateStr(0);
     const curDueNow = (!appState || appState.srsPaused) ? 0 : getDueQuestionIds().length;
     const dayRolled = Boolean(srsLastLocalDate && nowDate !== srsLastLocalDate);
     const newlyMatured = (__srsLastTickDueCount >= 0 && curDueNow > __srsLastTickDueCount);
     __srsLastTickDueCount = curDueNow;
     if (dayRolled || newlyMatured) {
       checkDueBanner();
-      if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
-      if (dayRolled && curDueNow > 0 && !appState.srsPaused) {
-        showToast(`🌙 ${curDueNow} questions due for Today's Review`);
+      if (dayRolled) {
+        srsLastLocalDate = nowDate;
+        try { window.dispatchEvent(new CustomEvent('titan:study-day-rollover')); } catch (_) {}
+        if (curDueNow > 0 && !appState.srsPaused) {
+          showToast(`🌙 ${curDueNow} questions due for Today's Review`);
+        }
       } else if (newlyMatured && !appState.srsPaused) {
         showToast(`⏰ ${curDueNow} questions now due for Review`);
       }
@@ -35529,21 +35578,23 @@ function _mergeSingleRecallRec(a, b) {
   if (bReal && !aReal) {
     pickB = true;
   } else if (aReal && !bReal) {
-    pickB = Boolean(b.buriedUntil && Number(b.updatedAt || 0) > aActTs);
+    pickB = false; // NEVER overwrite a reviewed card's S/D/reps with an unreviewed buried placeholder!
   } else if (aReal && bReal) {
     const aRevMs = Number(a.lastReviewMs || 0);
     const bRevMs = Number(b.lastReviewMs || 0);
     const aReps = Number(a.reps || 0);
     const bReps = Number(b.reps || 0);
+    const aUpd = Math.max(Number(a.updatedAt || 0), aRevMs);
+    const bUpd = Math.max(Number(b.updatedAt || 0), bRevMs);
     const aDue = String(a.dueDate || '');
     const bDue = String(b.dueDate || '');
-    // Clock-skew shield: if timestamps are within 15m and one side clearly advanced reps & dueDate, prefer the advanced side
-    if (Math.abs(bRevMs - aRevMs) <= 900000 && bReps !== aReps) {
+    // Zero Ghost-Resurrection: prefer strictly higher reps first; if equal reps, prefer newer updatedAt/lastReviewMs
+    if (bReps !== aReps) {
       pickB = bReps > aReps;
+    } else if (bUpd !== aUpd) {
+      pickB = bUpd > aUpd;
     } else if (bRevMs !== aRevMs) {
       pickB = bRevMs > aRevMs;
-    } else if (bReps !== aReps) {
-      pickB = bReps > aReps;
     } else if (bDue !== aDue && aDue && bDue) {
       pickB = bDue > aDue; // Later dueDate = already cleared for today
     } else {
@@ -35558,6 +35609,21 @@ function _mergeSingleRecallRec(a, b) {
   }
   const winner = JSON.parse(JSON.stringify(pickB ? b : a));
   const loser = pickB ? a : b;
+  // Preserve FSRS-6 fields across Gist merges (lastReviewDate, state:'learning', isLeech, buriedUntilDate, revLog)
+  if (!winner.lastReviewDate && loser.lastReviewDate && Number(winner.lastReviewMs || 0) === Number(loser.lastReviewMs || 0)) {
+    winner.lastReviewDate = loser.lastReviewDate;
+  } else if (!winner.lastReviewDate && Number(winner.lastReviewMs || 0) > 0 && typeof window.getStudyDateStr === 'function') {
+    winner.lastReviewDate = window.getStudyDateStr(0, Number(winner.lastReviewMs));
+  }
+  if (typeof winner.isLeech !== 'boolean') {
+    winner.isLeech = Number(winner.lapses || 0) >= 6;
+  }
+  if (!winner.buriedUntilDate && loser.buriedUntilDate && Number(loser.updatedAt || 0) >= Number(winner.updatedAt || 0)) {
+    winner.buriedUntilDate = loser.buriedUntilDate;
+  }
+  if ((!Array.isArray(winner.revLog) || winner.revLog.length === 0) && Array.isArray(loser.revLog) && loser.revLog.length > 0) {
+    winner.revLog = loser.revLog.slice(-12);
+  }
   if (loser.mastered && !winner.mastered) {
     const winUnm = Math.max(Number(winner.masteredChangedAt || 0), Number(winner.resetAt || 0), Number(winner.undoneAt || 0));
     const losM = Number(loser.masteredChangedAt || loser.updatedAt || 0);
@@ -36416,18 +36482,25 @@ function initCloudSyncUI() {
   window.addEventListener('pagehide', () => {
     if (csAutoTimer || csPendingDirty) {
       try { localStorage.setItem(CS_NEEDS_FLUSH_KEY, '1'); } catch (_) {}
-      if (getCsRateLimitUntil() <= Date.now()) {
+      if (!csSyncInFlight && getCsRateLimitUntil() <= Date.now()) {
         clearTimeout(csAutoTimer);
         csAutoTimer = null;
         runCloudSyncNow(true, true);
       }
     }
   });
-  // Quiet 90s Zero-Write foreground pull heartbeat so iPad & Mobile stay in lockstep with ZERO wasted Gist writes
+  // iPadOS-Safe Throttled Foreground Pull Heartbeat (300s on iOS/iPadOS, 90s on desktop/Android; skips during Active Recall or recent interaction)
+  const __csHeartbeatMs = window.__titanIsIOS ? 300000 : 90000;
   setInterval(() => {
     if (document.hidden || csSyncInFlight) return;
+    if (document.body && document.body.classList.contains('recall-arena-open')) return;
+    const lastAct = Math.max(
+      Number(window.__titanLastUserInteractAt || 0),
+      Number(window.__titanRecallLastInteractAt || 0)
+    );
+    if (Date.now() - lastAct < 15000) return;
     triggerProgressResumeSync(false);
-  }, 90000);
+  }, __csHeartbeatMs);
 
   // Auto-pull on startup when connected & online
   const initCfg = getCloudSyncConfig();
@@ -36913,6 +36986,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     }
     document.body.setAttribute('data-universe', valid);
     safeSetStorage(PG_UNIVERSE_KEY, valid);
+    if (typeof window.__titanReclaimMemory === 'function') {
+      window.__titanReclaimMemory('universe_switch:' + valid);
+    }
     document.querySelectorAll('.pg-uni-btn').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-uni') === valid);
     });
@@ -36942,20 +37018,28 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
   window.__titanBatchApi = { callText: callTitanMultimodal, callStream: callTitanMultimodalStream, renderRich: renderColorfulGuruCard, hasKey: () => { try { return window.__titanBatchApi.getApiKeys().length > 0; } catch (e) { return false; } }, getApiKey: () => { try { const ks = window.__titanBatchApi.getApiKeys(); return ks[0] || ''; } catch (e) { return ''; } }, getApiKeys: () => { try { const c = getVoiceConfig() || {}; const primary = sanitizeTitanApiKey(c.apiKey); const list = []; if (primary) list.push(primary); (c.backupApiKeys || []).forEach(k => { const ck = sanitizeTitanApiKey(k); if (ck && !list.includes(ck)) list.push(ck); }); return list; } catch (e) { return []; } }, openKeyModal: () => { try { if (typeof openVoiceModal === 'function') openVoiceModal(); } catch (e) {} } };
 
+  let __pgPdfDbPromise = null;
   function openPdfDB() {
-    return new Promise((resolve, reject) => {
+    if (__pgPdfDbPromise) return __pgPdfDbPromise;
+    __pgPdfDbPromise = new Promise((resolve, reject) => {
       try {
-        if (typeof indexedDB === 'undefined') return reject(new Error('No IndexedDB'));
+        if (typeof indexedDB === 'undefined') { __pgPdfDbPromise = null; return reject(new Error('No IndexedDB')); }
         const req = indexedDB.open(PG_PDF_DB_NAME, 1);
         req.onupgradeneeded = () => {
           if (!req.result.objectStoreNames.contains(PG_PDF_STORE)) {
             req.result.createObjectStore(PG_PDF_STORE, { keyPath: 'id' });
           }
         };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      } catch (e) { reject(e); }
+        req.onsuccess = () => {
+          const db = req.result;
+          db.onclose = () => { __pgPdfDbPromise = null; };
+          db.onversionchange = () => { try { db.close(); } catch (_) {} __pgPdfDbPromise = null; };
+          resolve(db);
+        };
+        req.onerror = () => { __pgPdfDbPromise = null; reject(req.error); };
+      } catch (e) { __pgPdfDbPromise = null; reject(e); }
     });
+    return __pgPdfDbPromise;
   }
   function stripPdfBinaryForMeta(rec) {
     if (!rec) return null;
@@ -40277,16 +40361,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof window.syncStickyBarLifecycle === 'function') window.syncStickyBarLifecycle();
   }
 
-  // Refresh in-memory 10m due badges every 60s; scan multi-vault IndexedDB every 5m to save mobile battery
-  let __v45BgTick = 0;
+  // Ultra-lightweight 60s timer (<0.1ms): string day-rollover + in-memory 10m badges ONLY (ZERO IndexedDB/localStorage/JSON.parse)
+  let __v45LastStudyDay = (typeof window.getStudyDateStr === 'function') ? window.getStudyDateStr(0) : '';
   setInterval(() => {
-    if (document.visibilityState === 'visible') {
-      __v45BgTick++;
-      if (typeof updateSrsUiBadges === 'function') updateSrsUiBadges();
-      if (__v45BgTick % 5 === 0 && typeof scanGlobalSrsAcrossAllVaults === 'function') {
-        scanGlobalSrsAcrossAllVaults();
-      }
+    if (document.visibilityState !== 'visible') return;
+    const curStudyDay = (typeof window.getStudyDateStr === 'function') ? window.getStudyDateStr(0) : '';
+    if (curStudyDay && __v45LastStudyDay && curStudyDay !== __v45LastStudyDay) {
+      __v45LastStudyDay = curStudyDay;
+      try { window.dispatchEvent(new CustomEvent('titan:study-day-rollover')); } catch (_) {}
+    } else if (!__v45LastStudyDay && curStudyDay) {
+      __v45LastStudyDay = curStudyDay;
     }
+    if (typeof updateSrsUiBadges === 'function') updateSrsUiBadges();
   }, 60000);
 });
 </script>
@@ -40653,8 +40739,10 @@ document.addEventListener('DOMContentLoaded', () => {
     try { localStorage.setItem(FM_PREF_KEY, JSON.stringify(pref)); } catch (e) {}
   }
 
+  let __fmMusicDbPromise = null;
   function openMusicDB() {
-    return new Promise((resolve, reject) => {
+    if (__fmMusicDbPromise) return __fmMusicDbPromise;
+    __fmMusicDbPromise = new Promise((resolve, reject) => {
       try {
         const req = indexedDB.open(FM_DB_NAME, 2);
         req.onupgradeneeded = (ev) => {
@@ -40662,10 +40750,16 @@ document.addEventListener('DOMContentLoaded', () => {
           if (!db.objectStoreNames.contains(FM_META_STORE)) db.createObjectStore(FM_META_STORE, { keyPath: 'id' });
           if (!db.objectStoreNames.contains(FM_BLOB_STORE)) db.createObjectStore(FM_BLOB_STORE, { keyPath: 'id' });
         };
-        req.onsuccess = (ev) => resolve(ev.target.result);
-        req.onerror = (ev) => reject(ev.target.error);
-      } catch (e) { reject(e); }
+        req.onsuccess = (ev) => {
+          const db = ev.target.result;
+          db.onclose = () => { __fmMusicDbPromise = null; };
+          db.onversionchange = () => { try { db.close(); } catch (_) {} __fmMusicDbPromise = null; };
+          resolve(db);
+        };
+        req.onerror = (ev) => { __fmMusicDbPromise = null; reject(ev.target.error); };
+      } catch (e) { __fmMusicDbPromise = null; reject(e); }
     });
+    return __fmMusicDbPromise;
   }
 
   async function listTracksMeta() {
@@ -47008,7 +47102,9 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
   function ensurePlayCtx() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!playCtx || playCtx.state === 'closed') {
-      playCtx = new AC();
+      playCtx = (typeof window.__titanGetSharedAudioCtx === 'function' ? window.__titanGetSharedAudioCtx() : null) || (AC ? new AC() : null);
+      if (!playCtx) return null;
+      if (typeof window.__titanTrackAudioCtx === 'function') window.__titanTrackAudioCtx(playCtx);
       masterGain = playCtx.createGain();
       masterGain.gain.value = 1.0;
       masterGain.connect(playCtx.destination);
@@ -47930,6 +48026,7 @@ Return STRICT JSON array ONLY (same "id" for each item, zero markdown fences, ze
     let nextFlashAt = 420;
 
     let rainRafId = null;
+  window.__titanStopRainRaf = () => { if (rainRafId) { cancelAnimationFrame(rainRafId); rainRafId = null; } };
     let rainLastTs = 0;
     const drawRain = (ts) => {
       if (modal && modal.classList.contains('open') && stateConnected && !stateConnected.classList.contains('hidden')) {
@@ -53075,6 +53172,7 @@ ${closingNote}
   }
 
   let lipSyncRafId = null;
+  window.__titanStopLipSyncRaf = () => { if (lipSyncRafId) { cancelAnimationFrame(lipSyncRafId); lipSyncRafId = null; } };
   let pendingStartSegIdx = 0;
 
   function stopLipSyncRaf() {
@@ -54639,16 +54737,29 @@ ${closingNote}
   const FRAME_INTERVAL_MS = 50; // 20fps silky ambient motion
   const IDLE_SLEEP_MS = 12000;  // pause ambient SVG re-tessellation when user is quietly reading
 
+  function isLampMotionBlocked() {
+    if (window.__titanIsIOS) return true;
+    if (document.hidden) return true;
+    if (document.body && (
+      document.body.classList.contains('recall-arena-open') ||
+      document.body.classList.contains('modal-open') ||
+      document.body.classList.contains('titan-tab-hidden')
+    )) return true;
+    if (Date.now() - lastInteractionTs > IDLE_SLEEP_MS) return true;
+    return false;
+  }
+
   function wakeMotionEngine() {
     lastInteractionTs = Date.now();
-    if (rafId == null && !document.hidden) startLoop();
+    window.__titanLastUserInteractAt = lastInteractionTs;
+    if (rafId == null && !isLampMotionBlocked()) startLoop();
   }
   ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(evt => {
     window.addEventListener(evt, wakeMotionEngine, { passive: true });
   });
 
   function tick(ts) {
-    if (document.hidden) { rafId = null; return; }
+    if (isLampMotionBlocked()) { stopLoop(); return; }
     if (ts - lastFrameTs < FRAME_INTERVAL_MS) {
       rafId = requestAnimationFrame(tick);
       return;
@@ -54739,7 +54850,8 @@ ${closingNote}
   }
 
   function startLoop(force) {
-    if (rafId == null && (force || !document.hidden)) {
+    if (window.__titanIsIOS) { stopLoop(); return; }
+    if (rafId == null && !isLampMotionBlocked() && (force || !document.hidden)) {
       rafId = requestAnimationFrame(tick);
     }
   }
@@ -54751,11 +54863,12 @@ ${closingNote}
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopLoop();
+    if (document.hidden || isLampMotionBlocked()) stopLoop();
     else startLoop();
   });
 
-  startLoop(true);
+  if (!window.__titanIsIOS) startLoop(true);
+  window.__titanStopLampRaf = stopLoop;
   window.__titanRafEngineActive = () => rafId !== null;
 })();
 </script>
@@ -62148,6 +62261,7 @@ ${docStyles}
 
   let cloudCinemaActive = false;
   let cloudEqRaf = null;
+  window.__titanStopCloudEqRaf = () => { if (cloudEqRaf) { cancelAnimationFrame(cloudEqRaf); cloudEqRaf = null; } };
 
   function stopCloudEqLoop() {
     if (cloudEqRaf) { cancelAnimationFrame(cloudEqRaf); cloudEqRaf = null; }
@@ -66657,6 +66771,7 @@ body.theme-light .smj-review-sub { color: #475569; }
   let currentProLevelNum = null;
   let sharedAudioCtx = null;
   let vortexRafId = null;
+  window.__titanStopVortexRaf = () => { if (vortexRafId) { cancelAnimationFrame(vortexRafId); vortexRafId = null; } };
 
   /* ---- Shared Tactile Web Audio Choreography (Zero Context Leaks) ---- */
   function isSoundAllowed() {
@@ -71469,13 +71584,41 @@ body.theme-light .smj-review-sub { color: #475569; }
     };
     window.__titanObserveSmilSvgs = observeSmilSvgs;
     if (document.body && typeof MutationObserver !== 'undefined') {
-      let smilRaf = 0;
-      const mo = new MutationObserver(() => {
-        if (smilRaf) return;
-        smilRaf = requestAnimationFrame(() => {
-          smilRaf = 0;
-          observeSmilSvgs(document.body);
-        });
+      let smilDebounceTimer = 0;
+      const pendingSvgRoots = new Set();
+      const mo = new MutationObserver((mutations) => {
+        for (let m = 0; m < mutations.length; m++) {
+          const added = mutations[m].addedNodes;
+          if (!added || added.length === 0) continue;
+          for (let n = 0; n < added.length; n++) {
+            const node = added[n];
+            if (!node || node.nodeType !== 1) continue;
+            const tag = node.tagName ? node.tagName.toLowerCase() : '';
+            if (tag === 'svg' || (node.querySelector && node.querySelector('svg'))) {
+              pendingSvgRoots.add(node);
+            }
+          }
+        }
+        if (pendingSvgRoots.size === 0) return;
+        if (smilDebounceTimer) clearTimeout(smilDebounceTimer);
+        smilDebounceTimer = setTimeout(() => {
+          smilDebounceTimer = 0;
+          pendingSvgRoots.forEach((rootNode) => {
+            if (rootNode && rootNode.isConnected) {
+              const tag = rootNode.tagName ? rootNode.tagName.toLowerCase() : '';
+              if (tag === 'svg') {
+                if (!rootNode.dataset.smilObs) {
+                  rootNode.dataset.smilObs = '1';
+                  __observedSmilSvgs.add(rootNode);
+                  svgSmilObs.observe(rootNode);
+                }
+              } else {
+                observeSmilSvgs(rootNode);
+              }
+            }
+          });
+          pendingSvgRoots.clear();
+        }, 1000);
       });
       mo.observe(document.body, { childList: true, subtree: true });
       observeSmilSvgs(document.body);
@@ -72164,27 +72307,189 @@ button, .btn, .opt, .j-node, .j-pill, .smj-node, .bnav-btn, .pill-btn, [role="bu
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
 }
-/* 4. GPU-Accelerated Safari Runner & Companion (Zero WebKit Freeze) */
-.smj-sl-runner, #smj-sl-runner, #living-creature {
+/* 4. GPU-Accelerated Safari Runner & Companion (Desktop/Android only; stripped on iOS to save VRAM) */
+body:not(.titan-ios-device) .smj-sl-runner,
+body:not(.titan-ios-device) #smj-sl-runner,
+body:not(.titan-ios-device) #living-creature {
   will-change: transform;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   -webkit-transform: translateZ(0);
 }
-/* 5. Metal GPU Thermal & Battery Shield on iOS/iPadOS (Eliminate Scrolling backdrop-filter Stutter) */
-body.titan-ios-device .card,
-body.titan-ios-device .q-card,
-body.titan-ios-device .opt,
-body.titan-ios-device .top-bar,
-body.titan-ios-device .bnav-strip,
-body.titan-ios-device .smj-card,
-body.titan-ios-device .smj-pill,
-body.titan-ios-device .lc-card,
-body.titan-ios-device .stat-pill,
-body.titan-ios-device .floating-pill,
-body.titan-ios-device .mini-player-pill {
+/* 5. Complete iOS/iPadOS GPU VRAM Shield — Universal backdrop-filter Kill (0 GPU Blur Backing Stores) */
+body.titan-ios-device *,
+body.titan-ios-device *::before,
+body.titan-ios-device *::after {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+}
+/* Crisp Matte Surface Compensation on iOS/iPadOS (Light Themes — Light-Surface Components ONLY) */
+body.titan-ios-device .sticky-creature-bar,
+body.titan-ios-device .floating-pill,
+body.titan-ios-device .pdf-action-dock {
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+/* Always-Dark Components (White Text #F8FAFC in ALL themes) */
+body.titan-ios-device .guru-live-dock,
+body.titan-ios-device .toast,
+body.titan-ios-device .pm-continue-dock {
+  background: rgba(15, 23, 42, 0.97) !important;
+}
+body.titan-ios-device .modal-backdrop {
+  background: rgba(15, 23, 42, 0.72) !important;
+}
+/* Crisp Matte Surface Compensation on iOS/iPadOS (Dark / Night Theme) */
+body.titan-ios-device.theme-night .sticky-creature-bar,
+body.titan-ios-device.theme-night .guru-live-dock,
+body.titan-ios-device.theme-night .floating-pill,
+body.titan-ios-device.theme-night .toast,
+body.titan-ios-device.theme-night .pdf-action-dock,
+body.titan-ios-device.theme-night .pm-continue-dock {
+  background: rgba(15, 23, 42, 0.96) !important;
+}
+/* 6. Kill Animated filter: drop-shadow & Idle will-change on iOS/iPadOS */
+body.titan-ios-device .genie-lamp-svg,
+body.titan-ios-device #living-creature,
+body.titan-ios-device #living-creature *,
+body.titan-ios-device .smj-sl-runner,
+body.titan-ios-device #smj-sl-runner,
+body.titan-ios-device #nature-stage svg,
+body.titan-ios-device .sticky-creature-bar svg,
+body.titan-ios-device #genie-lamp-dock svg {
+  filter: none !important;
+  -webkit-filter: none !important;
+  will-change: auto !important;
+}
+body.titan-ios-device button {
+  will-change: auto !important;
+}
+/* 7. Pause Background Infinite CSS Animations When Covered or Hidden */
+body.titan-ios-device.recall-arena-open .nature-stage *,
+body.titan-ios-device.recall-arena-open #nature-stage *,
+body.titan-ios-device.recall-arena-open .sticky-creature-bar *,
+body.titan-ios-device.recall-arena-open #genie-lamp-dock *,
+body.titan-ios-device.recall-arena-open .biome-ambient-layer *,
+body.titan-ios-device.recall-arena-open .pm-backdrop *,
+body.titan-ios-device.modal-open .nature-stage *,
+body.titan-ios-device.modal-open #nature-stage *,
+body.titan-ios-device.modal-open .sticky-creature-bar *,
+body.titan-ios-device.modal-open #genie-lamp-dock *,
+body.titan-ios-device.modal-open .biome-ambient-layer *,
+body.titan-ios-device.modal-open .pm-backdrop *,
+body.titan-tab-hidden .nature-stage *,
+body.titan-tab-hidden #nature-stage *,
+body.titan-tab-hidden .sticky-creature-bar *,
+body.titan-tab-hidden #genie-lamp-dock *,
+body.titan-tab-hidden .biome-ambient-layer *,
+body.titan-tab-hidden .pm-backdrop * {
+  animation-play-state: paused !important;
+  -webkit-animation-play-state: paused !important;
+}
+/* 8. Windowed Active Recall Row Paint Isolation (B5) */
+.tra-row:not(.is-active) {
+  content-visibility: auto;
+  contain-intrinsic-size: 120px;
+}
+.tra-load-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 14px 0 22px;
+}
+.tra-load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  background: rgba(148, 163, 184, 0.14);
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* 9. Compact FSRS-6 Control Strip (Active Recall Header) */
+.tra-fsrs6-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  font-size: 12px;
+}
+.tra-fsrs6-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.tra-fsrs6-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.72;
+  letter-spacing: 0.02em;
+}
+.tra-fsrs6-pill {
+  min-height: 30px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  background: rgba(148, 163, 184, 0.08);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  line-height: 1.25;
+}
+.tra-fsrs6-pill.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+.tra-fsrs6-select {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tra-fsrs6-select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+body.theme-night .tra-fsrs6-select {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: rgba(148, 163, 184, 0.42);
+}
+body.theme-night .tra-fsrs6-select option {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+.tra-leech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.38);
+  color: #dc2626;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+body.theme-night .tra-leech-pill {
+  background: rgba(248, 113, 113, 0.18);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
 }
 </style>
 <script id="titan-ios-titanium-shield-js">
@@ -72236,6 +72541,103 @@ body.titan-ios-device .mini-player-pill {
       navigator.storage.persist().catch(() => {});
     }
   } catch (_) {}
+
+  // 2B. Centralized Memory Reclaimer (B4) — Cancels inactive RAFs, shrinks hidden canvases to 1x1, revokes stale ObjectURLs, suspends idle AudioContext
+  const __titanTrackedBlobUrls = new Set();
+  window.__titanTrackObjectUrl = function (url) {
+    if (typeof url === 'string' && url.startsWith('blob:')) __titanTrackedBlobUrls.add(url);
+    return url;
+  };
+  window.__titanRevokeStaleObjectUrls = function () {
+    __titanTrackedBlobUrls.forEach((u) => {
+      try { URL.revokeObjectURL(u); } catch (_) {}
+    });
+    __titanTrackedBlobUrls.clear();
+  };
+
+  window.__titanReclaimMemory = function (reason) {
+    try {
+      const pmEl = document.getElementById('podcast-mehfil-modal');
+      const pmIsOpen = Boolean(pmEl && pmEl.classList.contains('open'));
+      const forceStopAll = (reason === 'visibility_hidden' || reason === 'pagehide' || String(reason || '').startsWith('universe_switch'));
+
+      if (typeof window.__titanStopLampRaf === 'function') window.__titanStopLampRaf();
+
+      if (forceStopAll || !pmIsOpen) {
+        if (typeof window.__titanStopRainRaf === 'function') window.__titanStopRainRaf();
+        if (typeof window.__titanStopLipSyncRaf === 'function') window.__titanStopLipSyncRaf();
+        if (typeof window.__titanStopCloudEqRaf === 'function') window.__titanStopCloudEqRaf();
+      }
+
+      if (forceStopAll || reason !== 'shastrya-arcade-overlay_open') {
+        if (typeof window.__titanStopVortexRaf === 'function') window.__titanStopVortexRaf();
+      }
+    } catch (_) {}
+
+    // Shrink all hidden <canvas> elements to 1x1 to immediately release iOS GPU backing buffers
+    try {
+      const canvases = document.querySelectorAll('canvas');
+      for (let i = 0; i < canvases.length; i++) {
+        const cv = canvases[i];
+        if (!cv) continue;
+        const hiddenByAnc = !!(cv.closest('.hidden, [aria-hidden="true"]'));
+        const cs = (typeof getComputedStyle === 'function') ? getComputedStyle(cv) : null;
+        const isHidden = hiddenByAnc || cv.offsetParent === null || (cs && (cs.display === 'none' || cs.visibility === 'hidden'));
+        if (isHidden && (cv.width > 1 || cv.height > 1)) {
+          cv.width = 1;
+          cv.height = 1;
+        }
+      }
+    } catch (_) {}
+
+    // Revoke tracked stale Blob ObjectURLs on background/universe switch
+    if (reason === 'visibility_hidden' || reason === 'pagehide' || String(reason || '').startsWith('universe_switch')) {
+      window.__titanRevokeStaleObjectUrls();
+    }
+
+    // Suspend idle AudioContext on tab hide / pagehide (peek ONLY — never instantiate or resume!)
+    if (reason === 'visibility_hidden' || reason === 'pagehide') {
+      try {
+        if (typeof window.__titanPeekSharedAudioCtx === 'function') {
+          const ctx = window.__titanPeekSharedAudioCtx();
+          if (ctx && ctx.state === 'running' && typeof ctx.suspend === 'function') {
+            ctx.suspend().catch(() => {});
+          }
+        }
+      } catch (_) {}
+    }
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.body) document.body.classList.toggle('titan-tab-hidden', Boolean(document.hidden));
+    if (document.hidden) {
+      window.__titanReclaimMemory('visibility_hidden');
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    window.__titanReclaimMemory('pagehide');
+  });
+
+  // Track major full-screen modals to toggle body.modal-open and trigger memory reclaim
+  const __trackedModalIds = ['podcast-mehfil-modal', 'smj-learn-overlay', 'ol-studio-modal', 'shastrya-arcade-overlay'];
+  const __syncModalOpenState = (reason) => {
+    const anyOpen = __trackedModalIds.some((id) => {
+      const el = document.getElementById(id);
+      return Boolean(el && el.classList.contains('open'));
+    });
+    if (document.body) document.body.classList.toggle('modal-open', anyOpen);
+    window.__titanReclaimMemory(reason);
+  };
+  if (typeof MutationObserver !== 'undefined') {
+    __trackedModalIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      new MutationObserver(() => {
+        const isOpen = el.classList.contains('open');
+        __syncModalOpenState(id + (isOpen ? '_open' : '_close'));
+      }).observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
+  }
 
   // 3. iOS WebKit speechSynthesis 11-Second Anti-Freeze Watchdog (0% Idle CPU)
   if (isIOS && typeof window.speechSynthesis !== 'undefined') {
@@ -75296,6 +75698,24 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         <button type="button" class="tra-focus-btn active" id="tra-btn-focus" title="Cinema Spotlight (F)" aria-pressed="true" aria-label="Toggle Cinema Spotlight"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Focus</span></button>
       </div>
     </div>
+    <div class="tra-fsrs6-strip" id="tra-fsrs6-strip" aria-label="FSRS-6 Controls">
+      <div class="tra-fsrs6-group" id="tra-ret-group" role="group" aria-label="Desired Retention">
+        <span class="tra-fsrs6-lbl">FSRS-6 Target R:</span>
+        <button type="button" class="tra-fsrs6-pill" data-fsrsret="0.85">85%</button>
+        <button type="button" class="tra-fsrs6-pill active" data-fsrsret="0.90">90%</button>
+        <button type="button" class="tra-fsrs6-pill" data-fsrsret="0.93">93%</button>
+        <button type="button" class="tra-fsrs6-pill" data-fsrsret="0.95">95%</button>
+      </div>
+      <div class="tra-fsrs6-group">
+        <button type="button" class="tra-fsrs6-pill active" id="tra-btn-sibling-bury" aria-pressed="true" title="Automatically bury unreviewed sibling cards from the same parent MCQ until tomorrow">Bury Siblings: ON</button>
+        <select class="tra-fsrs6-select" id="tra-backlog-sort" aria-label="Queue Sort Mode" title="Backlog Shield Sort Mode">
+          <option value="topic">Topic Order</option>
+          <option value="urgent">Most Urgent (Lowest R)</option>
+          <option value="quick">Quick Wins (Shortest Interval)</option>
+          <option value="shuffle">Exam Shuffle</option>
+        </select>
+      </div>
+    </div>
     <div class="tra-progress-track"><div class="tra-progress-fill" id="tra-progress-fill"></div></div>
   </header>
 
@@ -75397,77 +75817,214 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   const RELEARN_MS = 10 * 60 * 1000;
 
   /* -------------------------------------------------------------------
-     1. OFFICIAL FSRS-5 ENGINE (19 Default Weights, Target R = 0.90)
+     1. OFFICIAL ANKI FSRS-6 ENGINE (21 Default Weights, Anki 25.07+ / fsrs-rs v6)
      ------------------------------------------------------------------- */
-  class TitanFSRS5 {
-    constructor(requestRetention = 0.90) {
-      this.w = [
-        0.40255, 1.18385, 3.173, 15.69105,
-        7.1949, 0.5345, 1.4604, 0.0046,
-        1.54575, 0.1192, 1.01925, 1.9395,
-        0.11, 0.29605, 2.2698, 0.2315,
-        2.9898, 0.51655, 0.6621
-      ];
-      this.R = requestRetention;
-      this.DECAY = -0.5;
-      this.FACTOR = 19 / 81;
+  const DESIRED_RETENTION_KEY = 'titan_fsrs_desired_retention';
+  const SIBLING_BURY_KEY = 'titan_fsrs_sibling_bury';
+  const LEECH_THRESHOLD = 6;
+  const FSRS6_DEFAULT_W = [
+    0.212,   // w[0]:  S0(Again)
+    1.2931,  // w[1]:  S0(Hard)
+    2.3065,  // w[2]:  S0(Good)
+    8.2956,  // w[3]:  S0(Easy)
+    6.4133,  // w[4]:  D0(Good) base
+    0.8334,  // w[5]:  D0 rating slope
+    3.0194,  // w[6]:  Difficulty delta scale
+    0.001,   // w[7]:  Mean reversion weight toward D0(Easy)
+    1.8722,  // w[8]:  Recall stability base exp
+    0.1666,  // w[9]:  Stability saturation exponent
+    0.796,   // w[10]: Retrievability forgetting boost
+    1.4835,  // w[11]: Forget stability base
+    0.0614,  // w[12]: Forget difficulty exponent
+    0.2629,  // w[13]: Forget stability exponent
+    1.6483,  // w[14]: Forget retrievability boost
+    0.6014,  // w[15]: Hard penalty
+    1.8729,  // w[16]: Easy bonus
+    0.5425,  // w[17]: Same-day stability rate
+    0.0912,  // w[18]: Same-day rating offset
+    0.0658,  // w[19]: Same-day stability decay exponent (NEW in FSRS-6)
+    0.1542   // w[20]: Trainable power-law forgetting curve decay (NEW in FSRS-6)
+  ];
+
+  // A2: 4:00 AM Anki Study-Day Rollover & DST-Proof Calendar Day Diff
+  function getStudyDateStr(offsetDays = 0, nowMs = Date.now()) {
+    const d = new Date(nowMs - 4 * 3600000); // 4:00 AM local day rollover (Anki default)
+    if (offsetDays) d.setDate(d.getDate() + offsetDays);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function studyDayDiff(fromDateStr, toDateStr) {
+    if (!fromDateStr || !toDateStr) return 0;
+    const [y1, m1, d1] = String(fromDateStr).split('-').map(Number);
+    const [y2, m2, d2] = String(toDateStr).split('-').map(Number);
+    if (!y1 || !y2) return 0;
+    const t1 = Date.UTC(y1, m1 - 1, d1, 12, 0, 0);
+    const t2 = Date.UTC(y2, m2 - 1, d2, 12, 0, 0);
+    return Math.max(0, Math.round((t2 - t1) / 86400000));
+  }
+
+  // A4: Official Anki Fuzz Range
+  function getFuzzRange(ivl) {
+    if (ivl < 2.5) return [Math.max(1, Math.round(ivl)), Math.max(1, Math.round(ivl))];
+    let delta = 0;
+    if (ivl < 7) delta = 0.15 * (ivl - 2.5);
+    else if (ivl < 20) delta = 0.15 * 4.5 + 0.10 * (ivl - 7);
+    else delta = 0.15 * 4.5 + 0.10 * 13 + 0.05 * (ivl - 20);
+    const minIvl = Math.max(2, Math.round(ivl - delta));
+    const maxIvl = Math.min(36500, Math.round(ivl + delta));
+    return [minIvl, Math.max(minIvl, maxIvl)];
+  }
+
+  function _deterministicHash(str) {
+    let h = 2166136261;
+    const s = String(str || '');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function buildDueCountByDateMap(fsrsMap) {
+    const counts = Object.create(null);
+    if (!fsrsMap || typeof fsrsMap !== 'object') return counts;
+    const keys = Object.keys(fsrsMap);
+    for (let i = 0; i < keys.length; i++) {
+      const r = fsrsMap[keys[i]];
+      if (!r || r.mastered || !r.dueDate) continue;
+      counts[r.dueDate] = (counts[r.dueDate] || 0) + 1;
+    }
+    return counts;
+  }
+
+  window.getStudyDateStr = getStudyDateStr;
+  window.studyDayDiff = studyDayDiff;
+  window.getFuzzRange = getFuzzRange;
+
+  function loadDesiredRetentionPref() {
+    try {
+      const v = parseFloat(localStorage.getItem(DESIRED_RETENTION_KEY));
+      if (!isNaN(v) && v >= 0.70 && v <= 0.99) return v;
+    } catch (_) {}
+    return 0.90;
+  }
+
+  function getSiblingBuryEnabled() {
+    try {
+      const v = localStorage.getItem(SIBLING_BURY_KEY);
+      if (v === '0') return false;
+    } catch (_) {}
+    return true;
+  }
+
+  class TitanFSRS6 {
+    constructor(desiredRetention = 0.90, customWeights = null) {
+      this.w = (Array.isArray(customWeights) && customWeights.length === 21)
+        ? customWeights.slice()
+        : FSRS6_DEFAULT_W.slice();
+      this.desiredRetention = this.clamp(Number(desiredRetention) || 0.90, 0.70, 0.99);
+      this.R = this.desiredRetention;
+      this.DECAY = -this.w[20]; // -0.1542
+      this.FACTOR = Math.pow(0.9, 1.0 / this.DECAY) - 1.0; // Ensures R(S, S) === 0.90 exactly
+    }
+
+    setDesiredRetention(dr) {
+      const next = this.clamp(Number(dr) || 0.90, 0.70, 0.99);
+      this.desiredRetention = next;
+      this.R = next;
+      return next;
     }
 
     clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
     initStability(rating) {
-      return Math.max(0.1, this.w[this.clamp(rating, 1, 4) - 1]);
+      const r = this.clamp(Math.round(rating), 1, 4);
+      return Math.max(0.1, this.w[r - 1]);
     }
 
     initDifficulty(rating) {
-      const g = this.clamp(rating, 1, 4);
-      return this.clamp(this.w[4] - Math.exp(this.w[5] * (g - 1)) + 1, 1.0, 10.0);
+      const r = this.clamp(Math.round(rating), 1, 4);
+      return this.clamp(this.w[4] - Math.exp(this.w[5] * (r - 1)) + 1.0, 1.0, 10.0);
     }
 
-    forgettingCurve(elapsedDays, stability) {
-      if (!stability || stability <= 0) return 0;
-      return Math.pow(1 + (this.FACTOR * Math.max(0, elapsedDays)) / stability, this.DECAY);
+    forgettingCurve(elapsedDays, S) {
+      if (!S || S <= 0) return 0;
+      if (elapsedDays <= 0) return 1.0;
+      return Math.pow(1.0 + (this.FACTOR * elapsedDays) / S, this.DECAY);
     }
 
-    nextIntervalDays(stability, applyFuzz = false) {
-      const raw = (stability / this.FACTOR) * (Math.pow(this.R, 1 / this.DECAY) - 1);
-      let days = Math.max(1, Math.round(raw));
-      if (applyFuzz && days >= 4) {
-        const delta = Math.max(1, Math.round(days * 0.05));
-        const offset = Math.floor(Math.random() * (2 * delta + 1)) - delta;
-        days = Math.max(2, days + offset);
+    rawIntervalDays(S, desiredRetention) {
+      const dr = this.clamp(desiredRetention || this.desiredRetention, 0.70, 0.99);
+      return (S / this.FACTOR) * (Math.pow(dr, 1.0 / this.DECAY) - 1.0);
+    }
+
+    nextIntervalDays(S, applyFuzz = false, ctx = null) {
+      const raw = this.rawIntervalDays(S, this.desiredRetention);
+      const baseDays = Math.min(36500, Math.max(1, Math.round(raw)));
+      if (!applyFuzz) return baseDays;
+      const [minIvl, maxIvl] = getFuzzRange(raw);
+      if (minIvl >= maxIvl) return Math.min(36500, Math.max(1, minIvl));
+      const nowMs = (ctx && ctx.nowMs) ? ctx.nowMs : Date.now();
+      const dueCountByDate = (ctx && ctx.dueCountByDate) ? ctx.dueCountByDate : null;
+      const seedStr = `${(ctx && ctx.rowId) || 'card'}|${(ctx && ctx.reps) || 0}|${(ctx && ctx.rating) || 3}`;
+      const baseHash = _deterministicHash(seedStr);
+      let bestIvl = minIvl;
+      let bestLoad = Infinity;
+      let bestTie = Infinity;
+      for (let ivl = minIvl; ivl <= maxIvl; ivl++) {
+        const dStr = getStudyDateStr(ivl, nowMs);
+        const load = dueCountByDate ? Number(dueCountByDate[dStr] || 0) : 0;
+        const tie = _deterministicHash(seedStr + '|' + ivl) ^ baseHash;
+        if (load < bestLoad || (load === bestLoad && tie < bestTie)) {
+          bestLoad = load;
+          bestTie = tie;
+          bestIvl = ivl;
+        }
       }
-      return Math.min(36500, days);
+      return Math.min(36500, Math.max(1, bestIvl));
     }
 
+    // Official Linear Damping (Eliminates Ease Hell)
     nextDifficulty(D, rating) {
       const d0Easy = this.initDifficulty(4);
-      const nextD = D - this.w[6] * (rating - 3);
-      return this.clamp(this.w[7] * d0Easy + (1 - this.w[7]) * nextD, 1.0, 10.0);
+      const deltaD = -this.w[6] * (rating - 3);
+      const dampedD = D + (deltaD * (10.0 - D)) / 9.0;
+      return this.clamp(this.w[7] * d0Easy + (1.0 - this.w[7]) * dampedD, 1.0, 10.0);
     }
 
+    // FSRS-6 Same-Day Short-Term Stability (uses w[19])
     shortTermStability(S, rating) {
-      return Math.max(0.1, S * Math.exp(this.w[17] * (rating - 3 + this.w[18])));
+      const safeS = Math.max(0.1, S);
+      let sInc = Math.exp(this.w[17] * (rating - 3 + this.w[18])) * Math.pow(safeS, -this.w[19]);
+      if (rating >= 3) sInc = Math.max(1.0, sInc);
+      return Math.max(0.1, safeS * sInc);
     }
 
     nextRecallStability(D, S, R, rating) {
-      const hardPenalty = rating === 2 ? this.w[15] : 1.0;
-      const easyBonus = rating === 4 ? this.w[16] : 1.0;
+      const hardPenalty = (rating === 2) ? this.w[15] : 1.0;
+      const easyBonus = (rating === 4) ? this.w[16] : 1.0;
+      const safeS = Math.max(0.1, S);
       const inc = Math.exp(this.w[8]) *
-        (11 - D) *
-        Math.pow(S, -this.w[9]) *
-        (Math.exp(this.w[10] * (1 - R)) - 1) *
+        (11.0 - D) *
+        Math.pow(safeS, -this.w[9]) *
+        (Math.exp((1.0 - R) * this.w[10]) - 1.0) *
         hardPenalty *
         easyBonus;
-      return Math.max(0.1, S * (1 + inc));
+      return Math.max(safeS, safeS * (1.0 + inc));
     }
 
+    // FSRS-6 Post-Lapse Stability with Stability Cap
     nextForgetStability(D, S, R) {
-      const post = this.w[11] *
+      const safeS = Math.max(0.1, S);
+      const sMin = safeS / Math.exp(this.w[17] * this.w[18]);
+      const sNew = this.w[11] *
         Math.pow(D, -this.w[12]) *
-        (Math.pow(S + 1, this.w[13]) - 1) *
-        Math.exp(this.w[14] * (1 - R));
-      return Math.max(0.1, Math.min(S, post));
+        (Math.pow(safeS + 1.0, this.w[13]) - 1.0) *
+        Math.exp((1.0 - R) * this.w[14]);
+      return Math.max(0.1, Math.min(sNew, sMin, safeS));
     }
 
     formatInterval(days, isRelearn) {
@@ -75478,79 +76035,111 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       return (days / 365).toFixed(1).replace(/\.0$/, '') + 'y';
     }
 
-    schedule(rec, rating, nowMs, applyFuzz = true) {
+    _computeCandidateStability(state, reps, baseD, baseS, calendarElapsed, R, rating) {
+      if (state === 'new' || reps === 0 || baseS <= 0) {
+        return {
+          D: this.initDifficulty(rating),
+          S: this.initStability(rating)
+        };
+      }
+      const nextD = this.nextDifficulty(baseD, rating);
+      if (state === 'learning' || state === 'relearning') {
+        return {
+          D: nextD,
+          S: this.shortTermStability(baseS, rating)
+        };
+      }
+      if (rating === 1) {
+        return {
+          D: nextD,
+          S: this.nextForgetStability(baseD, baseS, R)
+        };
+      }
+      return {
+        D: nextD,
+        S: (calendarElapsed === 0)
+          ? this.shortTermStability(baseS, rating)
+          : this.nextRecallStability(baseD, baseS, R, rating)
+      };
+    }
+
+    _computeMonotonicIntervals(state, reps, baseD, baseS, calendarElapsed, R, applyFuzz, ctx) {
+      const c2 = this._computeCandidateStability(state, reps, baseD, baseS, calendarElapsed, R, 2);
+      const c3 = this._computeCandidateStability(state, reps, baseD, baseS, calendarElapsed, R, 3);
+      const c4 = this._computeCandidateStability(state, reps, baseD, baseS, calendarElapsed, R, 4);
+
+      let i2 = this.nextIntervalDays(c2.S, applyFuzz, Object.assign({}, ctx, { rating: 2 }));
+      let i3 = this.nextIntervalDays(c3.S, applyFuzz, Object.assign({}, ctx, { rating: 3 }));
+      let i4 = this.nextIntervalDays(c4.S, applyFuzz, Object.assign({}, ctx, { rating: 4 }));
+
+      i2 = Math.max(1, i2);
+      i3 = Math.max(1, i3);
+      i4 = Math.max(1, i4);
+      if (i2 > i3) i2 = Math.max(1, i3);
+      if (i2 === i3 && i3 > 1) i2 = i3 - 1;
+      if (i4 <= i3) i4 = i3 + 1;
+
+      return { 2: i2, 3: i3, 4: i4, cand: { 2: c2, 3: c3, 4: c4 } };
+    }
+
+    schedule(rec, rating, nowMs, applyFuzz = true, ctx = null) {
       const base = rec || {};
       const now = Math.max(nowMs || Date.now(), Number(base.lastReviewMs || 0) + 1, Number(base.updatedAt || 0) + 1);
+      const studyToday = getStudyDateStr(0, now);
       const state = base.state || 'new';
       const reps = Number(base.reps || 0);
       const lapses = Number(base.lapses || 0);
       const lastMs = Number(base.lastReviewMs || 0);
-      const elapsedDays = lastMs > 0 ? Math.max(0, (now - lastMs) / DAY_MS) : 0;
+      const lastReviewDate = base.lastReviewDate || (lastMs > 0 ? getStudyDateStr(0, lastMs) : studyToday);
+      const calendarElapsed = (state === 'new' || reps === 0) ? 0 : studyDayDiff(lastReviewDate, studyToday);
 
-      let D = Number(base.D || 5.0);
-      let S = Number(base.S || 0);
+      const baseD = Number(base.D || 5.0);
+      const baseS = Number(base.S || 0);
+      const R = (state === 'review' && baseS > 0) ? this.forgettingCurve(calendarElapsed, baseS) : 1.0;
+
+      let D = baseD;
+      let S = baseS;
       let nextState = 'review';
       let nextLapses = lapses;
       let intervalDays = 1;
       let dueAtMs = 0;
 
-      if (state === 'new' || reps === 0 || S <= 0) {
-        D = this.initDifficulty(rating);
-        S = this.initStability(rating);
-        if (rating === 1) {
+      const scheduleCtx = {
+        nowMs: now,
+        rowId: (ctx && ctx.rowId) || base.rowId || 'card',
+        reps,
+        dueCountByDate: (ctx && ctx.dueCountByDate) || null
+      };
+
+      if (rating === 1) {
+        const c1 = this._computeCandidateStability(state, reps, baseD, baseS, calendarElapsed, R, 1);
+        D = c1.D;
+        S = c1.S;
+        intervalDays = 0;
+        dueAtMs = now + RELEARN_MS;
+        if (state === 'new' || reps === 0 || baseS <= 0) {
+          nextState = 'learning';
+          nextLapses = lapses; // DO NOT increment lapses on a new card!
+        } else if (state === 'learning' || state === 'relearning') {
+          nextState = state; // Preserve learning vs relearning, zero double-counting
+          nextLapses = lapses;
+        } else {
           nextState = 'relearning';
           nextLapses = lapses + 1;
-          intervalDays = 0;
-          dueAtMs = now + RELEARN_MS;
-        } else {
-          nextState = 'review';
-          intervalDays = this.nextIntervalDays(S, applyFuzz);
-          if (rating === 2 && intervalDays > 2) intervalDays = Math.max(1, Math.round(intervalDays * 0.6));
-        }
-      } else if (state === 'relearning') {
-        D = this.nextDifficulty(D, rating);
-        if (rating === 1) {
-          nextState = 'relearning';
-          nextLapses = lapses + 1;
-          S = Math.max(0.1, S * 0.8);
-          intervalDays = 0;
-          dueAtMs = now + RELEARN_MS;
-        } else {
-          nextState = 'review';
-          S = this.shortTermStability(S, rating);
-          intervalDays = rating === 2 ? 1 : rating === 3 ? Math.max(1, Math.min(2, this.nextIntervalDays(S, false))) : Math.max(2, this.nextIntervalDays(S, applyFuzz));
         }
       } else {
-        const R = this.forgettingCurve(elapsedDays, S);
-        D = this.nextDifficulty(D, rating);
-        if (rating === 1) {
-          nextState = 'relearning';
-          nextLapses = lapses + 1;
-          S = this.nextForgetStability(D, S, R);
-          intervalDays = 0;
-          dueAtMs = now + RELEARN_MS;
-        } else {
-          nextState = 'review';
-          if (elapsedDays < 1) {
-            S = this.shortTermStability(S, rating);
-          } else {
-            S = this.nextRecallStability(D, S, R, rating);
-          }
-          intervalDays = this.nextIntervalDays(S, applyFuzz);
-          const refGoodS = (elapsedDays < 1)
-            ? this.shortTermStability(Number(base.S || S), 3)
-            : this.nextRecallStability(D, Number(base.S || S), R, 3);
-          const goodInt = this.nextIntervalDays(refGoodS, false);
-          if (rating === 2) {
-            if (intervalDays > goodInt) intervalDays = Math.max(1, goodInt);
-            else if (intervalDays === goodInt && goodInt > 1) intervalDays = goodInt - 1;
-          } else if (rating === 4) {
-            if (intervalDays <= goodInt) intervalDays = goodInt + 1;
-          }
-        }
+        const mono = this._computeMonotonicIntervals(state, reps, baseD, baseS, calendarElapsed, R, applyFuzz, scheduleCtx);
+        D = mono.cand[rating].D;
+        S = mono.cand[rating].S;
+        nextState = 'review';
+        intervalDays = mono[rating];
       }
 
-      const dueDate = intervalDays > 0 ? localDateStrOffset(intervalDays) : localDateStrOffset(0);
+      const dueDate = intervalDays > 0 ? getStudyDateStr(intervalDays, now) : studyToday;
+      const dayOffset = Math.floor((now - 4 * 3600000) / DAY_MS);
+      const prevLog = Array.isArray(base.revLog) ? base.revLog : [];
+      const revLog = prevLog.concat([[dayOffset, rating, calendarElapsed, Math.round(S * 10) / 10]]).slice(-12);
+
       return {
         state: nextState,
         D: Number(D.toFixed(4)),
@@ -75558,11 +76147,15 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         dueDate,
         dueAtMs,
         lastReviewMs: now,
+        lastReviewDate: studyToday,
         lastInterval: intervalDays,
         reps: reps + 1,
         lapses: nextLapses,
+        isLeech: nextLapses >= LEECH_THRESHOLD,
         mastered: false,
         buriedUntil: null,
+        buriedUntilDate: null,
+        revLog,
         customPrompt: base.customPrompt || null,
         customAnswer: base.customAnswer || null,
         customNote: base.customNote || null,
@@ -75570,34 +76163,80 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       };
     }
 
-    previewLabels(rec, nowMs) {
+    previewLabels(rec, nowMs, ctx = null) {
       const now = nowMs || Date.now();
       return {
         1: '10m',
-        2: this.formatInterval(this.schedule(rec, 2, now, false).lastInterval, false),
-        3: this.formatInterval(this.schedule(rec, 3, now, false).lastInterval, false),
-        4: this.formatInterval(this.schedule(rec, 4, now, false).lastInterval, false)
+        2: this.formatInterval(this.schedule(rec, 2, now, true, ctx).lastInterval, false),
+        3: this.formatInterval(this.schedule(rec, 3, now, true, ctx).lastInterval, false),
+        4: this.formatInterval(this.schedule(rec, 4, now, true, ctx).lastInterval, false)
       };
     }
 
     currentRetrievability(rec, nowMs) {
-      if (!rec || !rec.S || !rec.lastReviewMs) return null;
-      const elapsed = Math.max(0, ((nowMs || Date.now()) - rec.lastReviewMs) / DAY_MS);
+      if (!rec || !rec.S || (!rec.lastReviewDate && !rec.lastReviewMs)) return null;
+      const now = nowMs || Date.now();
+      const today = getStudyDateStr(0, now);
+      const lastDate = rec.lastReviewDate || getStudyDateStr(0, rec.lastReviewMs);
+      const elapsed = studyDayDiff(lastDate, today);
       return Math.round(this.forgettingCurve(elapsed, rec.S) * 100);
+    }
+
+    // Helper for sibling burying (exposed for both UI and automated verification)
+    burySiblings(fsrsMap, ratedRowId, rowsList, nowMs = Date.now()) {
+      if (!fsrsMap || !ratedRowId || !Array.isArray(rowsList)) return 0;
+      const ratedRow = rowsList.find(r => r && r.rowId === ratedRowId);
+      if (!ratedRow) return 0;
+      const parentKeys = new Set();
+      if (ratedRow.parentMcqId != null && ratedRow.parentMcqId !== '') parentKeys.add('p:' + String(ratedRow.parentMcqId));
+      if (ratedRow.qNum != null && ratedRow.qNum !== '') parentKeys.add('q:' + String(ratedRow.qNum));
+      if (Array.isArray(ratedRow.linkedQids)) {
+        ratedRow.linkedQids.forEach(qid => {
+          if (qid != null && qid !== '') parentKeys.add('l:' + String(qid));
+        });
+      }
+      if (parentKeys.size === 0) return 0;
+      const studyToday = getStudyDateStr(0, nowMs);
+      const tomorrowStr = getStudyDateStr(1, nowMs);
+      let buriedCount = 0;
+      const buriedSnaps = [];
+      for (let i = 0; i < rowsList.length; i++) {
+        const sib = rowsList[i];
+        if (!sib || !sib.rowId || sib.rowId === ratedRowId) continue;
+        let isSib = false;
+        if (sib.parentMcqId != null && parentKeys.has('p:' + String(sib.parentMcqId))) isSib = true;
+        if (!isSib && sib.qNum != null && parentKeys.has('q:' + String(sib.qNum))) isSib = true;
+        if (!isSib && Array.isArray(sib.linkedQids)) {
+          for (let j = 0; j < sib.linkedQids.length; j++) {
+            if (parentKeys.has('l:' + String(sib.linkedQids[j]))) { isSib = true; break; }
+          }
+        }
+        if (!isSib) continue;
+        const sibRec = fsrsMap[sib.rowId];
+        if (!sibRec || sibRec.mastered) continue;
+        if (sibRec.lastReviewDate === studyToday) continue; // Already reviewed today
+        buriedSnaps.push({ rowId: sib.rowId, prev: JSON.parse(JSON.stringify(sibRec)) });
+        fsrsMap[sib.rowId] = Object.assign({}, sibRec, {
+          buriedUntilDate: tomorrowStr,
+          buriedUntil: studyToday,
+          updatedAt: Math.max(nowMs, Number(sibRec.updatedAt || 0) + 1)
+        });
+        buriedCount++;
+      }
+      this._lastBuriedSiblings = buriedSnaps;
+      return buriedCount;
     }
   }
 
-  const fsrsEngine = new TitanFSRS5(0.90);
-  window.TitanFSRS5 = TitanFSRS5;
+  const fsrsEngine = new TitanFSRS6(loadDesiredRetentionPref());
+  window.TitanFSRS6 = TitanFSRS6;
+  window.TitanFSRS5 = TitanFSRS6; // 100% backward-compatible alias
 
   /* -------------------------------------------------------------------
      2. STORAGE, DATE & PACK HELPERS
      ------------------------------------------------------------------- */
   function localDateStrOffset(addDays) {
-    if (typeof getLocalDateStr === 'function') return getLocalDateStr(addDays || 0);
-    const d = new Date();
-    d.setDate(d.getDate() + (addDays || 0));
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    return getStudyDateStr(addDays || 0);
   }
 
   function getActivePackKey() {
@@ -75680,8 +76319,9 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   function isRowDueNow(rec, todayStr, nowMs, includePendingRelearn = false) {
     if (!rec || rec.mastered) return false;
     const today = todayStr || localDateStrOffset(0);
+    if (rec.buriedUntilDate && rec.buriedUntilDate > today) return false;
     if (rec.buriedUntil && rec.buriedUntil >= today) return false;
-    if (rec.state === 'relearning') {
+    if (rec.state === 'learning' || rec.state === 'relearning') {
       if (includePendingRelearn) return true;
       return !rec.dueAtMs || rec.dueAtMs <= (nowMs || Date.now());
     }
@@ -76551,8 +77191,9 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       const rid = allRowIds[i];
       const rec = arenaState.fsrsMap[rid];
       if (!rec || rec.mastered) continue;
+      if (rec.buriedUntilDate && rec.buriedUntilDate > today) continue;
       if (rec.buriedUntil && rec.buriedUntil >= today) continue;
-      if (rec.state === 'relearning') {
+      if (rec.state === 'learning' || rec.state === 'relearning') {
         if (!rec.dueAtMs || rec.dueAtMs <= now) readyNow.push(rid);
         else pendingRelearn.push(rid);
       } else if (rec.dueDate && rec.dueDate <= today) {
@@ -76561,7 +77202,23 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     }
 
     let list = readyNow.length > 0 ? readyNow : pendingRelearn;
-    if (arenaState.order === 'shuffle' && arenaState.shuffledIds.length > 0) {
+    if (arenaState.order === 'urgent') {
+      list = list.slice().sort((a, b) => {
+        const ra = arenaState.fsrsMap[a];
+        const rb = arenaState.fsrsMap[b];
+        const retA = (ra && ra.S > 0) ? fsrsEngine.forgettingCurve(studyDayDiff(ra.lastReviewDate || getStudyDateStr(0, ra.lastReviewMs || now), today), ra.S) : 1.0;
+        const retB = (rb && rb.S > 0) ? fsrsEngine.forgettingCurve(studyDayDiff(rb.lastReviewDate || getStudyDateStr(0, rb.lastReviewMs || now), today), rb.S) : 1.0;
+        return retA - retB; // Lowest retrievability first (Most Urgent)
+      });
+    } else if (arenaState.order === 'quick') {
+      list = list.slice().sort((a, b) => {
+        const ra = arenaState.fsrsMap[a];
+        const rb = arenaState.fsrsMap[b];
+        const ivlA = Number(ra && ra.lastInterval || 0);
+        const ivlB = Number(rb && rb.lastInterval || 0);
+        return ivlA - ivlB; // Shortest interval first (Quick Wins)
+      });
+    } else if (arenaState.order === 'shuffle' && arenaState.shuffledIds.length > 0) {
       const rank = new Map();
       arenaState.shuffledIds.forEach((id, idx) => rank.set(id, idx));
       list = list.slice().sort((a, b) => (rank.get(a) ?? 999999) - (rank.get(b) ?? 999999));
@@ -76635,7 +77292,8 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       pre.style.display = 'none';
       post.style.display = 'grid';
       const rec = arenaState.fsrsMap[arenaState.activeRowId];
-      const labels = fsrsEngine.previewLabels(rec, Date.now());
+      const dueCountByDate = buildDueCountByDateMap(arenaState.fsrsMap);
+      const labels = fsrsEngine.previewLabels(rec, Date.now(), { rowId: arenaState.activeRowId, dueCountByDate });
       for (let r = 1; r <= 4; r++) {
         const el = document.getElementById('tra-int-' + r);
         if (el) el.textContent = labels[r];
@@ -76791,8 +77449,14 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
 
     // Always keep real Family Blocks intact (even in Exam Shuffle) so jumps smoothly traverse real Atlas context!
     const blocksToRender = arenaState.blocks;
-
     const hiddenSet = arenaState.hiddenRowIds || new Set();
+    const WINDOW_STEP = 40;
+    if (!arenaState.renderLimit || arenaState.renderLimit < WINDOW_STEP) arenaState.renderLimit = WINDOW_STEP;
+
+    // Pre-compute filtered blocks so we can window DOM to max renderLimit rows (auto-expanding if activeRowId is beyond window)
+    const filteredBlocks = [];
+    let totalMatchingRows = 0;
+    let activeRowPosition = -1;
     for (let bi = 0; bi < blocksToRender.length; bi++) {
       const blk = blocksToRender[bi];
       const rows = (blk.rows || []).filter(r => r && r.rowId && !hiddenSet.has(r.rowId));
@@ -76805,7 +77469,6 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         if (filter === 'all') return true;
         if (filter === 'mastered') return Boolean(rec && rec.mastered);
         if (filter === 'weak') return Boolean(rec && !rec.mastered && Number(rec.lapses || 0) >= 2);
-        // 'due' filter: if block has >= 1 due/active row, show due/active rows AND mastered siblings as uncovered landmarks!
         if (!hasDueInBlock) return false;
         const isDue = isRowDueNow(rec, today, now, true);
         if (isDue || r.rowId === arenaState.activeRowId) return true;
@@ -76813,6 +77476,24 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         return false;
       });
       if (matchingRows.length === 0) continue;
+      for (let ri = 0; ri < matchingRows.length; ri++) {
+        if (matchingRows[ri].rowId === arenaState.activeRowId) activeRowPosition = totalMatchingRows + ri;
+      }
+      totalMatchingRows += matchingRows.length;
+      filteredBlocks.push({ blk, rows, matchingRows });
+    }
+    if (activeRowPosition >= arenaState.renderLimit) {
+      arenaState.renderLimit = Math.ceil((activeRowPosition + 1) / WINDOW_STEP) * WINDOW_STEP;
+    }
+
+    let renderedRowsSoFar = 0;
+    for (let fi = 0; fi < filteredBlocks.length; fi++) {
+      if (renderedRowsSoFar >= arenaState.renderLimit) break;
+      const { blk, rows, matchingRows: allBlkRows } = filteredBlocks[fi];
+      const remainingBudget = arenaState.renderLimit - renderedRowsSoFar;
+      const matchingRows = allBlkRows.length > remainingBudget ? allBlkRows.slice(0, remainingBudget) : allBlkRows;
+      renderedRowsSoFar += matchingRows.length;
+
 
       const safeBlkId = escAttr(blk.blockId);
       const blockMasteredCnt = rows.filter(r => arenaState.fsrsMap[r.rowId]?.mastered).length;
@@ -76846,7 +77527,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         const isMastered = Boolean(rec && rec.mastered);
         const isActive = (r.rowId === arenaState.activeRowId);
         const isRevealed = isActive && arenaState.isRevealed;
-        const isLeech = Boolean(rec && Number(rec.lapses || 0) >= 4 && !isMastered);
+        const isLeech = Boolean(rec && (rec.isLeech || Number(rec.lapses || 0) >= LEECH_THRESHOLD) && !isMastered);
         const retPct = (!isMastered && rec && rec.S) ? fsrsEngine.currentRetrievability(rec, now) : null;
 
         const promptTxt = (rec && rec.customPrompt) || r.prompt;
@@ -76882,7 +77563,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
 
         const metaTags = [];
         if (isLeech) {
-          metaTags.push(`<span class="tra-leech-pill"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Leech · ${rec.lapses}</span></span>`);
+          metaTags.push(`<span class="tra-leech-pill"><svg class="ui-svg-ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>LEECH · ${rec.lapses}</span></span>`);
           metaTags.push(`<button type="button" class="tra-fix-genie-btn" data-trafix="${safeRowId}">🪔 Fix with Genie</button>`);
         }
         if (retPct !== null && !isMastered) {
@@ -76911,6 +77592,11 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       html += `</section>`;
     }
 
+    const hiddenByWindow = Math.max(0, totalMatchingRows - renderedRowsSoFar);
+    if (hiddenByWindow > 0) {
+      html += `<div class="tra-load-more-wrap"><button type="button" class="tra-load-more-btn" id="tra-load-more-btn">Load More (${hiddenByWindow} remaining)</button></div>`;
+    }
+
     if (visibleRowsTotal === 0 && filter !== 'due') {
       html = `<div class="tra-empty-banner">
         <div class="tra-empty-title">${filter === 'weak' ? 'No Weak Cards' : filter === 'mastered' ? 'No Mastered Cards' : 'No Cards Found'}</div>
@@ -76921,6 +77607,15 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     inner.innerHTML = html;
     updateTopbarStats();
     updateBottomDock();
+
+    // Wire windowed DOM Load More button if present
+    const loadMoreBtn = document.getElementById('tra-load-more-btn');
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', () => {
+        arenaState.renderLimit = (arenaState.renderLimit || 40) + 40;
+        renderAtlasStream(false);
+      });
+    }
 
     // Wire empty-state / completion buttons if present
     const seedBtn = document.getElementById('tra-seed-15');
@@ -77042,8 +77737,18 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     arenaState.isRevealed = false; // Immediate lock prevents double-rating during 110ms pulse
     pushUndo(rid);
     const prevRec = arenaState.fsrsMap[rid] || null;
-    const nextRec = fsrsEngine.schedule(prevRec, rating, Date.now(), true);
+    const nowTs = Date.now();
+    const dueCountByDate = buildDueCountByDateMap(arenaState.fsrsMap);
+    const nextRec = fsrsEngine.schedule(prevRec, rating, nowTs, true, { rowId: rid, dueCountByDate });
     arenaState.fsrsMap[rid] = nextRec;
+    if (getSiblingBuryEnabled()) {
+      const allRowsFlat = [];
+      arenaState.blocks.forEach(b => (b.rows || []).forEach(r => { if (r && r.rowId) allRowsFlat.push(r); }));
+      const buriedCnt = fsrsEngine.burySiblings(arenaState.fsrsMap, rid, allRowsFlat, nowTs);
+      if (buriedCnt > 0 && arenaState.undoStack.length > 0 && Array.isArray(fsrsEngine._lastBuriedSiblings)) {
+        arenaState.undoStack[arenaState.undoStack.length - 1].buriedSiblings = fsrsEngine._lastBuriedSiblings.slice();
+      }
+    }
     if (rating > 1) arenaState.sessionDone++;
     saveRecallMap(arenaState.packKey, arenaState.fsrsMap);
     if (rating > 1) {
@@ -77120,6 +77825,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     };
     arenaState.fsrsMap[rid] = Object.assign({}, cur, {
       buriedUntil: localDateStrOffset(0),
+      buriedUntilDate: localDateStrOffset(1),
       updatedAt: now
     });
     saveRecallMap(arenaState.packKey, arenaState.fsrsMap);
@@ -77180,10 +77886,17 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       arenaState.fsrsMap[item.rowId] = {
         state: 'new', D: 5.0, S: 0, dueDate: localDateStrOffset(0), dueAtMs: 0,
         lastReviewMs: 0, lastInterval: 0, reps: 0, lapses: 0,
-        mastered: false, buriedUntil: null,
+        mastered: false, buriedUntil: null, buriedUntilDate: null,
         customPrompt: null, customAnswer: null, customNote: null,
         updatedAt: undoTs, undoneAt: undoTs
       };
+    }
+    if (Array.isArray(item.buriedSiblings)) {
+      item.buriedSiblings.forEach(sb => {
+        if (sb && sb.rowId && sb.prev) {
+          arenaState.fsrsMap[sb.rowId] = Object.assign({}, sb.prev, { updatedAt: undoTs, undoneAt: undoTs });
+        }
+      });
     }
     const wasDoneBeforeUndo = arenaState.sessionDone > item.prevSessionDone;
     arenaState.sessionDone = item.prevSessionDone;
@@ -77232,6 +77945,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
   function setArenaFilter(f) {
     _clearPendingAdvance();
     arenaState.filter = f;
+    arenaState.renderLimit = 40;
     document.querySelectorAll('#tra-filter-group .tra-seg-btn').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-trafilter') === f);
     });
@@ -77254,6 +77968,8 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     }
     const btn = document.getElementById('tra-btn-order');
     if (btn) btn.innerHTML = arenaState.order === 'shuffle' ? '<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span>Exam Shuffle</span>' : '<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Topic Order</span>';
+    const sortSelSync = document.getElementById('tra-backlog-sort');
+    if (sortSelSync) sortSelSync.value = arenaState.order;
     pickNextActiveRow(null);
     renderAtlasStream(true);
   }
@@ -77905,6 +78621,8 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     });
     const ordBtn = document.getElementById('tra-btn-order');
     if (ordBtn) ordBtn.innerHTML = '<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Topic Order</span>';
+    const sortSelInit = document.getElementById('tra-backlog-sort');
+    if (sortSelInit) sortSelInit.value = arenaState.order || 'topic';
 
     const initialDueCount = pickNextActiveRow(null);
     arenaState.sessionTotalDue = initialDueCount;
@@ -77914,8 +78632,10 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       ov.classList.add('open');
       ov.setAttribute('aria-hidden', 'false');
     }
+    arenaState.renderLimit = 40;
     document.body.classList.add('recall-arena-open');
     arenaState.open = true;
+    if (typeof window.__titanReclaimMemory === 'function') window.__titanReclaimMemory('recall_open');
     renderAtlasStream(true);
     syncRecallGenieLive('recall_open');
   }
@@ -77931,6 +78651,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     }
     document.body.classList.remove('recall-arena-open');
     arenaState.open = false;
+    if (typeof window.__titanReclaimMemory === 'function') window.__titanReclaimMemory('recall_close');
     if ((arenaState.sessionDone > 0 || arenaState.undoStack.length > 0) && typeof scheduleAutoCloudSync === 'function') {
       scheduleAutoCloudSync({ immediate: true });
     }
@@ -78176,6 +78897,69 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     const focusBtn = document.getElementById('tra-btn-focus');
     if (focusBtn) focusBtn.addEventListener('click', toggleSpotlightMode);
     syncSpotlightUI();
+
+    // FSRS-6 Control Strip: Desired Retention (85/90/93/95%), Sibling Bury Toggle, Backlog Shield Sort
+    const syncFsrs6ControlsUI = () => {
+      const curRet = fsrsEngine.desiredRetention;
+      document.querySelectorAll('#tra-ret-group [data-fsrsret]').forEach(b => {
+        const val = parseFloat(b.getAttribute('data-fsrsret'));
+        b.classList.toggle('active', Math.abs(val - curRet) < 0.005);
+      });
+      const sibBtn = document.getElementById('tra-btn-sibling-bury');
+      if (sibBtn) {
+        const on = getSiblingBuryEnabled();
+        sibBtn.classList.toggle('active', on);
+        sibBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        sibBtn.textContent = on ? 'Bury Siblings: ON' : 'Bury Siblings: OFF';
+      }
+      const sortSel = document.getElementById('tra-backlog-sort');
+      if (sortSel) sortSel.value = arenaState.order || 'topic';
+    };
+    document.querySelectorAll('#tra-ret-group [data-fsrsret]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = parseFloat(btn.getAttribute('data-fsrsret'));
+        if (!isNaN(val)) {
+          fsrsEngine.setDesiredRetention(val);
+          try { localStorage.setItem(DESIRED_RETENTION_KEY, String(val)); } catch (_) {}
+          syncFsrs6ControlsUI();
+          updateBottomDock();
+          if (typeof showToast === 'function') showToast(`FSRS-6 Target Retention set to ${Math.round(val * 100)}%`);
+        }
+      });
+    });
+    const sibBtn = document.getElementById('tra-btn-sibling-bury');
+    if (sibBtn) {
+      sibBtn.addEventListener('click', () => {
+        const next = !getSiblingBuryEnabled();
+        try { localStorage.setItem(SIBLING_BURY_KEY, next ? '1' : '0'); } catch (_) {}
+        syncFsrs6ControlsUI();
+        if (typeof showToast === 'function') showToast(next ? 'Sibling Burying: ON' : 'Sibling Burying: OFF');
+      });
+    }
+    const sortSel = document.getElementById('tra-backlog-sort');
+    if (sortSel) {
+      sortSel.addEventListener('change', () => {
+        const mode = sortSel.value || 'topic';
+        arenaState.order = mode;
+        if (mode === 'shuffle') {
+          const ids = Array.from(arenaState.rowIndex.keys());
+          for (let i = ids.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
+          }
+          arenaState.shuffledIds = ids;
+        }
+        const ordBtnSync = document.getElementById('tra-btn-order');
+        if (ordBtnSync) {
+          const lblMap = { topic: 'Topic Order', shuffle: 'Exam Shuffle', urgent: 'Most Urgent', quick: 'Quick Wins' };
+          const spanEl = ordBtnSync.querySelector('span');
+          if (spanEl) spanEl.textContent = lblMap[mode] || 'Topic Order';
+        }
+        pickNextActiveRow(null);
+        renderAtlasStream(true);
+      });
+    }
+    syncFsrs6ControlsUI();
 
     // Bottom Dock
     const showBtn = document.getElementById('tra-btn-show');
