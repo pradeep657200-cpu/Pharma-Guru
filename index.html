@@ -4191,10 +4191,10 @@ body[data-universe="pdf"] #btn-royal-scroll {
 /* LEFT-EDGE VERTICAL ROYAL SCROLL ROD (Whisper-quiet carved wood & antique-gold finial handle — zero reading distraction!) */
 .royal-scroll-rod-btn {
   position: fixed;
-  left: 4px;
+  left: 0;
   bottom: calc(9px + env(safe-area-inset-bottom, 0px));
   z-index: 1009;
-  width: 24px;
+  width: 36px;
   height: 50px;
   padding: 0;
   margin: 0;
@@ -8044,7 +8044,7 @@ body.theme-night .q-card {
 }
 
 /* B. APPLE LIQUID WATER-DROP GLASS — STRICTLY ON BUTTONS & INTERACTIVE PILLS */
-.ctrl-btn,
+.ctrl-btn:not(.active):not(.btn-primary):not(.btn-success),
 .bsn-pill-btn,
 .ts-seg-btn,
 .ts-chip,
@@ -19511,17 +19511,21 @@ body.recall-arena-open { overflow: hidden !important; }
 /* v5.4.9 Active Recall Arena: Calm Bottom-Right 3D Golden Magic Lamp (Cascade-Immune + Optical Symmetry) */
 body.recall-arena-open #genie-lamp-dock {
   display: flex !important;
-  right: max(10px, env(safe-area-inset-right, 0px)) !important;
-  bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+  right: max(6px, env(safe-area-inset-right, 0px)) !important;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
   transform: none !important;
   opacity: 1 !important;
   z-index: 9610 !important;
 }
 body.recall-arena-open #genie-lamp-dock .genie-lamp-btn {
-  opacity: 0.72 !important;
-  transform: scale(0.86);
+  opacity: 0.56 !important;
+  transform: scale(0.76);
   transform-origin: bottom right;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+body.recall-arena-open.theme-night #genie-lamp-dock .genie-lamp-btn::before {
+  opacity: 0.34 !important;
+  transform: scale(0.72);
 }
 body.recall-arena-open #genie-lamp-dock .genie-lamp-btn:hover,
 body.recall-arena-open #genie-lamp-dock .genie-lamp-btn:active,
@@ -19736,7 +19740,8 @@ body.recall-arena-open.genie-speaker-open #genie-lamp-dock {
 }
 .tra-prompt {
   font-size: 0.98rem;
-  line-height: 1.66;
+  line-height: 1.78;
+  padding-block: 2px;
   font-weight: 700;
   letter-spacing: -0.006em;
   color: var(--tra-ink);
@@ -19793,7 +19798,8 @@ body.recall-arena-open.genie-speaker-open #genie-lamp-dock {
   flex: 1 1 auto;
   min-width: 0;
   font-size: 0.96rem;
-  line-height: 1.66;
+  line-height: 1.78;
+  padding-block: 2px;
   font-weight: 700;
   color: var(--tra-ink);
   word-break: break-word;
@@ -72432,8 +72438,8 @@ body.titan-tab-hidden .pm-backdrop * {
   letter-spacing: 0.02em;
 }
 .tra-fsrs6-pill {
-  min-height: 30px;
-  padding: 5px 10px;
+  min-height: 36px;
+  padding: 6px 11px;
   border-radius: 999px;
   border: 1px solid rgba(148, 163, 184, 0.36);
   background: rgba(148, 163, 184, 0.08);
@@ -72450,8 +72456,8 @@ body.titan-tab-hidden .pm-backdrop * {
   color: #ffffff;
 }
 .tra-fsrs6-select {
-  min-height: 30px;
-  padding: 4px 10px;
+  min-height: 36px;
+  padding: 6px 10px;
   border-radius: 8px;
   border: 1px solid rgba(148, 163, 184, 0.36);
   background-color: rgba(255, 255, 255, 0.92);
@@ -72472,6 +72478,58 @@ body.theme-night .tra-fsrs6-select {
 body.theme-night .tra-fsrs6-select option {
   background-color: #0f172a;
   color: #f1f5f9;
+}
+.tra-fsrs6-mobile-bar {
+  display: none;
+}
+@media (max-width: 679px) {
+  .tra-topbar-inner {
+    padding: 8px 12px !important;
+    gap: 6px !important;
+  }
+  .tra-seg-btn {
+    min-width: 38px;
+    min-height: 36px;
+  }
+  .tra-fsrs6-mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 12px 6px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .tra-fsrs6-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--tra-border);
+    background: var(--tra-key-bg);
+    color: var(--tra-ink-soft);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    gap: 8px;
+  }
+  .tra-fsrs6-toggle-btn .tra-fsrs6-chev {
+    transition: transform 0.18s ease;
+    opacity: 0.78;
+    flex-shrink: 0;
+  }
+  .tra-fsrs6-toggle-btn[aria-expanded="true"] .tra-fsrs6-chev {
+    transform: rotate(180deg);
+  }
+  .tra-fsrs6-strip {
+    display: none;
+    padding: 8px 12px 10px;
+  }
+  .tra-fsrs6-strip.is-mobile-open {
+    display: flex;
+  }
 }
 .tra-leech-pill {
   display: inline-flex;
@@ -73437,6 +73495,15 @@ body:not(.theme-night) .smj-pop-btn-learn,
 body:not(.theme-night) .smj-pop-btn-pro,
 body:not(.theme-night) .smj-lang-btn.is-active {
   color: #FFFFFF !important;
+}
+body:not(.theme-night) .ctrl-btn.active,
+body:not(.theme-night) .ctrl-btn.btn-primary {
+  background: var(--wd-blue-bg, var(--accent, #2563EB)) !important;
+  border-color: rgba(37, 99, 235, 0.65) !important;
+}
+body:not(.theme-night) .ctrl-btn.btn-success {
+  background: var(--wd-green-bg, #15803D) !important;
+  border-color: rgba(21, 128, 61, 0.65) !important;
 }
 body:not(.theme-night) .skip-gate-btn {
   color: var(--v5-ink-body) !important;
@@ -75697,6 +75764,12 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         <button type="button" class="tra-order-btn" id="tra-btn-order" title="Toggle Topic Order vs Exam Shuffle"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Topic Order</span></button>
         <button type="button" class="tra-focus-btn active" id="tra-btn-focus" title="Cinema Spotlight (F)" aria-pressed="true" aria-label="Toggle Cinema Spotlight"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Focus</span></button>
       </div>
+    </div>
+    <div class="tra-fsrs6-mobile-bar">
+      <button type="button" class="tra-fsrs6-toggle-btn" id="tra-fsrs6-mobile-toggle" aria-expanded="false" aria-controls="tra-fsrs6-strip">
+        <span id="tra-fsrs6-summary-txt">FSRS-6 · 90% · Bury ON · Topic Order</span>
+        <svg class="tra-fsrs6-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
     </div>
     <div class="tra-fsrs6-strip" id="tra-fsrs6-strip" aria-label="FSRS-6 Controls">
       <div class="tra-fsrs6-group" id="tra-ret-group" role="group" aria-label="Desired Retention">
@@ -78623,6 +78696,17 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     if (ordBtn) ordBtn.innerHTML = '<svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Topic Order</span>';
     const sortSelInit = document.getElementById('tra-backlog-sort');
     if (sortSelInit) sortSelInit.value = arenaState.order || 'topic';
+    const fsrsStripInit = document.getElementById('tra-fsrs6-strip');
+    const fsrsToggleInit = document.getElementById('tra-fsrs6-mobile-toggle');
+    if (fsrsStripInit) fsrsStripInit.classList.remove('is-mobile-open');
+    if (fsrsToggleInit) fsrsToggleInit.setAttribute('aria-expanded', 'false');
+    const sumInit = document.getElementById('tra-fsrs6-summary-txt');
+    if (sumInit) {
+      const retPct = Math.round((fsrsEngine.desiredRetention || 0.90) * 100);
+      const buryLbl = getSiblingBuryEnabled() ? 'Bury ON' : 'Bury OFF';
+      const ordMap = { topic: 'Topic Order', urgent: 'Most Urgent', quick: 'Quick Wins', shuffle: 'Exam Shuffle' };
+      sumInit.textContent = `FSRS-6 · ${retPct}% · ${buryLbl} · ${ordMap[arenaState.order || 'topic'] || 'Topic Order'}`;
+    }
 
     const initialDueCount = pickNextActiveRow(null);
     arenaState.sessionTotalDue = initialDueCount;
@@ -78893,7 +78977,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       btn.addEventListener('click', () => setArenaFilter(btn.getAttribute('data-trafilter')));
     });
     const ordBtn = document.getElementById('tra-btn-order');
-    if (ordBtn) ordBtn.addEventListener('click', toggleArenaOrder);
+    if (ordBtn) ordBtn.addEventListener('click', () => { toggleArenaOrder(); syncFsrs6ControlsUI(); });
     const focusBtn = document.getElementById('tra-btn-focus');
     if (focusBtn) focusBtn.addEventListener('click', toggleSpotlightMode);
     syncSpotlightUI();
@@ -78914,7 +78998,23 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       }
       const sortSel = document.getElementById('tra-backlog-sort');
       if (sortSel) sortSel.value = arenaState.order || 'topic';
+      const sumTxt = document.getElementById('tra-fsrs6-summary-txt');
+      if (sumTxt) {
+        const retPct = Math.round(curRet * 100);
+        const buryLbl = getSiblingBuryEnabled() ? 'Bury ON' : 'Bury OFF';
+        const ordMap = { topic: 'Topic Order', urgent: 'Most Urgent', quick: 'Quick Wins', shuffle: 'Exam Shuffle' };
+        const ordLbl = ordMap[arenaState.order || 'topic'] || 'Topic Order';
+        sumTxt.textContent = `FSRS-6 · ${retPct}% · ${buryLbl} · ${ordLbl}`;
+      }
     };
+    const fsrsMobToggle = document.getElementById('tra-fsrs6-mobile-toggle');
+    const fsrsStripEl = document.getElementById('tra-fsrs6-strip');
+    if (fsrsMobToggle && fsrsStripEl) {
+      fsrsMobToggle.addEventListener('click', () => {
+        const isOpen = fsrsStripEl.classList.toggle('is-mobile-open');
+        fsrsMobToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
     document.querySelectorAll('#tra-ret-group [data-fsrsret]').forEach(btn => {
       btn.addEventListener('click', () => {
         const val = parseFloat(btn.getAttribute('data-fsrsret'));
@@ -78949,6 +79049,7 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
           }
           arenaState.shuffledIds = ids;
         }
+        syncFsrs6ControlsUI();
         const ordBtnSync = document.getElementById('tra-btn-order');
         if (ordBtnSync) {
           const lblMap = { topic: 'Topic Order', shuffle: 'Exam Shuffle', urgent: 'Most Urgent', quick: 'Quick Wins' };
@@ -79824,23 +79925,28 @@ body.theme-night .tra-focus-btn.active {
   opacity: 1;
 }
 #tra-stream.tra-spotlight-on.has-active .tra-block:not(.is-active-block) {
-  opacity: 0.44;
+  opacity: 0.78;
   transition: opacity 0.22s ease;
+}
+#tra-stream.tra-spotlight-on.has-active .tra-block:not(.is-active-block) .tra-row:not(.is-active),
+#tra-stream.tra-spotlight-on.has-active .tra-block:not(.is-active-block) .tra-row.is-mastered:not(.is-active) {
+  opacity: 1;
+  cursor: pointer;
 }
 #tra-stream.tra-spotlight-on.has-active .tra-block.is-active-block {
   opacity: 1;
   border-color: color-mix(in srgb, var(--tra-accent) 34%, var(--tra-border));
 }
-#tra-stream.tra-spotlight-on.has-active .tra-row:not(.is-active) {
-  opacity: 0.24;
+#tra-stream.tra-spotlight-on.has-active .tra-block.is-active-block .tra-row:not(.is-active) {
+  opacity: 0.64;
   cursor: pointer;
 }
-#tra-stream.tra-spotlight-on.has-active .tra-row.is-mastered:not(.is-active) {
-  opacity: 0.34;
+#tra-stream.tra-spotlight-on.has-active .tra-block.is-active-block .tra-row.is-mastered:not(.is-active) {
+  opacity: 0.72;
 }
 @media (hover: hover) and (pointer: fine) {
-  #tra-stream.tra-spotlight-on.has-active .tra-row:not(.is-active):hover {
-    opacity: 0.56;
+  #tra-stream.tra-spotlight-on.has-active .tra-block.is-active-block .tra-row:not(.is-active):hover {
+    opacity: 0.88;
   }
 }
 
@@ -79861,10 +79967,10 @@ body.theme-night #tra-stream.has-active .tra-row.is-active {
 }
 #tra-stream .tra-row:not(.is-active) .tra-veil-dot {
   animation: none !important;
-  opacity: 0.24;
+  opacity: 0.72;
 }
 #tra-stream .tra-row:not(.is-active) .tra-row-tools {
-  opacity: 0.22;
+  opacity: 0.78;
 }
 #tra-stream .tra-row.is-active .tra-silk-veil {
   border-color: color-mix(in srgb, var(--tra-accent) 52%, var(--tra-border));
