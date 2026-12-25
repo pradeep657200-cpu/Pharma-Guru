@@ -72479,7 +72479,7 @@ body.theme-night .tra-fsrs6-select option {
   background-color: #0f172a;
   color: #f1f5f9;
 }
-.tra-fsrs6-mobile-bar {
+.tra-fsrs6-gear-btn {
   display: none;
 }
 @media (max-width: 679px) {
@@ -72487,41 +72487,56 @@ body.theme-night .tra-fsrs6-select option {
     padding: 8px 12px !important;
     gap: 6px !important;
   }
-  .tra-seg-btn {
-    min-width: 38px;
-    min-height: 36px;
-  }
-  .tra-fsrs6-mobile-bar {
-    display: flex;
+  .tra-top-right {
+    flex-wrap: nowrap !important;
+    width: 100%;
+    gap: 6px !important;
     align-items: center;
-    justify-content: space-between;
-    padding: 4px 12px 6px;
-    border-top: 1px solid rgba(148, 163, 184, 0.14);
   }
-  .tra-fsrs6-toggle-btn {
+  .tra-top-right .tra-order-btn {
+    margin-left: auto;
+  }
+  .tra-seg-btn {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 5px 8px;
+  }
+  .tra-fsrs6-gear-btn {
     display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 36px;
-    padding: 6px 12px;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
     border-radius: 10px;
     border: 1px solid var(--tra-border);
     background: var(--tra-key-bg);
     color: var(--tra-ink-soft);
-    font-size: 12px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
     cursor: pointer;
-    gap: 8px;
-  }
-  .tra-fsrs6-toggle-btn .tra-fsrs6-chev {
-    transition: transform 0.18s ease;
-    opacity: 0.78;
     flex-shrink: 0;
+    transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
   }
-  .tra-fsrs6-toggle-btn[aria-expanded="true"] .tra-fsrs6-chev {
-    transform: rotate(180deg);
+  .tra-fsrs6-gear-btn:hover {
+    border-color: var(--tra-border-strong);
+    color: var(--tra-ink);
+  }
+  .tra-fsrs6-gear-btn:active {
+    transform: scale(0.95);
+  }
+  .tra-fsrs6-gear-btn svg {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tra-fsrs6-gear-btn[aria-expanded="true"] {
+    background: var(--tra-accent-soft);
+    border-color: color-mix(in srgb, var(--tra-accent) 50%, var(--tra-border));
+    color: var(--tra-accent);
+  }
+  body.theme-night .tra-fsrs6-gear-btn[aria-expanded="true"] {
+    color: #BFDBFE;
+    border-color: color-mix(in srgb, var(--tra-accent) 58%, var(--tra-border));
+  }
+  .tra-fsrs6-gear-btn[aria-expanded="true"] svg {
+    transform: rotate(45deg);
   }
   .tra-fsrs6-strip {
     display: none;
@@ -75763,13 +75778,8 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
         </div>
         <button type="button" class="tra-order-btn" id="tra-btn-order" title="Toggle Topic Order vs Exam Shuffle"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Topic Order</span></button>
         <button type="button" class="tra-focus-btn active" id="tra-btn-focus" title="Cinema Spotlight (F)" aria-pressed="true" aria-label="Toggle Cinema Spotlight"><svg class="ui-svg-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Focus</span></button>
+        <button type="button" class="tra-fsrs6-gear-btn" id="tra-fsrs6-mobile-toggle" aria-expanded="false" aria-controls="tra-fsrs6-strip" aria-label="FSRS-6 Settings" title="FSRS-6 · 90% · Bury ON · Topic Order"><svg class="ui-svg-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
-    </div>
-    <div class="tra-fsrs6-mobile-bar">
-      <button type="button" class="tra-fsrs6-toggle-btn" id="tra-fsrs6-mobile-toggle" aria-expanded="false" aria-controls="tra-fsrs6-strip">
-        <span id="tra-fsrs6-summary-txt">FSRS-6 · 90% · Bury ON · Topic Order</span>
-        <svg class="tra-fsrs6-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
     </div>
     <div class="tra-fsrs6-strip" id="tra-fsrs6-strip" aria-label="FSRS-6 Controls">
       <div class="tra-fsrs6-group" id="tra-ret-group" role="group" aria-label="Desired Retention">
@@ -78700,12 +78710,13 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
     const fsrsToggleInit = document.getElementById('tra-fsrs6-mobile-toggle');
     if (fsrsStripInit) fsrsStripInit.classList.remove('is-mobile-open');
     if (fsrsToggleInit) fsrsToggleInit.setAttribute('aria-expanded', 'false');
-    const sumInit = document.getElementById('tra-fsrs6-summary-txt');
-    if (sumInit) {
+    if (fsrsToggleInit) {
       const retPct = Math.round((fsrsEngine.desiredRetention || 0.90) * 100);
       const buryLbl = getSiblingBuryEnabled() ? 'Bury ON' : 'Bury OFF';
       const ordMap = { topic: 'Topic Order', urgent: 'Most Urgent', quick: 'Quick Wins', shuffle: 'Exam Shuffle' };
-      sumInit.textContent = `FSRS-6 · ${retPct}% · ${buryLbl} · ${ordMap[arenaState.order || 'topic'] || 'Topic Order'}`;
+      const sumLbl = `FSRS-6 · ${retPct}% · ${buryLbl} · ${ordMap[arenaState.order || 'topic'] || 'Topic Order'}`;
+      fsrsToggleInit.setAttribute('title', sumLbl);
+      fsrsToggleInit.setAttribute('aria-label', sumLbl);
     }
 
     const initialDueCount = pickNextActiveRow(null);
@@ -78998,13 +79009,15 @@ body.theme-night .top-header #pack-switcher-bar.pack-switcher-bar {
       }
       const sortSel = document.getElementById('tra-backlog-sort');
       if (sortSel) sortSel.value = arenaState.order || 'topic';
-      const sumTxt = document.getElementById('tra-fsrs6-summary-txt');
-      if (sumTxt) {
+      const gearBtn = document.getElementById('tra-fsrs6-mobile-toggle');
+      if (gearBtn) {
         const retPct = Math.round(curRet * 100);
         const buryLbl = getSiblingBuryEnabled() ? 'Bury ON' : 'Bury OFF';
         const ordMap = { topic: 'Topic Order', urgent: 'Most Urgent', quick: 'Quick Wins', shuffle: 'Exam Shuffle' };
         const ordLbl = ordMap[arenaState.order || 'topic'] || 'Topic Order';
-        sumTxt.textContent = `FSRS-6 · ${retPct}% · ${buryLbl} · ${ordLbl}`;
+        const sumLbl = `FSRS-6 · ${retPct}% · ${buryLbl} · ${ordLbl}`;
+        gearBtn.setAttribute('title', sumLbl);
+        gearBtn.setAttribute('aria-label', sumLbl);
       }
     };
     const fsrsMobToggle = document.getElementById('tra-fsrs6-mobile-toggle');
