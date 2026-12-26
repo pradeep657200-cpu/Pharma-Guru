@@ -29802,6 +29802,740 @@ body.acad-v2-runner-open #toast {
   top: calc(env(safe-area-inset-top, 0px) + 58px) !important;
   bottom: auto !important;
 }
+
+
+/* ============================================================================
+   ACADEMIC STUDIO 3.0 — COMPETITIVE-PARITY MASTERY JOURNEY & AIRY 2-BEAT CARDS
+   ============================================================================ */
+.acad-v3-journey-shell {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.acad-v3-unit-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--card, #ffffff);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+body.theme-night .acad-v3-unit-banner {
+  background: rgba(20, 29, 46, 0.92);
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+.acad-v3-unit-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(59, 130, 246, 0.12);
+  color: #2563eb;
+  border: 1px solid rgba(59, 130, 246, 0.22);
+}
+body.theme-night .acad-v3-unit-icon {
+  background: rgba(59, 130, 246, 0.18);
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.28);
+}
+.acad-v3-unit-kicker {
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+body.theme-night .acad-v3-unit-kicker { color: #60a5fa; }
+.acad-v3-unit-name {
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.42;
+  margin-top: 2px;
+  color: var(--ink, #0f172a);
+}
+body.theme-night .acad-v3-unit-name { color: #f1f5f9; }
+.acad-v3-unit-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.acad-v3-unit-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(59, 130, 246, 0.12);
+  color: #2563eb;
+}
+body.theme-night .acad-v3-unit-pill { background: rgba(59, 130, 246, 0.20); color: #93c5fd; }
+.acad-v3-unit-sub { font-size: 0.68rem; font-weight: 700; opacity: 0.68; }
+
+/* Vertical Winding Spine & Glowing 3D Nodes */
+.acad-v3-spine-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 14px 4px 18px;
+}
+.acad-v3-spine-line {
+  position: absolute;
+  top: 32px;
+  bottom: 32px;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(100, 116, 139, 0.30) 0px,
+    rgba(100, 116, 139, 0.30) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+.acad-v3-node-item {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.acad-v3-start-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+.acad-v3-sphere {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.96rem;
+  background: radial-gradient(circle at 32% 28%, #60a5fa, #2563eb 62%, #1d4ed8);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.36), 0 0 0 7px rgba(59, 130, 246, 0.14);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.acad-v3-sphere:hover { transform: translateY(-2px) scale(1.03); }
+.acad-v3-sphere:active { transform: scale(0.96); }
+.acad-v3-sphere.is-done {
+  background: radial-gradient(circle at 32% 28%, #34d399, #059669 65%, #047857);
+  box-shadow: 0 12px 24px rgba(5, 150, 105, 0.34), 0 0 0 7px rgba(16, 185, 129, 0.15);
+}
+.acad-v3-sphere.is-idle {
+  background: radial-gradient(circle at 32% 28%, #475569, #334155 68%, #1e293b);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22), 0 0 0 5px rgba(148, 163, 184, 0.12);
+}
+.acad-v3-node-pill {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: var(--card, #ffffff);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.acad-v3-node-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(59, 130, 246, 0.42);
+}
+body.theme-night .acad-v3-node-pill {
+  background: rgba(19, 28, 45, 0.94);
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+.acad-v3-node-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.58;
+  color: var(--ink, #0f172a);
+}
+body.theme-night .acad-v3-node-title { color: #f1f5f9; }
+.acad-v3-node-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.acad-v3-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  background: rgba(99, 102, 241, 0.10);
+  color: #4f46e5;
+}
+body.theme-night .acad-v3-chip { background: rgba(129, 140, 248, 0.16); color: #a5b4fc; }
+.acad-v3-chip.is-pyq { background: rgba(245, 158, 11, 0.12); color: #b45309; }
+body.theme-night .acad-v3-chip.is-pyq { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+.acad-v3-chip.is-done { background: rgba(16, 185, 129, 0.14); color: #047857; }
+body.theme-night .acad-v3-chip.is-done { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+
+.acad-v3-float-cta {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: var(--card, #ffffff);
+  color: var(--ink, #0f172a);
+  font-size: 0.90rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+body.theme-night .acad-v3-float-cta {
+  background: rgba(17, 25, 40, 0.96);
+  color: #f8fafc;
+  border-color: rgba(96, 165, 250, 0.28);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.40);
+}
+.acad-v3-float-cta:hover { transform: translateY(-1px); }
+
+/* Frosted-Glass 3-Stage Node Choice Modal (Competitive Mirror) */
+#acad-v3-choice-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(8, 13, 24, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#acad-v3-choice-modal.is-open { display: flex; }
+.acad-v3-choice-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 24px 20px 22px;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.24);
+}
+body.theme-night .acad-v3-choice-card {
+  background: #131c2e;
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.18);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.56);
+}
+.acad-v3-choice-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.acad-v3-choice-kicker {
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3b82f6;
+}
+.acad-v3-choice-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  line-height: 1.48;
+  margin-top: 4px;
+}
+.acad-v3-choice-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(148, 163, 184, 0.10);
+  color: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.acad-v3-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 16px 0 18px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(148, 163, 184, 0.09);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.acad-v3-step-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.72;
+}
+.acad-v3-step-item.is-done { opacity: 1; color: #10b981; }
+.acad-v3-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 900;
+  background: rgba(148, 163, 184, 0.24);
+}
+.acad-v3-step-item.is-done .acad-v3-step-num { background: #10b981; color: #fff; }
+.acad-v3-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.acad-v3-stage-btn {
+  border: none;
+  border-radius: 16px;
+  padding: 15px 14px;
+  text-align: left;
+  cursor: pointer;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.acad-v3-stage-btn:hover { transform: translateY(-1px); }
+.acad-v3-stage-btn.is-learn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 10px 22px rgba(16, 185, 129, 0.28);
+}
+.acad-v3-stage-btn.is-pro {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+}
+.acad-v3-stage-btn.is-skel {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  box-shadow: 0 10px 22px rgba(217, 119, 6, 0.26);
+}
+.acad-v3-stage-btn.is-locked { opacity: 0.52; }
+.acad-v3-stage-btn-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+.acad-v3-stage-btn-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+/* ============================================================================
+   AIRY BRILLIANT.ORG 2-BEAT LEARN CARD, PRO ARENA & TOPPER SKELETON
+   ============================================================================ */
+#acad-v2-runner .acad-v2-run-body {
+  padding: 20px 16px 32px;
+}
+#acad-v2-runner .acad-v2-run-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.acad-v3-seg-bar {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  padding: 0 2px;
+}
+.acad-v3-seg {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  transition: background-color 0.22s ease;
+}
+.acad-v3-seg.is-done { background: #10b981; }
+.acad-v3-seg.is-active { background: #f59e0b; }
+
+.acad-v3-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+  padding: 26px 22px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+body.theme-night .acad-v3-card {
+  background: #131c2e;
+  border-color: rgba(148, 163, 184, 0.15);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+}
+.acad-v3-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.acad-v3-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(16, 185, 129, 0.13);
+  color: #059669;
+}
+body.theme-night .acad-v3-badge {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+.acad-v3-badge.is-recall {
+  background: rgba(99, 102, 241, 0.13);
+  color: #4f46e5;
+}
+body.theme-night .acad-v3-badge.is-recall {
+  background: rgba(129, 140, 248, 0.18);
+  color: #a5b4fc;
+}
+.acad-v3-badge.is-pro {
+  background: rgba(59, 130, 246, 0.13);
+  color: #2563eb;
+}
+body.theme-night .acad-v3-badge.is-pro {
+  background: rgba(59, 130, 246, 0.20);
+  color: #60a5fa;
+}
+.acad-v3-beat-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.acad-v3-beat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.36);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+.acad-v3-beat-dot.is-on {
+  width: 22px;
+  background: #3b82f6;
+}
+.acad-v3-title {
+  margin: 0;
+  font-size: 1.24rem;
+  font-weight: 800;
+  line-height: 1.52;
+  letter-spacing: -0.015em;
+  color: var(--ink, #0f172a);
+}
+body.theme-night .acad-v3-title { color: #f8fafc; }
+.acad-v3-formula {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  font-size: 1.04rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.65;
+  color: #065f46;
+}
+body.theme-night .acad-v3-formula {
+  background: rgba(56, 189, 248, 0.10);
+  border-color: rgba(56, 189, 248, 0.26);
+  color: #bae6fd;
+}
+.acad-v3-body {
+  font-size: 1.01rem;
+  line-height: 1.82;
+  color: var(--ink, #1e293b);
+}
+body.theme-night .acad-v3-body { color: #e2e8f0; }
+
+/* Sleek SVG-Icon-Led Whisper Strips (NO clunky text-header boxes!) */
+.acad-v3-icon-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  font-size: 0.92rem;
+  line-height: 1.72;
+}
+body.theme-night .acad-v3-icon-strip {
+  background: rgba(245, 158, 11, 0.10);
+  border-color: rgba(245, 158, 11, 0.24);
+  color: #fef3c7;
+}
+.acad-v3-icon-strip.is-spark {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+body.theme-night .acad-v3-icon-strip.is-spark {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(96, 165, 250, 0.26);
+  color: #dbeafe;
+}
+.acad-v3-strip-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(245, 158, 11, 0.18);
+  color: #d97706;
+  margin-top: 2px;
+}
+body.theme-night .acad-v3-strip-ico {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fbbf24;
+}
+.acad-v3-icon-strip.is-spark .acad-v3-strip-ico {
+  background: rgba(59, 130, 246, 0.18);
+  color: #2563eb;
+}
+body.theme-night .acad-v3-icon-strip.is-spark .acad-v3-strip-ico {
+  background: rgba(59, 130, 246, 0.24);
+  color: #60a5fa;
+}
+
+/* Tactile Beat-2 Quick Recall Surface */
+.acad-v3-recall-tap {
+  width: 100%;
+  padding: 20px 18px;
+  border-radius: 18px;
+  border: 1.5px dashed rgba(99, 102, 241, 0.38);
+  background: rgba(99, 102, 241, 0.06);
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.6;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+}
+.acad-v3-recall-tap:hover {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.62);
+}
+body.theme-night .acad-v3-recall-tap {
+  background: rgba(129, 140, 248, 0.10);
+  border-color: rgba(129, 140, 248, 0.40);
+  color: #c7d2fe;
+}
+.acad-v3-recall-ans {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(16, 185, 129, 0.30);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.75;
+  color: #065f46;
+}
+body.theme-night .acad-v3-recall-ans {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.34);
+  color: #a7f3d0;
+}
+
+/* Spacious Pro MCQ Options */
+.acad-v3-opt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.acad-v3-opt {
+  width: 100%;
+  text-align: left;
+  padding: 15px 16px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(15, 23, 42, 0.10);
+  background: rgba(248, 250, 252, 0.85);
+  color: var(--ink, #0f172a);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1.66;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+body.theme-night .acad-v3-opt {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.18);
+  color: #f1f5f9;
+}
+.acad-v3-opt:hover:not(:disabled) {
+  border-color: rgba(59, 130, 246, 0.55);
+  transform: translateY(-1px);
+}
+.acad-v3-opt-key {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  background: rgba(148, 163, 184, 0.18);
+}
+.acad-v3-opt.is-correct {
+  border-color: #10b981 !important;
+  background: rgba(16, 185, 129, 0.13) !important;
+}
+.acad-v3-opt.is-correct .acad-v3-opt-key { background: #10b981; color: #ffffff; }
+.acad-v3-opt.is-wrong {
+  border-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.12) !important;
+}
+.acad-v3-opt.is-wrong .acad-v3-opt-key { background: #ef4444; color: #ffffff; }
+
+.acad-v3-q-context {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.55;
+  opacity: 0.66;
+  padding: 0 4px;
+}
+
+body.theme-night .acad-v2-blur-btn {
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.25);
+}
+body.theme-night .acad-v2-blur-btn.is-active {
+  background: rgba(37, 99, 235, 0.25);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+#titan-academic-home.is-v2-active .acad-zen-bar,
+#titan-academic-home.is-v2-active .acad-mode-switch,
+#titan-academic-home.is-v2-active #acad-home-unit-tabs,
+#titan-academic-home.is-v2-active #acad-home-prog-bar,
+#titan-academic-home.is-v2-active #acad-home-body {
+  display: none !important;
+}
+body.theme-night .acad-v2-rpill.is-active {
+  color: #ffffff;
+  background: #2563eb;
+  border-color: rgba(96, 165, 250, 0.55);
+}
+.acad-v3-opt.is-correct .acad-v3-opt-key {
+  background: #047857;
+  color: #ffffff;
+  border-color: #047857;
+}
+.acad-v2-unit-dock {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  padding: 10px !important;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+body.theme-night .acad-v2-unit-dock {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.acad-v2-dock-btn {
+  flex-direction: column;
+  padding: 10px 6px;
+  min-height: 54px;
+  gap: 5px;
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+}
+.acad-v3-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.10);
+  margin-left: auto;
+}
+body.theme-night .acad-v3-pips {
+  background: rgba(148, 163, 184, 0.14);
+}
+.acad-v3-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.38);
+  display: inline-block;
+}
+.acad-v3-pip.is-l { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.45); }
+.acad-v3-pip.is-p { background: #3b82f6; box-shadow: 0 0 6px rgba(59, 130, 246, 0.45); }
+.acad-v3-pip.is-s { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.45); }
+
+#toast, .toast { pointer-events: none !important; }
 </style>
 <style id="shastrya-boot-shell-css">
 /* 0ms Theme Background Lock + Broken-Image Shield */
@@ -81123,7 +81857,7 @@ ${docStyles}
   <div class="acad-v2-run-top">
     <button type="button" class="acad-v2-run-back" id="acad-v2-run-close">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-      <span>Unit</span>
+      <span>Journey</span>
     </button>
     <div class="acad-v2-run-stage-pills" role="tablist" aria-label="Mastery Stages">
       <button type="button" class="acad-v2-rpill" id="acad-v2-tab-learn" data-stage="learn">1. Learn</button>
@@ -81699,6 +82433,8 @@ ${docStyles}
     if (!stage || !home) return;
     const showV2 = hasPacks && !state.showLegacyView;
     stage.style.display = showV2 ? 'flex' : 'none';
+    stage.classList.toggle('is-active', !!showV2);
+    home.classList.toggle('is-v2-active', !!showV2);
     const legacySelectors = [
       '.acad-zen-bar', '.acad-mode-switch', '#acad-home-unit-tabs',
       '#acad-home-prog-bar', '#acad-home-body', '.acad-empty-hero', '.acad-quick-start-bar'
@@ -81761,13 +82497,21 @@ ${docStyles}
   }
 
   function startUnitRecall(pack, unit) {
+    if (!unit && pack && Array.isArray(pack.questions)) {
+      unit = pack;
+      pack = getActivePack();
+    }
+    if (!unit) return;
+    const stripQR = (s) => String(s || '').replace(/^\s*Quick\s*Recall\s*[:\-–—]?\s*/i, '');
     const queue = [];
     (unit.questions || []).forEach((q, qi) => {
       (q.learnCards || []).forEach((c) => {
-        const prompt = L(c, 'recallPrompt') || L(c, 'heading');
-        const answer = L(c, 'recallAnswer') || L(c, 'body');
-        if (prompt && answer) {
-          queue.push({ qIdx: qi, card: c });
+        const prompt = stripQR(c.recallPrompt || c.heading || '');
+        const prompt_hi = stripQR(c.recallPrompt_hi || c.heading_hi || prompt);
+        const answer = String(c.recallAnswer || c.body || '');
+        const answer_hi = String(c.recallAnswer_hi || c.body_hi || answer);
+        if ((prompt || prompt_hi) && (answer || answer_hi)) {
+          queue.push({ qIdx: qi, qNum: qi + 1, prompt, prompt_hi, answer, answer_hi, card: c });
         }
       });
     });
@@ -81778,6 +82522,7 @@ ${docStyles}
     state.runMode = 'unit_recall';
     state.runnerOpen = true;
     state.unitRecallQueue = queue;
+    state.unitRecallTotal = queue.length;
     state.unitRecallRevealed = false;
     state.unitRecallDone = 0;
     state.unitRecallTotal = queue.length;
@@ -81851,87 +82596,186 @@ ${docStyles}
     setTimeout(cleanup, 15000);
   }
 
+  // Crisp Inline SVG Icon Library (Zero clunky text headers!)
+  const ICO = {
+    bulb: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>',
+    spark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    eye: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+    target: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+    book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    file: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+    check: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+    play: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+    lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+  };
+
+  function ensureChoiceModal() {
+    let m = document.getElementById('acad-v3-choice-modal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'acad-v3-choice-modal';
+      m.setAttribute('role', 'dialog');
+      m.setAttribute('aria-modal', 'true');
+      m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('is-open'); });
+      document.body.appendChild(m);
+    }
+    return m;
+  }
+
+  function openNodeChoiceModal(qIdx) {
+    const pack = getActivePack();
+    if (!pack) return;
+    const unit = pack.units[state.activeUnitIdx] || pack.units[0];
+    const q = (unit.questions || [])[qIdx];
+    if (!q) return;
+    const pr = getQProg(pack.id, q.id);
+    const skelUnlocked = !!pr.proDone;
+    const modal = ensureChoiceModal();
+    const isHi = state.lang === 'hi';
+    modal.innerHTML = `
+      <div class="acad-v3-choice-card">
+        <div class="acad-v3-choice-top">
+          <div>
+            <div class="acad-v3-choice-kicker">UNIT ${escHtml(unit.unitNo)} · Q${qIdx + 1} · ${escHtml(q.marks)}</div>
+            <div class="acad-v3-choice-title">${renderText(L(q, 'title'))}</div>
+          </div>
+          <button type="button" class="acad-v3-choice-close" id="acad-v3-choice-x" aria-label="Close">✕</button>
+        </div>
+        <div class="acad-v3-stepper">
+          <span class="acad-v3-step-item ${pr.learnDone ? 'is-done' : ''}"><span class="acad-v3-step-num">${pr.learnDone ? '✓' : '1'}</span> Learn</span>
+          <span style="opacity:0.3;">—</span>
+          <span class="acad-v3-step-item ${pr.proDone ? 'is-done' : ''}"><span class="acad-v3-step-num">${pr.proDone ? '✓' : '2'}</span> Pro</span>
+          <span style="opacity:0.3;">—</span>
+          <span class="acad-v3-step-item ${skelUnlocked ? 'is-done' : ''}"><span class="acad-v3-step-num">${skelUnlocked ? '✓' : '3'}</span> Skeleton</span>
+        </div>
+        <div class="acad-v3-choice-grid">
+          <button type="button" class="acad-v3-stage-btn is-learn" id="acad-v3-go-learn">
+            <span class="acad-v3-stage-btn-head">${ICO.book} Learn</span>
+            <span class="acad-v3-stage-btn-sub">${(q.learnCards || []).length} ${isHi ? 'Cards · Micro-Recall' : 'Guided Cards'}</span>
+          </button>
+          <button type="button" class="acad-v3-stage-btn is-pro" id="acad-v3-go-pro">
+            <span class="acad-v3-stage-btn-head">${ICO.spark} Pro</span>
+            <span class="acad-v3-stage-btn-sub">${(q.proMcqs || []).length} ${isHi ? 'Concept-Lock MCQs' : 'Concept MCQs'}</span>
+          </button>
+          <button type="button" class="acad-v3-stage-btn is-skel ${skelUnlocked ? '' : 'is-locked'}" id="acad-v3-go-skel">
+            <div>
+              <div class="acad-v3-stage-btn-head">${skelUnlocked ? ICO.file : ICO.lock} Topper Exam Skeleton</div>
+              <div class="acad-v3-stage-btn-sub">${skelUnlocked ? (isHi ? 'Full-Marks Blueprint + Blur Self-Test + PDF' : 'Answer Blueprint · Blur Self-Test · PDF') : (isHi ? 'Pro MCQs पूरा करते ही अनलॉक (या Preview करें)' : 'Complete Pro MCQs to master — tap to preview')}</div>
+            </div>
+            <span style="font-weight:900;">→</span>
+          </button>
+        </div>
+      </div>
+    `;
+    modal.classList.add('is-open');
+    document.getElementById('acad-v3-choice-x')?.addEventListener('click', () => modal.classList.remove('is-open'));
+    document.getElementById('acad-v3-go-learn')?.addEventListener('click', () => { modal.classList.remove('is-open'); openRunner(qIdx, 'learn'); });
+    document.getElementById('acad-v3-go-pro')?.addEventListener('click', () => { modal.classList.remove('is-open'); openRunner(qIdx, 'pro'); });
+    document.getElementById('acad-v3-go-skel')?.addEventListener('click', () => { modal.classList.remove('is-open'); openRunner(qIdx, 'skeleton'); });
+  }
+
   function renderDashboard() {
     const stage = document.getElementById('acad-v2-stage');
     if (!stage) return;
     const pack = getActivePack();
-    if (!pack) {
-      syncLegacyVisibility(false);
+    syncLegacyVisibility(!!pack);
+    if (!pack || state.showLegacyView) {
       stage.innerHTML = '';
       return;
     }
-    syncLegacyVisibility(true);
-    if (state.showLegacyView) return;
-
     if (state.activeUnitIdx >= pack.units.length) state.activeUnitIdx = 0;
-    const unit = pack.units[state.activeUnitIdx];
+    const unit = pack.units[state.activeUnitIdx] || pack.units[0];
 
     let totalQs = 0, masteredQs = 0;
-    pack.units.forEach(u => {
-      u.questions.forEach(q => {
-        totalQs++;
-        const pr = getQProg(pack.id, q.id);
-        if (pr.learnDone && pr.proDone) masteredQs++;
-      });
-    });
+    pack.units.forEach(u => (u.questions || []).forEach(q => {
+      totalQs++;
+      if (getQProg(pack.id, q.id).proDone) masteredQs++;
+    }));
     const pct = totalQs ? Math.round((masteredQs / totalQs) * 100) : 0;
 
+    const unitQsAll = unit.questions || [];
+    const unitDoneCount = unitQsAll.filter(q => getQProg(pack.id, q.id).proDone).length;
+
     const packSelectHtml = state.packs.length > 1
-      ? `<select class="acad-v2-pack-select" id="acad-v2-pack-select" aria-label="Switch Subject Pack">${state.packs.map(p => `<option value="${escHtml(p.id)}" ${p.id === pack.id ? 'selected' : ''}>${escHtml(L(p.meta, 'subject'))}</option>`).join('')}</select>`
+      ? `<select class="acad-v2-select" id="acad-v2-pack-select" aria-label="Switch Subject Pack">${state.packs.map(p => `<option value="${escHtml(p.id)}" ${p.id === pack.id ? 'selected' : ''}>${escHtml(L(p.meta, 'subject'))}</option>`).join('')}</select>`
       : '';
 
-    const unitPillsHtml = pack.units.map((u, idx) => {
-      let uDone = 0;
-      u.questions.forEach(q => { const pr = getQProg(pack.id, q.id); if (pr.learnDone && pr.proDone) uDone++; });
-      return `<button type="button" class="acad-v2-unit-pill ${idx === state.activeUnitIdx ? 'is-active' : ''}" data-unit-idx="${idx}">
-        <span>Unit ${u.unitNo}</span><span class="acad-v2-unit-count">${uDone}/${u.questions.length}</span>
+    const unitTabsHtml = pack.units.map((u, idx) => {
+      const uQs = u.questions || [];
+      const uDone = uQs.filter(q => getQProg(pack.id, q.id).proDone).length;
+      return `<button type="button" class="acad-v2-unit-tab ${idx === state.activeUnitIdx ? 'is-active' : ''}" data-unit-idx="${idx}">
+        <span>Unit ${escHtml(u.unitNo)}</span>
+        <span class="acad-v2-unit-count">${uDone}/${uQs.length}</span>
       </button>`;
     }).join('');
 
-    const buckets = new Set((unit.questions || []).map(q => getMarkBucket(q.marks)));
-    const marksBarHtml = (unit.questions.length >= 2 && buckets.size >= 2) ? `
+    const qSearch = (state.searchQuery || '').trim().toLowerCase();
+    const bucketCounts = { all: unitQsAll.length, long: 0, medium: 0, short: 0 };
+    unitQsAll.forEach(q => { const b = getMarkBucket(q.marks); if (bucketCounts[b] !== undefined) bucketCounts[b]++; });
+
+    const marksFilterHtml = unitQsAll.length > 1 ? `
       <div class="acad-v2-marks-bar" role="group" aria-label="Filter by Marks">
-        <button type="button" class="acad-v2-mark-pill ${state.marksFilter === 'all' ? 'is-active' : ''}" data-mfilter="all">All (${unit.questions.length})</button>
-        ${buckets.has('long') ? `<button type="button" class="acad-v2-mark-pill ${state.marksFilter === 'long' ? 'is-active' : ''}" data-mfilter="long">10–15M Long</button>` : ''}
-        ${buckets.has('medium') ? `<button type="button" class="acad-v2-mark-pill ${state.marksFilter === 'medium' ? 'is-active' : ''}" data-mfilter="medium">5–7M Medium</button>` : ''}
-        ${buckets.has('short') ? `<button type="button" class="acad-v2-mark-pill ${state.marksFilter === 'short' ? 'is-active' : ''}" data-mfilter="short">2–4M Short</button>` : ''}
+        <button type="button" class="acad-v2-mark-pill ${state.marksFilter === 'all' ? 'is-active' : ''}" data-mark-filter="all">All (${bucketCounts.all})</button>
+        ${bucketCounts.long ? `<button type="button" class="acad-v2-mark-pill ${state.marksFilter === 'long' ? 'is-active' : ''}" data-mark-filter="long">10–15M Long (${bucketCounts.long})</button>` : ''}
+        ${bucketCounts.medium ? `<button type="button" class="acad-v2-mark-pill ${state.marksFilter === 'medium' ? 'is-active' : ''}" data-mark-filter="medium">5–7M Medium (${bucketCounts.medium})</button>` : ''}
+        ${bucketCounts.short ? `<button type="button" class="acad-v2-mark-pill ${state.marksFilter === 'short' ? 'is-active' : ''}" data-mark-filter="short">2–4M Short (${bucketCounts.short})</button>` : ''}
       </div>` : '';
 
-    const qFilter = state.searchQuery.trim().toLowerCase();
-    const filteredQs = (unit.questions || []).map((q, qi) => ({ q, qi })).filter(({ q }) => {
+    const visibleItems = unitQsAll.map((q, qi) => ({ q, qi })).filter(({ q }) => {
       if (state.marksFilter !== 'all' && getMarkBucket(q.marks) !== state.marksFilter) return false;
-      if (!qFilter) return true;
-      return (q.title + ' ' + q.title_hi + ' ' + q.pyqYears + ' ' + q.marks).toLowerCase().includes(qFilter);
+      if (!qSearch) return true;
+      const hay = `${q.title} ${q.title_hi || ''} ${q.marks} ${q.pyqYears} ${L(unit, 'unitTitle')}`.toLowerCase();
+      return hay.includes(qSearch);
     });
 
-    const qCardsHtml = filteredQs.length ? filteredQs.map(({ q, qi }) => {
-      const pr = getQProg(pack.id, q.id);
-      const learnCount = (q.learnCards || []).length;
-      const proCount = (q.proMcqs || []).length;
-      const isUnlocked = pr.proDone || proCount === 0;
-      const ctaLabel = !pr.learnDone && learnCount > 0
-        ? `Start Learn (${learnCount} Cards) →`
-        : (!pr.proDone && proCount > 0 ? `Start Pro MCQs (${proCount}) →` : 'Review Exam Skeleton ✓');
-      const startStage = !pr.learnDone && learnCount > 0 ? 'learn' : (!pr.proDone && proCount > 0 ? 'pro' : 'skeleton');
+    // Determine next active node index for glowing START beacon
+    let firstPendingQi = -1;
+    for (const item of visibleItems) {
+      if (!getQProg(pack.id, item.q.id).proDone) { firstPendingQi = item.qi; break; }
+    }
+    const continueQi = firstPendingQi >= 0 ? firstPendingQi : (visibleItems[0] ? visibleItems[0].qi : 0);
+    const continueQ = unitQsAll[continueQi];
 
-      return `<article class="acad-v2-q-card">
-        <div class="acad-v2-q-head">
-          <span class="acad-v2-badge acad-v2-badge-num">Q${qi + 1}</span>
-          <span class="acad-v2-badge acad-v2-badge-marks">${escHtml(q.marks)}</span>
-          ${q.pyqYears ? `<span class="acad-v2-badge acad-v2-badge-pyq">${escHtml(q.pyqYears)}</span>` : ''}
+    const nodesHtml = visibleItems.length ? visibleItems.map(({ q, qi }) => {
+      const pr = getQProg(pack.id, q.id);
+      const isDone = !!pr.proDone;
+      const isActive = (qi === firstPendingQi) || (firstPendingQi === -1 && qi === 0);
+      const sphereCls = isDone ? 'is-done' : (isActive ? '' : 'is-idle');
+      const sphereInner = isDone
+        ? ICO.check
+        : `<span>Q${qi + 1}</span>${isActive ? ICO.play : ''}`;
+      return `
+        <div class="acad-v3-node-item">
+          ${isActive && !isDone ? `<span class="acad-v3-start-tag">${pr.learnDone ? 'CONTINUE' : 'START'}</span>` : ''}
+          <button type="button" class="acad-v3-sphere ${sphereCls}" data-open-node="${qi}" aria-label="Open Question ${qi + 1}">
+            ${sphereInner}
+          </button>
+          <div class="acad-v3-node-pill" data-open-node="${qi}" role="button" tabindex="0">
+            <div class="acad-v3-node-title">${renderText(L(q, 'title'))}</div>
+            <div class="acad-v3-node-meta">
+              <span class="acad-v3-chip">${escHtml(q.marks)}</span>
+              ${q.pyqYears ? `<span class="acad-v3-chip is-pyq">${escHtml(q.pyqYears)}</span>` : ''}
+              ${isDone ? `<span class="acad-v3-chip is-done">Mastered ✓</span>` : ''}
+              <span class="acad-v3-pips" title="Learn · Pro · Skeleton">
+                <i class="acad-v3-pip ${pr.learnDone ? 'is-l' : ''}"></i>
+                <i class="acad-v3-pip ${pr.proDone ? 'is-p' : ''}"></i>
+                <i class="acad-v3-pip ${pr.skelDone ? 'is-s' : ''}"></i>
+              </span>
+            </div>
+          </div>
         </div>
-        <h3 class="acad-v2-q-title">${renderText(L(q, 'title'))}</h3>
-        <div class="acad-v2-stages">
-          <div class="acad-v2-stage-pill ${pr.learnDone ? 'is-done' : 'is-active'}">${pr.learnDone ? '✓ Learn' : '1. Learn'} (${learnCount})</div>
-          <div class="acad-v2-stage-pill ${pr.proDone ? 'is-done' : (pr.learnDone ? 'is-active' : '')}">${pr.proDone ? '✓ Pro' : '2. Pro'} (${proCount})</div>
-          <div class="acad-v2-stage-pill ${isUnlocked ? 'is-done' : ''}">${isUnlocked ? '🔓 Skeleton' : '🔒 Skeleton'}</div>
-        </div>
-        <div class="acad-v2-q-actions">
-          <button type="button" class="acad-v2-cta ${isUnlocked ? 'is-unlocked' : ''}" data-open-q="${qi}" data-open-stage="${startStage}">${ctaLabel}</button>
-          <button type="button" class="acad-v2-peek-btn" data-open-q="${qi}" data-open-stage="skeleton" title="Quick Peek Exam Answer">Peek</button>
-        </div>
-      </article>`;
-    }).join('') : `<div class="acad-v2-q-card" style="text-align:center;opacity:0.75;">No questions match the current filter in this unit.</div>`;
+      `;
+    }).join('') : `<div style="padding:24px;text-align:center;opacity:0.74;font-size:0.88rem;">No questions match the current filter in this unit.</div>`;
+
+    const continueBannerHtml = continueQ ? `
+      <button type="button" class="acad-v3-float-cta" id="acad-v3-continue-btn" data-continue-q="${continueQi}">
+        <span style="display:inline-flex;align-items:center;gap:10px;min-width:0;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,0.22);flex-shrink:0;"></span>
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Continue Q${continueQi + 1} · ${escHtml(L(continueQ, 'title').replace(/\$[^$]+\$/g, '').slice(0, 42))}</span>
+        </span>
+        <span style="flex-shrink:0;font-weight:900;">→</span>
+      </button>
+    ` : '';
 
     stage.innerHTML = `
       <div class="acad-v2-hero">
@@ -81947,166 +82791,200 @@ ${docStyles}
             </div>
             ${packSelectHtml}
             <button type="button" class="acad-v2-icon-btn" id="acad-v2-export-pack" title="Export Subject JSON">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             </button>
             <button type="button" class="acad-v2-icon-btn" id="acad-v2-del-pack" title="Remove Subject Pack">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
             </button>
           </div>
         </div>
         <div class="acad-v2-prog-row">
-          <div class="acad-v2-prog-track"><div class="acad-v2-prog-fill" style="width:${pct}%"></div></div>
+          <div class="acad-v2-prog-bar"><div class="acad-v2-prog-fill" style="width:${pct}%"></div></div>
           <span>${masteredQs}/${totalQs} Mastered (${pct}%)</span>
         </div>
       </div>
 
-      <div class="acad-v2-units-bar" role="tablist" aria-label="Units">${unitPillsHtml}</div>
+      <div class="acad-v2-units-bar" role="tablist" aria-label="Subject Units">${unitTabsHtml}</div>
 
-      <div style="font-size:0.84rem;font-weight:800;opacity:0.84;padding:0 2px;">${escHtml(L(unit, 'unitTitle'))}</div>
-      ${marksBarHtml}
+      <div class="acad-v3-journey-shell">
+        <div class="acad-v3-unit-banner">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <span class="acad-v3-unit-icon">${ICO.target}</span>
+            <div style="min-width:0;">
+              <div class="acad-v3-unit-kicker">UNIT ${escHtml(unit.unitNo)}</div>
+              <div class="acad-v3-unit-name">${escHtml(L(unit, 'unitTitle'))}</div>
+            </div>
+          </div>
+          <div class="acad-v3-unit-badge">
+            <span class="acad-v3-unit-pill">U${escHtml(unit.unitNo)}</span>
+            <span class="acad-v3-unit-sub">${unitDoneCount}/${unitQsAll.length} done</span>
+          </div>
+        </div>
 
-      <div class="acad-v2-q-list">${qCardsHtml}</div>
+        ${marksFilterHtml}
 
-      <div class="acad-v2-dock" aria-label="Unit Tools">
-        <button type="button" class="acad-v2-dock-btn ${state.speakingPodcast ? 'is-speaking' : ''}" id="acad-v2-dock-podcast">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-          <span>${state.speakingPodcast ? 'Stop Audio' : 'Unit Podcast'}</span>
+        <div class="acad-v3-spine-wrap">
+          <div class="acad-v3-spine-line"></div>
+          ${nodesHtml}
+        </div>
+
+        ${continueBannerHtml}
+      </div>
+
+      <div class="acad-v2-unit-dock">
+        <button type="button" class="acad-v2-dock-btn" id="acad-v2-dock-podcast">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span>${state.podcastSpeaking ? 'Stop Podcast' : 'Unit Podcast'}</span>
         </button>
         <button type="button" class="acad-v2-dock-btn" id="acad-v2-dock-recall">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <span>Unit Recall</span>
+          ${ICO.spark}
+          <span>Recall</span>
         </button>
         <button type="button" class="acad-v2-dock-btn" id="acad-v2-dock-print">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          <span>Print Sheet</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>PDF Sheet</span>
         </button>
       </div>
     `;
 
     stage.querySelectorAll('[data-set-lang]').forEach(btn => {
-      btn.addEventListener('click', () => setLanguage(btn.dataset.setLang));
+      btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-set-lang')));
     });
-    stage.querySelectorAll('[data-mfilter]').forEach(btn => {
-      btn.addEventListener('click', () => { state.marksFilter = btn.dataset.mfilter; renderDashboard(); });
+    stage.querySelectorAll('[data-mark-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.marksFilter = btn.getAttribute('data-mark-filter') || 'all';
+        renderDashboard();
+      });
     });
-    const sel = document.getElementById('acad-v2-pack-select');
-    if (sel) sel.addEventListener('change', () => {
-      stopPodcastSpeech();
-      state.activePackId = sel.value;
+    stage.querySelectorAll('[data-unit-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeUnitIdx = Number(btn.getAttribute('data-unit-idx')) || 0;
+        state.marksFilter = 'all';
+        renderDashboard();
+      });
+    });
+    stage.querySelectorAll('[data-open-node]').forEach(el => {
+      el.addEventListener('click', () => {
+        const qi = Number(el.getAttribute('data-open-node')) || 0;
+        openNodeChoiceModal(qi);
+      });
+    });
+    document.getElementById('acad-v3-continue-btn')?.addEventListener('click', (e) => {
+      const qi = Number(e.currentTarget.getAttribute('data-continue-q')) || 0;
+      const q = unitQsAll[qi];
+      if (!q) return;
+      const pr = getQProg(pack.id, q.id);
+      const nextStage = !pr.learnDone ? 'learn' : (!pr.proDone ? 'pro' : 'skeleton');
+      openRunner(qi, nextStage);
+    });
+    document.getElementById('acad-v2-pack-select')?.addEventListener('change', (e) => {
+      state.activePackId = e.target.value;
       state.activeUnitIdx = 0;
       state.marksFilter = 'all';
       try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
       renderDashboard();
     });
-    const expBtn = document.getElementById('acad-v2-export-pack');
-    if (expBtn) expBtn.addEventListener('click', () => exportActivePackJson(pack));
-    const delBtn = document.getElementById('acad-v2-del-pack');
-    if (delBtn) delBtn.addEventListener('click', () => {
-      stopPodcastSpeech();
+    document.getElementById('acad-v2-export-pack')?.addEventListener('click', () => exportActivePackJson(pack));
+    document.getElementById('acad-v2-del-pack')?.addEventListener('click', () => {
       state.packs = state.packs.filter(p => p.id !== pack.id);
+      state.activePackId = state.packs[0]?.id || '';
       savePacks(state.packs);
-      state.activePackId = state.packs[0] ? state.packs[0].id : '';
       try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
       renderDashboard();
-      if (typeof window.showToast === 'function') window.showToast('Removed "' + pack.meta.subject + '" from Academic Studio.');
     });
-    stage.querySelectorAll('[data-unit-idx]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        stopPodcastSpeech();
-        state.activeUnitIdx = Number(btn.dataset.unitIdx) || 0;
-        state.marksFilter = 'all';
-        renderDashboard();
-      });
-    });
-    stage.querySelectorAll('[data-open-q]').forEach(btn => {
-      btn.addEventListener('click', () => openRunner(Number(btn.dataset.openQ) || 0, btn.dataset.openStage || 'learn'));
-    });
-    const podBtn = document.getElementById('acad-v2-dock-podcast');
-    if (podBtn) podBtn.addEventListener('click', () => speakUnitPodcast(pack, unit));
-    const recBtn = document.getElementById('acad-v2-dock-recall');
-    if (recBtn) recBtn.addEventListener('click', () => startUnitRecall(pack, unit));
-    const prtBtn = document.getElementById('acad-v2-dock-print');
-    if (prtBtn) prtBtn.addEventListener('click', () => openPrintModal('unit'));
+    document.getElementById('acad-v2-dock-podcast')?.addEventListener('click', () => speakUnitPodcast(unit));
+    document.getElementById('acad-v2-dock-recall')?.addEventListener('click', () => startUnitRecall(pack, unit));
+    document.getElementById('acad-v2-dock-print')?.addEventListener('click', () => openPrintModal('unit'));
   }
 
-  function openRunner(qIdx, stageName) {
+  function openRunner(qIdx, startStage) {
     const pack = getActivePack();
     if (!pack) return;
-    const unit = pack.units[state.activeUnitIdx];
-    const q = unit.questions[qIdx];
+    const unit = pack.units[state.activeUnitIdx] || pack.units[0];
+    const q = (unit.questions || [])[qIdx];
     if (!q) return;
     stopPodcastSpeech();
-    state.runMode = 'question';
     state.runnerOpen = true;
+    state.runMode = 'question';
     state.runQIdx = qIdx;
-    state.runStage = stageName || 'learn';
+    state.runStage = startStage || 'learn';
     state.learnIdx = 0;
+    state.learnBeat = 'concept';
     state.microRevealed = false;
     state.skelBlur = false;
-    state.proQueue = (q.proMcqs || []).map((_, i) => i);
+    state.proQueue = (q.proMcqs || []).map((_, idx) => idx);
     state.proAnswered = false;
     state.proSelected = -1;
-    state.proCorrectSet = new Set();
-    const el = document.getElementById('acad-v2-runner');
-    if (el) el.classList.add('is-open');
-    document.body.classList.add('acad-v2-runner-open'); document.getElementById('toast')?.classList.remove('show');
-    updateRunnerLangBtn();
+    state.proWrong = false;
+    document.getElementById('acad-v2-runner')?.classList.add('is-open');
+    document.body.classList.add('acad-v2-runner-open');
+    document.getElementById('toast')?.classList.remove('show');
     renderRunner();
   }
 
   function closeRunner() {
     state.runnerOpen = false;
-    const el = document.getElementById('acad-v2-runner');
-    if (el) el.classList.remove('is-open');
+    state.runMode = 'question';
+    document.getElementById('acad-v2-runner')?.classList.remove('is-open');
     document.body.classList.remove('acad-v2-runner-open');
     renderDashboard();
+  }
+
+  function renderSegmentedBar(total, activeIdx) {
+    if (!total) return '';
+    return `<div class="acad-v3-seg-bar">${Array.from({ length: total }, (_, i) =>
+      `<span class="acad-v3-seg ${i < activeIdx ? 'is-done' : (i === activeIdx ? 'is-active' : '')}"></span>`
+    ).join('')}</div>`;
   }
 
   function renderRunner() {
     const pack = getActivePack();
     if (!pack) return;
-    const unit = pack.units[state.activeUnitIdx];
-    const tLearn = document.getElementById('acad-v2-tab-learn');
-    const tPro = document.getElementById('acad-v2-tab-pro');
-    const tSkel = document.getElementById('acad-v2-tab-skel');
-    const pillsWrap = document.querySelector('.acad-v2-run-stage-pills');
-    const progFill = document.getElementById('acad-v2-run-prog-fill');
-    const counter = document.getElementById('acad-v2-run-counter');
+    const unit = pack.units[state.activeUnitIdx] || pack.units[0];
     const inner = document.getElementById('acad-v2-run-inner');
     const foot = document.getElementById('acad-v2-run-foot-inner');
-    if (!inner || !foot) return;
+    const fill = document.getElementById('acad-v2-run-prog-fill');
+    const counter = document.getElementById('acad-v2-run-counter');
+    const tabLearn = document.getElementById('acad-v2-tab-learn');
+    const tabPro = document.getElementById('acad-v2-tab-pro');
+    const tabSkel = document.getElementById('acad-v2-tab-skel');
+    const stagePillsWrap = tabLearn?.parentElement;
+    updateRunnerLangBtn();
 
+    // UNIT RAPID RECALL DRILL MODE
     if (state.runMode === 'unit_recall') {
-      if (pillsWrap) pillsWrap.style.display = 'none';
-      const remaining = state.unitRecallQueue.length;
-      const pct = state.unitRecallTotal ? Math.round((state.unitRecallDone / state.unitRecallTotal) * 100) : 100;
-      if (progFill) progFill.style.width = pct + '%';
-      if (counter) counter.textContent = remaining ? `${state.unitRecallDone + 1}/${state.unitRecallTotal}` : 'Done';
+      if (stagePillsWrap) stagePillsWrap.style.display = 'none';
+      const total = state.unitRecallTotal || 1;
+      const done = state.unitRecallDone || 0;
+      if (counter) counter.textContent = `${Math.min(done + 1, total)}/${total}`;
+      if (fill) fill.style.width = `${Math.round((done / total) * 100)}%`;
 
-      if (!remaining) {
+      if (!state.unitRecallQueue.length) {
         inner.innerHTML = `
-          <div class="acad-v2-card" style="text-align:center;padding:28px 20px;">
-            <div class="acad-v2-kicker" style="color:#10b981;">Unit Rapid Recall Complete</div>
-            <h3 style="margin:6px 0 8px;">All ${state.unitRecallTotal} Core Concepts Recalled!</h3>
-            <p style="font-size:0.9rem;opacity:0.82;">Your Unit ${unit.unitNo} active memory hooks are locked in.</p>
-          </div>
-        `;
-        foot.innerHTML = `<button type="button" class="acad-v2-cta is-unlocked" id="acad-v2-back-unit">Back to Unit Dashboard</button>`;
+          <div class="acad-v3-card" style="text-align:center;padding:34px 22px;">
+            <div style="width:56px;height:56px;margin:0 auto;border-radius:50%;background:rgba(16,185,129,0.14);color:#10b981;display:flex;align-items:center;justify-content:center;">${ICO.check}</div>
+            <h3 class="acad-v3-title">${state.lang === 'hi' ? 'Unit Rapid Recall पूरा हुआ!' : 'Unit Rapid Recall Complete!'}</h3>
+            <div class="acad-v3-body" style="opacity:0.8;">${state.lang === 'hi' ? `Unit ${escHtml(unit.unitNo)} के सभी ${total} High-Yield Concepts लॉक हो गए।` : `You locked all ${total} high-yield recall points in Unit ${escHtml(unit.unitNo)}.`}</div>
+          </div>`;
+        foot.innerHTML = `<button type="button" class="acad-v2-cta is-unlocked" id="acad-v2-back-unit">Back to Journey ✓</button>`;
         document.getElementById('acad-v2-back-unit')?.addEventListener('click', closeRunner);
         return;
       }
 
       const item = state.unitRecallQueue[0];
-      const prompt = L(item.card, 'recallPrompt') || L(item.card, 'heading');
-      const answer = L(item.card, 'recallAnswer') || L(item.card, 'body');
-      const kicker = L(item.card, 'kicker');
+      const prompt = state.lang === 'hi' && item.prompt_hi ? item.prompt_hi : item.prompt;
+      const answer = state.lang === 'hi' && item.answer_hi ? item.answer_hi : item.answer;
       inner.innerHTML = `
-        <div class="acad-v2-card">
-          <div class="acad-v2-kicker">Unit Rapid Recall · Q${item.qIdx + 1} · ${escHtml(kicker)}</div>
-          <h3 style="margin:6px 0 12px;font-size:1.05rem;">${renderText(prompt)}</h3>
+        ${renderSegmentedBar(total, done)}
+        <div class="acad-v3-card">
+          <div class="acad-v3-card-top">
+            <span class="acad-v3-badge is-recall">${ICO.spark} Unit Recall · Q${item.qNum}</span>
+            <span style="font-size:0.74rem;font-weight:700;opacity:0.62;">${done + 1} / ${total}</span>
+          </div>
+          <h3 class="acad-v3-title">${renderText(prompt)}</h3>
           ${state.unitRecallRevealed
-            ? `<div class="acad-v2-micro-veil is-revealed" style="cursor:default;">${renderText(answer)}</div>`
-            : `<div class="acad-v2-ur-hint" id="acad-v2-ur-reveal" role="button" tabindex="0">Tap here or use the button below to reveal</div>`}
+            ? `<div class="acad-v3-recall-ans">${renderText(answer)}</div>`
+            : `<button type="button" class="acad-v3-recall-tap" id="acad-v2-ur-reveal">${ICO.eye}<span>${state.lang === 'hi' ? 'उत्तर देखने के लिए टैप करें' : 'Tap to reveal answer'}</span></button>`}
         </div>
       `;
       document.getElementById('acad-v2-ur-reveal')?.addEventListener('click', () => { state.unitRecallRevealed = true; renderRunner(); });
@@ -82130,237 +83008,316 @@ ${docStyles}
       return;
     }
 
-    if (pillsWrap) pillsWrap.style.display = 'inline-flex';
-    const q = unit.questions[state.runQIdx];
+    if (stagePillsWrap) stagePillsWrap.style.display = '';
+    const q = (unit.questions || [])[state.runQIdx];
+    if (!q) return;
     const pr = getQProg(pack.id, q.id);
 
-    [tLearn, tPro, tSkel].forEach(el => { if (el) el.classList.remove('is-active', 'is-done'); });
-    if (tLearn) { if (state.runStage === 'learn') tLearn.classList.add('is-active'); else if (pr.learnDone) tLearn.classList.add('is-done'); }
-    if (tPro) { if (state.runStage === 'pro') tPro.classList.add('is-active'); else if (pr.proDone) tPro.classList.add('is-done'); }
-    if (tSkel) { if (state.runStage === 'skeleton') tSkel.classList.add('is-active'); else if (pr.skelDone) tSkel.classList.add('is-done'); }
+    tabLearn.className = `acad-v2-rpill ${state.runStage === 'learn' ? 'is-active' : (pr.learnDone ? 'is-done' : '')}`;
+    tabPro.className = `acad-v2-rpill ${state.runStage === 'pro' ? 'is-active' : (pr.proDone ? 'is-done' : '')}`;
+    tabSkel.className = `acad-v2-rpill ${state.runStage === 'skeleton' ? 'is-active' : (pr.proDone ? 'is-done' : '')}`;
 
+    // =========================================================================
+    // STAGE 1: AIRY 2-BEAT BRILLIANT.ORG LEARN CARD (Concept -> Quick Recall)
+    // =========================================================================
     if (state.runStage === 'learn') {
       const cards = q.learnCards || [];
-      if (!cards.length) { state.runStage = 'pro'; renderRunner(); return; }
-      if (state.learnIdx >= cards.length) state.learnIdx = cards.length - 1;
-      const card = cards[state.learnIdx];
-      const total = cards.length;
-      if (progFill) progFill.style.width = Math.round(((state.learnIdx + 1) / total) * 100) + '%';
-      if (counter) counter.textContent = `${state.learnIdx + 1}/${total}`;
+      const card = cards[state.learnIdx] || cards[0] || { heading: q.title, body: '' };
+      const hasRecall = !!(L(card, 'recallPrompt') && L(card, 'recallAnswer'));
+      const isRecallBeat = hasRecall && state.learnBeat === 'recall';
+      const pct = cards.length ? Math.round(((state.learnIdx + (isRecallBeat ? 0.95 : 0.45)) / cards.length) * 100) : 100;
+      if (fill) fill.style.width = `${pct}%`;
+      if (counter) counter.textContent = `${state.learnIdx + 1}/${cards.length}`;
 
-      const formulaHtml = card.formula ? `<div class="acad-v2-formula-pill">${renderText(card.formula)}</div>` : '';
-      const svgHtml = card.diagramSvg ? `<div class="acad-v2-svg-stage">${safeSvg(card.diagramSvg)}</div>` : '';
+      if (!isRecallBeat) {
+        // BEAT 1: PURE SPACIOUS CONCEPT CARD
+        const formulaHtml = card.formula
+          ? `<div class="acad-v3-formula">${renderText(card.formula)}</div>`
+          : '';
+        const svgHtml = card.diagramSvg
+          ? `<div class="acad-v2-svg-stage">${safeSvg(card.diagramSvg)}</div>`
+          : '';
+        const analogyTxt = L(card, 'analogy');
+        const analogyHtml = analogyTxt
+          ? `<div class="acad-v3-icon-strip"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(analogyTxt)}</div></div>`
+          : '';
+        const cmpObj = (state.lang === 'hi' && card.compare_hi) ? card.compare_hi : card.compare;
+        const compareHtml = (cmpObj && Array.isArray(cmpObj.headers) && Array.isArray(cmpObj.rows))
+          ? `<div class="acad-v2-compare-box" style="margin-top:0;">
+              ${cmpObj.title ? `<div class="acad-v2-compare-title">${renderText(cmpObj.title)}</div>` : ''}
+              <table class="acad-v2-compare-tbl">
+                <thead><tr>${cmpObj.headers.map(h => `<th>${renderText(h)}</th>`).join('')}</tr></thead>
+                <tbody>${cmpObj.rows.map(r => `<tr>${r.map(cell => `<td>${renderText(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+              </table>
+            </div>`
+          : '';
 
-      const analogyTxt = L(card, 'analogy');
-      const analogyHtml = analogyTxt
-        ? `<div class="acad-v2-analogy-box"><div class="acad-v2-analogy-lbl">${state.lang === 'hi' ? 'व्यावहारिक उदाहरण (Analogy)' : 'Everyday Analogy'}</div><div>${renderText(analogyTxt)}</div></div>`
-        : '';
-
-      const cmpObj = (state.lang === 'hi' && card.compare_hi) ? card.compare_hi : card.compare;
-      const compareHtml = (cmpObj && Array.isArray(cmpObj.headers) && Array.isArray(cmpObj.rows))
-        ? `<div class="acad-v2-compare-box">
-            ${cmpObj.title ? `<div class="acad-v2-compare-title">${renderText(cmpObj.title)}</div>` : ''}
-            <table class="acad-v2-compare-tbl">
-              <thead><tr>${cmpObj.headers.map(h => `<th>${renderText(h)}</th>`).join('')}</tr></thead>
-              <tbody>${cmpObj.rows.map(r => `<tr>${r.map(cell => `<td>${renderText(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
-            </table>
-          </div>`
-        : '';
-
-      const rPrompt = L(card, 'recallPrompt');
-      const rAns = L(card, 'recallAnswer');
-      const microHtml = (rPrompt && rAns)
-        ? `<div class="acad-v2-micro-box">
-            <div class="acad-v2-micro-q">${renderText(rPrompt)}</div>
-            <button type="button" class="acad-v2-micro-veil ${state.microRevealed ? 'is-revealed' : ''}" id="acad-v2-micro-btn">
-              ${state.microRevealed ? renderText(rAns) : (state.lang === 'hi' ? 'सोचिए और उत्तर देखने के लिए टैप करें' : 'Tap to Recall & Reveal Answer')}
-            </button>
-          </div>`
-        : '';
-
-      const hookTxt = L(card, 'hook');
-      inner.innerHTML = `
-        <div style="font-size:0.78rem;font-weight:700;opacity:0.75;">Q${state.runQIdx + 1} · ${renderText(L(q, 'title'))}</div>
-        <div class="acad-v2-card">
-          <div class="acad-v2-kicker">${escHtml(L(card, 'kicker'))}</div>
-          <h3 style="margin:4px 0 10px;font-size:1.08rem;">${renderText(L(card, 'heading'))}</h3>
-          ${formulaHtml}
-          <div class="acad-v2-learn-body">${renderText(L(card, 'body'))}</div>
-          ${svgHtml}
-          ${analogyHtml}
-          ${compareHtml}
-          ${microHtml}
-          ${hookTxt ? `<div class="acad-v2-hook-box">${renderText(hookTxt)}</div>` : ''}
-        </div>
-      `;
-
-      const microBtn = document.getElementById('acad-v2-micro-btn');
-      if (microBtn && !state.microRevealed) {
-        microBtn.addEventListener('click', () => { state.microRevealed = true; renderRunner(); });
-      }
-
-      const isLast = state.learnIdx >= total - 1;
-      foot.innerHTML = `
-        <button type="button" class="acad-v2-peek-btn" id="acad-v2-prev-card" ${state.learnIdx === 0 ? 'disabled style="opacity:0.45;"' : ''}>← Prev</button>
-        <button type="button" class="acad-v2-cta" id="acad-v2-next-card">${isLast ? `Start Pro MCQs (${(q.proMcqs || []).length}) →` : 'Next Concept →'}</button>
-      `;
-      document.getElementById('acad-v2-prev-card')?.addEventListener('click', () => {
-        if (state.learnIdx > 0) { state.learnIdx--; state.microRevealed = false; renderRunner(); }
-      });
-      document.getElementById('acad-v2-next-card')?.addEventListener('click', () => {
-        if (!isLast) { state.learnIdx++; state.microRevealed = false; renderRunner(); }
-        else {
-          pr.learnDone = true;
-          saveProgress(state.progress);
-          state.runStage = (q.proMcqs && q.proMcqs.length) ? 'pro' : 'skeleton';
+        inner.innerHTML = `
+          ${renderSegmentedBar(cards.length, state.learnIdx)}
+          <div class="acad-v3-q-context">Q${state.runQIdx + 1} · ${renderText(L(q, 'title'))}</div>
+          <div class="acad-v3-card">
+            <div class="acad-v3-card-top">
+              <span class="acad-v3-badge">CONCEPT · ${state.learnIdx + 1}/${cards.length}</span>
+              ${hasRecall ? `<span class="acad-v3-beat-dots" aria-label="Step 1 of 2"><span class="acad-v3-beat-dot is-on"></span><span class="acad-v3-beat-dot"></span></span>` : ''}
+            </div>
+            <h3 class="acad-v3-title">${renderText(L(card, 'heading'))}</h3>
+            ${formulaHtml}
+            <div class="acad-v3-body">${renderText(L(card, 'body'))}</div>
+            ${svgHtml}
+            ${compareHtml}
+            ${analogyHtml}
+          </div>
+        `;
+        const isLast = state.learnIdx >= cards.length - 1;
+        const primaryLabel = hasRecall
+          ? (state.lang === 'hi' ? 'समझ गया · Quick Recall →' : 'Got it · Quick Recall →')
+          : (isLast ? `Start Pro MCQs (${(q.proMcqs || []).length}) →` : 'Next Concept →');
+        foot.innerHTML = `
+          <button type="button" class="acad-v2-peek-btn" id="acad-v2-prev-card" ${state.learnIdx === 0 ? 'disabled style="opacity:0.4;"' : ''}>← Prev</button>
+          <button type="button" class="acad-v2-cta" id="acad-v2-next-card">${primaryLabel}</button>
+        `;
+        document.getElementById('acad-v2-prev-card')?.addEventListener('click', () => {
+          if (state.learnIdx > 0) { state.learnIdx--; state.learnBeat = 'concept'; state.microRevealed = false; renderRunner(); }
+        });
+        document.getElementById('acad-v2-next-card')?.addEventListener('click', () => {
+          if (hasRecall) {
+            state.learnBeat = 'recall';
+            state.microRevealed = false;
+            renderRunner();
+            return;
+          }
+          if (!isLast) {
+            state.learnIdx++;
+            state.learnBeat = 'concept';
+            state.microRevealed = false;
+            renderRunner();
+          } else {
+            pr.learnDone = true;
+            saveProgress();
+            state.runStage = 'pro';
+            state.proQueue = (q.proMcqs || []).map((_, idx) => idx);
+            state.proAnswered = false;
+            state.proSelected = -1;
+            state.proWrong = false;
+            renderRunner();
+          }
+        });
+      } else {
+        // BEAT 2: DEDICATED SPACIOUS QUICK RECALL + BRAIN-WELD HOOK
+        const rPrompt = String(L(card, 'recallPrompt') || '').replace(/^\s*Quick\s*Recall\s*[:\-–—]?\s*/i, '');
+        const rAns = L(card, 'recallAnswer');
+        const hookTxt = L(card, 'hook');
+        const isLast = state.learnIdx >= cards.length - 1;
+        inner.innerHTML = `
+          ${renderSegmentedBar(cards.length, state.learnIdx)}
+          <div class="acad-v3-q-context">Q${state.runQIdx + 1} · ${renderText(L(card, 'heading'))}</div>
+          <div class="acad-v3-card">
+            <div class="acad-v3-card-top">
+              <span class="acad-v3-badge is-recall">${ICO.spark} QUICK RECALL</span>
+              <span class="acad-v3-beat-dots" aria-label="Step 2 of 2"><span class="acad-v3-beat-dot"></span><span class="acad-v3-beat-dot is-on"></span></span>
+            </div>
+            <h3 class="acad-v3-title">${renderText(rPrompt)}</h3>
+            ${state.microRevealed
+              ? `<div class="acad-v3-recall-ans">${renderText(rAns)}</div>
+                 ${hookTxt ? `<div class="acad-v3-icon-strip is-spark"><span class="acad-v3-strip-ico">${ICO.spark}</span><div>${renderText(hookTxt)}</div></div>` : ''}`
+              : `<button type="button" class="acad-v3-recall-tap" id="acad-v2-micro-btn">${ICO.eye}<span>${state.lang === 'hi' ? 'सोचें और उत्तर देखने के लिए टैप करें' : 'Think & tap to reveal answer'}</span></button>`}
+          </div>
+        `;
+        document.getElementById('acad-v2-micro-btn')?.addEventListener('click', () => {
+          state.microRevealed = true;
           renderRunner();
-        }
-      });
+        });
+        foot.innerHTML = `
+          <button type="button" class="acad-v2-peek-btn" id="acad-v2-prev-card">← Concept</button>
+          <button type="button" class="acad-v2-cta ${isLast ? 'is-unlocked' : ''}" id="acad-v2-next-card">${isLast ? `Start Pro MCQs (${(q.proMcqs || []).length}) →` : 'Next Concept →'}</button>
+        `;
+        document.getElementById('acad-v2-prev-card')?.addEventListener('click', () => {
+          state.learnBeat = 'concept';
+          state.microRevealed = false;
+          renderRunner();
+        });
+        document.getElementById('acad-v2-next-card')?.addEventListener('click', () => {
+          if (!state.microRevealed) {
+            state.microRevealed = true;
+            renderRunner();
+            return;
+          }
+          if (!isLast) {
+            state.learnIdx++;
+            state.learnBeat = 'concept';
+            state.microRevealed = false;
+            renderRunner();
+          } else {
+            pr.learnDone = true;
+            saveProgress();
+            state.runStage = 'pro';
+            state.proQueue = (q.proMcqs || []).map((_, idx) => idx);
+            state.proAnswered = false;
+            state.proSelected = -1;
+            state.proWrong = false;
+            renderRunner();
+          }
+        });
+      }
       return;
     }
 
+    // =========================================================================
+    // STAGE 2: COMPETITIVE-STYLE SPACIOUS PRO MCQ ARENA
+    // =========================================================================
     if (state.runStage === 'pro') {
       const mcqs = q.proMcqs || [];
-      if (!mcqs.length) { pr.proDone = true; saveProgress(state.progress); state.runStage = 'skeleton'; renderRunner(); return; }
       if (!state.proQueue.length) {
+        pr.learnDone = true;
         pr.proDone = true;
-        saveProgress(state.progress);
+        saveProgress();
         state.runStage = 'skeleton';
         renderRunner();
         return;
       }
+      const total = mcqs.length;
+      const done = total - state.proQueue.length;
       const curIdx = state.proQueue[0];
       const m = mcqs[curIdx];
-      const masteredCount = state.proCorrectSet.size;
-      if (progFill) progFill.style.width = Math.round((masteredCount / mcqs.length) * 100) + '%';
-      if (counter) counter.textContent = `${masteredCount}/${mcqs.length}`;
+      if (fill) fill.style.width = `${Math.round((done / Math.max(1, total)) * 100)}%`;
+      if (counter) counter.textContent = `${done}/${total}`;
 
-      const optsArr = LArr(m, 'opts');
-      const keys = ['A', 'B', 'C', 'D'];
-      const optsHtml = optsArr.map((opt, oi) => {
-        let cls = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const optList = LArr(m, 'opts');
+      const optsHtml = optList.map((opt, oi) => {
+        let cls = 'acad-v3-opt';
         if (state.proAnswered) {
-          if (oi === m.ans) cls = 'is-correct';
-          else if (oi === state.proSelected) cls = 'is-wrong';
+          if (oi === m.ans) cls += ' is-correct';
+          else if (oi === state.proSelected) cls += ' is-wrong';
         }
-        return `<button type="button" class="acad-v2-opt-btn ${cls}" data-opt-idx="${oi}" ${state.proAnswered ? 'disabled' : ''}>
-          <span class="acad-v2-opt-key">${keys[oi] || oi + 1}</span>
+        return `<button type="button" class="${cls}" data-opt-idx="${oi}" ${state.proAnswered ? 'disabled' : ''}>
+          <span class="acad-v3-opt-key">${letters[oi] || oi + 1}</span>
           <span>${renderText(opt)}</span>
         </button>`;
       }).join('');
 
-      const expTxt = L(m, 'exp');
-      const expHtml = state.proAnswered && expTxt
-        ? `<div class="acad-v2-exp-box"><strong>${state.proSelected === m.ans ? '✓ Correct — ' : '✕ Retry queued — '}</strong>${renderText(expTxt)}</div>`
-        : '';
-
       inner.innerHTML = `
-        <div style="font-size:0.78rem;font-weight:700;opacity:0.75;">Stage 2 · Pro MCQ Mastery (${masteredCount}/${mcqs.length} locked)</div>
-        <div class="acad-v2-card">
-          <div class="acad-v2-kicker">Active Recall Check</div>
-          <div class="acad-v2-mcq-q">${renderText(L(m, 'q'))}</div>
-          <div class="acad-v2-opt-list">${optsHtml}</div>
-          ${expHtml}
+        ${renderSegmentedBar(total, done)}
+        <div class="acad-v3-card">
+          <div class="acad-v3-card-top">
+            <span class="acad-v3-badge is-pro">${ICO.spark} PRO CHECK · ${done + 1}/${total}</span>
+            <span style="font-size:0.74rem;font-weight:700;opacity:0.62;">${escHtml(q.marks)}</span>
+          </div>
+          <h3 class="acad-v3-title">${renderText(L(m, 'q'))}</h3>
+          <div class="acad-v3-opt-list">${optsHtml}</div>
+          ${state.proAnswered ? `<div class="acad-v3-icon-strip ${state.proWrong ? '' : 'is-spark'}"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(L(m, 'exp'))}</div></div>` : ''}
         </div>
       `;
 
       inner.querySelectorAll('[data-opt-idx]').forEach(btn => {
         btn.addEventListener('click', () => {
           if (state.proAnswered) return;
+          const picked = Number(btn.getAttribute('data-opt-idx'));
+          state.proSelected = picked;
           state.proAnswered = true;
-          state.proSelected = Number(btn.dataset.optIdx);
-          if (state.proSelected === m.ans) {
-            state.proCorrectSet.add(curIdx);
-          }
+          state.proWrong = (picked !== m.ans);
           renderRunner();
         });
       });
 
-      const willFinish = state.proAnswered && state.proSelected === m.ans && state.proQueue.length === 1;
-      foot.innerHTML = `
-        <button type="button" class="acad-v2-cta ${willFinish ? 'is-unlocked' : ''}" id="acad-v2-next-pro" ${!state.proAnswered ? 'disabled style="opacity:0.48;"' : ''}>
-          ${willFinish ? 'Unlock Exam Skeleton 🔓' : (state.proAnswered && state.proSelected !== m.ans ? 'Next (Retry Queued) →' : 'Continue →')}
-        </button>
-      `;
+      const nextLabel = !state.proAnswered
+        ? (state.lang === 'hi' ? 'सही विकल्प चुनें' : 'Select an option')
+        : (state.proWrong
+          ? (state.lang === 'hi' ? 'समझ गया · बाद में फिर पूछें →' : 'Got it · Retry Later →')
+          : (state.proQueue.length === 1
+            ? (state.lang === 'hi' ? 'Topper Exam Skeleton अनलॉक करें →' : 'Unlock Exam Skeleton →')
+            : (state.lang === 'hi' ? 'अगला प्रश्न →' : 'Next Question →')));
+      foot.innerHTML = `<button type="button" class="acad-v2-cta ${state.proAnswered && !state.proWrong ? 'is-unlocked' : ''}" id="acad-v2-next-pro" ${!state.proAnswered ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>${nextLabel}</button>`;
       document.getElementById('acad-v2-next-pro')?.addEventListener('click', () => {
-        if (!state.proAnswered) return;
-        const doneIdx = state.proQueue.shift();
-        if (state.proSelected !== m.ans) state.proQueue.push(doneIdx);
+        const cur = state.proQueue.shift();
+        if (state.proWrong) state.proQueue.push(cur);
         state.proAnswered = false;
         state.proSelected = -1;
+        state.proWrong = false;
+        if (!state.proQueue.length) {
+          pr.learnDone = true;
+          pr.proDone = true;
+          saveProgress();
+          state.runStage = 'skeleton';
+        }
         renderRunner();
       });
       return;
     }
 
-    // STAGE 3: EXAM-READY LONG ANSWER SKELETON (Topper Answer Studio)
-    pr.skelDone = true;
-    saveProgress(state.progress);
-    if (progFill) progFill.style.width = '100%';
+    // =========================================================================
+    // STAGE 3: EDITORIAL ZEN TOPPER EXAM SKELETON
+    // =========================================================================
+    const sk = q.examSkeleton || {};
+    if (fill) fill.style.width = '100%';
     if (counter) counter.textContent = '✓';
 
-    const sk = q.examSkeleton || {};
-    const rubricArr = LArr(sk, 'markingRubric');
-    const rubricHtml = rubricArr.length
-      ? `<div class="acad-v2-rubric-bar">${rubricArr.map(r => `<span class="acad-v2-rubric-chip">${escHtml(r.part)} · ${escHtml(r.marks)}</span>`).join('')}</div>`
+    const rubricList = LArr(sk, 'markingRubric');
+    const rubricHtml = rubricList.length
+      ? `<div class="acad-v2-rubric-row">${rubricList.map(r => `<span class="acad-v2-rubric-chip">${escHtml(r.part)} · <strong>${escHtml(r.marks)}</strong></span>`).join('')}</div>`
       : '';
 
     const headingsHtml = (sk.headings || []).map(h => `
-      <div class="acad-v2-skel-sec">
-        <h4>${renderText(L(h, 'title'))}</h4>
-        <ul>${LArr(h, 'points').map(pt => `<li class="acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(pt)}</li>`).join('')}</ul>
+      <div class="acad-v3-card" style="gap:12px;padding:22px 20px;">
+        <h4 style="margin:0;font-size:1.02rem;font-weight:800;line-height:1.5;">${renderText(L(h, 'title'))}</h4>
+        <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;line-height:1.75;">
+          ${LArr(h, 'points').map(pt => `<li class="acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(pt)}</li>`).join('')}
+        </ul>
       </div>
     `).join('');
 
-    const formulasHtml = (sk.formulas && sk.formulas.length)
-      ? `<div class="acad-v2-skel-sec"><h4>Key Formulas & Equations</h4><ul>${sk.formulas.map(f => `<li>${renderText(f)}</li>`).join('')}</ul></div>`
+    const formulasHtml = (sk.formulas || []).length
+      ? `<div class="acad-v3-card" style="gap:12px;padding:20px;">
+          <div class="acad-v3-badge is-pro">${ICO.spark} ${state.lang === 'hi' ? 'प्रमुख सूत्र' : 'Key Formulas'}</div>
+          <div class="acad-v2-formula-strip">${(sk.formulas || []).map(f => `<span class="acad-v2-formula-chip acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(f)}</span>`).join('')}</div>
+        </div>`
       : '';
 
-    const diagSvgSrc = sk.examDiagramSvg || ((q.learnCards || []).find(c => c.diagramSvg) || {}).diagramSvg || '';
-    const diagHtml = diagSvgSrc
-      ? `<div class="acad-v2-skel-sec"><h4>${state.lang === 'hi' ? 'Answer Sheet में बनाने योग्य Diagram' : 'Exam-Hall Diagram Sketch'}</h4><div class="acad-v2-svg-stage">${safeSvg(diagSvgSrc)}</div></div>`
+    const examSvgRaw = sk.examDiagramSvg || ((q.learnCards || []).find(c => c.diagramSvg)?.diagramSvg) || '';
+    const examDiagramHtml = examSvgRaw
+      ? `<div class="acad-v3-card" style="gap:12px;padding:20px;">
+          <div class="acad-v3-badge">${ICO.file} ${state.lang === 'hi' ? 'Exam-Hall Diagram' : 'Exam-Hall Diagram'}</div>
+          <div class="acad-v2-svg-stage">${safeSvg(examSvgRaw)}</div>
+        </div>`
       : '';
 
-    const introTxt = L(sk, 'intro');
-    const tipsTxt = L(sk, 'examinerTips');
-    const conclTxt = L(sk, 'conclusion');
+    const tipTxt = L(sk, 'examinerTips');
+    const concTxt = L(sk, 'conclusion');
 
     inner.innerHTML = `
-      <div class="acad-v2-card">
-        <div class="acad-v2-skel-toolbar">
-          <div class="acad-v2-kicker" style="color:#10b981;margin:0;">Stage 3 · Exam-Ready Answer Skeleton (${escHtml(q.marks)})</div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="acad-v2-skel-blur-btn ${state.skelBlur ? 'is-active' : ''}" id="acad-v2-skel-blur-btn">${state.skelBlur ? 'Reveal Points' : 'Blur Self-Test'}</button>
-            <button type="button" class="acad-v2-peek-btn" id="acad-v2-print-single" style="padding:5px 9px;font-size:0.74rem;">PDF</button>
+      <div class="acad-v3-card">
+        <div class="acad-v3-card-top" style="flex-wrap:wrap;">
+          <span class="acad-v3-badge">${ICO.file} EXAM BLUEPRINT · ${escHtml(q.marks)}</span>
+          <div class="acad-v2-skel-toolbar" style="margin:0;">
+            <button type="button" class="acad-v2-blur-btn ${state.skelBlur ? 'is-on' : ''}" id="acad-v2-skel-blur-btn">${state.skelBlur ? (state.lang === 'hi' ? 'Points दिखाएँ' : 'Reveal Points') : (state.lang === 'hi' ? 'Blur Self-Test' : 'Blur Self-Test')}</button>
+            <button type="button" class="acad-v2-peek-btn" id="acad-v2-print-single" style="padding:5px 10px;font-size:0.74rem;">PDF</button>
           </div>
         </div>
-        <h3 style="margin:4px 0 8px;font-size:1.06rem;">${renderText(L(q, 'title'))}</h3>
+        <h3 class="acad-v3-title">${renderText(L(q, 'title'))}</h3>
         ${rubricHtml}
-        ${introTxt ? `<div class="acad-v2-skel-sec"><h4>${state.lang === 'hi' ? 'परिचय (Introduction)' : 'Introduction'}</h4><div style="font-size:0.9rem;">${renderText(introTxt)}</div></div>` : ''}
-        ${headingsHtml}
-        ${formulasHtml}
-        ${diagHtml}
-        ${tipsTxt ? `<div class="acad-v2-hook-box"><strong>${state.lang === 'hi' ? 'Examiner Tip: ' : 'Examiner Tip: '}</strong>${renderText(tipsTxt)}</div>` : ''}
-        ${conclTxt ? `<div class="acad-v2-skel-sec" style="margin-top:10px;"><h4>${state.lang === 'hi' ? 'निष्कर्ष (Conclusion)' : 'Conclusion'}</h4><div style="font-size:0.9rem;">${renderText(conclTxt)}</div></div>` : ''}
+        ${L(sk, 'intro') ? `<div class="acad-v3-body acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(L(sk, 'intro'))}</div>` : ''}
       </div>
+      ${headingsHtml}
+      ${formulasHtml}
+      ${examDiagramHtml}
+      ${tipTxt ? `<div class="acad-v3-icon-strip"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(tipTxt)}</div></div>` : ''}
+      ${concTxt ? `<div class="acad-v3-card" style="padding:20px;"><div class="acad-v3-body acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(concTxt)}</div></div>` : ''}
     `;
 
     document.getElementById('acad-v2-skel-blur-btn')?.addEventListener('click', () => {
       state.skelBlur = !state.skelBlur;
       renderRunner();
     });
-    document.getElementById('acad-v2-print-single')?.addEventListener('click', () => {
-      printExamSheet(pack, unit, state.lang, 'single');
-    });
-    inner.querySelectorAll('.acad-v2-skel-pt.is-blurred').forEach(li => {
-      li.addEventListener('click', () => li.classList.toggle('is-peeked'));
+    document.getElementById('acad-v2-print-single')?.addEventListener('click', () => openPrintModal('single'));
+    inner.querySelectorAll('.acad-v2-skel-pt.is-blurred').forEach(el => {
+      el.addEventListener('click', () => el.classList.toggle('is-peeked'));
     });
 
-    const hasNextQ = state.runQIdx < unit.questions.length - 1;
+    const hasNextQ = state.runQIdx < (unit.questions || []).length - 1;
     foot.innerHTML = hasNextQ
-      ? `<button type="button" class="acad-v2-peek-btn" id="acad-v2-back-unit">Unit Home</button>
+      ? `<button type="button" class="acad-v2-peek-btn" id="acad-v2-back-unit">Journey</button>
          <button type="button" class="acad-v2-cta is-unlocked" id="acad-v2-next-q">Next Question (Q${state.runQIdx + 2}) →</button>`
-      : `<button type="button" class="acad-v2-cta is-unlocked" id="acad-v2-finish-unit">Unit Complete · Back to Dashboard ✓</button>`;
+      : `<button type="button" class="acad-v2-cta is-unlocked" id="acad-v2-finish-unit">Unit Complete · Back to Journey ✓</button>`;
 
     document.getElementById('acad-v2-back-unit')?.addEventListener('click', closeRunner);
     document.getElementById('acad-v2-finish-unit')?.addEventListener('click', closeRunner);
