@@ -30536,6 +30536,765 @@ body.theme-night .acad-v3-pips {
 .acad-v3-pip.is-s { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.45); }
 
 #toast, .toast { pointer-events: none !important; }
+
+.acad-v4-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  width: 100%;
+  box-sizing: border-box;
+}
+body.theme-night .acad-v4-topbar {
+  background: rgba(15, 23, 42, 0.82);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+.acad-v4-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.acad-v4-subj-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink, #0f172a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.theme-night .acad-v4-subj-title { color: #f8fafc; }
+.acad-v4-pct-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.11);
+  color: #1d4ed8;
+  flex-shrink: 0;
+}
+body.theme-night .acad-v4-pct-pill {
+  background: rgba(59, 130, 246, 0.20);
+  color: #93c5fd;
+}
+.acad-v4-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.acad-v3-node-item.is-sway-l { transform: translateX(-18px); }
+.acad-v3-node-item.is-sway-r { transform: translateX(18px); }
+@media (max-width: 390px) {
+  .acad-v3-node-item.is-sway-l { transform: translateX(-10px); }
+  .acad-v3-node-item.is-sway-r { transform: translateX(10px); }
+}
+
+.acad-v4-blank {
+  display: inline-block;
+  min-width: 72px;
+  padding: 2px 10px;
+  margin: 0 3px;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(37, 99, 235, 0.45);
+  background: rgba(37, 99, 235, 0.08);
+  color: #1d4ed8;
+  font-weight: 800;
+  text-align: center;
+  vertical-align: baseline;
+}
+body.theme-night .acad-v4-blank {
+  border-color: rgba(96, 165, 250, 0.55);
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+.acad-v4-blank.is-ok {
+  border-style: solid;
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+body.theme-night .acad-v4-blank.is-ok { color: #6ee7b7; }
+.acad-v4-blank.is-bad {
+  border-style: solid;
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.14);
+  color: #b91c1c;
+}
+body.theme-night .acad-v4-blank.is-bad { color: #fca5a5; }
+
+.acad-v4-tf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+.acad-v4-tf-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 12px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+body.theme-night .acad-v4-tf-btn {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #f1f5f9;
+}
+.acad-v4-tf-btn:active { transform: scale(0.97); }
+.acad-v4-tf-btn.is-correct {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+body.theme-night .acad-v4-tf-btn.is-correct { color: #6ee7b7; background: rgba(16, 185, 129, 0.20); }
+.acad-v4-tf-btn.is-wrong {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+}
+body.theme-night .acad-v4-tf-btn.is-wrong { color: #fca5a5; background: rgba(239, 68, 68, 0.18); }
+
+.acad-v4-match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+.acad-v4-match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.acad-v4-match-tile {
+  padding: 12px 10px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  font-size: 0.80rem;
+  font-weight: 700;
+  line-height: 1.38;
+  text-align: left;
+  cursor: pointer;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+body.theme-night .acad-v4-match-tile {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #f1f5f9;
+}
+.acad-v4-match-tile.is-picked {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+body.theme-night .acad-v4-match-tile.is-picked {
+  border-color: #60a5fa;
+  background: rgba(59, 130, 246, 0.22);
+}
+.acad-v4-match-tile.is-matched {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  opacity: 0.82;
+  cursor: default;
+}
+body.theme-night .acad-v4-match-tile.is-matched { color: #6ee7b7; background: rgba(16, 185, 129, 0.18); }
+.acad-v4-match-tile.is-shake {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.acad-v4-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 6px;
+}
+.acad-v4-order-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+}
+body.theme-night .acad-v4-order-row {
+  background: rgba(30, 41, 59, 0.74);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #f1f5f9;
+}
+.acad-v4-order-row.is-slot-ok {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.13);
+}
+.acad-v4-order-row.is-slot-bad {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+.acad-v4-order-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.14);
+  color: #1d4ed8;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+body.theme-night .acad-v4-order-num { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+.acad-v4-order-row.is-slot-ok .acad-v4-order-num { background: #047857; color: #ffffff; }
+.acad-v4-order-txt {
+  flex: 1;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.42;
+}
+.acad-v4-order-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.acad-v4-step-mv {
+  width: 26px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.30);
+  background: rgba(148, 163, 184, 0.10);
+  color: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.acad-v4-step-mv:disabled { opacity: 0.28; cursor: default; }
+.acad-v4-verify-btn {
+  margin-top: 8px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.acad-v4-verify-btn:disabled { opacity: 0.5; cursor: default; }
+
+.acad-v2-btn-ghost {
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(15, 23, 42, 0.04);
+  color: #334155;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, border-color 0.15s ease;
+}
+body.theme-night .acad-v2-btn-ghost {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #cbd5e1;
+}
+.acad-v2-btn-primary {
+  flex: 1;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+  transition: transform 0.14s ease, opacity 0.16s ease;
+}
+.acad-v2-btn-primary.is-green {
+  background: linear-gradient(135deg, #059669, #047857);
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.30);
+}
+.acad-v2-btn-primary:active { transform: scale(0.985); }
+
+/* U1: Hide redundant legacy outer shell when JSON Pack is active (+135px Open Sky!) */
+#titan-academic-home.is-v2-active .acad-home-card-shell {
+  display: none !important;
+}
+.acad-v5-pack-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.92));
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+  width: 100%;
+  box-sizing: border-box;
+}
+body.theme-night .acad-v5-pack-header {
+  background: linear-gradient(145deg, rgba(17, 24, 39, 0.92), rgba(15, 23, 42, 0.88));
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+.acad-v5-ph-row1 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.acad-v5-ph-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+body.theme-night .acad-v5-ph-title { color: #f8fafc; }
+.acad-v5-ph-sub {
+  font-size: 0.70rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-top: 2px;
+  letter-spacing: 0.02em;
+}
+body.theme-night .acad-v5-ph-sub { color: #94a3b8; }
+.acad-v5-ph-row2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.acad-v5-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  background: rgba(15, 23, 42, 0.035);
+  color: #334155;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+body.theme-night .acad-v5-mini-pill {
+  background: rgba(30, 41, 59, 0.75);
+  border-color: rgba(148, 163, 184, 0.20);
+  color: #e2e8f0;
+}
+body.theme-night .acad-v5-mini-pill.is-primary { background: linear-gradient(135deg, #2563eb, #4f46e5); color: #ffffff; border-color: transparent; }
+.acad-v5-mini-pill.is-primary {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26);
+}
+.acad-v5-mini-pill.is-danger {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.22);
+  background: rgba(239, 68, 68, 0.06);
+}
+body.theme-night .acad-v5-mini-pill.is-danger {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.26);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* U2: Brilliant.org 2-Layer Zen Runner Header (Zero 6-Item Squeeze!) */
+#acad-v2-runner .acad-v2-run-top {
+  flex-wrap: wrap !important;
+  row-gap: 10px !important;
+  padding: 12px 16px 10px !important;
+}
+#acad-v2-runner .acad-v2-run-stage-pills {
+  order: 3;
+  width: 100%;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.05);
+}
+body.theme-night #acad-v2-runner .acad-v2-run-stage-pills {
+  background: rgba(30, 41, 59, 0.72);
+}
+#acad-v2-runner .acad-v2-rpill {
+  flex: 1;
+  text-align: center;
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border-radius: 10px;
+}
+
+/* Adaptive Continuous Bar for 9..20 Effortless Micro-Cards */
+.acad-v5-cont-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 4px;
+}
+.acad-v5-cont-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+.acad-v5-cont-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.acad-v5-cont-lbl {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #64748b;
+  flex-shrink: 0;
+}
+body.theme-night .acad-v5-cont-lbl { color: #94a3b8; }
+
+/* U4: Luminous Ambient Canvas + Silky Spring Entrance */
+@keyframes acadV5Pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+#acad-v2-runner .acad-v3-card {
+  animation: acadV5Pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-shadow: 0 14px 40px rgba(37, 99, 235, 0.08), 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+body.theme-night #acad-v2-runner .acad-v3-card {
+  background: linear-gradient(160deg, rgba(20, 29, 48, 0.96), rgba(14, 21, 38, 0.98));
+  border-color: rgba(96, 165, 250, 0.16);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(59, 130, 246, 0.08);
+}
+
+/* U5: Vibrant Royal Gradient Unit Banner + SVG Radial Progress Ring */
+.acad-v3-unit-banner {
+  background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 52%, #f5f3ff 100%) !important;
+  border: 1px solid rgba(79, 70, 229, 0.16) !important;
+  box-shadow: 0 10px 28px rgba(79, 70, 229, 0.08) !important;
+}
+body.theme-night .acad-v3-unit-banner {
+  background: linear-gradient(135deg, rgba(30, 41, 74, 0.92) 0%, rgba(28, 25, 68, 0.90) 60%, rgba(17, 24, 39, 0.96) 100%) !important;
+  border-color: rgba(129, 140, 248, 0.24) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36) !important;
+}
+.acad-v5-ring-wrap {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.acad-v5-ring-wrap svg {
+  transform: rotate(-90deg);
+}
+.acad-v5-ring-pct {
+  position: absolute;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #3730a3;
+}
+body.theme-night .acad-v5-ring-pct { color: #c7d2fe; }
+
+/* U3: 5-Color Royal Editorial Heading Ribbons for Stage 3 Topper Exam Skeleton */
+.acad-v5-ed-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 20px 20px 20px 22px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-left: 5px solid var(--ed-accent, #2563eb);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: acadV5Pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body.theme-night .acad-v5-ed-card {
+  background: linear-gradient(160deg, rgba(20, 29, 48, 0.95), rgba(15, 23, 42, 0.98));
+  border-color: rgba(148, 163, 184, 0.14);
+  border-left: 5px solid var(--ed-accent, #3b82f6);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+}
+.acad-v5-ed-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.acad-v5-ed-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--ed-accent, #2563eb);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px var(--ed-glow, rgba(37, 99, 235, 0.28));
+}
+.acad-v5-ed-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #0f172a;
+}
+body.theme-night .acad-v5-ed-title { color: #f8fafc; }
+.acad-v5-ed-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.94rem;
+  line-height: 1.76;
+  color: #1e293b;
+}
+body.theme-night .acad-v5-ed-list { color: #e2e8f0; }
+
+.acad-v5-formula-box {
+  border-radius: 20px;
+  padding: 18px 20px;
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.09), rgba(5, 150, 105, 0.04));
+  border: 1.5px solid rgba(16, 185, 129, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body.theme-night .acad-v5-formula-box {
+  background: linear-gradient(145deg, rgba(6, 78, 59, 0.34), rgba(15, 23, 42, 0.9));
+  border-color: rgba(52, 211, 153, 0.30);
+}
+.acad-v5-conclusion-box {
+  border-radius: 20px;
+  padding: 18px 20px;
+  background: linear-gradient(145deg, rgba(79, 70, 229, 0.09), rgba(37, 99, 235, 0.04));
+  border: 1.5px solid rgba(99, 102, 241, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.theme-night .acad-v5-conclusion-box {
+  background: linear-gradient(145deg, rgba(49, 46, 129, 0.38), rgba(15, 23, 42, 0.92));
+  border-color: rgba(129, 140, 248, 0.32);
+}
+
+/* U6: Ask Genie Contextual Pill */
+.acad-v5-genie-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+body.theme-night .acad-v5-genie-pill {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.34);
+}
+
+/* U8: Safe-Area Bottom Clearance so Floating Genie Lamp FAB Never Overlaps Content */
+.acad-v3-journey-shell {
+  padding-bottom: 84px !important;
+}
+#acad-v2-run-inner {
+  padding-bottom: 28px !important;
+}
+
+/* === ACADEMIC STUDIO 360 POLISH === */
+.titan-univ-tab.active[data-univ="academic"] {
+  background: linear-gradient(135deg, #4338ca, #6d28d9) !important;
+  color: #ffffff !important;
+}
+body.theme-night.titan-univ-academic .header-row-1 {
+  background: rgba(15, 23, 42, 0.88) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34) !important;
+}
+body.theme-night.titan-univ-academic .header-row-1 .brand-title { color: #f8fafc !important; }
+body.theme-night.titan-univ-academic .header-row-1 .chapter-sub { color: #94a3b8 !important; }
+
+.acad-v2-unit-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+.acad-v2-unit-tab.is-active {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+}
+body.theme-night .acad-v2-unit-tab {
+  background: rgba(30, 41, 59, 0.85);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+body.theme-night .acad-v2-unit-tab.is-active {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.38);
+}
+
+.acad-v5-ph-row2 {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+@media (max-width: 440px) {
+  .acad-v5-ph-row2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.acad-v5-mini-pill {
+  min-height: 36px;
+  justify-content: center;
+  padding: 7px 11px;
+}
+
+#acad-v2-skel-blur-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+#acad-v2-skel-blur-btn.is-on {
+  background: #047857;
+  color: #ffffff;
+  border-color: transparent;
+}
+body.theme-night #acad-v2-skel-blur-btn {
+  background: rgba(30, 41, 59, 0.92);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+body.theme-night #acad-v2-skel-blur-btn.is-on {
+  background: #059669;
+  color: #ffffff;
+  border-color: transparent;
+}
+#acad-v2-print-single,
+#acad-v5-ask-genie {
+  min-height: 34px;
+  border-radius: 999px;
+  padding: 6px 12px !important;
+}
+
+body:not(.theme-night) .acad-v2-lang-opt:not(.is-active) {
+  color: #334155 !important;
+  background: transparent;
+}
+body:not(.theme-night) .acad-v2-lang-pill {
+  background: #e2e8f0;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+body:not(.theme-night) .acad-v3-chip.is-pyq {
+  color: #92400e !important;
+  background: #fef3c7 !important;
+  border-color: rgba(180, 83, 9, 0.32) !important;
+}
+body:not(.theme-night) #acad-v3-go-skel {
+  background: linear-gradient(135deg, #b45309, #92400e) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+body:not(.theme-night) #acad-v3-go-skel .acad-v3-stage-btn-head,
+body:not(.theme-night) #acad-v3-go-skel .acad-v3-stage-btn-sub {
+  color: #ffffff !important;
+}
+
+.acad-v2-lang-opt {
+  line-height: 1.55 !important;
+  padding-block: 4px !important;
+}
+.acad-v3-unit-name {
+  line-height: 1.5 !important;
+}
+.acad-v3-continue-btn span {
+  line-height: 1.55 !important;
+  padding-block: 2px;
+}
+
+body.titan-univ-academic #toast,
+body.titan-univ-academic .toast {
+  bottom: 18px !important;
+  top: auto !important;
+}
+
 </style>
 <style id="shastrya-boot-shell-css">
 /* 0ms Theme Background Lock + Broken-Image Shield */
@@ -81962,6 +82721,7 @@ ${docStyles}
             title_hi: 'First-Order Reaction के लिए Integrated Rate Equation और Half-Life ($t_{1/2}$) की व्युत्पत्ति कीजिए तथा इसका महत्व लिखिए।',
             learnCards: [
               {
+                type: 'concept',
                 kicker: 'Step 1 · Core Definition',
                 kicker_hi: 'Step 1 · मूल परिभाषा',
                 heading: 'What makes a reaction First-Order?',
@@ -81971,61 +82731,67 @@ ${docStyles}
                 body_hi: 'जब किसी reaction की rate केवल **एक reactant** की concentration की ==पहली घात (first power)== के सीधे अनुपाती हो ($-\\frac{d[A]}{dt} = k[A]$), तो उसे First-Order Reaction कहते हैं।',
                 analogy: 'Like a leaky water tank where outflow speed drops directly as water height falls — half the water means exact half flow rate.',
                 analogy_hi: 'जैसे छत की टंकी में छेद होने पर पानी की ऊँचाई आधी होते ही बहने की रफ़्तार भी ठीक आधी हो जाती है।',
-                recallPrompt: 'Quick Recall: If you double $[A]$, how much does the rate of a first-order reaction change?',
-                recallPrompt_hi: 'Quick Recall: यदि $[A]$ को दोगुना किया जाए, तो First-Order Reaction की rate कितनी बदलेगी?',
+                recallPrompt: 'If you double $[A]$, how much does the rate of a first-order reaction change?',
+                recallPrompt_hi: 'यदि $[A]$ को दोगुना किया जाए, तो First-Order Reaction की rate कितनी बदलेगी?',
                 recallAnswer: 'It doubles exactly ($2\\times$), because rate is directly proportional to $[A]^1$.',
                 recallAnswer_hi: 'यह ठीक दोगुनी ($2\\times$) हो जाती है, क्योंकि rate सीधे $[A]^1$ के अनुपाती है।',
-                hook: 'Double the reactant concentration -> exact double speed; half-life never depends on starting amount!',
+                hook: 'Double the reactant, double the speed — that linear link is the signature of First-Order.',
                 hook_hi: 'Reactant दोगुना तो रफ़्तार भी ठीक दोगुनी — यही First-Order की सबसे बड़ी पहचान है।'
               },
               {
-                kicker: 'Step 2 · Integrated Equation',
-                kicker_hi: 'Step 2 · Integrated समीकरण',
-                heading: 'Integrating from $[A]_0$ to $[A]_t$',
-                heading_hi: '$[A]_0$ से $[A]_t$ तक Integration',
-                formula: '$k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]_t}$',
-                body: 'Separating variables and integrating gives $\\ln\\frac{[A]_0}{[A]_t} = kt$. Converting natural log ($\\ln$) to base-10 log introduces ==$2.303$==: $k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]_t}$.',
-                body_hi: 'Variables अलग करके integrate करने पर $\\ln\\frac{[A]_0}{[A]_t} = kt$ मिलता है। Natural log ($\\ln$) को $\\log_{10}$ में बदलने पर ==$2.303$== का गुणांक जुड़ता है।',
-                diagramSvg: '<svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="155" rx="12" fill="#0F172A"/><text x="180" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#F8FAFC">First-Order Kinetics: 3-Step Derivation Flow</text><rect x="14" y="48" width="96" height="66" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/><text x="62" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7DD3FC">Rate Law</text><text x="62" y="94" text-anchor="middle" font-size="9.5" fill="#E2E8F0">-d[A]/dt = k[A]</text><path d="M114 81 H130" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3"><animate attributeName="stroke-dashoffset" from="14" to="0" dur="1.1s" repeatCount="indefinite"/></path><rect x="132" y="48" width="102" height="66" rx="10" fill="#1E293B" stroke="#22C55E" stroke-width="1.8"/><text x="183" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4ADE80">Integrate</text><text x="183" y="94" text-anchor="middle" font-size="9.5" fill="#E2E8F0">2.303/t log(A0/At)</text><path d="M238 81 H254" stroke="#22C55E" stroke-width="2" stroke-dasharray="4 3"><animate attributeName="stroke-dashoffset" from="14" to="0" dur="1.1s" repeatCount="indefinite"/></path><rect x="256" y="48" width="90" height="66" rx="10" fill="#052E16" stroke="#F59E0B" stroke-width="2"/><circle cx="332" cy="60" r="4.5" fill="#F59E0B"><animate attributeName="r" values="3.5;6;3.5" dur="1.8s" repeatCount="indefinite"/></circle><text x="301" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FDE68A">Half-Life</text><text x="301" y="94" text-anchor="middle" font-size="9.5" fill="#FEF3C7">0.693 / k</text><text x="180" y="138" text-anchor="middle" font-size="9" fill="#94A3B8">Unit of k = time⁻¹ (s⁻¹ or min⁻¹) · Independent of [A]₀</text></svg>',
-                recallPrompt: 'Quick Recall: Why does the factor 2.303 appear in the integrated rate equation?',
-                recallPrompt_hi: 'Quick Recall: Integrated Rate Equation में 2.303 का गुणांक क्यों आता है?',
-                recallAnswer: 'Because $\\ln(x) = 2.303 \\log_{10}(x)$ converts natural logarithm to base-10 logarithm.',
-                recallAnswer_hi: 'क्योंकि $\\ln(x) = 2.303 \\log_{10}(x)$ natural logarithm को base-10 logarithm में बदलता है।',
-                hook: 'Unit of first-order rate constant $k$ is always $\\text{time}^{-1}$ ($s^{-1}$ or $\\text{min}^{-1}$) — no concentration unit!',
-                hook_hi: 'First-Order के rate constant $k$ की unit हमेशा $\\text{time}^{-1}$ ($s^{-1}$) होती है — इसमें concentration नहीं आती।'
+                type: 'quiz',
+                kicker: 'Step 2 · Quick Check',
+                kicker_hi: 'Step 2 · त्वरित जाँच',
+                heading: 'For a First-Order Reaction, half-life $t_{1/2}$ is ___ of initial concentration $[A]_0$.',
+                heading_hi: 'First-Order Reaction के लिए Half-Life $t_{1/2}$ शुरुआती concentration $[A]_0$ से ___ होती है।',
+                opts: ['Completely independent', 'Directly proportional', 'Inversely proportional'],
+                opts_hi: ['पूरी तरह स्वतंत्र (Independent)', 'सीधे अनुपाती', 'व्युत्क्रमानुपाती'],
+                ans: 0,
+                insight: 'In $t_{1/2} = \\frac{0.693}{k}$, $[A]_0$ cancels out completely — whether you start with $100\\text{ mg}$ or $500\\text{ mg}$, half disappears in the exact same time.',
+                insight_hi: '$t_{1/2} = \\frac{0.693}{k}$ में $[A]_0$ पूरी तरह कट जाता है — चाहे $100\\text{ mg}$ लें या $500\\text{ mg}$, आधा हिस्सा ठीक उतने ही समय में घटता है।'
               },
               {
-                kicker: 'Step 3 · Half-Life & Zero vs First Order',
-                kicker_hi: 'Step 3 · Half-Life और Zero बनाम First Order',
-                heading: 'Why $t_{1/2} = \\frac{0.693}{k}$ is Constant',
-                heading_hi: '$t_{1/2} = \\frac{0.693}{k}$ हमेशा स्थिर क्यों रहता है?',
-                formula: '$t_{1/2} = \\frac{0.693}{k} \\;(\\text{Independent of } [A]_0)$',
-                body: 'At $t = t_{1/2}$, $[A]_t = [A]_0 / 2$. Substituting cancels $[A]_0$ completely, yielding ==$t_{1/2} = \\frac{0.693}{k}$== — valid for radioactive decay and most **drug elimination**.',
-                body_hi: '$t = t_{1/2}$ पर $[A]_t = [A]_0 / 2$ रखने से $[A]_0$ पूरी तरह कट जाता है और ==$t_{1/2} = \\frac{0.693}{k}$== मिलता है — यही radioactive decay और अधिकतर **drug elimination** का आधार है।',
-                compare: {
-                  title: 'Zero-Order vs First-Order Kinetics',
-                  headers: ['Property', 'Zero-Order', 'First-Order'],
-                  rows: [
-                    ['Unit of k', 'mol L⁻¹ s⁻¹', 's⁻¹ (time⁻¹)'],
-                    ['Half-Life t₁/₂', '[A]₀ / 2k (∝ [A]₀)', '0.693 / k (Constant)'],
-                    ['Linear Plot', '[A] vs t', 'log[A] vs t']
-                  ]
-                },
-                compare_hi: {
-                  title: 'Zero-Order बनाम First-Order Kinetics',
-                  headers: ['गुण', 'Zero-Order', 'First-Order'],
-                  rows: [
-                    ['k की Unit', 'mol L⁻¹ s⁻¹', 's⁻¹ (time⁻¹)'],
-                    ['Half-Life t₁/₂', '[A]₀ / 2k (∝ [A]₀)', '0.693 / k (स्थिर)'],
-                    ['सीधी रेखा ग्राफ़', '[A] बनाम t', 'log[A] बनाम t']
-                  ]
-                },
-                recallPrompt: 'Quick Recall: If initial drug dose $[A]_0$ is doubled in first-order elimination, what happens to $t_{1/2}$?',
-                recallPrompt_hi: 'Quick Recall: First-Order elimination में शुरुआती drug dose $[A]_0$ दोगुनी करने पर $t_{1/2}$ पर क्या असर होगा?',
-                recallAnswer: 'It remains completely unchanged, since $t_{1/2} = 0.693/k$ has no $[A]_0$ term.',
-                recallAnswer_hi: 'यह बिल्कुल नहीं बदलेगा, क्योंकि $t_{1/2} = 0.693/k$ में $[A]_0$ मौजूद ही नहीं है।',
-                hook: 'Whether you start with 100 mg or 10 mg, the time to drop by 50% stays identical in First-Order Kinetics!',
-                hook_hi: 'चाहे 100 mg से शुरू करो या 10 mg से, आधा होने में लगने वाला समय First-Order में हमेशा बराबर रहता है।'
+                type: 'tf',
+                kicker: 'Step 3 · Exam Trap',
+                kicker_hi: 'Step 3 · एग्ज़ाम ट्रैप',
+                statement: 'Doubling the initial concentration $[A]_0$ of a First-Order drug reaction doubles its half-life ($t_{1/2}$).',
+                statement_hi: 'First-Order drug reaction में शुरुआती concentration $[A]_0$ को दोगुना करने पर उसकी Half-Life ($t_{1/2}$) भी दोगुनी हो जाती है।',
+                answer: false,
+                insight: 'Trap! That happens in Zero-Order reactions ($t_{1/2} = [A]_0/2k$), NOT First-Order where $t_{1/2} = 0.693/k$ stays constant.',
+                insight_hi: 'यह ट्रैप है! ऐसा Zero-Order reaction ($t_{1/2} = [A]_0/2k$) में होता है, First-Order में नहीं — यहाँ $t_{1/2} = 0.693/k$ हमेशा स्थिर रहता है।'
+              },
+              {
+                type: 'match',
+                kicker: 'Step 4 · Match the Pairs',
+                kicker_hi: 'Step 4 · सही जोड़ी मिलाएँ',
+                heading: 'Pair each First-Order concept with its exact mathematical anchor:',
+                heading_hi: 'प्रत्येक First-Order कॉन्सेप्ट को उसके सटीक गणितीय सूत्र से मिलाएँ:',
+                pairs: [
+                  { left: 'Rate Constant Unit', left_hi: 'Rate Constant की इकाई', right: '$\\text{time}^{-1}$ ($s^{-1}$)', right_hi: '$\\text{time}^{-1}$ ($s^{-1}$)' },
+                  { left: 'Half-Life Formula', left_hi: 'Half-Life सूत्र', right: '$t_{1/2} = \\frac{0.693}{k}$', right_hi: '$t_{1/2} = \\frac{0.693}{k}$' },
+                  { left: 'Linear Plot Slope', left_hi: 'Log Graph की ढाल', right: '$-k / 2.303$', right_hi: '$-k / 2.303$' }
+                ],
+                insight: 'Locking these 3 anchors together guarantees instant recall in both Pro MCQs and the 10-Mark derivation.',
+                insight_hi: 'इन तीनों सूत्रों को एक साथ लॉक करने से Pro MCQ और 10-Mark व्युत्पत्ति दोनों तुरंत याद आ जाते हैं।'
+              },
+              {
+                type: 'order',
+                kicker: 'Step 5 · Derivation Sequence',
+                kicker_hi: 'Step 5 · व्युत्पत्ति का सही क्रम',
+                heading: 'Arrange the First-Order Half-Life derivation in exact exam-hall order:',
+                heading_hi: 'First-Order Half-Life की व्युत्पत्ति के चरणों को सही क्रम में लगाएँ:',
+                steps: [
+                  'Write differential rate law: $-d[A]/dt = k[A]$',
+                  'Separate variables & integrate: $\\ln([A]_0/[A]) = kt$',
+                  'Substitute $[A] = [A]_0/2$ to get $t_{1/2} = 0.693/k$'
+                ],
+                steps_hi: [
+                  'Differential Rate Law लिखें: $-d[A]/dt = k[A]$',
+                  'Variables अलग करके integrate करें: $\\ln([A]_0/[A]) = kt$',
+                  '$[A] = [A]_0/2$ रखकर $t_{1/2} = 0.693/k$ प्राप्त करें'
+                ],
+                insight: 'Examiners award full step-marks when these exact 3 derivation milestones appear in sequence.',
+                insight_hi: 'एग्ज़ाम कॉपी में यही 3 चरण सही क्रम में लिखने पर पूरे स्टेप-मार्क्स मिलते हैं।'
               }
             ],
             proMcqs: [
@@ -82283,7 +83049,19 @@ ${docStyles}
               recallAnswer: c.recallAnswer || '',
               recallAnswer_hi: c.recallAnswer_hi || '',
               hook: c.hook || '',
-              hook_hi: c.hook_hi || ''
+              hook_hi: c.hook_hi || '',
+              type: c.type || 'concept',
+              statement: c.statement || '',
+              statement_hi: c.statement_hi || '',
+              answer: typeof c.answer === 'boolean' ? c.answer : (c.answer !== undefined ? c.answer : undefined),
+              opts: Array.isArray(c.opts) ? c.opts : undefined,
+              opts_hi: Array.isArray(c.opts_hi) ? c.opts_hi : undefined,
+              ans: c.ans !== undefined ? Number(c.ans) : undefined,
+              insight: c.insight || '',
+              insight_hi: c.insight_hi || '',
+              pairs: Array.isArray(c.pairs) ? c.pairs : undefined,
+              steps: Array.isArray(c.steps) ? c.steps : undefined,
+              steps_hi: Array.isArray(c.steps_hi) ? c.steps_hi : undefined
             })),
             proMcqs: mcqs.map((m) => ({
               q: m.q || m.en || m.question || '',
@@ -82555,9 +83333,18 @@ ${docStyles}
       const rubricHtml = rubric.length
         ? '<div class="rubric">' + rubric.map(r => `<span class="rchip">${escHtml(r.part)}: <strong>${escHtml(r.marks)}</strong></span>`).join('') + '</div>'
         : '';
-      const heads = (sk.headings || []).map(h =>
-        `<h4>${renderText(L(h, 'title', forceLang))}</h4><ul>${LArr(h, 'points', forceLang).map(pt => `<li>${renderText(pt)}</li>`).join('')}</ul>`
-      ).join('');
+      const pColors = ['#2563eb', '#059669', '#7c3aed', '#d97706', '#e11d48'];
+      const heads = (sk.headings || []).map((h, hi) => {
+        const col = pColors[hi % pColors.length];
+        const num = String(hi + 1).padStart(2, '0');
+        return `<div class="p-sec" style="border-left:4px solid ${col};background:#f8fafc;padding:10px 14px;border-radius:10px;margin:10px 0;break-inside:avoid;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:${col};color:#fff;font-size:11px;font-weight:800;">${num}</span>
+            <h4 style="margin:0;color:#0f172a;font-size:0.96rem;">${renderText(String(L(h, 'title', forceLang) || '').replace(/^\s*\d+[\.\)]\s*/, ''))}</h4>
+          </div>
+          <ul style="margin:0;padding-left:18px;">${LArr(h, 'points', forceLang).map(pt => `<li style="margin:4px 0;">${renderText(pt)}</li>`).join('')}</ul>
+        </div>`;
+      }).join('');
       const fms = (sk.formulas || []).length
         ? `<div class="fbox"><strong>Key Formulas:</strong> ${(sk.formulas || []).map(f => `<span class="fm">${renderText(f)}</span>`).join(' · ')}</div>`
         : '';
@@ -82745,7 +83532,7 @@ ${docStyles}
         ? ICO.check
         : `<span>Q${qi + 1}</span>${isActive ? ICO.play : ''}`;
       return `
-        <div class="acad-v3-node-item">
+        <div class="acad-v3-node-item ${visibleItems.length > 1 ? (qi % 4 === 1 ? 'is-sway-l' : (qi % 4 === 3 ? 'is-sway-r' : '')) : ''}">
           ${isActive && !isDone ? `<span class="acad-v3-start-tag">${pr.learnDone ? 'CONTINUE' : 'START'}</span>` : ''}
           <button type="button" class="acad-v3-sphere ${sphereCls}" data-open-node="${qi}" aria-label="Open Question ${qi + 1}">
             ${sphereInner}
@@ -82778,33 +83565,26 @@ ${docStyles}
     ` : '';
 
     stage.innerHTML = `
-      <div class="acad-v2-hero">
-        <div class="acad-v2-hero-top">
-          <div class="acad-v2-hero-meta">
-            <div class="acad-v2-kicker">${escHtml(pack.meta.university)} · ${escHtml(pack.meta.course)}${pack.meta.semester ? ' · ' + escHtml(pack.meta.semester) : ''}</div>
-            <h2 class="acad-v2-subject">${escHtml(L(pack.meta, 'subject'))}</h2>
+      <div class="acad-v5-pack-header">
+        <div class="acad-v5-ph-row1">
+          <div style="min-width:0;flex:1;">
+            ${packSelectHtml || `<div class="acad-v5-ph-title">${escHtml(L(pack.meta, 'subject'))}</div>`}
+            <div class="acad-v5-ph-sub">${escHtml(pack.meta.university || 'Academic Studio')} · ${masteredQs}/${totalQs} Mastered (${pct}%)</div>
           </div>
-          <div class="acad-v2-hero-actions">
-            <div class="acad-v2-lang-pill" id="acad-v2-lang-toggle" role="group" aria-label="Language Mode">
-              <button type="button" class="acad-v2-lang-opt ${state.lang === 'en' ? 'is-active' : ''}" data-set-lang="en">EN</button>
-              <button type="button" class="acad-v2-lang-opt ${state.lang === 'hi' ? 'is-active' : ''}" data-set-lang="hi">हिं+EN</button>
-            </div>
-            ${packSelectHtml}
-            <button type="button" class="acad-v2-icon-btn" id="acad-v2-export-pack" title="Export Subject JSON">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            </button>
-            <button type="button" class="acad-v2-icon-btn" id="acad-v2-del-pack" title="Remove Subject Pack">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-            </button>
+          <div class="acad-v2-lang-pill" id="acad-v2-lang-toggle" role="group" aria-label="Language Mode" style="flex-shrink:0;">
+            <button type="button" class="acad-v2-lang-opt ${state.lang === 'en' ? 'is-active' : ''}" data-set-lang="en">EN</button>
+            <button type="button" class="acad-v2-lang-opt ${state.lang === 'hi' ? 'is-active' : ''}" data-set-lang="hi">हिं+EN</button>
           </div>
         </div>
-        <div class="acad-v2-prog-row">
-          <div class="acad-v2-prog-bar"><div class="acad-v2-prog-fill" style="width:${pct}%"></div></div>
-          <span>${masteredQs}/${totalQs} Mastered (${pct}%)</span>
+        <div class="acad-v5-ph-row2">
+          <button type="button" class="acad-v5-mini-pill is-primary" id="acad-v5-load-trigger">+ Load JSON</button>
+          <button type="button" class="acad-v5-mini-pill" id="acad-v5-aibooks-trigger">AI Books</button>
+          <button type="button" class="acad-v5-mini-pill" id="acad-v2-export-pack">Export</button>
+          <button type="button" class="acad-v5-mini-pill is-danger" id="acad-v2-del-pack">Remove</button>
         </div>
       </div>
 
-      <div class="acad-v2-units-bar" role="tablist" aria-label="Subject Units">${unitTabsHtml}</div>
+      <div class="acad-v2-units-bar"   role="tablist" aria-label="Subject Units">${unitTabsHtml}</div>
 
       <div class="acad-v3-journey-shell">
         <div class="acad-v3-unit-banner">
@@ -82815,9 +83595,15 @@ ${docStyles}
               <div class="acad-v3-unit-name">${escHtml(L(unit, 'unitTitle'))}</div>
             </div>
           </div>
-          <div class="acad-v3-unit-badge">
-            <span class="acad-v3-unit-pill">U${escHtml(unit.unitNo)}</span>
-            <span class="acad-v3-unit-sub">${unitDoneCount}/${unitQsAll.length} done</span>
+          <div class="acad-v5-ring-wrap" title="${unitDoneCount}/${unitQsAll.length} Mastered">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(99,102,241,0.18)" stroke-width="4.2"/>
+              <circle cx="24" cy="24" r="19" fill="none" stroke="url(#acadV5RingGrad)" stroke-width="4.2" stroke-linecap="round"
+                stroke-dasharray="${(2 * Math.PI * 19).toFixed(1)}"
+                stroke-dashoffset="${((2 * Math.PI * 19) * (1 - (unitQsAll.length ? unitDoneCount / unitQsAll.length : 0))).toFixed(1)}"/>
+              <defs><linearGradient id="acadV5RingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>
+            </svg>
+            <span class="acad-v5-ring-pct">${unitQsAll.length ? Math.round((unitDoneCount / unitQsAll.length) * 100) : 0}%</span>
           </div>
         </div>
 
@@ -82885,6 +83671,8 @@ ${docStyles}
       renderDashboard();
     });
     document.getElementById('acad-v2-export-pack')?.addEventListener('click', () => exportActivePackJson(pack));
+    document.getElementById('acad-v5-load-trigger')?.addEventListener('click', () => document.getElementById('acad-v2-load-btn')?.click());
+    document.getElementById('acad-v5-aibooks-trigger')?.addEventListener('click', () => document.getElementById('acad-v2-mode-toggle')?.click());
     document.getElementById('acad-v2-del-pack')?.addEventListener('click', () => {
       state.packs = state.packs.filter(p => p.id !== pack.id);
       state.activePackId = state.packs[0]?.id || '';
@@ -82930,8 +83718,37 @@ ${docStyles}
     renderDashboard();
   }
 
+
+  function playAcadChime(ok) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!window.__acadAudioCtx) window.__acadAudioCtx = new AC();
+      const ctx = window.__acadAudioCtx;
+      if (ctx.state === 'suspended') ctx.resume();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = ok ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(ok ? 587.33 : 220, now);
+      if (ok) osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
+      else osc.frequency.exponentialRampToValueAtTime(165, now + 0.14);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.19);
+    } catch (e) {}
+  }
+
   function renderSegmentedBar(total, activeIdx) {
     if (!total) return '';
+    if (total > 8) {
+      const pct = Math.min(100, Math.round(((activeIdx + 1) / total) * 100));
+      return `<div class="acad-v5-cont-bar"><div class="acad-v5-cont-track"><div class="acad-v5-cont-fill" style="width:${pct}%"></div></div><span class="acad-v5-cont-lbl">${activeIdx + 1}/${total}</span></div>`;
+    }
     return `<div class="acad-v3-seg-bar">${Array.from({ length: total }, (_, i) =>
       `<span class="acad-v3-seg ${i < activeIdx ? 'is-done' : (i === activeIdx ? 'is-active' : '')}"></span>`
     ).join('')}</div>`;
@@ -83018,109 +83835,379 @@ ${docStyles}
     tabSkel.className = `acad-v2-rpill ${state.runStage === 'skeleton' ? 'is-active' : (pr.proDone ? 'is-done' : '')}`;
 
     // =========================================================================
-    // STAGE 1: AIRY 2-BEAT BRILLIANT.ORG LEARN CARD (Concept -> Quick Recall)
+    // STAGE 1: COMPETITIVE-PARITY 5-ARCHETYPE INTERACTIVE LEARN ENGINE
+    // Supports: concept (2-beat), quiz (3-option tap), tf (True/False), match, order
     // =========================================================================
     if (state.runStage === 'learn') {
       const cards = q.learnCards || [];
       const card = cards[state.learnIdx] || cards[0] || { heading: q.title, body: '' };
+      const cType = String(card.type || 'concept').toLowerCase();
+      const isLast = state.learnIdx >= cards.length - 1;
+      const isHi = state.lang === 'hi';
+
+      const advanceLearn = () => {
+        state.learnInteract = null;
+        if (!isLast) {
+          state.learnIdx++;
+          state.learnBeat = 'concept';
+          state.microRevealed = false;
+          renderRunner();
+        } else {
+          pr.learnDone = true;
+          saveProgress();
+          state.runStage = 'pro';
+          state.proQueue = (q.proMcqs || []).map((_, idx) => idx);
+          state.proAnswered = false;
+          state.proSelected = -1;
+          state.proWrong = false;
+          renderRunner();
+        }
+      };
+
+      const goPrevLearn = () => {
+        if (state.learnIdx > 0) {
+          state.learnInteract = null;
+          state.learnIdx--;
+          state.learnBeat = 'concept';
+          state.microRevealed = false;
+          renderRunner();
+        }
+      };
+
+      if (counter) counter.textContent = `${state.learnIdx + 1}/${cards.length}`;
+      const basePct = cards.length ? Math.round(((state.learnIdx + 0.5) / cards.length) * 100) : 100;
+      if (fill) fill.style.width = `${basePct}%`;
+
+      // --- ARCHETYPE A: 3-OPTION INTERACTIVE QUIZ / FILL-IN-THE-BLANK ---
+      if (cType === 'quiz' && Array.isArray(card.opts) && card.opts.length >= 2) {
+        if (!state.learnInteract || state.learnInteract.idx !== state.learnIdx) {
+          state.learnInteract = { idx: state.learnIdx, answered: false, picked: -1 };
+        }
+        const stI = state.learnInteract;
+        const opts = (isHi && Array.isArray(card.opts_hi) && card.opts_hi.length === card.opts.length) ? card.opts_hi : card.opts;
+        const ansIdx = Number.isFinite(Number(card.ans)) ? Number(card.ans) : 0;
+        const rawPrompt = L(card, 'heading') || L(card, 'statement') || L(card, 'body');
+        const blankFill = stI.answered
+          ? `<span class="acad-v4-blank ${stI.picked === ansIdx ? 'is-ok' : 'is-bad'}">${renderText(opts[stI.picked] || '')}</span>`
+          : `<span class="acad-v4-blank">?</span>`;
+        const promptHtml = rawPrompt.includes('___')
+          ? renderText(rawPrompt).replace(/___+/g, blankFill)
+          : renderText(rawPrompt);
+        const insightTxt = L(card, 'insight') || L(card, 'hook');
+        const letters = ['A', 'B', 'C', 'D'];
+
+        inner.innerHTML = `
+          ${renderSegmentedBar(cards.length, state.learnIdx)}
+          <div class="acad-v3-card">
+            <div class="acad-v3-card-top">
+              <span class="acad-v3-badge is-pro">${ICO.spark} ${isHi ? 'त्वरित जाँच' : 'QUICK CHECK'} · ${state.learnIdx + 1}/${cards.length}</span>
+            </div>
+            <h3 class="acad-v3-title">${promptHtml}</h3>
+            <div class="acad-v3-opt-list">
+              ${opts.map((o, oi) => {
+                let cls = 'acad-v3-opt';
+                if (stI.answered) {
+                  if (oi === ansIdx) cls += ' is-correct';
+                  else if (oi === stI.picked) cls += ' is-wrong';
+                }
+                return `<button type="button" class="${cls}" data-lq-opt="${oi}" ${stI.answered ? 'disabled' : ''}>
+                  <span class="acad-v3-opt-key">${letters[oi] || oi + 1}</span>
+                  <span>${renderText(o)}</span>
+                </button>`;
+              }).join('')}
+            </div>
+            ${stI.answered && insightTxt ? `<div class="acad-v3-icon-strip ${stI.picked === ansIdx ? 'is-spark' : ''}"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(insightTxt)}</div></div>` : ''}
+          </div>
+        `;
+        inner.querySelectorAll('[data-lq-opt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (stI.answered) return;
+            stI.picked = Number(btn.getAttribute('data-lq-opt'));
+            stI.answered = true;
+            playAcadChime(stI.picked === ansIdx);
+            renderRunner();
+          });
+        });
+        foot.innerHTML = `
+          <button type="button" class="acad-v2-btn-ghost" id="acad-v2-prev-card" ${state.learnIdx === 0 ? 'disabled style="opacity:0.35;cursor:default;"' : ''}>← Prev</button>
+          <button type="button" class="acad-v2-btn-primary ${isLast ? 'is-green' : ''}" id="acad-v2-next-card" ${stI.answered ? '' : 'disabled style="opacity:0.45;cursor:default;"'}>${stI.answered ? (isLast ? (isHi ? 'Stage 2: Pro MCQs →' : 'Start Stage 2: Pro MCQs →') : (isHi ? 'आगे बढ़ें →' : 'Continue →')) : (isHi ? 'उत्तर चुनें' : 'Pick an answer')}</button>
+        `;
+        document.getElementById('acad-v2-prev-card')?.addEventListener('click', goPrevLearn);
+        document.getElementById('acad-v2-next-card')?.addEventListener('click', () => { if (stI.answered) advanceLearn(); });
+        return;
+      }
+
+      // --- ARCHETYPE B: TRUE / FALSE EXAM TRAP ---
+      if (cType === 'tf') {
+        if (!state.learnInteract || state.learnInteract.idx !== state.learnIdx) {
+          state.learnInteract = { idx: state.learnIdx, answered: false, picked: null };
+        }
+        const stI = state.learnInteract;
+        const correctBool = (card.answer === true || String(card.answer).toLowerCase() === 'true');
+        const stmt = L(card, 'statement') || L(card, 'heading') || L(card, 'body');
+        const insightTxt = L(card, 'insight') || L(card, 'hook');
+        const tCls = stI.answered ? (correctBool ? 'is-correct' : (stI.picked === true ? 'is-wrong' : '')) : '';
+        const fCls = stI.answered ? (!correctBool ? 'is-correct' : (stI.picked === false ? 'is-wrong' : '')) : '';
+
+        inner.innerHTML = `
+          ${renderSegmentedBar(cards.length, state.learnIdx)}
+          <div class="acad-v3-card">
+            <div class="acad-v3-card-top">
+              <span class="acad-v3-badge is-recall">${ICO.spark} ${isHi ? 'सही या गलत ट्रैप' : 'TRUE / FALSE TRAP'} · ${state.learnIdx + 1}/${cards.length}</span>
+            </div>
+            <h3 class="acad-v3-title">${renderText(stmt)}</h3>
+            <div class="acad-v4-tf-grid">
+              <button type="button" class="acad-v4-tf-btn ${tCls}" data-tf-val="true" ${stI.answered ? 'disabled' : ''}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>${isHi ? 'सही (TRUE)' : 'TRUE'}</span>
+              </button>
+              <button type="button" class="acad-v4-tf-btn ${fCls}" data-tf-val="false" ${stI.answered ? 'disabled' : ''}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span>${isHi ? 'गलत (FALSE)' : 'FALSE'}</span>
+              </button>
+            </div>
+            ${stI.answered && insightTxt ? `<div class="acad-v3-icon-strip ${stI.picked === correctBool ? 'is-spark' : ''}"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(insightTxt)}</div></div>` : ''}
+          </div>
+        `;
+        inner.querySelectorAll('[data-tf-val]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (stI.answered) return;
+            stI.picked = (btn.getAttribute('data-tf-val') === 'true');
+            stI.answered = true;
+            playAcadChime(stI.picked === correctBool);
+            renderRunner();
+          });
+        });
+        foot.innerHTML = `
+          <button type="button" class="acad-v2-btn-ghost" id="acad-v2-prev-card" ${state.learnIdx === 0 ? 'disabled style="opacity:0.35;cursor:default;"' : ''}>← Prev</button>
+          <button type="button" class="acad-v2-btn-primary ${isLast ? 'is-green' : ''}" id="acad-v2-next-card" ${stI.answered ? '' : 'disabled style="opacity:0.45;cursor:default;"'}>${stI.answered ? (isLast ? (isHi ? 'Stage 2: Pro MCQs →' : 'Start Stage 2: Pro MCQs →') : (isHi ? 'आगे बढ़ें →' : 'Continue →')) : (isHi ? 'सही या गलत चुनें' : 'Choose True or False')}</button>
+        `;
+        document.getElementById('acad-v2-prev-card')?.addEventListener('click', goPrevLearn);
+        document.getElementById('acad-v2-next-card')?.addEventListener('click', () => { if (stI.answered) advanceLearn(); });
+        return;
+      }
+
+      // --- ARCHETYPE C: MATCH THE FOLLOWING ---
+      if (cType === 'match' && Array.isArray(card.pairs) && card.pairs.length >= 2) {
+        const pairs = card.pairs;
+        if (!state.learnInteract || state.learnInteract.idx !== state.learnIdx) {
+          // Deterministic derangement of right column so it's never pre-aligned
+          const rOrder = pairs.map((_, i) => (i + 1) % pairs.length);
+          state.learnInteract = { idx: state.learnIdx, pickedLeft: -1, matched: {}, wrongRight: -1, rOrder };
+        }
+        const stI = state.learnInteract;
+        const allMatched = Object.keys(stI.matched).length === pairs.length;
+        const insightTxt = L(card, 'insight') || L(card, 'hook');
+
+        inner.innerHTML = `
+          ${renderSegmentedBar(cards.length, state.learnIdx)}
+          <div class="acad-v3-card">
+            <div class="acad-v3-card-top">
+              <span class="acad-v3-badge is-concept">${ICO.target} ${isHi ? 'जोड़ी मिलाएँ' : 'MATCH PAIRS'} · ${Object.keys(stI.matched).length}/${pairs.length}</span>
+            </div>
+            <h3 class="acad-v3-title">${renderText(L(card, 'heading') || (isHi ? 'सही जोड़ी मिलाएँ:' : 'Match each pair:'))}</h3>
+            <div class="acad-v4-match-grid">
+              <div class="acad-v4-match-col">
+                ${pairs.map((p, li) => {
+                  const isM = !!stI.matched[li];
+                  const isP = stI.pickedLeft === li;
+                  const lbl = (isHi && p.left_hi) ? p.left_hi : p.left;
+                  return `<button type="button" class="acad-v4-match-tile ${isM ? 'is-matched' : (isP ? 'is-picked' : '')}" data-ml="${li}" ${isM ? 'disabled' : ''}>${renderText(lbl)}</button>`;
+                }).join('')}
+              </div>
+              <div class="acad-v4-match-col">
+                ${stI.rOrder.map((origIdx) => {
+                  const isM = !!stI.matched[origIdx];
+                  const isW = stI.wrongRight === origIdx;
+                  const p = pairs[origIdx];
+                  const lbl = (isHi && p.right_hi) ? p.right_hi : p.right;
+                  return `<button type="button" class="acad-v4-match-tile ${isM ? 'is-matched' : (isW ? 'is-shake' : '')}" data-mr="${origIdx}" ${isM ? 'disabled' : ''}>${renderText(lbl)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+            ${allMatched && insightTxt ? `<div class="acad-v3-icon-strip is-spark"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(insightTxt)}</div></div>` : ''}
+          </div>
+        `;
+        inner.querySelectorAll('[data-ml]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const li = Number(btn.getAttribute('data-ml'));
+            if (stI.matched[li]) return;
+            stI.pickedLeft = li;
+            stI.wrongRight = -1;
+            renderRunner();
+          });
+        });
+        inner.querySelectorAll('[data-mr]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ri = Number(btn.getAttribute('data-mr'));
+            if (stI.matched[ri] || stI.pickedLeft < 0) return;
+            if (stI.pickedLeft === ri) {
+              stI.matched[ri] = true;
+              stI.pickedLeft = -1;
+              playAcadChime(true);
+              stI.wrongRight = -1;
+            } else {
+              stI.wrongRight = ri;
+            }
+            renderRunner();
+          });
+        });
+        foot.innerHTML = `
+          <button type="button" class="acad-v2-btn-ghost" id="acad-v2-prev-card" ${state.learnIdx === 0 ? 'disabled style="opacity:0.35;cursor:default;"' : ''}>← Prev</button>
+          <button type="button" class="acad-v2-btn-primary ${isLast ? 'is-green' : ''}" id="acad-v2-next-card" ${allMatched ? '' : 'disabled style="opacity:0.45;cursor:default;"'}>${allMatched ? (isLast ? (isHi ? 'Stage 2: Pro MCQs →' : 'Start Stage 2: Pro MCQs →') : (isHi ? 'आगे बढ़ें →' : 'Continue →')) : (isHi ? 'सभी जोड़ियाँ मिलाएँ' : 'Match all pairs')}</button>
+        `;
+        document.getElementById('acad-v2-prev-card')?.addEventListener('click', goPrevLearn);
+        document.getElementById('acad-v2-next-card')?.addEventListener('click', () => { if (allMatched) advanceLearn(); });
+        return;
+      }
+
+      // --- ARCHETYPE D: INTERACTIVE ORDER / SEQUENCE BUILDER ---
+      if (cType === 'order' && Array.isArray(card.steps) && card.steps.length >= 2) {
+        const steps = (isHi && Array.isArray(card.steps_hi) && card.steps_hi.length === card.steps.length) ? card.steps_hi : card.steps;
+        if (!state.learnInteract || state.learnInteract.idx !== state.learnIdx) {
+          // Deterministic rotated order so it's never pre-solved
+          const curOrder = steps.map((_, i) => (i + 1) % steps.length);
+          state.learnInteract = { idx: state.learnIdx, order: curOrder, checked: false, solved: false };
+        }
+        const stI = state.learnInteract;
+        const insightTxt = L(card, 'insight') || L(card, 'hook');
+
+        inner.innerHTML = `
+          ${renderSegmentedBar(cards.length, state.learnIdx)}
+          <div class="acad-v3-card">
+            <div class="acad-v3-card-top">
+              <span class="acad-v3-badge is-pro">${ICO.spark} ${isHi ? 'सही क्रम लगाएँ' : 'SET THE ORDER'} · ${state.learnIdx + 1}/${cards.length}</span>
+            </div>
+            <h3 class="acad-v3-title">${renderText(L(card, 'heading') || (isHi ? 'चरणों को सही क्रम में लगाएँ:' : 'Arrange steps in correct order:'))}</h3>
+            <div class="acad-v4-order-list">
+              ${stI.order.map((origIdx, pos) => {
+                const isOk = stI.checked && origIdx === pos;
+                const isBad = stI.checked && origIdx !== pos;
+                return `<div class="acad-v4-order-row ${isOk ? 'is-slot-ok' : (isBad ? 'is-slot-bad' : '')}">
+                  <span class="acad-v4-order-num">${pos + 1}</span>
+                  <span class="acad-v4-order-txt">${renderText(steps[origIdx])}</span>
+                  ${!stI.solved ? `<div class="acad-v4-order-btns">
+                    <button type="button" class="acad-v4-step-mv" data-ord-up="${pos}" ${pos === 0 ? 'disabled' : ''} aria-label="Move up">▲</button>
+                    <button type="button" class="acad-v4-step-mv" data-ord-dn="${pos}" ${pos === stI.order.length - 1 ? 'disabled' : ''} aria-label="Move down">▼</button>
+                  </div>` : ''}
+                </div>`;
+              }).join('')}
+            </div>
+            ${!stI.solved ? `<button type="button" class="acad-v4-verify-btn" id="acad-v4-verify-order">${isHi ? 'क्रम जाँचें (Verify Order)' : 'Verify Order'}</button>` : ''}
+            ${stI.solved && insightTxt ? `<div class="acad-v3-icon-strip is-spark"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(insightTxt)}</div></div>` : ''}
+          </div>
+        `;
+        inner.querySelectorAll('[data-ord-up]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pos = Number(btn.getAttribute('data-ord-up'));
+            if (pos > 0) {
+              const tmp = stI.order[pos - 1];
+              stI.order[pos - 1] = stI.order[pos];
+              stI.order[pos] = tmp;
+              stI.checked = false;
+              renderRunner();
+            }
+          });
+        });
+        inner.querySelectorAll('[data-ord-dn]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pos = Number(btn.getAttribute('data-ord-dn'));
+            if (pos < stI.order.length - 1) {
+              const tmp = stI.order[pos + 1];
+              stI.order[pos + 1] = stI.order[pos];
+              stI.order[pos] = tmp;
+              stI.checked = false;
+              renderRunner();
+            }
+          });
+        });
+        document.getElementById('acad-v4-verify-order')?.addEventListener('click', () => {
+          stI.checked = true;
+          stI.solved = stI.order.every((origIdx, pos) => origIdx === pos);
+          playAcadChime(stI.solved);
+          renderRunner();
+        });
+        foot.innerHTML = `
+          <button type="button" class="acad-v2-btn-ghost" id="acad-v2-prev-card" ${state.learnIdx === 0 ? 'disabled style="opacity:0.35;cursor:default;"' : ''}>← Prev</button>
+          <button type="button" class="acad-v2-btn-primary ${isLast ? 'is-green' : ''}" id="acad-v2-next-card" ${stI.solved ? '' : 'disabled style="opacity:0.45;cursor:default;"'}>${stI.solved ? (isLast ? (isHi ? 'Stage 2: Pro MCQs →' : 'Start Stage 2: Pro MCQs →') : (isHi ? 'आगे बढ़ें →' : 'Continue →')) : (isHi ? 'क्रम सत्यापित करें' : 'Verify order first')}</button>
+        `;
+        document.getElementById('acad-v2-prev-card')?.addEventListener('click', goPrevLearn);
+        document.getElementById('acad-v2-next-card')?.addEventListener('click', () => { if (stI.solved) advanceLearn(); });
+        return;
+      }
+
+      // --- ARCHETYPE E (DEFAULT): AIRY 2-BEAT CONCEPT CARD (Concept -> Quick Recall) ---
       const hasRecall = !!(L(card, 'recallPrompt') && L(card, 'recallAnswer'));
       const isRecallBeat = hasRecall && state.learnBeat === 'recall';
       const pct = cards.length ? Math.round(((state.learnIdx + (isRecallBeat ? 0.95 : 0.45)) / cards.length) * 100) : 100;
       if (fill) fill.style.width = `${pct}%`;
-      if (counter) counter.textContent = `${state.learnIdx + 1}/${cards.length}`;
 
       if (!isRecallBeat) {
-        // BEAT 1: PURE SPACIOUS CONCEPT CARD
-        const formulaHtml = card.formula
-          ? `<div class="acad-v3-formula">${renderText(card.formula)}</div>`
-          : '';
-        const svgHtml = card.diagramSvg
-          ? `<div class="acad-v2-svg-stage">${safeSvg(card.diagramSvg)}</div>`
-          : '';
+        const formulaHtml = card.formula ? `<div class="acad-v3-formula">${renderText(card.formula)}</div>` : '';
+        const svgHtml = card.diagramSvg ? `<div class="acad-v2-svg-stage">${safeSvg(card.diagramSvg)}</div>` : '';
         const analogyTxt = L(card, 'analogy');
         const analogyHtml = analogyTxt
           ? `<div class="acad-v3-icon-strip"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(analogyTxt)}</div></div>`
           : '';
-        const cmpObj = (state.lang === 'hi' && card.compare_hi) ? card.compare_hi : card.compare;
-        const compareHtml = (cmpObj && Array.isArray(cmpObj.headers) && Array.isArray(cmpObj.rows))
-          ? `<div class="acad-v2-compare-box" style="margin-top:0;">
-              ${cmpObj.title ? `<div class="acad-v2-compare-title">${renderText(cmpObj.title)}</div>` : ''}
-              <table class="acad-v2-compare-tbl">
-                <thead><tr>${cmpObj.headers.map(h => `<th>${renderText(h)}</th>`).join('')}</tr></thead>
-                <tbody>${cmpObj.rows.map(r => `<tr>${r.map(cell => `<td>${renderText(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
-              </table>
-            </div>`
-          : '';
+        const cmpObj = (isHi && card.compare_hi) ? card.compare_hi : card.compare;
+        let cmpHtml = '';
+        if (cmpObj && Array.isArray(cmpObj.headers) && Array.isArray(cmpObj.rows)) {
+          cmpHtml = `<div class="acad-v2-compare-wrap"><table class="acad-v2-compare-table"><thead><tr>${cmpObj.headers.map(h => `<th>${renderText(h)}</th>`).join('')}</tr></thead><tbody>${cmpObj.rows.map(r => `<tr>${r.map(cell => `<td>${renderText(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        }
+        const beatDots = hasRecall ? `<div class="acad-v3-beat-dots"><span class="acad-v3-beat-dot is-on"></span><span class="acad-v3-beat-dot"></span></div>` : '';
 
         inner.innerHTML = `
           ${renderSegmentedBar(cards.length, state.learnIdx)}
-          <div class="acad-v3-q-context">Q${state.runQIdx + 1} · ${renderText(L(q, 'title'))}</div>
           <div class="acad-v3-card">
             <div class="acad-v3-card-top">
-              <span class="acad-v3-badge">CONCEPT · ${state.learnIdx + 1}/${cards.length}</span>
-              ${hasRecall ? `<span class="acad-v3-beat-dots" aria-label="Step 1 of 2"><span class="acad-v3-beat-dot is-on"></span><span class="acad-v3-beat-dot"></span></span>` : ''}
+              <span class="acad-v3-badge is-concept">CONCEPT · ${state.learnIdx + 1}/${cards.length}</span>
+              ${beatDots}
             </div>
             <h3 class="acad-v3-title">${renderText(L(card, 'heading'))}</h3>
             ${formulaHtml}
-            <div class="acad-v3-body">${renderText(L(card, 'body'))}</div>
             ${svgHtml}
-            ${compareHtml}
+            <div class="acad-v3-body">${renderText(L(card, 'body'))}</div>
+            ${cmpHtml}
             ${analogyHtml}
           </div>
         `;
-        const isLast = state.learnIdx >= cards.length - 1;
-        const primaryLabel = hasRecall
-          ? (state.lang === 'hi' ? 'समझ गया · Quick Recall →' : 'Got it · Quick Recall →')
-          : (isLast ? `Start Pro MCQs (${(q.proMcqs || []).length}) →` : 'Next Concept →');
+
         foot.innerHTML = `
-          <button type="button" class="acad-v2-peek-btn" id="acad-v2-prev-card" ${state.learnIdx === 0 ? 'disabled style="opacity:0.4;"' : ''}>← Prev</button>
-          <button type="button" class="acad-v2-cta" id="acad-v2-next-card">${primaryLabel}</button>
+          <button type="button" class="acad-v2-btn-ghost" id="acad-v2-prev-card" ${state.learnIdx === 0 ? 'disabled style="opacity:0.35;cursor:default;"' : ''}>← Prev</button>
+          <button type="button" class="acad-v2-btn-primary ${!hasRecall && isLast ? 'is-green' : ''}" id="acad-v2-next-card">${hasRecall ? (isHi ? 'समझ गया · Quick Recall →' : 'Got it · Quick Recall →') : (isLast ? (isHi ? 'Stage 2: Pro MCQs →' : 'Start Stage 2: Pro MCQs →') : (isHi ? 'आगे बढ़ें →' : 'Continue →'))}</button>
         `;
-        document.getElementById('acad-v2-prev-card')?.addEventListener('click', () => {
-          if (state.learnIdx > 0) { state.learnIdx--; state.learnBeat = 'concept'; state.microRevealed = false; renderRunner(); }
-        });
+        document.getElementById('acad-v2-prev-card')?.addEventListener('click', goPrevLearn);
         document.getElementById('acad-v2-next-card')?.addEventListener('click', () => {
           if (hasRecall) {
             state.learnBeat = 'recall';
             state.microRevealed = false;
             renderRunner();
-            return;
-          }
-          if (!isLast) {
-            state.learnIdx++;
-            state.learnBeat = 'concept';
-            state.microRevealed = false;
-            renderRunner();
           } else {
-            pr.learnDone = true;
-            saveProgress();
-            state.runStage = 'pro';
-            state.proQueue = (q.proMcqs || []).map((_, idx) => idx);
-            state.proAnswered = false;
-            state.proSelected = -1;
-            state.proWrong = false;
-            renderRunner();
+            advanceLearn();
           }
         });
       } else {
-        // BEAT 2: DEDICATED SPACIOUS QUICK RECALL + BRAIN-WELD HOOK
         const rPrompt = String(L(card, 'recallPrompt') || '').replace(/^\s*Quick\s*Recall\s*[:\-–—]?\s*/i, '');
         const rAns = L(card, 'recallAnswer');
         const hookTxt = L(card, 'hook');
-        const isLast = state.learnIdx >= cards.length - 1;
+
         inner.innerHTML = `
           ${renderSegmentedBar(cards.length, state.learnIdx)}
-          <div class="acad-v3-q-context">Q${state.runQIdx + 1} · ${renderText(L(card, 'heading'))}</div>
           <div class="acad-v3-card">
             <div class="acad-v3-card-top">
               <span class="acad-v3-badge is-recall">${ICO.spark} QUICK RECALL</span>
-              <span class="acad-v3-beat-dots" aria-label="Step 2 of 2"><span class="acad-v3-beat-dot"></span><span class="acad-v3-beat-dot is-on"></span></span>
+              <div class="acad-v3-beat-dots"><span class="acad-v3-beat-dot"></span><span class="acad-v3-beat-dot is-on"></span></div>
             </div>
             <h3 class="acad-v3-title">${renderText(rPrompt)}</h3>
-            ${state.microRevealed
-              ? `<div class="acad-v3-recall-ans">${renderText(rAns)}</div>
-                 ${hookTxt ? `<div class="acad-v3-icon-strip is-spark"><span class="acad-v3-strip-ico">${ICO.spark}</span><div>${renderText(hookTxt)}</div></div>` : ''}`
-              : `<button type="button" class="acad-v3-recall-tap" id="acad-v2-micro-btn">${ICO.eye}<span>${state.lang === 'hi' ? 'सोचें और उत्तर देखने के लिए टैप करें' : 'Think & tap to reveal answer'}</span></button>`}
+            ${!state.microRevealed ? `
+              <button type="button" class="acad-v3-reveal-surface" id="acad-v2-micro-btn">
+                ${ICO.eye}
+                <span>${isHi ? 'सोचें और उत्तर देखने के लिए टैप करें' : 'Think, then tap to reveal answer'}</span>
+              </button>
+            ` : `
+              <div class="acad-v3-recall-ans">${renderText(rAns)}</div>
+              ${hookTxt ? `<div class="acad-v3-icon-strip is-spark"><span class="acad-v3-strip-ico">${ICO.spark}</span><div>${renderText(hookTxt)}</div></div>` : ''}
+            `}
           </div>
         `;
         document.getElementById('acad-v2-micro-btn')?.addEventListener('click', () => {
@@ -83128,36 +84215,14 @@ ${docStyles}
           renderRunner();
         });
         foot.innerHTML = `
-          <button type="button" class="acad-v2-peek-btn" id="acad-v2-prev-card">← Concept</button>
-          <button type="button" class="acad-v2-cta ${isLast ? 'is-unlocked' : ''}" id="acad-v2-next-card">${isLast ? `Start Pro MCQs (${(q.proMcqs || []).length}) →` : 'Next Concept →'}</button>
+          <button type="button" class="acad-v2-btn-ghost" id="acad-v2-prev-card">← Concept</button>
+          <button type="button" class="acad-v2-btn-primary ${isLast ? 'is-green' : ''}" id="acad-v2-next-card">${isLast ? (isHi ? 'Stage 2: Pro MCQs →' : 'Start Stage 2: Pro MCQs →') : (isHi ? 'आगे बढ़ें →' : 'Next Concept →')}</button>
         `;
         document.getElementById('acad-v2-prev-card')?.addEventListener('click', () => {
           state.learnBeat = 'concept';
-          state.microRevealed = false;
           renderRunner();
         });
-        document.getElementById('acad-v2-next-card')?.addEventListener('click', () => {
-          if (!state.microRevealed) {
-            state.microRevealed = true;
-            renderRunner();
-            return;
-          }
-          if (!isLast) {
-            state.learnIdx++;
-            state.learnBeat = 'concept';
-            state.microRevealed = false;
-            renderRunner();
-          } else {
-            pr.learnDone = true;
-            saveProgress();
-            state.runStage = 'pro';
-            state.proQueue = (q.proMcqs || []).map((_, idx) => idx);
-            state.proAnswered = false;
-            state.proSelected = -1;
-            state.proWrong = false;
-            renderRunner();
-          }
-        });
+        document.getElementById('acad-v2-next-card')?.addEventListener('click', advanceLearn);
       }
       return;
     }
@@ -83257,17 +84322,30 @@ ${docStyles}
       ? `<div class="acad-v2-rubric-row">${rubricList.map(r => `<span class="acad-v2-rubric-chip">${escHtml(r.part)} · <strong>${escHtml(r.marks)}</strong></span>`).join('')}</div>`
       : '';
 
-    const headingsHtml = (sk.headings || []).map(h => `
-      <div class="acad-v3-card" style="gap:12px;padding:22px 20px;">
-        <h4 style="margin:0;font-size:1.02rem;font-weight:800;line-height:1.5;">${renderText(L(h, 'title'))}</h4>
-        <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;line-height:1.75;">
+    const edPalette = [
+      { accent: '#2563eb', glow: 'rgba(37,99,235,0.28)' },
+      { accent: '#059669', glow: 'rgba(5,150,105,0.28)' },
+      { accent: '#7c3aed', glow: 'rgba(124,58,237,0.28)' },
+      { accent: '#d97706', glow: 'rgba(217,119,6,0.28)' },
+      { accent: '#e11d48', glow: 'rgba(225,29,72,0.28)' }
+    ];
+    const headingsHtml = (sk.headings || []).map((h, hi) => {
+      const pal = edPalette[hi % edPalette.length];
+      const numStr = String(hi + 1).padStart(2, '0');
+      return `
+      <div class="acad-v5-ed-card" style="--ed-accent:${pal.accent};--ed-glow:${pal.glow};">
+        <div class="acad-v5-ed-head">
+          <span class="acad-v5-ed-num">${numStr}</span>
+          <h4 class="acad-v5-ed-title">${renderText(String(L(h, 'title') || '').replace(/^\s*\d+[\.\)]\s*/, ''))}</h4>
+        </div>
+        <ul class="acad-v5-ed-list">
           ${LArr(h, 'points').map(pt => `<li class="acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(pt)}</li>`).join('')}
         </ul>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
 
     const formulasHtml = (sk.formulas || []).length
-      ? `<div class="acad-v3-card" style="gap:12px;padding:20px;">
+      ? `<div class="acad-v5-formula-box">
           <div class="acad-v3-badge is-pro">${ICO.spark} ${state.lang === 'hi' ? 'प्रमुख सूत्र' : 'Key Formulas'}</div>
           <div class="acad-v2-formula-strip">${(sk.formulas || []).map(f => `<span class="acad-v2-formula-chip acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(f)}</span>`).join('')}</div>
         </div>`
@@ -83290,7 +84368,7 @@ ${docStyles}
           <span class="acad-v3-badge">${ICO.file} EXAM BLUEPRINT · ${escHtml(q.marks)}</span>
           <div class="acad-v2-skel-toolbar" style="margin:0;">
             <button type="button" class="acad-v2-blur-btn ${state.skelBlur ? 'is-on' : ''}" id="acad-v2-skel-blur-btn">${state.skelBlur ? (state.lang === 'hi' ? 'Points दिखाएँ' : 'Reveal Points') : (state.lang === 'hi' ? 'Blur Self-Test' : 'Blur Self-Test')}</button>
-            <button type="button" class="acad-v2-peek-btn" id="acad-v2-print-single" style="padding:5px 10px;font-size:0.74rem;">PDF</button>
+            <button type="button" class="acad-v2-peek-btn" id="acad-v2-print-single" style="padding:5px 10px;font-size:0.74rem;">PDF</button><button type="button" class="acad-v5-genie-pill" id="acad-v5-ask-genie">✦ Ask Guru</button>
           </div>
         </div>
         <h3 class="acad-v3-title">${renderText(L(q, 'title'))}</h3>
@@ -83309,6 +84387,24 @@ ${docStyles}
       renderRunner();
     });
     document.getElementById('acad-v2-print-single')?.addEventListener('click', () => openPrintModal('single'));
+    document.getElementById('acad-v5-ask-genie')?.addEventListener('click', () => {
+      const prompt = 'Explain this university exam question simply with memory hooks: ' + L(q, 'title');
+      if (typeof closeRunner === 'function') closeRunner();
+      else {
+        const r = document.getElementById('acad-v2-runner');
+        if (r) r.classList.remove('is-open');
+      }
+      const chatTab = document.getElementById('btn-uni-chat');
+      if (chatTab) chatTab.click();
+      setTimeout(() => {
+        const inp = document.getElementById('chat-text-input') || document.getElementById('guru-text-input');
+        if (inp) {
+          inp.value = prompt;
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          inp.focus();
+        }
+      }, 120);
+    });
     inner.querySelectorAll('.acad-v2-skel-pt.is-blurred').forEach(el => {
       el.addEventListener('click', () => el.classList.toggle('is-peeked'));
     });
