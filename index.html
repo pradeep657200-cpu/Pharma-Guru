@@ -105,7 +105,7 @@ body.theme-stage {
 }
 
 body.theme-night {
-  --bg: #0D131F;
+  --bg: #0F111A;
   --card: #151F31;
   --opt-bg: #1C2940;
   --opt-hover: #243450;
@@ -26785,7 +26785,7 @@ body.theme-stage {
 }
 
 body.theme-night {
-  --v5-canvas: #0D131F;          /* Deep Calm Midnight Slate (Zero OLED Smear) */
+  --v5-canvas: #0F111A;          /* Deep Calm Midnight Slate (Zero OLED Smear) */
   --v5-surface: #141D2E;         /* Subtle Elevated Surface */
   --v5-surface-2: #1B263B;
   --v5-hairline: rgba(148, 163, 184, 0.14);
@@ -29123,7 +29123,7 @@ body.theme-night #tra-stream.has-active .tra-row.is-active {
     if (t !== 'paper' && t !== 'sage' && t !== 'stage' && t !== 'night') t = 'paper';
     window.__shastryaBootTheme = t;
     document.documentElement.setAttribute('data-boot-theme', t);
-    var tcMap = { paper: '#F5F1E8', sage: '#EAF2EC', stage: '#F2F4E4', night: '#0D131F' };
+    var tcMap = { paper: '#F5F1E8', sage: '#EAF2EC', stage: '#F2F4E4', night: '#0F111A' };
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', tcMap[t] || '#F5F1E8');
   } catch (_) {}
@@ -29406,7 +29406,7 @@ body.theme-night .acad-v2-dock-btn { background: rgba(15, 23, 42, 0.65); border-
   position: fixed; inset: 0; z-index: 9400; display: none; flex-direction: column;
   background: var(--bg, #F5F1E8); color: var(--ink, #0f172a);
 }
-body.theme-night #acad-v2-runner { background: #0D131F; color: #f8fafc; }
+body.theme-night #acad-v2-runner { background: #0F111A; color: #f8fafc; }
 #acad-v2-runner.is-open { display: flex; }
 
 .acad-v2-run-top {
@@ -31296,11 +31296,1369 @@ body.titan-univ-academic .toast {
 }
 
 </style>
+<style id="titan-obsidian-dusk-eye-comfort">
+/* Unified 4-6hr Eye-Comfort Night Mode: Obsidian Dusk (#0F111A / #161A26 / #E2E7F2) */
+body.theme-night {
+  background-color: #0F111A !important;
+  background-image: radial-gradient(ellipse 85% 420px at 50% -110px, rgba(124, 158, 248, 0.065), transparent 72%) !important;
+  background-attachment: fixed;
+  color: #E2E7F2 !important;
+  color-scheme: dark;
+}
+
+/* Unify Competitive & Workspace Surfaces */
+body.theme-night .top-header,
+body.theme-night .safari-dash,
+body.theme-night .q-card,
+body.theme-night .modal-box,
+body.theme-night .vault-hero-card,
+body.theme-night .pdf-shell,
+body.theme-night .chat-shell,
+body.theme-night .chat-msg.ai {
+  background-color: #161A26 !important;
+  border-color: rgba(165, 177, 204, 0.14) !important;
+  color: #E2E7F2 !important;
+}
+body.theme-night .pg-universe-bar,
+body.theme-night .chat-feed,
+body.theme-night .pdf-stage-outer,
+body.theme-night #smj-learn-overlay,
+body.theme-night #acad-v2-runner {
+  background: #0F111A !important;
+  color: #E2E7F2 !important;
+}
+
+/* Unify Academic Surfaces & Eliminate Blue-Slate Fragmentation */
+body.theme-night .acad-v5-pack-header,
+body.theme-night .acad-v3-unit-banner,
+body.theme-night .acad-v3-node-pill,
+body.theme-night .acad-v2-unit-dock,
+body.theme-night .acad-v3-card,
+body.theme-night #acad-v2-runner .acad-v3-card,
+body.theme-night .acad-v5-ed-card,
+body.theme-night .acad-v2-modal-box,
+body.theme-night .acad-v3-choice-card,
+body.theme-night .acad-v2-print-box {
+  background: #161A26 !important;
+  border-color: rgba(165, 177, 204, 0.14) !important;
+  color: #E2E7F2 !important;
+}
+body.theme-night .acad-v2-run-top,
+body.theme-night .acad-v2-run-foot {
+  background: rgba(15, 17, 26, 0.96) !important;
+  border-color: rgba(165, 177, 204, 0.13) !important;
+}
+body.theme-night .acad-v3-title,
+body.theme-night .acad-v5-ph-title,
+body.theme-night .acad-v5-ed-title,
+body.theme-night .acad-v3-unit-name,
+body.theme-night .acad-v3-node-title {
+  color: #E2E7F2 !important;
+}
+body.theme-night .acad-v3-body,
+body.theme-night .acad-v5-ed-list,
+body.theme-night .acad-v2-card-text {
+  color: #C4CDDF !important;
+}
+body.theme-night .acad-v5-ph-sub,
+body.theme-night .acad-v2-rpill:not(.is-active),
+body.theme-night .acad-v5-cont-lbl {
+  color: #8D99B2 !important;
+}
+body.theme-night .acad-v3-opt,
+body.theme-night .acad-v4-tf-btn,
+body.theme-night .acad-v4-match-tile,
+body.theme-night .acad-v4-order-row,
+body.theme-night .acad-v2-dock-btn,
+body.theme-night .acad-v5-mini-pill:not(.is-primary):not(.is-danger) {
+  background: #1D2232 !important;
+  border-color: rgba(165, 177, 204, 0.16) !important;
+  color: #DCE3F0 !important;
+}
+body.theme-night .acad-v3-opt:hover:not(:disabled),
+body.theme-night .acad-v4-tf-btn:hover:not(:disabled),
+body.theme-night .acad-v4-match-tile:hover:not(:disabled) {
+  background: #252C40 !important;
+  border-color: rgba(124, 158, 248, 0.42) !important;
+}
+/* Calm Highlight Pill (Zero Neon Yellow Glare) */
+body.theme-night .acad-v2-hl {
+  background: rgba(124, 158, 248, 0.16) !important;
+  color: #B9CEFF !important;
+  border-bottom: 1px solid rgba(124, 158, 248, 0.40);
+  padding: 0 5px;
+  border-radius: 5px;
+}
+body.theme-night .acad-v3-formula,
+body.theme-night .acad-v5-formula-box {
+  background: #1A2030 !important;
+  border-color: rgba(124, 158, 248, 0.22) !important;
+  color: #E2E7F2 !important;
+}
+body.theme-night .acad-v3-icon-strip {
+  background: #1A1F2E !important;
+  border-color: rgba(165, 177, 204, 0.15) !important;
+  color: #C4CDDF !important;
+}
+body.theme-night .acad-v3-icon-strip.is-spark {
+  background: rgba(244, 213, 141, 0.08) !important;
+  border-color: rgba(244, 213, 141, 0.24) !important;
+  color: #E7D5A7 !important;
+}
+/* Softer Primary CTA Blue (Less Retinal Glare in Night Mode) */
+body.theme-night .acad-v2-btn-primary:not(.is-green),
+body.theme-night .acad-v2-rpill.is-active,
+body.theme-night .acad-v5-mini-pill.is-primary {
+  background: linear-gradient(180deg, #4F72E6 0%, #3E5EC9 100%) !important;
+  color: #F4F7FC !important;
+}
+body.theme-night .acad-v2-btn-primary.is-green,
+body.theme-night .acad-v2-cta.is-unlocked {
+  background: linear-gradient(180deg, #1C9674 0%, #15795D 100%) !important;
+  color: #F4FBF8 !important;
+}
+
+/* === PHASE 3: ACADEMIC VAULT HERO STRIP & VAULT MANAGER MODAL === */
+.acad-vault-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  padding: 10px 13px;
+  border-radius: 16px;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.10));
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  margin-bottom: 10px;
+}
+body.theme-night .acad-vault-hero {
+  background: #161A26 !important;
+  border-color: rgba(165, 177, 204, 0.14) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28) !important;
+}
+.acad-vh-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 190px;
+  flex: 1 1 190px;
+  cursor: pointer;
+}
+.acad-vh-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: rgba(79, 114, 230, 0.14);
+  color: #4F72E6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+body.theme-night .acad-vh-ico {
+  background: rgba(124, 158, 248, 0.14);
+  color: #8BA8FA;
+}
+.acad-vh-eyebrow {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4F72E6;
+  line-height: 1.2;
+}
+body.theme-night .acad-vh-eyebrow { color: #8BA8FA; }
+.acad-vh-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink, #0f172a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+body.theme-night .acad-vh-title { color: #E2E7F2; }
+.acad-vh-meta {
+  font-size: 0.70rem;
+  font-weight: 600;
+  color: var(--muted, #64748b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.theme-night .acad-vh-meta { color: #8D99B2; }
+.acad-vh-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.acad-vh-vault-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  min-height: 36px;
+  border-radius: 11px;
+  border: 1px solid rgba(79, 114, 230, 0.30);
+  background: rgba(79, 114, 230, 0.10);
+  color: #3B5BDB;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.acad-vh-vault-btn:active { transform: scale(0.97); }
+body.theme-night .acad-vh-vault-btn {
+  background: rgba(124, 158, 248, 0.14);
+  border-color: rgba(124, 158, 248, 0.30);
+  color: #B9CEFF;
+}
+/* Compact Unit Banner & Units Bar to elevate Q1 above the fold */
+.acad-v2-units-bar { margin-bottom: 8px !important; }
+.acad-v3-unit-banner { padding: 12px 14px !important; margin-bottom: 10px !important; }
+
+/* Academic Study Vault Manager Modal */
+#acad-vault-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9985;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 10, 18, 0.68);
+}
+#acad-vault-modal.is-open { display: flex; }
+.acad-vm-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 84dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.12));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+body.theme-night .acad-vm-sheet {
+  background: #161A26 !important;
+  border-color: rgba(165, 177, 204, 0.18) !important;
+  color: #E2E7F2 !important;
+}
+.acad-vm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border, rgba(15, 23, 42, 0.08));
+}
+body.theme-night .acad-vm-head { border-bottom-color: rgba(165, 177, 204, 0.14); }
+.acad-vm-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+.acad-vm-count-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(79, 114, 230, 0.14);
+  color: #4F72E6;
+}
+body.theme-night .acad-vm-count-pill { background: rgba(124, 158, 248, 0.16); color: #B9CEFF; }
+.acad-vm-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.12));
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.acad-vm-toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border, rgba(15, 23, 42, 0.08));
+  flex-wrap: wrap;
+}
+body.theme-night .acad-vm-toolbar { border-bottom-color: rgba(165, 177, 204, 0.12); }
+.acad-vm-tbtn {
+  flex: 1 1 auto;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.14));
+  background: var(--opt-bg, #f8fafc);
+  color: var(--ink, #1e293b);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+body.theme-night .acad-vm-tbtn {
+  background: #1D2232;
+  border-color: rgba(165, 177, 204, 0.18);
+  color: #DCE3F0;
+}
+.acad-vm-tbtn.is-primary {
+  background: linear-gradient(180deg, #4F72E6 0%, #3E5EC9 100%);
+  border-color: transparent;
+  color: #F4F7FC;
+}
+.acad-vm-list {
+  padding: 12px 18px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.acad-vm-card {
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.10));
+  background: var(--opt-bg, #f8fafc);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s ease;
+}
+body.theme-night .acad-vm-card {
+  background: #1D2232;
+  border-color: rgba(165, 177, 204, 0.15);
+}
+.acad-vm-card.is-active {
+  border-color: #4F72E6;
+  box-shadow: 0 0 0 1px rgba(79, 114, 230, 0.35);
+}
+body.theme-night .acad-vm-card.is-active {
+  border-color: #7C9EF8;
+  background: #20273B;
+}
+.acad-vm-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+.acad-vm-card-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.acad-vm-card-sub {
+  font-size: 0.72rem;
+  color: var(--muted, #64748b);
+  margin-top: 2px;
+}
+body.theme-night .acad-vm-card-sub { color: #8D99B2; }
+.acad-vm-active-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(28, 150, 116, 0.16);
+  color: #15795D;
+  flex-shrink: 0;
+}
+body.theme-night .acad-vm-active-tag { background: rgba(124, 228, 184, 0.16); color: #7CE4B8; }
+.acad-vm-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+.acad-vm-card-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.acad-vm-mini {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: transparent;
+  color: inherit;
+  font-size: 0.70rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.acad-vm-mini.is-open-btn {
+  background: rgba(79, 114, 230, 0.14);
+  border-color: rgba(79, 114, 230, 0.30);
+  color: #4F72E6;
+}
+body.theme-night .acad-vm-mini.is-open-btn { color: #B9CEFF; }
+.acad-vm-mini.is-del {
+  border-color: rgba(239, 68, 68, 0.30);
+  color: #ef4444;
+}
+body.theme-night .acad-vm-mini.is-del { color: #F7A8B4; border-color: rgba(247, 168, 180, 0.28); }
+
+/* === PHASE 4: COMPETITIVE-PARITY ACADEMIC MASTERY JOURNEY MAP === */
+.acad-v3-journey-shell {
+  position: relative;
+  border-radius: 24px !important;
+  padding: 16px 14px 20px !important;
+  background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06) !important;
+  overflow: hidden;
+}
+.acad-v3-journey-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(100, 116, 139, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.7;
+}
+body.theme-night .acad-v3-journey-shell {
+  background: linear-gradient(180deg, #141824 0%, #10131D 58%, #0E1019 100%) !important;
+  border-color: rgba(165, 177, 204, 0.14) !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+body.theme-night .acad-v3-journey-shell::before {
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(124, 158, 248, 0.11), transparent 42%),
+    radial-gradient(circle at 86% 82%, rgba(244, 213, 141, 0.08), transparent 44%),
+    radial-gradient(rgba(165, 177, 204, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+  opacity: 0.9;
+}
+.acad-v3-spine-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px !important;
+  padding: 16px 4px 12px !important;
+  z-index: 1;
+}
+.acad-v3-spine-line { display: none !important; }
+.acad-p4-trail-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+.acad-v3-node-item {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transition: transform 0.2s ease;
+}
+.acad-v3-node-item.is-sway-l { transform: translateX(-28px); }
+.acad-v3-node-item.is-sway-r { transform: translateX(28px); }
+@media (max-width: 400px) {
+  .acad-v3-node-item.is-sway-l { transform: translateX(-18px); }
+  .acad-v3-node-item.is-sway-r { transform: translateX(18px); }
+}
+
+/* 3D Tactile Competitive-Grade Spheres */
+.acad-v3-sphere {
+  position: relative;
+  width: 66px !important;
+  height: 66px !important;
+  border-radius: 50% !important;
+  border: 2px solid rgba(255, 255, 255, 0.26) !important;
+  background: linear-gradient(180deg, #5B82F6 0%, #3E5EC9 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 0 #263D94, 0 14px 28px rgba(79, 114, 230, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.32) !important;
+  font-weight: 900 !important;
+  font-size: 0.96rem !important;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease !important;
+}
+.acad-v3-sphere:active {
+  transform: translateY(4px) !important;
+  box-shadow: 0 2px 0 #263D94, 0 6px 14px rgba(79, 114, 230, 0.35) !important;
+}
+.acad-v3-sphere.is-active-beacon::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid rgba(124, 158, 248, 0.50);
+  animation: acadP4Pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes acadP4Pulse {
+  0% { transform: scale(0.95); opacity: 0.85; }
+  75% { transform: scale(1.20); opacity: 0; }
+  100% { transform: scale(1.20); opacity: 0; }
+}
+.acad-v3-sphere.is-done {
+  background: linear-gradient(180deg, #FCD34D 0%, #F59E0B 100%) !important;
+  border-color: rgba(255, 251, 235, 0.45) !important;
+  color: #451A03 !important;
+  box-shadow: 0 6px 0 #B45309, 0 12px 26px rgba(245, 158, 11, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.45) !important;
+}
+.acad-v3-sphere.is-idle {
+  background: linear-gradient(180deg, #E2E8F0 0%, #CBD5E1 100%) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  color: #334155 !important;
+  box-shadow: 0 5px 0 #94A3B8, 0 8px 18px rgba(15, 23, 42, 0.10) !important;
+}
+body.theme-night .acad-v3-sphere.is-idle {
+  background: linear-gradient(180deg, #242B3E 0%, #1A1F2E 100%) !important;
+  border-color: rgba(165, 177, 204, 0.22) !important;
+  color: #94A3B8 !important;
+  box-shadow: 0 5px 0 #0B0D14, 0 10px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Floating START / CONTINUE Beacon Pill */
+.acad-v3-start-tag {
+  position: relative;
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #4F72E6 0%, #3E5EC9 100%);
+  color: #FFFFFF;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 14px rgba(79, 114, 230, 0.42);
+}
+.acad-v3-start-tag::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: #3E5EC9;
+}
+
+/* Crisp Question Node Pill Card + Labeled L/P/S Badges */
+.acad-v3-node-pill {
+  margin-top: 10px !important;
+  width: min(100%, 340px) !important;
+  border-radius: 16px !important;
+  padding: 12px 14px !important;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease !important;
+}
+.acad-v3-node-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 158, 248, 0.42) !important;
+}
+.acad-p4-stage-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.acad-p4-st {
+  font-size: 0.62rem;
+  font-weight: 800;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(148, 163, 184, 0.14);
+  color: #64748B;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+body.theme-night .acad-p4-st {
+  background: rgba(165, 177, 204, 0.09);
+  color: #7D8AA4;
+  border-color: rgba(165, 177, 204, 0.16);
+}
+.acad-p4-st.is-l { background: rgba(79, 114, 230, 0.18); color: #4F72E6; border-color: rgba(79, 114, 230, 0.36); }
+.acad-p4-st.is-p { background: rgba(245, 158, 11, 0.18); color: #D97706; border-color: rgba(245, 158, 11, 0.38); }
+.acad-p4-st.is-s { background: rgba(28, 150, 116, 0.18); color: #15795D; border-color: rgba(28, 150, 116, 0.38); }
+body.theme-night .acad-p4-st.is-l { color: #9BB8FF; }
+body.theme-night .acad-p4-st.is-p { color: #FCD34D; }
+body.theme-night .acad-p4-st.is-s { color: #7CE4B8; }
+
+/* === PHASE 5: SEAMLESS FULL-CANVAS EDITORIAL LEARN ARENA (COMPETITIVE PARITY) === */
+#acad-v2-runner .acad-v2-run-prog {
+  display: none !important; /* Eliminates redundant double progress bar */
+}
+#acad-v2-runner .acad-v2-run-body {
+  padding: 14px 18px 28px !important;
+}
+#acad-v2-runner .acad-v2-run-inner {
+  max-width: 720px !important;
+  margin: 0 auto;
+}
+/* Full-Canvas Seamless Learn Card (Zero Box-in-Box Clutter) */
+#acad-v2-runner .acad-v3-card.is-p5-seamless,
+body.theme-night #acad-v2-runner .acad-v3-card.is-p5-seamless {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 8px 2px 12px !important;
+  gap: 18px !important;
+  animation: acadP5FadeUp 0.22s ease-out;
+}
+@keyframes acadP5FadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#acad-v2-runner .acad-v3-card.is-p5-seamless .acad-v3-title {
+  font-size: clamp(1.24rem, 4.2vw, 1.54rem) !important;
+  line-height: 1.42 !important;
+  letter-spacing: -0.015em;
+  font-weight: 800 !important;
+}
+#acad-v2-runner .acad-v3-card.is-p5-seamless .acad-v3-body {
+  font-size: clamp(1.0rem, 3.4vw, 1.09rem) !important;
+  line-height: 1.76 !important;
+}
+#acad-v2-runner .acad-v3-card.is-p5-seamless .acad-v3-formula {
+  border-radius: 16px !important;
+  padding: 16px 18px !important;
+  font-size: 1.08rem !important;
+  border: 1px solid rgba(79, 114, 230, 0.22) !important;
+  background: rgba(79, 114, 230, 0.06) !important;
+}
+body.theme-night #acad-v2-runner .acad-v3-card.is-p5-seamless .acad-v3-formula {
+  background: #161A26 !important;
+  border-color: rgba(124, 158, 248, 0.22) !important;
+}
+#acad-v2-runner .acad-v3-card.is-p5-seamless .acad-v3-icon-strip {
+  border-radius: 14px !important;
+  padding: 13px 15px !important;
+  border: none !important;
+  border-left: 3.5px solid #4F72E6 !important;
+  background: rgba(79, 114, 230, 0.06) !important;
+  line-height: 1.68 !important;
+}
+body.theme-night #acad-v2-runner .acad-v3-card.is-p5-seamless .acad-v3-icon-strip {
+  background: #161A26 !important;
+  border-left-color: #7C9EF8 !important;
+}
+#acad-v2-runner .acad-v3-card.is-p5-seamless .acad-v3-icon-strip.is-spark {
+  border-left-color: #D97706 !important;
+  background: rgba(245, 158, 11, 0.08) !important;
+}
+body.theme-night #acad-v2-runner .acad-v3-card.is-p5-seamless .acad-v3-icon-strip.is-spark {
+  background: rgba(244, 213, 141, 0.07) !important;
+  border-left-color: #F4D58D !important;
+}
+/* Crisp Segmented Progress Bar */
+#acad-v2-runner .acad-v3-seg-bar {
+  margin-bottom: 14px !important;
+  gap: 5px !important;
+}
+#acad-v2-runner .acad-v3-seg {
+  height: 6px !important;
+  border-radius: 999px !important;
+}
+#acad-v2-runner .acad-v3-seg.is-done { background: #1C9674 !important; }
+#acad-v2-runner .acad-v3-seg.is-active { background: #F59E0B !important; height: 7px !important; }
+
+/* Phase 6: Multi-Format Quiz Engine (Chip-Snap, SVG Match Tethers, Drag Order, Feedback & Streak) */
+#acad-v2-runner .acad-p6-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: rgba(245, 158, 11, 0.14);
+  color: #D97706;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  animation: acadP6Pop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body.theme-night #acad-v2-runner .acad-p6-streak-pill {
+  background: rgba(244, 213, 141, 0.12);
+  color: #F4D58D;
+  border-color: rgba(244, 213, 141, 0.28);
+}
+@keyframes acadP6Pop {
+  from { transform: scale(0.84); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes acadP6FlashOk {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+@keyframes acadP6FlashBad {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+}
+#acad-v2-runner .acad-v3-card.is-flash-ok { animation: acadP6FlashOk 0.55s ease-out; }
+#acad-v2-runner .acad-v3-card.is-flash-bad { animation: acadP6FlashBad 0.38s ease-in-out; }
+
+/* Blank Slot & Flying Chip */
+#acad-v2-runner .acad-v4-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 2px 12px;
+  margin: 0 3px;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(124, 158, 248, 0.55);
+  background: rgba(124, 158, 248, 0.1);
+  color: #3B82F6;
+  font-weight: 800;
+  vertical-align: baseline;
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.theme-night #acad-v2-runner .acad-v4-blank {
+  border-color: rgba(124, 158, 248, 0.52);
+  background: rgba(124, 158, 248, 0.14);
+  color: #93B4FF;
+}
+#acad-v2-runner .acad-v4-blank.is-ok {
+  border-style: solid !important;
+  border-color: #10B981 !important;
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #059669 !important;
+}
+body.theme-night #acad-v2-runner .acad-v4-blank.is-ok {
+  color: #6EE7B7 !important;
+  background: rgba(16, 185, 129, 0.2) !important;
+}
+#acad-v2-runner .acad-v4-blank.is-bad {
+  border-style: solid !important;
+  border-color: #EF4444 !important;
+  background: rgba(239, 68, 68, 0.14) !important;
+  color: #DC2626 !important;
+}
+body.theme-night #acad-v2-runner .acad-v4-blank.is-bad {
+  color: #FCA5A5 !important;
+  background: rgba(239, 68, 68, 0.2) !important;
+}
+.acad-p6-fly-chip {
+  position: fixed;
+  z-index: 99999;
+  pointer-events: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.38);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
+  will-change: transform, opacity;
+}
+
+/* Color-Coded Verdict Feedback Banner */
+#acad-v2-runner .acad-p6-fb {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-top: 4px;
+  animation: acadP5FadeUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#acad-v2-runner .acad-p6-fb.is-ok {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: #065F46;
+}
+body.theme-night #acad-v2-runner .acad-p6-fb.is-ok {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.32);
+  color: #A7F3D0;
+}
+#acad-v2-runner .acad-p6-fb.is-bad {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.26);
+  color: #991B1B;
+}
+body.theme-night #acad-v2-runner .acad-p6-fb.is-bad {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.32);
+  color: #FECACA;
+}
+#acad-v2-runner .acad-p6-fb-ico {
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: inline-flex;
+}
+#acad-v2-runner .acad-p6-fb-title {
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+/* Match Stage with Live SVG Bezier Tethers */
+#acad-v2-runner .acad-p6-match-stage {
+  position: relative;
+  width: 100%;
+}
+#acad-v2-runner .acad-p6-match-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+#acad-v2-runner .acad-p6-match-tether {
+  fill: none;
+  stroke: #10B981;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.45));
+}
+#acad-v2-runner .acad-v4-match-grid {
+  position: relative;
+  z-index: 1;
+  gap: 28px !important;
+}
+#acad-v2-runner .acad-v4-match-tile {
+  min-height: 52px;
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+#acad-v2-runner .acad-v4-match-tile.is-picked {
+  transform: scale(1.02);
+  border-color: #7C9EF8 !important;
+  box-shadow: 0 0 0 3px rgba(124, 158, 248, 0.22);
+}
+#acad-v2-runner .acad-v4-match-tile.is-shake {
+  animation: acadP6FlashBad 0.36s ease-in-out;
+  border-color: #EF4444 !important;
+  background: rgba(239, 68, 68, 0.14) !important;
+}
+
+/* 3D Lift-and-Order Drag Grip & Tactile Rows */
+#acad-v2-runner .acad-v4-order-row {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+#acad-v2-runner .acad-v4-order-row:active { cursor: grabbing; }
+#acad-v2-runner .acad-v4-order-row.is-lifted {
+  transform: scale(1.02);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+  border-color: #7C9EF8 !important;
+  z-index: 5;
+}
+#acad-v2-runner .acad-v4-order-row.is-slot-ok {
+  border-color: #10B981 !important;
+  background: rgba(16, 185, 129, 0.1) !important;
+}
+#acad-v2-runner .acad-v4-order-row.is-slot-bad {
+  border-color: #F59E0B !important;
+  background: rgba(245, 158, 11, 0.1) !important;
+}
+#acad-v2-runner .acad-p6-order-grip {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.45;
+  flex-shrink: 0;
+  margin-right: 2px;
+}
+#acad-v2-runner .acad-v4-step-mv {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 9px;
+}
+body.theme-night #acad-v2-runner .acad-v4-tf-btn.is-correct,
+body.theme-night #acad-v2-runner .acad-v3-opt.is-correct {
+  border-color: #10B981 !important;
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #A7F3D0 !important;
+}
+body.theme-night #acad-v2-runner .acad-v4-tf-btn.is-wrong,
+body.theme-night #acad-v2-runner .acad-v3-opt.is-wrong {
+  border-color: #EF4444 !important;
+  background: rgba(239, 68, 68, 0.16) !important;
+  color: #FECACA !important;
+}
+
+/* Phase 7: Academic Pro Mode — Living Safari Creature Dashboard + 50-50 Lifeline + Controls */
+#acad-v2-runner .acad-p7-safari {
+  border-radius: 18px;
+  padding: 12px 14px 14px;
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, #EEF5FF 0%, #E7F7F0 100%);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+body.theme-night #acad-v2-runner .acad-p7-safari {
+  background: linear-gradient(135deg, #131829 0%, #14222D 100%);
+  border-color: rgba(124, 158, 248, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+#acad-v2-runner .acad-p7-safari-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+#acad-v2-runner .acad-p7-safari-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #1E3A8A;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+body.theme-night #acad-v2-runner .acad-p7-safari-title {
+  color: #E2E7F2;
+}
+#acad-v2-runner .acad-p7-telemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#acad-v2-runner .acad-p7-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.72);
+  color: #334155;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+body.theme-night #acad-v2-runner .acad-p7-pill {
+  background: rgba(22, 26, 38, 0.85);
+  color: #C4CDDF;
+  border-color: rgba(255, 255, 255, 0.09);
+}
+#acad-v2-runner .acad-p7-pill.is-hot {
+  background: rgba(245, 158, 11, 0.16);
+  color: #B45309;
+  border-color: rgba(245, 158, 11, 0.34);
+}
+body.theme-night #acad-v2-runner .acad-p7-pill.is-hot {
+  background: rgba(244, 213, 141, 0.14);
+  color: #F4D58D;
+  border-color: rgba(244, 213, 141, 0.3);
+}
+#acad-v2-runner .acad-p7-track-stage {
+  position: relative;
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 32px 6px 10px;
+}
+#acad-v2-runner .acad-p7-rail {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+  position: relative;
+}
+body.theme-night #acad-v2-runner .acad-p7-rail {
+  background: rgba(255, 255, 255, 0.09);
+}
+#acad-v2-runner .acad-p7-rail-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3B82F6 0%, #10B981 100%);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#acad-v2-runner .acad-p7-creature {
+  position: absolute;
+  bottom: 10px;
+  width: 38px;
+  height: 38px;
+  transform: translateX(-50%);
+  transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+}
+#acad-v2-runner .acad-p7-creature svg {
+  width: 36px !important;
+  height: 36px !important;
+  display: block;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+}
+@keyframes acadP7Bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+  45% { transform: translateX(-50%) translateY(-9px) scale(1.1); }
+}
+#acad-v2-runner .acad-p7-creature.is-happy {
+  animation: acadP7Bounce 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#acad-v2-runner .acad-p7-creature.is-fire {
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.65));
+}
+#acad-v2-runner .acad-p7-trophy {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  opacity: 0.48;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+#acad-v2-runner .acad-p7-trophy.is-reached {
+  opacity: 1;
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.65));
+}
+
+/* Pro Action Bar (50-50 Lifeline + Ask Guru) */
+#acad-v2-runner .acad-p7-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#acad-v2-runner .acad-p7-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  min-height: 34px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid rgba(124, 158, 248, 0.28);
+  background: rgba(124, 158, 248, 0.1);
+  color: #2563EB;
+  transition: all 0.18s ease;
+}
+body.theme-night #acad-v2-runner .acad-p7-tool-btn {
+  background: rgba(124, 158, 248, 0.12);
+  color: #A5C0FF;
+  border-color: rgba(124, 158, 248, 0.3);
+}
+#acad-v2-runner .acad-p7-tool-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(124, 158, 248, 0.2);
+}
+#acad-v2-runner .acad-p7-tool-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+#acad-v2-runner .acad-p7-tool-btn.is-guru {
+  border-color: rgba(245, 158, 11, 0.32);
+  background: rgba(245, 158, 11, 0.1);
+  color: #B45309;
+}
+body.theme-night #acad-v2-runner .acad-p7-tool-btn.is-guru {
+  border-color: rgba(244, 213, 141, 0.32);
+  background: rgba(244, 213, 141, 0.1);
+  color: #F4D58D;
+}
+#acad-v2-runner .acad-v3-opt.is-elim-5050 {
+  opacity: 0.26 !important;
+  text-decoration: line-through;
+  pointer-events: none;
+  filter: grayscale(0.75);
+}
+
+/* Phase 8: Topper Written Exam Skeleton Polish — Equation Wrap, Quick-Jump Pills & Refined Blur Self-Test */
+#acad-v2-runner .acad-p8-jump-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+#acad-v2-runner .acad-p8-jump-bar::-webkit-scrollbar { display: none; }
+#acad-v2-runner .acad-p8-jump-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  min-height: 34px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: rgba(15, 23, 42, 0.05);
+  color: #334155;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+body.theme-night #acad-v2-runner .acad-p8-jump-pill {
+  background: #161A26;
+  color: #C4CDDF;
+  border-color: rgba(255, 255, 255, 0.09);
+}
+#acad-v2-runner .acad-p8-jump-pill:hover,
+#acad-v2-runner .acad-p8-jump-pill.is-active {
+  background: rgba(124, 158, 248, 0.16);
+  color: #2563EB;
+  border-color: rgba(124, 158, 248, 0.42);
+}
+body.theme-night #acad-v2-runner .acad-p8-jump-pill:hover,
+body.theme-night #acad-v2-runner .acad-p8-jump-pill.is-active {
+  background: rgba(124, 158, 248, 0.18);
+  color: #A5C0FF;
+  border-color: rgba(124, 158, 248, 0.44);
+}
+#acad-v2-runner .acad-p8-blur-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(124, 158, 248, 0.1);
+  color: #1E40AF;
+  border: 1px dashed rgba(124, 158, 248, 0.4);
+}
+body.theme-night #acad-v2-runner .acad-p8-blur-banner {
+  background: rgba(124, 158, 248, 0.11);
+  color: #A5C0FF;
+  border-color: rgba(124, 158, 248, 0.36);
+}
+#acad-v2-runner .acad-v5-ed-card {
+  border-radius: 18px !important;
+  padding: 18px 18px 18px 20px !important;
+  border-left-width: 4px !important;
+  margin-bottom: 12px;
+  scroll-margin-top: 14px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+body.theme-night #acad-v2-runner .acad-v5-ed-card {
+  background: #161A26 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  border-left-color: var(--ed-accent, #7C9EF8) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+}
+#acad-v2-runner .acad-v5-ed-title {
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+body.theme-night #acad-v2-runner .acad-v5-ed-title {
+  color: #E2E7F2 !important;
+}
+#acad-v2-runner .acad-v5-ed-list {
+  line-height: 1.68 !important;
+  font-size: 0.94rem !important;
+}
+#acad-v2-runner .acad-v5-ed-list li {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+  margin-bottom: 8px;
+}
+body.theme-night #acad-v2-runner .acad-v5-ed-list li {
+  color: #C4CDDF !important;
+}
+#acad-v2-runner .acad-v5-formula-box {
+  border-radius: 18px !important;
+  padding: 16px 18px !important;
+  margin-bottom: 12px;
+  scroll-margin-top: 14px;
+  max-width: 100%;
+  overflow: hidden;
+}
+body.theme-night #acad-v2-runner .acad-v5-formula-box {
+  background: #161A26 !important;
+  border: 1px solid rgba(124, 158, 248, 0.22) !important;
+}
+#acad-v2-runner .acad-v2-formula-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  max-width: 100%;
+}
+#acad-v2-runner .acad-v2-formula-chip {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  padding: 8px 12px !important;
+  border-radius: 12px !important;
+  line-height: 1.5;
+}
+body.theme-night #acad-v2-runner .acad-v2-formula-chip {
+  background: rgba(15, 17, 26, 0.72) !important;
+  border-color: rgba(124, 158, 248, 0.24) !important;
+  color: #E2E7F2 !important;
+}
+#acad-v2-runner .m-math {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#acad-v2-runner .acad-v2-skel-pt.is-blurred {
+  filter: blur(5.5px);
+  border-radius: 7px;
+  padding: 2px 6px;
+  background: rgba(124, 158, 248, 0.12);
+  transition: filter 0.22s ease, background 0.22s ease;
+}
+#acad-v2-runner .acad-v2-skel-pt.is-blurred.is-peeked {
+  filter: none;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+/* Phase 9: CSS Hygiene, Ergonomic Touch Targets (>=44px), GPU Backdrop Tuning & iPadOS/iOS Safe-Area Polish */
+#acad-v2-runner {
+  height: 100vh;
+  height: 100dvh;
+  overscroll-behavior: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+#acad-v2-runner .acad-v2-run-head {
+  padding-top: max(10px, env(safe-area-inset-top, 10px)) !important;
+  padding-left: max(14px, env(safe-area-inset-left, 14px)) !important;
+  padding-right: max(14px, env(safe-area-inset-right, 14px)) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+}
+#acad-v2-runner .acad-v2-run-body {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-left: max(14px, env(safe-area-inset-left, 14px)) !important;
+  padding-right: max(14px, env(safe-area-inset-right, 14px)) !important;
+}
+#acad-v2-runner .acad-v2-run-foot {
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 12px)) !important;
+  padding-left: max(14px, env(safe-area-inset-left, 14px)) !important;
+  padding-right: max(14px, env(safe-area-inset-right, 14px)) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+}
+#acad-vault-modal,
+#acad-v3-choice-modal,
+#acad-v2-print-modal {
+  overscroll-behavior: contain;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Ergonomic >=44px Touch Targets & Zero Tap-Delay Across Academic Controls */
+#acad-v2-root button,
+#acad-v2-runner button,
+#acad-vault-modal button,
+#acad-v3-choice-modal button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#acad-v2-runner #acad-v2-run-close,
+#acad-v2-runner #acad-v2-run-lang,
+#acad-v2-runner #acad-v2-run-lang-toggle,
+#acad-v2-runner .acad-v2-run-lang-btn,
+#acad-v2-runner .acad-v2-rpill,
+#acad-v2-runner .acad-v2-btn-ghost,
+#acad-v2-runner .acad-v2-btn-primary,
+#acad-v2-runner .acad-v4-verify-btn,
+#acad-v2-runner .acad-p7-tool-btn,
+#acad-v2-runner .acad-p8-jump-pill,
+#acad-v2-runner .acad-v4-step-mv,
+#acad-v2-root .acad-vault-hero-btn,
+#acad-v2-root .acad-p4-unit-tab,
+#acad-vault-modal .acad-vm-btn,
+#acad-vault-modal .acad-vm-close {
+  min-height: 44px !important;
+}
+#acad-v2-runner .acad-v4-step-mv {
+  min-width: 44px !important;
+}
+#acad-v2-runner .acad-v3-opt,
+#acad-v2-runner .acad-v4-tf-btn,
+#acad-v2-runner .acad-v4-match-tile {
+  min-height: 52px !important;
+}
+
+/* GPU-Friendly Backdrop-Filter Restraint on High-Frequency Scroll Surfaces */
+#acad-v2-root .acad-vault-hero,
+#acad-v2-root .acad-p4-stage,
+#acad-v2-runner .acad-v3-card,
+#acad-v2-runner .acad-p7-safari,
+#acad-v2-runner .acad-v5-ed-card {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* iPad & Desktop Reading Measure Ergonomics (60-75ch Optimal Column) */
+@media (min-width: 768px) {
+  #acad-v2-runner #acad-v2-run-inner,
+  #acad-v2-runner #acad-v2-run-foot-inner {
+    max-width: 720px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100%;
+  }
+  #acad-v2-root .acad-p4-stage {
+    max-width: 780px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #acad-v2-runner *,
+  #acad-v2-root * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
 <style id="shastrya-boot-shell-css">
 /* 0ms Theme Background Lock + Broken-Image Shield */
 html[data-boot-theme="night"]:not([data-boot-done="1"]),
 html[data-boot-theme="night"]:not([data-boot-done="1"]) body {
-  background-color: #0D131F;
+  background-color: #0F111A;
   color-scheme: dark;
 }
 html[data-boot-theme="paper"],
@@ -31355,7 +32713,7 @@ html[data-boot-theme="stage"] #shastrya-boot-skeleton {
   --sk-bar: rgba(54, 83, 20, 0.09);
 }
 html[data-boot-theme="night"] #shastrya-boot-skeleton {
-  --sk-bg: #0D131F;
+  --sk-bg: #0F111A;
   --sk-card: rgba(22, 31, 49, 0.86);
   --sk-border: rgba(148, 163, 184, 0.14);
   --sk-bar: rgba(148, 163, 184, 0.13);
@@ -40836,7 +42194,7 @@ function applyVisualPrefs() {
   // Auto-sync browser/PWA status bar color to match active reading theme seamlessly
   const metaTc = document.querySelector('meta[name="theme-color"]');
   if (metaTc) {
-    const tcMap = { paper: '#F5F1E8', sage: '#EAF2EC', stage: '#F2F4E4', night: '#0D131F' };
+    const tcMap = { paper: '#F5F1E8', sage: '#EAF2EC', stage: '#F2F4E4', night: '#0F111A' };
     metaTc.setAttribute('content', tcMap[appState.theme] || '#F5F1E8');
   }
 
@@ -82722,8 +84080,8 @@ ${docStyles}
             learnCards: [
               {
                 type: 'concept',
-                kicker: 'Step 1 · Core Definition',
-                kicker_hi: 'Step 1 · मूल परिभाषा',
+                kicker: 'Concept 1 · Core Definition',
+                kicker_hi: 'Concept 1 · मूल परिभाषा',
                 heading: 'What makes a reaction First-Order?',
                 heading_hi: 'कोई Reaction First-Order कब कहलाती है?',
                 formula: '$-\\frac{d[A]}{dt} = k[A]^1$',
@@ -82731,39 +84089,49 @@ ${docStyles}
                 body_hi: 'जब किसी reaction की rate केवल **एक reactant** की concentration की ==पहली घात (first power)== के सीधे अनुपाती हो ($-\\frac{d[A]}{dt} = k[A]$), तो उसे First-Order Reaction कहते हैं।',
                 analogy: 'Like a leaky water tank where outflow speed drops directly as water height falls — half the water means exact half flow rate.',
                 analogy_hi: 'जैसे छत की टंकी में छेद होने पर पानी की ऊँचाई आधी होते ही बहने की रफ़्तार भी ठीक आधी हो जाती है।',
-                recallPrompt: 'If you double $[A]$, how much does the rate of a first-order reaction change?',
-                recallPrompt_hi: 'यदि $[A]$ को दोगुना किया जाए, तो First-Order Reaction की rate कितनी बदलेगी?',
-                recallAnswer: 'It doubles exactly ($2\\times$), because rate is directly proportional to $[A]^1$.',
-                recallAnswer_hi: 'यह ठीक दोगुनी ($2\\times$) हो जाती है, क्योंकि rate सीधे $[A]^1$ के अनुपाती है।',
-                hook: 'Double the reactant, double the speed — that linear link is the signature of First-Order.',
-                hook_hi: 'Reactant दोगुना तो रफ़्तार भी ठीक दोगुनी — यही First-Order की सबसे बड़ी पहचान है।'
+                hook: 'Double the reactant, double the speed — that linear $2\\times$ link is the signature of First-Order.',
+                hook_hi: 'Reactant दोगुना तो रफ़्तार भी ठीक दोगुनी ($2\\times$) — यही First-Order की सबसे बड़ी पहचान है।'
               },
               {
                 type: 'quiz',
-                kicker: 'Step 2 · Quick Check',
-                kicker_hi: 'Step 2 · त्वरित जाँच',
-                heading: 'For a First-Order Reaction, half-life $t_{1/2}$ is ___ of initial concentration $[A]_0$.',
-                heading_hi: 'First-Order Reaction के लिए Half-Life $t_{1/2}$ शुरुआती concentration $[A]_0$ से ___ होती है।',
-                opts: ['Completely independent', 'Directly proportional', 'Inversely proportional'],
-                opts_hi: ['पूरी तरह स्वतंत्र (Independent)', 'सीधे अनुपाती', 'व्युत्क्रमानुपाती'],
+                kicker: 'Check 1 · Rate Law Sync',
+                kicker_hi: 'Check 1 · Rate Law जाँच',
+                heading: 'In a First-Order Reaction, doubling the reactant concentration $[A]$ makes the reaction rate ___.',
+                heading_hi: 'First-Order Reaction में reactant की concentration $[A]$ दोगुनी करने पर reaction की rate ___ हो जाती है।',
+                opts: ['Exactly double (2×)', 'Stay unchanged', 'Quadruple (4×)'],
+                opts_hi: ['ठीक दोगुनी (2×)', 'अपरिवर्तित (Unchanged)', 'चार गुना (4×)'],
                 ans: 0,
-                insight: 'In $t_{1/2} = \\frac{0.693}{k}$, $[A]_0$ cancels out completely — whether you start with $100\\text{ mg}$ or $500\\text{ mg}$, half disappears in the exact same time.',
-                insight_hi: '$t_{1/2} = \\frac{0.693}{k}$ में $[A]_0$ पूरी तरह कट जाता है — चाहे $100\\text{ mg}$ लें या $500\\text{ mg}$, आधा हिस्सा ठीक उतने ही समय में घटता है।'
+                insight: 'Since $\\text{Rate} = k[A]^1$, doubling $[A]$ doubles the rate linearly ($2^1 = 2\\times$).',
+                insight_hi: 'चूँकि $\\text{Rate} = k[A]^1$ है, इसलिए $[A]$ दोगुना करने पर rate भी ठीक $2^1 = 2\\times$ हो जाती है।'
+              },
+              {
+                type: 'concept',
+                kicker: 'Concept 2 · Integrated Equation & Half-Life',
+                kicker_hi: 'Concept 2 · Integrated Equation व Half-Life',
+                heading: 'Why is First-Order Half-Life ($t_{1/2}$) constant?',
+                heading_hi: 'First-Order की Half-Life ($t_{1/2}$) हमेशा स्थिर क्यों रहती है?',
+                formula: '$k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]_t} \\quad \\Rightarrow \\quad t_{1/2} = \\frac{0.693}{k}$',
+                body: 'Integrating the rate law gives $k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]_t}$ (unit $\\text{s}^{-1}$, linear $\\log[A]$ vs $t$ slope $= -k/2.303$). At half-life ($[A]_t = [A]_0/2$), **$[A]_0$ cancels out completely**, making $t_{1/2} = \\frac{0.693}{k}$ ==completely independent== of initial concentration.',
+                body_hi: 'Integrate करने पर $k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]_t}$ मिलता है (इकाई $\\text{s}^{-1}$, $\\log[A]$ बनाम $t$ की ढाल $-k/2.303$)। Half-life पर $[A]_0$ पूरी तरह कट जाता है, इसलिए $t_{1/2} = \\frac{0.693}{k}$ शुरुआती मात्रा से ==पूरी तरह स्वतंत्र== होता है।',
+                analogy: 'Whether a patient receives 100 mg or 500 mg of a first-order drug, exactly 50% clears in the same fixed hours.',
+                analogy_hi: 'चाहे 100 mg दवा दी जाए या 500 mg, First-Order में ठीक 50% हिस्सा बराबर समय में ही शरीर से बाहर निकलता है।',
+                hook: 'Zero-Order $t_{1/2}$ depends on $[A]_0$, while First-Order $t_{1/2} = 0.693/k$ stays rock-steady.',
+                hook_hi: 'Zero-Order की $t_{1/2}$ मात्रा $[A]_0$ पर निर्भर करती है, जबकि First-Order की $t_{1/2} = 0.693/k$ हमेशा स्थिर रहती है।'
               },
               {
                 type: 'tf',
-                kicker: 'Step 3 · Exam Trap',
-                kicker_hi: 'Step 3 · एग्ज़ाम ट्रैप',
+                kicker: 'Check 2 · Exam Trap',
+                kicker_hi: 'Check 2 · एग्ज़ाम ट्रैप',
                 statement: 'Doubling the initial concentration $[A]_0$ of a First-Order drug reaction doubles its half-life ($t_{1/2}$).',
                 statement_hi: 'First-Order drug reaction में शुरुआती concentration $[A]_0$ को दोगुना करने पर उसकी Half-Life ($t_{1/2}$) भी दोगुनी हो जाती है।',
                 answer: false,
-                insight: 'Trap! That happens in Zero-Order reactions ($t_{1/2} = [A]_0/2k$), NOT First-Order where $t_{1/2} = 0.693/k$ stays constant.',
+                insight: 'That happens in Zero-Order reactions ($t_{1/2} = [A]_0/2k$), NOT First-Order where $t_{1/2} = 0.693/k$ stays constant.',
                 insight_hi: 'यह ट्रैप है! ऐसा Zero-Order reaction ($t_{1/2} = [A]_0/2k$) में होता है, First-Order में नहीं — यहाँ $t_{1/2} = 0.693/k$ हमेशा स्थिर रहता है।'
               },
               {
                 type: 'match',
-                kicker: 'Step 4 · Match the Pairs',
-                kicker_hi: 'Step 4 · सही जोड़ी मिलाएँ',
+                kicker: 'Check 3 · Match the Pairs',
+                kicker_hi: 'Check 3 · सही जोड़ी मिलाएँ',
                 heading: 'Pair each First-Order concept with its exact mathematical anchor:',
                 heading_hi: 'प्रत्येक First-Order कॉन्सेप्ट को उसके सटीक गणितीय सूत्र से मिलाएँ:',
                 pairs: [
@@ -82776,8 +84144,8 @@ ${docStyles}
               },
               {
                 type: 'order',
-                kicker: 'Step 5 · Derivation Sequence',
-                kicker_hi: 'Step 5 · व्युत्पत्ति का सही क्रम',
+                kicker: 'Check 4 · Derivation Sequence',
+                kicker_hi: 'Check 4 · व्युत्पत्ति का सही क्रम',
                 heading: 'Arrange the First-Order Half-Life derivation in exact exam-hall order:',
                 heading_hi: 'First-Order Half-Life की व्युत्पत्ति के चरणों को सही क्रम में लगाएँ:',
                 steps: [
@@ -82986,7 +84354,8 @@ ${docStyles}
     } catch (_) { return {}; }
   }
   function saveProgress(obj) {
-    try { localStorage.setItem(PROG_KEY, JSON.stringify(obj || {})); } catch (_) {}
+    const payload = (obj && typeof obj === 'object') ? obj : ((typeof state !== 'undefined' && state && state.progress) ? state.progress : {});
+    try { localStorage.setItem(PROG_KEY, JSON.stringify(payload)); } catch (_) {}
     if (typeof window.scheduleAutoCloudSync === 'function') {
       try { window.scheduleAutoCloudSync(); } catch (_) {}
     }
@@ -83031,38 +84400,50 @@ ${docStyles}
             pyqYears: q.pyqYears || q.pyq || '',
             title: q.title || q.question || ('Question ' + (qi + 1)),
             title_hi: q.title_hi || q.question_hi || '',
-            learnCards: cards.map((c, ci) => ({
-              kicker: c.kicker || ('Step ' + (ci + 1)),
-              kicker_hi: c.kicker_hi || '',
-              heading: c.heading || c.title || ('Concept ' + (ci + 1)),
-              heading_hi: c.heading_hi || c.title_hi || '',
-              formula: c.formula || '',
-              body: c.body || c.text || '',
-              body_hi: c.body_hi || c.text_hi || '',
-              analogy: c.analogy || '',
-              analogy_hi: c.analogy_hi || '',
-              compare: c.compare && typeof c.compare === 'object' ? c.compare : null,
-              compare_hi: c.compare_hi && typeof c.compare_hi === 'object' ? c.compare_hi : null,
-              diagramSvg: c.diagramSvg || c.svg || '',
-              recallPrompt: c.recallPrompt || '',
-              recallPrompt_hi: c.recallPrompt_hi || '',
-              recallAnswer: c.recallAnswer || '',
-              recallAnswer_hi: c.recallAnswer_hi || '',
-              hook: c.hook || '',
-              hook_hi: c.hook_hi || '',
-              type: c.type || 'concept',
-              statement: c.statement || '',
-              statement_hi: c.statement_hi || '',
-              answer: typeof c.answer === 'boolean' ? c.answer : (c.answer !== undefined ? c.answer : undefined),
-              opts: Array.isArray(c.opts) ? c.opts : undefined,
-              opts_hi: Array.isArray(c.opts_hi) ? c.opts_hi : undefined,
-              ans: c.ans !== undefined ? Number(c.ans) : undefined,
-              insight: c.insight || '',
-              insight_hi: c.insight_hi || '',
-              pairs: Array.isArray(c.pairs) ? c.pairs : undefined,
-              steps: Array.isArray(c.steps) ? c.steps : undefined,
-              steps_hi: Array.isArray(c.steps_hi) ? c.steps_hi : undefined
-            })),
+            learnCards: cards.map((c, ci) => {
+              const rawType = String(c.type || 'concept').toLowerCase();
+              const normType = (rawType === 'blank' || rawType === 'fill' || rawType === 'mcq') ? 'quiz' : rawType;
+              const normOpts = Array.isArray(c.opts) ? c.opts : (Array.isArray(c.options) ? c.options : undefined);
+              const normOptsHi = Array.isArray(c.opts_hi) ? c.opts_hi : (Array.isArray(c.options_hi) ? c.options_hi : undefined);
+              let normAns = c.ans !== undefined ? Number(c.ans) : undefined;
+              if (normAns === undefined && normType === 'quiz' && normOpts && typeof c.answer === 'string') {
+                const matchIdx = normOpts.findIndex(o => String(o).trim().toLowerCase() === c.answer.trim().toLowerCase());
+                normAns = matchIdx >= 0 ? matchIdx : 0;
+              }
+              return {
+                kicker: c.kicker || ('Step ' + (ci + 1)),
+                kicker_hi: c.kicker_hi || '',
+                heading: c.heading || c.prompt || c.title || ('Concept ' + (ci + 1)),
+                heading_hi: c.heading_hi || c.prompt_hi || c.title_hi || '',
+                formula: c.formula || '',
+                body: c.body || c.text || '',
+                body_hi: c.body_hi || c.text_hi || '',
+                analogy: c.analogy || '',
+                analogy_hi: c.analogy_hi || '',
+                compare: c.compare && typeof c.compare === 'object' ? c.compare : null,
+                compare_hi: c.compare_hi && typeof c.compare_hi === 'object' ? c.compare_hi : null,
+                diagramSvg: c.diagramSvg || c.svg || '',
+                recallPrompt: c.recallPrompt || '',
+                recallPrompt_hi: c.recallPrompt_hi || '',
+                recallAnswer: c.recallAnswer || '',
+                recallAnswer_hi: c.recallAnswer_hi || '',
+                hook: c.hook || '',
+                hook_hi: c.hook_hi || '',
+                type: normType,
+                statement: c.statement || c.prompt || '',
+                statement_hi: c.statement_hi || c.prompt_hi || '',
+                answer: typeof c.answer === 'boolean' ? c.answer : (c.answer !== undefined ? c.answer : undefined),
+                opts: normOpts,
+                opts_hi: normOptsHi,
+                ans: normAns,
+                insight: c.insight || '',
+                insight_hi: c.insight_hi || '',
+                pairs: Array.isArray(c.pairs) ? c.pairs : undefined,
+                pairs_hi: Array.isArray(c.pairs_hi) ? c.pairs_hi : undefined,
+                steps: Array.isArray(c.steps) ? c.steps : undefined,
+                steps_hi: Array.isArray(c.steps_hi) ? c.steps_hi : undefined
+              };
+            }),
             proMcqs: mcqs.map((m) => ({
               q: m.q || m.en || m.question || '',
               q_hi: m.q_hi || m.hi || '',
@@ -83120,12 +84501,23 @@ ${docStyles}
     runQIdx: 0,
     runStage: 'learn',
     learnIdx: 0,
+    learnBeat: 'concept',
+    learnInteract: null,
+    learnStreak: 0,
     microRevealed: false,
     skelBlur: false,
     proQueue: [],
     proAnswered: false,
     proSelected: -1,
+    proWrong: false,
+    proStreak: 0,
+    proAttempts: 0,
+    proCorrectCount: 0,
+    proEliminated: [],
+    pro5050Used: false,
+    proReact: '',
     proCorrectSet: new Set(),
+    pendingDelPackId: '',
     unitRecallQueue: [],
     unitRecallRevealed: false,
     unitRecallDone: 0,
@@ -83180,7 +84572,11 @@ ${docStyles}
     state.speakingPodcast = false;
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
     const podBtn = document.getElementById('acad-v2-dock-podcast');
-    if (podBtn) podBtn.classList.remove('is-speaking');
+    if (podBtn) {
+      podBtn.classList.remove('is-speaking');
+      const lbl = podBtn.querySelector('span');
+      if (lbl) lbl.textContent = 'Unit Podcast';
+    }
   }
 
   function setLanguage(newLang) {
@@ -83242,6 +84638,11 @@ ${docStyles}
   }
 
   function speakUnitPodcast(pack, unit) {
+    if (!unit && pack && Array.isArray(pack.questions)) {
+      unit = pack;
+      pack = getActivePack();
+    }
+    if (!unit) return;
     if (state.speakingPodcast) {
       stopPodcastSpeech();
       if (typeof window.showToast === 'function') window.showToast('Unit Audio Brief stopped.');
@@ -83251,7 +84652,8 @@ ${docStyles}
     const fallbackIntro = (unit.questions || []).slice(0, 4).map((q, i) =>
       'Question ' + (i + 1) + ': ' + L(q, 'title').replace(/\$[^$]+\$/g, '') + '. ' + L(q.examSkeleton, 'intro').replace(/\$[^$]+\$/g, '')
     ).join(' ');
-    const script = (podSum || fallbackIntro || (L(pack.meta, 'subject') + ', ' + L(unit, 'unitTitle'))).trim();
+    const subjFallback = (pack && pack.meta) ? L(pack.meta, 'subject') : 'Academic Unit';
+    const script = (podSum || fallbackIntro || (subjFallback + ', ' + L(unit, 'unitTitle'))).trim();
 
     if ('speechSynthesis' in window && script) {
       try {
@@ -83263,7 +84665,11 @@ ${docStyles}
         utt.onerror = () => stopPodcastSpeech();
         state.speakingPodcast = true;
         const podBtn = document.getElementById('acad-v2-dock-podcast');
-        if (podBtn) podBtn.classList.add('is-speaking');
+        if (podBtn) {
+          podBtn.classList.add('is-speaking');
+          const lbl = podBtn.querySelector('span');
+          if (lbl) lbl.textContent = 'Stop Podcast';
+        }
         window.speechSynthesis.speak(utt);
         if (typeof window.showToast === 'function') window.showToast('Playing Unit Audio Brief (tap again to stop).');
         return;
@@ -83361,7 +84767,7 @@ ${docStyles}
         ${L(sk, 'conclusion', forceLang) ? `<p><strong>Conclusion:</strong> ${renderText(L(sk, 'conclusion', forceLang))}</p>` : ''}
       </section>`;
     }).join('');
-    const printCss = `@page{size:A4;margin:14mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body,#acad-v2-inline-print-root{font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:0 auto;color:#0f172a;background:#ffffff;line-height:1.58;padding:12px 16px;}h1{font-size:1.25rem;margin:0 0 4px;}h3{font-size:1.02rem;margin:4px 0 8px;}h4{font-size:0.92rem;margin:10px 0 4px;color:#1e3a8a;}p,li{font-size:0.88rem;}ul{margin:4px 0 8px 18px;padding:0;}.sub{color:#475569;font-size:0.82rem;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;}.qblk{border:1px solid #cbd5e1;border-radius:10px;padding:14px 16px;margin-bottom:14px;page-break-inside:avoid;}.qmeta{font-size:0.74rem;font-weight:800;color:#2563eb;text-transform:uppercase;}.rubric{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;}.rchip{font-size:0.74rem;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:2px 7px;border-radius:6px;}.fbox{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:0.85rem;}.fm{display:inline-block;margin-right:6px;}.diag{margin:10px 0;max-width:440px;border-radius:8px;overflow:hidden;background:#0f172a;}.diag svg{width:100%;height:auto;display:block;}.tip{background:#fffbeb;border-left:3px solid #f59e0b;padding:7px 10px;border-radius:6px;}.acad-v2-hl{background:#fef08a;padding:0 3px;border-radius:3px;}.m-math{font-family:'Cambria Math','Times New Roman',Georgia,serif;font-size:1.04em;letter-spacing:0.01em;color:#000000;}.m-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.12;font-size:0.9em;}.m-num{padding:0 4px 1px;border-bottom:1.3px solid #000000;text-align:center;}.m-den{padding:1px 4px 0;text-align:center;}.m-sqrt-wrap{display:inline-flex;align-items:baseline;white-space:nowrap;}.m-rad{font-size:1.12em;margin-right:1px;}.m-sqrt{border-top:1.3px solid #000000;padding:0 3px 0 2px;line-height:1.15;}@media print{.noprint{display:none!important;}}`;
+    const printCss = `@page{size:A4;margin:14mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body,#acad-v2-inline-print-root{font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:0 auto;color:#0f172a;background:#ffffff;line-height:1.58;padding:12px 16px;}h1{font-size:1.25rem;margin:0 0 4px;}h3{font-size:1.02rem;margin:4px 0 8px;}h4{font-size:0.92rem;margin:10px 0 4px;color:#1e3a8a;}p,li{font-size:0.88rem;}ul{margin:4px 0 8px 18px;padding:0;}.sub{color:#475569;font-size:0.82rem;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;}.qblk{border:1px solid #cbd5e1;border-radius:10px;padding:14px 16px;margin-bottom:14px;break-inside:auto;}.qmeta{font-size:0.74rem;font-weight:800;color:#2563eb;text-transform:uppercase;}.rubric{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;}.rchip{font-size:0.74rem;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:2px 7px;border-radius:6px;}.fbox{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:0.85rem;}.fm{display:inline-block;margin:2px 6px 2px 0;max-width:100%;overflow-wrap:anywhere;}.diag{margin:10px 0;max-width:440px;border-radius:8px;overflow:hidden;background:#f8fafc;border:1px solid #cbd5e1;break-inside:avoid;}.diag svg{width:100%;height:auto;display:block;}.tip{background:#fffbeb;border-left:3px solid #f59e0b;padding:7px 10px;border-radius:6px;}.acad-v2-hl{background:#fef08a;padding:0 3px;border-radius:3px;}.m-math{font-family:'Cambria Math','Times New Roman',Georgia,serif;font-size:1.04em;letter-spacing:0.01em;color:#000000;}.m-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.12;font-size:0.9em;}.m-num{padding:0 4px 1px;border-bottom:1.3px solid #000000;text-align:center;}.m-den{padding:1px 4px 0;text-align:center;}.m-sqrt-wrap{display:inline-flex;align-items:baseline;white-space:nowrap;}.m-rad{font-size:1.12em;margin-right:1px;}.m-sqrt{border-top:1.3px solid #000000;padding:0 3px 0 2px;line-height:1.15;}@media print{.noprint{display:none!important;}}`;
     const sheetInner = `<h1>${escHtml(L(pack.meta, 'subject', forceLang))}</h1><div class="sub">${escHtml(L(unit, 'unitTitle', forceLang))} · ${escHtml(pack.meta.university)} · ${langTag}</div>${bodyHtml}`;
     const win = window.open('', '_blank');
     if (win) {
@@ -83438,7 +84844,7 @@ ${docStyles}
         <div class="acad-v3-choice-grid">
           <button type="button" class="acad-v3-stage-btn is-learn" id="acad-v3-go-learn">
             <span class="acad-v3-stage-btn-head">${ICO.book} Learn</span>
-            <span class="acad-v3-stage-btn-sub">${(q.learnCards || []).length} ${isHi ? 'Cards · Micro-Recall' : 'Guided Cards'}</span>
+            <span class="acad-v3-stage-btn-sub">${(q.learnCards || []).length} ${isHi ? 'इंटरएक्टिव कार्ड्स · Quiz' : 'Interactive Cards'}</span>
           </button>
           <button type="button" class="acad-v3-stage-btn is-pro" id="acad-v3-go-pro">
             <span class="acad-v3-stage-btn-head">${ICO.spark} Pro</span>
@@ -83527,7 +84933,7 @@ ${docStyles}
       const pr = getQProg(pack.id, q.id);
       const isDone = !!pr.proDone;
       const isActive = (qi === firstPendingQi) || (firstPendingQi === -1 && qi === 0);
-      const sphereCls = isDone ? 'is-done' : (isActive ? '' : 'is-idle');
+      const sphereCls = isDone ? 'is-done' : (isActive ? 'is-active-beacon' : 'is-idle');
       const sphereInner = isDone
         ? ICO.check
         : `<span>Q${qi + 1}</span>${isActive ? ICO.play : ''}`;
@@ -83543,10 +84949,10 @@ ${docStyles}
               <span class="acad-v3-chip">${escHtml(q.marks)}</span>
               ${q.pyqYears ? `<span class="acad-v3-chip is-pyq">${escHtml(q.pyqYears)}</span>` : ''}
               ${isDone ? `<span class="acad-v3-chip is-done">Mastered ✓</span>` : ''}
-              <span class="acad-v3-pips" title="Learn · Pro · Skeleton">
-                <i class="acad-v3-pip ${pr.learnDone ? 'is-l' : ''}"></i>
-                <i class="acad-v3-pip ${pr.proDone ? 'is-p' : ''}"></i>
-                <i class="acad-v3-pip ${pr.skelDone ? 'is-s' : ''}"></i>
+              <span class="acad-p4-stage-badges" title="Learn · Pro · Exam Skeleton">
+                <span class="acad-p4-st ${pr.learnDone ? 'is-l' : ''}">L</span>
+                <span class="acad-p4-st ${pr.proDone ? 'is-p' : ''}">P</span>
+                <span class="acad-p4-st ${pr.skelDone ? 'is-s' : ''}">S</span>
               </span>
             </div>
           </div>
@@ -83565,22 +84971,26 @@ ${docStyles}
     ` : '';
 
     stage.innerHTML = `
-      <div class="acad-v5-pack-header">
-        <div class="acad-v5-ph-row1">
-          <div style="min-width:0;flex:1;">
-            ${packSelectHtml || `<div class="acad-v5-ph-title">${escHtml(L(pack.meta, 'subject'))}</div>`}
-            <div class="acad-v5-ph-sub">${escHtml(pack.meta.university || 'Academic Studio')} · ${masteredQs}/${totalQs} Mastered (${pct}%)</div>
+      <div class="acad-vault-hero" aria-label="Academic Study Vault">
+        <div class="acad-vh-left" id="acad-vh-open-vault-area" role="button" tabindex="0" title="Open Academic Vault Manager">
+          <div class="acad-vh-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           </div>
-          <div class="acad-v2-lang-pill" id="acad-v2-lang-toggle" role="group" aria-label="Language Mode" style="flex-shrink:0;">
+          <div style="min-width:0;flex:1;">
+            <div class="acad-vh-eyebrow">ACADEMIC VAULT · ${state.packs.length} PACK${state.packs.length === 1 ? '' : 'S'}</div>
+            <div class="acad-vh-title">${escHtml(L(pack.meta, 'subject'))}</div>
+            <div class="acad-vh-meta">${escHtml(pack.meta.university || 'Academic Studio')} · ${masteredQs}/${totalQs} Mastered (${pct}%)</div>
+          </div>
+        </div>
+        <div class="acad-vh-actions">
+          <div class="acad-v2-lang-pill" id="acad-v2-lang-toggle" role="group" aria-label="Language Mode">
             <button type="button" class="acad-v2-lang-opt ${state.lang === 'en' ? 'is-active' : ''}" data-set-lang="en">EN</button>
             <button type="button" class="acad-v2-lang-opt ${state.lang === 'hi' ? 'is-active' : ''}" data-set-lang="hi">हिं+EN</button>
           </div>
-        </div>
-        <div class="acad-v5-ph-row2">
-          <button type="button" class="acad-v5-mini-pill is-primary" id="acad-v5-load-trigger">+ Load JSON</button>
-          <button type="button" class="acad-v5-mini-pill" id="acad-v5-aibooks-trigger">AI Books</button>
-          <button type="button" class="acad-v5-mini-pill" id="acad-v2-export-pack">Export</button>
-          <button type="button" class="acad-v5-mini-pill is-danger" id="acad-v2-del-pack">Remove</button>
+          <button type="button" class="acad-vh-vault-btn" id="acad-open-vault-btn" aria-label="Open Academic Study Vault Manager">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>Vaults ▾</span>
+          </button>
         </div>
       </div>
 
@@ -83609,8 +85019,8 @@ ${docStyles}
 
         ${marksFilterHtml}
 
-        <div class="acad-v3-spine-wrap">
-          <div class="acad-v3-spine-line"></div>
+        <div class="acad-v3-spine-wrap" id="acad-p4-spine-wrap">
+          <svg class="acad-p4-trail-svg" id="acad-p4-trail-svg" aria-hidden="true"></svg>
           ${nodesHtml}
         </div>
 
@@ -83620,7 +85030,7 @@ ${docStyles}
       <div class="acad-v2-unit-dock">
         <button type="button" class="acad-v2-dock-btn" id="acad-v2-dock-podcast">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-          <span>${state.podcastSpeaking ? 'Stop Podcast' : 'Unit Podcast'}</span>
+          <span>${state.speakingPodcast ? 'Stop Podcast' : 'Unit Podcast'}</span>
         </button>
         <button type="button" class="acad-v2-dock-btn" id="acad-v2-dock-recall">
           ${ICO.spark}
@@ -83670,19 +85080,181 @@ ${docStyles}
       try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
       renderDashboard();
     });
-    document.getElementById('acad-v2-export-pack')?.addEventListener('click', () => exportActivePackJson(pack));
-    document.getElementById('acad-v5-load-trigger')?.addEventListener('click', () => document.getElementById('acad-v2-load-btn')?.click());
-    document.getElementById('acad-v5-aibooks-trigger')?.addEventListener('click', () => document.getElementById('acad-v2-mode-toggle')?.click());
-    document.getElementById('acad-v2-del-pack')?.addEventListener('click', () => {
-      state.packs = state.packs.filter(p => p.id !== pack.id);
-      state.activePackId = state.packs[0]?.id || '';
-      savePacks(state.packs);
-      try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
-      renderDashboard();
-    });
-    document.getElementById('acad-v2-dock-podcast')?.addEventListener('click', () => speakUnitPodcast(unit));
+    document.getElementById('acad-open-vault-btn')?.addEventListener('click', openAcademicVaultModal);
+    document.getElementById('acad-vh-open-vault-area')?.addEventListener('click', openAcademicVaultModal);
+    document.getElementById('acad-v2-dock-podcast')?.addEventListener('click', () => speakUnitPodcast(pack, unit));
     document.getElementById('acad-v2-dock-recall')?.addEventListener('click', () => startUnitRecall(pack, unit));
     document.getElementById('acad-v2-dock-print')?.addEventListener('click', () => openPrintModal('unit'));
+    requestAnimationFrame(drawAcademicJourneyTrail);
+  }
+  function drawAcademicJourneyTrail() {
+    const wrap = document.getElementById('acad-p4-spine-wrap');
+    const svg = document.getElementById('acad-p4-trail-svg');
+    if (!wrap || !svg) return;
+    const spheres = Array.from(wrap.querySelectorAll('.acad-v3-sphere'));
+    if (spheres.length < 2) { svg.innerHTML = ''; return; }
+    const wRect = wrap.getBoundingClientRect();
+    if (!wRect.width || !wRect.height) return;
+    svg.setAttribute('viewBox', `0 0 ${wRect.width} ${wRect.height}`);
+    const pts = spheres.map(el => {
+      const r = el.getBoundingClientRect();
+      return {
+        x: (r.left - wRect.left) + r.width / 2,
+        y: (r.top - wRect.top) + r.height / 2,
+        done: el.classList.contains('is-done')
+      };
+    });
+    const defs = `<defs>
+      <linearGradient id="acadGoldRope" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FCD34D"/>
+        <stop offset="50%" stop-color="#FEF08A"/>
+        <stop offset="100%" stop-color="#F59E0B"/>
+      </linearGradient>
+    </defs>`;
+    let paths = '';
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const midY = (a.y + b.y) / 2;
+      const d = `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${a.x.toFixed(1)} ${midY.toFixed(1)}, ${b.x.toFixed(1)} ${midY.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+      if (a.done) {
+        paths += `<path d="${d}" fill="none" stroke="rgba(245,158,11,0.34)" stroke-width="11" stroke-linecap="round"/>`;
+        paths += `<path d="${d}" fill="none" stroke="url(#acadGoldRope)" stroke-width="4.5" stroke-linecap="round"/>`;
+      } else {
+        paths += `<path d="${d}" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="4" stroke-dasharray="6 7" stroke-linecap="round"/>`;
+      }
+    }
+    svg.innerHTML = defs + paths;
+  }
+  if (!window.__acadP4ResizeBound) {
+    window.__acadP4ResizeBound = true;
+    window.addEventListener('resize', () => requestAnimationFrame(drawAcademicJourneyTrail), { passive: true });
+  }
+
+
+  function openAcademicVaultModal() {
+    let modal = document.getElementById('acad-vault-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'acad-vault-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', 'Academic Study Vault Manager');
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('is-open'); });
+      document.body.appendChild(modal);
+    }
+    const renderVaultContents = () => {
+      const activeId = getActivePack()?.id || '';
+      const cardsHtml = state.packs.length ? state.packs.map((p) => {
+        let pTotal = 0, pDone = 0;
+        (p.units || []).forEach(u => (u.questions || []).forEach(q => {
+          pTotal++;
+          if (getQProg(p.id, q.id).proDone) pDone++;
+        }));
+        const pPct = pTotal ? Math.round((pDone / pTotal) * 100) : 0;
+        const isAct = p.id === activeId;
+        const isArmed = state.pendingDelPackId === p.id;
+        return `
+          <div class="acad-vm-card ${isAct ? 'is-active' : ''}">
+            <div class="acad-vm-card-top" data-vm-select="${escHtml(p.id)}">
+              <div style="min-width:0;flex:1;">
+                <div class="acad-vm-card-name">${escHtml(L(p.meta, 'subject'))}</div>
+                <div class="acad-vm-card-sub">${escHtml(p.meta.university || 'University Syllabus')} · ${(p.units || []).length} Unit${(p.units || []).length === 1 ? '' : 's'} · ${pDone}/${pTotal} Mastered (${pPct}%)</div>
+              </div>
+              ${isAct ? `<span class="acad-vm-active-tag">Active</span>` : ''}
+            </div>
+            <div class="acad-vm-card-foot">
+              <span style="font-size:0.68rem;opacity:0.68;">${pTotal} Qs</span>
+              <div class="acad-vm-card-acts">
+                ${!isAct ? `<button type="button" class="acad-vm-mini is-open-btn" data-vm-select="${escHtml(p.id)}">Open</button>` : ''}
+                <button type="button" class="acad-vm-mini" data-vm-export="${escHtml(p.id)}">Export</button>
+                <button type="button" class="acad-vm-mini is-del" data-vm-del="${escHtml(p.id)}">${isArmed ? 'Confirm?' : 'Remove'}</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('') : `<div style="padding:24px;text-align:center;opacity:0.72;font-size:0.84rem;">No Academic JSON packs loaded yet. Tap "+ Load JSON" above.</div>`;
+
+      modal.innerHTML = `
+        <div class="acad-vm-sheet">
+          <div class="acad-vm-head">
+            <div class="acad-vm-head-title">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <span>Academic Study Vault</span>
+              <span class="acad-vm-count-pill">${state.packs.length} Pack${state.packs.length === 1 ? '' : 's'}</span>
+            </div>
+            <button type="button" class="acad-vm-close" id="acad-vm-close-btn" aria-label="Close">✕</button>
+          </div>
+          <div class="acad-vm-toolbar">
+            <button type="button" class="acad-vm-tbtn is-primary" id="acad-vm-load-btn">+ Load JSON</button>
+            <button type="button" class="acad-vm-tbtn" id="acad-vm-aibooks-btn">AI Books</button>
+            <button type="button" class="acad-vm-tbtn" id="acad-vm-demo-btn">Sample Unit</button>
+          </div>
+          <div class="acad-vm-list">${cardsHtml}</div>
+        </div>`;
+
+      modal.querySelector('#acad-vm-close-btn')?.addEventListener('click', () => modal.classList.remove('is-open'));
+      modal.querySelector('#acad-vm-load-btn')?.addEventListener('click', () => {
+        modal.classList.remove('is-open');
+        document.getElementById('acad-v2-load-btn')?.click();
+      });
+      modal.querySelector('#acad-vm-aibooks-btn')?.addEventListener('click', () => {
+        modal.classList.remove('is-open');
+        document.getElementById('acad-v2-mode-toggle')?.click();
+      });
+      modal.querySelector('#acad-vm-demo-btn')?.addEventListener('click', () => {
+        upsertPack(normalizePack(SAMPLE_PACK));
+        modal.classList.remove('is-open');
+      });
+      modal.querySelectorAll('[data-vm-select]').forEach(el => {
+        el.addEventListener('click', () => {
+          const pid = el.getAttribute('data-vm-select');
+          if (!pid) return;
+          state.activePackId = pid;
+          state.activeUnitIdx = 0;
+          state.marksFilter = 'all';
+          state.pendingDelPackId = '';
+          try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
+          modal.classList.remove('is-open');
+          renderDashboard();
+        });
+      });
+      modal.querySelectorAll('[data-vm-export]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = state.packs.find(x => x.id === btn.getAttribute('data-vm-export'));
+          if (p) exportActivePackJson(p);
+        });
+      });
+      modal.querySelectorAll('[data-vm-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pid = btn.getAttribute('data-vm-del');
+          if (!pid) return;
+          if (state.pendingDelPackId !== pid) {
+            state.pendingDelPackId = pid;
+            renderVaultContents();
+            clearTimeout(window.__acadDelConfirmTimer);
+            window.__acadDelConfirmTimer = setTimeout(() => {
+              if (state.pendingDelPackId === pid) {
+                state.pendingDelPackId = '';
+                if (modal.classList.contains('is-open')) renderVaultContents();
+              }
+            }, 4000);
+            return;
+          }
+          clearTimeout(window.__acadDelConfirmTimer);
+          state.pendingDelPackId = '';
+          const targetPack = state.packs.find(x => x.id === pid);
+          state.packs = state.packs.filter(x => x.id !== pid);
+          if (state.activePackId === pid) state.activePackId = state.packs[0]?.id || '';
+          savePacks(state.packs);
+          try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
+          if (targetPack && typeof window.showToast === 'function') window.showToast('Removed "' + L(targetPack.meta, 'subject') + '".');
+          renderDashboard();
+          if (state.packs.length) renderVaultContents();
+          else modal.classList.remove('is-open');
+        });
+      });
+    };
+    renderVaultContents();
+    modal.classList.add('is-open');
   }
 
   function openRunner(qIdx, startStage) {
@@ -83698,12 +85270,20 @@ ${docStyles}
     state.runStage = startStage || 'learn';
     state.learnIdx = 0;
     state.learnBeat = 'concept';
+    state.learnInteract = null;
+    state.learnStreak = 0;
     state.microRevealed = false;
     state.skelBlur = false;
     state.proQueue = (q.proMcqs || []).map((_, idx) => idx);
     state.proAnswered = false;
     state.proSelected = -1;
     state.proWrong = false;
+    state.proStreak = 0;
+    state.proAttempts = 0;
+    state.proCorrectCount = 0;
+    state.proEliminated = [];
+    state.pro5050Used = false;
+    state.proReact = '';
     document.getElementById('acad-v2-runner')?.classList.add('is-open');
     document.body.classList.add('acad-v2-runner-open');
     document.getElementById('toast')?.classList.remove('show');
@@ -83719,8 +85299,9 @@ ${docStyles}
   }
 
 
-  function playAcadChime(ok) {
+  function playAcadChime(ok, streak) {
     try {
+      if (typeof appState !== 'undefined' && appState && (appState.soundOn === false || appState.soundEnabled === false)) return;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       if (!window.__acadAudioCtx) window.__acadAudioCtx = new AC();
@@ -83729,18 +85310,110 @@ ${docStyles}
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
+      const stepBoost = ok ? Math.min(6, Math.max(0, (Number(streak) || 1) - 1)) * 44 : 0;
       osc.type = ok ? 'sine' : 'triangle';
-      osc.frequency.setValueAtTime(ok ? 587.33 : 220, now);
-      if (ok) osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
+      osc.frequency.setValueAtTime(ok ? (587.33 + stepBoost) : 220, now);
+      if (ok) osc.frequency.exponentialRampToValueAtTime(880 + stepBoost * 1.25, now + 0.11);
       else osc.frequency.exponentialRampToValueAtTime(165, now + 0.14);
       gain.gain.setValueAtTime(0.001, now);
       gain.gain.exponentialRampToValueAtTime(0.06, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.19);
+      osc.stop(now + 0.2);
     } catch (e) {}
+  }
+
+  function playAcadVictoryFanfare() {
+    try {
+      if (typeof appState !== 'undefined' && appState && (appState.soundOn === false || appState.soundEnabled === false)) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!window.__acadAudioCtx) window.__acadAudioCtx = new AC();
+      const ctx = window.__acadAudioCtx;
+      if (ctx.state === 'suspended') ctx.resume();
+      const now = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const t = now + idx * 0.085;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.055, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.26);
+      });
+    } catch (_) {}
+  }
+
+  function getAcadSafariCreatureHtml() {
+    try {
+      const liveSvg = document.querySelector('#living-creature svg');
+      if (liveSvg) {
+        return liveSvg.outerHTML
+          .replace(/id="([^"]+)"/g, 'id="ap7_$1"')
+          .replace(/url\(#([^)]+)\)/g, 'url(#ap7_$1)');
+      }
+    } catch (_) {}
+    // Crisp built-in Golden Study Owl SVG fallback (zero external dependencies)
+    return '<svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><circle cx="24" cy="26" r="16" fill="#7C9EF8"/><ellipse cx="24" cy="30" rx="11" ry="10" fill="#E2E7F2"/><circle cx="18" cy="22" r="5.2" fill="#FFFFFF"/><circle cx="30" cy="22" r="5.2" fill="#FFFFFF"/><circle cx="18.6" cy="22" r="2.4" fill="#0F111A"/><circle cx="30.6" cy="22" r="2.4" fill="#0F111A"/><polygon points="24,25 21,29 27,29" fill="#F59E0B"/><path d="M12 13 L17 17 L13 20 Z" fill="#5A7CE0"/><path d="M36 13 L31 17 L35 20 Z" fill="#5A7CE0"/></svg>';
+  }
+
+  function animateAcadChipSnap(srcBtn, targetSlot, labelText) {
+    try {
+      if (!srcBtn || !targetSlot) return;
+      const r1 = srcBtn.getBoundingClientRect();
+      const r2 = targetSlot.getBoundingClientRect();
+      if (!r1.width || !r2.width) return;
+      const fly = document.createElement('div');
+      fly.className = 'acad-p6-fly-chip';
+      fly.textContent = String(labelText || '').replace(/<[^>]+>/g, '').slice(0, 36);
+      fly.style.left = r1.left + 'px';
+      fly.style.top = r1.top + 'px';
+      document.body.appendChild(fly);
+      requestAnimationFrame(() => {
+        const dx = (r2.left + r2.width / 2) - (r1.left + fly.offsetWidth / 2);
+        const dy = (r2.top + r2.height / 2) - (r1.top + fly.offsetHeight / 2);
+        fly.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.92)`;
+        fly.style.opacity = '0.15';
+      });
+      setTimeout(() => { try { fly.remove(); } catch (_) {} }, 360);
+    } catch (_) {}
+  }
+
+  function drawAcadMatchTethers(matchedMap) {
+    try {
+      const stage = document.getElementById('acad-p6-match-stage');
+      const svg = document.getElementById('acad-p6-match-svg');
+      if (!stage || !svg || !matchedMap) return;
+      const sr = stage.getBoundingClientRect();
+      if (!sr.width || !sr.height) return;
+      svg.setAttribute('viewBox', `0 0 ${Math.round(sr.width)} ${Math.round(sr.height)}`);
+      svg.innerHTML = '';
+      Object.keys(matchedMap).forEach((k) => {
+        if (!matchedMap[k]) return;
+        const elL = stage.querySelector(`[data-ml="${k}"]`);
+        const elR = stage.querySelector(`[data-mr="${k}"]`);
+        if (!elL || !elR) return;
+        const rA = elL.getBoundingClientRect();
+        const rB = elR.getBoundingClientRect();
+        const x1 = rA.right - sr.left;
+        const y1 = rA.top - sr.top + rA.height / 2;
+        const x2 = rB.left - sr.left;
+        const y2 = rB.top - sr.top + rB.height / 2;
+        const mx = (x1 + x2) / 2;
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('class', 'acad-p6-match-tether');
+        p.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${mx.toFixed(1)} ${y1.toFixed(1)}, ${mx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+        svg.appendChild(p);
+      });
+    } catch (_) {}
   }
 
   function renderSegmentedBar(total, activeIdx) {
@@ -83835,15 +85508,33 @@ ${docStyles}
     tabSkel.className = `acad-v2-rpill ${state.runStage === 'skeleton' ? 'is-active' : (pr.proDone ? 'is-done' : '')}`;
 
     // =========================================================================
-    // STAGE 1: COMPETITIVE-PARITY 5-ARCHETYPE INTERACTIVE LEARN ENGINE
-    // Supports: concept (2-beat), quiz (3-option tap), tf (True/False), match, order
+    // STAGE 1: COMPETITIVE-PARITY MULTI-FORMAT INTERACTIVE LEARN ENGINE
+    // Supports: concept (seamless), quiz/blank (chip-snap), tf, match (SVG tethers), order (drag+touch+arrows)
     // =========================================================================
     if (state.runStage === 'learn') {
       const cards = q.learnCards || [];
       const card = cards[state.learnIdx] || cards[0] || { heading: q.title, body: '' };
-      const cType = String(card.type || 'concept').toLowerCase();
+      const rawCType = String(card.type || 'concept').toLowerCase();
+      const cType = (rawCType === 'blank' || rawCType === 'fill' || rawCType === 'mcq') ? 'quiz' : rawCType;
       const isLast = state.learnIdx >= cards.length - 1;
       const isHi = state.lang === 'hi';
+
+      // 1-to-1 Sequential Concept / Quiz Numbering
+      let conceptTotal = 0, quizTotal = 0, conceptPos = 0, quizPos = 0;
+      cards.forEach((cItem, idx) => {
+        const t = String(cItem.type || 'concept').toLowerCase();
+        const isQ = (t === 'quiz' || t === 'blank' || t === 'fill' || t === 'mcq' || t === 'tf' || t === 'match' || t === 'order');
+        if (isQ) {
+          quizTotal++;
+          if (idx <= state.learnIdx) quizPos++;
+        } else {
+          conceptTotal++;
+          if (idx <= state.learnIdx) conceptPos++;
+        }
+      });
+      const streakHtml = state.learnStreak >= 2
+        ? `<span class="acad-p6-streak-pill" aria-label="Streak ${state.learnStreak}">🔥 ${state.learnStreak}</span>`
+        : '';
 
       const advanceLearn = () => {
         state.learnInteract = null;
@@ -83854,7 +85545,7 @@ ${docStyles}
           renderRunner();
         } else {
           pr.learnDone = true;
-          saveProgress();
+          saveProgress(state.progress);
           state.runStage = 'pro';
           state.proQueue = (q.proMcqs || []).map((_, idx) => idx);
           state.proAnswered = false;
@@ -83878,29 +85569,35 @@ ${docStyles}
       const basePct = cards.length ? Math.round(((state.learnIdx + 0.5) / cards.length) * 100) : 100;
       if (fill) fill.style.width = `${basePct}%`;
 
-      // --- ARCHETYPE A: 3-OPTION INTERACTIVE QUIZ / FILL-IN-THE-BLANK ---
+      // --- ARCHETYPE A: 3-OPTION INTERACTIVE QUIZ / FILL-IN-THE-BLANK + CHIP-SNAP ---
       if (cType === 'quiz' && Array.isArray(card.opts) && card.opts.length >= 2) {
         if (!state.learnInteract || state.learnInteract.idx !== state.learnIdx) {
-          state.learnInteract = { idx: state.learnIdx, answered: false, picked: -1 };
+          state.learnInteract = { idx: state.learnIdx, answered: false, picked: -1, flash: '' };
         }
         const stI = state.learnInteract;
         const opts = (isHi && Array.isArray(card.opts_hi) && card.opts_hi.length === card.opts.length) ? card.opts_hi : card.opts;
         const ansIdx = Number.isFinite(Number(card.ans)) ? Number(card.ans) : 0;
         const rawPrompt = L(card, 'heading') || L(card, 'statement') || L(card, 'body');
+        const hasBlank = rawPrompt.includes('___');
         const blankFill = stI.answered
-          ? `<span class="acad-v4-blank ${stI.picked === ansIdx ? 'is-ok' : 'is-bad'}">${renderText(opts[stI.picked] || '')}</span>`
-          : `<span class="acad-v4-blank">?</span>`;
-        const promptHtml = rawPrompt.includes('___')
+          ? `<span class="acad-v4-blank ${stI.picked === ansIdx ? 'is-ok' : 'is-bad'}" id="acad-p6-blank-slot">${renderText(opts[stI.picked] || '')}</span>`
+          : `<span class="acad-v4-blank" id="acad-p6-blank-slot">?</span>`;
+        const promptHtml = hasBlank
           ? renderText(rawPrompt).replace(/___+/g, blankFill)
           : renderText(rawPrompt);
         const insightTxt = L(card, 'insight') || L(card, 'hook');
         const letters = ['A', 'B', 'C', 'D'];
+        const isOk = stI.answered && stI.picked === ansIdx;
+        const badgeTxt = hasBlank
+          ? (isHi ? `रिक्त स्थान · ${quizPos}/${quizTotal}` : `FILL BLANK · ${quizPos}/${quizTotal}`)
+          : (isHi ? `त्वरित जाँच · ${quizPos}/${quizTotal}` : `QUICK CHECK · ${quizPos}/${quizTotal}`);
 
         inner.innerHTML = `
           ${renderSegmentedBar(cards.length, state.learnIdx)}
-          <div class="acad-v3-card">
+          <div class="acad-v3-card is-p5-seamless ${stI.flash || ''}" id="acad-p6-active-card">
             <div class="acad-v3-card-top">
-              <span class="acad-v3-badge is-pro">${ICO.spark} ${isHi ? 'त्वरित जाँच' : 'QUICK CHECK'} · ${state.learnIdx + 1}/${cards.length}</span>
+              <span class="acad-v3-badge is-pro">${ICO.spark} ${badgeTxt}</span>
+              ${streakHtml}
             </div>
             <h3 class="acad-v3-title">${promptHtml}</h3>
             <div class="acad-v3-opt-list">
@@ -83916,16 +85613,26 @@ ${docStyles}
                 </button>`;
               }).join('')}
             </div>
-            ${stI.answered && insightTxt ? `<div class="acad-v3-icon-strip ${stI.picked === ansIdx ? 'is-spark' : ''}"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(insightTxt)}</div></div>` : ''}
+            ${stI.answered ? `<div class="acad-p6-fb ${isOk ? 'is-ok' : 'is-bad'}"><span class="acad-p6-fb-ico">${isOk ? ICO.check : ICO.bulb}</span><div><div class="acad-p6-fb-title">${isOk ? (isHi ? 'बिलकुल सही!' : 'Spot on!') : (isHi ? 'सही उत्तर: ' : 'Correct answer: ') + renderText(opts[ansIdx] || '')}</div>${insightTxt ? `<div>${renderText(insightTxt)}</div>` : ''}</div></div>` : ''}
           </div>
         `;
         inner.querySelectorAll('[data-lq-opt]').forEach(btn => {
           btn.addEventListener('click', () => {
             if (stI.answered) return;
-            stI.picked = Number(btn.getAttribute('data-lq-opt'));
+            const pickedIdx = Number(btn.getAttribute('data-lq-opt'));
+            const ok = pickedIdx === ansIdx;
+            stI.picked = pickedIdx;
             stI.answered = true;
-            playAcadChime(stI.picked === ansIdx);
-            renderRunner();
+            stI.flash = ok ? 'is-flash-ok' : 'is-flash-bad';
+            state.learnStreak = ok ? (state.learnStreak + 1) : 0;
+            playAcadChime(ok, state.learnStreak);
+            const slotEl = document.getElementById('acad-p6-blank-slot');
+            if (ok && slotEl) {
+              animateAcadChipSnap(btn, slotEl, opts[pickedIdx]);
+              setTimeout(() => renderRunner(), 180);
+            } else {
+              renderRunner();
+            }
           });
         });
         foot.innerHTML = `
@@ -83940,7 +85647,7 @@ ${docStyles}
       // --- ARCHETYPE B: TRUE / FALSE EXAM TRAP ---
       if (cType === 'tf') {
         if (!state.learnInteract || state.learnInteract.idx !== state.learnIdx) {
-          state.learnInteract = { idx: state.learnIdx, answered: false, picked: null };
+          state.learnInteract = { idx: state.learnIdx, answered: false, picked: null, flash: '' };
         }
         const stI = state.learnInteract;
         const correctBool = (card.answer === true || String(card.answer).toLowerCase() === 'true');
@@ -83948,12 +85655,14 @@ ${docStyles}
         const insightTxt = L(card, 'insight') || L(card, 'hook');
         const tCls = stI.answered ? (correctBool ? 'is-correct' : (stI.picked === true ? 'is-wrong' : '')) : '';
         const fCls = stI.answered ? (!correctBool ? 'is-correct' : (stI.picked === false ? 'is-wrong' : '')) : '';
+        const isOk = stI.answered && stI.picked === correctBool;
 
         inner.innerHTML = `
           ${renderSegmentedBar(cards.length, state.learnIdx)}
-          <div class="acad-v3-card">
+          <div class="acad-v3-card is-p5-seamless ${stI.flash || ''}" id="acad-p6-active-card">
             <div class="acad-v3-card-top">
-              <span class="acad-v3-badge is-recall">${ICO.spark} ${isHi ? 'सही या गलत ट्रैप' : 'TRUE / FALSE TRAP'} · ${state.learnIdx + 1}/${cards.length}</span>
+              <span class="acad-v3-badge is-recall">${ICO.spark} ${isHi ? 'सही या गलत' : 'TRUE / FALSE'} · ${quizPos}/${quizTotal}</span>
+              ${streakHtml}
             </div>
             <h3 class="acad-v3-title">${renderText(stmt)}</h3>
             <div class="acad-v4-tf-grid">
@@ -83966,7 +85675,7 @@ ${docStyles}
                 <span>${isHi ? 'गलत (FALSE)' : 'FALSE'}</span>
               </button>
             </div>
-            ${stI.answered && insightTxt ? `<div class="acad-v3-icon-strip ${stI.picked === correctBool ? 'is-spark' : ''}"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(insightTxt)}</div></div>` : ''}
+            ${stI.answered ? `<div class="acad-p6-fb ${isOk ? 'is-ok' : 'is-bad'}"><span class="acad-p6-fb-ico">${isOk ? ICO.check : ICO.bulb}</span><div><div class="acad-p6-fb-title">${isOk ? (isHi ? 'ट्रैप से बच गए!' : 'Trap dodged!') : (isHi ? 'सही उत्तर: ' : 'Answer: ') + (correctBool ? 'TRUE' : 'FALSE')}</div>${insightTxt ? `<div>${renderText(insightTxt)}</div>` : ''}</div></div>` : ''}
           </div>
         `;
         inner.querySelectorAll('[data-tf-val]').forEach(btn => {
@@ -83974,7 +85683,10 @@ ${docStyles}
             if (stI.answered) return;
             stI.picked = (btn.getAttribute('data-tf-val') === 'true');
             stI.answered = true;
-            playAcadChime(stI.picked === correctBool);
+            const ok = stI.picked === correctBool;
+            stI.flash = ok ? 'is-flash-ok' : 'is-flash-bad';
+            state.learnStreak = ok ? (state.learnStreak + 1) : 0;
+            playAcadChime(ok, state.learnStreak);
             renderRunner();
           });
         });
@@ -83987,69 +85699,104 @@ ${docStyles}
         return;
       }
 
-      // --- ARCHETYPE C: MATCH THE FOLLOWING ---
+      // --- ARCHETYPE C: MATCH THE FOLLOWING + LIVE SVG BEZIER TETHERS ---
       if (cType === 'match' && Array.isArray(card.pairs) && card.pairs.length >= 2) {
-        const pairs = card.pairs;
+        const pairs = (isHi && Array.isArray(card.pairs_hi) && card.pairs_hi.length === card.pairs.length) ? card.pairs_hi : card.pairs;
         if (!state.learnInteract || state.learnInteract.idx !== state.learnIdx) {
-          // Deterministic derangement of right column so it's never pre-aligned
           const rOrder = pairs.map((_, i) => (i + 1) % pairs.length);
-          state.learnInteract = { idx: state.learnIdx, pickedLeft: -1, matched: {}, wrongRight: -1, rOrder };
+          state.learnInteract = { idx: state.learnIdx, pickedLeft: -1, pickedRight: -1, matched: {}, wrongLeft: -1, wrongRight: -1, rOrder };
         }
         const stI = state.learnInteract;
-        const allMatched = Object.keys(stI.matched).length === pairs.length;
+        const matchedCount = Object.keys(stI.matched).length;
+        const allMatched = matchedCount === pairs.length;
         const insightTxt = L(card, 'insight') || L(card, 'hook');
 
         inner.innerHTML = `
           ${renderSegmentedBar(cards.length, state.learnIdx)}
-          <div class="acad-v3-card">
+          <div class="acad-v3-card is-p5-seamless ${allMatched ? 'is-flash-ok' : ''}" id="acad-p6-active-card">
             <div class="acad-v3-card-top">
-              <span class="acad-v3-badge is-concept">${ICO.target} ${isHi ? 'जोड़ी मिलाएँ' : 'MATCH PAIRS'} · ${Object.keys(stI.matched).length}/${pairs.length}</span>
+              <span class="acad-v3-badge is-concept">${ICO.target} ${isHi ? 'जोड़ी मिलाएँ' : 'MATCH PAIRS'} · ${quizPos}/${quizTotal} (${matchedCount}/${pairs.length})</span>
+              ${streakHtml}
             </div>
             <h3 class="acad-v3-title">${renderText(L(card, 'heading') || (isHi ? 'सही जोड़ी मिलाएँ:' : 'Match each pair:'))}</h3>
-            <div class="acad-v4-match-grid">
-              <div class="acad-v4-match-col">
-                ${pairs.map((p, li) => {
-                  const isM = !!stI.matched[li];
-                  const isP = stI.pickedLeft === li;
-                  const lbl = (isHi && p.left_hi) ? p.left_hi : p.left;
-                  return `<button type="button" class="acad-v4-match-tile ${isM ? 'is-matched' : (isP ? 'is-picked' : '')}" data-ml="${li}" ${isM ? 'disabled' : ''}>${renderText(lbl)}</button>`;
-                }).join('')}
-              </div>
-              <div class="acad-v4-match-col">
-                ${stI.rOrder.map((origIdx) => {
-                  const isM = !!stI.matched[origIdx];
-                  const isW = stI.wrongRight === origIdx;
-                  const p = pairs[origIdx];
-                  const lbl = (isHi && p.right_hi) ? p.right_hi : p.right;
-                  return `<button type="button" class="acad-v4-match-tile ${isM ? 'is-matched' : (isW ? 'is-shake' : '')}" data-mr="${origIdx}" ${isM ? 'disabled' : ''}>${renderText(lbl)}</button>`;
-                }).join('')}
+            <div class="acad-p6-match-stage" id="acad-p6-match-stage">
+              <svg class="acad-p6-match-svg" id="acad-p6-match-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+              <div class="acad-v4-match-grid">
+                <div class="acad-v4-match-col">
+                  ${pairs.map((p, li) => {
+                    const isM = !!stI.matched[li];
+                    const isP = stI.pickedLeft === li;
+                    const isW = stI.wrongLeft === li;
+                    const lbl = (isHi && p.left_hi) ? p.left_hi : (p.left || p[0] || '');
+                    return `<button type="button" class="acad-v4-match-tile ${isM ? 'is-matched' : (isW ? 'is-shake' : (isP ? 'is-picked' : ''))}" data-ml="${li}" ${isM ? 'disabled' : ''}>${renderText(lbl)}</button>`;
+                  }).join('')}
+                </div>
+                <div class="acad-v4-match-col">
+                  ${stI.rOrder.map((origIdx) => {
+                    const isM = !!stI.matched[origIdx];
+                    const isP = stI.pickedRight === origIdx;
+                    const isW = stI.wrongRight === origIdx;
+                    const p = pairs[origIdx];
+                    const lbl = (isHi && p.right_hi) ? p.right_hi : (p.right || p[1] || '');
+                    return `<button type="button" class="acad-v4-match-tile ${isM ? 'is-matched' : (isW ? 'is-shake' : (isP ? 'is-picked' : ''))}" data-mr="${origIdx}" ${isM ? 'disabled' : ''}>${renderText(lbl)}</button>`;
+                  }).join('')}
+                </div>
               </div>
             </div>
-            ${allMatched && insightTxt ? `<div class="acad-v3-icon-strip is-spark"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(insightTxt)}</div></div>` : ''}
+            ${allMatched ? `<div class="acad-p6-fb is-ok"><span class="acad-p6-fb-ico">${ICO.check}</span><div><div class="acad-p6-fb-title">${isHi ? 'सभी जोड़ियाँ सटीक लॉक हो गईं!' : 'All pairs matched & locked!'}</div>${insightTxt ? `<div>${renderText(insightTxt)}</div>` : ''}</div></div>` : ''}
           </div>
         `;
+        requestAnimationFrame(() => drawAcadMatchTethers(stI.matched));
+
+        const evaluateMatchPair = () => {
+          if (stI.pickedLeft < 0 || stI.pickedRight < 0) return;
+          if (stI.pickedLeft === stI.pickedRight) {
+            stI.matched[stI.pickedLeft] = true;
+            stI.pickedLeft = -1;
+            stI.pickedRight = -1;
+            stI.wrongLeft = -1;
+            stI.wrongRight = -1;
+            state.learnStreak++;
+            playAcadChime(true, state.learnStreak);
+            renderRunner();
+          } else {
+            stI.wrongLeft = stI.pickedLeft;
+            stI.wrongRight = stI.pickedRight;
+            stI.pickedLeft = -1;
+            stI.pickedRight = -1;
+            state.learnStreak = 0;
+            playAcadChime(false, 0);
+            renderRunner();
+            setTimeout(() => {
+              if (state.learnInteract === stI) {
+                stI.wrongLeft = -1;
+                stI.wrongRight = -1;
+                renderRunner();
+              }
+            }, 420);
+          }
+        };
+
         inner.querySelectorAll('[data-ml]').forEach(btn => {
           btn.addEventListener('click', () => {
             const li = Number(btn.getAttribute('data-ml'));
             if (stI.matched[li]) return;
             stI.pickedLeft = li;
+            stI.wrongLeft = -1;
             stI.wrongRight = -1;
-            renderRunner();
+            if (stI.pickedRight >= 0) evaluateMatchPair();
+            else renderRunner();
           });
         });
         inner.querySelectorAll('[data-mr]').forEach(btn => {
           btn.addEventListener('click', () => {
             const ri = Number(btn.getAttribute('data-mr'));
-            if (stI.matched[ri] || stI.pickedLeft < 0) return;
-            if (stI.pickedLeft === ri) {
-              stI.matched[ri] = true;
-              stI.pickedLeft = -1;
-              playAcadChime(true);
-              stI.wrongRight = -1;
-            } else {
-              stI.wrongRight = ri;
-            }
-            renderRunner();
+            if (stI.matched[ri]) return;
+            stI.pickedRight = ri;
+            stI.wrongLeft = -1;
+            stI.wrongRight = -1;
+            if (stI.pickedLeft >= 0) evaluateMatchPair();
+            else renderRunner();
           });
         });
         foot.innerHTML = `
@@ -84061,42 +85808,97 @@ ${docStyles}
         return;
       }
 
-      // --- ARCHETYPE D: INTERACTIVE ORDER / SEQUENCE BUILDER ---
+      // --- ARCHETYPE D: 3D LIFT-AND-ORDER SEQUENCE BUILDER (DRAG + TOUCH + ARROWS) ---
       if (cType === 'order' && Array.isArray(card.steps) && card.steps.length >= 2) {
         const steps = (isHi && Array.isArray(card.steps_hi) && card.steps_hi.length === card.steps.length) ? card.steps_hi : card.steps;
         if (!state.learnInteract || state.learnInteract.idx !== state.learnIdx) {
-          // Deterministic rotated order so it's never pre-solved
           const curOrder = steps.map((_, i) => (i + 1) % steps.length);
-          state.learnInteract = { idx: state.learnIdx, order: curOrder, checked: false, solved: false };
+          state.learnInteract = { idx: state.learnIdx, order: curOrder, checked: false, solved: false, lifted: -1, flash: '' };
         }
         const stI = state.learnInteract;
         const insightTxt = L(card, 'insight') || L(card, 'hook');
+        const gripSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
 
         inner.innerHTML = `
           ${renderSegmentedBar(cards.length, state.learnIdx)}
-          <div class="acad-v3-card">
+          <div class="acad-v3-card is-p5-seamless ${stI.flash || ''}" id="acad-p6-active-card">
             <div class="acad-v3-card-top">
-              <span class="acad-v3-badge is-pro">${ICO.spark} ${isHi ? 'सही क्रम लगाएँ' : 'SET THE ORDER'} · ${state.learnIdx + 1}/${cards.length}</span>
+              <span class="acad-v3-badge is-pro">${ICO.spark} ${isHi ? 'सही क्रम लगाएँ' : 'SET ORDER'} · ${quizPos}/${quizTotal}</span>
+              ${streakHtml}
             </div>
             <h3 class="acad-v3-title">${renderText(L(card, 'heading') || (isHi ? 'चरणों को सही क्रम में लगाएँ:' : 'Arrange steps in correct order:'))}</h3>
-            <div class="acad-v4-order-list">
+            <div class="acad-v4-order-list" id="acad-p6-order-list">
               ${stI.order.map((origIdx, pos) => {
                 const isOk = stI.checked && origIdx === pos;
                 const isBad = stI.checked && origIdx !== pos;
-                return `<div class="acad-v4-order-row ${isOk ? 'is-slot-ok' : (isBad ? 'is-slot-bad' : '')}">
+                const isLift = stI.lifted === pos;
+                return `<div class="acad-v4-order-row ${isOk ? 'is-slot-ok' : (isBad ? 'is-slot-bad' : '')} ${isLift ? 'is-lifted' : ''}" draggable="${stI.solved ? 'false' : 'true'}" data-ord-pos="${pos}">
+                  ${!stI.solved ? `<span class="acad-p6-order-grip">${gripSvg}</span>` : ''}
                   <span class="acad-v4-order-num">${pos + 1}</span>
                   <span class="acad-v4-order-txt">${renderText(steps[origIdx])}</span>
                   ${!stI.solved ? `<div class="acad-v4-order-btns">
-                    <button type="button" class="acad-v4-step-mv" data-ord-up="${pos}" ${pos === 0 ? 'disabled' : ''} aria-label="Move up">▲</button>
-                    <button type="button" class="acad-v4-step-mv" data-ord-dn="${pos}" ${pos === stI.order.length - 1 ? 'disabled' : ''} aria-label="Move down">▼</button>
+                    <button type="button" class="acad-v4-step-mv" data-ord-up="${pos}" ${pos === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+                    <button type="button" class="acad-v4-step-mv" data-ord-dn="${pos}" ${pos === stI.order.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
                   </div>` : ''}
                 </div>`;
               }).join('')}
             </div>
-            ${!stI.solved ? `<button type="button" class="acad-v4-verify-btn" id="acad-v4-verify-order">${isHi ? 'क्रम जाँचें (Verify Order)' : 'Verify Order'}</button>` : ''}
-            ${stI.solved && insightTxt ? `<div class="acad-v3-icon-strip is-spark"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(insightTxt)}</div></div>` : ''}
+            ${!stI.solved ? `<button type="button" class="acad-v4-verify-btn" id="acad-v4-verify-order">${isHi ? 'क्रम जाँचें (Verify Order)' : 'Verify Sequence'}</button>` : ''}
+            ${stI.checked && !stI.solved ? `<div class="acad-p6-fb is-bad"><span class="acad-p6-fb-ico">${ICO.bulb}</span><div>${isHi ? 'हरे चरण सही स्थान पर हैं — पीले चरणों को ऊपर/नीचे करके फिर जाँचें।' : 'Green slots are locked — adjust the amber steps and verify again.'}</div></div>` : ''}
+            ${stI.solved ? `<div class="acad-p6-fb is-ok"><span class="acad-p6-fb-ico">${ICO.check}</span><div><div class="acad-p6-fb-title">${isHi ? 'एकदम सटीक क्रम!' : 'Exact sequence nailed!'}</div>${insightTxt ? `<div>${renderText(insightTxt)}</div>` : ''}</div></div>` : ''}
           </div>
         `;
+
+        let dragFrom = null;
+        inner.querySelectorAll('.acad-v4-order-row').forEach(row => {
+          row.addEventListener('dragstart', () => {
+            if (stI.solved) return;
+            dragFrom = Number(row.getAttribute('data-ord-pos'));
+            row.classList.add('is-lifted');
+          });
+          row.addEventListener('dragend', () => row.classList.remove('is-lifted'));
+          row.addEventListener('dragover', (e) => e.preventDefault());
+          row.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const to = Number(row.getAttribute('data-ord-pos'));
+            if (dragFrom === null || dragFrom === to || stI.solved) return;
+            const [moved] = stI.order.splice(dragFrom, 1);
+            stI.order.splice(to, 0, moved);
+            stI.checked = false;
+            stI.lifted = to;
+            stI.flash = '';
+            renderRunner();
+          });
+          row.addEventListener('pointerdown', (e) => {
+            if (stI.solved || e.target.closest('.acad-v4-step-mv') || e.pointerType === 'mouse') return;
+            const fromPos = Number(row.getAttribute('data-ord-pos'));
+            row.classList.add('is-lifted');
+            const onMove = (ev) => {
+              const target = document.elementFromPoint(ev.clientX, ev.clientY);
+              const item = target && target.closest('.acad-v4-order-row');
+              if (item && Number(item.getAttribute('data-ord-pos')) !== fromPos) {
+                const toPos = Number(item.getAttribute('data-ord-pos'));
+                cleanup();
+                const [moved] = stI.order.splice(fromPos, 1);
+                stI.order.splice(toPos, 0, moved);
+                stI.checked = false;
+                stI.lifted = toPos;
+                stI.flash = '';
+                renderRunner();
+              }
+            };
+            const cleanup = () => {
+              row.classList.remove('is-lifted');
+              window.removeEventListener('pointermove', onMove);
+              window.removeEventListener('pointerup', cleanup);
+              window.removeEventListener('pointercancel', cleanup);
+            };
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', cleanup);
+            window.addEventListener('pointercancel', cleanup);
+          });
+        });
+
         inner.querySelectorAll('[data-ord-up]').forEach(btn => {
           btn.addEventListener('click', () => {
             const pos = Number(btn.getAttribute('data-ord-up'));
@@ -84105,6 +85907,8 @@ ${docStyles}
               stI.order[pos - 1] = stI.order[pos];
               stI.order[pos] = tmp;
               stI.checked = false;
+              stI.lifted = pos - 1;
+              stI.flash = '';
               renderRunner();
             }
           });
@@ -84117,14 +85921,19 @@ ${docStyles}
               stI.order[pos + 1] = stI.order[pos];
               stI.order[pos] = tmp;
               stI.checked = false;
+              stI.lifted = pos + 1;
+              stI.flash = '';
               renderRunner();
             }
           });
         });
         document.getElementById('acad-v4-verify-order')?.addEventListener('click', () => {
           stI.checked = true;
+          stI.lifted = -1;
           stI.solved = stI.order.every((origIdx, pos) => origIdx === pos);
-          playAcadChime(stI.solved);
+          stI.flash = stI.solved ? 'is-flash-ok' : 'is-flash-bad';
+          state.learnStreak = stI.solved ? (state.learnStreak + 1) : 0;
+          playAcadChime(stI.solved, state.learnStreak);
           renderRunner();
         });
         foot.innerHTML = `
@@ -84136,173 +85945,211 @@ ${docStyles}
         return;
       }
 
-      // --- ARCHETYPE E (DEFAULT): AIRY 2-BEAT CONCEPT CARD (Concept -> Quick Recall) ---
-      const hasRecall = !!(L(card, 'recallPrompt') && L(card, 'recallAnswer'));
-      const isRecallBeat = hasRecall && state.learnBeat === 'recall';
-      const pct = cards.length ? Math.round(((state.learnIdx + (isRecallBeat ? 0.95 : 0.45)) / cards.length) * 100) : 100;
+      // --- ARCHETYPE E (DEFAULT): SEAMLESS FULL-CANVAS CONCEPT CARD (ZERO FORCED ACTIVE RECALL) ---
+      const pct = cards.length ? Math.round(((state.learnIdx + 0.5) / cards.length) * 100) : 100;
       if (fill) fill.style.width = `${pct}%`;
 
-      if (!isRecallBeat) {
-        const formulaHtml = card.formula ? `<div class="acad-v3-formula">${renderText(card.formula)}</div>` : '';
-        const svgHtml = card.diagramSvg ? `<div class="acad-v2-svg-stage">${safeSvg(card.diagramSvg)}</div>` : '';
-        const analogyTxt = L(card, 'analogy');
-        const analogyHtml = analogyTxt
-          ? `<div class="acad-v3-icon-strip"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(analogyTxt)}</div></div>`
-          : '';
-        const cmpObj = (isHi && card.compare_hi) ? card.compare_hi : card.compare;
-        let cmpHtml = '';
-        if (cmpObj && Array.isArray(cmpObj.headers) && Array.isArray(cmpObj.rows)) {
-          cmpHtml = `<div class="acad-v2-compare-wrap"><table class="acad-v2-compare-table"><thead><tr>${cmpObj.headers.map(h => `<th>${renderText(h)}</th>`).join('')}</tr></thead><tbody>${cmpObj.rows.map(r => `<tr>${r.map(cell => `<td>${renderText(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-        }
-        const beatDots = hasRecall ? `<div class="acad-v3-beat-dots"><span class="acad-v3-beat-dot is-on"></span><span class="acad-v3-beat-dot"></span></div>` : '';
-
-        inner.innerHTML = `
-          ${renderSegmentedBar(cards.length, state.learnIdx)}
-          <div class="acad-v3-card">
-            <div class="acad-v3-card-top">
-              <span class="acad-v3-badge is-concept">CONCEPT · ${state.learnIdx + 1}/${cards.length}</span>
-              ${beatDots}
-            </div>
-            <h3 class="acad-v3-title">${renderText(L(card, 'heading'))}</h3>
-            ${formulaHtml}
-            ${svgHtml}
-            <div class="acad-v3-body">${renderText(L(card, 'body'))}</div>
-            ${cmpHtml}
-            ${analogyHtml}
-          </div>
-        `;
-
-        foot.innerHTML = `
-          <button type="button" class="acad-v2-btn-ghost" id="acad-v2-prev-card" ${state.learnIdx === 0 ? 'disabled style="opacity:0.35;cursor:default;"' : ''}>← Prev</button>
-          <button type="button" class="acad-v2-btn-primary ${!hasRecall && isLast ? 'is-green' : ''}" id="acad-v2-next-card">${hasRecall ? (isHi ? 'समझ गया · Quick Recall →' : 'Got it · Quick Recall →') : (isLast ? (isHi ? 'Stage 2: Pro MCQs →' : 'Start Stage 2: Pro MCQs →') : (isHi ? 'आगे बढ़ें →' : 'Continue →'))}</button>
-        `;
-        document.getElementById('acad-v2-prev-card')?.addEventListener('click', goPrevLearn);
-        document.getElementById('acad-v2-next-card')?.addEventListener('click', () => {
-          if (hasRecall) {
-            state.learnBeat = 'recall';
-            state.microRevealed = false;
-            renderRunner();
-          } else {
-            advanceLearn();
-          }
-        });
-      } else {
-        const rPrompt = String(L(card, 'recallPrompt') || '').replace(/^\s*Quick\s*Recall\s*[:\-–—]?\s*/i, '');
-        const rAns = L(card, 'recallAnswer');
-        const hookTxt = L(card, 'hook');
-
-        inner.innerHTML = `
-          ${renderSegmentedBar(cards.length, state.learnIdx)}
-          <div class="acad-v3-card">
-            <div class="acad-v3-card-top">
-              <span class="acad-v3-badge is-recall">${ICO.spark} QUICK RECALL</span>
-              <div class="acad-v3-beat-dots"><span class="acad-v3-beat-dot"></span><span class="acad-v3-beat-dot is-on"></span></div>
-            </div>
-            <h3 class="acad-v3-title">${renderText(rPrompt)}</h3>
-            ${!state.microRevealed ? `
-              <button type="button" class="acad-v3-reveal-surface" id="acad-v2-micro-btn">
-                ${ICO.eye}
-                <span>${isHi ? 'सोचें और उत्तर देखने के लिए टैप करें' : 'Think, then tap to reveal answer'}</span>
-              </button>
-            ` : `
-              <div class="acad-v3-recall-ans">${renderText(rAns)}</div>
-              ${hookTxt ? `<div class="acad-v3-icon-strip is-spark"><span class="acad-v3-strip-ico">${ICO.spark}</span><div>${renderText(hookTxt)}</div></div>` : ''}
-            `}
-          </div>
-        `;
-        document.getElementById('acad-v2-micro-btn')?.addEventListener('click', () => {
-          state.microRevealed = true;
-          renderRunner();
-        });
-        foot.innerHTML = `
-          <button type="button" class="acad-v2-btn-ghost" id="acad-v2-prev-card">← Concept</button>
-          <button type="button" class="acad-v2-btn-primary ${isLast ? 'is-green' : ''}" id="acad-v2-next-card">${isLast ? (isHi ? 'Stage 2: Pro MCQs →' : 'Start Stage 2: Pro MCQs →') : (isHi ? 'आगे बढ़ें →' : 'Next Concept →')}</button>
-        `;
-        document.getElementById('acad-v2-prev-card')?.addEventListener('click', () => {
-          state.learnBeat = 'concept';
-          renderRunner();
-        });
-        document.getElementById('acad-v2-next-card')?.addEventListener('click', advanceLearn);
+      const formulaHtml = card.formula ? `<div class="acad-v3-formula">${renderText(card.formula)}</div>` : '';
+      const svgHtml = card.diagramSvg ? `<div class="acad-v2-svg-stage">${safeSvg(card.diagramSvg)}</div>` : '';
+      const analogyTxt = L(card, 'analogy');
+      const analogyHtml = analogyTxt
+        ? `<div class="acad-v3-icon-strip"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(analogyTxt)}</div></div>`
+        : '';
+      const hookTxt = L(card, 'hook');
+      const hookHtml = hookTxt
+        ? `<div class="acad-v3-icon-strip is-spark"><span class="acad-v3-strip-ico">${ICO.spark}</span><div>${renderText(hookTxt)}</div></div>`
+        : '';
+      const cmpObj = (isHi && card.compare_hi) ? card.compare_hi : card.compare;
+      let cmpHtml = '';
+      if (cmpObj && Array.isArray(cmpObj.headers) && Array.isArray(cmpObj.rows)) {
+        cmpHtml = `<div class="acad-v2-compare-wrap"><table class="acad-v2-compare-table"><thead><tr>${cmpObj.headers.map(h => `<th>${renderText(h)}</th>`).join('')}</tr></thead><tbody>${cmpObj.rows.map(r => `<tr>${r.map(cell => `<td>${renderText(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       }
+      const nextCard = cards[state.learnIdx + 1];
+      const nextIsQuiz = nextCard && ['quiz', 'blank', 'fill', 'mcq', 'tf', 'match', 'order'].includes(String(nextCard.type || '').toLowerCase());
+      const conceptCtaLabel = isLast
+        ? (isHi ? 'Stage 2: Pro MCQs →' : 'Start Stage 2: Pro MCQs →')
+        : (nextIsQuiz ? (isHi ? 'समझ गया · Quick Quiz →' : 'Got it · Quick Quiz →') : (isHi ? 'आगे बढ़ें →' : 'Continue →'));
+
+      inner.innerHTML = `
+        ${renderSegmentedBar(cards.length, state.learnIdx)}
+        <div class="acad-v3-card is-p5-seamless">
+          <div class="acad-v3-card-top">
+            <span class="acad-v3-badge is-concept">${isHi ? 'कॉन्सेप्ट' : 'CONCEPT'} · ${conceptPos}/${Math.max(1, conceptTotal)}</span>
+            ${streakHtml}
+          </div>
+          <h3 class="acad-v3-title">${renderText(L(card, 'heading'))}</h3>
+          ${formulaHtml}
+          ${svgHtml}
+          <div class="acad-v3-body">${renderText(L(card, 'body'))}</div>
+          ${cmpHtml}
+          ${analogyHtml}
+          ${hookHtml}
+        </div>
+      `;
+
+      foot.innerHTML = `
+        <button type="button" class="acad-v2-btn-ghost" id="acad-v2-prev-card" ${state.learnIdx === 0 ? 'disabled style="opacity:0.35;cursor:default;"' : ''}>← Prev</button>
+        <button type="button" class="acad-v2-btn-primary ${isLast ? 'is-green' : ''}" id="acad-v2-next-card">${conceptCtaLabel}</button>
+      `;
+      document.getElementById('acad-v2-prev-card')?.addEventListener('click', goPrevLearn);
+      document.getElementById('acad-v2-next-card')?.addEventListener('click', advanceLearn);
       return;
     }
 
     // =========================================================================
-    // STAGE 2: COMPETITIVE-STYLE SPACIOUS PRO MCQ ARENA
+    // STAGE 2: COMPETITIVE-PARITY SAFARI CREATURE PRO MCQ ARENA
     // =========================================================================
     if (state.runStage === 'pro') {
       const mcqs = q.proMcqs || [];
       if (!state.proQueue.length) {
         pr.learnDone = true;
         pr.proDone = true;
-        saveProgress();
+        saveProgress(state.progress);
+        playAcadVictoryFanfare();
         state.runStage = 'skeleton';
         renderRunner();
         return;
       }
+      const isHi = state.lang === 'hi';
       const total = mcqs.length;
       const done = total - state.proQueue.length;
       const curIdx = state.proQueue[0];
       const m = mcqs[curIdx];
-      if (fill) fill.style.width = `${Math.round((done / Math.max(1, total)) * 100)}%`;
-      if (counter) counter.textContent = `${done}/${total}`;
+      const pct = Math.min(100, Math.round(((done + (state.proAnswered && !state.proWrong ? 1 : 0)) / Math.max(1, total)) * 100));
+      const creatureLeft = Math.max(7, Math.min(91, pct));
+      const acc = state.proAttempts > 0 ? Math.round((state.proCorrectCount / state.proAttempts) * 100) : 100;
+      if (fill) fill.style.width = `${pct}%`;
+      if (counter) counter.textContent = `${Math.min(done + 1, total)}/${total}`;
 
       const letters = ['A', 'B', 'C', 'D'];
       const optList = LArr(m, 'opts');
+      const elimSet = new Set(state.proEliminated || []);
+      const canUse5050 = !state.proAnswered && !state.pro5050Used && optList.length >= 3;
       const optsHtml = optList.map((opt, oi) => {
         let cls = 'acad-v3-opt';
+        const isElim = elimSet.has(oi);
+        if (isElim) cls += ' is-elim-5050';
         if (state.proAnswered) {
           if (oi === m.ans) cls += ' is-correct';
           else if (oi === state.proSelected) cls += ' is-wrong';
         }
-        return `<button type="button" class="${cls}" data-opt-idx="${oi}" ${state.proAnswered ? 'disabled' : ''}>
+        return `<button type="button" class="${cls}" data-opt-idx="${oi}" ${(state.proAnswered || isElim) ? 'disabled' : ''}>
           <span class="acad-v3-opt-key">${letters[oi] || oi + 1}</span>
           <span>${renderText(opt)}</span>
         </button>`;
       }).join('');
 
+      const companionTag = document.getElementById('companion-name-tag')?.textContent?.trim() || (isHi ? 'Pro सफारी' : 'Pro Arena');
+      const creatureSvg = getAcadSafariCreatureHtml();
+      const reactCls = state.proReact === 'happy' ? 'is-happy' : '';
+      const fireCls = state.proStreak >= 3 ? 'is-fire' : '';
+
       inner.innerHTML = `
-        ${renderSegmentedBar(total, done)}
-        <div class="acad-v3-card">
-          <div class="acad-v3-card-top">
-            <span class="acad-v3-badge is-pro">${ICO.spark} PRO CHECK · ${done + 1}/${total}</span>
-            <span style="font-size:0.74rem;font-weight:700;opacity:0.62;">${escHtml(q.marks)}</span>
+        <div class="acad-p7-safari" id="acad-p7-safari-dash">
+          <div class="acad-p7-safari-top">
+            <span class="acad-p7-safari-title">🎯 ${escHtml(companionTag)} · Q${done + 1}/${total}</span>
+            <div class="acad-p7-telemetry">
+              <span class="acad-p7-pill ${state.proStreak >= 2 ? 'is-hot' : ''}" id="acad-p7-streak">🔥 ${state.proStreak}</span>
+              <span class="acad-p7-pill" id="acad-p7-acc">💯 ${acc}%</span>
+            </div>
+          </div>
+          <div class="acad-p7-track-stage">
+            <div class="acad-p7-rail"><div class="acad-p7-rail-fill" id="acad-p7-rail-fill" style="width:${pct}%"></div></div>
+            <div class="acad-p7-creature ${reactCls} ${fireCls}" id="acad-p7-creature" style="left:${creatureLeft}%">${creatureSvg}</div>
+            <span class="acad-p7-trophy ${pct >= 100 ? 'is-reached' : ''}" aria-hidden="true">🏆</span>
+          </div>
+        </div>
+        <div class="acad-v3-card is-p5-seamless ${state.proAnswered ? (state.proWrong ? 'is-flash-bad' : 'is-flash-ok') : ''}">
+          <div class="acad-v3-card-top" style="flex-wrap:wrap;">
+            <span class="acad-v3-badge is-pro">${ICO.spark} PRO CHECK · ${done + 1}/${total} · ${escHtml(q.marks)}</span>
+            <div class="acad-p7-tools">
+              <button type="button" class="acad-p7-tool-btn" id="acad-p7-5050" ${canUse5050 ? '' : 'disabled'}>🎯 50-50</button>
+              <button type="button" class="acad-p7-tool-btn is-guru" id="acad-p7-ask-guru">✦ Ask Guru</button>
+            </div>
           </div>
           <h3 class="acad-v3-title">${renderText(L(m, 'q'))}</h3>
           <div class="acad-v3-opt-list">${optsHtml}</div>
-          ${state.proAnswered ? `<div class="acad-v3-icon-strip ${state.proWrong ? '' : 'is-spark'}"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(L(m, 'exp'))}</div></div>` : ''}
+          ${state.proAnswered ? `<div class="acad-p6-fb ${state.proWrong ? 'is-bad' : 'is-ok'}"><span class="acad-p6-fb-ico">${state.proWrong ? ICO.bulb : ICO.check}</span><div><div class="acad-p6-fb-title">${state.proWrong ? (isHi ? 'गलत उत्तर — इसे बाद में फिर पूछेंगे:' : 'Retry queued — here is why:') : (isHi ? 'सटीक उत्तर!' : 'Spot on!')}</div><div>${renderText(L(m, 'exp'))}</div></div></div>` : ''}
         </div>
       `;
+
+      document.getElementById('acad-p7-5050')?.addEventListener('click', () => {
+        if (!canUse5050) return;
+        const wrongIndices = optList.map((_, idx) => idx).filter(idx => idx !== m.ans);
+        const dropCount = optList.length >= 4 ? 2 : 1;
+        state.proEliminated = wrongIndices.slice(0, dropCount);
+        state.pro5050Used = true;
+        playAcadChime(true, 1);
+        renderRunner();
+      });
+
+      document.getElementById('acad-p7-ask-guru')?.addEventListener('click', () => {
+        const prompt = 'Explain this university exam MCQ simply with elimination logic: ' + L(m, 'q');
+        closeRunner();
+        const chatTab = document.getElementById('btn-uni-chat');
+        if (chatTab) chatTab.click();
+        setTimeout(() => {
+          const inp = document.getElementById('chat-text-input') || document.getElementById('guru-text-input');
+          if (inp) {
+            inp.value = prompt;
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+            inp.focus();
+          }
+        }, 120);
+      });
 
       inner.querySelectorAll('[data-opt-idx]').forEach(btn => {
         btn.addEventListener('click', () => {
           if (state.proAnswered) return;
           const picked = Number(btn.getAttribute('data-opt-idx'));
+          if (elimSet.has(picked)) return;
           state.proSelected = picked;
           state.proAnswered = true;
           state.proWrong = (picked !== m.ans);
+          state.proAttempts++;
+          if (!state.proWrong) {
+            state.proCorrectCount++;
+            state.proStreak++;
+            state.proReact = 'happy';
+            playAcadChime(true, state.proStreak);
+          } else {
+            state.proStreak = 0;
+            state.proReact = 'oops';
+            playAcadChime(false, 0);
+          }
           renderRunner();
         });
       });
 
       const nextLabel = !state.proAnswered
-        ? (state.lang === 'hi' ? 'सही विकल्प चुनें' : 'Select an option')
+        ? (isHi ? 'सही विकल्प चुनें' : 'Select an option')
         : (state.proWrong
-          ? (state.lang === 'hi' ? 'समझ गया · बाद में फिर पूछें →' : 'Got it · Retry Later →')
+          ? (isHi ? 'समझ गया · बाद में फिर पूछें →' : 'Got it · Retry Later →')
           : (state.proQueue.length === 1
-            ? (state.lang === 'hi' ? 'Topper Exam Skeleton अनलॉक करें →' : 'Unlock Exam Skeleton →')
-            : (state.lang === 'hi' ? 'अगला प्रश्न →' : 'Next Question →')));
-      foot.innerHTML = `<button type="button" class="acad-v2-cta ${state.proAnswered && !state.proWrong ? 'is-unlocked' : ''}" id="acad-v2-next-pro" ${!state.proAnswered ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>${nextLabel}</button>`;
+            ? (isHi ? 'Topper Exam Skeleton अनलॉक करें →' : 'Unlock Exam Skeleton →')
+            : (isHi ? 'अगला प्रश्न →' : 'Next Question →')));
+      foot.innerHTML = `
+        <button type="button" class="acad-v2-btn-ghost" id="acad-p7-back-learn">← Learn</button>
+        <button type="button" class="acad-v2-btn-primary ${state.proAnswered && !state.proWrong ? 'is-green' : ''}" id="acad-v2-next-pro" ${!state.proAnswered ? 'disabled style="opacity:0.45;cursor:default;"' : ''}>${nextLabel}</button>
+      `;
+      document.getElementById('acad-p7-back-learn')?.addEventListener('click', () => {
+        state.runStage = 'learn';
+        renderRunner();
+      });
       document.getElementById('acad-v2-next-pro')?.addEventListener('click', () => {
         const cur = state.proQueue.shift();
         if (state.proWrong) state.proQueue.push(cur);
         state.proAnswered = false;
         state.proSelected = -1;
         state.proWrong = false;
+        state.proEliminated = [];
+        state.pro5050Used = false;
+        state.proReact = '';
         if (!state.proQueue.length) {
           pr.learnDone = true;
           pr.proDone = true;
-          saveProgress();
+          saveProgress(state.progress);
+          playAcadVictoryFanfare();
           state.runStage = 'skeleton';
         }
         renderRunner();
@@ -84311,8 +86158,13 @@ ${docStyles}
     }
 
     // =========================================================================
-    // STAGE 3: EDITORIAL ZEN TOPPER EXAM SKELETON
+    // STAGE 3: EDITORIAL ZEN TOPPER EXAM SKELETON (PHASE 8 POLISHED)
     // =========================================================================
+    if (!pr.skelDone) {
+      pr.skelDone = true;
+      saveProgress(state.progress);
+    }
+    const isHi = state.lang === 'hi';
     const sk = q.examSkeleton || {};
     if (fill) fill.style.width = '100%';
     if (counter) counter.textContent = '✓';
@@ -84329,14 +86181,18 @@ ${docStyles}
       { accent: '#d97706', glow: 'rgba(217,119,6,0.28)' },
       { accent: '#e11d48', glow: 'rgba(225,29,72,0.28)' }
     ];
+    const jumpItems = [];
     const headingsHtml = (sk.headings || []).map((h, hi) => {
       const pal = edPalette[hi % edPalette.length];
       const numStr = String(hi + 1).padStart(2, '0');
+      const secId = `acad-p8-sec-${hi}`;
+      const cleanTitle = String(L(h, 'title') || '').replace(/^\s*\d+[\.\)]\s*/, '');
+      jumpItems.push({ id: secId, label: `${numStr} · ${cleanTitle.slice(0, 22)}${cleanTitle.length > 22 ? '…' : ''}` });
       return `
-      <div class="acad-v5-ed-card" style="--ed-accent:${pal.accent};--ed-glow:${pal.glow};">
+      <div class="acad-v5-ed-card" id="${secId}" style="--ed-accent:${pal.accent};--ed-glow:${pal.glow};">
         <div class="acad-v5-ed-head">
           <span class="acad-v5-ed-num">${numStr}</span>
-          <h4 class="acad-v5-ed-title">${renderText(String(L(h, 'title') || '').replace(/^\s*\d+[\.\)]\s*/, ''))}</h4>
+          <h4 class="acad-v5-ed-title">${renderText(cleanTitle)}</h4>
         </div>
         <ul class="acad-v5-ed-list">
           ${LArr(h, 'points').map(pt => `<li class="acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(pt)}</li>`).join('')}
@@ -84344,42 +86200,56 @@ ${docStyles}
       </div>`;
     }).join('');
 
-    const formulasHtml = (sk.formulas || []).length
-      ? `<div class="acad-v5-formula-box">
-          <div class="acad-v3-badge is-pro">${ICO.spark} ${state.lang === 'hi' ? 'प्रमुख सूत्र' : 'Key Formulas'}</div>
+    const hasFormulas = (sk.formulas || []).length > 0;
+    if (hasFormulas) jumpItems.push({ id: 'acad-p8-formulas', label: isHi ? 'ƒ सूत्र' : 'ƒ Formulas' });
+    const formulasHtml = hasFormulas
+      ? `<div class="acad-v5-formula-box" id="acad-p8-formulas">
+          <div class="acad-v3-badge is-pro">${ICO.spark} ${isHi ? 'प्रमुख सूत्र' : 'Key Formulas'}</div>
           <div class="acad-v2-formula-strip">${(sk.formulas || []).map(f => `<span class="acad-v2-formula-chip acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(f)}</span>`).join('')}</div>
         </div>`
       : '';
 
     const examSvgRaw = sk.examDiagramSvg || ((q.learnCards || []).find(c => c.diagramSvg)?.diagramSvg) || '';
     const examDiagramHtml = examSvgRaw
-      ? `<div class="acad-v3-card" style="gap:12px;padding:20px;">
-          <div class="acad-v3-badge">${ICO.file} ${state.lang === 'hi' ? 'Exam-Hall Diagram' : 'Exam-Hall Diagram'}</div>
+      ? `<div class="acad-v3-card" id="acad-p8-diagram" style="gap:12px;padding:20px;">
+          <div class="acad-v3-badge">${ICO.file} Exam-Hall Diagram</div>
           <div class="acad-v2-svg-stage">${safeSvg(examSvgRaw)}</div>
         </div>`
       : '';
 
     const tipTxt = L(sk, 'examinerTips');
     const concTxt = L(sk, 'conclusion');
+    if (concTxt) jumpItems.push({ id: 'acad-p8-conc', label: isHi ? '✓ निष्कर्ष' : '✓ Conclusion' });
+
+    const jumpBarHtml = jumpItems.length >= 2
+      ? `<div class="acad-p8-jump-bar" id="acad-p8-jump-bar" aria-label="Quick section jump">${jumpItems.map((j, ji) => `<button type="button" class="acad-p8-jump-pill ${ji === 0 ? 'is-active' : ''}" data-p8-jump="${j.id}">${escHtml(j.label)}</button>`).join('')}</div>`
+      : '';
+
+    const blurBannerHtml = state.skelBlur
+      ? `<div class="acad-p8-blur-banner" id="acad-p8-blur-banner"><span>👁️ ${isHi ? 'देखने के लिए किसी भी धुँधले बिंदु पर टैप करें' : 'Tap any blurred point to peek'}</span><span id="acad-p8-peek-count">0/0</span></div>`
+      : '';
 
     inner.innerHTML = `
-      <div class="acad-v3-card">
-        <div class="acad-v3-card-top" style="flex-wrap:wrap;">
+      <div class="acad-v3-card is-p5-seamless" style="margin-bottom:10px;">
+        <div class="acad-v3-card-top" style="flex-wrap:wrap;gap:8px;">
           <span class="acad-v3-badge">${ICO.file} EXAM BLUEPRINT · ${escHtml(q.marks)}</span>
-          <div class="acad-v2-skel-toolbar" style="margin:0;">
-            <button type="button" class="acad-v2-blur-btn ${state.skelBlur ? 'is-on' : ''}" id="acad-v2-skel-blur-btn">${state.skelBlur ? (state.lang === 'hi' ? 'Points दिखाएँ' : 'Reveal Points') : (state.lang === 'hi' ? 'Blur Self-Test' : 'Blur Self-Test')}</button>
-            <button type="button" class="acad-v2-peek-btn" id="acad-v2-print-single" style="padding:5px 10px;font-size:0.74rem;">PDF</button><button type="button" class="acad-v5-genie-pill" id="acad-v5-ask-genie">✦ Ask Guru</button>
+          <div class="acad-p7-tools">
+            <button type="button" class="acad-p7-tool-btn ${state.skelBlur ? 'is-guru' : ''}" id="acad-v2-skel-blur-btn">${state.skelBlur ? (isHi ? '👁️ Points दिखाएँ' : '👁️ Reveal All') : (isHi ? '🙈 Blur Self-Test' : '🙈 Blur Self-Test')}</button>
+            <button type="button" class="acad-p7-tool-btn" id="acad-v2-print-single">📄 PDF</button>
+            <button type="button" class="acad-p7-tool-btn is-guru" id="acad-v5-ask-genie">✦ Ask Guru</button>
           </div>
         </div>
         <h3 class="acad-v3-title">${renderText(L(q, 'title'))}</h3>
         ${rubricHtml}
         ${L(sk, 'intro') ? `<div class="acad-v3-body acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(L(sk, 'intro'))}</div>` : ''}
       </div>
+      ${jumpBarHtml}
+      ${blurBannerHtml}
       ${headingsHtml}
       ${formulasHtml}
       ${examDiagramHtml}
-      ${tipTxt ? `<div class="acad-v3-icon-strip"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(tipTxt)}</div></div>` : ''}
-      ${concTxt ? `<div class="acad-v3-card" style="padding:20px;"><div class="acad-v3-body acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(concTxt)}</div></div>` : ''}
+      ${tipTxt ? `<div class="acad-v3-icon-strip is-spark" style="margin-bottom:12px;"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(tipTxt)}</div></div>` : ''}
+      ${concTxt ? `<div class="acad-v5-ed-card" id="acad-p8-conc" style="--ed-accent:#10b981;"><div class="acad-v5-ed-head"><span class="acad-v5-ed-num">✓</span><h4 class="acad-v5-ed-title">${isHi ? 'निष्कर्ष (Conclusion)' : 'Conclusion'}</h4></div><div class="acad-v3-body acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(concTxt)}</div></div>` : ''}
     `;
 
     document.getElementById('acad-v2-skel-blur-btn')?.addEventListener('click', () => {
@@ -84405,16 +86275,47 @@ ${docStyles}
         }
       }, 120);
     });
-    inner.querySelectorAll('.acad-v2-skel-pt.is-blurred').forEach(el => {
-      el.addEventListener('click', () => el.classList.toggle('is-peeked'));
+
+    inner.querySelectorAll('[data-p8-jump]').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const targetId = pill.getAttribute('data-p8-jump');
+        inner.querySelectorAll('[data-p8-jump]').forEach(p => p.classList.remove('is-active'));
+        pill.classList.add('is-active');
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const blurredEls = Array.from(inner.querySelectorAll('.acad-v2-skel-pt.is-blurred'));
+    const updatePeekCount = () => {
+      const cntEl = document.getElementById('acad-p8-peek-count');
+      if (!cntEl) return;
+      const peeked = blurredEls.filter(el => el.classList.contains('is-peeked')).length;
+      cntEl.textContent = `${peeked}/${blurredEls.length}`;
+    };
+    updatePeekCount();
+    blurredEls.forEach(el => {
+      el.addEventListener('click', () => {
+        el.classList.toggle('is-peeked');
+        updatePeekCount();
+      });
     });
 
     const hasNextQ = state.runQIdx < (unit.questions || []).length - 1;
     foot.innerHTML = hasNextQ
-      ? `<button type="button" class="acad-v2-peek-btn" id="acad-v2-back-unit">Journey</button>
-         <button type="button" class="acad-v2-cta is-unlocked" id="acad-v2-next-q">Next Question (Q${state.runQIdx + 2}) →</button>`
-      : `<button type="button" class="acad-v2-cta is-unlocked" id="acad-v2-finish-unit">Unit Complete · Back to Journey ✓</button>`;
+      ? `<button type="button" class="acad-v2-btn-ghost" id="acad-v2-back-unit">← Journey</button>
+         <button type="button" class="acad-v2-btn-primary is-green" id="acad-v2-next-q">Next Question (Q${state.runQIdx + 2}) →</button>`
+      : `<button type="button" class="acad-v2-btn-ghost" id="acad-p8-back-pro">← Pro</button>
+         <button type="button" class="acad-v2-btn-primary is-green" id="acad-v2-finish-unit">${isHi ? 'Unit पूरा · Journey पर लौटें ✓' : 'Unit Complete · Back to Journey ✓'}</button>`;
 
+    document.getElementById('acad-p8-back-pro')?.addEventListener('click', () => {
+      state.proQueue = (q.proMcqs || []).map((_, idx) => idx);
+      state.proAnswered = false;
+      state.proSelected = -1;
+      state.proWrong = false;
+      state.runStage = 'pro';
+      renderRunner();
+    });
     document.getElementById('acad-v2-back-unit')?.addEventListener('click', closeRunner);
     document.getElementById('acad-v2-finish-unit')?.addEventListener('click', closeRunner);
     document.getElementById('acad-v2-next-q')?.addEventListener('click', () => openRunner(state.runQIdx + 1, 'learn'));
@@ -84519,7 +86420,19 @@ ${docStyles}
 
     document.getElementById('acad-v2-run-close')?.addEventListener('click', closeRunner);
     document.getElementById('acad-v2-tab-learn')?.addEventListener('click', () => { state.runStage = 'learn'; renderRunner(); });
-    document.getElementById('acad-v2-tab-pro')?.addEventListener('click', () => { state.runStage = 'pro'; renderRunner(); });
+    document.getElementById('acad-v2-tab-pro')?.addEventListener('click', () => {
+      const pack = getActivePack();
+      const unit = pack && (pack.units[state.activeUnitIdx] || pack.units[0]);
+      const q = unit && (unit.questions || [])[state.runQIdx];
+      if (!state.proQueue || !state.proQueue.length) {
+        state.proQueue = ((q && q.proMcqs) || []).map((_, idx) => idx);
+        state.proAnswered = false;
+        state.proSelected = -1;
+        state.proWrong = false;
+      }
+      state.runStage = 'pro';
+      renderRunner();
+    });
     document.getElementById('acad-v2-tab-skel')?.addEventListener('click', () => { state.runStage = 'skeleton'; renderRunner(); });
 
     document.addEventListener('keydown', (ev) => {
@@ -84533,15 +86446,23 @@ ${docStyles}
         }
         return;
       }
+      const activeTag = (document.activeElement && document.activeElement.tagName || '').toUpperCase();
+      const isInteractiveFocused = activeTag === 'BUTTON' || activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
       if (state.runStage === 'learn') {
-        if (ev.key === 'ArrowRight' || ev.key === 'Enter') document.getElementById('acad-v2-next-card')?.click();
-        else if (ev.key === 'ArrowLeft') document.getElementById('acad-v2-prev-card')?.click();
+        if (ev.key === 'ArrowRight' || (ev.key === 'Enter' && !isInteractiveFocused)) {
+          ev.preventDefault();
+          document.getElementById('acad-v2-next-card')?.click();
+        } else if (ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          document.getElementById('acad-v2-prev-card')?.click();
+        }
       } else if (state.runStage === 'pro') {
         const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3, A: 0, B: 1, C: 2, D: 3 };
         if (!state.proAnswered && Object.prototype.hasOwnProperty.call(map, ev.key)) {
           const btn = document.querySelector(`[data-opt-idx="${map[ev.key]}"]`);
           if (btn) btn.click();
-        } else if (ev.key === 'Enter' || ev.key === 'ArrowRight') {
+        } else if ((ev.key === 'Enter' && !isInteractiveFocused) || ev.key === 'ArrowRight') {
+          ev.preventDefault();
           document.getElementById('acad-v2-next-pro')?.click();
         }
       }
@@ -84551,7 +86472,18 @@ ${docStyles}
   async function hydrateFromIdb() {
     const idbPacks = await idbGetPacks();
     if (Array.isArray(idbPacks) && idbPacks.length > 0) {
-      state.packs = idbPacks;
+      const byId = new Map();
+      idbPacks.forEach(p => { if (p && p.id) byId.set(p.id, p); });
+      (state.packs || []).forEach(p => {
+        if (!p || !p.id) return;
+        const prev = byId.get(p.id);
+        if (!prev || Number(p.savedAt || 0) >= Number(prev.savedAt || 0)) byId.set(p.id, p);
+      });
+      state.packs = Array.from(byId.values());
+      if (state.activePackId && !byId.has(state.activePackId) && state.packs.length) {
+        state.activePackId = state.packs[0].id;
+        try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
+      }
       renderDashboard();
     } else if (state.packs.length > 0) {
       idbSavePacks(state.packs);
