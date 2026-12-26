@@ -29129,6 +29129,680 @@ body.theme-night #tra-stream.has-active .tra-row.is-active {
   } catch (_) {}
 })();
 </script>
+<style id="shastrya-acad-v2-css">
+/* =====================================================================
+   SHASTRYA ACADEMIC STUDIO 2.0 — 3-STAGE MASTERY (LEARN -> PRO -> SKELETON)
+   ===================================================================== */
+.acad-v2-entry-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  flex-wrap: wrap;
+}
+body.theme-night .acad-v2-entry-bar {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(96, 165, 250, 0.22);
+}
+.acad-v2-entry-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.acad-v2-load-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(37, 99, 235, 0.42);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.acad-v2-load-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.acad-v2-load-btn:active { transform: scale(0.97); }
+.acad-v2-ghost-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 11px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.14));
+  background: var(--card, #ffffff);
+  color: var(--ink, #0f172a);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+body.theme-night .acad-v2-ghost-pill {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #e2e8f0;
+}
+.acad-v2-ghost-pill.is-active {
+  border-color: #2563eb;
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.10);
+}
+body.theme-night .acad-v2-ghost-pill.is-active {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.20);
+}
+
+.acad-v2-stage {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.acad-v2-stage.is-active { display: flex; }
+
+.acad-v2-hero {
+  border-radius: 18px;
+  padding: 15px 16px;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.10));
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+body.theme-night .acad-v2-hero {
+  background: rgba(20, 29, 47, 0.92);
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.42);
+}
+.acad-v2-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.acad-v2-uni-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: rgba(37, 99, 235, 0.10);
+  color: #1d4ed8;
+  border: 1px solid rgba(37, 99, 235, 0.22);
+}
+body.theme-night .acad-v2-uni-pill {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.30);
+}
+.acad-v2-subj-title {
+  margin: 5px 0 0;
+  font-size: 1.06rem;
+  font-weight: 800;
+  line-height: 1.42;
+  color: var(--ink, #0f172a);
+}
+body.theme-night .acad-v2-subj-title { color: #f8fafc; }
+.acad-v2-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.acad-v2-select {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.14));
+  background: var(--bg, #f8fafc);
+  color: var(--ink, #0f172a);
+  font-size: 0.76rem;
+  font-weight: 700;
+  max-width: 190px;
+}
+body.theme-night .acad-v2-select {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+}
+.acad-v2-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.12));
+  background: transparent;
+  color: var(--muted, #475569);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.acad-v2-icon-btn:hover { border-color: rgba(37, 99, 235, 0.45); color: var(--accent, #2563eb); }
+body.theme-night .acad-v2-icon-btn { border-color: rgba(148, 163, 184, 0.20); color: #94a3b8; }
+.acad-v2-prog-row { display: flex; align-items: center; gap: 10px; }
+.acad-v2-prog-track { flex: 1; height: 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; }
+.acad-v2-prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #10b981); transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.acad-v2-prog-meta { font-size: 0.74rem; font-weight: 800; color: var(--muted, #475569); font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.theme-night .acad-v2-prog-meta { color: #cbd5e1; }
+
+.acad-v2-unit-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.acad-v2-unit-strip::-webkit-scrollbar { display: none; }
+.acad-v2-unit-pill {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 13px;
+  border-radius: 12px; border: 1px solid var(--border, rgba(15, 23, 42, 0.12));
+  background: var(--card, #ffffff); color: var(--muted, #475569);
+  font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+}
+.acad-v2-unit-pill.is-active {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: #2563eb; color: #ffffff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+body.theme-night .acad-v2-unit-pill:not(.is-active) {
+  background: rgba(20, 29, 47, 0.86); border-color: rgba(148, 163, 184, 0.18); color: #cbd5e1;
+}
+.acad-v2-unit-count { font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); }
+.acad-v2-unit-pill.is-active .acad-v2-unit-count { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+
+.acad-v2-unit-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 2px 0; }
+.acad-v2-unit-name { font-size: 0.90rem; font-weight: 800; color: var(--ink, #0f172a); }
+body.theme-night .acad-v2-unit-name { color: #f1f5f9; }
+.acad-v2-q-list { display: flex; flex-direction: column; gap: 11px; }
+.acad-v2-q-card {
+  border-radius: 17px; padding: 15px 16px; background: var(--card, #ffffff);
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.10)); box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  display: flex; flex-direction: column; gap: 11px;
+}
+body.theme-night .acad-v2-q-card { background: rgba(20, 29, 47, 0.90); border-color: rgba(148, 163, 184, 0.16); }
+.acad-v2-q-card.is-mastered { border-color: rgba(16, 185, 129, 0.44); }
+.acad-v2-q-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.acad-v2-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 0.69rem; font-weight: 800; }
+.acad-v2-badge.is-qnum { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+body.theme-night .acad-v2-badge.is-qnum { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+.acad-v2-badge.is-marks { background: rgba(245, 158, 11, 0.14); color: #b45309; }
+body.theme-night .acad-v2-badge.is-marks { background: rgba(245, 158, 11, 0.20); color: #fcd34d; }
+.acad-v2-badge.is-pyq { background: rgba(16, 185, 129, 0.12); color: #047857; }
+body.theme-night .acad-v2-badge.is-pyq { background: rgba(16, 185, 129, 0.20); color: #6ee7b7; }
+.acad-v2-q-title { font-size: 0.96rem; font-weight: 800; line-height: 1.66; color: var(--ink, #0f172a); }
+body.theme-night .acad-v2-q-title { color: #f8fafc; }
+
+.acad-v2-stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.acad-v2-step-chip {
+  display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 6px;
+  border-radius: 10px; font-size: 0.70rem; font-weight: 700;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.10)); background: rgba(148, 163, 184, 0.07);
+  color: var(--muted, #475569); text-align: center;
+}
+body.theme-night .acad-v2-step-chip { border-color: rgba(148, 163, 184, 0.16); background: rgba(15, 23, 42, 0.55); color: #94a3b8; }
+.acad-v2-step-chip.is-done { border-color: rgba(16, 185, 129, 0.36); background: rgba(16, 185, 129, 0.12); color: #047857; }
+body.theme-night .acad-v2-step-chip.is-done { color: #6ee7b7; }
+.acad-v2-step-chip.is-current { border-color: rgba(37, 99, 235, 0.42); background: rgba(37, 99, 235, 0.10); color: #1d4ed8; }
+body.theme-night .acad-v2-step-chip.is-current { color: #93c5fd; }
+
+.acad-v2-q-foot { display: flex; align-items: center; gap: 8px; }
+.acad-v2-cta {
+  flex: 1; min-height: 40px; padding: 0 14px; border-radius: 12px; border: none;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff;
+  font-size: 0.82rem; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24); transition: transform 0.14s ease, filter 0.14s ease;
+}
+.acad-v2-cta:hover { filter: brightness(1.06); }
+.acad-v2-cta:active { transform: scale(0.98); }
+.acad-v2-cta.is-unlocked { background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24); }
+.acad-v2-peek-btn {
+  min-height: 40px; padding: 0 11px; border-radius: 12px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.14)); background: transparent;
+  color: var(--muted, #475569); font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+body.theme-night .acad-v2-peek-btn { border-color: rgba(148, 163, 184, 0.22); color: #cbd5e1; }
+
+.acad-v2-unit-dock {
+  border-radius: 16px; padding: 12px 14px; background: var(--card, #ffffff);
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.10));
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+}
+@media (max-width: 420px) {
+  .acad-v2-unit-dock { grid-template-columns: 1fr; }
+}
+body.theme-night .acad-v2-unit-dock { background: rgba(20, 29, 47, 0.90); border-color: rgba(148, 163, 184, 0.16); }
+.acad-v2-dock-btn {
+  min-height: 40px; padding: 0 10px; border-radius: 12px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.12)); background: rgba(148, 163, 184, 0.08);
+  color: var(--ink, #0f172a); font-size: 0.76rem; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: border-color 0.15s ease, transform 0.14s ease;
+}
+.acad-v2-dock-btn:hover { border-color: rgba(37, 99, 235, 0.45); transform: translateY(-1px); }
+body.theme-night .acad-v2-dock-btn { background: rgba(15, 23, 42, 0.65); border-color: rgba(148, 163, 184, 0.20); color: #e2e8f0; }
+
+/* Runner Overlay */
+#acad-v2-runner {
+  position: fixed; inset: 0; z-index: 9400; display: none; flex-direction: column;
+  background: var(--bg, #F5F1E8); color: var(--ink, #0f172a);
+}
+body.theme-night #acad-v2-runner { background: #0D131F; color: #f8fafc; }
+#acad-v2-runner.is-open { display: flex; }
+
+.acad-v2-run-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px;
+  border-bottom: 1px solid var(--border, rgba(15, 23, 42, 0.10));
+  background: var(--card, rgba(255, 255, 255, 0.94)); backdrop-filter: blur(12px);
+}
+body.theme-night .acad-v2-run-top { background: rgba(15, 23, 42, 0.94); border-bottom-color: rgba(148, 163, 184, 0.14); }
+.acad-v2-run-back {
+  min-height: 36px; padding: 0 11px; border-radius: 10px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.14)); background: transparent;
+  color: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.acad-v2-run-stage-pills { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border-radius: 11px; background: rgba(148, 163, 184, 0.14); }
+.acad-v2-rpill { padding: 5px 9px; border-radius: 8px; border: none; background: transparent; color: var(--muted, #475569); font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+body.theme-night .acad-v2-rpill { color: #94a3b8; }
+.acad-v2-rpill.is-active { background: #2563eb; color: #ffffff; }
+.acad-v2-rpill.is-locked { opacity: 0.45; cursor: not-allowed; }
+.acad-v2-run-prog { height: 3px; width: 100%; background: rgba(148, 163, 184, 0.18); }
+.acad-v2-run-prog-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #10b981); transition: width 0.25s ease; }
+.acad-v2-run-body { flex: 1; overflow-y: auto; padding: 18px 14px 96px; display: flex; flex-direction: column; align-items: center; }
+.acad-v2-run-inner { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 14px; }
+
+.acad-v2-learn-card {
+  border-radius: 20px; padding: 20px 18px; background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.10); box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  display: flex; flex-direction: column; gap: 13px;
+}
+body.theme-night .acad-v2-learn-card {
+  background: rgba(22, 31, 49, 0.96); border-color: rgba(148, 163, 184, 0.18); box-shadow: 0 16px 38px rgba(2, 6, 23, 0.50);
+}
+.acad-v2-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 0.70rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #2563eb; }
+body.theme-night .acad-v2-kicker { color: #60a5fa; }
+.acad-v2-card-heading { font-size: 1.10rem; font-weight: 800; line-height: 1.52; margin: 0; }
+.acad-v2-card-text { font-size: 0.96rem; line-height: 1.78; padding-block: 2px; color: var(--ink, #1e293b); }
+body.theme-night .acad-v2-card-text { color: #e2e8f0; }
+.acad-v2-hook-box { padding: 11px 13px; border-radius: 13px; background: rgba(37, 99, 235, 0.08); border-left: 3px solid #2563eb; font-size: 0.88rem; line-height: 1.74; }
+body.theme-night .acad-v2-hook-box { background: rgba(59, 130, 246, 0.14); border-left-color: #60a5fa; }
+.acad-v2-svg-box { border-radius: 14px; padding: 12px; background: rgba(148, 163, 184, 0.08); border: 1px solid rgba(148, 163, 184, 0.18); display: flex; justify-content: center; overflow-x: auto; }
+.acad-v2-svg-box svg { max-width: 100%; height: auto; }
+
+/* Instant Micro-Recall Check inside Learn Card */
+.acad-v2-micro-recall {
+  border-radius: 14px; padding: 12px 14px;
+  background: rgba(16, 185, 129, 0.08); border: 1px dashed rgba(16, 185, 129, 0.42);
+  display: flex; flex-direction: column; gap: 8px;
+}
+body.theme-night .acad-v2-micro-recall {
+  background: rgba(16, 185, 129, 0.12); border-color: rgba(52, 211, 153, 0.36);
+}
+.acad-v2-micro-q { font-size: 0.86rem; font-weight: 800; line-height: 1.6; }
+.acad-v2-micro-veil {
+  min-height: 38px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid rgba(16, 185, 129, 0.36); background: rgba(16, 185, 129, 0.12);
+  color: #047857; font-size: 0.84rem; font-weight: 800; cursor: pointer; text-align: left;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+}
+body.theme-night .acad-v2-micro-veil { color: #6ee7b7; background: rgba(16, 185, 129, 0.16); }
+.acad-v2-micro-veil.is-revealed {
+  background: transparent; border-style: solid; color: inherit; cursor: default; font-weight: 600; line-height: 1.7;
+}
+
+/* Pro MCQ Options */
+.acad-v2-opt-list { display: flex; flex-direction: column; gap: 9px; }
+.acad-v2-opt-btn {
+  width: 100%; min-height: 46px; padding: 11px 14px; border-radius: 13px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.14)); background: var(--bg, #f8fafc);
+  color: inherit; font-size: 0.92rem; font-weight: 600; line-height: 1.62; text-align: left;
+  cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: border-color 0.14s ease, background 0.14s ease;
+}
+body.theme-night .acad-v2-opt-btn { background: rgba(15, 23, 42, 0.72); border-color: rgba(148, 163, 184, 0.22); }
+.acad-v2-opt-btn.is-correct, body.theme-night .acad-v2-opt-btn.is-correct {
+  border-color: #10b981 !important; background: rgba(16, 185, 129, 0.20) !important;
+}
+.acad-v2-opt-btn.is-wrong, body.theme-night .acad-v2-opt-btn.is-wrong {
+  border-color: #ef4444 !important; background: rgba(239, 68, 68, 0.20) !important;
+}
+html body.acad-v2-runner-open #genie-lamp-dock,
+html body.titan-univ-academic.acad-v2-runner-open #genie-lamp-dock,
+html body.titan-univ-academic:not([data-universe="chat"]):not([data-universe="pdf"]).acad-v2-runner-open #genie-lamp-dock {
+  display: none !important;
+  pointer-events: none !important;
+}
+.acad-v2-opt-key {
+  width: 24px; height: 24px; border-radius: 7px; background: rgba(148, 163, 184, 0.18);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.74rem; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+}
+
+.acad-v2-skel-sec {
+  border-radius: 15px; padding: 14px 15px; background: rgba(148, 163, 184, 0.07);
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.10)); display: flex; flex-direction: column; gap: 7px;
+}
+body.theme-night .acad-v2-skel-sec { background: rgba(15, 23, 42, 0.56); border-color: rgba(148, 163, 184, 0.16); }
+.acad-v2-skel-h { font-size: 0.86rem; font-weight: 800; color: #2563eb; }
+body.theme-night .acad-v2-skel-h { color: #93c5fd; }
+.acad-v2-skel-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; line-height: 1.76; }
+
+.acad-v2-run-foot {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  padding: 10px 14px calc(env(safe-area-inset-bottom, 0px) + 10px);
+  border-top: 1px solid var(--border, rgba(15, 23, 42, 0.10));
+  background: var(--card, rgba(255, 255, 255, 0.94)); backdrop-filter: blur(12px);
+  display: flex; justify-content: center;
+}
+body.theme-night .acad-v2-run-foot { background: rgba(15, 23, 42, 0.94); border-top-color: rgba(148, 163, 184, 0.14); }
+.acad-v2-run-foot-inner { width: 100%; max-width: 760px; display: flex; align-items: center; gap: 10px; }
+
+#acad-v2-import-modal {
+  position: fixed; inset: 0; z-index: 9500; display: none; align-items: center; justify-content: center;
+  padding: 14px; background: rgba(2, 6, 23, 0.62); backdrop-filter: blur(6px);
+}
+#acad-v2-import-modal.is-open { display: flex; }
+.acad-v2-modal-box {
+  width: 100%; max-width: 540px; max-height: 88dvh; overflow-y: auto; border-radius: 20px; padding: 18px;
+  background: var(--card, #ffffff); color: var(--ink, #0f172a);
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.12)); box-shadow: 0 24px 60px rgba(2, 6, 23, 0.42);
+  display: flex; flex-direction: column; gap: 12px;
+}
+body.theme-night .acad-v2-modal-box { background: #131c2e; color: #f8fafc; border-color: rgba(148, 163, 184, 0.22); }
+.acad-v2-textarea {
+  width: 100%; min-height: 130px; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.16)); background: var(--bg, #f8fafc); color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; box-sizing: border-box; resize: vertical;
+}
+body.theme-night .acad-v2-textarea { background: rgba(15, 23, 42, 0.85); border-color: rgba(148, 163, 184, 0.22); }
+
+/* === ACADEMIC STUDIO 2.5 UPGRADES (Bilingual, Brilliant.org Widgets, Rubric, Blur Self-Test, Marks Filter, Print Modal) === */
+.acad-v2-lang-pill {
+  display: inline-flex; align-items: center; padding: 2px; border-radius: 10px;
+  background: rgba(148, 163, 184, 0.16); border: 1px solid rgba(148, 163, 184, 0.24);
+  gap: 2px; flex-shrink: 0;
+}
+.acad-v2-lang-opt {
+  border: none; background: transparent; color: inherit; cursor: pointer;
+  padding: 5px 8px; border-radius: 7px; font-size: 0.72rem; font-weight: 800;
+  opacity: 0.72; transition: background 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+  white-space: nowrap;
+}
+.acad-v2-lang-opt.is-active {
+  background: #2563eb; color: #ffffff !important; opacity: 1;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.30);
+}
+body.theme-night .acad-v2-lang-pill {
+  background: rgba(15, 23, 42, 0.75); border-color: rgba(148, 163, 184, 0.26);
+}
+.acad-v2-run-lang-btn {
+  border: 1px solid rgba(148, 163, 184, 0.32); background: rgba(148, 163, 184, 0.14);
+  color: inherit; border-radius: 8px; padding: 4px 8px; font-size: 0.70rem; font-weight: 800;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+}
+.acad-v2-run-lang-btn.is-hi {
+  border-color: rgba(37, 99, 235, 0.55); background: rgba(37, 99, 235, 0.18); color: #2563eb;
+}
+body.theme-night .acad-v2-run-lang-btn.is-hi {
+  background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc;
+}
+
+.acad-v2-marks-bar {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 2px 0 4px;
+}
+.acad-v2-mark-pill {
+  border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(148, 163, 184, 0.10);
+  color: inherit; border-radius: 999px; padding: 5px 11px; font-size: 0.73rem; font-weight: 700;
+  cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+.acad-v2-mark-pill.is-active {
+  background: #2563eb; border-color: #2563eb; color: #ffffff !important;
+}
+
+.acad-v2-formula-pill {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; overflow-x: auto;
+  padding: 7px 12px; border-radius: 10px; margin-bottom: 10px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(14, 165, 233, 0.10));
+  border: 1px solid rgba(37, 99, 235, 0.30); font-weight: 800; font-size: 0.86rem;
+  color: #1d4ed8;
+}
+body.theme-night .acad-v2-formula-pill {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(37, 99, 235, 0.16));
+  border-color: rgba(56, 189, 248, 0.38); color: #7dd3fc;
+}
+
+.acad-v2-hl {
+  background: rgba(245, 158, 11, 0.22); color: inherit;
+  padding: 1px 5px; border-radius: 5px; font-weight: 800;
+  border-bottom: 1.5px solid rgba(245, 158, 11, 0.65);
+}
+body.theme-night .acad-v2-hl {
+  background: rgba(250, 204, 21, 0.20); color: #fef08a;
+  border-bottom-color: rgba(250, 204, 21, 0.65);
+}
+
+.acad-v2-svg-stage {
+  margin: 10px 0 12px; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.24); background: #0f172a;
+}
+.acad-v2-svg-stage svg {
+  width: 100% !important; height: auto !important; display: block;
+}
+
+.acad-v2-analogy-box {
+  margin-top: 10px; padding: 10px 12px; border-radius: 11px;
+  background: rgba(245, 158, 11, 0.10); border: 1px solid rgba(245, 158, 11, 0.30);
+  font-size: 0.86rem; line-height: 1.5;
+}
+body.theme-night .acad-v2-analogy-box {
+  background: rgba(245, 158, 11, 0.12); border-color: rgba(251, 191, 36, 0.32); color: #fef3c7;
+}
+.acad-v2-analogy-lbl {
+  font-size: 0.70rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+  color: #b45309; margin-bottom: 3px;
+}
+body.theme-night .acad-v2-analogy-lbl { color: #fbbf24; }
+
+.acad-v2-compare-box {
+  margin-top: 10px; border-radius: 11px; overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+}
+.acad-v2-compare-title {
+  padding: 6px 10px; font-size: 0.74rem; font-weight: 800;
+  background: rgba(37, 99, 235, 0.10); border-bottom: 1px solid rgba(148, 163, 184, 0.20);
+}
+body.theme-night .acad-v2-compare-title {
+  background: rgba(56, 189, 248, 0.12); color: #7dd3fc;
+}
+.acad-v2-compare-tbl {
+  width: 100%; border-collapse: collapse; font-size: 0.80rem;
+}
+.acad-v2-compare-tbl th, .acad-v2-compare-tbl td {
+  padding: 6px 8px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  vertical-align: top;
+}
+.acad-v2-compare-tbl th {
+  font-weight: 800; background: rgba(148, 163, 184, 0.08);
+}
+.acad-v2-compare-tbl tr:last-child td { border-bottom: none; }
+
+.acad-v2-rubric-bar {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px;
+}
+.acad-v2-rubric-chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px;
+  font-size: 0.73rem; font-weight: 800;
+  background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.30);
+  color: #047857;
+}
+body.theme-night .acad-v2-rubric-chip {
+  background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.34); color: #6ee7b7;
+}
+
+.acad-v2-skel-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.acad-v2-skel-blur-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 9px;
+  border: 1px solid rgba(139, 92, 246, 0.38); background: rgba(139, 92, 246, 0.12);
+  color: #6d28d9; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+}
+body.theme-night .acad-v2-skel-blur-btn {
+  background: rgba(167, 139, 250, 0.16); border-color: rgba(167, 139, 250, 0.42); color: #ddd6fe;
+}
+.acad-v2-skel-blur-btn.is-active {
+  background: #7c3aed; border-color: #7c3aed; color: #ffffff !important;
+}
+.acad-v2-skel-pt.is-blurred {
+  filter: blur(5.5px); user-select: none; cursor: pointer;
+  background: rgba(148, 163, 184, 0.12); border-radius: 5px; padding: 1px 4px;
+  transition: filter 0.18s ease;
+}
+.acad-v2-skel-pt.is-blurred.is-peeked {
+  filter: none; user-select: text;
+}
+
+#acad-v2-print-modal {
+  position: fixed; inset: 0; z-index: 10050; display: none; align-items: center; justify-content: center;
+  background: rgba(2, 6, 23, 0.68); backdrop-filter: blur(5px); padding: 16px;
+}
+#acad-v2-print-modal.is-open { display: flex; }
+.acad-v2-print-box {
+  width: 100%; max-width: 390px; border-radius: 16px; padding: 18px;
+  background: #ffffff; color: #0f172a; border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+}
+body.theme-night .acad-v2-print-box {
+  background: #0f172a; color: #f8fafc; border-color: rgba(148, 163, 184, 0.26);
+}
+.acad-v2-print-choice-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 8px;
+}
+.acad-v2-print-choice-btn {
+  padding: 12px 10px; border-radius: 12px; border: 1.5px solid rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.08); color: inherit; cursor: pointer;
+  font-weight: 800; font-size: 0.82rem; text-align: center; line-height: 1.35;
+}
+.acad-v2-print-choice-btn:hover { background: rgba(37, 99, 235, 0.18); border-color: #2563eb; }
+
+@media (max-width: 440px) {
+  .acad-v2-run-top { gap: 5px; padding: 8px 10px; }
+  .acad-v2-run-back { padding: 5px 8px; font-size: 0.72rem; }
+  .acad-v2-rpill { padding: 4px 6px; font-size: 0.68rem; }
+  .acad-v2-run-lang-btn { padding: 4px 6px; font-size: 0.66rem; }
+}
+
+
+/* === Academic Studio 2.5 Visual & Ergonomic Refinement === */
+.acad-v2-hero-meta {
+  flex: 1 1 240px;
+  min-width: min(100%, 240px);
+}
+@media (max-width: 520px) {
+  .acad-v2-hero { padding: 12px 13px; }
+  .acad-v2-hero-top { gap: 8px; }
+  .acad-v2-hero-actions { width: 100%; justify-content: space-between; }
+  .acad-v2-subject { margin: 4px 0 0; line-height: 1.35; }
+}
+.acad-v2-rpill {
+  min-height: 34px;
+  padding: 5px 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+@media (max-width: 440px) {
+  .acad-v2-rpill { padding: 4px 5px; }
+  .acad-v2-run-lang-btn { padding: 4px 6px; min-width: 34px; }
+}
+.acad-v2-run-lang-btn {
+  min-height: 34px;
+  min-width: 38px;
+  padding: 5px 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.acad-v2-lang-opt {
+  min-height: 34px;
+  min-width: 36px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#acad-v2-print-close {
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+.acad-v2-hl {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.acad-v2-hl:has(.m-frac) {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+.acad-v2-analogy-box { line-height: 1.72; }
+.acad-v2-analogy-lbl { line-height: 1.65; }
+.acad-v2-compare-tbl th, .acad-v2-compare-tbl td { line-height: 1.68; }
+.acad-v2-print-opt, .acad-v2-print-opt div { line-height: 1.65; }
+.acad-v2-card h3 { line-height: 1.62; }
+.acad-v2-ur-hint {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(99, 102, 241, 0.34);
+  background: rgba(99, 102, 241, 0.05);
+  color: inherit;
+  opacity: 0.82;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.6;
+  transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+.acad-v2-ur-hint:hover { opacity: 1; background: rgba(99, 102, 241, 0.10); }
+body.theme-night .acad-v2-ur-hint {
+  border-color: rgba(129, 140, 248, 0.38);
+  background: rgba(129, 140, 248, 0.08);
+}
+#titan-academic-home.is-acad-empty #acad-v2-quick-demo-btn { display: none !important; }
+body.acad-v2-runner-open #toast {
+  top: calc(env(safe-area-inset-top, 0px) + 58px) !important;
+  bottom: auto !important;
+}
+</style>
 <style id="shastrya-boot-shell-css">
 /* 0ms Theme Background Lock + Broken-Image Shield */
 html[data-boot-theme="night"]:not([data-boot-done="1"]),
@@ -29744,6 +30418,19 @@ html[data-boot-theme="night"] #shastrya-boot-skeleton {
 
     <section id="titan-academic-home" class="no-print" aria-label="Academic Semester Workspace">
       <div class="acad-home-card-shell">
+        <div id="acad-v2-entry-bar" class="acad-v2-entry-bar" aria-label="Academic JSON Studio Controls">
+          <div class="acad-v2-entry-left">
+            <button type="button" class="acad-v2-load-btn" id="acad-v2-load-btn" title="Load Academic Subject JSON Pack">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Load JSON Pack</span>
+            </button>
+            <button type="button" class="acad-v2-ghost-pill" id="acad-v2-quick-demo-btn" title="Preview Sample Academic Unit">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Try Demo</span>
+            </button>
+          </div>
+          <button type="button" class="acad-v2-ghost-pill" id="acad-v2-mode-toggle" style="display:none;" title="Switch between JSON Packs and AI Books">AI Books</button>
+        </div>
         <div class="acad-zen-bar">
           <button type="button" class="acad-zen-pod-hero" id="acad-home-btn-podcast" title="Podcast Studio" aria-label="Podcast Studio"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>Podcast</span></button>
           <button type="button" class="acad-btn royal acad-zen-new" id="acad-home-btn-new" title="Add New Subject"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> New</button>
@@ -29794,6 +30481,7 @@ html[data-boot-theme="night"] #shastrya-boot-skeleton {
         </div>
         <div class="acad-unit-tabs" id="acad-home-unit-tabs"></div>
       </div>
+      <div id="acad-v2-stage" class="acad-v2-stage" aria-label="Academic Studio 2.0"></div>
       <div class="acad-body" id="acad-home-body"></div>
     </section>
 
@@ -42822,7 +43510,7 @@ function bindEvents() {
   });
 
   document.getElementById('btn-backup-json').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+    const backupPayload = Object.assign({}, appState, { academicV2Backup: (window.ShastryaAcademicV2 && typeof window.ShastryaAcademicV2.exportProgressBundle === 'function') ? window.ShastryaAcademicV2.exportProgressBundle() : null }); const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = 'brahmastra_progress_backup.json';
     document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
@@ -42841,7 +43529,7 @@ function bindEvents() {
           return;
         }
         appState = Object.assign(getDefaultState(), parsed);
-        saveState(); renderAll(false); if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.syncFromAppState === 'function') window.__shastryaMasteryJourney.syncFromAppState(); showToast('📥 Progress restored cleanly!');
+        saveState(); if (parsed.academicV2Backup && window.ShastryaAcademicV2 && typeof window.ShastryaAcademicV2.importProgressBundle === 'function') window.ShastryaAcademicV2.importProgressBundle(parsed.academicV2Backup); renderAll(false); if (window.__shastryaMasteryJourney && typeof window.__shastryaMasteryJourney.syncFromAppState === 'function') window.__shastryaMasteryJourney.syncFromAppState(); showToast('📥 Progress restored cleanly!');
       } catch (err) { showToast('❌ Invalid Backup JSON'); }
       e.target.value = '';
     };
@@ -65102,7 +65790,7 @@ ${closingNote}
         bodyEl.innerHTML = `
           <div class="acad-empty-clean">
             <div class="acad-empty-emblem"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-            <div class="acad-empty-title">Academic Studio</div>
+            <div class="acad-empty-title">Start Your Semester Vault</div>
             <div class="acad-empty-sub">University syllabus, notes &amp; mastery.</div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
               <button type="button" class="acad-btn royal" id="acad-empty-start" style="padding:10px 18px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> New Subject</button>
@@ -80428,6 +81116,1436 @@ ${docStyles}
 
 
 
+
+
+<!-- ACADEMIC STUDIO 2.0: 3-STAGE MASTERY RUNNER & JSON LOADER -->
+<div id="acad-v2-runner" role="dialog" aria-modal="true" aria-label="Academic Question Mastery">
+  <div class="acad-v2-run-top">
+    <button type="button" class="acad-v2-run-back" id="acad-v2-run-close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      <span>Unit</span>
+    </button>
+    <div class="acad-v2-run-stage-pills" role="tablist" aria-label="Mastery Stages">
+      <button type="button" class="acad-v2-rpill" id="acad-v2-tab-learn" data-stage="learn">1. Learn</button>
+      <button type="button" class="acad-v2-rpill" id="acad-v2-tab-pro" data-stage="pro">2. Pro</button>
+      <button type="button" class="acad-v2-rpill" id="acad-v2-tab-skel" data-stage="skeleton">3. Skeleton</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <button type="button" class="acad-v2-run-lang-btn" id="acad-v2-run-lang-toggle" title="Switch Language (English / हिन्दी + Eng)">EN</button>
+      <span id="acad-v2-run-counter" style="font-size:0.74rem;font-weight:800;opacity:0.78;font-variant-numeric:tabular-nums;">1/1</span>
+    </div>
+  </div>
+  <div class="acad-v2-run-prog"><div class="acad-v2-run-prog-fill" id="acad-v2-run-prog-fill" style="width:0%"></div></div>
+  <div class="acad-v2-run-body"><div class="acad-v2-run-inner" id="acad-v2-run-inner"></div></div>
+  <div class="acad-v2-run-foot">
+    <div class="acad-v2-run-foot-inner" id="acad-v2-run-foot-inner"></div>
+  </div>
+</div>
+
+
+<div id="acad-v2-print-modal" role="dialog" aria-modal="true" aria-label="Export Bilingual Exam Sheet">
+  <div class="acad-v2-print-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="font-size:0.98rem;font-weight:800;">Print / Save Exam Sheet PDF</div>
+      <button type="button" id="acad-v2-print-close" style="border:none;background:transparent;color:inherit;font-size:1.15rem;cursor:pointer;padding:2px 6px;" aria-label="Close">✕</button>
+    </div>
+    <div style="font-size:0.80rem;opacity:0.78;margin-top:4px;">Choose the language for your printable A4 exam revision sheet:</div>
+    <div class="acad-v2-print-choice-grid">
+      <button type="button" class="acad-v2-print-choice-btn" id="acad-v2-print-en">
+        <div>English Mode</div>
+        <div style="font-size:0.70rem;font-weight:600;opacity:0.76;margin-top:3px;">Pure Exam English</div>
+      </button>
+      <button type="button" class="acad-v2-print-choice-btn" id="acad-v2-print-hi">
+        <div>हिन्दी + Eng Mode</div>
+        <div style="font-size:0.70rem;font-weight:600;opacity:0.76;margin-top:3px;">Devanagari + Latin Terms</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="acad-v2-import-modal" role="dialog" aria-modal="true" aria-label="Load Academic Subject JSON">
+  <div class="acad-v2-modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <strong style="font-size:0.98rem;">Load Academic JSON Pack</strong>
+      <button type="button" class="acad-v2-icon-btn" id="acad-v2-import-close" aria-label="Close">✕</button>
+    </div>
+    <div style="font-size:0.80rem;opacity:0.80;line-height:1.55;">
+      Upload or paste a compiled Multi-Unit Academic Subject JSON (`shastrya_academic_pack_v2`) with Learn Cards, Pro MCQs, and Exam Skeletons.
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <label class="acad-v2-cta" style="cursor:pointer;flex:1;min-width:140px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Choose .json File</span>
+        <input type="file" id="acad-v2-file-input" accept=".json,application/json" style="display:none;">
+      </label>
+      <button type="button" class="acad-v2-peek-btn" id="acad-v2-demo-btn" style="flex:1;justify-content:center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Load Sample Demo</span>
+      </button>
+    </div>
+    <textarea id="acad-v2-json-paste" class="acad-v2-textarea" placeholder='Paste Academic Subject JSON here ({ "schema": "shastrya_academic_pack_v2", ... })'></textarea>
+    <div id="acad-v2-import-err" style="display:none;color:#ef4444;font-size:0.78rem;font-weight:700;"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="acad-v2-peek-btn" id="acad-v2-import-cancel">Cancel</button>
+      <button type="button" class="acad-v2-cta" id="acad-v2-import-submit" style="flex:0 0 auto;min-width:140px;">Import Pack</button>
+    </div>
+  </div>
+</div>
+
+<script id="shastrya-acad-v2-engine">
+(function () {
+  'use strict';
+  const PACKS_KEY = 'shastrya_acad_v2_packs_v1';
+  const PROG_KEY = 'shastrya_acad_v2_progress_v1';
+  const ACTIVE_KEY = 'shastrya_acad_v2_active_v1';
+  const LANG_KEY = 'shastrya_acad_v2_lang_v1';
+  const IDB_NAME = 'shastrya_acad_v2_idb';
+  const IDB_STORE = 'packs';
+
+  const SAMPLE_PACK = {
+    schema: 'shastrya_academic_pack_v2',
+    id: 'sample_acad_v2_demo',
+    meta: {
+      university: 'University Exam Demo',
+      course: 'B.Tech / B.Sc / B.Pharm / M.A.',
+      semester: 'Smart Blueprint',
+      subject: 'Sample High-Yield Unit (Learn → Pro → Exam Skeleton)',
+      subject_hi: 'Sample High-Yield Unit (Learn → Pro → Exam Skeleton)'
+    },
+    units: [
+      {
+        unitNo: 1,
+        unitTitle: 'Unit 1: Core Mechanisms & Analytical Foundations',
+        unitTitle_hi: 'Unit 1: Core Mechanisms और Analytical Foundations',
+        podcastSummary: 'Unit 1 focuses on First-Order Reaction Kinetics: the differential rate law, base-10 integrated rate constant k = 2.303/t log([A]0/[A]t), and why half-life t1/2 = 0.693/k is completely independent of initial concentration.',
+        podcastSummary_hi: 'Unit 1 में First-Order Reaction Kinetics के तीन मुख्य स्तंभ हैं: Differential Rate Law, Base-10 Integrated Rate Constant k = 2.303/t log([A]0/[A]t), और Half-Life t1/2 = 0.693/k जो Initial Concentration पर निर्भर नहीं करता।',
+        questions: [
+          {
+            id: 'u1_q1',
+            marks: '10 Marks',
+            pyqYears: 'PYQ 2022, 2024',
+            title: 'Derive the integrated rate equation and half-life ($t_{1/2}$) for a First-Order Reaction, and state its significance.',
+            title_hi: 'First-Order Reaction के लिए Integrated Rate Equation और Half-Life ($t_{1/2}$) की व्युत्पत्ति कीजिए तथा इसका महत्व लिखिए।',
+            learnCards: [
+              {
+                kicker: 'Step 1 · Core Definition',
+                kicker_hi: 'Step 1 · मूल परिभाषा',
+                heading: 'What makes a reaction First-Order?',
+                heading_hi: 'कोई Reaction First-Order कब कहलाती है?',
+                formula: '$-\\frac{d[A]}{dt} = k[A]^1$',
+                body: 'A reaction is first-order when its rate depends directly on the ==first power== of the concentration of **one reactant**: $-\\frac{d[A]}{dt} = k[A]$.',
+                body_hi: 'जब किसी reaction की rate केवल **एक reactant** की concentration की ==पहली घात (first power)== के सीधे अनुपाती हो ($-\\frac{d[A]}{dt} = k[A]$), तो उसे First-Order Reaction कहते हैं।',
+                analogy: 'Like a leaky water tank where outflow speed drops directly as water height falls — half the water means exact half flow rate.',
+                analogy_hi: 'जैसे छत की टंकी में छेद होने पर पानी की ऊँचाई आधी होते ही बहने की रफ़्तार भी ठीक आधी हो जाती है।',
+                recallPrompt: 'Quick Recall: If you double $[A]$, how much does the rate of a first-order reaction change?',
+                recallPrompt_hi: 'Quick Recall: यदि $[A]$ को दोगुना किया जाए, तो First-Order Reaction की rate कितनी बदलेगी?',
+                recallAnswer: 'It doubles exactly ($2\\times$), because rate is directly proportional to $[A]^1$.',
+                recallAnswer_hi: 'यह ठीक दोगुनी ($2\\times$) हो जाती है, क्योंकि rate सीधे $[A]^1$ के अनुपाती है।',
+                hook: 'Double the reactant concentration -> exact double speed; half-life never depends on starting amount!',
+                hook_hi: 'Reactant दोगुना तो रफ़्तार भी ठीक दोगुनी — यही First-Order की सबसे बड़ी पहचान है।'
+              },
+              {
+                kicker: 'Step 2 · Integrated Equation',
+                kicker_hi: 'Step 2 · Integrated समीकरण',
+                heading: 'Integrating from $[A]_0$ to $[A]_t$',
+                heading_hi: '$[A]_0$ से $[A]_t$ तक Integration',
+                formula: '$k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]_t}$',
+                body: 'Separating variables and integrating gives $\\ln\\frac{[A]_0}{[A]_t} = kt$. Converting natural log ($\\ln$) to base-10 log introduces ==$2.303$==: $k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]_t}$.',
+                body_hi: 'Variables अलग करके integrate करने पर $\\ln\\frac{[A]_0}{[A]_t} = kt$ मिलता है। Natural log ($\\ln$) को $\\log_{10}$ में बदलने पर ==$2.303$== का गुणांक जुड़ता है।',
+                diagramSvg: '<svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="155" rx="12" fill="#0F172A"/><text x="180" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#F8FAFC">First-Order Kinetics: 3-Step Derivation Flow</text><rect x="14" y="48" width="96" height="66" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/><text x="62" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7DD3FC">Rate Law</text><text x="62" y="94" text-anchor="middle" font-size="9.5" fill="#E2E8F0">-d[A]/dt = k[A]</text><path d="M114 81 H130" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3"><animate attributeName="stroke-dashoffset" from="14" to="0" dur="1.1s" repeatCount="indefinite"/></path><rect x="132" y="48" width="102" height="66" rx="10" fill="#1E293B" stroke="#22C55E" stroke-width="1.8"/><text x="183" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4ADE80">Integrate</text><text x="183" y="94" text-anchor="middle" font-size="9.5" fill="#E2E8F0">2.303/t log(A0/At)</text><path d="M238 81 H254" stroke="#22C55E" stroke-width="2" stroke-dasharray="4 3"><animate attributeName="stroke-dashoffset" from="14" to="0" dur="1.1s" repeatCount="indefinite"/></path><rect x="256" y="48" width="90" height="66" rx="10" fill="#052E16" stroke="#F59E0B" stroke-width="2"/><circle cx="332" cy="60" r="4.5" fill="#F59E0B"><animate attributeName="r" values="3.5;6;3.5" dur="1.8s" repeatCount="indefinite"/></circle><text x="301" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FDE68A">Half-Life</text><text x="301" y="94" text-anchor="middle" font-size="9.5" fill="#FEF3C7">0.693 / k</text><text x="180" y="138" text-anchor="middle" font-size="9" fill="#94A3B8">Unit of k = time⁻¹ (s⁻¹ or min⁻¹) · Independent of [A]₀</text></svg>',
+                recallPrompt: 'Quick Recall: Why does the factor 2.303 appear in the integrated rate equation?',
+                recallPrompt_hi: 'Quick Recall: Integrated Rate Equation में 2.303 का गुणांक क्यों आता है?',
+                recallAnswer: 'Because $\\ln(x) = 2.303 \\log_{10}(x)$ converts natural logarithm to base-10 logarithm.',
+                recallAnswer_hi: 'क्योंकि $\\ln(x) = 2.303 \\log_{10}(x)$ natural logarithm को base-10 logarithm में बदलता है।',
+                hook: 'Unit of first-order rate constant $k$ is always $\\text{time}^{-1}$ ($s^{-1}$ or $\\text{min}^{-1}$) — no concentration unit!',
+                hook_hi: 'First-Order के rate constant $k$ की unit हमेशा $\\text{time}^{-1}$ ($s^{-1}$) होती है — इसमें concentration नहीं आती।'
+              },
+              {
+                kicker: 'Step 3 · Half-Life & Zero vs First Order',
+                kicker_hi: 'Step 3 · Half-Life और Zero बनाम First Order',
+                heading: 'Why $t_{1/2} = \\frac{0.693}{k}$ is Constant',
+                heading_hi: '$t_{1/2} = \\frac{0.693}{k}$ हमेशा स्थिर क्यों रहता है?',
+                formula: '$t_{1/2} = \\frac{0.693}{k} \\;(\\text{Independent of } [A]_0)$',
+                body: 'At $t = t_{1/2}$, $[A]_t = [A]_0 / 2$. Substituting cancels $[A]_0$ completely, yielding ==$t_{1/2} = \\frac{0.693}{k}$== — valid for radioactive decay and most **drug elimination**.',
+                body_hi: '$t = t_{1/2}$ पर $[A]_t = [A]_0 / 2$ रखने से $[A]_0$ पूरी तरह कट जाता है और ==$t_{1/2} = \\frac{0.693}{k}$== मिलता है — यही radioactive decay और अधिकतर **drug elimination** का आधार है।',
+                compare: {
+                  title: 'Zero-Order vs First-Order Kinetics',
+                  headers: ['Property', 'Zero-Order', 'First-Order'],
+                  rows: [
+                    ['Unit of k', 'mol L⁻¹ s⁻¹', 's⁻¹ (time⁻¹)'],
+                    ['Half-Life t₁/₂', '[A]₀ / 2k (∝ [A]₀)', '0.693 / k (Constant)'],
+                    ['Linear Plot', '[A] vs t', 'log[A] vs t']
+                  ]
+                },
+                compare_hi: {
+                  title: 'Zero-Order बनाम First-Order Kinetics',
+                  headers: ['गुण', 'Zero-Order', 'First-Order'],
+                  rows: [
+                    ['k की Unit', 'mol L⁻¹ s⁻¹', 's⁻¹ (time⁻¹)'],
+                    ['Half-Life t₁/₂', '[A]₀ / 2k (∝ [A]₀)', '0.693 / k (स्थिर)'],
+                    ['सीधी रेखा ग्राफ़', '[A] बनाम t', 'log[A] बनाम t']
+                  ]
+                },
+                recallPrompt: 'Quick Recall: If initial drug dose $[A]_0$ is doubled in first-order elimination, what happens to $t_{1/2}$?',
+                recallPrompt_hi: 'Quick Recall: First-Order elimination में शुरुआती drug dose $[A]_0$ दोगुनी करने पर $t_{1/2}$ पर क्या असर होगा?',
+                recallAnswer: 'It remains completely unchanged, since $t_{1/2} = 0.693/k$ has no $[A]_0$ term.',
+                recallAnswer_hi: 'यह बिल्कुल नहीं बदलेगा, क्योंकि $t_{1/2} = 0.693/k$ में $[A]_0$ मौजूद ही नहीं है।',
+                hook: 'Whether you start with 100 mg or 10 mg, the time to drop by 50% stays identical in First-Order Kinetics!',
+                hook_hi: 'चाहे 100 mg से शुरू करो या 10 mg से, आधा होने में लगने वाला समय First-Order में हमेशा बराबर रहता है।'
+              }
+            ],
+            proMcqs: [
+              {
+                q: 'For a First-Order Reaction, if the initial concentration $[A]_0$ is doubled, the half-life ($t_{1/2}$) will:',
+                q_hi: 'First-Order Reaction में यदि शुरुआती concentration $[A]_0$ दोगुनी कर दी जाए, तो Half-Life ($t_{1/2}$):',
+                opts: ['Double ($2\\times$)', 'Become half ($0.5\\times$)', 'Remain completely unchanged', 'Increase four times ($4\\times$)'],
+                opts_hi: ['दोगुनी हो जाएगी ($2\\times$)', 'आधी हो जाएगी ($0.5\\times$)', 'पूरी तरह स्थिर रहेगी', 'चार गुना हो जाएगी ($4\\times$)'],
+                ans: 2,
+                exp: 'Because $t_{1/2} = \\frac{0.693}{k}$, $[A]_0$ cancels out — making half-life strictly independent of initial concentration.',
+                exp_hi: 'चूँकि $t_{1/2} = \\frac{0.693}{k}$ में $[A]_0$ कट जाता है, इसलिए Half-Life शुरुआती concentration से पूरी तरह स्वतंत्र होती है।'
+              },
+              {
+                q: 'What is the SI unit of the rate constant ($k$) for a First-Order Reaction?',
+                q_hi: 'First-Order Reaction के Rate Constant ($k$) की SI unit क्या होती है?',
+                opts: ['$\\text{mol}\\cdot\\text{L}^{-1}\\cdot\\text{s}^{-1}$', '$\\text{s}^{-1}$', '$\\text{L}\\cdot\\text{mol}^{-1}\\cdot\\text{s}^{-1}$', 'Dimensionless'],
+                opts_hi: ['$\\text{mol}\\cdot\\text{L}^{-1}\\cdot\\text{s}^{-1}$', '$\\text{s}^{-1}$', '$\\text{L}\\cdot\\text{mol}^{-1}\\cdot\\text{s}^{-1}$', 'Dimensionless (मात्रकहीन)'],
+                ans: 1,
+                exp: 'From $k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]_t}$, the log ratio is dimensionless, leaving only $\\text{time}^{-1}$ ($\\text{s}^{-1}$).',
+                exp_hi: '$k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]_t}$ में log का अनुपात मात्रकहीन है, इसलिए केवल $\\text{time}^{-1}$ ($\\text{s}^{-1}$) बचता है।'
+              }
+            ],
+            examSkeleton: {
+              markingRubric: [
+                { part: 'Definition & Rate Law', marks: '2M' },
+                { part: 'Step-by-Step Derivation', marks: '4M' },
+                { part: 'Half-Life & Diagram', marks: '2M' },
+                { part: 'Significance & Conclusion', marks: '2M' }
+              ],
+              markingRubric_hi: [
+                { part: 'परिभाषा व Rate Law', marks: '2M' },
+                { part: 'क्रमबद्ध Derivation', marks: '4M' },
+                { part: 'Half-Life व Diagram', marks: '2M' },
+                { part: 'महत्व व निष्कर्ष', marks: '2M' }
+              ],
+              intro: 'A First-Order Reaction is one whose rate of reaction is directly proportional to the first power of the concentration of a single reacting species.',
+              intro_hi: 'First-Order Reaction वह अभिक्रिया है जिसकी दर (rate) किसी एक reactant की concentration की पहली घात के सीधे अनुपाती होती है।',
+              headings: [
+                {
+                  title: '1. Differential Rate Law',
+                  title_hi: '1. Differential Rate Law',
+                  points: [
+                    'Consider $A \\to \\text{Products}$. Rate $= -\\frac{d[A]}{dt} = k[A]$.',
+                    'Rearrange variables: $\\frac{d[A]}{[A]} = -k\\,dt$.'
+                  ],
+                  points_hi: [
+                    'मान लीजिए $A \\to \\text{Products}$, तब Rate $= -\\frac{d[A]}{dt} = k[A]$।',
+                    'Variables अलग करने पर: $\\frac{d[A]}{[A]} = -k\\,dt$।'
+                  ]
+                },
+                {
+                  title: '2. Integration & Base-10 Form',
+                  title_hi: '2. Integration और Base-10 रूप',
+                  points: [
+                    'Integrate from $[A]_0$ at $t=0$ to $[A]_t$ at time $t$: $\\ln\\frac{[A]_0}{[A]_t} = kt$.',
+                    'Convert $\\ln$ to $\\log_{10}$ using $2.303$: $k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]_t}$.'
+                  ],
+                  points_hi: [
+                    '$t=0$ पर $[A]_0$ से समय $t$ पर $[A]_t$ तक integrate करने पर $\\ln\\frac{[A]_0}{[A]_t} = kt$ मिलता है।',
+                    '$2.303$ से $\\log_{10}$ में बदलने पर: $k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]_t}$।'
+                  ]
+                },
+                {
+                  title: '3. Half-Life ($t_{1/2}$) & Practical Significance',
+                  title_hi: '3. Half-Life ($t_{1/2}$) और व्यावहारिक महत्व',
+                  points: [
+                    'Substitute $[A]_t = [A]_0/2$ at $t = t_{1/2}$: $t_{1/2} = \\frac{2.303 \\times 0.3010}{k} = \\frac{0.693}{k}$.',
+                    'Significance: $t_{1/2}$ is independent of $[A]_0$ — governs radioactive decay, drug shelf-life, and linear pharmacokinetics.'
+                  ],
+                  points_hi: [
+                    '$t = t_{1/2}$ पर $[A]_t = [A]_0/2$ रखने से $t_{1/2} = \\frac{0.693}{k}$ प्राप्त होता है।',
+                    'महत्व: $t_{1/2}$ शुरुआती मात्रा $[A]_0$ से स्वतंत्र है — यह radioactive decay, drug shelf-life और linear pharmacokinetics को नियंत्रित करता है।'
+                  ]
+                }
+              ],
+              formulas: [
+                '$-\\frac{d[A]}{dt} = k[A]$',
+                '$k = \\frac{2.303}{t}\\log_{10}\\frac{[A]_0}{[A]_t}$',
+                '$t_{1/2} = \\frac{0.693}{k}$'
+              ],
+              examinerTips: 'Box the final base-10 equation and $t_{1/2} = 0.693/k$, and sketch a quick linear graph of $\\log[A]$ vs $t$ with slope $-k/2.303$ to guarantee full 10/10 marks.',
+              examinerTips_hi: 'अंतिम base-10 समीकरण और $t_{1/2} = 0.693/k$ को बॉक्स में बंद करें, तथा $-k/2.303$ ढाल (slope) वाला $\\log[A]$ बनाम $t$ ग्राफ़ ज़रूर बनाएँ — इससे पूरे 10/10 अंक पक्के होते हैं।',
+              conclusion: 'Thus, first-order kinetics provides a constant half-life ($0.693/k$) and straight-line $\\log[A]$ vs $t$ decay, making it fundamental to chemical stability and pharmacokinetics.',
+              conclusion_hi: 'अतः First-Order Kinetics स्थिर Half-Life ($0.693/k$) और सीधी रेखा वाला $\\log[A]$ बनाम $t$ ग्राफ़ देता है, जो रासायनिक स्थिरता और Pharmacokinetics की आधारशिला है।'
+            }
+          }
+        ]
+      }
+    ]
+  };
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function renderText(str) {
+    if (!str) return '';
+    const raw = String(str);
+    let out = '';
+    if (typeof window.renderRichMath === 'function') {
+      try { out = window.renderRichMath(raw); } catch (_) { out = escHtml(raw); }
+    } else {
+      out = escHtml(raw);
+    }
+    out = out
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/==((?:(?!==)[^\n])+)==/g, '<mark class="acad-v2-hl">$1</mark>');
+    return out;
+  }
+
+  function safeSvg(svg) {
+    if (!svg || typeof svg !== 'string') return '';
+    const trimmed = svg.trim();
+    if (!trimmed.startsWith('<svg')) return '';
+    return trimmed
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<(?:filter|feGaussianBlur|feDropShadow)[\s\S]*?(?:\/>|<\/(?:filter|feGaussianBlur|feDropShadow)>)/gi, '')
+      .replace(/\son\w+\s*=\s*["'][^"']*["']/gi, '');
+  }
+
+  function openAcadIdb() {
+    return new Promise((resolve) => {
+      if (typeof indexedDB === 'undefined') { resolve(null); return; }
+      try {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+  }
+
+  async function idbGetPacks() {
+    const db = await openAcadIdb();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get('all_packs');
+        req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : null);
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+  }
+
+  async function idbSavePacks(arr) {
+    const db = await openAcadIdb();
+    if (!db) return false;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(arr || [], 'all_packs');
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (_) { resolve(false); }
+    });
+  }
+
+  function loadPacksSync() {
+    try {
+      const raw = localStorage.getItem(PACKS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+
+  function savePacks(arr) {
+    const safeArr = arr || [];
+    idbSavePacks(safeArr);
+    try {
+      const ser = JSON.stringify(safeArr);
+      if (ser.length < 1600000) {
+        localStorage.setItem(PACKS_KEY, ser);
+      } else {
+        localStorage.removeItem(PACKS_KEY);
+      }
+    } catch (_) {
+      try { localStorage.removeItem(PACKS_KEY); } catch (_e) {}
+    }
+  }
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(PROG_KEY);
+      const obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === 'object' ? obj : {};
+    } catch (_) { return {}; }
+  }
+  function saveProgress(obj) {
+    try { localStorage.setItem(PROG_KEY, JSON.stringify(obj || {})); } catch (_) {}
+    if (typeof window.scheduleAutoCloudSync === 'function') {
+      try { window.scheduleAutoCloudSync(); } catch (_) {}
+    }
+  }
+
+  function loadLang() {
+    try {
+      const v = localStorage.getItem(LANG_KEY);
+      return v === 'hi' ? 'hi' : 'en';
+    } catch (_) { return 'en'; }
+  }
+  function saveLang(v) {
+    try { localStorage.setItem(LANG_KEY, v === 'hi' ? 'hi' : 'en'); } catch (_) {}
+  }
+
+  function normalizePack(raw) {
+    if (!raw || typeof raw !== 'object') throw new Error('JSON must be an object.');
+    const meta = raw.meta && typeof raw.meta === 'object' ? raw.meta : {};
+    const subject = meta.subject || raw.subject || raw.title || 'Academic Subject Pack';
+    const id = raw.id || ('acad_v2_' + subject.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 32) + '_' + Date.now().toString(36));
+    let units = Array.isArray(raw.units) ? raw.units : [];
+    if (!units.length && Array.isArray(raw.questions)) {
+      units = [{ unitNo: 1, unitTitle: raw.unitTitle || 'Unit 1', unitTitle_hi: raw.unitTitle_hi || '', questions: raw.questions }];
+    }
+    if (!units.length) throw new Error('No "units" array found. Expected schema: shastrya_academic_pack_v2.');
+
+    const cleanUnits = units.map((u, ui) => {
+      const qs = Array.isArray(u.questions) ? u.questions : [];
+      return {
+        unitNo: u.unitNo != null ? Number(u.unitNo) || (ui + 1) : (ui + 1),
+        unitTitle: u.unitTitle || u.title || ('Unit ' + (ui + 1)),
+        unitTitle_hi: u.unitTitle_hi || u.title_hi || '',
+        podcastSummary: u.podcastSummary || '',
+        podcastSummary_hi: u.podcastSummary_hi || '',
+        questions: qs.map((q, qi) => {
+          const cards = Array.isArray(q.learnCards) ? q.learnCards : [];
+          const mcqs = Array.isArray(q.proMcqs) ? q.proMcqs : (Array.isArray(q.mcqs) ? q.mcqs : []);
+          const skel = q.examSkeleton && typeof q.examSkeleton === 'object' ? q.examSkeleton : {};
+          return {
+            id: q.id || ('u' + (ui + 1) + '_q' + (qi + 1)),
+            marks: q.marks || '10 Marks',
+            pyqYears: q.pyqYears || q.pyq || '',
+            title: q.title || q.question || ('Question ' + (qi + 1)),
+            title_hi: q.title_hi || q.question_hi || '',
+            learnCards: cards.map((c, ci) => ({
+              kicker: c.kicker || ('Step ' + (ci + 1)),
+              kicker_hi: c.kicker_hi || '',
+              heading: c.heading || c.title || ('Concept ' + (ci + 1)),
+              heading_hi: c.heading_hi || c.title_hi || '',
+              formula: c.formula || '',
+              body: c.body || c.text || '',
+              body_hi: c.body_hi || c.text_hi || '',
+              analogy: c.analogy || '',
+              analogy_hi: c.analogy_hi || '',
+              compare: c.compare && typeof c.compare === 'object' ? c.compare : null,
+              compare_hi: c.compare_hi && typeof c.compare_hi === 'object' ? c.compare_hi : null,
+              diagramSvg: c.diagramSvg || c.svg || '',
+              recallPrompt: c.recallPrompt || '',
+              recallPrompt_hi: c.recallPrompt_hi || '',
+              recallAnswer: c.recallAnswer || '',
+              recallAnswer_hi: c.recallAnswer_hi || '',
+              hook: c.hook || '',
+              hook_hi: c.hook_hi || ''
+            })),
+            proMcqs: mcqs.map((m) => ({
+              q: m.q || m.en || m.question || '',
+              q_hi: m.q_hi || m.hi || '',
+              opts: Array.isArray(m.opts) ? m.opts.slice(0, 4) : [],
+              opts_hi: Array.isArray(m.opts_hi) ? m.opts_hi.slice(0, 4) : [],
+              ans: typeof m.ans === 'number' ? m.ans : 0,
+              exp: m.exp || m.explanation || '',
+              exp_hi: m.exp_hi || ''
+            })).filter(m => m.q && m.opts.length >= 2),
+            examSkeleton: {
+              markingRubric: Array.isArray(skel.markingRubric) ? skel.markingRubric : [],
+              markingRubric_hi: Array.isArray(skel.markingRubric_hi) ? skel.markingRubric_hi : [],
+              intro: skel.intro || '',
+              intro_hi: skel.intro_hi || '',
+              headings: Array.isArray(skel.headings) ? skel.headings : [],
+              formulas: Array.isArray(skel.formulas) ? skel.formulas : [],
+              examDiagramSvg: skel.examDiagramSvg || skel.diagramSvg || '',
+              examinerTips: skel.examinerTips || skel.tips || '',
+              examinerTips_hi: skel.examinerTips_hi || '',
+              conclusion: skel.conclusion || '',
+              conclusion_hi: skel.conclusion_hi || ''
+            }
+          };
+        })
+      };
+    }).filter(u => u.questions.length > 0);
+
+    if (!cleanUnits.length) throw new Error('Units contain zero questions.');
+    return {
+      schema: 'shastrya_academic_pack_v2',
+      id,
+      meta: {
+        university: meta.university || raw.university || 'University Syllabus',
+        course: meta.course || raw.course || 'Semester Course',
+        semester: meta.semester || raw.semester || '',
+        subject,
+        subject_hi: meta.subject_hi || raw.subject_hi || ''
+      },
+      units: cleanUnits,
+      savedAt: Date.now()
+    };
+  }
+
+  const state = {
+    packs: loadPacksSync(),
+    progress: loadProgress(),
+    activePackId: (() => { try { return localStorage.getItem(ACTIVE_KEY) || ''; } catch (_) { return ''; } })(),
+    lang: loadLang(),
+    activeUnitIdx: 0,
+    marksFilter: 'all',
+    showLegacyView: false,
+    searchQuery: '',
+    runnerOpen: false,
+    runMode: 'question',
+    runQIdx: 0,
+    runStage: 'learn',
+    learnIdx: 0,
+    microRevealed: false,
+    skelBlur: false,
+    proQueue: [],
+    proAnswered: false,
+    proSelected: -1,
+    proCorrectSet: new Set(),
+    unitRecallQueue: [],
+    unitRecallRevealed: false,
+    unitRecallDone: 0,
+    unitRecallTotal: 0,
+    speakingPodcast: false,
+    pendingPrintScope: 'unit'
+  };
+
+  function L(obj, key, forceLang) {
+    if (!obj) return '';
+    const lang = forceLang || state.lang;
+    if (lang === 'hi' && obj[key + '_hi'] && String(obj[key + '_hi']).trim()) {
+      return obj[key + '_hi'];
+    }
+    return obj[key] || '';
+  }
+
+  function LArr(obj, key, forceLang) {
+    if (!obj) return [];
+    const lang = forceLang || state.lang;
+    if (lang === 'hi' && Array.isArray(obj[key + '_hi']) && obj[key + '_hi'].length) {
+      return obj[key + '_hi'];
+    }
+    return Array.isArray(obj[key]) ? obj[key] : [];
+  }
+
+  function getMarkBucket(marksStr) {
+    const m = String(marksStr || '').match(/\d+/);
+    if (!m) return 'long';
+    const n = parseInt(m[0], 10);
+    if (n >= 8) return 'long';
+    if (n >= 5) return 'medium';
+    return 'short';
+  }
+
+  function getActivePack() {
+    if (!state.packs.length) return null;
+    let p = state.packs.find(x => x.id === state.activePackId);
+    if (!p) { p = state.packs[0]; state.activePackId = p.id; }
+    return p;
+  }
+
+  function getQProg(packId, qId) {
+    if (!state.progress[packId]) state.progress[packId] = {};
+    if (!state.progress[packId][qId]) {
+      state.progress[packId][qId] = { learnDone: false, proDone: false, skelDone: false };
+    }
+    return state.progress[packId][qId];
+  }
+
+  function stopPodcastSpeech() {
+    state.speakingPodcast = false;
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+    const podBtn = document.getElementById('acad-v2-dock-podcast');
+    if (podBtn) podBtn.classList.remove('is-speaking');
+  }
+
+  function setLanguage(newLang) {
+    state.lang = newLang === 'hi' ? 'hi' : 'en';
+    saveLang(state.lang);
+    updateRunnerLangBtn();
+    if (state.runnerOpen) renderRunner();
+    renderDashboard();
+  }
+
+  function updateRunnerLangBtn() {
+    const btn = document.getElementById('acad-v2-run-lang-toggle');
+    if (!btn) return;
+    btn.textContent = state.lang === 'hi' ? 'हिं+EN' : 'EN';
+    btn.classList.toggle('is-hi', state.lang === 'hi');
+  }
+
+  function syncLegacyVisibility(hasPacks) {
+    const stage = document.getElementById('acad-v2-stage');
+    const home = document.getElementById('titan-academic-home');
+    const quickDemo = document.getElementById('acad-v2-quick-demo-btn');
+    const modeToggle = document.getElementById('acad-v2-mode-toggle');
+    if (quickDemo) quickDemo.style.display = hasPacks ? 'none' : 'inline-flex';
+    if (modeToggle) {
+      modeToggle.style.display = hasPacks ? 'inline-flex' : 'none';
+      modeToggle.textContent = state.showLegacyView ? 'JSON Packs' : 'AI Books';
+    }
+    if (!stage || !home) return;
+    const showV2 = hasPacks && !state.showLegacyView;
+    stage.style.display = showV2 ? 'flex' : 'none';
+    const legacySelectors = [
+      '.acad-zen-bar', '.acad-mode-switch', '#acad-home-unit-tabs',
+      '#acad-home-prog-bar', '#acad-home-body', '.acad-empty-hero', '.acad-quick-start-bar'
+    ];
+    legacySelectors.forEach(sel => {
+      const el = home.querySelector(sel);
+      if (el) el.style.display = showV2 ? 'none' : '';
+    });
+  }
+
+  function exportActivePackJson(pack) {
+    if (!pack) return;
+    try {
+      const blob = new Blob([JSON.stringify(pack, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (pack.id || 'academic_pack') + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (typeof window.showToast === 'function') window.showToast('Exported "' + pack.meta.subject + '" JSON.');
+    } catch (_) {
+      if (typeof window.showToast === 'function') window.showToast('Export failed.', true);
+    }
+  }
+
+  function speakUnitPodcast(pack, unit) {
+    if (state.speakingPodcast) {
+      stopPodcastSpeech();
+      if (typeof window.showToast === 'function') window.showToast('Unit Audio Brief stopped.');
+      return;
+    }
+    const podSum = L(unit, 'podcastSummary');
+    const fallbackIntro = (unit.questions || []).slice(0, 4).map((q, i) =>
+      'Question ' + (i + 1) + ': ' + L(q, 'title').replace(/\$[^$]+\$/g, '') + '. ' + L(q.examSkeleton, 'intro').replace(/\$[^$]+\$/g, '')
+    ).join(' ');
+    const script = (podSum || fallbackIntro || (L(pack.meta, 'subject') + ', ' + L(unit, 'unitTitle'))).trim();
+
+    if ('speechSynthesis' in window && script) {
+      try {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(script);
+        utt.lang = state.lang === 'hi' ? 'hi-IN' : 'en-IN';
+        utt.rate = 0.98;
+        utt.onend = () => stopPodcastSpeech();
+        utt.onerror = () => stopPodcastSpeech();
+        state.speakingPodcast = true;
+        const podBtn = document.getElementById('acad-v2-dock-podcast');
+        if (podBtn) podBtn.classList.add('is-speaking');
+        window.speechSynthesis.speak(utt);
+        if (typeof window.showToast === 'function') window.showToast('Playing Unit Audio Brief (tap again to stop).');
+        return;
+      } catch (_) {}
+    }
+    const legacyPod = document.getElementById('acad-home-btn-podcast') || document.querySelector('[data-amode="podcast"]');
+    if (legacyPod) legacyPod.click();
+    else if (typeof window.showToast === 'function') window.showToast('Audio speech unavailable on this browser.');
+  }
+
+  function startUnitRecall(pack, unit) {
+    const queue = [];
+    (unit.questions || []).forEach((q, qi) => {
+      (q.learnCards || []).forEach((c) => {
+        const prompt = L(c, 'recallPrompt') || L(c, 'heading');
+        const answer = L(c, 'recallAnswer') || L(c, 'body');
+        if (prompt && answer) {
+          queue.push({ qIdx: qi, card: c });
+        }
+      });
+    });
+    if (!queue.length) {
+      if (typeof window.showToast === 'function') window.showToast('No recall cards in this unit yet.');
+      return;
+    }
+    state.runMode = 'unit_recall';
+    state.runnerOpen = true;
+    state.unitRecallQueue = queue;
+    state.unitRecallRevealed = false;
+    state.unitRecallDone = 0;
+    state.unitRecallTotal = queue.length;
+    const el = document.getElementById('acad-v2-runner');
+    if (el) el.classList.add('is-open');
+    document.body.classList.add('acad-v2-runner-open'); document.getElementById('toast')?.classList.remove('show');
+    updateRunnerLangBtn();
+    renderRunner();
+  }
+
+  function openPrintModal(scope) {
+    state.pendingPrintScope = scope || 'unit';
+    const pm = document.getElementById('acad-v2-print-modal');
+    if (pm) pm.classList.add('is-open');
+    else {
+      const pack = getActivePack();
+      if (pack) printExamSheet(pack, pack.units[state.activeUnitIdx], state.lang, scope);
+    }
+  }
+
+  function printExamSheet(pack, unit, forceLang, scope) {
+    const pm = document.getElementById('acad-v2-print-modal');
+    if (pm) pm.classList.remove('is-open');
+    const targetQs = scope === 'single' ? [unit.questions[state.runQIdx]] : (unit.questions || []);
+    const langTag = forceLang === 'hi' ? 'हिन्दी + Eng' : 'English';
+    const bodyHtml = targetQs.map((q, i) => {
+      const qNum = scope === 'single' ? (state.runQIdx + 1) : (i + 1);
+      const sk = q.examSkeleton || {};
+      const rubric = LArr(sk, 'markingRubric', forceLang);
+      const rubricHtml = rubric.length
+        ? '<div class="rubric">' + rubric.map(r => `<span class="rchip">${escHtml(r.part)}: <strong>${escHtml(r.marks)}</strong></span>`).join('') + '</div>'
+        : '';
+      const heads = (sk.headings || []).map(h =>
+        `<h4>${renderText(L(h, 'title', forceLang))}</h4><ul>${LArr(h, 'points', forceLang).map(pt => `<li>${renderText(pt)}</li>`).join('')}</ul>`
+      ).join('');
+      const fms = (sk.formulas || []).length
+        ? `<div class="fbox"><strong>Key Formulas:</strong> ${(sk.formulas || []).map(f => `<span class="fm">${renderText(f)}</span>`).join(' · ')}</div>`
+        : '';
+      const svgSrc = sk.examDiagramSvg || ((q.learnCards || []).find(c => c.diagramSvg) || {}).diagramSvg || '';
+      const diag = svgSrc ? `<div class="diag">${safeSvg(svgSrc)}</div>` : '';
+      const tips = L(sk, 'examinerTips', forceLang);
+      return `<section class="qblk">
+        <div class="qmeta">Q${qNum} · ${escHtml(q.marks)} ${q.pyqYears ? '· ' + escHtml(q.pyqYears) : ''}</div>
+        <h3>${renderText(L(q, 'title', forceLang))}</h3>
+        ${rubricHtml}
+        ${L(sk, 'intro', forceLang) ? `<p><strong>Intro:</strong> ${renderText(L(sk, 'intro', forceLang))}</p>` : ''}
+        ${heads}${fms}${diag}
+        ${tips ? `<p class="tip"><strong>Examiner Tip:</strong> ${renderText(tips)}</p>` : ''}
+        ${L(sk, 'conclusion', forceLang) ? `<p><strong>Conclusion:</strong> ${renderText(L(sk, 'conclusion', forceLang))}</p>` : ''}
+      </section>`;
+    }).join('');
+    const printCss = `@page{size:A4;margin:14mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body,#acad-v2-inline-print-root{font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:0 auto;color:#0f172a;background:#ffffff;line-height:1.58;padding:12px 16px;}h1{font-size:1.25rem;margin:0 0 4px;}h3{font-size:1.02rem;margin:4px 0 8px;}h4{font-size:0.92rem;margin:10px 0 4px;color:#1e3a8a;}p,li{font-size:0.88rem;}ul{margin:4px 0 8px 18px;padding:0;}.sub{color:#475569;font-size:0.82rem;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;}.qblk{border:1px solid #cbd5e1;border-radius:10px;padding:14px 16px;margin-bottom:14px;page-break-inside:avoid;}.qmeta{font-size:0.74rem;font-weight:800;color:#2563eb;text-transform:uppercase;}.rubric{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;}.rchip{font-size:0.74rem;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:2px 7px;border-radius:6px;}.fbox{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:0.85rem;}.fm{display:inline-block;margin-right:6px;}.diag{margin:10px 0;max-width:440px;border-radius:8px;overflow:hidden;background:#0f172a;}.diag svg{width:100%;height:auto;display:block;}.tip{background:#fffbeb;border-left:3px solid #f59e0b;padding:7px 10px;border-radius:6px;}.acad-v2-hl{background:#fef08a;padding:0 3px;border-radius:3px;}.m-math{font-family:'Cambria Math','Times New Roman',Georgia,serif;font-size:1.04em;letter-spacing:0.01em;color:#000000;}.m-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.12;font-size:0.9em;}.m-num{padding:0 4px 1px;border-bottom:1.3px solid #000000;text-align:center;}.m-den{padding:1px 4px 0;text-align:center;}.m-sqrt-wrap{display:inline-flex;align-items:baseline;white-space:nowrap;}.m-rad{font-size:1.12em;margin-right:1px;}.m-sqrt{border-top:1.3px solid #000000;padding:0 3px 0 2px;line-height:1.15;}@media print{.noprint{display:none!important;}}`;
+    const sheetInner = `<h1>${escHtml(L(pack.meta, 'subject', forceLang))}</h1><div class="sub">${escHtml(L(unit, 'unitTitle', forceLang))} · ${escHtml(pack.meta.university)} · ${langTag}</div>${bodyHtml}`;
+    const win = window.open('', '_blank');
+    if (win) {
+      win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escHtml(L(pack.meta, 'subject', forceLang))} - ${escHtml(L(unit, 'unitTitle', forceLang))} (${langTag})</title><style>${printCss}</style></head><body><div class="noprint" style="text-align:right;margin-bottom:10px;"><button onclick="window.print()" style="padding:7px 14px;border-radius:8px;border:none;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;">Print / Save as PDF</button></div>${sheetInner}</body></html>`);
+      win.document.close();
+      setTimeout(() => { try { win.print(); } catch (_) {} }, 250);
+      return;
+    }
+    // A2: In-page @media print fallback for iPad Safari & Android standalone PWAs where popups are blocked
+    let pRoot = document.getElementById('acad-v2-inline-print-root');
+    if (pRoot) pRoot.remove();
+    pRoot = document.createElement('div');
+    pRoot.id = 'acad-v2-inline-print-root';
+    pRoot.innerHTML = `<style id="acad-v2-inline-print-css">@media screen{#acad-v2-inline-print-root{display:none!important;}}@media print{html,body{background:#ffffff!important;color:#0f172a!important;}body > *:not(#acad-v2-inline-print-root){display:none!important;}#acad-v2-inline-print-root{display:block!important;}}${printCss}</style>${sheetInner}`;
+    document.body.appendChild(pRoot);
+    const cleanup = () => { const el = document.getElementById('acad-v2-inline-print-root'); if (el) el.remove(); window.removeEventListener('afterprint', cleanup); };
+    window.addEventListener('afterprint', cleanup);
+    setTimeout(() => { try { window.print(); } catch (_) {} }, 120);
+    setTimeout(cleanup, 15000);
+  }
+
+  function renderDashboard() {
+    const stage = document.getElementById('acad-v2-stage');
+    if (!stage) return;
+    const pack = getActivePack();
+    if (!pack) {
+      syncLegacyVisibility(false);
+      stage.innerHTML = '';
+      return;
+    }
+    syncLegacyVisibility(true);
+    if (state.showLegacyView) return;
+
+    if (state.activeUnitIdx >= pack.units.length) state.activeUnitIdx = 0;
+    const unit = pack.units[state.activeUnitIdx];
+
+    let totalQs = 0, masteredQs = 0;
+    pack.units.forEach(u => {
+      u.questions.forEach(q => {
+        totalQs++;
+        const pr = getQProg(pack.id, q.id);
+        if (pr.learnDone && pr.proDone) masteredQs++;
+      });
+    });
+    const pct = totalQs ? Math.round((masteredQs / totalQs) * 100) : 0;
+
+    const packSelectHtml = state.packs.length > 1
+      ? `<select class="acad-v2-pack-select" id="acad-v2-pack-select" aria-label="Switch Subject Pack">${state.packs.map(p => `<option value="${escHtml(p.id)}" ${p.id === pack.id ? 'selected' : ''}>${escHtml(L(p.meta, 'subject'))}</option>`).join('')}</select>`
+      : '';
+
+    const unitPillsHtml = pack.units.map((u, idx) => {
+      let uDone = 0;
+      u.questions.forEach(q => { const pr = getQProg(pack.id, q.id); if (pr.learnDone && pr.proDone) uDone++; });
+      return `<button type="button" class="acad-v2-unit-pill ${idx === state.activeUnitIdx ? 'is-active' : ''}" data-unit-idx="${idx}">
+        <span>Unit ${u.unitNo}</span><span class="acad-v2-unit-count">${uDone}/${u.questions.length}</span>
+      </button>`;
+    }).join('');
+
+    const buckets = new Set((unit.questions || []).map(q => getMarkBucket(q.marks)));
+    const marksBarHtml = (unit.questions.length >= 2 && buckets.size >= 2) ? `
+      <div class="acad-v2-marks-bar" role="group" aria-label="Filter by Marks">
+        <button type="button" class="acad-v2-mark-pill ${state.marksFilter === 'all' ? 'is-active' : ''}" data-mfilter="all">All (${unit.questions.length})</button>
+        ${buckets.has('long') ? `<button type="button" class="acad-v2-mark-pill ${state.marksFilter === 'long' ? 'is-active' : ''}" data-mfilter="long">10–15M Long</button>` : ''}
+        ${buckets.has('medium') ? `<button type="button" class="acad-v2-mark-pill ${state.marksFilter === 'medium' ? 'is-active' : ''}" data-mfilter="medium">5–7M Medium</button>` : ''}
+        ${buckets.has('short') ? `<button type="button" class="acad-v2-mark-pill ${state.marksFilter === 'short' ? 'is-active' : ''}" data-mfilter="short">2–4M Short</button>` : ''}
+      </div>` : '';
+
+    const qFilter = state.searchQuery.trim().toLowerCase();
+    const filteredQs = (unit.questions || []).map((q, qi) => ({ q, qi })).filter(({ q }) => {
+      if (state.marksFilter !== 'all' && getMarkBucket(q.marks) !== state.marksFilter) return false;
+      if (!qFilter) return true;
+      return (q.title + ' ' + q.title_hi + ' ' + q.pyqYears + ' ' + q.marks).toLowerCase().includes(qFilter);
+    });
+
+    const qCardsHtml = filteredQs.length ? filteredQs.map(({ q, qi }) => {
+      const pr = getQProg(pack.id, q.id);
+      const learnCount = (q.learnCards || []).length;
+      const proCount = (q.proMcqs || []).length;
+      const isUnlocked = pr.proDone || proCount === 0;
+      const ctaLabel = !pr.learnDone && learnCount > 0
+        ? `Start Learn (${learnCount} Cards) →`
+        : (!pr.proDone && proCount > 0 ? `Start Pro MCQs (${proCount}) →` : 'Review Exam Skeleton ✓');
+      const startStage = !pr.learnDone && learnCount > 0 ? 'learn' : (!pr.proDone && proCount > 0 ? 'pro' : 'skeleton');
+
+      return `<article class="acad-v2-q-card">
+        <div class="acad-v2-q-head">
+          <span class="acad-v2-badge acad-v2-badge-num">Q${qi + 1}</span>
+          <span class="acad-v2-badge acad-v2-badge-marks">${escHtml(q.marks)}</span>
+          ${q.pyqYears ? `<span class="acad-v2-badge acad-v2-badge-pyq">${escHtml(q.pyqYears)}</span>` : ''}
+        </div>
+        <h3 class="acad-v2-q-title">${renderText(L(q, 'title'))}</h3>
+        <div class="acad-v2-stages">
+          <div class="acad-v2-stage-pill ${pr.learnDone ? 'is-done' : 'is-active'}">${pr.learnDone ? '✓ Learn' : '1. Learn'} (${learnCount})</div>
+          <div class="acad-v2-stage-pill ${pr.proDone ? 'is-done' : (pr.learnDone ? 'is-active' : '')}">${pr.proDone ? '✓ Pro' : '2. Pro'} (${proCount})</div>
+          <div class="acad-v2-stage-pill ${isUnlocked ? 'is-done' : ''}">${isUnlocked ? '🔓 Skeleton' : '🔒 Skeleton'}</div>
+        </div>
+        <div class="acad-v2-q-actions">
+          <button type="button" class="acad-v2-cta ${isUnlocked ? 'is-unlocked' : ''}" data-open-q="${qi}" data-open-stage="${startStage}">${ctaLabel}</button>
+          <button type="button" class="acad-v2-peek-btn" data-open-q="${qi}" data-open-stage="skeleton" title="Quick Peek Exam Answer">Peek</button>
+        </div>
+      </article>`;
+    }).join('') : `<div class="acad-v2-q-card" style="text-align:center;opacity:0.75;">No questions match the current filter in this unit.</div>`;
+
+    stage.innerHTML = `
+      <div class="acad-v2-hero">
+        <div class="acad-v2-hero-top">
+          <div class="acad-v2-hero-meta">
+            <div class="acad-v2-kicker">${escHtml(pack.meta.university)} · ${escHtml(pack.meta.course)}${pack.meta.semester ? ' · ' + escHtml(pack.meta.semester) : ''}</div>
+            <h2 class="acad-v2-subject">${escHtml(L(pack.meta, 'subject'))}</h2>
+          </div>
+          <div class="acad-v2-hero-actions">
+            <div class="acad-v2-lang-pill" id="acad-v2-lang-toggle" role="group" aria-label="Language Mode">
+              <button type="button" class="acad-v2-lang-opt ${state.lang === 'en' ? 'is-active' : ''}" data-set-lang="en">EN</button>
+              <button type="button" class="acad-v2-lang-opt ${state.lang === 'hi' ? 'is-active' : ''}" data-set-lang="hi">हिं+EN</button>
+            </div>
+            ${packSelectHtml}
+            <button type="button" class="acad-v2-icon-btn" id="acad-v2-export-pack" title="Export Subject JSON">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button type="button" class="acad-v2-icon-btn" id="acad-v2-del-pack" title="Remove Subject Pack">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="acad-v2-prog-row">
+          <div class="acad-v2-prog-track"><div class="acad-v2-prog-fill" style="width:${pct}%"></div></div>
+          <span>${masteredQs}/${totalQs} Mastered (${pct}%)</span>
+        </div>
+      </div>
+
+      <div class="acad-v2-units-bar" role="tablist" aria-label="Units">${unitPillsHtml}</div>
+
+      <div style="font-size:0.84rem;font-weight:800;opacity:0.84;padding:0 2px;">${escHtml(L(unit, 'unitTitle'))}</div>
+      ${marksBarHtml}
+
+      <div class="acad-v2-q-list">${qCardsHtml}</div>
+
+      <div class="acad-v2-dock" aria-label="Unit Tools">
+        <button type="button" class="acad-v2-dock-btn ${state.speakingPodcast ? 'is-speaking' : ''}" id="acad-v2-dock-podcast">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          <span>${state.speakingPodcast ? 'Stop Audio' : 'Unit Podcast'}</span>
+        </button>
+        <button type="button" class="acad-v2-dock-btn" id="acad-v2-dock-recall">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Unit Recall</span>
+        </button>
+        <button type="button" class="acad-v2-dock-btn" id="acad-v2-dock-print">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print Sheet</span>
+        </button>
+      </div>
+    `;
+
+    stage.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.setLang));
+    });
+    stage.querySelectorAll('[data-mfilter]').forEach(btn => {
+      btn.addEventListener('click', () => { state.marksFilter = btn.dataset.mfilter; renderDashboard(); });
+    });
+    const sel = document.getElementById('acad-v2-pack-select');
+    if (sel) sel.addEventListener('change', () => {
+      stopPodcastSpeech();
+      state.activePackId = sel.value;
+      state.activeUnitIdx = 0;
+      state.marksFilter = 'all';
+      try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
+      renderDashboard();
+    });
+    const expBtn = document.getElementById('acad-v2-export-pack');
+    if (expBtn) expBtn.addEventListener('click', () => exportActivePackJson(pack));
+    const delBtn = document.getElementById('acad-v2-del-pack');
+    if (delBtn) delBtn.addEventListener('click', () => {
+      stopPodcastSpeech();
+      state.packs = state.packs.filter(p => p.id !== pack.id);
+      savePacks(state.packs);
+      state.activePackId = state.packs[0] ? state.packs[0].id : '';
+      try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
+      renderDashboard();
+      if (typeof window.showToast === 'function') window.showToast('Removed "' + pack.meta.subject + '" from Academic Studio.');
+    });
+    stage.querySelectorAll('[data-unit-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopPodcastSpeech();
+        state.activeUnitIdx = Number(btn.dataset.unitIdx) || 0;
+        state.marksFilter = 'all';
+        renderDashboard();
+      });
+    });
+    stage.querySelectorAll('[data-open-q]').forEach(btn => {
+      btn.addEventListener('click', () => openRunner(Number(btn.dataset.openQ) || 0, btn.dataset.openStage || 'learn'));
+    });
+    const podBtn = document.getElementById('acad-v2-dock-podcast');
+    if (podBtn) podBtn.addEventListener('click', () => speakUnitPodcast(pack, unit));
+    const recBtn = document.getElementById('acad-v2-dock-recall');
+    if (recBtn) recBtn.addEventListener('click', () => startUnitRecall(pack, unit));
+    const prtBtn = document.getElementById('acad-v2-dock-print');
+    if (prtBtn) prtBtn.addEventListener('click', () => openPrintModal('unit'));
+  }
+
+  function openRunner(qIdx, stageName) {
+    const pack = getActivePack();
+    if (!pack) return;
+    const unit = pack.units[state.activeUnitIdx];
+    const q = unit.questions[qIdx];
+    if (!q) return;
+    stopPodcastSpeech();
+    state.runMode = 'question';
+    state.runnerOpen = true;
+    state.runQIdx = qIdx;
+    state.runStage = stageName || 'learn';
+    state.learnIdx = 0;
+    state.microRevealed = false;
+    state.skelBlur = false;
+    state.proQueue = (q.proMcqs || []).map((_, i) => i);
+    state.proAnswered = false;
+    state.proSelected = -1;
+    state.proCorrectSet = new Set();
+    const el = document.getElementById('acad-v2-runner');
+    if (el) el.classList.add('is-open');
+    document.body.classList.add('acad-v2-runner-open'); document.getElementById('toast')?.classList.remove('show');
+    updateRunnerLangBtn();
+    renderRunner();
+  }
+
+  function closeRunner() {
+    state.runnerOpen = false;
+    const el = document.getElementById('acad-v2-runner');
+    if (el) el.classList.remove('is-open');
+    document.body.classList.remove('acad-v2-runner-open');
+    renderDashboard();
+  }
+
+  function renderRunner() {
+    const pack = getActivePack();
+    if (!pack) return;
+    const unit = pack.units[state.activeUnitIdx];
+    const tLearn = document.getElementById('acad-v2-tab-learn');
+    const tPro = document.getElementById('acad-v2-tab-pro');
+    const tSkel = document.getElementById('acad-v2-tab-skel');
+    const pillsWrap = document.querySelector('.acad-v2-run-stage-pills');
+    const progFill = document.getElementById('acad-v2-run-prog-fill');
+    const counter = document.getElementById('acad-v2-run-counter');
+    const inner = document.getElementById('acad-v2-run-inner');
+    const foot = document.getElementById('acad-v2-run-foot-inner');
+    if (!inner || !foot) return;
+
+    if (state.runMode === 'unit_recall') {
+      if (pillsWrap) pillsWrap.style.display = 'none';
+      const remaining = state.unitRecallQueue.length;
+      const pct = state.unitRecallTotal ? Math.round((state.unitRecallDone / state.unitRecallTotal) * 100) : 100;
+      if (progFill) progFill.style.width = pct + '%';
+      if (counter) counter.textContent = remaining ? `${state.unitRecallDone + 1}/${state.unitRecallTotal}` : 'Done';
+
+      if (!remaining) {
+        inner.innerHTML = `
+          <div class="acad-v2-card" style="text-align:center;padding:28px 20px;">
+            <div class="acad-v2-kicker" style="color:#10b981;">Unit Rapid Recall Complete</div>
+            <h3 style="margin:6px 0 8px;">All ${state.unitRecallTotal} Core Concepts Recalled!</h3>
+            <p style="font-size:0.9rem;opacity:0.82;">Your Unit ${unit.unitNo} active memory hooks are locked in.</p>
+          </div>
+        `;
+        foot.innerHTML = `<button type="button" class="acad-v2-cta is-unlocked" id="acad-v2-back-unit">Back to Unit Dashboard</button>`;
+        document.getElementById('acad-v2-back-unit')?.addEventListener('click', closeRunner);
+        return;
+      }
+
+      const item = state.unitRecallQueue[0];
+      const prompt = L(item.card, 'recallPrompt') || L(item.card, 'heading');
+      const answer = L(item.card, 'recallAnswer') || L(item.card, 'body');
+      const kicker = L(item.card, 'kicker');
+      inner.innerHTML = `
+        <div class="acad-v2-card">
+          <div class="acad-v2-kicker">Unit Rapid Recall · Q${item.qIdx + 1} · ${escHtml(kicker)}</div>
+          <h3 style="margin:6px 0 12px;font-size:1.05rem;">${renderText(prompt)}</h3>
+          ${state.unitRecallRevealed
+            ? `<div class="acad-v2-micro-veil is-revealed" style="cursor:default;">${renderText(answer)}</div>`
+            : `<div class="acad-v2-ur-hint" id="acad-v2-ur-reveal" role="button" tabindex="0">Tap here or use the button below to reveal</div>`}
+        </div>
+      `;
+      document.getElementById('acad-v2-ur-reveal')?.addEventListener('click', () => { state.unitRecallRevealed = true; renderRunner(); });
+      foot.innerHTML = state.unitRecallRevealed
+        ? `<button type="button" class="acad-v2-peek-btn" id="acad-v2-ur-again" style="flex:1;border-color:#ef4444;color:#ef4444;">Repeat Again ↻</button>
+           <button type="button" class="acad-v2-cta is-unlocked" id="acad-v2-ur-gotit" style="flex:1.4;">Got It ✓</button>`
+        : `<button type="button" class="acad-v2-cta" id="acad-v2-ur-reveal-cta">Reveal Answer</button>`;
+      document.getElementById('acad-v2-ur-reveal-cta')?.addEventListener('click', () => { state.unitRecallRevealed = true; renderRunner(); });
+      document.getElementById('acad-v2-ur-again')?.addEventListener('click', () => {
+        const cur = state.unitRecallQueue.shift();
+        state.unitRecallQueue.push(cur);
+        state.unitRecallRevealed = false;
+        renderRunner();
+      });
+      document.getElementById('acad-v2-ur-gotit')?.addEventListener('click', () => {
+        state.unitRecallQueue.shift();
+        state.unitRecallDone++;
+        state.unitRecallRevealed = false;
+        renderRunner();
+      });
+      return;
+    }
+
+    if (pillsWrap) pillsWrap.style.display = 'inline-flex';
+    const q = unit.questions[state.runQIdx];
+    const pr = getQProg(pack.id, q.id);
+
+    [tLearn, tPro, tSkel].forEach(el => { if (el) el.classList.remove('is-active', 'is-done'); });
+    if (tLearn) { if (state.runStage === 'learn') tLearn.classList.add('is-active'); else if (pr.learnDone) tLearn.classList.add('is-done'); }
+    if (tPro) { if (state.runStage === 'pro') tPro.classList.add('is-active'); else if (pr.proDone) tPro.classList.add('is-done'); }
+    if (tSkel) { if (state.runStage === 'skeleton') tSkel.classList.add('is-active'); else if (pr.skelDone) tSkel.classList.add('is-done'); }
+
+    if (state.runStage === 'learn') {
+      const cards = q.learnCards || [];
+      if (!cards.length) { state.runStage = 'pro'; renderRunner(); return; }
+      if (state.learnIdx >= cards.length) state.learnIdx = cards.length - 1;
+      const card = cards[state.learnIdx];
+      const total = cards.length;
+      if (progFill) progFill.style.width = Math.round(((state.learnIdx + 1) / total) * 100) + '%';
+      if (counter) counter.textContent = `${state.learnIdx + 1}/${total}`;
+
+      const formulaHtml = card.formula ? `<div class="acad-v2-formula-pill">${renderText(card.formula)}</div>` : '';
+      const svgHtml = card.diagramSvg ? `<div class="acad-v2-svg-stage">${safeSvg(card.diagramSvg)}</div>` : '';
+
+      const analogyTxt = L(card, 'analogy');
+      const analogyHtml = analogyTxt
+        ? `<div class="acad-v2-analogy-box"><div class="acad-v2-analogy-lbl">${state.lang === 'hi' ? 'व्यावहारिक उदाहरण (Analogy)' : 'Everyday Analogy'}</div><div>${renderText(analogyTxt)}</div></div>`
+        : '';
+
+      const cmpObj = (state.lang === 'hi' && card.compare_hi) ? card.compare_hi : card.compare;
+      const compareHtml = (cmpObj && Array.isArray(cmpObj.headers) && Array.isArray(cmpObj.rows))
+        ? `<div class="acad-v2-compare-box">
+            ${cmpObj.title ? `<div class="acad-v2-compare-title">${renderText(cmpObj.title)}</div>` : ''}
+            <table class="acad-v2-compare-tbl">
+              <thead><tr>${cmpObj.headers.map(h => `<th>${renderText(h)}</th>`).join('')}</tr></thead>
+              <tbody>${cmpObj.rows.map(r => `<tr>${r.map(cell => `<td>${renderText(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+          </div>`
+        : '';
+
+      const rPrompt = L(card, 'recallPrompt');
+      const rAns = L(card, 'recallAnswer');
+      const microHtml = (rPrompt && rAns)
+        ? `<div class="acad-v2-micro-box">
+            <div class="acad-v2-micro-q">${renderText(rPrompt)}</div>
+            <button type="button" class="acad-v2-micro-veil ${state.microRevealed ? 'is-revealed' : ''}" id="acad-v2-micro-btn">
+              ${state.microRevealed ? renderText(rAns) : (state.lang === 'hi' ? 'सोचिए और उत्तर देखने के लिए टैप करें' : 'Tap to Recall & Reveal Answer')}
+            </button>
+          </div>`
+        : '';
+
+      const hookTxt = L(card, 'hook');
+      inner.innerHTML = `
+        <div style="font-size:0.78rem;font-weight:700;opacity:0.75;">Q${state.runQIdx + 1} · ${renderText(L(q, 'title'))}</div>
+        <div class="acad-v2-card">
+          <div class="acad-v2-kicker">${escHtml(L(card, 'kicker'))}</div>
+          <h3 style="margin:4px 0 10px;font-size:1.08rem;">${renderText(L(card, 'heading'))}</h3>
+          ${formulaHtml}
+          <div class="acad-v2-learn-body">${renderText(L(card, 'body'))}</div>
+          ${svgHtml}
+          ${analogyHtml}
+          ${compareHtml}
+          ${microHtml}
+          ${hookTxt ? `<div class="acad-v2-hook-box">${renderText(hookTxt)}</div>` : ''}
+        </div>
+      `;
+
+      const microBtn = document.getElementById('acad-v2-micro-btn');
+      if (microBtn && !state.microRevealed) {
+        microBtn.addEventListener('click', () => { state.microRevealed = true; renderRunner(); });
+      }
+
+      const isLast = state.learnIdx >= total - 1;
+      foot.innerHTML = `
+        <button type="button" class="acad-v2-peek-btn" id="acad-v2-prev-card" ${state.learnIdx === 0 ? 'disabled style="opacity:0.45;"' : ''}>← Prev</button>
+        <button type="button" class="acad-v2-cta" id="acad-v2-next-card">${isLast ? `Start Pro MCQs (${(q.proMcqs || []).length}) →` : 'Next Concept →'}</button>
+      `;
+      document.getElementById('acad-v2-prev-card')?.addEventListener('click', () => {
+        if (state.learnIdx > 0) { state.learnIdx--; state.microRevealed = false; renderRunner(); }
+      });
+      document.getElementById('acad-v2-next-card')?.addEventListener('click', () => {
+        if (!isLast) { state.learnIdx++; state.microRevealed = false; renderRunner(); }
+        else {
+          pr.learnDone = true;
+          saveProgress(state.progress);
+          state.runStage = (q.proMcqs && q.proMcqs.length) ? 'pro' : 'skeleton';
+          renderRunner();
+        }
+      });
+      return;
+    }
+
+    if (state.runStage === 'pro') {
+      const mcqs = q.proMcqs || [];
+      if (!mcqs.length) { pr.proDone = true; saveProgress(state.progress); state.runStage = 'skeleton'; renderRunner(); return; }
+      if (!state.proQueue.length) {
+        pr.proDone = true;
+        saveProgress(state.progress);
+        state.runStage = 'skeleton';
+        renderRunner();
+        return;
+      }
+      const curIdx = state.proQueue[0];
+      const m = mcqs[curIdx];
+      const masteredCount = state.proCorrectSet.size;
+      if (progFill) progFill.style.width = Math.round((masteredCount / mcqs.length) * 100) + '%';
+      if (counter) counter.textContent = `${masteredCount}/${mcqs.length}`;
+
+      const optsArr = LArr(m, 'opts');
+      const keys = ['A', 'B', 'C', 'D'];
+      const optsHtml = optsArr.map((opt, oi) => {
+        let cls = '';
+        if (state.proAnswered) {
+          if (oi === m.ans) cls = 'is-correct';
+          else if (oi === state.proSelected) cls = 'is-wrong';
+        }
+        return `<button type="button" class="acad-v2-opt-btn ${cls}" data-opt-idx="${oi}" ${state.proAnswered ? 'disabled' : ''}>
+          <span class="acad-v2-opt-key">${keys[oi] || oi + 1}</span>
+          <span>${renderText(opt)}</span>
+        </button>`;
+      }).join('');
+
+      const expTxt = L(m, 'exp');
+      const expHtml = state.proAnswered && expTxt
+        ? `<div class="acad-v2-exp-box"><strong>${state.proSelected === m.ans ? '✓ Correct — ' : '✕ Retry queued — '}</strong>${renderText(expTxt)}</div>`
+        : '';
+
+      inner.innerHTML = `
+        <div style="font-size:0.78rem;font-weight:700;opacity:0.75;">Stage 2 · Pro MCQ Mastery (${masteredCount}/${mcqs.length} locked)</div>
+        <div class="acad-v2-card">
+          <div class="acad-v2-kicker">Active Recall Check</div>
+          <div class="acad-v2-mcq-q">${renderText(L(m, 'q'))}</div>
+          <div class="acad-v2-opt-list">${optsHtml}</div>
+          ${expHtml}
+        </div>
+      `;
+
+      inner.querySelectorAll('[data-opt-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.proAnswered) return;
+          state.proAnswered = true;
+          state.proSelected = Number(btn.dataset.optIdx);
+          if (state.proSelected === m.ans) {
+            state.proCorrectSet.add(curIdx);
+          }
+          renderRunner();
+        });
+      });
+
+      const willFinish = state.proAnswered && state.proSelected === m.ans && state.proQueue.length === 1;
+      foot.innerHTML = `
+        <button type="button" class="acad-v2-cta ${willFinish ? 'is-unlocked' : ''}" id="acad-v2-next-pro" ${!state.proAnswered ? 'disabled style="opacity:0.48;"' : ''}>
+          ${willFinish ? 'Unlock Exam Skeleton 🔓' : (state.proAnswered && state.proSelected !== m.ans ? 'Next (Retry Queued) →' : 'Continue →')}
+        </button>
+      `;
+      document.getElementById('acad-v2-next-pro')?.addEventListener('click', () => {
+        if (!state.proAnswered) return;
+        const doneIdx = state.proQueue.shift();
+        if (state.proSelected !== m.ans) state.proQueue.push(doneIdx);
+        state.proAnswered = false;
+        state.proSelected = -1;
+        renderRunner();
+      });
+      return;
+    }
+
+    // STAGE 3: EXAM-READY LONG ANSWER SKELETON (Topper Answer Studio)
+    pr.skelDone = true;
+    saveProgress(state.progress);
+    if (progFill) progFill.style.width = '100%';
+    if (counter) counter.textContent = '✓';
+
+    const sk = q.examSkeleton || {};
+    const rubricArr = LArr(sk, 'markingRubric');
+    const rubricHtml = rubricArr.length
+      ? `<div class="acad-v2-rubric-bar">${rubricArr.map(r => `<span class="acad-v2-rubric-chip">${escHtml(r.part)} · ${escHtml(r.marks)}</span>`).join('')}</div>`
+      : '';
+
+    const headingsHtml = (sk.headings || []).map(h => `
+      <div class="acad-v2-skel-sec">
+        <h4>${renderText(L(h, 'title'))}</h4>
+        <ul>${LArr(h, 'points').map(pt => `<li class="acad-v2-skel-pt ${state.skelBlur ? 'is-blurred' : ''}">${renderText(pt)}</li>`).join('')}</ul>
+      </div>
+    `).join('');
+
+    const formulasHtml = (sk.formulas && sk.formulas.length)
+      ? `<div class="acad-v2-skel-sec"><h4>Key Formulas & Equations</h4><ul>${sk.formulas.map(f => `<li>${renderText(f)}</li>`).join('')}</ul></div>`
+      : '';
+
+    const diagSvgSrc = sk.examDiagramSvg || ((q.learnCards || []).find(c => c.diagramSvg) || {}).diagramSvg || '';
+    const diagHtml = diagSvgSrc
+      ? `<div class="acad-v2-skel-sec"><h4>${state.lang === 'hi' ? 'Answer Sheet में बनाने योग्य Diagram' : 'Exam-Hall Diagram Sketch'}</h4><div class="acad-v2-svg-stage">${safeSvg(diagSvgSrc)}</div></div>`
+      : '';
+
+    const introTxt = L(sk, 'intro');
+    const tipsTxt = L(sk, 'examinerTips');
+    const conclTxt = L(sk, 'conclusion');
+
+    inner.innerHTML = `
+      <div class="acad-v2-card">
+        <div class="acad-v2-skel-toolbar">
+          <div class="acad-v2-kicker" style="color:#10b981;margin:0;">Stage 3 · Exam-Ready Answer Skeleton (${escHtml(q.marks)})</div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="acad-v2-skel-blur-btn ${state.skelBlur ? 'is-active' : ''}" id="acad-v2-skel-blur-btn">${state.skelBlur ? 'Reveal Points' : 'Blur Self-Test'}</button>
+            <button type="button" class="acad-v2-peek-btn" id="acad-v2-print-single" style="padding:5px 9px;font-size:0.74rem;">PDF</button>
+          </div>
+        </div>
+        <h3 style="margin:4px 0 8px;font-size:1.06rem;">${renderText(L(q, 'title'))}</h3>
+        ${rubricHtml}
+        ${introTxt ? `<div class="acad-v2-skel-sec"><h4>${state.lang === 'hi' ? 'परिचय (Introduction)' : 'Introduction'}</h4><div style="font-size:0.9rem;">${renderText(introTxt)}</div></div>` : ''}
+        ${headingsHtml}
+        ${formulasHtml}
+        ${diagHtml}
+        ${tipsTxt ? `<div class="acad-v2-hook-box"><strong>${state.lang === 'hi' ? 'Examiner Tip: ' : 'Examiner Tip: '}</strong>${renderText(tipsTxt)}</div>` : ''}
+        ${conclTxt ? `<div class="acad-v2-skel-sec" style="margin-top:10px;"><h4>${state.lang === 'hi' ? 'निष्कर्ष (Conclusion)' : 'Conclusion'}</h4><div style="font-size:0.9rem;">${renderText(conclTxt)}</div></div>` : ''}
+      </div>
+    `;
+
+    document.getElementById('acad-v2-skel-blur-btn')?.addEventListener('click', () => {
+      state.skelBlur = !state.skelBlur;
+      renderRunner();
+    });
+    document.getElementById('acad-v2-print-single')?.addEventListener('click', () => {
+      printExamSheet(pack, unit, state.lang, 'single');
+    });
+    inner.querySelectorAll('.acad-v2-skel-pt.is-blurred').forEach(li => {
+      li.addEventListener('click', () => li.classList.toggle('is-peeked'));
+    });
+
+    const hasNextQ = state.runQIdx < unit.questions.length - 1;
+    foot.innerHTML = hasNextQ
+      ? `<button type="button" class="acad-v2-peek-btn" id="acad-v2-back-unit">Unit Home</button>
+         <button type="button" class="acad-v2-cta is-unlocked" id="acad-v2-next-q">Next Question (Q${state.runQIdx + 2}) →</button>`
+      : `<button type="button" class="acad-v2-cta is-unlocked" id="acad-v2-finish-unit">Unit Complete · Back to Dashboard ✓</button>`;
+
+    document.getElementById('acad-v2-back-unit')?.addEventListener('click', closeRunner);
+    document.getElementById('acad-v2-finish-unit')?.addEventListener('click', closeRunner);
+    document.getElementById('acad-v2-next-q')?.addEventListener('click', () => openRunner(state.runQIdx + 1, 'learn'));
+  }
+
+  function upsertPack(newPack) {
+    const idx = state.packs.findIndex(p => p.id === newPack.id);
+    let msg = `Loaded "${newPack.meta.subject}" (${newPack.units.length} unit${newPack.units.length > 1 ? 's' : ''})`;
+    if (idx >= 0) {
+      // Smart Unit-by-Unit Merge: preserve existing unaffected units & progress!
+      const existing = state.packs[idx];
+      const unitMap = new Map();
+      (existing.units || []).forEach(u => unitMap.set(Number(u.unitNo), u));
+      (newPack.units || []).forEach(u => unitMap.set(Number(u.unitNo), u));
+      const mergedUnits = Array.from(unitMap.values()).sort((a, b) => Number(a.unitNo) - Number(b.unitNo));
+      const merged = {
+        ...existing,
+        meta: { ...existing.meta, ...newPack.meta },
+        units: mergedUnits,
+        savedAt: Date.now()
+      };
+      state.packs[idx] = merged;
+      msg = `Merged into "${merged.meta.subject}" (now ${mergedUnits.length} unit${mergedUnits.length > 1 ? 's' : ''})`;
+    } else {
+      state.packs.unshift(newPack);
+    }
+    state.activePackId = newPack.id;
+    state.activeUnitIdx = 0;
+    state.marksFilter = 'all';
+    state.showLegacyView = false;
+    savePacks(state.packs);
+    try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
+    renderDashboard();
+    if (typeof window.showToast === 'function') window.showToast(msg);
+  }
+
+  function wireEvents() {
+    const loadBtn = document.getElementById('acad-v2-load-btn');
+    const quickDemoBtn = document.getElementById('acad-v2-quick-demo-btn');
+    const modeToggleBtn = document.getElementById('acad-v2-mode-toggle');
+    const searchInput = document.getElementById('acad-home-search');
+    const modal = document.getElementById('acad-v2-import-modal');
+    const errEl = document.getElementById('acad-v2-import-err');
+    const pasteEl = document.getElementById('acad-v2-json-paste');
+    const fileEl = document.getElementById('acad-v2-file-input');
+
+    const closeModal = () => { if (modal) modal.classList.remove('is-open'); if (errEl) errEl.style.display = 'none'; };
+    if (loadBtn && modal) loadBtn.addEventListener('click', () => { if (errEl) errEl.style.display = 'none'; modal.classList.add('is-open'); });
+    if (quickDemoBtn) quickDemoBtn.addEventListener('click', () => upsertPack(normalizePack(SAMPLE_PACK)));
+    if (modeToggleBtn) modeToggleBtn.addEventListener('click', () => { state.showLegacyView = !state.showLegacyView; renderDashboard(); });
+    if (searchInput) searchInput.addEventListener('input', () => { state.searchQuery = searchInput.value || ''; if (getActivePack() && !state.showLegacyView) renderDashboard(); });
+
+    ['acad-v2-import-close', 'acad-v2-import-cancel'].forEach(id => {
+      document.getElementById(id)?.addEventListener('click', closeModal);
+    });
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    const printModal = document.getElementById('acad-v2-print-modal');
+    const closePrintModal = () => { if (printModal) printModal.classList.remove('is-open'); };
+    document.getElementById('acad-v2-print-close')?.addEventListener('click', closePrintModal);
+    if (printModal) printModal.addEventListener('click', (e) => { if (e.target === printModal) closePrintModal(); });
+    document.getElementById('acad-v2-print-en')?.addEventListener('click', () => {
+      const pack = getActivePack();
+      if (pack) printExamSheet(pack, pack.units[state.activeUnitIdx], 'en', state.pendingPrintScope);
+    });
+    document.getElementById('acad-v2-print-hi')?.addEventListener('click', () => {
+      const pack = getActivePack();
+      if (pack) printExamSheet(pack, pack.units[state.activeUnitIdx], 'hi', state.pendingPrintScope);
+    });
+
+    document.getElementById('acad-v2-run-lang-toggle')?.addEventListener('click', () => {
+      setLanguage(state.lang === 'hi' ? 'en' : 'hi');
+    });
+
+    if (fileEl) fileEl.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { if (pasteEl) pasteEl.value = String(r.result || ''); };
+      r.readAsText(f);
+    });
+
+    document.getElementById('acad-v2-import-submit')?.addEventListener('click', () => {
+      try {
+        const txt = (pasteEl && pasteEl.value || '').trim();
+        if (!txt) throw new Error('Please upload a .json file or paste JSON text first.');
+        const parsed = JSON.parse(txt);
+        const pack = normalizePack(parsed);
+        upsertPack(pack);
+        if (pasteEl) pasteEl.value = '';
+        if (fileEl) fileEl.value = '';
+        closeModal();
+      } catch (err) {
+        if (errEl) { errEl.textContent = err.message || 'Invalid JSON format.'; errEl.style.display = 'block'; }
+      }
+    });
+
+    document.getElementById('acad-v2-demo-btn')?.addEventListener('click', () => {
+      upsertPack(normalizePack(SAMPLE_PACK));
+      closeModal();
+    });
+
+    document.getElementById('acad-v2-run-close')?.addEventListener('click', closeRunner);
+    document.getElementById('acad-v2-tab-learn')?.addEventListener('click', () => { state.runStage = 'learn'; renderRunner(); });
+    document.getElementById('acad-v2-tab-pro')?.addEventListener('click', () => { state.runStage = 'pro'; renderRunner(); });
+    document.getElementById('acad-v2-tab-skel')?.addEventListener('click', () => { state.runStage = 'skeleton'; renderRunner(); });
+
+    document.addEventListener('keydown', (ev) => {
+      if (!state.runnerOpen) return;
+      if (ev.key === 'Escape') { closeRunner(); return; }
+      if (state.runMode === 'unit_recall') {
+        if (ev.key === ' ' || ev.key === 'Enter') {
+          ev.preventDefault();
+          if (!state.unitRecallRevealed) document.getElementById('acad-v2-ur-reveal-cta')?.click();
+          else document.getElementById('acad-v2-ur-gotit')?.click();
+        }
+        return;
+      }
+      if (state.runStage === 'learn') {
+        if (ev.key === 'ArrowRight' || ev.key === 'Enter') document.getElementById('acad-v2-next-card')?.click();
+        else if (ev.key === 'ArrowLeft') document.getElementById('acad-v2-prev-card')?.click();
+      } else if (state.runStage === 'pro') {
+        const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3, A: 0, B: 1, C: 2, D: 3 };
+        if (!state.proAnswered && Object.prototype.hasOwnProperty.call(map, ev.key)) {
+          const btn = document.querySelector(`[data-opt-idx="${map[ev.key]}"]`);
+          if (btn) btn.click();
+        } else if (ev.key === 'Enter' || ev.key === 'ArrowRight') {
+          document.getElementById('acad-v2-next-pro')?.click();
+        }
+      }
+    });
+  }
+
+  async function hydrateFromIdb() {
+    const idbPacks = await idbGetPacks();
+    if (Array.isArray(idbPacks) && idbPacks.length > 0) {
+      state.packs = idbPacks;
+      renderDashboard();
+    } else if (state.packs.length > 0) {
+      idbSavePacks(state.packs);
+    }
+  }
+
+  window.ShastryaAcademicV2 = {
+    version: '2.5',
+    importPack: (obj) => upsertPack(normalizePack(obj)),
+    loadSampleDemo: () => upsertPack(normalizePack(SAMPLE_PACK)),
+    setLang: setLanguage,
+    getLang: () => state.lang,
+    render: renderDashboard,
+    getPacks: () => state.packs.slice(),
+    exportProgressBundle: () => ({
+      progress: state.progress || {},
+      lang: state.lang || 'en',
+      activePackId: state.activePackId || ''
+    }),
+    importProgressBundle: (bundle) => {
+      if (!bundle || typeof bundle !== 'object') return false;
+      if (bundle.progress && typeof bundle.progress === 'object') {
+        state.progress = Object.assign({}, state.progress, bundle.progress);
+        saveProgress(state.progress);
+      }
+      if (bundle.lang === 'hi' || bundle.lang === 'en') {
+        state.lang = bundle.lang;
+        saveLang(state.lang);
+      }
+      if (typeof bundle.activePackId === 'string' && bundle.activePackId) {
+        state.activePackId = bundle.activePackId;
+        try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
+      }
+      renderDashboard();
+      return true;
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { wireEvents(); renderDashboard(); hydrateFromIdb(); });
+  } else {
+    wireEvents();
+    renderDashboard();
+    hydrateFromIdb();
+  }
+})();
+</script>
 
 </body>
 </html>
