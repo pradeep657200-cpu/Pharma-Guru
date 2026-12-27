@@ -49857,20 +49857,43 @@ ${text}` };
     const loupe = document.getElementById('pdf-loupe');
     const lCanvas = document.getElementById('pdf-loupe-canvas');
     const srcCanvas = document.getElementById('pdf-render-canvas');
-    if (!loupe || !lCanvas || !srcCanvas || !srcCanvas.width) return;
+    if (!loupe || !lCanvas || !srcCanvas || srcCanvas.width < 10 || srcCanvas.height < 10) return;
     loupe.classList.add('active');
     const topPos = clientY > 155 ? (clientY - 88) : (clientY + 88);
     const leftPos = Math.max(66, Math.min(window.innerWidth - 66, clientX));
     loupe.style.left = leftPos + 'px';
     loupe.style.top = topPos + 'px';
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetPx = Math.round(116 * dpr);
+    if (lCanvas.width !== targetPx || lCanvas.height !== targetPx) {
+      lCanvas.width = targetPx;
+      lCanvas.height = targetPx;
+    }
     const lw = lCanvas.width, lh = lCanvas.height;
     const lctx = lCanvas.getContext('2d');
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.imageSmoothingEnabled = true;
+    if (lctx.imageSmoothingQuality) lctx.imageSmoothingQuality = 'high';
     lctx.fillStyle = '#FFFFFF';
     lctx.fillRect(0, 0, lw, lh);
-    const srcPatch = Math.max(60, Math.round(srcCanvas.width * 0.16));
-    const sx = Math.round(pdfPointerNorm.x * srcCanvas.width - srcPatch / 2);
-    const sy = Math.round(pdfPointerNorm.y * srcCanvas.height - srcPatch / 2);
-    lctx.drawImage(srcCanvas, sx, sy, srcPatch, srcPatch, 0, 0, lw, lh);
+    const srcPatch = Math.max(80, Math.round(srcCanvas.width * 0.22));
+    const cxSrc = Math.round(pdfPointerNorm.x * srcCanvas.width);
+    const cySrc = Math.round(pdfPointerNorm.y * srcCanvas.height);
+    const sx = cxSrc - Math.round(srcPatch / 2);
+    const sy = cySrc - Math.round(srcPatch / 2);
+    const clampX = Math.max(0, sx);
+    const clampY = Math.max(0, sy);
+    const clampR = Math.min(srcCanvas.width, sx + srcPatch);
+    const clampB = Math.min(srcCanvas.height, sy + srcPatch);
+    const sw = clampR - clampX;
+    const sh = clampB - clampY;
+    if (sw > 0 && sh > 0) {
+      const dx = ((clampX - sx) / srcPatch) * lw;
+      const dy = ((clampY - sy) / srcPatch) * lh;
+      const dw = (sw / srcPatch) * lw;
+      const dh = (sh / srcPatch) * lh;
+      lctx.drawImage(srcCanvas, clampX, clampY, sw, sh, dx, dy, dw, dh);
+    }
   }
 
   function hideLoupePreview() {
@@ -79183,7 +79206,7 @@ ${docStyles}
       const canvases = document.querySelectorAll('canvas');
       for (let i = 0; i < canvases.length; i++) {
         const cv = canvases[i];
-        if (!cv) continue;
+        if (!cv || cv.id === 'pdf-render-canvas' || cv.id === 'pdf-loupe-canvas') continue;
         const hiddenByAnc = !!(cv.closest('.hidden, [aria-hidden="true"]'));
         const cs = (typeof getComputedStyle === 'function') ? getComputedStyle(cv) : null;
         const isHidden = hiddenByAnc || cv.offsetParent === null || (cs && (cs.display === 'none' || cs.visibility === 'hidden'));
