@@ -48866,7 +48866,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   window.__titanBatchApi = { callText: callTitanMultimodal, callStream: callTitanMultimodalStream, renderRich: renderColorfulGuruCard, hasKey: () => { try { return window.__titanBatchApi.getApiKeys().length > 0; } catch (e) { return false; } }, getApiKey: () => { try { const ks = window.__titanBatchApi.getApiKeys(); return ks[0] || ''; } catch (e) { return ''; } }, getApiKeys: () => { try { const c = getVoiceConfig() || {}; const primary = sanitizeTitanApiKey(c.apiKey); const list = []; if (primary) list.push(primary); (c.backupApiKeys || []).forEach(k => { const ck = sanitizeTitanApiKey(k); if (ck && !list.includes(ck)) list.push(ck); }); return list; } catch (e) { return []; } }, openKeyModal: () => { try { if (typeof openVoiceModal === 'function') openVoiceModal(); } catch (e) {} } };
 
   let __pgPdfDbPromise = null;
-  function openPdfDB() {
+  let __pdfActiveBinaryCache = { id: '', data: null };
+  let __pdfLoadSeq = 0;
+  let __pdfRenderSeq = 0;
+
+  function openPdfDB(forceFresh) {
+    if (forceFresh) __pgPdfDbPromise = null;
     if (__pgPdfDbPromise) return __pgPdfDbPromise;
     __pgPdfDbPromise = new Promise((resolve, reject) => {
       try {
@@ -48888,22 +48893,56 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     });
     return __pgPdfDbPromise;
   }
+  async function withPdfDB(fn) {
+    try {
+      const db = await openPdfDB(false);
+      return await fn(db);
+    } catch (e) {
+      if (e && (e.name === 'InvalidStateError' || /closing|closed/i.test(String(e.message || '')))) {
+        const freshDb = await openPdfDB(true);
+        return await fn(freshDb);
+      }
+      throw e;
+    }
+  }
   function stripPdfBinaryForMeta(rec) {
     if (!rec) return null;
     const meta = {};
     Object.keys(rec).forEach(k => { if (k !== 'data') meta[k] = rec[k]; });
     return meta;
   }
+  async function normalizePdfBytes(raw) {
+    if (!raw) return null;
+    try {
+      if (raw instanceof Uint8Array) return raw.byteLength ? raw.slice(0) : null;
+      if (raw instanceof ArrayBuffer) return raw.byteLength ? new Uint8Array(raw.slice(0)) : null;
+      if (ArrayBuffer.isView(raw)) {
+        return raw.byteLength ? new Uint8Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength)) : null;
+      }
+      if (typeof Blob !== 'undefined' && raw instanceof Blob) {
+        const ab = await raw.arrayBuffer();
+        return ab.byteLength ? new Uint8Array(ab) : null;
+      }
+      if (Array.isArray(raw) && raw.length) return new Uint8Array(raw);
+    } catch (_) {}
+    return null;
+  }
   async function savePdfToVault(rec) {
     let savedToIdb = false;
     try {
-      const db = await openPdfDB();
-      await new Promise((res, rej) => {
+      const toStore = Object.assign({}, rec);
+      if (rec.data) {
+        const safeBytes = await normalizePdfBytes(rec.data);
+        if (safeBytes) {
+          toStore.data = safeBytes.buffer.slice(0);
+          __pdfActiveBinaryCache = { id: rec.id, data: safeBytes.buffer.slice(0) };
+        }
+      }
+      await withPdfDB(db => new Promise((res, rej) => {
         const tx = db.transaction(PG_PDF_STORE, 'readwrite');
-        tx.objectStore(PG_PDF_STORE).put(rec);
+        tx.objectStore(PG_PDF_STORE).put(toStore);
         tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
-      });
-      try { db.close(); } catch (_) {}
+      }));
       savedToIdb = true;
     } catch (e) { /* Sandboxed/private fallback stays safely in __pdfMemVault */ }
     // Keep only lightweight metadata in RAM when IDB succeeded (zero 31-PDF binary bloat!)
@@ -48914,22 +48953,28 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   async function getPdfByIdFromVault(id) {
     if (!id) return null;
     try {
-      const db = await openPdfDB();
-      const rec = await new Promise((res, rej) => {
+      const rec = await withPdfDB(db => new Promise((res, rej) => {
         const tx = db.transaction(PG_PDF_STORE, 'readonly');
         const r = tx.objectStore(PG_PDF_STORE).get(id);
         r.onsuccess = () => res(r.result || null); r.onerror = () => rej(r.error);
-      });
-      try { db.close(); } catch (_) {}
-      if (rec) return rec;
+      }));
+      if (rec) {
+        if (!rec.data && __pdfActiveBinaryCache.id === id && __pdfActiveBinaryCache.data) {
+          rec.data = __pdfActiveBinaryCache.data.slice(0);
+        }
+        return rec;
+      }
     } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
-    return __pdfMemVault.find(x => x.id === id) || null;
+    const mem = __pdfMemVault.find(x => x.id === id) || null;
+    if (mem && !mem.data && __pdfActiveBinaryCache.id === id && __pdfActiveBinaryCache.data) {
+      return Object.assign({}, mem, { data: __pdfActiveBinaryCache.data.slice(0) });
+    }
+    return mem;
   }
   async function getAllPdfsFromVault() {
     // Cursor-based metadata-only scan: NEVER loads 31 PDF ArrayBuffers into iPad RAM!
     try {
-      const db = await openPdfDB();
-      const rows = await new Promise((res, rej) => {
+      const rows = await withPdfDB(db => new Promise((res, rej) => {
         const out = [];
         const tx = db.transaction(PG_PDF_STORE, 'readonly');
         const cReq = tx.objectStore(PG_PDF_STORE).openCursor();
@@ -48943,21 +48988,20 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           }
         };
         cReq.onerror = () => rej(cReq.error);
-      });
-      try { db.close(); } catch (_) {}
+      }));
       if (rows && rows.length) return rows;
     } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
     return __pdfMemVault.map(stripPdfBinaryForMeta).filter(Boolean);
   }
   async function deletePdfFromVault(id) {
     __pdfMemVault = __pdfMemVault.filter(x => x.id !== id);
+    if (__pdfActiveBinaryCache.id === id) __pdfActiveBinaryCache = { id: '', data: null };
     try {
-      const db = await openPdfDB();
-      await new Promise((res, rej) => {
+      await withPdfDB(db => new Promise((res, rej) => {
         const tx = db.transaction(PG_PDF_STORE, 'readwrite');
         tx.objectStore(PG_PDF_STORE).delete(id);
         tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
-      });
+      }));
     } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
   }
   function pickSafeAudioMime() {
@@ -49017,7 +49061,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (selEl) selEl.style.display = (selEl.options.length > 1) ? 'inline-block' : 'none';
   }
 
-  async function initPdfVaultList(autoSelectId) {
+  async function initPdfVaultList(autoSelectId, preloadedRec) {
     const sel = document.getElementById('pdf-library-select');
     if (!sel) return;
     try {
@@ -49035,10 +49079,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       if (pickId && list.some(x => x.id === pickId)) {
         sel.value = pickId;
         if (pickId !== pdfCurrentId || (!pdfDoc && !pdfLoadedImg)) {
-          const found = list.find(x => x.id === pickId);
-          if (found) {
-            if (found.kind === 'image') await loadImageDocRecord(found);
-            else await loadPdfFromBuffer(found.id, found.name, found.data, found.lastPage || 1);
+          const fullRec = (preloadedRec && preloadedRec.id === pickId && (preloadedRec.data || preloadedRec.dataUrl))
+            ? preloadedRec
+            : await getPdfByIdFromVault(pickId);
+          if (fullRec) {
+            if (fullRec.kind === 'image') await loadImageDocRecord(fullRec);
+            else await loadPdfFromBuffer(fullRec.id, fullRec.name, fullRec.data, fullRec.lastPage || 1);
           }
         }
       }
@@ -49679,12 +49725,30 @@ ${text}` };
   }
 
   async function loadPdfFromBuffer(id, name, arrayBuffer, startPage) {
+    const mySeq = ++__pdfLoadSeq;
     pdfLoadedImg = null;
-    if (!(await ensurePdfJsReady())) { showToast('⚠️ PDF.js load नहीं हो पाया — internet check करो'); return; }
-    document.getElementById('pdf-tutor-status').textContent = '⏳ Loading PDF...';
+    if (!(await ensurePdfJsReady())) { showToast('⚠️ PDF.js load नहीं हो पाया — internet check करो'); return false; }
+    if (mySeq !== __pdfLoadSeq) return false;
+    const statusEl = document.getElementById('pdf-tutor-status');
+    if (statusEl) statusEl.textContent = '⏳ Loading PDF...';
     try {
-      const task = window.pdfjsLib.getDocument({ data: arrayBuffer.slice(0) });
-      pdfDoc = await task.promise;
+      let bytes = await normalizePdfBytes(arrayBuffer);
+      if (!bytes && id) {
+        const fetched = await getPdfByIdFromVault(id);
+        if (fetched && fetched.data) bytes = await normalizePdfBytes(fetched.data);
+      }
+      if (mySeq !== __pdfLoadSeq) return false;
+      if (!bytes || !bytes.byteLength) throw new Error('Empty or missing PDF binary');
+      __pdfActiveBinaryCache = { id, data: bytes.buffer.slice(0) };
+
+      if (pdfRenderTask) { try { pdfRenderTask.cancel(); } catch (_) {} pdfRenderTask = null; }
+      const prevDoc = pdfDoc;
+      const task = window.pdfjsLib.getDocument({ data: bytes.slice(0) });
+      const nextDoc = await task.promise;
+      if (mySeq !== __pdfLoadSeq) { try { nextDoc.destroy(); } catch (_) {} return false; }
+      if (prevDoc && prevDoc !== nextDoc) { try { prevDoc.destroy(); } catch (_) {} }
+
+      pdfDoc = nextDoc;
       pdfCurrentId = id; pdfTotalPages = pdfDoc.numPages;
       pdfCurrentPage = Math.max(1, Math.min(startPage || 1, pdfTotalPages));
       pdfTutorHistory = [];
@@ -49696,20 +49760,30 @@ ${text}` };
       document.getElementById('pdf-page-total').textContent = `/ ${pdfTotalPages}`;
       document.getElementById('pdf-page-input').max = pdfTotalPages;
       await renderPdfPage(pdfCurrentPage);
+      if (mySeq !== __pdfLoadSeq) return false;
       await loadNotesForCurrentDoc(id);
       updateDocDeleteBtn();
-      document.getElementById('pdf-tutor-status').textContent = `📄 ${name} — Spotlight रखो या ⏭️ Next दबाओ`;
+      if (statusEl) statusEl.textContent = `📄 ${name} — Spotlight रखो या ⏭️ Next दबाओ`;
+      return true;
     } catch (err) {
-      document.getElementById('pdf-tutor-status').textContent = '❌ PDF खोलने में दिक्कत आई';
-      showToast('❌ Invalid PDF file');
+      if (mySeq !== __pdfLoadSeq) return false;
+      if (typeof console !== 'undefined' && console.warn) console.warn('PDF load error:', err);
+      const isPass = err && (err.name === 'PasswordException' || /password/i.test(String(err.message || '')));
+      if (statusEl) statusEl.textContent = isPass ? '🔒 Password-protected PDF है' : '❌ PDF खोलने में दिक्कत आई';
+      showToast(isPass ? '🔒 यह PDF password-protected है' : '❌ Invalid या corrupt PDF file');
+      return false;
     }
   }
 
   async function renderPdfPage(pageNum) {
     if (!pdfDoc) return;
+    const rSeq = ++__pdfRenderSeq;
+    const activeDoc = pdfDoc;
     pdfCurrentPage = Math.max(1, Math.min(pageNum, pdfTotalPages));
     document.getElementById('pdf-page-input').value = pdfCurrentPage;
-    const page = await pdfDoc.getPage(pdfCurrentPage);
+    if (pdfRenderTask) { try { pdfRenderTask.cancel(); } catch (e) {} pdfRenderTask = null; }
+    const page = await activeDoc.getPage(pdfCurrentPage);
+    if (rSeq !== __pdfRenderSeq || activeDoc !== pdfDoc) return;
     const stageOuter = document.getElementById('pdf-stage-outer');
     const availW = Math.max(280, (stageOuter ? stageOuter.clientWidth : window.innerWidth) - 14);
     const baseVp = page.getViewport({ scale: 1.0 });
@@ -49722,20 +49796,22 @@ ${text}` };
     canvas.height = Math.floor(vp.height * dpr);
     canvas.style.width = `${Math.floor(vp.width)}px`;
     canvas.style.height = `${Math.floor(vp.height)}px`;
-    if (pdfRenderTask) { try { pdfRenderTask.cancel(); } catch (e) {} pdfRenderTask = null; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    pdfRenderTask = page.render({ canvasContext: ctx, viewport: vp });
-    try { await pdfRenderTask.promise; }
+    const task = page.render({ canvasContext: ctx, viewport: vp });
+    pdfRenderTask = task;
+    try { await task.promise; }
     catch (e) { if (e && e.name === 'RenderingCancelledException') return; throw e; }
-    finally { pdfRenderTask = null; }
+    finally { if (pdfRenderTask === task) pdfRenderTask = null; }
+    if (rSeq !== __pdfRenderSeq || activeDoc !== pdfDoc) return;
     pdfReadingBlocks = await computePdfTextBlocks(page, baseVp);
+    if (rSeq !== __pdfRenderSeq || activeDoc !== pdfDoc) return;
     if (pdfCurrentBlockIdx < 0 && pdfReadingBlocks.length) {
       pdfPointerNorm = { x: pdfReadingBlocks[0].x, y: pdfReadingBlocks[0].y };
     }
     updatePointerBallCss();
     try {
       const rec = await getPdfByIdFromVault(pdfCurrentId);
-      if (rec) { rec.lastPage = pdfCurrentPage; await savePdfToVault(rec); }
+      if (rec && (rec.data || rec.dataUrl)) { rec.lastPage = pdfCurrentPage; await savePdfToVault(rec); }
     } catch (e) { if (typeof console !== 'undefined' && console.warn) console.warn(e); }
   }
 
@@ -50089,22 +50165,31 @@ ABSOLUTE NON-NEGOTIABLE RULES:
         });
         const id = 'img_' + Date.now();
         const cleanName = f.name.replace(/\.[^.]+$/, '');
-        await savePdfToVault({ id, kind: 'image', name: cleanName, size: f.size, addedAt: Date.now(), lastPage: 1, totalPages: 1, dataUrl });
-        await initPdfVaultList(id);
+        const imgRec = { id, kind: 'image', name: cleanName, size: f.size, addedAt: Date.now(), lastPage: 1, totalPages: 1, dataUrl };
+        await savePdfToVault(imgRec);
+        await initPdfVaultList(id, imgRec);
         showToast(`🖼️ ${cleanName} load हो गई!`);
       } catch (err) { showToast('❌ Image पढ़ने में दिक्कत आई'); }
       e.target.value = '';
       return;
     }
     const buf = await f.arrayBuffer();
-    if (!(await ensurePdfJsReady())) { showToast('⚠️ PDF.js load नहीं हो पाया'); return; }
+    if (!(await ensurePdfJsReady())) { showToast('⚠️ PDF.js load नहीं हो पाया'); e.target.value = ''; return; }
+    let probe = null;
     try {
-      const probe = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+      probe = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
+      const totalPages = probe.numPages;
+      try { await probe.destroy(); } catch (_) {}
+      probe = null;
       const id = 'pdf_' + Date.now();
-      await savePdfToVault({ id, kind: 'pdf', name: f.name.replace(/\.pdf$/i, ''), size: f.size, addedAt: Date.now(), lastPage: 1, totalPages: probe.numPages, data: buf });
-      await initPdfVaultList(id);
+      const pdfRec = { id, kind: 'pdf', name: f.name.replace(/\.pdf$/i, ''), size: f.size, addedAt: Date.now(), lastPage: 1, totalPages, data: buf.slice(0) };
+      await savePdfToVault(pdfRec);
+      await initPdfVaultList(id, pdfRec);
       showToast(`📄 ${f.name} load हो गया!`);
-    } catch (err) { showToast('❌ यह valid PDF या Image file नहीं है'); }
+    } catch (err) {
+      if (probe) { try { await probe.destroy(); } catch (_) {} }
+      showToast('❌ यह valid PDF या Image file नहीं है');
+    }
     e.target.value = '';
   });
 
