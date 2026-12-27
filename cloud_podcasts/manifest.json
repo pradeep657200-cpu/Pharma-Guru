@@ -34,5 +34,17 @@
     "durationSec": 1351.9,
     "sizeBytes": 16224004,
     "completedAt": "2026-12-27T07:08:11.407022+00:00"
+  },
+  "titan_pharma_pm_mem_v2_docmacro_pdf_17983543_e865abca": {
+    "unitKey": "titan_pharma_pm_mem_v2_docmacro_pdf_17983543_e865abca",
+    "title": "Q5 (10M): Alkaloids (Vinca, Rauwolfia, Belladonna, Opium)",
+    "artist": "Pradeep Prajapati",
+    "album": "BP504T • Pharmacognosy Phyto-chemistry II (55p)",
+    "domain": "pharmacy",
+    "mp3Url": "cloud_podcasts/titan_pharma_pm_mem_v2_docmacro_pdf_17983543_e865abca.mp3",
+    "scriptUrl": "cloud_podcasts/titan_pharma_pm_mem_v2_docmacro_pdf_17983543_e865abca.json",
+    "durationSec": 1263.5,
+    "sizeBytes": 15163022,
+    "completedAt": "2026-12-27T07:26:08.722084+00:00"
   }
 }
