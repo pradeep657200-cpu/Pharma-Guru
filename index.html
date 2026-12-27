@@ -29645,8 +29645,9 @@ body.theme-night .acad-v2-compare-title {
 }
 .acad-v2-compare-tbl tr:last-child td { border-bottom: none; }
 
-.acad-v2-rubric-bar {
-  display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px;
+.acad-v2-rubric-bar,
+.acad-v2-rubric-row {
+  display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 10px;
 }
 .acad-v2-rubric-chip {
   display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px;
@@ -32646,13 +32647,227 @@ body.theme-night #acad-v2-runner .acad-v2-formula-chip {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #acad-v2-runner *,
-  #acad-v2-root * {
+  /* Keep Academic SVG SMIL & micro-feedback alive on Android Battery Saver; only soften card entrances */
+  #acad-v2-runner .acad-v3-card.is-card-enter {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }
+
+/* === ACADEMIC STUDIO v3.3 COMPETITIVE-PARITY VISUAL POLISH === */
+.acad-v2-svg-stage svg text,
+.acad-v2-svg-stage svg tspan {
+  text-rendering: geometricPrecision;
+}
+
+/* Competitive-Grade Tabular Comparison Card (4-Theme Native) */
+.acad-v2-compare-wrap {
+  margin: 4px 0 6px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(37, 99, 235, 0.22);
+  background: rgba(248, 250, 252, 0.94);
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+body.theme-sage .acad-v2-compare-wrap {
+  background: rgba(240, 253, 244, 0.92);
+  border-color: rgba(21, 128, 61, 0.24);
+}
+body.theme-stage .acad-v2-compare-wrap {
+  background: rgba(254, 252, 232, 0.92);
+  border-color: rgba(107, 130, 38, 0.26);
+}
+body.theme-night .acad-v2-compare-wrap {
+  background: rgba(15, 23, 42, 0.62);
+  border-color: rgba(56, 189, 248, 0.28);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.acad-v2-compare-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #1D4ED8;
+  background: rgba(37, 99, 235, 0.08);
+  border-bottom: 1px solid rgba(37, 99, 235, 0.14);
+}
+body.theme-sage .acad-v2-compare-head { color: #15803D; background: rgba(21, 128, 61, 0.09); border-bottom-color: rgba(21, 128, 61, 0.16); }
+body.theme-stage .acad-v2-compare-head { color: #4D7C0F; background: rgba(107, 130, 38, 0.10); border-bottom-color: rgba(107, 130, 38, 0.18); }
+body.theme-night .acad-v2-compare-head { color: #38BDF8; background: rgba(56, 189, 248, 0.12); border-bottom-color: rgba(56, 189, 248, 0.18); }
+.acad-v2-compare-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.acad-v2-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  line-height: 1.52;
+  text-align: left;
+}
+.acad-v2-compare-table th {
+  padding: 9px 12px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #475569;
+  background: rgba(15, 23, 42, 0.035);
+  border-bottom: 1.5px solid rgba(148, 163, 184, 0.24);
+  white-space: nowrap;
+}
+body.theme-night .acad-v2-compare-table th {
+  color: #94A3B8;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom-color: rgba(148, 163, 184, 0.20);
+}
+.acad-v2-compare-table td {
+  padding: 9px 12px;
+  color: var(--ink, #1e293b);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  vertical-align: top;
+}
+body.theme-night .acad-v2-compare-table td {
+  color: #E2E8F0;
+  border-bottom-color: rgba(148, 163, 184, 0.12);
+}
+.acad-v2-compare-table tbody tr:nth-child(even) td {
+  background: rgba(148, 163, 184, 0.045);
+}
+body.theme-night .acad-v2-compare-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.025);
+}
+.acad-v2-compare-table tr:last-child td { border-bottom: none; }
+.acad-v2-compare-table td.is-attr {
+  font-weight: 800;
+  color: #1D4ED8;
+  white-space: nowrap;
+}
+body.theme-sage .acad-v2-compare-table td.is-attr { color: #15803D; }
+body.theme-stage .acad-v2-compare-table td.is-attr { color: #4D7C0F; }
+body.theme-night .acad-v2-compare-table td.is-attr { color: #7DD3FC; }
+
+/* Memory Hook Color-Coded Tag Pill */
+.acad-v3-hook-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  margin-right: 6px;
+  border-radius: 999px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  vertical-align: 1px;
+  background: rgba(59, 130, 246, 0.14);
+  color: #1D4ED8;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+}
+body.theme-night .acad-v3-hook-tag {
+  background: rgba(96, 165, 250, 0.18);
+  color: #93C5FD;
+  border-color: rgba(96, 165, 250, 0.34);
+}
+.acad-v3-hook-tag.is-warn {
+  background: rgba(245, 158, 11, 0.15);
+  color: #B45309;
+  border-color: rgba(245, 158, 11, 0.34);
+}
+body.theme-night .acad-v3-hook-tag.is-warn {
+  background: rgba(245, 158, 11, 0.20);
+  color: #FDE68A;
+  border-color: rgba(251, 191, 36, 0.36);
+}
+.acad-v3-hook-tag.is-rose {
+  background: rgba(225, 29, 72, 0.12);
+  color: #BE123C;
+  border-color: rgba(225, 29, 72, 0.28);
+}
+body.theme-night .acad-v3-hook-tag.is-rose {
+  background: rgba(244, 63, 94, 0.20);
+  color: #FDA4AF;
+  border-color: rgba(251, 113, 133, 0.36);
+}
+.acad-v3-hook-tag.is-green {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.30);
+}
+body.theme-night .acad-v3-hook-tag.is-green {
+  background: rgba(16, 185, 129, 0.20);
+  color: #6EE7B7;
+  border-color: rgba(52, 211, 153, 0.36);
+}
+
+/* Pro Mode Multi-Line Statement / Assertion-Reason Blocks */
+.acad-pro-stem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.acad-pro-stmt-line {
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: rgba(37, 99, 235, 0.06);
+  border-left: 3px solid var(--ac-accent, #2563EB);
+  font-size: 0.94em;
+  font-weight: 600;
+  line-height: 1.56;
+}
+body.theme-night .acad-pro-stmt-line {
+  background: rgba(56, 189, 248, 0.09);
+  border-left-color: #38BDF8;
+}
+
+/* Concept Card Quick Active Recall Strip */
+.acad-v3-recall-box {
+  border-radius: 14px;
+  border: 1.3px dashed rgba(16, 185, 129, 0.42);
+  background: rgba(16, 185, 129, 0.06);
+  padding: 11px 14px;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+body.theme-night .acad-v3-recall-box {
+  background: rgba(16, 185, 129, 0.10);
+  border-color: rgba(52, 211, 153, 0.38);
+}
+.acad-v3-recall-q {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 750;
+  color: var(--ink, #0f172a);
+  line-height: 1.5;
+}
+body.theme-night .acad-v3-recall-q { color: #ECFDF5; }
+.acad-v3-recall-pill {
+  flex-shrink: 0;
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #047857;
+}
+body.theme-night .acad-v3-recall-pill {
+  background: rgba(16, 185, 129, 0.24);
+  color: #6EE7B7;
+}
+.acad-v3-recall-a {
+  display: none;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(16, 185, 129, 0.30);
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: #065F46;
+}
+body.theme-night .acad-v3-recall-a { color: #A7F3D0; }
+.acad-v3-recall-box.is-open .acad-v3-recall-a { display: block; }
 </style>
 <style id="shastrya-boot-shell-css">
 /* 0ms Theme Background Lock + Broken-Image Shield */
@@ -87949,8 +88164,50 @@ ${docStyles}
     }
     out = out
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(\[—–-])\*([^\s*][^*\n]*?[^\s*]|[^\s*])\*(?=[\s.,;:!?\)\]—–-]|$)/g, '$1<em>$2</em>')
       .replace(/==((?:(?!==)[^\n])+)==/g, '<mark class="acad-v2-hl">$1</mark>');
     return out;
+  }
+
+  function renderHookText(str) {
+    if (!str) return '';
+    const raw = String(str).trim();
+    const m = raw.match(/^\[([^\]]{2,32})\]\s*(.*)$/s);
+    if (!m) return renderText(raw);
+    const tag = m[1].trim();
+    const rest = m[2].trim();
+    const tl = tag.toLowerCase();
+    let cls = 'acad-v3-hook-tag';
+    if (tl.includes('confusion') || tl.includes('trap') || tl.includes('कन्फ़्यूज़न')) cls += ' is-rose';
+    else if (tl.includes('number') || tl.includes('code') || tl.includes('नंबर')) cls += ' is-warn';
+    else if (tl.includes('desi') || tl.includes('street') || tl.includes('देसी') || tl.includes('स्ट्रीट')) cls += ' is-green';
+    return `<span class="${cls}">${escHtml(tag)}</span>${renderText(rest)}`;
+  }
+
+  function renderProStem(str) {
+    if (!str) return '';
+    const lines = String(str).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    if (lines.length <= 1) return renderText(str);
+    const parts = lines.map((ln) => {
+      if (/^(Statement\s+[IVX0-9]+|Assertion\s*\(A\)|Reason\s*\(R\)|कथन\s+[IVX0-9]+|अभिकथन|कारण)\s*[:：]/i.test(ln)) {
+        return `<div class="acad-pro-stmt-line">${renderText(ln)}</div>`;
+      }
+      return `<div>${renderText(ln)}</div>`;
+    });
+    return `<div class="acad-pro-stem">${parts.join('')}</div>`;
+  }
+
+  function renderCompareCard(cmpObj, isHi) {
+    if (!cmpObj || !Array.isArray(cmpObj.headers) || !Array.isArray(cmpObj.rows) || !cmpObj.rows.length) return '';
+    const titleTxt = cmpObj.title || (isHi ? 'त्वरित तुलना (Quick Comparison)' : 'Quick Comparison');
+    const ths = cmpObj.headers.map(h => `<th>${renderText(h)}</th>`).join('');
+    const trs = cmpObj.rows.map(r => `<tr>${(Array.isArray(r) ? r : []).map((cell, ci) => `<td class="${ci === 0 ? 'is-attr' : ''}">${renderText(cell)}</td>`).join('')}</tr>`).join('');
+    return `<div class="acad-v2-compare-wrap" aria-label="Comparison Table">
+      <div class="acad-v2-compare-head"><span>⇄</span><span>${renderText(titleTxt)}</span></div>
+      <div class="acad-v2-compare-scroll">
+        <table class="acad-v2-compare-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
+      </div>
+    </div>`;
   }
 
   function stripInlineLatex(raw) {
@@ -87981,8 +88238,10 @@ ${docStyles}
     const ALLOWED_TAGS = new Set([
       'svg', 'g', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon',
       'text', 'tspan', 'defs', 'marker', 'lineargradient', 'radialgradient', 'stop',
-      'clippath', 'title', 'desc'
+      'clippath', 'title', 'desc',
+      'animate', 'animatetransform', 'animatemotion', 'mpath', 'set'
     ]);
+    const ANIM_TAGS = new Set(['animate', 'animatetransform', 'animatemotion', 'set']);
     try {
       const parser = new DOMParser();
       const doc = parser.parseFromString(trimmed, 'image/svg+xml');
@@ -87998,13 +88257,20 @@ ${docStyles}
               ch.remove();
               continue;
             }
+            if (ANIM_TAGS.has(tag)) {
+              const targetAttr = String(ch.getAttribute('attributeName') || '').trim().toLowerCase();
+              if (targetAttr === 'href' || targetAttr === 'xlink:href' || targetAttr === 'src' || targetAttr.startsWith('on')) {
+                ch.remove();
+                continue;
+              }
+            }
             for (const attr of Array.from(ch.attributes)) {
               const name = attr.name.toLowerCase();
               const val = String(attr.value || '').trim();
               if (name.startsWith('on')) {
                 ch.removeAttribute(attr.name);
               } else if (name === 'href' || name === 'xlink:href') {
-                if (!val.startsWith('#')) ch.removeAttribute(attr.name);
+                if (ANIM_TAGS.has(tag) || !val.startsWith('#')) ch.removeAttribute(attr.name);
               } else if (name === 'style') {
                 if (/javascript:|expression\s*\(|url\s*\(\s*['"]?\s*(?!#)/i.test(val)) {
                   ch.removeAttribute(attr.name);
@@ -89163,6 +89429,12 @@ ${docStyles}
       const fms = (sk.formulas || []).length
         ? `<div class="fbox"><strong>Key Formulas:</strong> ${(sk.formulas || []).map(f => `<span class="fm">${renderText(f)}</span>`).join(' · ')}</div>`
         : '';
+      const isHiPr = forceLang === 'hi';
+      const prCmpCard = (q.learnCards || []).find(c => (isHiPr && c.compare_hi) || c.compare);
+      const prCmpObj = (isHiPr && sk.compare_hi) || sk.compare || (prCmpCard ? ((isHiPr && prCmpCard.compare_hi) ? prCmpCard.compare_hi : prCmpCard.compare) : null);
+      const prCmpHtml = (prCmpObj && Array.isArray(prCmpObj.headers) && Array.isArray(prCmpObj.rows) && prCmpObj.rows.length)
+        ? `<table class="pcmp"><thead><tr>${prCmpObj.headers.map(h => `<th>${renderText(h)}</th>`).join('')}</tr></thead><tbody>${prCmpObj.rows.map(r => `<tr>${(Array.isArray(r) ? r : []).map((cell, ci) => `<td class="${ci === 0 ? 'k' : ''}">${renderText(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+        : '';
       const svgSrc = includeDiag ? (sk.examDiagramSvg || ((q.learnCards || []).find(c => c.diagramSvg) || {}).diagramSvg || '') : '';
       const diag = svgSrc ? `<div class="diag">${safeSvg(svgSrc)}</div>` : '';
       const tips = L(sk, 'examinerTips', forceLang);
@@ -89171,7 +89443,7 @@ ${docStyles}
         <h3>${renderText(L(q, 'title', forceLang))}</h3>
         ${rubricHtml}
         ${L(sk, 'intro', forceLang) ? `<p><strong>Intro:</strong> ${renderText(L(sk, 'intro', forceLang))}</p>` : ''}
-        ${heads}${fms}${diag}
+        ${heads}${prCmpHtml}${fms}${diag}
         ${tips ? `<p class="tip"><strong>Examiner Tip:</strong> ${renderText(tips)}</p>` : ''}
         ${L(sk, 'conclusion', forceLang) ? `<p><strong>Conclusion:</strong> ${renderText(L(sk, 'conclusion', forceLang))}</p>` : ''}
       </section>`;
@@ -89200,7 +89472,7 @@ ${docStyles}
       docTitle += ' - ' + escHtml(L(unit, 'unitTitle', forceLang));
     }
 
-    const printCss = `@page{size:A4;margin:11mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body,#acad-v2-inline-print-root{font-family:system-ui,-apple-system,'Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI','Mangal',sans-serif;max-width:790px;margin:0 auto;color:#0f172a;background:#ffffff;line-height:1.54;padding:8px 12px;}h1{font-size:1.25rem;margin:0 0 4px;}h3{font-size:1.02rem;margin:4px 0 8px;break-after:avoid;}h4{font-size:0.92rem;margin:10px 0 4px;color:#1e3a8a;break-after:avoid;}p,li{font-size:0.88rem;}ul,ol{margin:4px 0 8px 18px;padding:0;}.sub{color:#475569;font-size:0.82rem;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #e2e8f0;}.toc{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;margin-bottom:12px;break-inside:avoid;}.unit-break.has-break{page-break-before:always;break-before:page;}.unit-banner{background:#1e293b;color:#ffffff;font-size:0.92rem;font-weight:800;padding:8px 12px;border-radius:8px;margin:0 0 11px;break-after:avoid;}.qblk{border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin-bottom:12px;break-inside:auto;}.qmeta{font-size:0.74rem;font-weight:800;color:#2563eb;text-transform:uppercase;break-after:avoid;}.rubric{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;}.rchip{font-size:0.74rem;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:2px 8px;border-radius:6px;}.fbox{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:0.85rem;break-inside:avoid;}.fm{display:inline-block;margin:2px 6px 2px 0;max-width:100%;overflow-wrap:anywhere;}.diag{margin:12px auto;width:100%;max-width:680px;padding:8px 10px;border-radius:10px;overflow:hidden;background:#f8fafc;border:1px solid #cbd5e1;text-align:center;break-inside:avoid;page-break-inside:avoid;}.diag svg{width:100%;max-width:656px;max-height:290px;height:auto;display:block;margin:0 auto;}.tip{background:#fffbeb;border-left:3px solid #f59e0b;padding:7px 10px;border-radius:6px;break-inside:avoid;}.acad-v2-hl{background:#fef08a;padding:0 3px;border-radius:3px;}.m-math{font-family:'Cambria Math','Times New Roman',Georgia,serif;font-size:1.04em;letter-spacing:0.01em;color:#000000;}.m-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.12;font-size:0.9em;}.m-num{padding:0 4px 1px;border-bottom:1.3px solid #000000;text-align:center;}.m-den{padding:1px 4px 0;text-align:center;}.m-sqrt-wrap{display:inline-flex;align-items:baseline;white-space:nowrap;}.m-rad{font-size:1.12em;margin-right:1px;}.m-sqrt{border-top:1.3px solid #000000;padding:0 3px 0 2px;line-height:1.15;}@media print{.noprint{display:none!important;}}`;
+    const printCss = `@page{size:A4;margin:11mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body,#acad-v2-inline-print-root{font-family:system-ui,-apple-system,'Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI','Mangal',sans-serif;max-width:790px;margin:0 auto;color:#0f172a;background:#ffffff;line-height:1.54;padding:8px 12px;}h1{font-size:1.25rem;margin:0 0 4px;}h3{font-size:1.02rem;margin:4px 0 8px;break-after:avoid;}h4{font-size:0.92rem;margin:10px 0 4px;color:#1e3a8a;break-after:avoid;}p,li{font-size:0.88rem;}ul,ol{margin:4px 0 8px 18px;padding:0;}.sub{color:#475569;font-size:0.82rem;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #e2e8f0;}.toc{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;margin-bottom:12px;break-inside:avoid;}.unit-break.has-break{page-break-before:always;break-before:page;}.unit-banner{background:#1e293b;color:#ffffff;font-size:0.92rem;font-weight:800;padding:8px 12px;border-radius:8px;margin:0 0 11px;break-after:avoid;}.qblk{border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin-bottom:12px;break-inside:auto;}.qmeta{font-size:0.74rem;font-weight:800;color:#2563eb;text-transform:uppercase;break-after:avoid;}.rubric{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;}.rchip{font-size:0.74rem;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:2px 8px;border-radius:6px;}.fbox{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:0.85rem;break-inside:avoid;}.fm{display:inline-block;margin:2px 6px 2px 0;max-width:100%;overflow-wrap:anywhere;}.pcmp{width:100%;border-collapse:collapse;margin:8px 0;font-size:0.83rem;break-inside:avoid;}.pcmp th{background:#eff6ff;color:#1e3a8a;font-weight:800;text-align:left;padding:6px 8px;border:1px solid #cbd5e1;}.pcmp td{padding:6px 8px;border:1px solid #cbd5e1;vertical-align:top;}.pcmp td.k{font-weight:800;color:#0f172a;background:#f8fafc;}.diag{margin:12px auto;width:100%;max-width:680px;padding:8px 10px;border-radius:10px;overflow:hidden;background:#f8fafc;border:1px solid #cbd5e1;text-align:center;break-inside:avoid;page-break-inside:avoid;}.diag svg{width:100%;max-width:656px;max-height:290px;height:auto;display:block;margin:0 auto;}.tip{background:#fffbeb;border-left:3px solid #f59e0b;padding:7px 10px;border-radius:6px;break-inside:avoid;}.acad-v2-hl{background:#fef08a;padding:0 3px;border-radius:3px;}.m-math{font-family:'Cambria Math','Times New Roman',Georgia,serif;font-size:1.04em;letter-spacing:0.01em;color:#000000;}.m-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.12;font-size:0.9em;}.m-num{padding:0 4px 1px;border-bottom:1.3px solid #000000;text-align:center;}.m-den{padding:1px 4px 0;text-align:center;}.m-sqrt-wrap{display:inline-flex;align-items:baseline;white-space:nowrap;}.m-rad{font-size:1.12em;margin-right:1px;}.m-sqrt{border-top:1.3px solid #000000;padding:0 3px 0 2px;line-height:1.15;}@media print{.noprint{display:none!important;}}`;
     const sheetInner = `<h1>${escHtml(L(pack.meta, 'subject', forceLang))}</h1><div class="sub">${subLine}</div>${bodyHtml}`;
     const win = window.open('', '_blank');
     if (win) {
@@ -91510,13 +91782,18 @@ ${docStyles}
         : '';
       const hookTxt = L(card, 'hook');
       const hookHtml = hookTxt
-        ? `<div class="acad-v3-icon-strip is-spark"><span class="acad-v3-strip-ico">${ICO.spark}</span><div>${renderText(hookTxt)}</div></div>`
+        ? `<div class="acad-v3-icon-strip is-spark"><span class="acad-v3-strip-ico">${ICO.spark}</span><div>${renderHookText(hookTxt)}</div></div>`
         : '';
       const cmpObj = (isHi && card.compare_hi) ? card.compare_hi : card.compare;
-      let cmpHtml = '';
-      if (cmpObj && Array.isArray(cmpObj.headers) && Array.isArray(cmpObj.rows)) {
-        cmpHtml = `<div class="acad-v2-compare-wrap"><table class="acad-v2-compare-table"><thead><tr>${cmpObj.headers.map(h => `<th>${renderText(h)}</th>`).join('')}</tr></thead><tbody>${cmpObj.rows.map(r => `<tr>${r.map(cell => `<td>${renderText(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-      }
+      const cmpHtml = renderCompareCard(cmpObj, isHi);
+      const recQ = L(card, 'recallPrompt');
+      const recA = L(card, 'recallAnswer');
+      const recallHtml = (recQ && recA)
+        ? `<div class="acad-v3-recall-box ${state.microRevealed ? 'is-open' : ''}" id="acad-v3-quick-recall" role="button" tabindex="0">
+            <div class="acad-v3-recall-q"><span>${renderText(recQ)}</span><span class="acad-v3-recall-pill">${state.microRevealed ? (isHi ? 'छिपाएँ' : 'Hide') : (isHi ? 'जवाब देखें' : 'Check Recall')}</span></div>
+            <div class="acad-v3-recall-a">${renderText(recA)}</div>
+          </div>`
+        : '';
       const nextCard = cards[state.learnIdx + 1];
       const nextIsQuiz = nextCard && ['quiz', 'blank', 'fill', 'mcq', 'tf', 'match', 'order'].includes(String(nextCard.type || '').toLowerCase());
       const conceptCtaLabel = isLast
@@ -91537,8 +91814,20 @@ ${docStyles}
           ${cmpHtml}
           ${analogyHtml}
           ${hookHtml}
+          ${recallHtml}
         </div>
       `;
+      const qrBox = document.getElementById('acad-v3-quick-recall');
+      if (qrBox) {
+        const toggleQr = () => {
+          state.microRevealed = !state.microRevealed;
+          qrBox.classList.toggle('is-open', state.microRevealed);
+          const pill = qrBox.querySelector('.acad-v3-recall-pill');
+          if (pill) pill.textContent = state.microRevealed ? (isHi ? 'छिपाएँ' : 'Hide') : (isHi ? 'जवाब देखें' : 'Check Recall');
+        };
+        qrBox.addEventListener('click', toggleQr);
+        qrBox.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleQr(); } });
+      }
 
       foot.innerHTML = `
         <button type="button" class="acad-v2-btn-ghost" id="acad-v2-prev-card" ${state.learnIdx === 0 ? 'disabled style="opacity:0.58;cursor:not-allowed;"' : ''}>← Prev</button>
@@ -91686,7 +91975,7 @@ ${docStyles}
               <button type="button" class="acad-v4-tool-btn" id="acad-p7-ask-guru">${ICO.spark}<span>Ask Guru</span></button>
             </div>
           </div>
-          <h3 class="acad-v3-title">${renderText(L(m, 'q'))}</h3>
+          <h3 class="acad-v3-title">${renderProStem(L(m, 'q'))}</h3>
           <div class="acad-v3-opt-list" id="acad-p7-opt-list">
             ${optList.map((opt, oi) => {
               let cls = 'acad-v3-opt';
@@ -91901,6 +92190,12 @@ ${docStyles}
         </div>`
       : '';
 
+    const isHiSkel = state.lang === 'hi';
+    const skelCmpCard = (q.learnCards || []).find(c => (isHiSkel && c.compare_hi) || c.compare);
+    const skelCmpObj = (isHiSkel && sk.compare_hi) || sk.compare || (skelCmpCard ? ((isHiSkel && skelCmpCard.compare_hi) ? skelCmpCard.compare_hi : skelCmpCard.compare) : null);
+    const skelCompareHtml = skelCmpObj ? `<div id="acad-p8-compare" style="margin-bottom:12px;">${renderCompareCard(skelCmpObj, isHiSkel)}</div>` : '';
+    if (skelCompareHtml) jumpItems.push({ id: 'acad-p8-compare', label: 'Compare' });
+
     const examSvgRaw = sk.examDiagramSvg || ((q.learnCards || []).find(c => c.diagramSvg)?.diagramSvg) || '';
     if (examSvgRaw) jumpItems.push({ id: 'acad-p8-diagram', label: 'Diagram' });
     const examDiagramHtml = examSvgRaw
@@ -91948,6 +92243,7 @@ ${docStyles}
         <div class="acad-v4-blur-track"><div class="acad-v4-blur-fill" id="acad-p8-peek-fill"></div></div>
       </div>
       ${headingsHtml}
+      ${skelCompareHtml}
       ${formulasHtml}
       ${examDiagramHtml}
       ${tipTxt ? `<div class="acad-v3-icon-strip is-spark" style="margin-bottom:12px;"><span class="acad-v3-strip-ico">${ICO.bulb}</span><div>${renderText(tipTxt)}</div></div>` : ''}
@@ -92462,7 +92758,7 @@ ${docStyles}
   }
 
   window.ShastryaAcademicV2 = {
-    version: '3.2-fullsync',
+    version: '3.3-goldmaster',
     scope: APP_SCOPE,
     getStorageKeys: () => ({ PACKS_KEY, PROG_KEY, ACTIVE_KEY, LANG_KEY, IDB_NAME, DEL_PACKS_KEY, REV_PACKS_KEY }),
     whenReady: async () => {
