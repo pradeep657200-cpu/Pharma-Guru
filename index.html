@@ -29604,7 +29604,7 @@ body.theme-night .acad-v2-hl {
   margin: 10px 0 12px; border-radius: 12px; overflow: hidden;
   border: 1px solid rgba(148, 163, 184, 0.24); background: #0f172a;
 }
-.acad-v2-svg-stage svg {
+.acad-v2-svg-stage > svg {
   width: 100% !important; height: auto !important; display: block;
 }
 
@@ -34730,26 +34730,42 @@ body.theme-night .acad-pop-icon-btn.is-starred { color: #FBBF24; }
   background: var(--ac-inset) !important;
   border: 1.5px solid var(--ac-border) !important;
   border-radius: 15px !important;
-  padding: 12px !important;
+  padding: 36px 12px 12px !important;
   transition: border-color 0.16s ease;
 }
 .acad-v2-svg-stage:hover { border-color: var(--ac-border-hi) !important; }
+.acad-v2-svg-stage > svg {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin: 0 auto;
+}
 .acad-svg-zoom-hint {
   position: absolute;
   top: 8px;
-  right: 8px;
+  right: 10px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   background: var(--ac-surface);
   border: 1px solid var(--ac-border);
   color: var(--ac-muted);
   font-size: 0.66rem;
   font-weight: 800;
+  line-height: 1.2;
   pointer-events: none;
   box-shadow: var(--ac-shadow-sm);
+}
+.acad-svg-zoom-hint svg {
+  width: 13px !important;
+  height: 13px !important;
+  min-width: 13px !important;
+  max-width: 13px !important;
+  flex-shrink: 0 !important;
+  display: inline-block !important;
 }
 
 #acad-v3-svg-lightbox {
@@ -77212,10 +77228,12 @@ ${docStyles}
       album: cleanEpAlbum,
       targetExam: ctx.targetExam || '',
       domain: (() => {
+        if (ctx && ctx.cloudDomain && typeof ctx.cloudDomain === 'string') return ctx.cloudDomain;
         const sig = `${uKey} ${ctx.chapterTitle || ''} ${ctx.targetExam || ''}`.toLowerCase();
-        if (/(?:pharma|pharmacol|drug|medic|clinical|anatomy|biochem)/.test(sig)) return 'pharmacy';
-        if (ctx.isAcademic || uKey.startsWith('acad_') || /(?:sociolog|समाजशास्त्र|history|इतिहास|polity|राजनीति|philosoph|दर्शन|econom|psycholog|geograph|literat|m\.a\.|b\.a\.|humanit|durkheim|comte|weber|enlightenment)/.test(sig)) return 'humanities';
+        if (/(?:pharma|pharmacol|drug|medic|clinical|anatomy|biochem|pharmaceut|pharmacognos)/.test(sig)) return 'pharmacy';
+        if (/(?:civil|concrete|geotech|fluid|hydrology|surveying|structural|highway|som|rcc|steel)/.test(sig)) return 'civil';
         if (/(?:mathematics|maths|physics|chemistry|calculus|algebra|quantum|algorithm|गणित|भौतिकी|रसायन|b\.sc|bsc)/.test(sig)) return 'stem_math';
+        if (ctx.isAcademic || uKey.startsWith('acad_') || /(?:sociolog|समाजशास्त्र|history|इतिहास|polity|राजनीति|philosoph|दर्शन|econom|psycholog|geograph|literat|m\.a\.|b\.a\.|humanit|durkheim|comte|weber|enlightenment)/.test(sig)) return 'humanities';
         return DOMAIN_TAG;
       })(),
       items: dispatchItems.map(it => ({
@@ -88345,6 +88363,232 @@ ${docStyles}
     }
   }
 
+
+  function openAcadV2CloudPodcast(pack, unit, targetUnitIdx) {
+    if (!unit && pack && Array.isArray(pack.questions)) {
+      unit = pack;
+      pack = getActivePack();
+    }
+    if (!pack || !unit) return;
+    stopPodcastSpeech();
+    if (typeof window.openPodcastMehfil !== 'function') {
+      speakUnitPodcast(pack, unit, targetUnitIdx);
+      return;
+    }
+
+    const cleanTxt = (val, maxLen) => String(val || '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/[#*_~>|]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, maxLen || 2000);
+
+    const meta = pack.meta || {};
+    const uNo = unit.unitNo || ((typeof targetUnitIdx === 'number' ? targetUnitIdx : state.activeUnitIdx) + 1);
+    const subjEn = cleanTxt(meta.subject || meta.subject_hi || 'Academic Subject', 90);
+    const subjDisp = cleanTxt(L(meta, 'subject') || subjEn, 90);
+    const rawUnitTitle = cleanTxt(L(unit, 'unitTitle') || unit.unitTitle || unit.unitTitle_hi || ('Unit ' + uNo), 110);
+    const unitTitleClean = rawUnitTitle.replace(/^Unit\s+\d+\s*[:\-–—]\s*/i, '').trim() || ('Unit ' + uNo);
+    const targetExam = [meta.university, meta.course, meta.semester].map(x => cleanTxt(x, 60)).filter(Boolean).join(' · ') || 'University Semester Exam';
+
+    const qs = Array.isArray(unit.questions) ? unit.questions : [];
+    const items = [];
+    const topics = [unitTitleClean];
+    const MAX_ITEMS = 120;
+    let totalMcqs = 0;
+
+    // Optional Unit Narrative Anchor (if podcastSummary is present)
+    const podSummary = cleanTxt(L(unit, 'podcastSummary') || unit.podcastSummary || unit.podcastSummary_hi || '', 1800);
+    if (podSummary && podSummary.length >= 25) {
+      items.push({
+        idx: items.length,
+        id: `acadv2_u${uNo}_overview`,
+        role: 'foundation',
+        qNum: 0,
+        parentQuestion: unitTitleClean,
+        sectionTitle: `Unit ${uNo} Overview: ${unitTitleClean}`.slice(0, 90),
+        topic: unitTitleClean,
+        qText: unitTitleClean,
+        enHint: cleanTxt(unit.unitTitle || unitTitleClean, 110),
+        ans: podSummary.slice(0, 500),
+        trap: '',
+        hook: '',
+        exp: podSummary,
+        conclusion: '',
+        keywords: []
+      });
+    }
+
+    qs.forEach((q, qi) => {
+      if (items.length >= MAX_ITEMS) return;
+      const qTitleDisp = cleanTxt(L(q, 'title') || q.title || q.title_hi || (`Question ${qi + 1}`), 220);
+      const qTitleEn = cleanTxt(q.title || qTitleDisp, 140);
+      if (qTitleDisp && topics.length < 10 && topics.indexOf(qTitleDisp) === -1) topics.push(qTitleDisp.slice(0, 64));
+
+      const sk = q.examSkeleton || {};
+      const intro = cleanTxt(L(sk, 'intro') || sk.intro || sk.intro_hi || '', 900);
+      const concl = cleanTxt(L(sk, 'conclusion') || sk.conclusion || sk.conclusion_hi || '', 700);
+      const tips = cleanTxt(L(sk, 'examinerTips') || sk.examinerTips || sk.examinerTips_hi || '', 550);
+      const formulas = Array.isArray(sk.formulas) ? sk.formulas.map(f => cleanTxt(f, 140)).filter(Boolean) : [];
+      const cards = Array.isArray(q.learnCards) ? q.learnCards : [];
+
+      const analogies = [];
+      const hooks = [];
+      const cardDigests = [];
+      cards.forEach(c => {
+        const cHead = cleanTxt(L(c, 'heading') || c.heading || '', 110);
+        const cBody = cleanTxt(L(c, 'body') || c.body || '', 650);
+        const cAna = cleanTxt(L(c, 'analogy') || c.analogy || '', 450);
+        const cHook = cleanTxt(L(c, 'hook') || c.hook || '', 300);
+        if (cAna) analogies.push(cAna);
+        if (cHook) hooks.push(cHook);
+        if (cBody) cardDigests.push((cHead ? cHead + ': ' : '') + cBody);
+      });
+
+      const enMeta = [q.marks ? cleanTxt(q.marks, 24) : '', q.pyqYears ? cleanTxt(q.pyqYears, 36) : '', qTitleEn].filter(Boolean).join(' · ').slice(0, 150);
+
+      // CHAPTER A: Question Foundation + Big Picture + Vivid Analogy
+      const foundExp = [
+        intro,
+        analogies.length ? ('Analogy: ' + analogies.slice(0, 2).join(' | ')) : '',
+        cardDigests.slice(0, 3).join('\n\n'),
+        formulas.length ? ('Key Formulas: ' + formulas.join(' ; ')) : ''
+      ].filter(Boolean).join('\n\n').slice(0, 2500);
+
+      items.push({
+        idx: items.length,
+        id: `acadv2_u${uNo}_q${qi + 1}_found`,
+        role: 'foundation',
+        qNum: qi + 1,
+        parentQuestion: qTitleDisp,
+        sectionTitle: qTitleDisp.slice(0, 80),
+        topic: unitTitleClean,
+        qText: qTitleDisp,
+        enHint: enMeta,
+        ans: intro || cardDigests[0] || qTitleDisp,
+        trap: analogies[0] || tips || '',
+        hook: hooks[0] || '',
+        exp: foundExp || qTitleDisp,
+        conclusion: '',
+        keywords: []
+      });
+
+      // CHAPTERS B1..Bk: Every Exam Skeleton Heading Deep-Dive
+      const headings = Array.isArray(sk.headings) ? sk.headings : [];
+      headings.forEach((h, hi) => {
+        if (items.length >= MAX_ITEMS - 1) return;
+        const hTitle = cleanTxt(L(h, 'title') || h.title || h.title_hi || '', 120).replace(/^\s*\d+[\.\)]\s*/, '');
+        const hTitleEn = cleanTxt(h.title || hTitle, 110).replace(/^\s*\d+[\.\)]\s*/, '');
+        const pts = LArr(h, 'points').map(p => cleanTxt(p, 360)).filter(Boolean);
+        if (!hTitle && !pts.length) return;
+        const bodyTxt = (hTitle ? `${hTitle}:\n` : '') + pts.map(p => `• ${p}`).join('\n');
+        items.push({
+          idx: items.length,
+          id: `acadv2_u${uNo}_q${qi + 1}_h${hi + 1}`,
+          role: 'heading_deep_dive',
+          qNum: qi + 1,
+          parentQuestion: qTitleDisp,
+          sectionTitle: (hTitle || qTitleDisp).slice(0, 86),
+          topic: unitTitleClean,
+          qText: hTitle || qTitleDisp,
+          enHint: hTitleEn || qTitleEn,
+          ans: pts[0] || '',
+          trap: '',
+          hook: '',
+          exp: bodyTxt.slice(0, 2600),
+          conclusion: '',
+          keywords: []
+        });
+      });
+
+      // CHAPTER C: Synthesis + Examiner Tips + Pro MCQs
+      const mcqs = Array.isArray(q.proMcqs) ? q.proMcqs.filter(m => m && (m.q || m.q_hi)) : [];
+      const mcqLines = mcqs.slice(0, 8).map((m, mi) => {
+        totalMcqs++;
+        const mq = cleanTxt(L(m, 'q') || m.q || '', 200);
+        const mOpts = LArr(m, 'opts');
+        const ansIdx = typeof m.ans === 'number' ? m.ans : -1;
+        const ansTxt = (ansIdx >= 0 && mOpts[ansIdx]) ? cleanTxt(mOpts[ansIdx], 120) : '';
+        const mExp = cleanTxt(L(m, 'exp') || m.exp || '', 200);
+        return `${mi + 1}. ${mq}${ansTxt ? ' — Correct: ' + ansTxt : ''}${mExp ? ' (' + mExp + ')' : ''}`;
+      });
+
+      if (items.length < MAX_ITEMS && (concl || tips || mcqLines.length || hooks.length)) {
+        const synExp = [
+          concl ? ('Conclusion: ' + concl) : '',
+          tips ? ('Examiner Tip: ' + tips) : '',
+          hooks.length ? ('Memory Hooks: ' + hooks.join(' | ')) : '',
+          mcqLines.length ? ('High-Yield Exam Facts:\n' + mcqLines.join('\n')) : ''
+        ].filter(Boolean).join('\n\n').slice(0, 2600);
+        items.push({
+          idx: items.length,
+          id: `acadv2_u${uNo}_q${qi + 1}_syn`,
+          role: 'blueprint_and_bridge',
+          qNum: qi + 1,
+          parentQuestion: qTitleDisp,
+          sectionTitle: `${qTitleDisp.slice(0, 48)} — Summary & Exam Facts`,
+          topic: unitTitleClean,
+          qText: qTitleDisp,
+          enHint: qTitleEn,
+          ans: concl || tips || '',
+          trap: '',
+          hook: tips || hooks[0] || '',
+          exp: synExp,
+          conclusion: concl,
+          keywords: []
+        });
+      }
+    });
+
+    if (!items.length) {
+      speakUnitPodcast(pack, unit, targetUnitIdx);
+      return;
+    }
+
+    const domSig = `${pack.id || ''} ${subjEn} ${meta.course || ''} ${meta.subject_hi || ''}`.toLowerCase();
+    let cloudDomain = APP_SCOPE === 'pharma' ? 'pharmacy' : 'humanities';
+    if (/(?:pharma|pharmacol|drug|medic|clinical|anatomy|biochem|pharmaceut|pharmacognos|d\.pharm|b\.pharm)/.test(domSig)) {
+      cloudDomain = 'pharmacy';
+    } else if (/(?:civil|concrete|geotech|fluid|hydrology|surveying|structural|highway|rcc|steel|som)/.test(domSig)) {
+      cloudDomain = 'civil';
+    } else if (/(?:mathematics|maths|physics|chemistry|calculus|algebra|quantum|algorithm|b\.sc|bsc|computer)/.test(domSig)) {
+      cloudDomain = 'stem_math';
+    } else if (/(?:sociolog|समाजशास्त्र|history|इतिहास|polity|राजनीति|philosoph|दर्शन|econom|psycholog|geograph|literat|m\.a\.|b\.a\.|humanit|durkheim|comte|weber|spencer|marx)/.test(domSig)) {
+      cloudDomain = 'humanities';
+    }
+
+    const cleanId = String(pack.id || subjEn || 'acad')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .slice(0, 38) || 'acad_pack';
+    const memKey = `acad_${cleanId}_u${uNo}`;
+    const shortTitle = `${subjDisp} — Unit ${uNo}`;
+    const scopeLabel = `Unit ${uNo}: ${unitTitleClean.slice(0, 62)} · ${qs.length} Questions${totalMcqs ? ` + ${totalMcqs} MCQs` : ''}`;
+    const fp = `acadv2_v1::${memKey}::${items.length}::${qs.length}q_${totalMcqs}m`;
+
+    const acadCtx = {
+      memKey,
+      fingerprint: fp,
+      chapterTitle: shortTitle,
+      packTitle: subjDisp,
+      targetExam,
+      scopeLabel,
+      isAcademic: true,
+      isAcademicDeep: true,
+      cloudDomain,
+      questionCount: qs.length,
+      mcqCount: totalMcqs,
+      count: items.length,
+      topics: topics.slice(0, 8),
+      items
+    };
+
+    window.openPodcastMehfil('batch', { universe: 'acad', acadCtx });
+  }
+
   function speakUnitPodcast(pack, unit, targetUnitIdx) {
     if (!unit && pack && Array.isArray(pack.questions)) {
       unit = pack;
@@ -88505,9 +88749,24 @@ ${docStyles}
     const renderQuestionBlock = (q, qNum) => {
       const sk = q.examSkeleton || {};
       const rubric = LArr(sk, 'markingRubric', forceLang);
-      const rubricHtml = rubric.length
-        ? '<div class="rubric">' + rubric.map(r => `<span class="rchip">${escHtml(r.part)}: <strong>${escHtml(r.marks)}</strong></span>`).join('') + '</div>'
-        : '';
+      const rubricChips = rubric.map(r => {
+        if (typeof r === 'string') {
+          const s = r.trim();
+          if (!s) return '';
+          const m = s.match(/^(.+?)\s*[:·–—]\s*([^:·–—]+)$/);
+          return m
+            ? `<span class="rchip">${escHtml(m[1].trim())}: <strong>${escHtml(m[2].trim())}</strong></span>`
+            : `<span class="rchip"><strong>${escHtml(s)}</strong></span>`;
+        }
+        if (r && typeof r === 'object') {
+          const pt = String(r.part || r.label || r.section || '').trim();
+          const mk = String(r.marks || r.weight || r.score || '').trim();
+          if (pt && mk) return `<span class="rchip">${escHtml(pt)}: <strong>${escHtml(mk)}</strong></span>`;
+          if (pt || mk) return `<span class="rchip"><strong>${escHtml(pt || mk)}</strong></span>`;
+        }
+        return '';
+      }).filter(Boolean);
+      const rubricHtml = rubricChips.length ? '<div class="rubric">' + rubricChips.join('') + '</div>' : '';
       const heads = (sk.headings || []).map((h, hi) => {
         const col = pColors[hi % pColors.length];
         const num = String(hi + 1).padStart(2, '0');
@@ -88559,7 +88818,7 @@ ${docStyles}
       docTitle += ' - ' + escHtml(L(unit, 'unitTitle', forceLang));
     }
 
-    const printCss = `@page{size:A4;margin:14mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body,#acad-v2-inline-print-root{font-family:system-ui,-apple-system,'Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI','Mangal',sans-serif;max-width:780px;margin:0 auto;color:#0f172a;background:#ffffff;line-height:1.58;padding:12px 16px;}h1{font-size:1.25rem;margin:0 0 4px;}h3{font-size:1.02rem;margin:4px 0 8px;break-after:avoid;}h4{font-size:0.92rem;margin:10px 0 4px;color:#1e3a8a;break-after:avoid;}p,li{font-size:0.88rem;}ul,ol{margin:4px 0 8px 18px;padding:0;}.sub{color:#475569;font-size:0.82rem;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;}.toc{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;margin-bottom:14px;break-inside:avoid;}.unit-break.has-break{page-break-before:always;break-before:page;}.unit-banner{background:#1e293b;color:#ffffff;font-size:0.92rem;font-weight:800;padding:8px 12px;border-radius:8px;margin:0 0 12px;break-after:avoid;}.qblk{border:1px solid #cbd5e1;border-radius:10px;padding:14px 16px;margin-bottom:14px;break-inside:auto;}.qmeta{font-size:0.74rem;font-weight:800;color:#2563eb;text-transform:uppercase;break-after:avoid;}.rubric{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;}.rchip{font-size:0.74rem;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:2px 7px;border-radius:6px;}.fbox{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:0.85rem;break-inside:avoid;}.fm{display:inline-block;margin:2px 6px 2px 0;max-width:100%;overflow-wrap:anywhere;}.diag{margin:10px 0;max-width:440px;border-radius:8px;overflow:hidden;background:#f8fafc;border:1px solid #cbd5e1;break-inside:avoid;}.diag svg{width:100%;height:auto;display:block;}.tip{background:#fffbeb;border-left:3px solid #f59e0b;padding:7px 10px;border-radius:6px;break-inside:avoid;}.acad-v2-hl{background:#fef08a;padding:0 3px;border-radius:3px;}.m-math{font-family:'Cambria Math','Times New Roman',Georgia,serif;font-size:1.04em;letter-spacing:0.01em;color:#000000;}.m-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.12;font-size:0.9em;}.m-num{padding:0 4px 1px;border-bottom:1.3px solid #000000;text-align:center;}.m-den{padding:1px 4px 0;text-align:center;}.m-sqrt-wrap{display:inline-flex;align-items:baseline;white-space:nowrap;}.m-rad{font-size:1.12em;margin-right:1px;}.m-sqrt{border-top:1.3px solid #000000;padding:0 3px 0 2px;line-height:1.15;}@media print{.noprint{display:none!important;}}`;
+    const printCss = `@page{size:A4;margin:11mm;}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}body,#acad-v2-inline-print-root{font-family:system-ui,-apple-system,'Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI','Mangal',sans-serif;max-width:790px;margin:0 auto;color:#0f172a;background:#ffffff;line-height:1.54;padding:8px 12px;}h1{font-size:1.25rem;margin:0 0 4px;}h3{font-size:1.02rem;margin:4px 0 8px;break-after:avoid;}h4{font-size:0.92rem;margin:10px 0 4px;color:#1e3a8a;break-after:avoid;}p,li{font-size:0.88rem;}ul,ol{margin:4px 0 8px 18px;padding:0;}.sub{color:#475569;font-size:0.82rem;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #e2e8f0;}.toc{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 14px;margin-bottom:12px;break-inside:avoid;}.unit-break.has-break{page-break-before:always;break-before:page;}.unit-banner{background:#1e293b;color:#ffffff;font-size:0.92rem;font-weight:800;padding:8px 12px;border-radius:8px;margin:0 0 11px;break-after:avoid;}.qblk{border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin-bottom:12px;break-inside:auto;}.qmeta{font-size:0.74rem;font-weight:800;color:#2563eb;text-transform:uppercase;break-after:avoid;}.rubric{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;}.rchip{font-size:0.74rem;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:2px 8px;border-radius:6px;}.fbox{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:0.85rem;break-inside:avoid;}.fm{display:inline-block;margin:2px 6px 2px 0;max-width:100%;overflow-wrap:anywhere;}.diag{margin:12px auto;width:100%;max-width:680px;padding:8px 10px;border-radius:10px;overflow:hidden;background:#f8fafc;border:1px solid #cbd5e1;text-align:center;break-inside:avoid;page-break-inside:avoid;}.diag svg{width:100%;max-width:656px;max-height:290px;height:auto;display:block;margin:0 auto;}.tip{background:#fffbeb;border-left:3px solid #f59e0b;padding:7px 10px;border-radius:6px;break-inside:avoid;}.acad-v2-hl{background:#fef08a;padding:0 3px;border-radius:3px;}.m-math{font-family:'Cambria Math','Times New Roman',Georgia,serif;font-size:1.04em;letter-spacing:0.01em;color:#000000;}.m-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.12;font-size:0.9em;}.m-num{padding:0 4px 1px;border-bottom:1.3px solid #000000;text-align:center;}.m-den{padding:1px 4px 0;text-align:center;}.m-sqrt-wrap{display:inline-flex;align-items:baseline;white-space:nowrap;}.m-rad{font-size:1.12em;margin-right:1px;}.m-sqrt{border-top:1.3px solid #000000;padding:0 3px 0 2px;line-height:1.15;}@media print{.noprint{display:none!important;}}`;
     const sheetInner = `<h1>${escHtml(L(pack.meta, 'subject', forceLang))}</h1><div class="sub">${subLine}</div>${bodyHtml}`;
     const win = window.open('', '_blank');
     if (win) {
@@ -88578,7 +88837,7 @@ ${docStyles}
       .replace(/^@page\{[^}]+\}/, '')
       .replace(/\@media print\{[^}]+\}/g, '')
       .replace(/body,#acad-v2-inline-print-root/g, '#acad-v2-inline-print-root');
-    pRoot.innerHTML = `<style id="acad-v2-inline-print-css">@page{size:A4;margin:14mm;}@media screen{#acad-v2-inline-print-root{display:none!important;}}@media print{html,body,body.theme-night,body.theme-sage,body.theme-stage{background:#ffffff!important;background-color:#ffffff!important;background-image:none!important;color:#0f172a!important;color-scheme:light!important;}body > *:not(#acad-v2-inline-print-root){display:none!important;}#acad-v2-inline-print-root{display:block!important;}${scopedPrintCss}}</style>${sheetInner}`;
+    pRoot.innerHTML = `<style id="acad-v2-inline-print-css">@page{size:A4;margin:11mm;}@media screen{#acad-v2-inline-print-root{display:none!important;}}@media print{html,body,body.theme-night,body.theme-sage,body.theme-stage{background:#ffffff!important;background-color:#ffffff!important;background-image:none!important;color:#0f172a!important;color-scheme:light!important;}body > *:not(#acad-v2-inline-print-root){display:none!important;}#acad-v2-inline-print-root{display:block!important;}${scopedPrintCss}}</style>${sheetInner}`;
     document.body.appendChild(pRoot);
     const cleanup = () => {
       if (state.printCleanupTimer) { clearTimeout(state.printCleanupTimer); state.printCleanupTimer = null; }
@@ -89303,7 +89562,7 @@ ${docStyles}
         e.stopPropagation();
         const uIdx = Number(btn.getAttribute('data-unit-podcast')) || 0;
         state.activeUnitIdx = uIdx;
-        speakUnitPodcast(pack, pack.units[uIdx], uIdx);
+        openAcadV2CloudPodcast(pack, pack.units[uIdx], uIdx);
       });
     });
     stage.querySelectorAll('[data-unit-recall]').forEach(btn => {
@@ -89912,13 +90171,13 @@ ${docStyles}
       const st = e.target && e.target.closest && e.target.closest('.acad-v2-svg-stage');
       if (!st) return;
       e.preventDefault();
-      const svgEl = st.querySelector('svg');
+      const svgEl = st.querySelector(':scope > svg') || st.querySelector('svg:not(.acad-svg-zoom-hint svg)');
       if (svgEl) openSvgLightbox(svgEl.outerHTML);
     });
     document.addEventListener('click', (e) => {
       const stage = e.target && e.target.closest && e.target.closest('.acad-v2-svg-stage');
       if (!stage) return;
-      const svgEl = stage.querySelector('svg');
+      const svgEl = stage.querySelector(':scope > svg') || stage.querySelector('svg:not(.acad-svg-zoom-hint svg)');
       if (svgEl) openSvgLightbox(svgEl.outerHTML);
     });
     window.addEventListener('resize', () => {
@@ -91199,8 +91458,25 @@ ${docStyles}
     if (counter) counter.textContent = 'DONE';
 
     const rubricList = LArr(sk, 'markingRubric');
-    const rubricHtml = rubricList.length
-      ? `<div class="acad-v2-rubric-row">${rubricList.map(r => `<span class="acad-v2-rubric-chip">${escHtml(r.part)} · <strong>${escHtml(r.marks)}</strong></span>`).join('')}</div>`
+    const rubricChipsUi = rubricList.map(r => {
+      if (typeof r === 'string') {
+        const s = r.trim();
+        if (!s) return '';
+        const m = s.match(/^(.+?)\s*[:·–—]\s*([^:·–—]+)$/);
+        return m
+          ? `<span class="acad-v2-rubric-chip">${escHtml(m[1].trim())} · <strong>${escHtml(m[2].trim())}</strong></span>`
+          : `<span class="acad-v2-rubric-chip"><strong>${escHtml(s)}</strong></span>`;
+      }
+      if (r && typeof r === 'object') {
+        const pt = String(r.part || r.label || r.section || '').trim();
+        const mk = String(r.marks || r.weight || r.score || '').trim();
+        if (pt && mk) return `<span class="acad-v2-rubric-chip">${escHtml(pt)} · <strong>${escHtml(mk)}</strong></span>`;
+        if (pt || mk) return `<span class="acad-v2-rubric-chip"><strong>${escHtml(pt || mk)}</strong></span>`;
+      }
+      return '';
+    }).filter(Boolean);
+    const rubricHtml = rubricChipsUi.length
+      ? `<div class="acad-v2-rubric-row">${rubricChipsUi.join('')}</div>`
       : '';
 
     const edPalette = ['#2563eb', '#059669', '#7c3aed', '#d97706', '#e11d48'];
