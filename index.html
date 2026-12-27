@@ -33973,6 +33973,17 @@ body.theme-stage .acad-v2-run-foot {
   color: #FFFFFF;
   border-color: transparent;
 }
+.acad-ch-tool-btn.has-cloud-mp3 {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(5, 150, 105, 0.12));
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #059669;
+  font-weight: 800;
+}
+body.theme-night .acad-ch-tool-btn.has-cloud-mp3 {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(6, 95, 70, 0.28));
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6EE7B7;
+}
 .acad-ch-lock-cta {
   display: inline-flex;
   align-items: center;
@@ -50236,8 +50247,8 @@ function saveCloudSyncConfig(cfg) {
   updateCloudSyncBadge();
 }
 
-const CS_EXTRA_JSON_KEYS = ['shastrya_pharma_mastery_journey_v2', 'shastrya_pharma_agni_streak_v1', 'shastrya_pharma_daily_pro_stats_v1'];
-const CS_EXTRA_STR_KEYS = ['shastrya_pharma_smj_learn_lang_v1'];
+const CS_EXTRA_JSON_KEYS = ['shastrya_pharma_mastery_journey_v2', 'shastrya_pharma_agni_streak_v1', 'shastrya_pharma_daily_pro_stats_v1', 'shastrya_pharma_acad_v2_progress_v1'];
+const CS_EXTRA_STR_KEYS = ['shastrya_pharma_smj_learn_lang_v1', 'shastrya_pharma_acad_v2_lang_v1', 'shastrya_pharma_acad_v2_active_v1'];
 
 function collectAllLocalProgress() {
   if (typeof flushPendingStateNow === 'function') flushPendingStateNow();
@@ -50554,6 +50565,84 @@ function _mergeRecallMapsResurrectionProof(la, rb) {
   return outR;
 }
 
+function mergeAcadV2ProgressState(localP, remoteP) {
+  const lp = (localP && typeof localP === 'object') ? localP : {};
+  const rp = (remoteP && typeof remoteP === 'object') ? remoteP : {};
+  const out = {};
+  const packIds = new Set([...Object.keys(lp), ...Object.keys(rp)]);
+  packIds.forEach(pid => {
+    const a = (lp[pid] && typeof lp[pid] === 'object') ? lp[pid] : null;
+    const b = (rp[pid] && typeof rp[pid] === 'object') ? rp[pid] : null;
+    if (!a) { out[pid] = b; return; }
+    if (!b) { out[pid] = a; return; }
+
+    const am = (a.__meta && typeof a.__meta === 'object') ? a.__meta : {};
+    const bm = (b.__meta && typeof b.__meta === 'object') ? b.__meta : {};
+    const aReset = Number(am.resetAt || 0);
+    const bReset = Number(bm.resetAt || 0);
+    const aUpd = Number(am.updatedAt || 0);
+    const bUpd = Number(bm.updatedAt || 0);
+
+    // Zero-Zombie Reset Guard: if one device explicitly reset this pack AFTER the other device's last progress update, honor the reset!
+    if (aReset > 0 && aReset > bUpd && aReset >= bReset) {
+      out[pid] = a;
+      return;
+    }
+    if (bReset > 0 && bReset > aUpd && bReset > aReset) {
+      out[pid] = b;
+      return;
+    }
+
+    const mergedPack = {};
+    const newestMeta = (bUpd > aUpd) ? Object.assign({}, am, bm) : Object.assign({}, bm, am);
+    mergedPack.__meta = Object.assign({}, newestMeta, {
+      unlockedUnits: Object.assign({ 1: true }, am.unlockedUnits || {}, bm.unlockedUnits || {}),
+      resetAt: Math.max(aReset, bReset),
+      updatedAt: Math.max(aUpd, bUpd)
+    });
+
+    const qIds = new Set([...Object.keys(a), ...Object.keys(b)]);
+    qIds.forEach(qid => {
+      if (qid === '__meta') return;
+      const aq = (a[qid] && typeof a[qid] === 'object') ? a[qid] : null;
+      const bq = (b[qid] && typeof b[qid] === 'object') ? b[qid] : null;
+      if (!aq) { mergedPack[qid] = bq; return; }
+      if (!bq) { mergedPack[qid] = aq; return; }
+      const learnDone = !!(aq.learnDone || bq.learnDone);
+      const proDone = !!(aq.proDone || bq.proDone);
+      const skelDone = !!(aq.skelDone || bq.skelDone);
+
+      // LWW for starred toggle via starredAt timestamp
+      const aStarAt = Number(aq.starredAt || 0);
+      const bStarAt = Number(bq.starredAt || 0);
+      let starred = !!(aq.starred || bq.starred);
+      if (aStarAt > 0 || bStarAt > 0) {
+        starred = (bStarAt > aStarAt) ? !!bq.starred : !!aq.starred;
+      }
+
+      let bestResume = null;
+      if (!learnDone) {
+        if (aq.learnResume && bq.learnResume) {
+          bestResume = (Number(bq.learnResume.ts || 0) > Number(aq.learnResume.ts || 0)) ? bq.learnResume : aq.learnResume;
+        } else {
+          bestResume = aq.learnResume || bq.learnResume || null;
+        }
+      }
+      mergedPack[qid] = Object.assign({}, bq, aq, {
+        learnDone,
+        proDone,
+        skelDone,
+        starred,
+        starredAt: Math.max(aStarAt, bStarAt),
+        learnResume: bestResume,
+        updatedAt: Math.max(Number(aq.updatedAt || 0), Number(bq.updatedAt || 0))
+      });
+    });
+    out[pid] = mergedPack;
+  });
+  return out;
+}
+
 function mergeAllProgressMaps(localMap, remoteMap) {
   const merged = {};
   const allKeys = new Set([...Object.keys(localMap || {}), ...Object.keys(remoteMap || {})]);
@@ -50570,6 +50659,8 @@ function mergeAllProgressMaps(localMap, remoteMap) {
       merged[k] = mergeJourneyMapState(localMap ? localMap[k] : null, remoteMap ? remoteMap[k] : null);
     } else if (k === 'shastrya_pharma_agni_streak_v1') {
       merged[k] = mergeAgniStreakState(localMap ? localMap[k] : null, remoteMap ? remoteMap[k] : null);
+    } else if (k === 'shastrya_pharma_acad_v2_progress_v1') {
+      merged[k] = mergeAcadV2ProgressState(localMap ? localMap[k] : null, remoteMap ? remoteMap[k] : null);
     } else if (k === 'shastrya_pharma_daily_pro_stats_v1') {
       const la = (localMap && localMap[k] && localMap[k].days) ? localMap[k].days : {};
       const rb = (remoteMap && remoteMap[k] && remoteMap[k].days) ? remoteMap[k].days : {};
@@ -50624,7 +50715,8 @@ function mergeAllProgressMaps(localMap, remoteMap) {
     } else if (k === 'titan_recall_grad_passes') {
       merged[k] = (localMap && localMap[k]) || (remoteMap && remoteMap[k]) || '1';
     } else if (CS_EXTRA_STR_KEYS.includes(k)) {
-      merged[k] = (localMap && localMap[k]) || (remoteMap && remoteMap[k]) || 'hi';
+      const defVal = k.includes('_active_') ? '' : 'hi';
+      merged[k] = (localMap && localMap[k]) || (remoteMap && remoteMap[k]) || defVal;
     } else {
       merged[k] = mergeSingleChapterState(localMap ? localMap[k] : null, remoteMap ? remoteMap[k] : null);
     }
@@ -50798,6 +50890,11 @@ function applyMergedProgressToLocal(mergedMap) {
       }
     }
   }
+  try {
+    if (window.ShastryaAcademicV2 && typeof window.ShastryaAcademicV2.reloadProgressFromStorage === 'function') {
+      window.ShastryaAcademicV2.reloadProgressFromStorage();
+    }
+  } catch (_) {}
   if (inProtectedSession) {
     window.__csDeferredBackgroundUiRefresh = true;
     return count;
@@ -54472,7 +54569,7 @@ async function syncPacksWithCloud(silent) {
     const gistData = await gRes.json();
     const gistFiles = gistData.files || {};
 
-    let remoteManifest = { schema: 'titan_packs_v1', profiles: [], deletedVaults: {}, deletedPacks: {}, packs: {} };
+    let remoteManifest = { schema: 'titan_packs_v1', profiles: [], deletedVaults: {}, deletedPacks: {}, packs: {}, acadPacks: {}, acadDeletedPacks: {} };
     const mFile = gistFiles[CS_PACK_MANIFEST_FILE];
     if (mFile) {
       try {
@@ -54666,6 +54763,157 @@ async function syncPacksWithCloud(silent) {
       }
     });
 
+    // === ACADEMIC STUDIO v3.2 PACKS GIST AUTO-SYNC (SCOPED: pharma) ===
+    const ACAD_SYNC_SCOPE = 'pharma';
+    const makeAcadGistKey = (packId) => ('acad_v2_' + ACAD_SYNC_SCOPE + '__' + String(packId || 'pack').replace(/[^a-zA-Z0-9_.-]/g, '_').slice(0, 64) + '.gz.b64');
+    let acadPulled = 0;
+    let acadPushed = 0;
+    const remoteAcadPacks = (remoteManifest && remoteManifest.acadPacks && typeof remoteManifest.acadPacks === 'object') ? remoteManifest.acadPacks : {};
+    const remoteAcadDel = (remoteManifest && remoteManifest.acadDeletedPacks && typeof remoteManifest.acadDeletedPacks === 'object') ? remoteManifest.acadDeletedPacks : {};
+    const mergedAcadPacksMeta = Object.assign({}, remoteAcadPacks);
+    const mergedAcadDel = Object.assign({}, remoteAcadDel);
+    const acadToPush = [];
+
+    if (window.ShastryaAcademicV2 && typeof window.ShastryaAcademicV2.getSyncSnapshot === 'function') {
+      try {
+        if (typeof window.ShastryaAcademicV2.whenReady === 'function') {
+          await window.ShastryaAcademicV2.whenReady();
+        }
+        const acadSnap = window.ShastryaAcademicV2.getSyncSnapshot() || {};
+        const localAcadPacks = Array.isArray(acadSnap.packs) ? acadSnap.packs : [];
+        const localAcadDel = (acadSnap.deletedPacks && typeof acadSnap.deletedPacks === 'object') ? acadSnap.deletedPacks : {};
+        const localAcadRev = (acadSnap.revivedPacks && typeof acadSnap.revivedPacks === 'object') ? acadSnap.revivedPacks : {};
+
+        const localAcadByFKey = {};
+        localAcadPacks.forEach(pk => {
+          if (!pk || !pk.id) return;
+          const fk = makeAcadGistKey(pk.id);
+          localAcadByFKey[fk] = pk;
+        });
+
+        // 1. CRDT Tombstone Merge for Academic Packs (strictly scoped to this app)
+        Object.keys(localAcadDel).forEach(pid => {
+          const fk = makeAcadGistKey(pid);
+          const ts = Number(localAcadDel[pid] || 0);
+          if (ts > Number(mergedAcadDel[fk] || 0)) mergedAcadDel[fk] = ts;
+        });
+        Object.keys(localAcadRev).forEach(pid => {
+          const fk = makeAcadGistKey(pid);
+          const revTs = Number(localAcadRev[pid] || 0);
+          if (revTs > Number(mergedAcadDel[fk] || 0)) {
+            delete mergedAcadDel[fk];
+          }
+        });
+
+        const acadDeleteIdsLocally = [];
+        Object.keys(mergedAcadDel).forEach(fk => {
+          if (!fk.startsWith('acad_v2_' + ACAD_SYNC_SCOPE + '__')) return;
+          const delTs = Number(mergedAcadDel[fk] || 0);
+          if (delTs <= 0) return;
+          const lPk = localAcadByFKey[fk];
+          if (lPk) {
+            const lSaved = Number(lPk.savedAt || 0);
+            if (lSaved > delTs) {
+              // Local pack was explicitly re-imported after deletion
+              delete mergedAcadDel[fk];
+              return;
+            }
+            acadDeleteIdsLocally.push(lPk.id);
+            delete localAcadByFKey[fk];
+          }
+          if (mergedAcadPacksMeta[fk]) delete mergedAcadPacksMeta[fk];
+          if (gistFiles[fk]) filesToDeleteInGist[fk] = null;
+        });
+
+        // 2. PULL missing or newer/expanded remote Academic packs for this scope
+        const acadUpsertPacks = [];
+        for (const fk of Object.keys(remoteAcadPacks)) {
+          const rMeta = remoteAcadPacks[fk];
+          if (!rMeta || (rMeta.scope && rMeta.scope !== ACAD_SYNC_SCOPE)) continue;
+          if (!fk.startsWith('acad_v2_' + ACAD_SYNC_SCOPE + '__')) continue;
+          if (mergedAcadDel[fk]) continue;
+          const lPk = localAcadByFKey[fk];
+          const rUpd = Number(rMeta.updatedAt || 0);
+          const lUpd = lPk ? Number(lPk.savedAt || 0) : 0;
+          const rUnits = Number(rMeta.unitCount || 0);
+          const lUnits = (lPk && Array.isArray(lPk.units)) ? lPk.units.length : 0;
+          const rUnitNos = Array.isArray(rMeta.unitNos) ? rMeta.unitNos : [];
+          const lUnitSet = new Set((lPk && Array.isArray(lPk.units)) ? lPk.units.map(u => Number(u.unitNo)) : []);
+          const hasRemoteOnlyUnit = rUnitNos.some(n => !lUnitSet.has(Number(n)));
+          const needAcadPull = !lPk || (rUpd > lUpd) || (rUnits > lUnits) || hasRemoteOnlyUnit;
+          if (!needAcadPull) continue;
+          const gFile = gistFiles[fk];
+          if (!gFile) continue;
+          setPackSyncStatus(`⬇️ Downloading Academic pack: ${rMeta.title || rMeta.packId || fk}...`);
+          let contentStr = gFile.content || '';
+          if (gFile.truncated && gFile.raw_url) {
+            try {
+              const rawRes = await fetch(gFile.raw_url);
+              if (!rawRes.ok) {
+                pullErrors.push((rMeta.title || fk) + ' (HTTP ' + rawRes.status + ')');
+                continue;
+              }
+              contentStr = await rawRes.text();
+            } catch (_) {
+              pullErrors.push((rMeta.title || fk) + ' (raw fetch failed)');
+              continue;
+            }
+          }
+          if (!contentStr) continue;
+          try {
+            const decPack = await decompressGzipB64ToJson(contentStr);
+            if (decPack && decPack.id && Array.isArray(decPack.units)) {
+              acadUpsertPacks.push(decPack);
+              acadPulled++;
+            }
+          } catch (e) {
+            pullErrors.push((rMeta.title || fk) + ' (decode error)');
+          }
+        }
+
+        // Apply pulled/deleted Academic packs locally (Unit-by-Unit merge preserves both devices!)
+        const localAcadDelSynced = {};
+        Object.keys(mergedAcadDel).forEach(fk => {
+          if (!fk.startsWith('acad_v2_' + ACAD_SYNC_SCOPE + '__')) return;
+          const m = remoteAcadPacks[fk];
+          const rawId = (m && m.packId) ? m.packId : fk.replace('acad_v2_' + ACAD_SYNC_SCOPE + '__', '').replace(/\.gz\.b64$/, '');
+          localAcadDelSynced[rawId] = mergedAcadDel[fk];
+        });
+        if ((acadUpsertPacks.length > 0 || acadDeleteIdsLocally.length > 0 || Object.keys(localAcadDelSynced).length > 0) &&
+            typeof window.ShastryaAcademicV2.applyCloudPackChanges === 'function') {
+          await window.ShastryaAcademicV2.applyCloudPackChanges({
+            upsertPacks: acadUpsertPacks,
+            deleteIds: acadDeleteIdsLocally,
+            mergedDeletedPacks: localAcadDelSynced,
+            clearRevived: Object.keys(localAcadRev).length > 0
+          });
+          // Refresh local snapshot after unit-merge so any combined superset gets pushed cleanly
+          const postSnap = window.ShastryaAcademicV2.getSyncSnapshot() || {};
+          (postSnap.packs || []).forEach(pk => {
+            if (pk && pk.id) localAcadByFKey[makeAcadGistKey(pk.id)] = pk;
+          });
+        }
+
+        // 3. Queue missing or newer/larger local Academic packs to PUSH
+        for (const fk of Object.keys(localAcadByFKey)) {
+          if (mergedAcadDel[fk]) continue;
+          const lPk = localAcadByFKey[fk];
+          const rMeta = remoteAcadPacks[fk];
+          const lUpd = Number(lPk.savedAt || 0);
+          const rUpd = rMeta ? Number(rMeta.updatedAt || 0) : 0;
+          const lUnits = Array.isArray(lPk.units) ? lPk.units.length : 0;
+          const rUnits = rMeta ? Number(rMeta.unitCount || 0) : 0;
+          const rUnitSet = new Set((rMeta && Array.isArray(rMeta.unitNos)) ? rMeta.unitNos.map(n => Number(n)) : []);
+          const hasLocalOnlyUnit = Array.isArray(lPk.units) && rUnitSet.size > 0 && lPk.units.some(u => !rUnitSet.has(Number(u.unitNo)));
+          if (!rMeta || !gistFiles[fk] || lUpd > rUpd || lUnits > rUnits || hasLocalOnlyUnit) {
+            acadToPush.push({ fKey: fk, pack: lPk });
+          }
+        }
+      } catch (acadSyncErr) {
+        if (typeof console !== 'undefined' && console.warn) console.warn('[AcadPackSync]', acadSyncErr);
+      }
+    }
+
     const MAX_PACKS_PER_PATCH = 5;
     const MAX_BYTES_PER_PATCH = 1400000; // ~1.4 MB safe budget per GitHub Gist PATCH
     let deletesIncluded = false;
@@ -54703,7 +54951,7 @@ async function syncPacksWithCloud(silent) {
         deletesIncluded = true;
       }
       filesPayload[CS_PACK_MANIFEST_FILE] = {
-        content: JSON.stringify({ schema: 'titan_packs_v1', updatedAt: Date.now(), profiles: mergedProfiles, deletedVaults: mergedDelMap, deletedPacks: mergedDelPacks, packs: mergedPacksMeta })
+        content: JSON.stringify({ schema: 'titan_packs_v1', updatedAt: Date.now(), profiles: mergedProfiles, deletedVaults: mergedDelMap, deletedPacks: mergedDelPacks, packs: mergedPacksMeta, acadPacks: mergedAcadPacksMeta, acadDeletedPacks: mergedAcadDel })
       };
       const pRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId), {
         method: 'PATCH',
@@ -54719,16 +54967,71 @@ async function syncPacksWithCloud(silent) {
         throw new Error('Pack upload failed (HTTP ' + errInfo.status + (errInfo.msg ? ': ' + errInfo.msg : '') + ')');
       }
     }
-    const needManifestOnlySync = toPush.length === 0 && (
+    // 4B. PUSH missing or newer Academic Studio packs in safe gzip batches
+    let idxAcadPush = 0;
+    while (idxAcadPush < acadToPush.length) {
+      const aFilesPayload = {};
+      let aPatchBytes = 0;
+      let aPatchCount = 0;
+      while (idxAcadPush < acadToPush.length && aPatchCount < MAX_PACKS_PER_PATCH) {
+        const item = acadToPush[idxAcadPush];
+        const pk = item.pack;
+        const pkTitle = (pk && pk.meta && (pk.meta.subject || pk.meta.subject_hi)) || pk.id;
+        setPackSyncStatus(`⬆️ Uploading Academic pack (${acadPushed + 1}/${acadToPush.length}): ${pkTitle}...`);
+        const gzStr = await compressJsonToGzipB64(pk);
+        if (aPatchCount > 0 && (aPatchBytes + gzStr.length > MAX_BYTES_PER_PATCH)) {
+          break;
+        }
+        aFilesPayload[item.fKey] = { content: gzStr };
+        mergedAcadPacksMeta[item.fKey] = {
+          scope: ACAD_SYNC_SCOPE,
+          packId: pk.id,
+          title: pkTitle,
+          unitCount: Array.isArray(pk.units) ? pk.units.length : 0,
+          unitNos: Array.isArray(pk.units) ? pk.units.map(u => Number(u.unitNo)).sort((a, b) => a - b) : [],
+          updatedAt: Number(pk.savedAt || Date.now())
+        };
+        aPatchBytes += gzStr.length;
+        aPatchCount++;
+        acadPushed++;
+        pushed++;
+        idxAcadPush++;
+      }
+      if (!deletesIncluded) {
+        Object.assign(aFilesPayload, filesToDeleteInGist);
+        deletesIncluded = true;
+      }
+      aFilesPayload[CS_PACK_MANIFEST_FILE] = {
+        content: JSON.stringify({ schema: 'titan_packs_v1', updatedAt: Date.now(), profiles: mergedProfiles, deletedVaults: mergedDelMap, deletedPacks: mergedDelPacks, packs: mergedPacksMeta, acadPacks: mergedAcadPacksMeta, acadDeletedPacks: mergedAcadDel })
+      };
+      const apRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId), {
+        method: 'PATCH',
+        headers,
+        body: JSON.stringify({ files: aFilesPayload })
+      });
+      if (!apRes.ok) {
+        const errInfo = (typeof readGitHubErrorDetail === 'function') ? await readGitHubErrorDetail(apRes) : { status: apRes.status, msg: '', waitSec: 180 };
+        if ((errInfo.status === 403 || errInfo.status === 429) && typeof setCsRateLimitUntil === 'function') {
+          setCsRateLimitUntil(Date.now() + errInfo.waitSec * 1000);
+          if (typeof updateCloudSyncBadge === 'function') updateCloudSyncBadge();
+        }
+        throw new Error('Academic pack upload failed (HTTP ' + errInfo.status + (errInfo.msg ? ': ' + errInfo.msg : '') + ')');
+      }
+    }
+
+    pulled += acadPulled;
+
+    const needManifestOnlySync = toPush.length === 0 && acadToPush.length === 0 && (
       Object.keys(filesToDeleteInGist).length > 0 ||
       JSON.stringify(mergedDelMap) !== JSON.stringify(remoteDelMap) ||
       JSON.stringify(mergedDelPacks) !== JSON.stringify(remoteDelPacks) ||
+      JSON.stringify(mergedAcadDel) !== JSON.stringify(remoteAcadDel) ||
       JSON.stringify(mergedProfiles) !== JSON.stringify(remoteManifest.profiles || [])
     );
     if (needManifestOnlySync) {
       const delPayload = Object.assign({}, filesToDeleteInGist);
       delPayload[CS_PACK_MANIFEST_FILE] = {
-        content: JSON.stringify({ schema: 'titan_packs_v1', updatedAt: Date.now(), profiles: mergedProfiles, deletedVaults: mergedDelMap, deletedPacks: mergedDelPacks, packs: mergedPacksMeta })
+        content: JSON.stringify({ schema: 'titan_packs_v1', updatedAt: Date.now(), profiles: mergedProfiles, deletedVaults: mergedDelMap, deletedPacks: mergedDelPacks, packs: mergedPacksMeta, acadPacks: mergedAcadPacksMeta, acadDeletedPacks: mergedAcadDel })
       };
       const dRes = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId), {
         method: 'PATCH',
@@ -54784,7 +55087,7 @@ async function syncPacksWithCloud(silent) {
       if (typeof scanGlobalSrsAcrossAllVaults === 'function') scanGlobalSrsAcrossAllVaults();
     }
 
-    const totalSynced = Object.keys(mergedPacksMeta).length;
+    const totalSynced = Object.keys(mergedPacksMeta).length + Object.keys(mergedAcadPacksMeta).filter(fk => fk.startsWith('acad_v2_' + ACAD_SYNC_SCOPE + '__')).length;
     const errSuffix = pullErrors.length > 0 ? ` · ⚠️ ${pullErrors.length} Failed: ${pullErrors[0]}` : '';
     setPackSyncStatus(`✅ ${totalSynced} Packs Synced (⬆️ Uploaded: ${pushed} · ⬇️ Downloaded: ${pulled})${errSuffix}`);
     if (!silent || pulled > 0 || pullErrors.length > 0) {
@@ -75356,16 +75659,26 @@ ${docStyles}
   if (bkModal) bkModal.addEventListener('click', (e) => { if (e.target === bkModal) closeBackupModal(); });
 
   if (bkExportBtn) {
-    bkExportBtn.addEventListener('click', () => {
+    bkExportBtn.addEventListener('click', async () => {
       const snap = collectBackupEntries();
+      let acadVault = null;
+      try {
+        if (window.ShastryaAcademicV2 && typeof window.ShastryaAcademicV2.exportFullVaultAsync === 'function') {
+          acadVault = await window.ShastryaAcademicV2.exportFullVaultAsync();
+        }
+      } catch (_) {}
+      const acadCnt = (acadVault && Array.isArray(acadVault.packs)) ? acadVault.packs.length : 0;
       const payload = {
         __titanBackupV1: true,
         appScope: 'pharma',
         exportedAt: new Date().toISOString(),
         keyCount: snap.keyCount,
-        data: snap.entries
+        acadPackCount: acadCnt,
+        data: snap.entries,
+        __academicV2Vault: acadVault
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       const d = new Date().toISOString().slice(0, 10);
@@ -75374,7 +75687,8 @@ ${docStyles}
       document.body.appendChild(a);
       a.click();
       setTimeout(() => { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (_) {} }, 3000);
-      if (typeof showToast === 'function') showToast(`Backup downloaded (${snap.keyCount} items · ${snap.kb} KB)!`);
+      const totalKb = Math.max(1, Math.round(jsonStr.length / 1024));
+      if (typeof showToast === 'function') showToast(`Backup downloaded (${snap.keyCount} items${acadCnt ? ' + ' + acadCnt + ' Academic packs' : ''} · ${totalKb} KB)!`);
     });
   }
 
@@ -75392,9 +75706,10 @@ ${docStyles}
             return;
           }
           const keys = Object.keys(parsed.data).filter(k => !isSecretKey(k));
-          pendingRestoreData = parsed.data;
+          pendingRestoreData = { data: parsed.data, acadVault: parsed.__academicV2Vault || null };
+          const aCnt = (parsed.__academicV2Vault && Array.isArray(parsed.__academicV2Vault.packs)) ? parsed.__academicV2Vault.packs.length : 0;
           const dt = parsed.exportedAt ? String(parsed.exportedAt).slice(0, 10) : 'Unknown date';
-          if (bkConfirmMsg) bkConfirmMsg.textContent = `Found ${keys.length} saved items from ${dt}. Restore now?`;
+          if (bkConfirmMsg) bkConfirmMsg.textContent = `Found ${keys.length} saved items${aCnt ? ' + ' + aCnt + ' Academic packs' : ''} from ${dt}. Restore now?`;
           if (bkConfirmBox) bkConfirmBox.classList.remove('hidden');
         } catch (_) {
           if (typeof showToast === 'function') showToast('Could not read backup JSON file.');
@@ -75411,16 +75726,21 @@ ${docStyles}
     });
   }
   if (bkConfirmApply) {
-    bkConfirmApply.addEventListener('click', () => {
+    bkConfirmApply.addEventListener('click', async () => {
       if (!pendingRestoreData) return;
+      const kvData = pendingRestoreData.data || pendingRestoreData;
+      const acadVault = pendingRestoreData.acadVault || null;
       let count = 0;
-      Object.keys(pendingRestoreData).forEach((k) => {
+      Object.keys(kvData).forEach((k) => {
         if (isSecretKey(k)) return;
         try {
-          localStorage.setItem(k, String(pendingRestoreData[k]));
+          localStorage.setItem(k, String(kvData[k]));
           count++;
         } catch (_) {}
       });
+      if (acadVault && window.ShastryaAcademicV2 && typeof window.ShastryaAcademicV2.importFullVaultAsync === 'function') {
+        try { await window.ShastryaAcademicV2.importFullVaultAsync(acadVault); } catch (_) {}
+      }
       if (typeof showToast === 'function') showToast(`Restored ${count} items! Refreshing...`);
       setTimeout(() => { try { location.reload(); } catch (_) {} }, 650);
     });
@@ -87361,7 +87681,54 @@ ${docStyles}
   const MIGRATED_KEY = 'shastrya_pharma_acad_v2_migrated_v1';
   const IDB_NAME = 'shastrya_pharma_acad_v2_idb';
   const IDB_STORE = 'packs';
+  const DEL_PACKS_KEY = 'shastrya_pharma_acad_v2_deleted_packs_v1';
+  const REV_PACKS_KEY = 'shastrya_pharma_acad_v2_revived_packs_v1';
   const LEGACY_PACKS_KEY = 'shastrya_acad_v2_packs_v1';
+  let __idbHydratePromise = null;
+  let __lastAcadIdbWritePromise = Promise.resolve(true);
+
+  function loadAcadDelMap() {
+    try {
+      const raw = localStorage.getItem(DEL_PACKS_KEY);
+      const o = raw ? JSON.parse(raw) : {};
+      return (o && typeof o === 'object') ? o : {};
+    } catch (_) { return {}; }
+  }
+  function saveAcadDelMap(m) {
+    try { localStorage.setItem(DEL_PACKS_KEY, JSON.stringify(m || {})); } catch (_) {}
+  }
+  function loadAcadRevMap() {
+    try {
+      const raw = localStorage.getItem(REV_PACKS_KEY);
+      const o = raw ? JSON.parse(raw) : {};
+      return (o && typeof o === 'object') ? o : {};
+    } catch (_) { return {}; }
+  }
+  function saveAcadRevMap(m) {
+    try { localStorage.setItem(REV_PACKS_KEY, JSON.stringify(m || {})); } catch (_) {}
+  }
+  function getAcadCloudUnitKey(pack, uNo) {
+    if (!pack) return '';
+    const meta = pack.meta || {};
+    const subjEn = String(meta.subject || meta.subject_hi || 'acad').trim();
+    const cleanId = String(pack.id || subjEn || 'acad').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 38) || 'acad_pack';
+    const raw = `acad_${cleanId}_u${uNo}`;
+    const ascii = raw.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 44);
+    let h = 2166136261;
+    for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+    const hex = (h >>> 0).toString(16).padStart(8, '0');
+    return (ascii ? ascii + '_' : 'ep_') + hex;
+  }
+  function hasReadyCloudMp3ForUnit(pack, uNo) {
+    try {
+      const raw = localStorage.getItem('shastrya_cloud_manifest_cache_v1');
+      if (!raw) return false;
+      const man = JSON.parse(raw);
+      if (!man || typeof man !== 'object') return false;
+      const uKey = getAcadCloudUnitKey(pack, uNo);
+      return Boolean(uKey && man[uKey] && man[uKey].mp3);
+    } catch (_) { return false; }
+  }
   const LEGACY_PROG_KEY = 'shastrya_acad_v2_progress_v1';
   const LEGACY_ACTIVE_KEY = 'shastrya_acad_v2_active_v1';
   const LEGACY_LANG_KEY = 'shastrya_acad_v2_lang_v1';
@@ -87770,7 +88137,7 @@ ${docStyles}
 
   function savePacks(arr) {
     const safeArr = arr || [];
-    idbSavePacks(safeArr);
+    __lastAcadIdbWritePromise = idbSavePacks(safeArr);
     try {
       const ser = JSON.stringify(safeArr);
       if (ser.length < 1600000) {
@@ -87790,10 +88157,19 @@ ${docStyles}
       return obj && typeof obj === 'object' ? obj : {};
     } catch (_) { return {}; }
   }
-  function saveProgress(obj) {
+  function saveProgress(obj, skipCloud) {
     const payload = (obj && typeof obj === 'object') ? obj : ((typeof state !== 'undefined' && state && state.progress) ? state.progress : {});
+    try {
+      const activeId = (typeof state !== 'undefined' && state) ? state.activePackId : '';
+      if (activeId && payload[activeId] && typeof payload[activeId] === 'object') {
+        if (!payload[activeId].__meta || typeof payload[activeId].__meta !== 'object') {
+          payload[activeId].__meta = { unlockedUnits: { 1: true }, lastUnitNo: 1, lastQId: '' };
+        }
+        payload[activeId].__meta.updatedAt = Date.now();
+      }
+    } catch (_) {}
     try { localStorage.setItem(PROG_KEY, JSON.stringify(payload)); } catch (_) {}
-    if (typeof window.scheduleAutoCloudSync === 'function') {
+    if (!skipCloud && typeof window.scheduleAutoCloudSync === 'function') {
       try { window.scheduleAutoCloudSync(); } catch (_) {}
     }
   }
@@ -87804,8 +88180,11 @@ ${docStyles}
       return v === 'hi' ? 'hi' : 'en';
     } catch (_) { return 'en'; }
   }
-  function saveLang(v) {
+  function saveLang(v, skipCloud) {
     try { localStorage.setItem(LANG_KEY, v === 'hi' ? 'hi' : 'en'); } catch (_) {}
+    if (!skipCloud && typeof window.scheduleAutoCloudSync === 'function') {
+      try { window.scheduleAutoCloudSync(); } catch (_) {}
+    }
   }
 
   function normalizePack(raw) {
@@ -88039,6 +88418,8 @@ ${docStyles}
   function toggleStarQ(packId, qId) {
     const pr = getQProg(packId, qId);
     pr.starred = !pr.starred;
+    pr.starredAt = Date.now();
+    pr.updatedAt = Date.now();
     saveProgress(state.progress);
     return pr.starred;
   }
@@ -88089,7 +88470,8 @@ ${docStyles}
 
   function resetPackProgress(packId) {
     if (!packId) return;
-    delete state.progress[packId];
+    const now = Date.now();
+    state.progress[packId] = { __meta: { unlockedUnits: { 1: true }, lastUnitNo: 1, lastQId: '', resetAt: now, updatedAt: now } };
     saveProgress(state.progress);
   }
 
@@ -89332,7 +89714,7 @@ ${docStyles}
           <div class="acad-ch-tools-row">
             ${uUnlocked ? `
               <div class="acad-ch-tool-group">
-                <button type="button" class="acad-ch-tool-btn ${state.speakingPodcast && state.speakingUnitIdx === uIdx ? 'is-speaking' : ''}" data-unit-podcast="${uIdx}">${ICO.mic}<span>${state.speakingPodcast && state.speakingUnitIdx === uIdx ? 'Stop Audio' : 'Podcast'}</span></button>
+                <button type="button" class="acad-ch-tool-btn ${state.speakingPodcast && state.speakingUnitIdx === uIdx ? 'is-speaking' : (hasReadyCloudMp3ForUnit(pack, u.unitNo || (uIdx + 1)) ? 'has-cloud-mp3' : '')}" data-unit-podcast="${uIdx}">${ICO.mic}<span>${state.speakingPodcast && state.speakingUnitIdx === uIdx ? 'Stop Audio' : (hasReadyCloudMp3ForUnit(pack, u.unitNo || (uIdx + 1)) ? 'Play MP3' : 'Podcast')}</span></button>
                 <button type="button" class="acad-ch-tool-btn" data-unit-recall="${uIdx}">${ICO.spark}<span>Recall</span></button>
                 <button type="button" class="acad-ch-tool-btn" data-unit-print="${uIdx}">${ICO.printer}<span>PDF Sheet</span></button>
               </div>
@@ -89872,10 +90254,20 @@ ${docStyles}
           const targetPack = state.packs.find(x => x.id === pid);
           if (state.activePackId === pid && state.speakingPodcast) stopPodcastSpeech();
           state.packs = state.packs.filter(x => x.id !== pid);
+          const delM = loadAcadDelMap();
+          delM[pid] = Date.now();
+          saveAcadDelMap(delM);
+          const revM = loadAcadRevMap();
+          if (revM[pid]) { delete revM[pid]; saveAcadRevMap(revM); }
           resetPackProgress(pid);
           if (state.activePackId === pid) state.activePackId = state.packs[0]?.id || '';
           savePacks(state.packs);
           try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
+          if (typeof window.triggerImmediateDeleteSync === 'function') {
+            try { window.triggerImmediateDeleteSync(); } catch (_) {}
+          } else if (typeof window.scheduleAutoPackSync === 'function') {
+            try { window.scheduleAutoPackSync(); } catch (_) {}
+          }
           if (targetPack && typeof window.showToast === 'function') window.showToast('Removed "' + L(targetPack.meta, 'subject') + '".');
           renderDashboard();
           if (state.packs.length) renderVaultContents();
@@ -91730,8 +92122,19 @@ ${docStyles}
     state.unitFilter = 'all';
     state.marksFilter = 'all';
     state.showLegacyView = false;
+    const delM = loadAcadDelMap();
+    if (delM[newPack.id]) { delete delM[newPack.id]; saveAcadDelMap(delM); }
+    const revM = loadAcadRevMap();
+    revM[newPack.id] = Date.now();
+    saveAcadRevMap(revM);
     savePacks(state.packs);
     try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
+    if (typeof window.scheduleAutoPackSync === 'function') {
+      try { window.scheduleAutoPackSync(); } catch (_) {}
+    }
+    if (typeof window.scheduleAutoCloudSync === 'function') {
+      try { window.scheduleAutoCloudSync(); } catch (_) {}
+    }
     renderDashboard();
     if (typeof window.showToast === 'function') window.showToast(msg);
   }
@@ -92059,9 +92462,98 @@ ${docStyles}
   }
 
   window.ShastryaAcademicV2 = {
-    version: '3.0-gold',
+    version: '3.2-fullsync',
     scope: APP_SCOPE,
-    getStorageKeys: () => ({ PACKS_KEY, PROG_KEY, ACTIVE_KEY, LANG_KEY, IDB_NAME }),
+    getStorageKeys: () => ({ PACKS_KEY, PROG_KEY, ACTIVE_KEY, LANG_KEY, IDB_NAME, DEL_PACKS_KEY, REV_PACKS_KEY }),
+    whenReady: async () => {
+      try { if (__idbHydratePromise) await __idbHydratePromise; } catch (_) {}
+      try { if (__lastAcadIdbWritePromise) await __lastAcadIdbWritePromise; } catch (_) {}
+      return true;
+    },
+    getSyncSnapshot: () => ({
+      scope: APP_SCOPE,
+      packs: (state.packs || []).slice(),
+      deletedPacks: loadAcadDelMap(),
+      revivedPacks: loadAcadRevMap()
+    }),
+    applyCloudPackChanges: async (changes) => {
+      if (!changes || typeof changes !== 'object') return false;
+      let mutated = false;
+      const upsertList = Array.isArray(changes.upsertPacks) ? changes.upsertPacks : [];
+      const delIds = Array.isArray(changes.deleteIds) ? changes.deleteIds : [];
+
+      if (upsertList.length > 0) {
+        const byId = new Map();
+        (state.packs || []).forEach(p => { if (p && p.id) byId.set(p.id, p); });
+        upsertList.forEach(rawP => {
+          try {
+            const np = normalizePack(rawP);
+            if (byId.has(np.id)) {
+              const ex = byId.get(np.id);
+              const uMap = new Map();
+              (ex.units || []).forEach(u => uMap.set(Number(u.unitNo), u));
+              (np.units || []).forEach(u => uMap.set(Number(u.unitNo), u));
+              const mergedUnits = Array.from(uMap.values()).sort((a, b) => Number(a.unitNo) - Number(b.unitNo));
+              const exUnitCnt = Array.isArray(ex.units) ? ex.units.length : 0;
+              const npUnitCnt = Array.isArray(np.units) ? np.units.length : 0;
+              const mergedSavedAt = (mergedUnits.length > Math.max(exUnitCnt, npUnitCnt))
+                ? Date.now()
+                : Math.max(Number(ex.savedAt || 0), Number(np.savedAt || 0), Date.now());
+              byId.set(np.id, Object.assign({}, ex, np, {
+                meta: Object.assign({}, ex.meta || {}, np.meta || {}),
+                units: mergedUnits,
+                savedAt: mergedSavedAt
+              }));
+            } else {
+              byId.set(np.id, Object.assign({}, np, { savedAt: Number(rawP.savedAt || np.savedAt || Date.now()) }));
+            }
+            mutated = true;
+          } catch (_) {}
+        });
+        state.packs = Array.from(byId.values());
+      }
+
+      if (delIds.length > 0) {
+        const delSet = new Set(delIds);
+        const before = (state.packs || []).length;
+        state.packs = (state.packs || []).filter(p => p && !delSet.has(p.id));
+        if (state.packs.length !== before) mutated = true;
+      }
+
+      if (changes.mergedDeletedPacks && typeof changes.mergedDeletedPacks === 'object') {
+        saveAcadDelMap(changes.mergedDeletedPacks);
+      }
+      if (changes.clearRevived) {
+        saveAcadRevMap({});
+      }
+
+      if (mutated) {
+        if (!state.activePackId || !state.packs.some(p => p.id === state.activePackId)) {
+          state.activePackId = state.packs[0]?.id || '';
+          try { localStorage.setItem(ACTIVE_KEY, state.activePackId); } catch (_) {}
+        }
+        savePacks(state.packs);
+        try { await __lastAcadIdbWritePromise; } catch (_) {}
+        if (!state.runnerOpen) renderDashboard();
+      }
+      return mutated;
+    },
+    reloadProgressFromStorage: () => {
+      try {
+        const nextP = loadProgress();
+        if (nextP && typeof nextP === 'object') state.progress = nextP;
+        const nextL = loadLang();
+        if (nextL === 'hi' || nextL === 'en') {
+          state.lang = nextL;
+          updateRunnerLangBtn();
+        }
+        const savedAct = localStorage.getItem(ACTIVE_KEY) || '';
+        if (savedAct && state.packs.some(p => p.id === savedAct) && !state.runnerOpen) {
+          state.activePackId = savedAct;
+        }
+        if (!state.runnerOpen) renderDashboard();
+      } catch (_) {}
+    },
     importPack: (obj) => upsertPack(normalizePack(obj)),
     loadSampleDemo: () => upsertPack(normalizePack(SAMPLE_PACK)),
     setLang: setLanguage,
@@ -92175,13 +92667,19 @@ ${docStyles}
     }
   };
 
+  window.addEventListener('shastrya:manifest-updated', () => {
+    if (!state.runnerOpen) {
+      try { renderDashboard(); } catch (_) {}
+    }
+  });
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { wireEvents(); updateRunnerLangBtn(); renderDashboard(); hydrateFromIdb(); });
+    document.addEventListener('DOMContentLoaded', () => { wireEvents(); updateRunnerLangBtn(); renderDashboard(); __idbHydratePromise = hydrateFromIdb(); });
   } else {
     wireEvents();
     updateRunnerLangBtn();
     renderDashboard();
-    hydrateFromIdb();
+    __idbHydratePromise = hydrateFromIdb();
   }
 })();
 </script>
