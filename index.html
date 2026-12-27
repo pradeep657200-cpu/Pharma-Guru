@@ -49724,6 +49724,44 @@ ${text}` };
     });
   }
 
+  let __pdfLastRenderAvailW = 0;
+
+  async function mountLoadedPdfDoc(id, name, nextDoc, startPage, rawBytesOpt, mySeq) {
+    if (mySeq !== __pdfLoadSeq) { try { nextDoc.destroy(); } catch (_) {} return false; }
+    if (pdfRenderTask) { try { pdfRenderTask.cancel(); } catch (_) {} pdfRenderTask = null; }
+    const prevDoc = pdfDoc;
+    if (prevDoc && prevDoc !== nextDoc) { try { prevDoc.destroy(); } catch (_) {} }
+    if (rawBytesOpt) {
+      const safe = await normalizePdfBytes(rawBytesOpt);
+      if (safe) __pdfActiveBinaryCache = { id, data: safe.buffer.slice(0) };
+    }
+    pdfLoadedImg = null;
+    pdfDoc = nextDoc;
+    pdfCurrentId = id;
+    pdfTotalPages = pdfDoc.numPages;
+    pdfCurrentPage = Math.max(1, Math.min(startPage || 1, pdfTotalPages));
+    pdfTutorHistory = [];
+    pdfScale = 1.0;
+    pdfCurrentBlockIdx = -1;
+    const emptyEl = document.getElementById('pdf-empty-state');
+    const wrapEl = document.getElementById('pdf-canvas-wrap');
+    if (emptyEl) emptyEl.style.display = 'none';
+    if (wrapEl) wrapEl.style.display = 'inline-block';
+    const navWrap = document.getElementById('pdf-page-nav-wrap');
+    if (navWrap) navWrap.style.display = pdfTotalPages > 1 ? 'flex' : 'none';
+    const totEl = document.getElementById('pdf-page-total');
+    const inpEl = document.getElementById('pdf-page-input');
+    if (totEl) totEl.textContent = `/ ${pdfTotalPages}`;
+    if (inpEl) inpEl.max = pdfTotalPages;
+    await renderPdfPage(pdfCurrentPage);
+    if (mySeq !== __pdfLoadSeq) return false;
+    await loadNotesForCurrentDoc(id);
+    updateDocDeleteBtn();
+    const statusEl = document.getElementById('pdf-tutor-status');
+    if (statusEl) statusEl.textContent = `📄 ${name} — Spotlight रखो या ⏭️ Next दबाओ`;
+    return true;
+  }
+
   async function loadPdfFromBuffer(id, name, arrayBuffer, startPage) {
     const mySeq = ++__pdfLoadSeq;
     pdfLoadedImg = null;
@@ -49739,32 +49777,9 @@ ${text}` };
       }
       if (mySeq !== __pdfLoadSeq) return false;
       if (!bytes || !bytes.byteLength) throw new Error('Empty or missing PDF binary');
-      __pdfActiveBinaryCache = { id, data: bytes.buffer.slice(0) };
-
-      if (pdfRenderTask) { try { pdfRenderTask.cancel(); } catch (_) {} pdfRenderTask = null; }
-      const prevDoc = pdfDoc;
       const task = window.pdfjsLib.getDocument({ data: bytes.slice(0) });
       const nextDoc = await task.promise;
-      if (mySeq !== __pdfLoadSeq) { try { nextDoc.destroy(); } catch (_) {} return false; }
-      if (prevDoc && prevDoc !== nextDoc) { try { prevDoc.destroy(); } catch (_) {} }
-
-      pdfDoc = nextDoc;
-      pdfCurrentId = id; pdfTotalPages = pdfDoc.numPages;
-      pdfCurrentPage = Math.max(1, Math.min(startPage || 1, pdfTotalPages));
-      pdfTutorHistory = [];
-      pdfScale = 1.0; pdfCurrentBlockIdx = -1;
-      document.getElementById('pdf-empty-state').style.display = 'none';
-      document.getElementById('pdf-canvas-wrap').style.display = 'inline-block';
-      const navWrap = document.getElementById('pdf-page-nav-wrap');
-      if (navWrap) navWrap.style.display = pdfTotalPages > 1 ? 'flex' : 'none';
-      document.getElementById('pdf-page-total').textContent = `/ ${pdfTotalPages}`;
-      document.getElementById('pdf-page-input').max = pdfTotalPages;
-      await renderPdfPage(pdfCurrentPage);
-      if (mySeq !== __pdfLoadSeq) return false;
-      await loadNotesForCurrentDoc(id);
-      updateDocDeleteBtn();
-      if (statusEl) statusEl.textContent = `📄 ${name} — Spotlight रखो या ⏭️ Next दबाओ`;
-      return true;
+      return await mountLoadedPdfDoc(id, name, nextDoc, startPage, bytes, mySeq);
     } catch (err) {
       if (mySeq !== __pdfLoadSeq) return false;
       if (typeof console !== 'undefined' && console.warn) console.warn('PDF load error:', err);
@@ -49780,22 +49795,26 @@ ${text}` };
     const rSeq = ++__pdfRenderSeq;
     const activeDoc = pdfDoc;
     pdfCurrentPage = Math.max(1, Math.min(pageNum, pdfTotalPages));
-    document.getElementById('pdf-page-input').value = pdfCurrentPage;
+    const inpEl = document.getElementById('pdf-page-input');
+    if (inpEl) inpEl.value = pdfCurrentPage;
     if (pdfRenderTask) { try { pdfRenderTask.cancel(); } catch (e) {} pdfRenderTask = null; }
     const page = await activeDoc.getPage(pdfCurrentPage);
     if (rSeq !== __pdfRenderSeq || activeDoc !== pdfDoc) return;
     const stageOuter = document.getElementById('pdf-stage-outer');
-    const availW = Math.max(280, (stageOuter ? stageOuter.clientWidth : window.innerWidth) - 14);
+    const stageW = (stageOuter && stageOuter.clientWidth > 120) ? stageOuter.clientWidth : window.innerWidth;
+    const availW = Math.max(280, stageW - 14);
+    __pdfLastRenderAvailW = availW;
     const baseVp = page.getViewport({ scale: 1.0 });
     const fitScale = (availW / baseVp.width) * pdfScale;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const vp = page.getViewport({ scale: fitScale });
     const canvas = document.getElementById('pdf-render-canvas');
     const ctx = canvas.getContext('2d');
-    canvas.width = Math.floor(vp.width * dpr);
-    canvas.height = Math.floor(vp.height * dpr);
+    canvas.width = Math.max(1, Math.floor(vp.width * dpr));
+    canvas.height = Math.max(1, Math.floor(vp.height * dpr));
     canvas.style.width = `${Math.floor(vp.width)}px`;
     canvas.style.height = `${Math.floor(vp.height)}px`;
+    canvas.style.maxWidth = pdfScale > 1.02 ? 'none' : '100%';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const task = page.render({ canvasContext: ctx, viewport: vp });
     pdfRenderTask = task;
@@ -50174,21 +50193,31 @@ ABSOLUTE NON-NEGOTIABLE RULES:
       return;
     }
     const buf = await f.arrayBuffer();
-    if (!(await ensurePdfJsReady())) { showToast('⚠️ PDF.js load नहीं हो पाया'); e.target.value = ''; return; }
-    let probe = null;
+    if (!(await ensurePdfJsReady())) { showToast('⚠️ PDF.js load नहीं हो पाया — internet check करो'); e.target.value = ''; return; }
+    const statusEl = document.getElementById('pdf-tutor-status');
+    if (statusEl) statusEl.textContent = '⏳ Loading PDF...';
+    const mySeq = ++__pdfLoadSeq;
+    let loadedDoc = null;
     try {
-      probe = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
-      const totalPages = probe.numPages;
-      try { await probe.destroy(); } catch (_) {}
-      probe = null;
+      // Single-parse direct render: ZERO double getDocument(), ZERO probe.destroy() worker race!
+      loadedDoc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
+      const totalPages = loadedDoc.numPages;
       const id = 'pdf_' + Date.now();
-      const pdfRec = { id, kind: 'pdf', name: f.name.replace(/\.pdf$/i, ''), size: f.size, addedAt: Date.now(), lastPage: 1, totalPages, data: buf.slice(0) };
+      const cleanName = f.name.replace(/\.pdf$/i, '');
+      const okMount = await mountLoadedPdfDoc(id, cleanName, loadedDoc, 1, buf.slice(0), mySeq);
+      loadedDoc = null;
+      if (!okMount) { e.target.value = ''; return; }
+      const pdfRec = { id, kind: 'pdf', name: cleanName, size: f.size, addedAt: Date.now(), lastPage: 1, totalPages, data: buf.slice(0) };
       await savePdfToVault(pdfRec);
+      // Refresh dropdown list without re-loading the already-mounted PDF
       await initPdfVaultList(id, pdfRec);
-      showToast(`📄 ${f.name} load हो गया!`);
+      showToast(`📄 ${cleanName} load हो गया!`);
     } catch (err) {
-      if (probe) { try { await probe.destroy(); } catch (_) {} }
-      showToast('❌ यह valid PDF या Image file नहीं है');
+      if (loadedDoc) { try { await loadedDoc.destroy(); } catch (_) {} }
+      if (typeof console !== 'undefined' && console.warn) console.warn('PDF upload error:', err);
+      const isPass = err && (err.name === 'PasswordException' || /password/i.test(String(err.message || '')));
+      if (statusEl) statusEl.textContent = isPass ? '🔒 Password-protected PDF है' : '❌ PDF खोलने में दिक्कत आई';
+      showToast(isPass ? '🔒 यह PDF password-protected है' : '❌ यह valid PDF या Image file नहीं है');
     }
     e.target.value = '';
   });
@@ -50337,10 +50366,19 @@ ABSOLUTE NON-NEGOTIABLE RULES:
     dock.addEventListener('pointerup', endDockDrag);
     dock.addEventListener('pointercancel', endDockDrag);
   })();
+  let __pdfResizeTimer = null;
   window.addEventListener('resize', () => {
     if ((document.body.getAttribute('data-universe') || '') !== 'pdf') return;
-    if (pdfDoc) renderPdfPage(pdfCurrentPage);
-    else if (pdfLoadedImg) renderLoadedImageCanvas();
+    if (__pdfResizeTimer) clearTimeout(__pdfResizeTimer);
+    __pdfResizeTimer = setTimeout(() => {
+      const stageOuter = document.getElementById('pdf-stage-outer');
+      const curW = Math.max(280, ((stageOuter && stageOuter.clientWidth > 120) ? stageOuter.clientWidth : window.innerWidth) - 14);
+      if (pdfDoc) {
+        if (Math.abs(curW - __pdfLastRenderAvailW) > 12) renderPdfPage(pdfCurrentPage);
+      } else if (pdfLoadedImg) {
+        renderLoadedImageCanvas();
+      }
+    }, 180);
   });
 
   // ===================================================================
