@@ -4596,8 +4596,8 @@ body.theme-night .royal-scroll-rod-btn svg {
   animation: lamp3dFloat 3.8s ease-in-out infinite, lampRubTilt 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 @keyframes lamp3dFloat {
-  0%, 100% { translate: 0 0px; }
-  50% { translate: 0 -3px; }
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
 }
 @keyframes lampRubTilt {
   0%   { transform: scale(1) rotate(0deg); }
@@ -26345,8 +26345,7 @@ body.titan-ios-device #living-creature *,
 body.titan-ios-device .smj-sl-runner,
 body.titan-ios-device #smj-sl-runner,
 body.titan-ios-device #nature-stage svg,
-body.titan-ios-device .sticky-creature-bar svg,
-body.titan-ios-device #genie-lamp-dock svg {
+body.titan-ios-device .sticky-creature-bar svg {
   filter: none !important;
   -webkit-filter: none !important;
   will-change: auto !important;
@@ -26358,13 +26357,11 @@ body.titan-ios-device button {
 body.titan-ios-device.recall-arena-open .nature-stage *,
 body.titan-ios-device.recall-arena-open #nature-stage *,
 body.titan-ios-device.recall-arena-open .sticky-creature-bar *,
-body.titan-ios-device.recall-arena-open #genie-lamp-dock *,
 body.titan-ios-device.recall-arena-open .biome-ambient-layer *,
 body.titan-ios-device.recall-arena-open .pm-backdrop *,
 body.titan-ios-device.modal-open .nature-stage *,
 body.titan-ios-device.modal-open #nature-stage *,
 body.titan-ios-device.modal-open .sticky-creature-bar *,
-body.titan-ios-device.modal-open #genie-lamp-dock *,
 body.titan-ios-device.modal-open .biome-ambient-layer *,
 body.titan-ios-device.modal-open .pm-backdrop *,
 body.titan-tab-hidden .nature-stage *,
@@ -31178,11 +31175,57 @@ body.theme-night .acad-v2-opt-btn { background: rgba(15, 23, 42, 0.72); border-c
 .acad-v2-opt-btn.is-wrong, body.theme-night .acad-v2-opt-btn.is-wrong {
   border-color: #ef4444 !important; background: rgba(239, 68, 68, 0.20) !important;
 }
+/* v4.2 GENIE REVIVAL: Always Visible, Animated & Context-Locked Inside Academic Runner (Learn / Pro / Skeleton / Rapid Recall) */
 html body.acad-v2-runner-open #genie-lamp-dock,
 html body.titan-univ-academic.acad-v2-runner-open #genie-lamp-dock,
 html body.titan-univ-academic:not([data-universe="chat"]):not([data-universe="pdf"]).acad-v2-runner-open #genie-lamp-dock {
-  display: none !important;
-  pointer-events: none !important;
+  display: flex !important;
+  pointer-events: auto !important;
+  z-index: 9625 !important;
+  right: max(10px, env(safe-area-inset-right, 0px)) !important;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  opacity: 0.92 !important;
+  transform: scale(0.84) !important;
+  transform-origin: bottom right !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+}
+html body.acad-v2-runner-open #genie-lamp-dock:hover,
+html body.acad-v2-runner-open #genie-lamp-dock:active,
+html body.acad-v2-runner-open.genie-speaker-open #genie-lamp-dock {
+  opacity: 1 !important;
+  transform: scale(0.96) !important;
+  z-index: 9655 !important;
+}
+html body.acad-v2-runner-open.genie-speaker-open .genie-voice-stage {
+  z-index: 9665 !important;
+}
+html body.acad-v2-runner-open.genie-speaker-open .guru-live-dock {
+  z-index: 9675 !important;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+}
+@media (min-width: 768px) {
+  html body.acad-v2-runner-open #genie-lamp-dock,
+  html body.titan-univ-academic.acad-v2-runner-open #genie-lamp-dock {
+    right: max(16px, env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+    transform: scale(0.92) !important;
+  }
+}
+/* Universal Genie Animation Lock: Keep 3D Float, Glow, Spirit Clap & Live Voice Animations 60fps on iPadOS, Android & Desktop */
+body:not(.titan-tab-hidden) #genie-lamp-dock,
+body:not(.titan-tab-hidden) #genie-lamp-dock .genie-lamp-btn,
+body:not(.titan-tab-hidden) #genie-lamp-dock .genie-lamp-svg,
+body:not(.titan-tab-hidden) #genie-lamp-dock .genie-spirit-stage,
+body:not(.titan-tab-hidden) #genie-lamp-dock .genie-spirit-stage *,
+body:not(.titan-tab-hidden) #genie-voice-stage.is-active,
+body:not(.titan-tab-hidden) #genie-voice-stage.is-active * {
+  animation-play-state: running !important;
+  -webkit-animation-play-state: running !important;
+}
+body.titan-ios-device:not(.titan-tab-hidden) #genie-lamp-dock .genie-lamp-svg {
+  animation: lamp3dFloat 3.6s ease-in-out infinite !important;
+  -webkit-animation: lamp3dFloat 3.6s ease-in-out infinite !important;
+  filter: drop-shadow(0 5px 10px rgba(245, 158, 11, 0.36)) !important;
 }
 .acad-v2-opt-key {
   width: 24px; height: 24px; border-radius: 7px; background: rgba(148, 163, 184, 0.18);
@@ -35576,7 +35619,7 @@ body.acad-v3-audio-open #titan-academic-home {
 }
 /* AUD-13: Monotonic Z-Index alignment in Academic Universe */
 body.titan-univ-academic #genie-lamp-dock {
-  z-index: 9360 !important;
+  z-index: 9615 !important;
 }
 /* AUD-14: Body scroll-lock when Runner or any Academic modal is open */
 html:has(body.acad-v2-runner-open),
@@ -44609,7 +44652,23 @@ function formatQuestionContextSnippet(q) {
     ].filter(Boolean).join('\n');
   }
   if (q && q.__isAcademicNote) {
-    return `ACTIVE ACADEMIC QUESTION (LOCKED TO SINGLE QUESTION ON SCREEN):\nSubject: ${q.acadSubject || ''}\nUnit: ${q.acadUnit || ''}\nQuestion / Topic: ${cleanTextForSpeech(q.en || '')}\nMarks: ${q.acadMarks || '10-15 Marks'}\nKeywords: ${q.acadKeywords || ''}\nTextbook Answer on Screen:\n${cleanTextForSpeech(q.flowHtml || '')}\nExam Tip: ${cleanTextForSpeech(q.hook || '')}\nRULE: Stay 100% locked to THIS single Academic question & answer shown on screen. Explain it clearly in warm conversational Hindi with everyday Indian examples and exam-writing tips. Never ask for MCQ A/B/C/D option lock unless the student asks.`;
+    const stageLabel = q.acadStageLabel || 'Academic Studio';
+    const spoilerGuard = q.isZeroSpoiler
+      ? 'STRICT ZERO-SPOILER RULE: The student has NOT answered this active drill/MCQ yet! NEVER reveal the correct answer or option letter until they try or explicitly ask. Give a smart everyday hint to help them recall it themselves.'
+      : 'EXPLANATION MODE: The student is studying or reviewing this exact screen item. Explain it from zero level in simple, everyday spoken Hindi (ZERO stiff Shuddh-Hindi words like समानुपाती, घुलित, समीकरण, उद्भव), keeping ALL technical/exam terms in pure English Latin script, with a vivid everyday Indian analogy and exam-scoring tip.';
+    return [
+      `ACTIVE ACADEMIC STUDIO SCREEN (LIVE CONCEPT LOCK — ${stageLabel}):`,
+      `Subject: ${q.acadSubject || ''}`,
+      `Unit: ${q.acadUnit || ''}`,
+      `Question / Topic: ${cleanTextForSpeech(q.en || '')}`,
+      `Marks: ${q.acadMarks || '10-15 Marks'}`,
+      q.acadCardHeading ? `Current Card / Step on Screen: ${cleanTextForSpeech(q.acadCardHeading)}` : '',
+      q.acadKeywords ? `Key Anchors: ${q.acadKeywords}` : '',
+      `Exact Content Visible on Screen:\n${cleanTextForSpeech(q.flowHtml || '')}`,
+      q.hook ? `Memory Weapon / Exam Tip: ${cleanTextForSpeech(q.hook)}` : '',
+      spoilerGuard,
+      'Stay 100% locked to THIS exact card/question on screen. Never use cringy takiya-kalam.'
+    ].filter(Boolean).join('\n');
   }
   if (q && q.__isRecallArena) {
     if (q.isComplete) {
@@ -44858,11 +44917,18 @@ function executeGuruGoPrevQuestion() {
 }
 
 function getFreshActiveOmniContext() {
+  if (document.body.classList.contains('acad-v2-runner-open') && typeof window.__getAcadV2LiveGenieContext === 'function') {
+    return window.__getAcadV2LiveGenieContext();
+  }
   if (document.body.classList.contains('recall-arena-open') && typeof window.__getRecallLiveGenieContext === 'function') {
     return window.__getRecallLiveGenieContext();
   }
   if (document.querySelector('#smj-learn-overlay.open') && typeof window.__getSmjLiveGenieContext === 'function') {
     return window.__getSmjLiveGenieContext();
+  }
+  if (document.body.classList.contains('titan-univ-academic') && typeof window.__getAcadV2LiveGenieContext === 'function') {
+    const ac = window.__getAcadV2LiveGenieContext();
+    if (ac) return ac;
   }
   if (guruActiveQ && !guruActiveQ.__isLearnCard && !guruActiveQ.__isRecallArena && !guruActiveQ.__isJourneyMap && !guruActiveQ.__isAcademicNote) {
     const q = (typeof QUIZ_DATA !== 'undefined') ? QUIZ_DATA.find(x => String(x.id) === String(activeSpeakingQid)) : null;
@@ -44888,6 +44954,12 @@ function buildFlowKickoffPrompt(q) {
       ? 'Flow मोड चालू है! इस Active Recall कार्ड का खुला हुआ जवाब और exam trap संक्षिप्त में समझाओ, और पूछो इसे Again, Hard, Good या Easy में क्या रेट करना है।'
       : 'Flow मोड चालू है! बिना जवाब लीक किए इस Active Recall कार्ड का prompt साफ-साफ पढ़कर सुनाओ और मुझे याद करके बोलने का मौका दो।';
   }
+  if (q.__isAcademicNote) {
+    if (q.isZeroSpoiler) {
+      return 'Flow मोड चालू है! बिना जवाब लीक किए स्क्रीन पर दिख रहे इस Academic सवाल को आसान बोलचाल की हिंदी और pure-English technical terms में पढ़कर सुनाओ, और मुझे खुद जवाब देने का मौका दो।';
+    }
+    return 'Flow मोड चालू है! स्क्रीन पर खुले इस Academic कार्ड के असली कॉन्सेप्ट को एकदम ज़ीरो लेवल से आसान बोलचाल की हिंदी (English technical terms के साथ) और एक मज़ेदार रोज़मर्रा के उदाहरण से समझाओ, फिर पूछो कोई डाउट है या आगे बढ़ें।';
+  }
   if (q.__isJourneyMap) {
     return 'Flow मोड चालू है! मेरे Journey Map के एक्टिव लेवल का छोटा-सा स्टेटस बताओ और पूछो क्या शुरू करें।';
   }
@@ -44910,6 +44982,12 @@ function buildNormalKickoffPrompt(q) {
       return 'हुकुम आका! इस लेवल के पूरा होने की बधाई दो और पूछो कि क्या Pro Mode शुरू करें।';
     }
     return 'हुकुम आका! इस Learn Drill को बिना सीधा जवाब लीक किए, एक smart देसी hint के साथ समझाओ ताकि मैं खुद सही जवाब पकड़ सकूँ!';
+  }
+  if (q.__isAcademicNote) {
+    if (q.isZeroSpoiler) {
+      return 'हुकुम आका! बिना जवाब बताए स्क्रीन पर दिख रहे इस Academic सवाल के लिए एक स्मार्ट, आसान देसी hint दो ताकि मैं खुद सही जवाब पकड़ सकूँ!';
+    }
+    return 'हुकुम आका! स्क्रीन पर खुले इस Academic कॉन्सेप्ट को एकदम आसान बोलचाल की हिंदी (सारे technical terms English में रखकर) और एक बढ़िया रोज़मर्रा के उदाहरण के साथ समझाओ, और पूछो कोई डाउट है क्या।';
   }
   if (q.__isJourneyMap) {
     return 'हुकुम आका! मेरे Journey Map की करंट प्रोग्रेस देखकर जोश भर दो और अगले एक्टिव लेवल के बारे में 2-3 लाइन का प्यारा सा प्लान बताओ!';
@@ -46214,6 +46292,16 @@ window.toggleLampVoiceAssistant = function() {
     stopActiveVoicePlayback();
     return;
   }
+  // PRIORITY 0A: Shastrya Academic Studio v2 Runner (Learn / Pro MCQ / Exam Skeleton / Rapid Recall — Live Concept Lock!)
+  if (document.body.classList.contains('acad-v2-runner-open') && typeof window.__getAcadV2LiveGenieContext === 'function') {
+    const acadCtx = window.__getAcadV2LiveGenieContext();
+    if (acadCtx) {
+      unlockGuruAudioSync();
+      guruSessionMode = 'tutor';
+      startTitanGuruLive(acadCtx, acadCtx.id, null);
+      return;
+    }
+  }
   // PRIORITY 0: Living Vertical Atlas Active Recall Arena (with Zero-Spoiler Guard!)
   if (document.body.classList.contains('recall-arena-open') && typeof window.__getRecallLiveGenieContext === 'function') {
     const recallCtx = window.__getRecallLiveGenieContext();
@@ -46244,6 +46332,15 @@ window.toggleLampVoiceAssistant = function() {
     return;
   }
   if (activeUni === 'mcq' && document.body.classList.contains('titan-univ-academic')) {
+    if (typeof window.__getAcadV2LiveGenieContext === 'function') {
+      const acadDashCtx = window.__getAcadV2LiveGenieContext();
+      if (acadDashCtx) {
+        unlockGuruAudioSync();
+        guruSessionMode = 'tutor';
+        startTitanGuruLive(acadDashCtx, acadDashCtx.id, null);
+        return;
+      }
+    }
     if (typeof window.__startAcademicLiveFromLamp === 'function') {
       window.__startAcademicLiveFromLamp();
       return;
@@ -91983,6 +92080,7 @@ ${docStyles}
     document.body.classList.remove('acad-v2-runner-open');
     syncAcadModalLock();
     renderDashboard();
+    queueMicrotask(() => notifyAcadGenieSync('acad_close_runner'));
     const prev = state._prevRunnerFocus;
     state._prevRunnerFocus = null;
     if (prev && typeof prev.focus === 'function' && document.contains(prev)) {
@@ -92302,6 +92400,7 @@ ${docStyles}
     const tabSkel = document.getElementById('acad-v2-tab-skel');
     const stagePillsWrap = tabLearn?.parentElement;
     updateRunnerLangBtn();
+    queueMicrotask(() => notifyAcadGenieSync('acad_render'));
 
     // UNIT RAPID RECALL DRILL MODE (Zero-Blink In-Place Reveal · 4-Theme Native · v3.0-gold)
     if (state.runMode === 'unit_recall') {
@@ -93670,6 +93769,13 @@ ${docStyles}
 
     document.getElementById('acad-v2-print-single')?.addEventListener('click', () => openPrintModal('single'));
     document.getElementById('acad-v5-ask-genie')?.addEventListener('click', () => {
+      const liveCtx = buildAcadV2LiveGenieContext();
+      if (liveCtx && typeof startTitanGuruLive === 'function') {
+        try { if (typeof unlockGuruAudioSync === 'function') unlockGuruAudioSync(); } catch (_) {}
+        try { if (typeof guruSessionMode !== 'undefined') guruSessionMode = 'tutor'; } catch (_) {}
+        startTitanGuruLive(liveCtx, liveCtx.id, null);
+        return;
+      }
       const prompt = 'Explain this university exam question simply with memory hooks: ' + stripInlineLatex(L(q, 'title'));
       closeRunner();
       const chatTab = document.getElementById('btn-uni-chat');
@@ -94339,7 +94445,265 @@ ${docStyles}
     }
   };
 
-  window.addEventListener('shastrya:manifest-updated', () => {
+  
+  // =========================================================================
+  // v4.2 OMNI-GENIE LIVE CONCEPT LOCK BRIDGE (Learn / Pro / Skeleton / Recall / Dashboard)
+  // =========================================================================
+  function buildAcadV2LiveGenieContext() {
+    try {
+      const pack = getActivePack();
+      if (!pack) return null;
+      const unit = (pack.units || [])[state.activeUnitIdx] || (pack.units || [])[0];
+      if (!unit) return null;
+      const isHi = state.lang === 'hi';
+      const subjName = (isHi && pack.meta?.subject_hi) ? pack.meta.subject_hi : (pack.meta?.subject || pack.id);
+      const unitLabel = `Unit ${unit.unitNo}: ${(isHi && unit.unitTitle_hi) ? unit.unitTitle_hi : (unit.unitTitle || '')}`;
+
+      // CASE 1: UNIT RAPID RECALL MODE
+      if (state.runnerOpen && state.runMode === 'unit_recall') {
+        const total = state.unitRecallTotal || 1;
+        const done = state.unitRecallDone || 0;
+        const item = (state.unitRecallQueue || [])[0];
+        if (!item) {
+          return {
+            __isAcademicNote: true,
+            id: `acad_${pack.id}_u${unit.unitNo}_recall_done`,
+            acadSubject: subjName,
+            acadUnit: unitLabel,
+            acadUnitNo: unit.unitNo,
+            acadQNo: 'Recall',
+            acadStageLabel: 'Unit Rapid Recall Complete',
+            en: `Unit ${unit.unitNo} Rapid Recall Completed`,
+            flowHtml: `Student has completed all ${total} high-yield rapid recall cards in ${unitLabel}. Congratulate them warmly and suggest revising any tough question or taking Pro MCQs.`,
+            isZeroSpoiler: false,
+            isRevealed: true,
+            langMode: state.lang,
+            liveBadge: `⚡ U${unit.unitNo} Recall · Done!`
+          };
+        }
+        const promptTxt = (isHi && item.prompt_hi) ? item.prompt_hi : (item.prompt || '');
+        const ansTxt = (isHi && item.answer_hi) ? item.answer_hi : (item.answer || '');
+        const revealed = Boolean(state.unitRecallRevealed);
+        return {
+          __isAcademicNote: true,
+          id: `acad_${pack.id}_u${unit.unitNo}_ur_${done}_${revealed ? 'rev' : 'hid'}`,
+          acadSubject: subjName,
+          acadUnit: unitLabel,
+          acadUnitNo: unit.unitNo,
+          acadQNo: `R${Math.min(done + 1, total)}`,
+          acadStageLabel: revealed ? 'Unit Rapid Recall (Answer Revealed)' : 'Unit Rapid Recall (Active Recall)',
+          acadCardHeading: `Rapid Recall ${Math.min(done + 1, total)}/${total}`,
+          en: promptTxt,
+          flowHtml: revealed
+            ? `Prompt: ${promptTxt}\nRevealed Answer: ${ansTxt}`
+            : `Prompt on Screen: ${promptTxt}\n[Answer hidden until student recalls — give only a gentle hint if asked]`,
+          isZeroSpoiler: !revealed,
+          isRevealed: revealed,
+          langMode: state.lang,
+          liveBadge: `⚡ U${unit.unitNo} Recall · ${Math.min(done + 1, total)}/${total}`
+        };
+      }
+
+      // CASE 2: QUESTION RUNNER OPEN (Learn / Pro MCQ / Exam Skeleton)
+      if (state.runnerOpen) {
+        const q = (unit.questions || [])[state.runQIdx];
+        if (!q) return null;
+        const qNo = state.runQIdx + 1;
+        const qTitle = L(q, 'title') || q.title || '';
+
+        // Stage 1: Learn Cards
+        if (state.runStage === 'learn') {
+          const cards = q.learnCards || [];
+          const card = cards[state.learnIdx] || cards[0] || {};
+          const cType = String(card.type || 'concept').toLowerCase();
+          const stepNo = state.learnIdx + 1;
+          const stepTot = Math.max(1, cards.length);
+
+          if (cType === 'concept') {
+            const heading = L(card, 'heading') || qTitle;
+            const body = L(card, 'body') || '';
+            const analogy = L(card, 'analogy') || '';
+            const hook = L(card, 'hook') || '';
+            const formula = card.formula || '';
+            const cmp = (isHi && card.compare_hi) ? card.compare_hi : card.compare;
+            const cmpTxt = (cmp && Array.isArray(cmp.headers) && Array.isArray(cmp.rows))
+              ? ('Comparison Table (' + cmp.headers.join(' | ') + '): ' + cmp.rows.map(r => r.join(' - ')).join('; '))
+              : '';
+            return {
+              __isAcademicNote: true,
+              id: `acad_${pack.id}_${q.id}_learn_${state.learnIdx}`,
+              acadSubject: subjName,
+              acadUnit: unitLabel,
+              acadUnitNo: unit.unitNo,
+              acadQNo: qNo,
+              acadMarks: q.marks || '',
+              acadStageLabel: `Learn Concept (${stepNo}/${stepTot})`,
+              acadCardHeading: heading,
+              en: `${qTitle} — ${heading}`,
+              flowHtml: [body, formula ? `Formula: ${formula}` : '', analogy ? `Analogy: ${analogy}` : '', cmpTxt].filter(Boolean).join('\n'),
+              hook: hook,
+              isZeroSpoiler: false,
+              isAnswered: true,
+              langMode: state.lang,
+              liveBadge: `🧠 U${unit.unitNo} Q${qNo} · Learn ${stepNo}/${stepTot}`
+            };
+          } else {
+            const solved = Boolean(state.learnInteract && (state.learnInteract.solved || state.learnInteract.answered));
+            const stem = L(card, 'heading') || L(card, 'statement') || qTitle;
+            const opts = (isHi && Array.isArray(card.opts_hi) && card.opts_hi.length) ? card.opts_hi : (card.opts || []);
+            const insight = L(card, 'insight') || '';
+            const flowParts = [`Drill (${cType.toUpperCase()}): ${stem}`];
+            if (opts.length) flowParts.push('Options: ' + opts.map((o, i) => `${['A','B','C','D'][i]}. ${o}`).join(' | '));
+            if (solved && insight) flowParts.push(`Unlocked Insight: ${insight}`);
+            return {
+              __isAcademicNote: true,
+              id: `acad_${pack.id}_${q.id}_drill_${state.learnIdx}_${solved ? 'done' : 'live'}`,
+              acadSubject: subjName,
+              acadUnit: unitLabel,
+              acadUnitNo: unit.unitNo,
+              acadQNo: qNo,
+              acadMarks: q.marks || '',
+              acadStageLabel: solved ? `Learn Drill Solved (${stepNo}/${stepTot})` : `Learn Drill Active (${stepNo}/${stepTot})`,
+              acadCardHeading: stem,
+              en: `${qTitle} — ${stem}`,
+              flowHtml: flowParts.join('\n'),
+              hook: solved ? insight : '',
+              isZeroSpoiler: !solved,
+              isAnswered: solved,
+              langMode: state.lang,
+              liveBadge: `🎯 U${unit.unitNo} Q${qNo} · Drill ${stepNo}/${stepTot}`
+            };
+          }
+        }
+
+        // Stage 2: Pro MCQ Arena
+        if (state.runStage === 'pro') {
+          const mcqs = q.proMcqs || [];
+          const total = mcqs.length;
+          if (!state.proQueue || !state.proQueue.length) {
+            return {
+              __isAcademicNote: true,
+              id: `acad_${pack.id}_${q.id}_pro_done`,
+              acadSubject: subjName,
+              acadUnit: unitLabel,
+              acadUnitNo: unit.unitNo,
+              acadQNo: qNo,
+              acadMarks: q.marks || '',
+              acadStageLabel: 'Pro MCQ Arena Cleared',
+              en: qTitle,
+              flowHtml: `Student cleared all ${total} Pro MCQs for Question ${qNo}. Congratulate them and invite them to open Stage 3 Written Exam Skeleton.`,
+              isZeroSpoiler: false,
+              isAnswered: true,
+              langMode: state.lang,
+              liveBadge: `🏆 U${unit.unitNo} Q${qNo} · Pro Done!`
+            };
+          }
+          const curIdx = state.proQueue[0];
+          const m = mcqs[curIdx] || {};
+          const done = total - state.proQueue.length;
+          const mQ = (isHi && m.q_hi) ? m.q_hi : (m.q || '');
+          const mOpts = (isHi && Array.isArray(m.opts_hi) && m.opts_hi.length) ? m.opts_hi : (m.opts || []);
+          const mExp = (isHi && m.exp_hi) ? m.exp_hi : (m.exp || '');
+          const answered = Boolean(state.proAnswered);
+          const flowParts = [
+            `Pro MCQ ${done + 1}/${total}: ${mQ}`,
+            mOpts.length ? ('Options: ' + mOpts.map((o, i) => `${['A','B','C','D'][i]}. ${o}`).join(' | ')) : ''
+          ];
+          if (answered) {
+            flowParts.push(`Correct Answer: Option ${['A','B','C','D'][m.ans] || 'A'} (${mOpts[m.ans] || ''})`);
+            if (mExp) flowParts.push(`Explanation: ${mExp}`);
+          }
+          return {
+            __isAcademicNote: true,
+            id: `acad_${pack.id}_${q.id}_pro_${curIdx}_${answered ? 'ans' : 'live'}`,
+            acadSubject: subjName,
+            acadUnit: unitLabel,
+            acadUnitNo: unit.unitNo,
+            acadQNo: qNo,
+            acadMarks: q.marks || '',
+            acadStageLabel: answered ? `Pro MCQ Review (${done + 1}/${total})` : `Pro MCQ Live (${done + 1}/${total})`,
+            acadCardHeading: `Pro MCQ ${done + 1}/${total}`,
+            en: mQ,
+            flowHtml: flowParts.filter(Boolean).join('\n'),
+            hook: answered ? mExp : '',
+            isZeroSpoiler: !answered,
+            isAnswered: answered,
+            langMode: state.lang,
+            liveBadge: `⚡ U${unit.unitNo} Q${qNo} · Pro ${done + 1}/${total}`
+          };
+        }
+
+        // Stage 3: Written Exam Skeleton Blueprint
+        const sk = q.examSkeleton || {};
+        const heads = Array.isArray(sk.headings) ? sk.headings : [];
+        const headSummary = heads.map((h, i) => {
+          const ht = L(h, 'title') || '';
+          const pts = (isHi && Array.isArray(h.points_hi) && h.points_hi.length) ? h.points_hi : (h.points || []);
+          return `${i + 1}. ${ht}: ${pts.slice(0, 3).join(' ')}`;
+        }).join('\n');
+        const rub = (isHi && Array.isArray(sk.markingRubric_hi) && sk.markingRubric_hi.length) ? sk.markingRubric_hi : (sk.markingRubric || []);
+        const rubTxt = rub.map(r => typeof r === 'object' ? `${r.part} (${r.marks})` : String(r)).join(', ');
+        return {
+          __isAcademicNote: true,
+          id: `acad_${pack.id}_${q.id}_skeleton_${state.skelBlur ? 'blur' : 'open'}`,
+          acadSubject: subjName,
+          acadUnit: unitLabel,
+          acadUnitNo: unit.unitNo,
+          acadQNo: qNo,
+          acadMarks: q.marks || '',
+          acadStageLabel: state.skelBlur ? 'Exam Skeleton (Blur Self-Test ON)' : 'Written Exam Blueprint',
+          acadCardHeading: `Exam Blueprint (${q.marks || 'Long Answer'})`,
+          acadKeywords: rubTxt,
+          en: qTitle,
+          flowHtml: [
+            L(sk, 'intro') ? `Intro: ${L(sk, 'intro')}` : '',
+            headSummary,
+            L(sk, 'conclusion') ? `Conclusion: ${L(sk, 'conclusion')}` : ''
+          ].filter(Boolean).join('\n'),
+          hook: L(sk, 'examinerTips') || '',
+          isZeroSpoiler: Boolean(state.skelBlur),
+          isRevealed: !state.skelBlur,
+          langMode: state.lang,
+          liveBadge: `✍️ U${unit.unitNo} Q${qNo} · Blueprint`
+        };
+      }
+
+      // CASE 3: ACADEMIC JOURNEY DASHBOARD (Runner closed, pack loaded)
+      const qs = unit.questions || [];
+      const meta = getPackMetaProg(pack.id);
+      const activeQ = qs.find(x => x.id === meta.lastQId) || qs[0];
+      const podTxt = (isHi && unit.podcastSummary_hi) ? unit.podcastSummary_hi : (unit.podcastSummary || '');
+      return {
+        __isAcademicNote: true,
+        id: `acad_${pack.id}_u${unit.unitNo}_dash`,
+        acadSubject: subjName,
+        acadUnit: unitLabel,
+        acadUnitNo: unit.unitNo,
+        acadQNo: 'Map',
+        acadMarks: activeQ ? (activeQ.marks || '') : '',
+        acadStageLabel: 'Academic Journey Map',
+        en: activeQ ? (L(activeQ, 'title') || unitLabel) : unitLabel,
+        flowHtml: `Unit Overview: ${podTxt}\nTotal Questions in Unit ${unit.unitNo}: ${qs.length}. Active Question: ${activeQ ? L(activeQ, 'title') : ''}`,
+        isZeroSpoiler: false,
+        langMode: state.lang,
+        liveBadge: `🎓 Unit ${unit.unitNo} · ${qs.length} Qs`
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function notifyAcadGenieSync(reason) {
+    try {
+      if (typeof window.syncGuruToOmniContext !== 'function') return;
+      const ctx = buildAcadV2LiveGenieContext();
+      if (ctx) window.syncGuruToOmniContext(ctx, reason || 'acad_step');
+    } catch (_) {}
+  }
+
+  window.__getAcadV2LiveGenieContext = buildAcadV2LiveGenieContext;
+
+window.addEventListener('shastrya:manifest-updated', () => {
     if (!state.runnerOpen) {
       try { renderDashboard(); } catch (_) {}
     }
